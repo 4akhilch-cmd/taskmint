@@ -79,7 +79,7 @@ Expected: `result.exit_code == 0`, `result.output` contains `Usage: cli [OPTIONS
 
 ## Constraints
 
-- Existing public behaviour must not change except as stated in R1–R7.
+- Existing public behaviour must not change except as stated in R1–R8.
 - All existing tests must keep passing; do not modify existing tests.
 - No new dependencies.
 - Keep the implementation within `src/click/types.py`.
