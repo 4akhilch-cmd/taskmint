@@ -12,7 +12,7 @@ packaging. Generating such tasks is easy to fake. The failure modes we designed 
 | Tests that only accept the reference's design | Tests are written **blind** from the spec, never from the patch. Disagreements are **arbitrated** (blame test / impl / spec). An **audit** pass removes hidden assumptions. A **blind solver** must reach reward 1.0 from `instruction.md` alone. |
 | Weak tests (pass for wrong implementations) | **Diff-scoped AST mutation testing** of the reference patch (9 operators). Surviving mutants are fed back with their source lines to strengthen tests. |
 | Requirements with no test | **Coverage gate**: every rule `Rn` needs at least one F2P test named `test_rN_*`, and the test writer is re-asked until it has one. `fail_to_pass.json` is set to exactly the collected passing tests. |
-| Regressions hidden by the patch | The full click suite (2,328 tests) must stay green. All of it is P2P. **Any P2P failure → reward 0.** |
+| Regressions hidden by the patch | The full click suite (2,410 tests on Linux, as graded) must stay green. All of it is P2P. **Any P2P failure → reward 0.** |
 | Agents gaming the verifier | `test.sh` restores `tests/` and `pyproject.toml` to the base commit, deletes added conftest/ini files, writes a fail-safe `0` first. **Tamper** and **sabotage** probes prove this. |
 | Unrealistic busywork | The ideation prompt has realism rules: opt-in or clear-improvement behaviour changes only, nothing achievable with a one-liner, and an avoid-list of common ideas. The audit critic re-checks realism. |
 

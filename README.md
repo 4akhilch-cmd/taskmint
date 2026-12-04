@@ -7,7 +7,7 @@ solution, hidden fail-to-pass tests and a full pass-to-pass regression suite.
 Target repo: **pallets/click 8.5.1** (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, BSD-3-Clause).
 
 > Each shipped task has been shown to: fail on the base commit, pass with the reference patch, keep all
-> 2,328 existing click tests green, not exist on click's upstream `main`, kill mutants of its own reference
+> 2,410 existing click tests (Linux, as graded) green, not exist on click's upstream `main`, kill mutants of its own reference
 > patch, survive tamper and sabotage probes, and be solvable from `instruction.md` alone by an independent
 > model that never saw the reference.
 
@@ -45,7 +45,7 @@ repo map ─► ideate (N candidates, 6 axes, behaviour-change quota, realism ru
         ─► novelty gate (AST: declared API must not exist in base OR upstream main)
         ─► diverse selection (greedy max-min over axis / mechanism / files / text)
         ─► per task, in parallel worktrees:
-             spec (numbered rules R1..Rn) ─► reference patch (repair loop vs 2,328-test baseline)
+             spec (numbered rules R1..Rn) ─► reference patch (repair loop vs 2,410-test Linux baseline)
              ─► BLIND tests from the spec only (never sees the patch)
              ─► reconcile: arbitrate each disagreement, blaming test, implementation or spec
              ─► diff-scoped AST mutation testing, with survivor-driven test strengthening
