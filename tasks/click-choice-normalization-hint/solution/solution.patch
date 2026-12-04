@@ -52,11 +52,11 @@ index b6e98a9..ecc8b8e 100644
  
      def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
          return {
-@@ -481,14 +510,34 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+@@ -481,14 +510,36 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
          :param value: The invalid value.
  
          .. versionadded:: 8.2
-+        .. versionchanged:: 8.5.1
++        .. versionchanged:: 8.6.0
 +            Added the ``suggest`` parameter to suggest a close match.
          """
 -        choices_str = ", ".join(map(repr, self._normalized_mapping(ctx=ctx).values()))
@@ -71,18 +71,20 @@ index b6e98a9..ecc8b8e 100644
  
 +        if self.suggest:
 +            normed_value = self.normalize_choice(choice=value, ctx=ctx)
-+            normalized_choices = tuple(normalized_mapping.values())
++            candidates = list(dict.fromkeys(normalized_mapping.values()))
 +            distances = [
 +                _levenshtein_edit_distance(normed_value, normalized)
-+                for normalized in normalized_choices
++                for normalized in candidates
 +            ]
 +
 +            if distances:
 +                min_distance = min(distances)
 +
 +                if min_distance <= 2 and distances.count(min_distance) == 1:
-+                    suggested = normalized_choices[distances.index(min_distance)]
-+                    message += f" Did you mean {suggested!r}?"
++                    suggested = candidates[distances.index(min_distance)]
++                    message += " " + _("Did you mean {choice!r}?").format(
++                        choice=suggested
++                    )
 +
 +        return message
 +

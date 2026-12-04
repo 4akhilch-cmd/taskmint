@@ -1,5 +1,5 @@
 diff --git a/src/click/termui.py b/src/click/termui.py
-index 8fe0085..7027891 100644
+index 8fe0085..6df155c 100644
 --- a/src/click/termui.py
 +++ b/src/click/termui.py
 @@ -783,6 +783,7 @@ def secho(
@@ -10,21 +10,20 @@ index 8fe0085..7027891 100644
      **styles: t.Any,
  ) -> None:
      """This function combines :func:`echo` and :func:`style` into one
-@@ -799,6 +800,13 @@ def secho(
+@@ -799,6 +800,12 @@ def secho(
      style. If you want to style bytes that represent text, call
      :meth:`bytes.decode` first.
  
 +    :param max_width: The maximum visible width after truncation, forwarded
 +        to :func:`echo`. Styles are applied before truncation.
 +
-+    .. versionchanged:: 8.5.0
-+        The ``max_width`` parameter is forwarded to :func:`echo` rather
-+        than treated as a style keyword.
++    .. versionchanged:: 8.6.0
++        Added the ``max_width`` parameter.
 +
      .. versionchanged:: 8.0
          A non-string ``message`` is converted to a string. Bytes are
          passed through without style applied.
-@@ -808,7 +816,9 @@ def secho(
+@@ -808,7 +815,9 @@ def secho(
      if message is not None and not isinstance(message, (bytes, bytearray)):
          message = style(message, **styles)
  
@@ -36,7 +35,7 @@ index 8fe0085..7027891 100644
  
  @t.overload
 diff --git a/src/click/utils.py b/src/click/utils.py
-index 617ff5e..dcdaa78 100644
+index 617ff5e..b798a62 100644
 --- a/src/click/utils.py
 +++ b/src/click/utils.py
 @@ -17,6 +17,7 @@ from ._compat import binary_streams
@@ -47,7 +46,7 @@ index 617ff5e..dcdaa78 100644
  from ._compat import text_streams
  from ._compat import WIN
  from .globals import resolve_color_default
-@@ -237,12 +238,86 @@ class _KeepOpenFile:
+@@ -237,12 +238,92 @@ class _KeepOpenFile:
          return iter(self._file)
  
  
@@ -115,13 +114,19 @@ index 617ff5e..dcdaa78 100644
 +
 +    :meta private:
 +    """
-+    if max_width < 3:
-+        return text
++    lines = []
 +
-+    return "\n".join(
-+        _truncate_line(line, max_width) if term_len(line) > max_width else line
-+        for line in text.split("\n")
-+    )
++    for line in text.split("\n"):
++        # A carriage return that ends a line belongs to the line ending.
++        cr = "\r" if line.endswith("\r") else ""
++        body = line[: len(line) - len(cr)]
++
++        if term_len(body) > max_width:
++            body = _truncate_line(body, max_width)
++
++        lines.append(body + cr)
++
++    return "\n".join(lines)
 +
 +
  def echo(
@@ -134,26 +139,36 @@ index 617ff5e..dcdaa78 100644
  ) -> None:
      """Print a message and newline to stdout or a file. This should be
      used instead of :func:`print` because it provides better support
-@@ -266,6 +341,12 @@ def echo(
+@@ -266,6 +347,13 @@ def echo(
      :param color: Force showing or hiding colors and other styles. By
          default Click will remove color if the output does not look like
          an interactive terminal.
 +    :param max_width: The maximum visible width after truncation. If given,
 +        lines longer than this width are truncated and end with ``...``.
 +        ANSI escape sequences do not count. ``None`` disables truncation.
++        Must be at least 3.
 +
-+    .. versionchanged:: 8.5.0
++    .. versionchanged:: 8.6.0
 +        Added the ``max_width`` parameter.
  
      .. versionchanged:: 8.5.0
          Colorama is no longer used for color on Windows.
-@@ -303,6 +384,10 @@ def echo(
+@@ -284,6 +372,9 @@ def echo(
+     .. versionchanged:: 2.0
+         Support colors on Windows if colorama is installed.
+     """
++    if max_width is not None and max_width < 3:
++        raise ValueError("max_width must be at least 3.")
++
+     if file is None:
+         if err:
+             file = _default_text_stderr()
+@@ -303,6 +394,9 @@ def echo(
          case _:
              out = str(message)
  
 +    if max_width is not None and isinstance(out, str):
-+        if max_width >= 3:
-+            out = _truncate_echo_text(out, max_width)
++        out = _truncate_echo_text(out, max_width)
 +
      if nl:
          if isinstance(out, str):

@@ -68,7 +68,7 @@ def test_r3_distance_one_suggestion():
     )
 
 
-def test_r3_distance_two_suggestion():
+def test_r3_distance_one_insertion_suggestion():
     choice = click.Choice(['alpha', 'beta'], suggest=True)
     assert choice.get_invalid_choice_message('alpa', ctx=None) == (
         "'alpa' is not one of 'alpha', 'beta'. Did you mean 'alpha'?"
@@ -119,8 +119,6 @@ def test_r6_case_insensitive_exact_example():
 
 
 def test_r6_case_insensitive_suggestion_uses_normalized_choice():
-    choice = click.Choice(['Foo', 'Bar'], case_sensitive=False, suggest=True)
-    msg = choice.get_invalid_choice_message('FOO', ctx=None)
     choice = click.Choice(['Foo', 'Bar'], case_sensitive=False, suggest=True)
     msg = choice.get_invalid_choice_message('FOOO', ctx=None)
     assert msg == "'FOOO' is not one of 'foo', 'bar'. Did you mean 'foo'?"
@@ -178,8 +176,46 @@ def test_r5_empty_input_no_suggestion():
     assert 'Did you mean' not in msg
 
 
-def test_r3_single_choice_distance_two():
+def test_r3_single_choice_distance_one():
     choice = click.Choice(['hello'], suggest=True)
     assert choice.get_invalid_choice_message('hxllo', ctx=None) == (
         "'hxllo' is not 'hello'. Did you mean 'hello'?"
+    )
+
+
+def test_r3_true_distance_two_suggests():
+    # 'alxa' -> 'alpha': substitute x->p, insert h = 2; 'alxa' -> 'omega' is farther
+    choice = click.Choice(['alpha', 'omega'], suggest=True)
+    assert choice.get_invalid_choice_message('alxa', ctx=None) == (
+        "'alxa' is not one of 'alpha', 'omega'. Did you mean 'alpha'?"
+    )
+
+
+def test_r3_unique_minimum_at_two_with_runner_up_at_three():
+    # 'abcdxy' -> 'abcdef' = 2, 'abcdxy' -> 'abxxxx' = 3
+    choice = click.Choice(['abcdef', 'abxxxx'], suggest=True)
+    assert choice.get_invalid_choice_message('abcdxy', ctx=None) == (
+        "'abcdxy' is not one of 'abcdef', 'abxxxx'. Did you mean 'abcdef'?"
+    )
+
+
+def test_r3_suggestion_rendered_with_repr():
+    choice = click.Choice(["it's", 'xyz'], suggest=True)
+    assert choice.get_invalid_choice_message('its', ctx=None) == (
+        """'its' is not one of "it's", 'xyz'. Did you mean "it's"?"""
+    )
+
+
+def test_r4_duplicate_normalized_choices_count_once():
+    choice = click.Choice(['a', 'A'], case_sensitive=False, suggest=True)
+    msg = choice.get_invalid_choice_message('b', ctx=None)
+    assert msg.endswith(" Did you mean 'a'?")
+
+
+def test_r6_token_normalize_func_applied():
+    cmd = click.Command('cli')
+    ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))
+    choice = click.Choice(['dry-run', 'apply'], suggest=True)
+    assert choice.get_invalid_choice_message('dry_rn', ctx=ctx) == (
+        "'dry_rn' is not one of 'dry-run', 'apply'. Did you mean 'dry-run'?"
     )

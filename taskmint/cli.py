@@ -38,6 +38,10 @@ def main(argv: list[str] | None = None) -> int:
     k.add_argument("--work", default=str(ROOT / "work"))
     k.add_argument("--out", default=str(ROOT / "tasks"))
 
+    rc = sub.add_parser("recheck", help="re-run all gates on edited task packages")
+    rc.add_argument("tasks", nargs="+")
+    rc.add_argument("--work", default=str(ROOT / "work"))
+
     v = sub.add_parser("validate", help="Harbor nop/oracle (+probes) for task packages, in Docker")
     v.add_argument("tasks", nargs="?", default=str(ROOT / "tasks"))
     v.add_argument("--out", default=str(ROOT / "evidence" / "harbor"))
@@ -65,6 +69,10 @@ def main(argv: list[str] | None = None) -> int:
         summary = run(REPOS[a.repo], Path(a.work), Path(a.out), st, workers=a.workers, only=a.only)
         print(json.dumps(summary["funnel"], indent=1))
         return 0 if len(summary["accepted"]) >= a.n else 1
+    if a.cmd == "recheck":
+        from .recheck import recheck
+        rs = [recheck(Path(t), Path(a.work)) for t in a.tasks]
+        return 0 if all(r["ok"] for r in rs) else 1
     if a.cmd == "package":
         from .pipeline import package_run
         from .repo import CLICK

@@ -54,7 +54,31 @@ packaging. Generating such tasks is easy to fake. The failure modes we designed 
 | Independent critique, and generator fixes made in response | `review/` |
 | Diversity + cross-task matrix | `evidence/report.json` |
 
-## 4. Models and tools declared
+## 4. Review → repair loop
+
+Every task also goes to an independent reviewer: a different model, in a separate agent, that has only the
+task folder and `review/BRIEF.md`. The reviewer gives one verdict per task, **ACCEPT / FIX / REJECT**,
+and must back it with concrete evidence: quoted test lines, distances it computed itself, behaviour it
+probed on the base commit.
+
+- **FIX:** the requested edits to `instruction.md`, the reference patch and the tests are applied.
+  `python -m taskmint recheck <task>` then re-runs every gate:
+  - every feature test must fail at base and pass with the patch;
+  - the full regression suite must stay green;
+  - the tests must not pass on upstream `main`;
+  - `fail_to_pass.json` is rewritten.
+
+  CI then repeats the Linux calibration and the Harbor nop/oracle/tamper/sabotage matrix.
+- **REJECT:** the task is withdrawn. It is kept under `rejected/` with its review as evidence.
+
+The edits are currently applied by the engineer, and every edit is re-verified by the automated
+gates. Examples of real defects this loop caught, which no execution-based gate could:
+
+- tests named "distance two" that were all distance one, so an off-by-one threshold passed;
+- an unspecified `max_width < 3`;
+- a reference that silently changed `bytes` argv handling.
+
+## 5. Models and tools declared
 
 | Role | Model / tool |
 |---|---|
@@ -63,18 +87,19 @@ packaging. Generating such tasks is easy to fake. The failure modes we designed 
 | Early runs (seeds s1/s2) | Google Gemini `gemini-3.6-flash`, `gemini-3.5-flash` (API, free tier) |
 | Blind solver (validation only, never sees reference) | Gemini 4 Neon in Google Antigravity |
 | Independent task reviewer (validation only) | Claude Opus 5.5 in Google Antigravity |
+| Review fixes applied + re-verified | engineer with Claude Code; `taskmint recheck` + CI gates |
 | Engineering assistant for building taskmint | Claude Code |
 | Execution / packaging | Python 3.12, pytest 9.0.2, git, Docker, Harbor 0.25.0 |
 
 No model output is trusted without execution: every claim a task makes is checked by running tests.
 
-## 5. Reproducibility
+## 6. Reproducibility
 
 - Base commit pinned. The Dockerfile verifies `git rev-parse HEAD` equals it.
 - Seeded runs. All model calls are cached by a hash of model, prompts, temperature and seed.
 - `pytest==9.0.2`, matching click's `uv.lock`. Image `python:3.12-slim`.
 
-## 6. Limitations
+## 7. Limitations
 
 - One target repository (click). `RepoConfig` is generic, but other repos are untested.
 - LLM-written specs can still carry ambiguity. The audit and blind solve reduce it but cannot prove its absence.

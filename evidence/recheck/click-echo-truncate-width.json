@@ -1,0 +1,11 @@
+{
+ "task": "click-echo-truncate-width",
+ "checked_at": "2026-12-05 00:42:49",
+ "feature_tests": 42,
+ "f2p": 42,
+ "not_f2p": [],
+ "regressions": [],
+ "upstream_passing": 0,
+ "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+ "ok": true
+}

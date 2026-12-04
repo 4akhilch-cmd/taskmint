@@ -69,39 +69,11 @@ def test_r2_echo_truncates_width_four():
     assert buf.getvalue() == "a...\n"
 
 
-def test_r2_echo_truncates_width_five():
-    # keep = 5 - 3 = 2 visible chars retained, then "...".
-    buf = io.StringIO()
-    click.echo("abcdefghijklmnopqrst", file=buf, max_width=5)
-    assert buf.getvalue() == "ab...\n"
-
-
-def test_r2_echo_truncates_width_six():
-    # keep = 6 - 3 = 3 visible chars retained, then "...".
-    buf = io.StringIO()
-    click.echo("abcdefghijklmnopqrst", file=buf, max_width=6)
-    assert buf.getvalue() == "abc...\n"
-
-
 def test_r2_echo_truncates_width_seven():
     # keep = 7 - 3 = 4 visible chars retained, then "...".
     buf = io.StringIO()
     click.echo("abcdefghijklmnopqrst", file=buf, max_width=7)
     assert buf.getvalue() == "abcd...\n"
-
-
-def test_r2_echo_truncates_width_eight():
-    # keep = 8 - 3 = 5 visible chars retained, then "...".
-    buf = io.StringIO()
-    click.echo("abcdefghijklmnopqrst", file=buf, max_width=8)
-    assert buf.getvalue() == "abcde...\n"
-
-
-def test_r2_echo_truncates_width_nine():
-    # keep = 9 - 3 = 6 visible chars retained, then "...".
-    buf = io.StringIO()
-    click.echo("abcdefghijklmnopqrst", file=buf, max_width=9)
-    assert buf.getvalue() == "abcdef...\n"
 
 
 # ---------------------------------------------------------------------------
@@ -131,7 +103,7 @@ def test_r3_echo_ansi_does_not_count_toward_width():
     assert buf.getvalue() == "\033[32mabcdefghij\033[0m\n"
 
 
-def test_r3_echo_ansi_truncation_keeps_marker_after_reset():
+def test_r3_echo_ansi_truncation_keeps_marker_before_reset():
     # Marker must appear after the retained text and before the reset code.
     buf = io.StringIO()
     click.echo(
@@ -298,3 +270,44 @@ def test_r1_cli_echo_none_unchanged(runner):
     result = runner.invoke(cli, [])
     assert result.exit_code == 0
     assert result.output == "abcdefghijklmnopqrst\n"
+
+
+def test_r3_multi_style_line():
+    s = click.style("abc", fg="red") + click.style("defghijklmnop", fg="blue")
+    buf = io.StringIO()
+    click.echo(s, file=buf, max_width=8, color=True)
+    assert buf.getvalue() == "\x1b[31mabc\x1b[0m\x1b[34mde...\x1b[0m\n"
+
+
+def test_r3_codes_after_cut_preserved_in_order():
+    s = click.style("abc", fg="red") + click.style("defghijklmnop", fg="blue")
+    buf = io.StringIO()
+    click.echo(s, file=buf, max_width=6, color=True)
+    assert buf.getvalue() == "\x1b[31mabc...\x1b[0m\x1b[34m\x1b[0m\n"
+
+
+def test_r3_multi_style_without_color_strips_after_truncation():
+    s = click.style("abc", fg="red") + click.style("defghijklmnop", fg="blue")
+    buf = io.StringIO()
+    click.echo(s, file=buf, max_width=8, color=False)
+    assert buf.getvalue() == "abcde...\n"
+
+
+@pytest.mark.parametrize("width", [2, 1, 0, -5])
+def test_r2_width_below_three_raises(width):
+    buf = io.StringIO()
+    with pytest.raises(ValueError, match="max_width must be at least 3"):
+        click.echo("abcdef", file=buf, max_width=width)
+    assert buf.getvalue() == ""
+
+
+def test_r4_crlf_line_endings_kept():
+    buf = io.StringIO()
+    click.echo("abcdefghijklm\r\nxy", file=buf, max_width=10)
+    assert buf.getvalue() == "abcdefg...\r\nxy\n"
+
+
+def test_r4_cr_does_not_count_toward_width():
+    buf = io.StringIO()
+    click.echo("abcdefghij\r\nx", file=buf, max_width=10)
+    assert buf.getvalue() == "abcdefghij\r\nx\n"

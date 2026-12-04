@@ -1,0 +1,11 @@
+{
+ "task": "click-choice-normalization-hint",
+ "checked_at": "2026-12-05 00:41:15",
+ "feature_tests": 28,
+ "f2p": 28,
+ "not_f2p": [],
+ "regressions": [],
+ "upstream_passing": 0,
+ "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+ "ok": true
+}
