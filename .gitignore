@@ -12,3 +12,5 @@ __pycache__/
 # Harbor job outputs (summaries are kept in evidence/)
 jobs/
 evidence/harbor/**/agent/
+evidence/harbor/
+evidence/validation/

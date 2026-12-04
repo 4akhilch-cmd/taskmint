@@ -1,0 +1,181 @@
+{
+ "total": 93,
+ "killed": 76,
+ "score": 0.8172,
+ "by_operator": {
+  "binop": {
+   "killed": 6,
+   "total": 9
+  },
+  "boolop": {
+   "killed": 3,
+   "total": 4
+  },
+  "cmp": {
+   "killed": 8,
+   "total": 8
+  },
+  "const": {
+   "killed": 16,
+   "total": 19
+  },
+  "drop_not": {
+   "killed": 3,
+   "total": 3
+  },
+  "drop_raise": {
+   "killed": 1,
+   "total": 1
+  },
+  "drop_stmt": {
+   "killed": 26,
+   "total": 36
+  },
+  "negate": {
+   "killed": 10,
+   "total": 10
+  },
+  "return_none": {
+   "killed": 3,
+   "total": 3
+  }
+ },
+ "survivors": [
+  {
+   "file": "src/click/utils.py",
+   "line": 264,
+   "operator": "binop",
+   "description": "Add -> Sub",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/utils.py",
+   "line": 266,
+   "operator": "drop_stmt",
+   "description": "statement -> pass",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/utils.py",
+   "line": 271,
+   "operator": "drop_stmt",
+   "description": "statement -> pass",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/utils.py",
+   "line": 279,
+   "operator": "boolop",
+   "description": "And -> Or",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/utils.py",
+   "line": 281,
+   "operator": "drop_stmt",
+   "description": "statement -> pass",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/utils.py",
+   "line": 282,
+   "operator": "drop_stmt",
+   "description": "statement -> pass",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/utils.py",
+   "line": 283,
+   "operator": "binop",
+   "description": "Add -> Sub",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/utils.py",
+   "line": 284,
+   "operator": "drop_stmt",
+   "description": "statement -> pass",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/utils.py",
+   "line": 285,
+   "operator": "drop_stmt",
+   "description": "statement -> pass",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/utils.py",
+   "line": 286,
+   "operator": "drop_stmt",
+   "description": "statement -> pass",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/utils.py",
+   "line": 286,
+   "operator": "const",
+   "description": "'...' -> 'XX'",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/utils.py",
+   "line": 287,
+   "operator": "drop_stmt",
+   "description": "statement -> pass",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/utils.py",
+   "line": 287,
+   "operator": "const",
+   "description": "True -> False",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/utils.py",
+   "line": 289,
+   "operator": "binop",
+   "description": "Sub -> Add",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/utils.py",
+   "line": 290,
+   "operator": "drop_stmt",
+   "description": "statement -> pass",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/utils.py",
+   "line": 295,
+   "operator": "drop_stmt",
+   "description": "statement -> pass",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/utils.py",
+   "line": 295,
+   "operator": "const",
+   "description": "'...' -> 'XX'",
+   "killed": false,
+   "detail": "SURVIVED"
+  }
+ ]
+}

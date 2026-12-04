@@ -1,0 +1,109 @@
+{
+ "total": 25,
+ "killed": 15,
+ "score": 0.6,
+ "by_operator": {
+  "cmp": {
+   "killed": 1,
+   "total": 3
+  },
+  "const": {
+   "killed": 1,
+   "total": 3
+  },
+  "drop_stmt": {
+   "killed": 8,
+   "total": 11
+  },
+  "negate": {
+   "killed": 4,
+   "total": 7
+  },
+  "return_none": {
+   "killed": 1,
+   "total": 1
+  }
+ },
+ "survivors": [
+  {
+   "file": "src/click/testing.py",
+   "line": 391,
+   "operator": "const",
+   "description": "False -> True",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/testing.py",
+   "line": 394,
+   "operator": "negate",
+   "description": "negate condition",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/testing.py",
+   "line": 412,
+   "operator": "const",
+   "description": "False -> True",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/testing.py",
+   "line": 583,
+   "operator": "drop_stmt",
+   "description": "statement -> pass",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/testing.py",
+   "line": 584,
+   "operator": "negate",
+   "description": "negate condition",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/testing.py",
+   "line": 584,
+   "operator": "cmp",
+   "description": "Is -> IsNot",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/testing.py",
+   "line": 590,
+   "operator": "drop_stmt",
+   "description": "statement -> pass",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/testing.py",
+   "line": 598,
+   "operator": "negate",
+   "description": "negate condition",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/testing.py",
+   "line": 598,
+   "operator": "cmp",
+   "description": "Is -> IsNot",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/testing.py",
+   "line": 604,
+   "operator": "drop_stmt",
+   "description": "statement -> pass",
+   "killed": false,
+   "detail": "SURVIVED"
+  }
+ ]
+}

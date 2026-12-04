@@ -1,0 +1,28 @@
+{
+ "total": 25,
+ "killed": 25,
+ "score": 1.0,
+ "by_operator": {
+  "cmp": {
+   "killed": 4,
+   "total": 4
+  },
+  "const": {
+   "killed": 8,
+   "total": 8
+  },
+  "drop_stmt": {
+   "killed": 8,
+   "total": 8
+  },
+  "negate": {
+   "killed": 4,
+   "total": 4
+  },
+  "return_none": {
+   "killed": 1,
+   "total": 1
+  }
+ },
+ "survivors": []
+}

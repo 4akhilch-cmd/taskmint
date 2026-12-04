@@ -1,0 +1,85 @@
+{
+ "total": 49,
+ "killed": 43,
+ "score": 0.8776,
+ "by_operator": {
+  "binop": {
+   "killed": 7,
+   "total": 7
+  },
+  "boolop": {
+   "killed": 1,
+   "total": 1
+  },
+  "cmp": {
+   "killed": 3,
+   "total": 4
+  },
+  "const": {
+   "killed": 13,
+   "total": 16
+  },
+  "drop_stmt": {
+   "killed": 14,
+   "total": 15
+  },
+  "negate": {
+   "killed": 3,
+   "total": 4
+  },
+  "return_none": {
+   "killed": 2,
+   "total": 2
+  }
+ },
+ "survivors": [
+  {
+   "file": "src/click/types.py",
+   "line": 343,
+   "operator": "const",
+   "description": "'Compute the Levensht' -> 'XX'",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 344,
+   "operator": "negate",
+   "description": "negate condition",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 344,
+   "operator": "cmp",
+   "description": "Lt -> GtE",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 345,
+   "operator": "drop_stmt",
+   "description": "statement -> pass",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 347,
+   "operator": "const",
+   "description": "1 -> 2",
+   "killed": false,
+   "detail": "SURVIVED"
+  },
+  {
+   "file": "src/click/types.py",
+   "line": 403,
+   "operator": "const",
+   "description": "True -> False",
+   "killed": false,
+   "detail": "SURVIVED"
+  }
+ ]
+}

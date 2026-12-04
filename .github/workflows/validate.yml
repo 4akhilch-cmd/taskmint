@@ -32,13 +32,15 @@ jobs:
           python-version: "3.12"
       - run: pip install "harbor==0.25.0" "pytest==9.0.2"
       - name: Harbor validation matrix
-        run: python -m taskmint validate "tasks/${{ matrix.task }}" --out evidence/harbor
+        run: |
+          rm -rf evidence/validation evidence/validation_matrix.json
+          python -m taskmint validate "tasks/${{ matrix.task }}" --out evidence/harbor
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: validation-${{ matrix.task }}
           path: |
-            evidence/validation/
+            evidence/validation/${{ matrix.task }}.json
             evidence/harbor/${{ matrix.task }}/**/*.txt
             evidence/harbor/${{ matrix.task }}/**/*.json
             evidence/harbor/${{ matrix.task }}/**/*.log
@@ -50,6 +52,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: rm -rf evidence/validation evidence/validation_matrix.json
       - uses: actions/download-artifact@v4
         with:
           pattern: validation-*
