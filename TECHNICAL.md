@@ -104,3 +104,12 @@ No model output is trusted without execution: every claim a task makes is checke
 - One target repository (click). `RepoConfig` is generic, but other repos are untested.
 - LLM-written specs can still carry ambiguity. The audit and blind solve reduce it but cannot prove its absence.
 - F2P/P2P are calibrated on Linux in Docker. Host (Windows) calibration is used only during generation.
+- `click-cli-runner-env-reset` has the lowest mutation score (0.60). The surviving mutants are equivalent, or sit
+  in pre-existing code that the patch only re-indented (see `evidence/mutation/`). It is also the least
+  user-facing task.
+- Three of the five tasks touch `termui`/`testing` code paths. They exercise different functions and behaviours
+  (cross-task symbol overlap is 0.0), but a larger run would spread across more modules.
+- Mutation testing runs the task's feature (F2P) tests only. Mutants caught solely by regression tests are not
+  counted, so the reported scores are a lower bound.
+- Blind solves come from one independent model per task. One solver is evidence of solvability, not a
+  difficulty estimate.
