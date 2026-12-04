@@ -5,11 +5,11 @@ CLI test suites need to execute commands in a clean environment without inheriti
 ## Requirements
 
 1. **R1**: `CliRunner.invoke` and `CliRunner.make_env` must accept an optional `env_reset: bool = False` keyword argument.
-2. **R2**: `env_reset` must default to `False`. When `env_reset=False`, standard environment variable inheritance behavior is maintained.
-3. **R3**: When `env_reset=True`, `CliRunner.make_env` constructs the environment starting from an empty state and does not copy host `os.environ` variables, except that it preserves the host `PYTHONDONTWRITEBYTECODE` value if present (see R5).
+2. **R2**: `env_reset` must default to `False`. When `env_reset=False`, behaviour is unchanged: `make_env` returns a mapping containing only `self.env` and `overrides` (it does not copy host `os.environ`), and `invoke` still lets the command see host variables unless they are overridden or unset.
+3. **R3**: When `env_reset=True`, `CliRunner.make_env` constructs the environment starting from an empty state and does not copy host `os.environ` variables.
 4. **R4**: When `env_reset=True`, base runner environment variables defined in `self.env` and user-provided overrides passed via `env` to `invoke` or `make_env` are still applied to the target environment dictionary.
-5. **R5**: When `env_reset=True`, `PYTHONDONTWRITEBYTECODE` is copied from the current host `os.environ` (if present) before applying `self.env` and user overrides. This copied value can be overridden by `self.env` or user-provided `env`/`overrides` like any other key.
-6. **R6**: When `CliRunner.invoke(..., env_reset=True)` executes, host environment variables not explicitly set in `self.env`, `env`, or default testing environment variables are unavailable to the invoked command, and host `os.environ` is restored after `invoke` completes.
+5. **R5**: While `CliRunner.invoke(..., env_reset=True)` executes the command, the process environment (`os.environ`) contains exactly the variables from `self.env` and `env` (keys whose value is `None` are absent); host variables not listed there are unavailable to the command.
+6. **R6**: After `invoke(..., env_reset=True)` returns, `os.environ` is restored to exactly its state before the call (same keys and values), including when the command raises an exception, calls `sys.exit`/raises `SystemExit`, or modifies `os.environ` itself.
 
 ## Public interface
 
@@ -48,8 +48,3 @@ res_isolated = runner.invoke(cli, env={"CUSTOM_VAR": "value"}, env_reset=True)
 - All existing Click tests must pass without modification.
 - Do not modify existing test files.
 - No new external dependencies may be added.
-
-## Clarifications
-- When `env_reset=False` (the default), `make_env` returns a mapping containing only `self.env` and `overrides`; it does not copy host `os.environ` into the returned mapping. Host environment inheritance still happens later during `invoke`, so commands see host variables unless they are overridden or unset.
-- The test environment has `PYTHONDONTWRITEBYTECODE=1` already present in `os.environ`. Therefore `make_env(env_reset=True)` and `invoke(..., env_reset=True)` are expected to retain that value unless it is overridden.
-- When `env_reset=True`, `invoke` clears the process `os.environ` before applying the constructed environment and restores the original `os.environ` after the command completes, including when the command raises an exception or calls `SystemExit`.

@@ -12,9 +12,10 @@
  "tests/test_feature_cli_runner_env_reset.py::test_r4_make_env_reset_true_override_precedence_over_runner_env",
  "tests/test_feature_cli_runner_env_reset.py::test_r4_make_env_reset_true_preserves_overrides",
  "tests/test_feature_cli_runner_env_reset.py::test_r4_make_env_reset_true_preserves_runner_env",
- "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_allows_overriding_default_testing_env",
- "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_host_env_unavailable_during_execution",
+ "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_host_env_unavailable_during_execution",
+ "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_none_value_absent",
  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_after_completion",
  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_command_exception",
+ "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_system_exit",
  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ"
 ]

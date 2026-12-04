@@ -75,8 +75,6 @@ def test_r2_invoke_default_false_inherits_host_env(monkeypatch):
     assert res_explicit.output == "inherited_val\n"
 
 
-
-
 def test_r3_make_env_reset_true_excludes_host_env(monkeypatch):
     monkeypatch.setenv("HOST_VAR_R3", "secret")
     runner = CliRunner()
@@ -169,43 +167,7 @@ def test_r4_invoke_reset_true_env_param_overrides_runner_env(monkeypatch):
     assert res.output == "VAR_A=custom_a\nVAR_B=base_b\nHOST=unset\n"
 
 
-def test_r5_make_env_reset_true_preserves_default_testing_env(monkeypatch):
-    monkeypatch.setenv("HOST_VAR_R5", "host_val")
-    runner = CliRunner()
-
-    env = runner.make_env(env_reset=True)
-    assert env.get("PYTHONDONTWRITEBYTECODE") == "1"
-    assert "HOST_VAR_R5" not in env
-
-
-def test_r5_invoke_reset_true_preserves_default_testing_env(monkeypatch):
-    monkeypatch.setenv("HOST_VAR_R5B", "host_val")
-
-    @click.command()
-    def cli():
-        click.echo(f"PYTHONDONTWRITEBYTECODE={os.environ.get('PYTHONDONTWRITEBYTECODE', 'unset')}")
-        click.echo(f"HOST_VAR={os.environ.get('HOST_VAR_R5B', 'unset')}")
-
-    runner = CliRunner()
-    result = runner.invoke(cli, env_reset=True)
-    assert result.exit_code == 0
-    assert result.output == "PYTHONDONTWRITEBYTECODE=1\nHOST_VAR=unset\n"
-
-
-def test_r5_invoke_reset_true_allows_overriding_default_testing_env(monkeypatch):
-    monkeypatch.setenv("PYTHONDONTWRITEBYTECODE", "host_value")
-
-    @click.command()
-    def cli():
-        click.echo(f"PYTHONDONTWRITEBYTECODE={os.environ.get('PYTHONDONTWRITEBYTECODE')}")
-
-    runner = CliRunner()
-    res = runner.invoke(cli, env={"PYTHONDONTWRITEBYTECODE": "0"}, env_reset=True)
-    assert res.exit_code == 0
-    assert res.output == "PYTHONDONTWRITEBYTECODE=0\n"
-
-
-def test_r6_invoke_reset_true_host_env_unavailable_during_execution(monkeypatch):
+def test_r5_invoke_reset_true_host_env_unavailable_during_execution(monkeypatch):
     monkeypatch.setenv("SECRET_API_KEY", "super_secret_123")
 
     @click.command()
@@ -268,3 +230,30 @@ def test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ(mo
     assert "NEWLY_ADDED" not in os.environ
 
 
+
+
+def test_r6_invoke_reset_true_restores_host_environ_on_system_exit(monkeypatch):
+    import sys
+    monkeypatch.setenv("HOST_VAR", "secret")
+    before = dict(os.environ)
+
+    @click.command()
+    def cli():
+        os.environ["LEAK"] = "x"
+        sys.exit(3)
+
+    res = CliRunner().invoke(cli, env={"CUSTOM_VAR": "v"}, env_reset=True)
+    assert res.exit_code == 3
+    assert dict(os.environ) == before
+
+
+def test_r5_invoke_reset_true_none_value_absent(monkeypatch):
+    monkeypatch.setenv("HOST_VAR", "secret")
+
+    @click.command()
+    def cli():
+        click.echo(",".join(sorted(k for k in os.environ if k in ("A", "B", "HOST_VAR"))))
+
+    res = CliRunner(env={"A": "1", "B": "2"}).invoke(cli, env={"B": None}, env_reset=True)
+    assert res.exit_code == 0
+    assert res.output == "A\n"

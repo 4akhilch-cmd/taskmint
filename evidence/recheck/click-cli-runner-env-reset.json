@@ -1,0 +1,11 @@
+{
+ "task": "click-cli-runner-env-reset",
+ "checked_at": "2026-12-05 01:05:37",
+ "feature_tests": 19,
+ "f2p": 19,
+ "not_f2p": [],
+ "regressions": [],
+ "upstream_passing": 0,
+ "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+ "ok": true
+}
