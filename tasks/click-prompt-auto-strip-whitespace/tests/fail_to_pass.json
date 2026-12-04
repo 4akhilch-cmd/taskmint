@@ -11,8 +11,10 @@
  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_auto_strip_false_whitespace_only_keeps_spaces",
  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_whitespace_only_returns_default",
  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_whitespace_only_without_default_reprompts",
+ "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_explicit_none_behaves_like_omitted",
  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_explicit_auto_strip_false",
  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_explicit_auto_strip_true",
+ "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_omitted_preserves_but_explicit_true_strips",
  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_auto_strip_false_matches",
  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_auto_strip_true_matches",
  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_mismatch_when_auto_strip_false"

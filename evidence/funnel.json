@@ -1,0 +1,451 @@
+{
+ "funnel": {
+  "candidates": 46,
+  "novel": 37,
+  "attempted": 12,
+  "passed_gates": 6,
+  "accepted": 5,
+  "shipped": 5
+ },
+ "runs": [
+  {
+   "seed": "s1",
+   "funnel": {
+    "candidates": 12,
+    "novel": 3,
+    "attempted": 3,
+    "accepted": 2
+   },
+   "rejected": [
+    {
+     "slug": "context-get-all-parameter-sources",
+     "reason": "reference implementation never passed the regression suite",
+     "infra": false
+    }
+   ]
+  },
+  {
+   "seed": "s2",
+   "funnel": {
+    "candidates": 20,
+    "attempted": 3,
+    "accepted": 0
+   },
+   "rejected": [
+    {
+     "slug": "click-exception-custom-exit-code",
+     "reason": "reference implementation never passed the regression suite",
+     "infra": false
+    },
+    {
+     "slug": "context-parent-default-map-inheritance",
+     "reason": "reference implementation never passed the regression suite",
+     "infra": false
+    },
+    {
+     "slug": "help-option-deprecated-suffix-standardiz",
+     "reason": "infrastructure: model API unavailable (quota/connection), not a quality rejection",
+     "infra": true
+    }
+   ]
+  },
+  {
+   "seed": "s3",
+   "funnel": {
+    "candidates": 14,
+    "attempted": 7,
+    "accepted": 4
+   },
+   "rejected": [
+    {
+     "slug": "echo-envvar-name-in-missing-param",
+     "reason": "tests and implementation could not be reconciled (or <6 F2P tests)",
+     "infra": false
+    },
+    {
+     "slug": "option-count-of-sources",
+     "reason": "tests and implementation could not be reconciled (or <6 F2P tests)",
+     "infra": false
+    },
+    {
+     "slug": "shorten-usage-overflow",
+     "reason": "reference implementation never passed the regression suite",
+     "infra": false
+    }
+   ]
+  }
+ ],
+ "novelty": [
+  {
+   "slug": "int-range-step-validation",
+   "novel": false,
+   "reason": "no concrete new identifiers declared",
+   "axis": "param-types",
+   "kind": "additive"
+  },
+  {
+   "slug": "path-extension-validation",
+   "novel": false,
+   "reason": "identifier 'extensions' already present in base commit",
+   "axis": "param-types",
+   "kind": "additive"
+  },
+  {
+   "slug": "group-case-insensitive-matching",
+   "novel": false,
+   "reason": "identifier 'case_sensitive' already present in base commit",
+   "axis": "command-dispatch",
+   "kind": "additive"
+  },
+  {
+   "slug": "custom-deprecation-messages",
+   "novel": false,
+   "reason": "no concrete new identifiers declared",
+   "axis": "command-dispatch",
+   "kind": "additive"
+  },
+  {
+   "slug": "option-show-envvar-help",
+   "novel": false,
+   "reason": "identifier 'show_envvar' already present in base commit",
+   "axis": "help-output",
+   "kind": "additive"
+  },
+  {
+   "slug": "help-formatter-configurable-col-spacing",
+   "novel": false,
+   "reason": "identifier 'col_spacing' already present in base commit",
+   "axis": "help-output",
+   "kind": "additive"
+  },
+  {
+   "slug": "parameter-source-prompt-tracking",
+   "novel": false,
+   "reason": "identifier 'PROMPT' already present in base commit",
+   "axis": "context-state",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "context-get-all-parameter-sources",
+   "novel": true,
+   "reason": "identifiers new in base and upstream: get_all_parameter_sources",
+   "axis": "context-state",
+   "kind": "additive"
+  },
+  {
+   "slug": "cli-runner-env-reset",
+   "novel": true,
+   "reason": "identifiers new in base and upstream: env_reset",
+   "axis": "termui-testing",
+   "kind": "additive"
+  },
+  {
+   "slug": "prompt-auto-strip-whitespace",
+   "novel": true,
+   "reason": "identifiers new in base and upstream: auto_strip",
+   "axis": "termui-testing",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "usage-error-custom-exit-code",
+   "novel": false,
+   "reason": "no concrete new identifiers declared",
+   "axis": "errors-exit",
+   "kind": "additive"
+  },
+  {
+   "slug": "missing-parameter-choice-hint",
+   "novel": false,
+   "reason": "no concrete new identifiers declared",
+   "axis": "errors-exit",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "path-allowed-extensions",
+   "novel": true,
+   "reason": "new in base and upstream: Path.__init__(extensions)",
+   "axis": "param-types",
+   "kind": "additive"
+  },
+  {
+   "slug": "choice-case-normalization",
+   "novel": true,
+   "reason": "new in base and upstream: Choice.__init__(normalize_to_canonical)",
+   "axis": "param-types",
+   "kind": "additive"
+  },
+  {
+   "slug": "int-range-step",
+   "novel": true,
+   "reason": "new in base and upstream: IntRange.__init__(step)",
+   "axis": "param-types",
+   "kind": "additive"
+  },
+  {
+   "slug": "file-max-bytes",
+   "novel": true,
+   "reason": "new in base and upstream: File.__init__(max_bytes)",
+   "axis": "param-types",
+   "kind": "additive"
+  },
+  {
+   "slug": "group-case-insensitive-subcommands",
+   "novel": true,
+   "reason": "new in base and upstream: Group.__init__(case_sensitive)",
+   "axis": "command-dispatch",
+   "kind": "additive"
+  },
+  {
+   "slug": "group-fallback-command",
+   "novel": true,
+   "reason": "new in base and upstream: Group.__init__(fallback_command)",
+   "axis": "command-dispatch",
+   "kind": "additive"
+  },
+  {
+   "slug": "command-max-args",
+   "novel": true,
+   "reason": "new in base and upstream: Command.__init__(max_args)",
+   "axis": "command-dispatch",
+   "kind": "additive"
+  },
+  {
+   "slug": "help-option-deprecated-suffix-standardiz",
+   "novel": true,
+   "reason": "no structural API change declared (behaviour-only); left to the behavioural upstream gate",
+   "axis": "help-output",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "command-epilog-prefix",
+   "novel": true,
+   "reason": "new in base and upstream: Command.__init__(epilog_prefix)",
+   "axis": "help-output",
+   "kind": "additive"
+  },
+  {
+   "slug": "formatter-max-option-width",
+   "novel": true,
+   "reason": "new in base and upstream: Context.__init__(max_option_width), HelpFormatter.__init__(max_option_width)",
+   "axis": "help-output",
+   "kind": "additive"
+  },
+  {
+   "slug": "context-parameter-sources-dict",
+   "novel": true,
+   "reason": "new in base and upstream: Context.get_parameter_sources",
+   "axis": "context-state",
+   "kind": "additive"
+  },
+  {
+   "slug": "context-parent-default-map-inheritance",
+   "novel": true,
+   "reason": "no structural API change declared (behaviour-only); left to the behavioural upstream gate",
+   "axis": "context-state",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "option-envvar-required",
+   "novel": true,
+   "reason": "new in base and upstream: Option.__init__(envvar_only)",
+   "axis": "context-state",
+   "kind": "additive"
+  },
+  {
+   "slug": "clirunner-isolated-filesystem-prefix",
+   "novel": true,
+   "reason": "new in base and upstream: CliRunner.isolated_filesystem(prefix)",
+   "axis": "termui-testing",
+   "kind": "additive"
+  },
+  {
+   "slug": "prompt-value-transform-callback",
+   "novel": true,
+   "reason": "new in base and upstream: prompt(value_transform)",
+   "axis": "termui-testing",
+   "kind": "additive"
+  },
+  {
+   "slug": "progressbar-summary-func",
+   "novel": true,
+   "reason": "new in base and upstream: ProgressBar.__init__(finish_message_func), progressbar(finish_message_func)",
+   "axis": "termui-testing",
+   "kind": "additive"
+  },
+  {
+   "slug": "style-strikethrough-dim-reset-control",
+   "novel": true,
+   "reason": "new in base and upstream: secho(auto_reset), style(auto_reset)",
+   "axis": "termui-testing",
+   "kind": "additive"
+  },
+  {
+   "slug": "click-exception-custom-exit-code",
+   "novel": true,
+   "reason": "no structural API change declared (behaviour-only); left to the behavioural upstream gate",
+   "axis": "errors-exit",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "no-such-option-suggestions-limit",
+   "novel": true,
+   "reason": "new in base and upstream: Context.__init__(max_suggestions), NoSuchOption.__init__(max_suggestions)",
+   "axis": "errors-exit",
+   "kind": "additive"
+  },
+  {
+   "slug": "usage-error-hint-prefix",
+   "novel": true,
+   "reason": "new in base and upstream: Context.__init__(help_hint_prefix)",
+   "axis": "errors-exit",
+   "kind": "additive"
+  },
+  {
+   "slug": "echo-envvar-name-in-missing-param",
+   "novel": true,
+   "reason": "new in base and upstream: Context.__init__(show_envvar_hint)",
+   "axis": "errors-exit",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "choice-normalization-hint",
+   "novel": true,
+   "reason": "new in base and upstream: Choice.__init__(suggest)",
+   "axis": "param-types",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "path-extension-metavar",
+   "novel": true,
+   "reason": "new in base and upstream: Path.__init__(extensions)",
+   "axis": "help-output",
+   "kind": "additive"
+  },
+  {
+   "slug": "group-max-depth-guard",
+   "novel": true,
+   "reason": "new in base and upstream: Context.__init__(max_depth), Group.__init__(max_depth)",
+   "axis": "command-dispatch",
+   "kind": "additive"
+  },
+  {
+   "slug": "option-count-of-sources",
+   "novel": true,
+   "reason": "new in base and upstream: Context.get_parameter_sources",
+   "axis": "context-state",
+   "kind": "additive"
+  },
+  {
+   "slug": "runner-capture-raw-args",
+   "novel": true,
+   "reason": "new in base and upstream: CliRunner.invoke(record_args), Result.__init__(args)",
+   "axis": "termui-testing",
+   "kind": "additive"
+  },
+  {
+   "slug": "echo-truncate-width",
+   "novel": true,
+   "reason": "new in base and upstream: echo(max_width), secho(max_width)",
+   "axis": "termui-testing",
+   "kind": "additive"
+  },
+  {
+   "slug": "help-show-choices-for-flag",
+   "novel": true,
+   "reason": "new in base and upstream: Context.__init__(show_flag_literals)",
+   "axis": "help-output",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "usage-error-suggestion-command",
+   "novel": true,
+   "reason": "new in base and upstream: Group.__init__(suggest_commands)",
+   "axis": "command-dispatch",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "file-lazy-buffering-hint",
+   "novel": true,
+   "reason": "new in base and upstream: File.__init__(verbose_errors)",
+   "axis": "param-types",
+   "kind": "additive"
+  },
+  {
+   "slug": "progressbar-total-format",
+   "novel": true,
+   "reason": "new in base and upstream: ProgressBar.__init__(pos_format), progressbar(pos_format)",
+   "axis": "termui-testing",
+   "kind": "additive"
+  },
+  {
+   "slug": "confirm-default-hint-words",
+   "novel": true,
+   "reason": "new in base and upstream: confirm(show_choices)",
+   "axis": "termui-testing",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "shorten-usage-overflow",
+   "novel": true,
+   "reason": "new in base and upstream: Command.__init__(usage_max_width), HelpFormatter.write_usage(max_width)",
+   "axis": "help-output",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "context-resilient-envvar-fallback",
+   "novel": true,
+   "reason": "new in base and upstream: Context.__init__(strict_envvar_source)",
+   "axis": "context-state",
+   "kind": "behaviour_change"
+  }
+ ],
+ "rejected": [
+  {
+   "slug": "context-get-all-parameter-sources",
+   "reason": "reference implementation never passed the regression suite",
+   "infra": false
+  },
+  {
+   "slug": "click-exception-custom-exit-code",
+   "reason": "reference implementation never passed the regression suite",
+   "infra": false
+  },
+  {
+   "slug": "context-parent-default-map-inheritance",
+   "reason": "reference implementation never passed the regression suite",
+   "infra": false
+  },
+  {
+   "slug": "help-option-deprecated-suffix-standardiz",
+   "reason": "infrastructure: model API unavailable (quota/connection), not a quality rejection",
+   "infra": true
+  },
+  {
+   "slug": "echo-envvar-name-in-missing-param",
+   "reason": "tests and implementation could not be reconciled (or <6 F2P tests)",
+   "infra": false
+  },
+  {
+   "slug": "option-count-of-sources",
+   "reason": "tests and implementation could not be reconciled (or <6 F2P tests)",
+   "infra": false
+  },
+  {
+   "slug": "shorten-usage-overflow",
+   "reason": "reference implementation never passed the regression suite",
+   "infra": false
+  }
+ ],
+ "usage": {
+  "calls": 69,
+  "prompt_tokens": 312445,
+  "output_tokens": 659349,
+  "seconds": 5866.6,
+  "by_model": {
+   "gemini:gemini-3.6-flash": 18,
+   "deepseek:deepseek-v4-pro": 30,
+   "deepseek:deepseek-flash": 17,
+   "gemini:gemini-3.5-flash": 4
+  }
+ }
+}

@@ -106,7 +106,7 @@ async function icon(Comp, color, size = 256) {
   s.addText("Our USP: every claim a task makes is executed", { placeholder: "title" });
   const rows = [
     ["Is it new?", "Prompted \"don't repeat\"", "AST gate vs base AND upstream main, plus the hidden tests run on upstream main"],
-    ["Fair to other designs?", "Tests written from the patch", "Tests written blind from the spec; disagreements arbitrated; an independent model solves it from instruction.md alone"],
+    ["Fair to other designs?", "Tests written from the patch", "Tests written blind from the spec; disagreements arbitrated; an independent model attempts it from instruction.md alone"],
     ["Are the tests strong?", "Test count", "Diff-scoped AST mutation testing with survivor-driven strengthening"],
     ["Can it be gamed?", "Trusted", "Verifier restores tests/config; tamper and sabotage probes must score 0"],
     ["Does it hold in Linux?", "Assumed", "F2P/P2P re-calibrated inside the task image on GitHub Actions"],
@@ -124,7 +124,7 @@ async function icon(Comp, color, size = 256) {
   s.addText("Process flow: from repository to validated task", { placeholder: "title" });
   const steps = [
     ["Ideate", "6 axes, realism rules"], ["Novelty gate", "AST vs base + upstream"], ["Spec", "numbered rules R1..Rn"],
-    ["Reference patch", "repair loop vs 2,328 tests"], ["Blind tests", "from the spec only"], ["Reconcile", "blame test / code / spec"],
+    ["Reference patch", "repair loop vs 2,410 tests"], ["Blind tests", "from the spec only"], ["Reconcile", "blame test / code / spec"],
     ["Mutation", "kill mutants of the patch"], ["Upstream gate", "tests must fail on main"], ["Audit + review", "independent critic, recheck"],
     ["Package", "Harbor 0.25 task"], ["Docker CI", "calibrate, nop/oracle, probes"], ["Blind solve", "reward from real grader"],
   ];
@@ -150,7 +150,7 @@ async function icon(Comp, color, size = 256) {
   const lanes = [
     ["Models", ["DeepSeek v4-pro (code, arbitration, audit)", "DeepSeek flash (ideas, tests)", "Gemini (early runs)", "Replay cache: every call reproducible offline"]],
     ["Factory (Python)", ["stages: ideate → spec → implement → tests → reconcile", "mutate: AST mutator on the patch's own lines", "audit / recheck: critic + re-run every gate", "package: Harbor 0.25 task.toml, Dockerfile, grader"]],
-    ["Verification", ["git worktrees per task, 2,328-test baseline", "GitHub Actions: Docker + Harbor per task", "Independent agents: reviewer + blind solver", "report: diversity, cross-task matrix, dashboard"]],
+    ["Verification", ["git worktrees per task, 2,410-test baseline", "GitHub Actions: Docker + Harbor per task", "Independent agents: reviewer + blind solver", "report: diversity, cross-task matrix, dashboard"]],
   ];
   lanes.forEach(([h, items], i) => {
     const x = 0.5 + i * 3.05;

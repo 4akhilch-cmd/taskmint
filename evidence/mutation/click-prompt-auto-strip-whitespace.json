@@ -1,45 +1,57 @@
 {
- "total": 12,
- "killed": 10,
- "score": 0.8333,
- "by_operator": {
-  "cmp": {
-   "killed": 1,
-   "total": 1
+ "feature_tests_only": {
+  "total": 7,
+  "killed": 7,
+  "score": 1.0,
+  "by_operator": {
+   "cmp": {
+    "killed": 1,
+    "total": 1
+   },
+   "drop_not": {
+    "killed": 1,
+    "total": 1
+   },
+   "drop_stmt": {
+    "killed": 3,
+    "total": 3
+   },
+   "negate": {
+    "killed": 2,
+    "total": 2
+   }
   },
-  "const": {
-   "killed": 0,
-   "total": 2
-  },
-  "drop_not": {
-   "killed": 1,
-   "total": 1
-  },
-  "drop_stmt": {
-   "killed": 5,
-   "total": 5
-  },
-  "negate": {
-   "killed": 3,
-   "total": 3
-  }
+  "survivors": []
  },
- "survivors": [
-  {
-   "file": "src/click/termui.py",
-   "line": 153,
-   "operator": "const",
-   "description": "True -> False",
-   "killed": false,
-   "detail": "SURVIVED"
+ "with_module_regression_tests": {
+  "total": 7,
+  "killed": 7,
+  "score": 1.0,
+  "by_operator": {
+   "cmp": {
+    "killed": 1,
+    "total": 1
+   },
+   "drop_not": {
+    "killed": 1,
+    "total": 1
+   },
+   "drop_stmt": {
+    "killed": 3,
+    "total": 3
+   },
+   "negate": {
+    "killed": 2,
+    "total": 2
+   }
   },
-  {
-   "file": "src/click/termui.py",
-   "line": 169,
-   "operator": "const",
-   "description": "True -> False",
-   "killed": false,
-   "detail": "SURVIVED"
-  }
- ]
+  "survivors": [],
+  "extra_tests": [
+   "tests/test_termui.py"
+  ]
+ },
+ "score": 1.0,
+ "score_with_regression": 1.0,
+ "killed": 7,
+ "total": 7
 }

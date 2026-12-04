@@ -84,6 +84,9 @@ def audit_task(task_dir: Path, st: Settings, work: Path, rounds: int = 2) -> dic
             o_base, o_gold = stages.classify(cfg, base, wt_base, wt_gold, t)
         t.f2p = sorted(k for k, s in o_gold.items() if not k.startswith("<") and s == "passed" and o_base.get(k) != "passed")
         missing, counts = coverage(t.instruction, t.f2p)
+        # the critic's semantic "untested requirement" verdict is a gate too, not just the test-name check
+        critic = {int(n) for r in v.get("untested_requirements", []) for n in re.findall(r"\d+", str(r))}
+        missing = sorted(set(missing) | critic)
         record["rounds"][-1].update(f2p=len(t.f2p), coverage=counts, missing=missing)
         print(f"  [{task_dir.name}] audit round {rnd}: edits={applied} adds={len(adds)} drops={len(drops)} "
               f"f2p={len(t.f2p)} missing={missing}", flush=True)
@@ -98,7 +101,7 @@ def audit_task(task_dir: Path, st: Settings, work: Path, rounds: int = 2) -> dic
     missing, counts = coverage(t.instruction, t.f2p)
     full = outcomes(wt_gold, cfg, [cfg.tests_dir])
     regress = sorted(k for k in bpass if full.get(k) != "passed")
-    ok = not missing and len(t.f2p) >= 6 and not regress
+    ok = not missing and not record["rounds"][-1].get("missing") and len(t.f2p) >= 6 and not regress
     record.update(final_f2p=len(t.f2p), coverage=counts, missing=missing, regressions=len(regress), accepted=ok)
     if ok:
         up = upstream_head(cfg, base)

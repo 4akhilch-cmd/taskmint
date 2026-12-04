@@ -167,6 +167,32 @@ def test_r4_auto_strip_false_whitespace_only_keeps_spaces():
     assert "VAL:   :END" in result.output
 
 
+def test_r5_hide_input_omitted_preserves_but_explicit_true_strips():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        a = click.prompt("Secret", hide_input=True)
+        b = click.prompt("Secret2", hide_input=True, auto_strip=True)
+        click.echo(f"A:{a}:B:{b}:END")
+
+    result = runner.invoke(cli, input="  s1  \n  s2  \n")
+    assert result.exit_code == 0, result.output
+    assert "A:  s1  :B:s2:END" in result.output
+
+
+def test_r5_explicit_none_behaves_like_omitted():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        a = click.prompt("Name", auto_strip=None)
+        b = click.prompt("Secret", hide_input=True, auto_strip=None)
+        click.echo(f"A:{a}:B:{b}:END")
+
+    result = runner.invoke(cli, input="  n  \n  s  \n")
+    assert result.exit_code == 0, result.output
+    assert "A:n:B:  s  :END" in result.output
 
 
 def test_r5_hide_input_explicit_auto_strip_true():

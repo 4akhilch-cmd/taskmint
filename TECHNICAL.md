@@ -9,16 +9,16 @@ packaging. Generating such tasks is easy to fake. The failure modes we designed 
 | Failure mode | Defence in taskmint |
 |---|---|
 | Feature already exists (in this release or upstream) | AST **novelty gate** on declared API changes vs base *and* upstream `main`. Behavioural **upstream gate** runs the hidden tests on upstream `main` and rejects if ≥ 50 % pass. |
-| Tests that only accept the reference's design | Tests are written **blind** from the spec, never from the patch. Disagreements are **arbitrated** (blame test / impl / spec). An **audit** pass removes hidden assumptions. A **blind solver** must reach reward 1.0 from `instruction.md` alone. |
+| Tests that only accept the reference's design | Tests are written **blind** from the spec, never from the patch. Disagreements are **arbitrated** (blame test / impl / spec). An **audit** pass removes hidden assumptions. A **blind solver** (a different model that sees only `instruction.md` and the base source) attempts each task; its diff is graded by the real grader and stored in `evidence/blind/`. |
 | Weak tests (pass for wrong implementations) | **Diff-scoped AST mutation testing** of the reference patch (9 operators). Surviving mutants are fed back with their source lines to strengthen tests. |
-| Requirements with no test | **Coverage gate**: every rule `Rn` needs at least one F2P test named `test_rN_*`, and the test writer is re-asked until it has one. `fail_to_pass.json` is set to exactly the collected passing tests. |
+| Requirements with no test | **Coverage gate**: every rule `Rn` needs at least one F2P test named `test_rN_*`, *and* the audit critic must not list it as semantically untested; the test writer is re-asked until both hold. (The critic verdict was advisory at first. That let the prompt task ship with an untested R5, which review caught; it is now a hard gate.) `fail_to_pass.json` is set to exactly the collected passing tests. |
 | Regressions hidden by the patch | The full click suite (2,410 tests on Linux, as graded) must stay green. All of it is P2P. **Any P2P failure → reward 0.** |
 | Agents gaming the verifier | `test.sh` restores `tests/` and `pyproject.toml` to the base commit, deletes added conftest/ini files, writes a fail-safe `0` first. **Tamper** and **sabotage** probes prove this. |
 | Unrealistic busywork | The ideation prompt has realism rules: opt-in or clear-improvement behaviour changes only, nothing achievable with a one-liner, and an avoid-list of common ideas. The audit critic re-checks realism. |
 
 ## 2. Architecture
 
-`taskmint/` (about 2.3 k lines, standard library plus pytest only):
+`taskmint/` (about 2.6 k lines, standard library plus pytest only):
 
 - `repo.py`: pinned clone, thread-safe git worktrees per task, patch apply in binary mode (Windows-safe), test
   outcome collection in a subprocess, repo map (AST outline) used to ground ideation.
@@ -45,14 +45,15 @@ packaging. Generating such tasks is easy to fake. The failure modes we designed 
 
 | Check | Where |
 |---|---|
-| Base fails / reference passes / 0 regressions | `work/runs/<seed>/*.json`, `task.toml` counts |
-| Mutation score per task | `task.toml: mutation_score`, `evidence/` |
-| Upstream novelty (tests vs click `main` 08b803cf) | `evidence/audit/*.json: upstream` |
-| Audit rounds, spec edits, coverage per rule | `evidence/audit/*.json` |
-| Harbor nop = 0, oracle = 1, tamper = 0, sabotage = 0 | `evidence/validation_matrix.json` |
-| Blind solve by an independent model (reward from the real grader) | `evidence/blind_solves.json` |
+| Base fails / reference passes / 0 regressions (after the last edit) | `evidence/recheck/*.json`, `task.toml` counts |
+| Mutation score per task, with surviving mutants | `task.toml: mutation_score`, `evidence/mutation/*.json` |
+| Upstream novelty (hidden tests run against click `main` 08b803cf) | `evidence/recheck/*.json: upstream_passing` |
+| Audit rounds, spec edits, coverage per rule (tasks that went through `taskmint.audit`) | `evidence/audit/*.json` |
+| Harbor nop = 0, oracle = 1, tamper = 0, sabotage = 0 | `evidence/validation_matrix.json`, raw logs in `evidence/harbor-logs/`, GitHub Actions run summary |
+| Blind solve by an independent model (reward from the real grader, solver diff kept) | `evidence/blind_solves.json`, `evidence/blind/<task>/` |
 | Independent critique, and generator fixes made in response | `review/` |
-| Diversity + cross-task matrix | `evidence/report.json` |
+| Diversity + cross-task matrix | `evidence/diversity.json`, `evidence/cross_task_matrix.json` |
+| Generation funnel, novelty verdicts, rejections, token usage | `evidence/funnel.json` |
 
 ## 4. Review → repair loop
 
@@ -104,12 +105,14 @@ No model output is trusted without execution: every claim a task makes is checke
 - One target repository (click). `RepoConfig` is generic, but other repos are untested.
 - LLM-written specs can still carry ambiguity. The audit and blind solve reduce it but cannot prove its absence.
 - F2P/P2P are calibrated on Linux in Docker. Host (Windows) calibration is used only during generation.
-- `click-cli-runner-env-reset` has the lowest mutation score (0.60). The surviving mutants are equivalent, or sit
-  in pre-existing code that the patch only re-indented (see `evidence/mutation/`). It is also the least
-  user-facing task.
+- `click-echo-truncate-width` has the lowest mutation score (0.82). Its survivors are listed in
+  `evidence/mutation/`; most sit in a duplicated truncation branch of the reference patch.
 - Three of the five tasks touch `termui`/`testing` code paths. They exercise different functions and behaviours
   (cross-task symbol overlap is 0.0), but a larger run would spread across more modules.
-- Mutation testing runs the task's feature (F2P) tests only. Mutants caught solely by regression tests are not
-  counted, so the reported scores are a lower bound.
-- Blind solves come from one independent model per task. One solver is evidence of solvability, not a
-  difficulty estimate.
+- `mutation_score` counts mutants killed by the feature tests alone. `mutation_score_with_regression` also
+  runs the changed module's existing test file, which the verifier runs too (any P2P failure scores 0).
+- Blind solves use one independent model, and not every task has one yet (see the dataset card). One solver is
+  evidence of solvability, not a difficulty estimate. A solve made against an earlier revision of a spec is
+  labelled as such and re-graded against the current tests.
+- Replaying the LLM cache reproduces the packages as generated. The shipped tasks also carry the review edits
+  (`review/`), each re-verified by `taskmint recheck`.

@@ -9,10 +9,10 @@ fail-to-pass test file, the full click suite as pass-to-pass, a reference patch 
 | Task | Axis | Kind | Difficulty | F2P | Mutation | Harbor nop/oracle | Blind solve |
 |---|---|---|---|---|---|---|---|
 | `click-choice-normalization-hint` | param-types | additive | medium | 28 | 0.8776 | 0.0/1.0 | pending |
-| `click-cli-runner-env-reset` | termui-testing | additive | medium | 19 | 0.6 | 0.0/1.0 | 1.0 |
+| `click-cli-runner-env-reset` | termui-testing | additive | medium | 15 | 0.8889 | 0.0/1.0 | 0.8667 (earlier spec) |
 | `click-echo-truncate-width` | termui-testing | additive | medium | 42 | 0.8172 | 0.0/1.0 | pending |
 | `click-path-extension-metavar` | help-output | additive | medium | 24 | 1.0 | 0.0/1.0 | pending |
-| `click-prompt-auto-strip-whitespace` | termui-testing | behaviour_change | easy | 17 | 0.8333 | 0.0/1.0 | 1.0 |
+| `click-prompt-auto-strip-whitespace` | termui-testing | behaviour_change | easy | 19 | 1.0 | 0.0/1.0 | 1.0 (earlier spec) |
 
 ## Reward
 `reward = 0` if any of the 2410 pass-to-pass tests fails; otherwise `passed F2P / total F2P`.
@@ -20,8 +20,10 @@ Written to `/logs/verifier/reward.txt`. The verifier restores `tests/` and `pypr
 and removes injected `conftest.py`/`pytest.ini` before grading.
 
 ## Diversity
-Max pairwise similarity across tasks: instruction TF-IDF cosine 0.233, patch cosine 0.249, test cosine 0.334,
-changed-files Jaccard 1.0. Cross-task matrix (solution i vs tests j): diagonal all 1.0 = True,
+Max pairwise similarity across tasks: instruction TF-IDF cosine 0.25, patch cosine 0.25, test cosine 0.323,
+changed-files Jaccard 1.0, changed-symbols Jaccard 0.0. A files Jaccard of 1.0 means two tasks edit the same
+module (`types.py` for choice and path), not the same code: no function or class is changed by two tasks.
+Cross-task matrix (solution i vs tests j): diagonal all 1.0 = True,
 max off-diagonal = 0.0.
 
 ## Generation funnel

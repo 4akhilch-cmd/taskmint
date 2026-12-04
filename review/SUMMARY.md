@@ -28,3 +28,16 @@ Reviewed against `review/BRIEF.md`. Repo: pallets/click 8.5.1 (base `cf19179e`).
 | click-runner-capture-raw-args | Claude Opus 5.5 (Antigravity) | REJECT 3/10 | **Withdrawn.** Moved to `rejected/` with its review. The reference silently changed `bytes` argv handling. |
 | click-path-extension-metavar | engineer review (Antigravity Claude quota exhausted) | FIX | Fixed: self-contradicting usage-line rule and stale "Clarifications" block removed; suffix semantics (`os.path.splitext`), non-existent output files, and `-` with `allow_dash` specified and tested. 21 → 24 F2P. Re-verified. |
 | click-cli-runner-env-reset (round 2) | Linux calibration + earlier Opus review | FIX | Fixed: the made-up `PYTHONDONTWRITEBYTECODE` rule (R5) removed from spec, tests and reference. Linux calibration had already shown those tests depended on the Dockerfile, not the feature. Clarifications turned into numbered rules R5/R6 (exact environment during the call, exact restore incl. `SystemExit`); missing `SystemExit` test added. 19 F2P. Re-verified. |
+
+## Round 3: judge-style critique of the whole repository (fresh Claude reviewer, read-only)
+
+| Finding | Action |
+|---|---|
+| Prompt R5 (`hide_input` turns default stripping off) untested; Public interface `auto_strip: bool = True` contradicted R5 | Fixed: `auto_strip: bool \| None = None` in spec and reference (no sentinel). Two R5 tests added (omitted vs explicit under `hide_input`, explicit `None`). The "add new test cases" constraint, which `test.sh` makes impossible, was removed. 17 → 19 F2P. |
+| Env-reset: `make_env(env_reset=True)` returned the same mapping as the default, so R3 and its tests were vacuous; `isinstance(...) or hasattr(...)` assertion | Fixed: `make_env` is no longer changed. R3 now specifies `isolation(env_reset=True)` (exact environment, exact restore). Vacuous tests removed; exact-environment tests for `isolation` and `invoke` and an `isolation()` default test added. 19 → 15 F2P. |
+| Choice `test_r6_token_normalize_func_applied` passed without normalization (raw distance already 2) | Fixed: the input has raw distance 3 and normalized distance 1. |
+| Audit critic's "untested requirements" was advisory | Now a hard gate in `taskmint/audit.py`. |
+| Blind-solve result for env-reset recorded against an older spec; docs implied every task was blind-solved | The grader now stores each solver diff (`evidence/blind/<task>/`) and flags whether the solver saw the current instruction. Docs report blind solves per task. |
+| Funnel and Harbor logs not checkable from the repo | `evidence/funnel.json` and `evidence/harbor-logs/` are committed. |
+| Agent-installed pytest plugins could load in the verifier | `test.sh` sets `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`. |
+| Mutation score counted only feature tests, although the verifier also runs the regression suite | Both scores are now reported: `mutation_score` (feature tests only) and `mutation_score_with_regression` (plus the changed module's existing tests). |

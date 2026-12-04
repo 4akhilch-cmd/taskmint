@@ -15,6 +15,9 @@ git clean -qfdx -- tests 2>/dev/null || true
 rm -f conftest.py pytest.ini tox.ini setup.cfg 2>/dev/null || true
 find src -name conftest.py -delete 2>/dev/null || true
 
+# Pip-installed pytest plugins could rewrite outcomes: load only our own collector.
+export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
+
 # Install the hidden feature tests.
 cp /tests/feature/*.py tests/
 

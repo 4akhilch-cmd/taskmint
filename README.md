@@ -7,9 +7,11 @@ solution, hidden fail-to-pass tests and a full pass-to-pass regression suite.
 Target repo: **pallets/click 8.5.1** (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, BSD-3-Clause).
 
 > Each shipped task has been shown to: fail on the base commit, pass with the reference patch, keep all
-> 2,410 existing click tests (Linux, as graded) green, not exist on click's upstream `main`, kill mutants of its own reference
-> patch, survive tamper and sabotage probes, and be solvable from `instruction.md` alone by an independent
-> model that never saw the reference.
+> 2,410 existing click tests green (Linux, as graded), not exist on click's upstream `main`, kill most mutants of
+> its own reference patch, and score 0 under Harbor's nop agent and under tamper and sabotage probes. Independent
+> blind solves (a different model, `instruction.md` only) are reported per task in `DATASET_CARD.md`.
+
+**Walkthrough video:** _link added at submission_
 
 ## Quick start
 
@@ -17,7 +19,8 @@ Target repo: **pallets/click 8.5.1** (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`
 python -m venv .venv && .venv/bin/pip install -r requirements.txt   # stdlib + pytest only
 cp .env.example .env            # DEEPSEEK_API_KEY=... and/or GEMINI_API_KEY=...
 
-# 1. generate tasks (replay cache makes reruns free and deterministic: TASKMINT_REPLAY=1)
+# 1. generate tasks (TASKMINT_REPLAY=1 replays the LLM cache: free and deterministic;
+#    it reproduces the packages as generated, before the review edits recorded in review/)
 python -m taskmint generate --n 6 --candidates 14 --seed s3 \
     --ideate-model deepseek:deepseek-flash --gen-model deepseek:deepseek-v4-pro --test-model deepseek:deepseek-flash
 

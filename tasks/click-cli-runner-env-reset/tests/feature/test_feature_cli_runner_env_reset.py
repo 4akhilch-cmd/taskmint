@@ -4,13 +4,52 @@ import click
 from click.testing import CliRunner
 
 
-def test_r1_make_env_accepts_env_reset_kwarg():
+def test_r1_isolation_accepts_env_reset_kwarg(monkeypatch):
+    monkeypatch.setenv("HOST_R1_ISO", "x")
     runner = CliRunner()
-    env_false = runner.make_env(env_reset=False)
-    assert isinstance(env_false, dict) or hasattr(env_false, "get")
+    with runner.isolation(env_reset=False):
+        assert os.environ.get("HOST_R1_ISO") == "x"
+    with runner.isolation(env_reset=True):
+        assert "HOST_R1_ISO" not in os.environ
 
-    env_true = runner.make_env(env_reset=True)
-    assert isinstance(env_true, dict) or hasattr(env_true, "get")
+
+def test_r2_isolation_default_keeps_host_env(monkeypatch):
+    monkeypatch.setenv("HOST_R2_ISO", "kept")
+    runner = CliRunner(env={"R2_SET": "s"})
+    with runner.isolation(env_reset=False):
+        assert os.environ.get("HOST_R2_ISO") == "kept"
+    with runner.isolation():
+        assert os.environ.get("HOST_R2_ISO") == "kept"
+        assert os.environ.get("R2_SET") == "s"
+
+
+def test_r3_isolation_reset_true_environ_is_exactly_runner_and_env(monkeypatch):
+    monkeypatch.setenv("HOST_R3_A", "1")
+    runner = CliRunner(env={"BASE": "b", "GONE": None})
+    with runner.isolation(env={"EXTRA": "e", "BASE": "b2"}, env_reset=True):
+        assert dict(os.environ) == {"BASE": "b2", "EXTRA": "e"}
+
+
+def test_r3_isolation_reset_true_restores_environ_after_block(monkeypatch):
+    monkeypatch.setenv("HOST_R3_B", "keep")
+    before = dict(os.environ)
+    runner = CliRunner()
+    with runner.isolation(env={"TMP_R3": "t"}, env_reset=True):
+        os.environ["ADDED_INSIDE"] = "z"
+    assert dict(os.environ) == before
+
+
+def test_r5_invoke_reset_true_environ_has_no_host_keys(monkeypatch):
+    monkeypatch.setenv("HOST_R5_ANY", "h")
+    runner = CliRunner(env={"ONLY": "1"})
+
+    @click.command()
+    def cli():
+        click.echo(",".join(sorted(os.environ)))
+
+    res = runner.invoke(cli, env_reset=True)
+    assert res.exit_code == 0, res.output
+    assert res.output == "ONLY\n"
 
 
 def test_r1_invoke_accepts_env_reset_kwarg(monkeypatch):
@@ -30,32 +69,6 @@ def test_r1_invoke_accepts_env_reset_kwarg(monkeypatch):
     assert "TEST_R1_HOST=unset" in result_true.output
 
 
-def test_r1_make_env_and_invoke_with_explicit_env_reset_true(monkeypatch):
-    monkeypatch.setenv("HOST_R1_TEST", "should_be_hidden")
-    runner = CliRunner()
-    env = runner.make_env(env_reset=True)
-    assert "HOST_R1_TEST" not in env
-
-    @click.command()
-    def cli():
-        click.echo(f"HOST={os.environ.get('HOST_R1_TEST', 'unset')}")
-
-    res = runner.invoke(cli, env_reset=True)
-    assert res.exit_code == 0
-    assert res.output == "HOST=unset\n"
-
-
-def test_r2_make_env_default_false_inherits_host_env(monkeypatch):
-    monkeypatch.setenv("TEST_R2_VAR", "host_value")
-    runner = CliRunner()
-
-    default_env = runner.make_env()
-    assert "TEST_R2_VAR" not in default_env
-
-    explicit_false_env = runner.make_env(env_reset=False)
-    assert "TEST_R2_VAR" not in explicit_false_env
-
-
 def test_r2_invoke_default_false_inherits_host_env(monkeypatch):
     monkeypatch.setenv("TEST_R2_INVOKE_VAR", "inherited_val")
 
@@ -69,59 +82,9 @@ def test_r2_invoke_default_false_inherits_host_env(monkeypatch):
     assert res_default.exit_code == 0
     assert res_default.output == "inherited_val\n"
 
-    _ = runner.make_env(env_reset=False)
     res_explicit = runner.invoke(cli, env_reset=False)
     assert res_explicit.exit_code == 0
     assert res_explicit.output == "inherited_val\n"
-
-
-def test_r3_make_env_reset_true_excludes_host_env(monkeypatch):
-    monkeypatch.setenv("HOST_VAR_R3", "secret")
-    runner = CliRunner()
-
-    env = runner.make_env(env_reset=True)
-    assert "HOST_VAR_R3" not in env
-
-
-def test_r3_make_env_reset_true_clears_multiple_host_vars(monkeypatch):
-    monkeypatch.setenv("HOST_ALPHA", "111")
-    monkeypatch.setenv("HOST_BETA", "222")
-    runner = CliRunner()
-
-    env = runner.make_env(env_reset=True)
-    assert "HOST_ALPHA" not in env
-    assert "HOST_BETA" not in env
-
-
-def test_r3_make_env_reset_true_returns_dict_without_host_vars(monkeypatch):
-    monkeypatch.setenv("HOST_VAR_1", "val1")
-    monkeypatch.setenv("HOST_VAR_2", "val2")
-    runner = CliRunner()
-    env_dict = runner.make_env(env_reset=True)
-    assert "HOST_VAR_1" not in env_dict
-    assert "HOST_VAR_2" not in env_dict
-
-
-def test_r4_make_env_reset_true_preserves_runner_env(monkeypatch):
-    monkeypatch.setenv("HOST_VAR_R4", "host_secret")
-    runner = CliRunner(env={"RUNNER_ENV_VAR": "runner_secret"})
-
-    env = runner.make_env(env_reset=True)
-    assert env.get("RUNNER_ENV_VAR") == "runner_secret"
-    assert "HOST_VAR_R4" not in env
-
-
-def test_r4_make_env_reset_true_preserves_overrides(monkeypatch):
-    monkeypatch.setenv("HOST_VAR_R4B", "host_secret")
-    runner = CliRunner(env={"BASE_KEY": "base_val"})
-
-    env = runner.make_env(
-        overrides={"OVERRIDE_KEY": "override_val", "BASE_KEY": "new_base_val"},
-        env_reset=True,
-    )
-    assert env.get("OVERRIDE_KEY") == "override_val"
-    assert env.get("BASE_KEY") == "new_base_val"
-    assert "HOST_VAR_R4B" not in env
 
 
 def test_r4_invoke_reset_true_applies_runner_and_explicit_env(monkeypatch):
@@ -137,19 +100,6 @@ def test_r4_invoke_reset_true_applies_runner_and_explicit_env(monkeypatch):
     result = runner.invoke(cli, env={"INVOKE_SETTING": "invoke_ok"}, env_reset=True)
     assert result.exit_code == 0
     assert result.output == "RUNNER=runner_ok\nINVOKE=invoke_ok\nHOST=unset\n"
-
-
-def test_r4_make_env_reset_true_override_precedence_over_runner_env(monkeypatch):
-    monkeypatch.setenv("HOST_PRECEDENCE", "host_val")
-    runner = CliRunner(env={"SHARED_KEY": "runner_val", "RUNNER_ONLY": "runner_only"})
-    env_dict = runner.make_env(
-        overrides={"SHARED_KEY": "override_val", "OVERRIDE_ONLY": "override_only"},
-        env_reset=True,
-    )
-    assert env_dict.get("SHARED_KEY") == "override_val"
-    assert env_dict.get("RUNNER_ONLY") == "runner_only"
-    assert env_dict.get("OVERRIDE_ONLY") == "override_only"
-    assert "HOST_PRECEDENCE" not in env_dict
 
 
 def test_r4_invoke_reset_true_env_param_overrides_runner_env(monkeypatch):
@@ -228,8 +178,6 @@ def test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ(mo
 
     assert os.environ.get("HOST_EXISTING") == "original_value"
     assert "NEWLY_ADDED" not in os.environ
-
-
 
 
 def test_r6_invoke_reset_true_restores_host_environ_on_system_exit(monkeypatch):

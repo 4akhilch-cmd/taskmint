@@ -29,13 +29,29 @@ def remutate(task: Path, work: Path) -> dict:
     (wt / rel).write_text(feat.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
     results = mutate.run_mutation(wt, patch, run_tests_cmd(wt, CLICK, [rel]), timeout=120, env=test_env(wt, CLICK))
     summary = mutate.summarize(results)
+    # The verifier also runs click's own suite (P2P), so a mutant that breaks existing behaviour gets reward 0.
+    # Second score: feature tests + the existing test module of each changed source file.
+    mods = sorted({m for m in re.findall(r"^\+\+\+ b/src/click/(\w+)\.py", patch, re.M)})
+    existing = [f"tests/test_{m}.py" for m in mods if (wt / "tests" / f"test_{m}.py").exists()]
+    res2 = mutate.run_mutation(wt, patch, run_tests_cmd(wt, CLICK, [rel, *existing]), timeout=300,
+                               env=test_env(wt, CLICK))
+    s2 = mutate.summarize(res2)
+    summary = {"feature_tests_only": summary, "with_module_regression_tests": s2 | {"extra_tests": existing},
+               "score": summary["score"], "score_with_regression": s2["score"],
+               "killed": summary["killed"], "total": summary["total"]}
     out = ROOT / "evidence" / "mutation" / f"{task.name}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(summary, indent=1, default=str), encoding="utf-8")
     toml = (task / "task.toml").read_text(encoding="utf-8")
     toml = re.sub(r"mutation_score = [-0-9.]+", f"mutation_score = {summary['score']}", toml)
+    if "mutation_score_with_regression" in toml:
+        toml = re.sub(r"mutation_score_with_regression = [-0-9.]+",
+                      f"mutation_score_with_regression = {s2['score']}", toml)
+    else:
+        toml = re.sub(r"(mutation_score = [-0-9.]+)", rf"\1\nmutation_score_with_regression = {s2['score']}", toml)
     (task / "task.toml").write_text(toml, encoding="utf-8", newline="\n")
-    print(f"== {task.name}: {summary['killed']}/{summary['total']} mutants killed (score {summary['score']})")
+    print(f"== {task.name}: feature tests {summary['killed']}/{summary['total']} (score {summary['score']}); "
+          f"with {existing}: {s2['killed']}/{s2['total']} (score {s2['score']})")
     return summary
 
 

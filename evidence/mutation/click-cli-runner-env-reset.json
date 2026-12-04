@@ -1,109 +1,83 @@
 {
- "total": 25,
- "killed": 15,
- "score": 0.6,
- "by_operator": {
-  "cmp": {
-   "killed": 1,
-   "total": 3
+ "feature_tests_only": {
+  "total": 18,
+  "killed": 16,
+  "score": 0.8889,
+  "by_operator": {
+   "cmp": {
+    "killed": 3,
+    "total": 3
+   },
+   "const": {
+    "killed": 2,
+    "total": 2
+   },
+   "drop_stmt": {
+    "killed": 6,
+    "total": 8
+   },
+   "negate": {
+    "killed": 5,
+    "total": 5
+   }
   },
-  "const": {
-   "killed": 1,
-   "total": 3
-  },
-  "drop_stmt": {
-   "killed": 8,
-   "total": 11
-  },
-  "negate": {
-   "killed": 4,
-   "total": 7
-  },
-  "return_none": {
-   "killed": 1,
-   "total": 1
-  }
+  "survivors": [
+   {
+    "file": "src/click/testing.py",
+    "line": 580,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/testing.py",
+    "line": 601,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   }
+  ]
  },
- "survivors": [
-  {
-   "file": "src/click/testing.py",
-   "line": 391,
-   "operator": "const",
-   "description": "False -> True",
-   "killed": false,
-   "detail": "SURVIVED"
+ "with_module_regression_tests": {
+  "total": 18,
+  "killed": 17,
+  "score": 0.9444,
+  "by_operator": {
+   "cmp": {
+    "killed": 3,
+    "total": 3
+   },
+   "const": {
+    "killed": 2,
+    "total": 2
+   },
+   "drop_stmt": {
+    "killed": 7,
+    "total": 8
+   },
+   "negate": {
+    "killed": 5,
+    "total": 5
+   }
   },
-  {
-   "file": "src/click/testing.py",
-   "line": 394,
-   "operator": "negate",
-   "description": "negate condition",
-   "killed": false,
-   "detail": "SURVIVED"
-  },
-  {
-   "file": "src/click/testing.py",
-   "line": 412,
-   "operator": "const",
-   "description": "False -> True",
-   "killed": false,
-   "detail": "SURVIVED"
-  },
-  {
-   "file": "src/click/testing.py",
-   "line": 583,
-   "operator": "drop_stmt",
-   "description": "statement -> pass",
-   "killed": false,
-   "detail": "SURVIVED"
-  },
-  {
-   "file": "src/click/testing.py",
-   "line": 584,
-   "operator": "negate",
-   "description": "negate condition",
-   "killed": false,
-   "detail": "SURVIVED"
-  },
-  {
-   "file": "src/click/testing.py",
-   "line": 584,
-   "operator": "cmp",
-   "description": "Is -> IsNot",
-   "killed": false,
-   "detail": "SURVIVED"
-  },
-  {
-   "file": "src/click/testing.py",
-   "line": 590,
-   "operator": "drop_stmt",
-   "description": "statement -> pass",
-   "killed": false,
-   "detail": "SURVIVED"
-  },
-  {
-   "file": "src/click/testing.py",
-   "line": 598,
-   "operator": "negate",
-   "description": "negate condition",
-   "killed": false,
-   "detail": "SURVIVED"
-  },
-  {
-   "file": "src/click/testing.py",
-   "line": 598,
-   "operator": "cmp",
-   "description": "Is -> IsNot",
-   "killed": false,
-   "detail": "SURVIVED"
-  },
-  {
-   "file": "src/click/testing.py",
-   "line": 604,
-   "operator": "drop_stmt",
-   "description": "statement -> pass",
-   "killed": false,
-   "detail": "SURVIVED"
-  }
- ]
+  "survivors": [
+   {
+    "file": "src/click/testing.py",
+    "line": 601,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   }
+  ],
+  "extra_tests": [
+   "tests/test_testing.py"
+  ]
+ },
+ "score": 0.8889,
+ "score_with_regression": 0.9444,
+ "killed": 16,
+ "total": 18
 }

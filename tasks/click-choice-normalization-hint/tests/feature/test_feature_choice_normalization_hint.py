@@ -215,7 +215,8 @@ def test_r4_duplicate_normalized_choices_count_once():
 def test_r6_token_normalize_func_applied():
     cmd = click.Command('cli')
     ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))
-    choice = click.Choice(['dry-run', 'apply'], suggest=True)
-    assert choice.get_invalid_choice_message('dry_rn', ctx=ctx) == (
-        "'dry_rn' is not one of 'dry-run', 'apply'. Did you mean 'dry-run'?"
+    choice = click.Choice(['dry-run-now', 'apply'], suggest=True)
+    # raw distance is 3 (no hint); after token_normalize_func it is 1
+    assert choice.get_invalid_choice_message('dry_run_nw', ctx=ctx) == (
+        "'dry_run_nw' is not one of 'dry-run-now', 'apply'. Did you mean 'dry-run-now'?"
     )

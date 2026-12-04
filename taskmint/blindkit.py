@@ -58,9 +58,12 @@ def grade(tasks_dir: Path, kits: Path) -> None:
         reset_clean(wt)
         res = {"patch_lines": len(patch.splitlines())}
         if not patch.strip():
-            res["reward"] = 0.0
-            res["note"] = "no changes"
+            print(d.name, "no solver changes yet, skipped")
+            continue
         else:
+            res["instruction_matches_current"] = (d / "TASK.md").read_text(encoding="utf-8") == (
+                task / "instruction.md").read_text(encoding="utf-8")
+            res["graded_at_tasks_commit"] = git(["rev-parse", "--short", "HEAD"], ROOT).strip()
             try:
                 apply_patch(wt, patch)
             except Exception as e:  # noqa: BLE001
@@ -75,6 +78,10 @@ def grade(tasks_dir: Path, kits: Path) -> None:
             res.update(reward=reward, f2p_passed=len(passed), f2p_total=len(f2p), regressions=len(p2p_failed),
                        failed_feature_tests=sorted(set(f2p) - set(passed))[:30])
         results[d.name] = res
+        ev = ROOT / "evidence" / "blind" / d.name
+        ev.mkdir(parents=True, exist_ok=True)
+        (ev / "solver.patch").write_text(patch, encoding="utf-8", newline="\n")
+        (ev / "grading.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
         print(d.name, res.get("reward"), res.get("note", ""))
     out = ROOT / "evidence" / "blind_solves.json"
     out.parent.mkdir(exist_ok=True)
