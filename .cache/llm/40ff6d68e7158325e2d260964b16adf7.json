@@ -1,0 +1,9 @@
+{
+ "model": "gemini:gemini-3.6-flash",
+ "role": "implement",
+ "text": "{\n  \"edits\": [\n    {\n      \"file\": \"src/click/core.py\",\n      \"search\": \"        self._parameter_source[param_name] = source\",\n      \"replace\": \"        self._parameter_source[param_name] = source\\n\\n    def get_all_parameter_sources(self) -> dict[str, ParameterSource]:\\n        \\\"\\\"\\\"Get the sources of all parameters on the command.\\n\\n        Returns a dictionary mapping parameter names to their resolved\\n        :class:`~click.core.ParameterSource`.\\n        \\\"\\\"\\\"\\n        if self.command is None:\\n            return {}\\n\\n        sources: dict[str, ParameterSource] = {}\\n\\n        for param in self.command.params:\\n            if param.name is None:\\n                continue\\n\\n            source = self.get_parameter_source(param.name)\\n\\n            if source is None:\\n                source = ParameterSource.DEFAULT\\n\\n            sources[param.name] = source\\n\\n        return sources\"\n    }\n  ],\n  \"notes\": \"Add get_all_parameter_sources method to Context class in src/click/core.py.\"\n}",
+ "prompt_tokens": 900,
+ "output_tokens": 282,
+ "seconds": 61.9,
+ "ts": 1796401853.7192585
+}

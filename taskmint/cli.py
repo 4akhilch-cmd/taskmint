@@ -1,0 +1,87 @@
+"""taskmint command line.
+
+  python -m taskmint generate --n 5 --seed s1      # full factory run -> tasks/
+  python -m taskmint validate tasks/               # Harbor nop/oracle matrix in Docker
+  python -m taskmint report                        # evidence + dataset card
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="taskmint")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    g = sub.add_parser("generate", help="run the factory")
+    g.add_argument("--repo", default="click")
+    g.add_argument("--n", type=int, default=5)
+    g.add_argument("--candidates", type=int, default=12)
+    g.add_argument("--seed", default="s1")
+    g.add_argument("--workers", type=int, default=3)
+    g.add_argument("--gen-model", default=None)
+    g.add_argument("--test-model", default=None)
+    g.add_argument("--ideate-model", default=None)
+    g.add_argument("--work", default=str(ROOT / "work"))
+    g.add_argument("--out", default=str(ROOT / "tasks"))
+    g.add_argument("--only", nargs="*", help="restrict to these candidate slugs")
+
+    k = sub.add_parser("package", help="package accepted tasks of a (possibly interrupted) run from saved state")
+    k.add_argument("--seed", required=True)
+    k.add_argument("--models", nargs="+", default=["deepseek:deepseek-flash", "deepseek:deepseek-v4-pro"])
+    k.add_argument("--work", default=str(ROOT / "work"))
+    k.add_argument("--out", default=str(ROOT / "tasks"))
+
+    v = sub.add_parser("validate", help="Harbor nop/oracle (+probes) for task packages, in Docker")
+    v.add_argument("tasks", nargs="?", default=str(ROOT / "tasks"))
+    v.add_argument("--out", default=str(ROOT / "evidence" / "harbor"))
+    v.add_argument("--runs", type=int, default=1)
+    v.add_argument("--merge", action="store_true", help="only merge evidence/validation/*.json into the matrix")
+
+    r = sub.add_parser("report", help="build evidence report + dataset card")
+    r.add_argument("--tasks", default=str(ROOT / "tasks"))
+    r.add_argument("--work", default=str(ROOT / "work"))
+    r.add_argument("--seed", default="s1")
+    r.add_argument("--no-matrix", action="store_true", help="reuse evidence/cross_task_matrix.json")
+
+    a = ap.parse_args(argv)
+    if a.cmd == "generate":
+        from .pipeline import run
+        from .repo import REPOS
+        from .stages import Settings
+        st = Settings(n_tasks=a.n, n_candidates=a.candidates, seed=a.seed)
+        if a.gen_model:
+            st.gen_model = a.gen_model
+        if a.ideate_model:
+            st.ideate_model = a.ideate_model
+        if a.test_model:
+            st.test_model = a.test_model
+        summary = run(REPOS[a.repo], Path(a.work), Path(a.out), st, workers=a.workers, only=a.only)
+        print(json.dumps(summary["funnel"], indent=1))
+        return 0 if len(summary["accepted"]) >= a.n else 1
+    if a.cmd == "package":
+        from .pipeline import package_run
+        from .repo import CLICK
+        package_run(CLICK, Path(a.work), Path(a.out), a.seed, a.models)
+        return 0
+    if a.cmd == "validate":
+        from .validate import merge_results, validate_all
+        if a.merge:
+            m = merge_results()
+            print(f"== {m['passed']}/{m['total']} tasks pass the full validation matrix")
+            return 0 if m["passed"] == m["total"] else 1
+        return validate_all(Path(a.tasks), Path(a.out), runs=a.runs)
+    if a.cmd == "report":
+        from .report import build
+        return build(Path(a.tasks), Path(a.work), a.seed, matrix=not a.no_matrix)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

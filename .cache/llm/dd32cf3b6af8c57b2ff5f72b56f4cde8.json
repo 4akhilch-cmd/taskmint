@@ -1,0 +1,9 @@
+{
+ "model": "deepseek:deepseek-v4-pro",
+ "role": "generic",
+ "text": "{\"fn\": \"def parse_kv(s):\\n    return {k.strip(): v.strip() for k, v in (pair.split('=', 1) for pair in s.split(',') if '=' in pair)}\"}",
+ "prompt_tokens": 130,
+ "output_tokens": 1132,
+ "seconds": 11.14,
+ "ts": 1796404518.2788918
+}

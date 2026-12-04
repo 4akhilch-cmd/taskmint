@@ -1,0 +1,90 @@
+"""Blind-solve kits for external agents (e.g. Antigravity / any IDE agent).
+
+  python -m taskmint.blindkit make  [tasks_dir] [kits_dir]   # one clean click checkout per task + TASK.md
+  python -m taskmint.blindkit grade [tasks_dir] [kits_dir]   # diff each kit vs base, grade with hidden tests
+
+The kit contains ONLY the repository at the base commit and the task's instruction.md, so the
+solver never sees the reference patch or the hidden tests. Grading applies the solver's diff to
+a fresh worktree and runs the exact Harbor reward rule (feature tests + full regression suite).
+"""
+
+from __future__ import annotations
+
+import json
+import shutil
+import subprocess
+import sys
+import tarfile
+import io
+from pathlib import Path
+
+from .grader import compute_reward
+from .repo import CLICK, apply_patch, ensure_base, git, make_worktree, outcomes, reset_clean
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def make(tasks_dir: Path, kits: Path) -> None:
+    base = ensure_base(CLICK, ROOT / "work")
+    data = subprocess.run(["git", "archive", "--format=tar", CLICK.base_commit], cwd=base, capture_output=True).stdout
+    kits.mkdir(parents=True, exist_ok=True)
+    for t in sorted(p for p in tasks_dir.iterdir() if (p / "task.toml").exists()):
+        d = kits / t.name
+        if d.exists():
+            print("exists, skipping", d)
+            continue
+        d.mkdir()
+        tarfile.open(fileobj=io.BytesIO(data)).extractall(d)
+        shutil.copy(t / "instruction.md", d / "TASK.md")
+        git(["init", "-q"], d)
+        git(["config", "core.autocrlf", "false"], d)
+        git(["add", "-A"], d)
+        git(["-c", "user.email=kit@x", "-c", "user.name=kit", "commit", "-qm", "base"], d)
+        print("kit", d)
+
+
+def grade(tasks_dir: Path, kits: Path) -> None:
+    base = ensure_base(CLICK, ROOT / "work")
+    wt = make_worktree(base, ROOT / "work" / "wt-blindgrade", CLICK.base_commit)
+    bpass = json.loads(next((ROOT / "work").glob("baseline-*.json")).read_text())
+    results = {}
+    for d in sorted(p for p in kits.iterdir() if (p / "TASK.md").exists()):
+        task = tasks_dir / d.name
+        if not task.exists():
+            continue
+        patch = git(["diff", "HEAD", "--", "src"], d)
+        git(["add", "-A", "-N", "src"], d)
+        patch = git(["diff", "HEAD", "--", "src"], d)
+        reset_clean(wt)
+        res = {"patch_lines": len(patch.splitlines())}
+        if not patch.strip():
+            res["reward"] = 0.0
+            res["note"] = "no changes"
+        else:
+            try:
+                apply_patch(wt, patch)
+            except Exception as e:  # noqa: BLE001
+                res.update(reward=0.0, note=f"patch did not apply: {e}"[:300])
+                results[d.name] = res
+                continue
+            f = next((task / "tests" / "feature").glob("*.py"))
+            (wt / "tests" / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
+            o = outcomes(wt, CLICK, ["tests"])
+            f2p = json.loads((task / "tests" / "fail_to_pass.json").read_text())
+            reward, passed, p2p_failed = compute_reward(f2p, bpass, o)
+            res.update(reward=reward, f2p_passed=len(passed), f2p_total=len(f2p), regressions=len(p2p_failed),
+                       failed_feature_tests=sorted(set(f2p) - set(passed))[:30])
+        results[d.name] = res
+        print(d.name, res.get("reward"), res.get("note", ""))
+    out = ROOT / "evidence" / "blind_solves.json"
+    out.parent.mkdir(exist_ok=True)
+    prev = json.loads(out.read_text()) if out.exists() else {}
+    prev.update(results)
+    out.write_text(json.dumps(prev, indent=1))
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1]
+    tasks = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "tasks"
+    kits = Path(sys.argv[3]) if len(sys.argv) > 3 else Path("C:/dev/innodata/blind")
+    (make if cmd == "make" else grade)(tasks, kits)

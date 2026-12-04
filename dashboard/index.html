@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskMint — Evidence Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="sample-banner" class="sample-banner" role="status" hidden>
+    <div class="container sample-banner-inner">
+      <span class="sample-dot" aria-hidden="true"></span>
+      <span><strong>Sample data</strong> — <code>dashboard/site_data.js</code> was not found; displaying <code>site_data.sample.js</code>.</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-row">
+            <span class="brand-mark" aria-hidden="true">TM</span>
+            <h1>TaskMint</h1>
+            <span class="brand-tag">Evidence Report</span>
+          </div>
+          <p class="brand-sub">Automated coding task factory &amp; validation telemetry</p>
+        </div>
+        <nav class="section-nav" aria-label="Dashboard sections">
+          <a href="#funnel-section">Funnel</a>
+          <a href="#validation-section">Validation</a>
+          <a href="#cross-task-section">Cross-Task</a>
+          <a href="#diversity-section">Diversity</a>
+          <a href="#tasks-section">Tasks</a>
+        </nav>
+      </div>
+
+      <div id="repo-meta" class="meta-bar" aria-label="Run metadata"></div>
+      <div id="kpi-grid" class="kpi-grid" aria-label="Key metrics"></div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="funnel-section" class="panel" aria-labelledby="funnel-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="funnel-heading">Pipeline Funnel</h2>
+          <p class="panel-desc">Progression from generated candidates through novelty filtering, synthesis, and Harbor gate acceptance.</p>
+        </div>
+      </div>
+      <div id="funnel-body"></div>
+    </section>
+
+    <section id="validation-section" class="panel" aria-labelledby="validation-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="validation-heading">Validation Matrix</h2>
+          <p class="panel-desc">Harbor benchmark execution, anti-cheat probes, blind-solve signal, and mutation score per accepted task.</p>
+        </div>
+        <div id="validation-summary" class="panel-summary"></div>
+      </div>
+      <div id="validation-body" class="table-wrap"></div>
+    </section>
+
+    <section id="cross-task-section" class="panel" aria-labelledby="cross-task-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="cross-task-heading">Cross-Task Isolation Matrix</h2>
+          <p class="panel-desc">Row patch evaluated against column test suite. Diagonal should be <code>1.00</code>; off-diagonal near <code>0.00</code>.</p>
+        </div>
+        <div id="cross-task-summary" class="panel-summary"></div>
+      </div>
+      <div id="cross-task-body" class="matrix-wrap"></div>
+    </section>
+
+    <section id="diversity-section" class="panel" aria-labelledby="diversity-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="diversity-heading">Task Diversity</h2>
+          <p class="panel-desc">Pairwise lexical and structural similarity across accepted tasks. Lower values indicate distinct tasks.</p>
+        </div>
+        <div class="legend-inline" aria-label="Similarity color scale">
+          <span>0.00 distinct</span>
+          <span class="legend-bar" aria-hidden="true"></span>
+          <span>1.00 identical</span>
+        </div>
+      </div>
+      <div id="diversity-max" class="diversity-max-grid"></div>
+      <div id="diversity-body" class="table-wrap"></div>
+    </section>
+
+    <section id="tasks-section" class="panel" aria-labelledby="tasks-heading">
+      <div class="panel-head">
+        <div>
+          <h2 id="tasks-heading">Task Explorer</h2>
+          <p class="panel-desc">Select a task to inspect its specification, reference patch, hidden test suite, F2P targets, mutation analysis, and run timeline.</p>
+        </div>
+        <div id="tasks-count" class="panel-summary"></div>
+      </div>
+      <div id="task-cards" class="task-card-grid" role="list"></div>
+      <div id="task-detail" class="task-detail" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>TaskMint Factory Evidence Report</span>
+      <span id="footer-meta"></span>
+    </div>
+  </footer>
+
+  <script src="site_data.sample.js"></script>
+  <script src="site_data.js" onerror="void 0"></script>
+  <script src="app.js"></script>
+</body>
+</html>

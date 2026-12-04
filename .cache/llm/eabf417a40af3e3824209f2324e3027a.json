@@ -1,0 +1,9 @@
+{
+ "model": "deepseek:deepseek-flash",
+ "role": "generic",
+ "text": "{\"fn\":\"def parse_kv(s):\\n    return dict(item.split('=', 1) for item in s.split(',') if item)\"}",
+ "prompt_tokens": 79,
+ "output_tokens": 412,
+ "seconds": 2.0,
+ "ts": 1796404507.1364014
+}

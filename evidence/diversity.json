@@ -1,0 +1,20 @@
+{
+ "pairs": [
+  {
+   "a": "click-cli-runner-env-reset",
+   "b": "click-prompt-auto-strip-whitespace",
+   "instruction_tfidf_cosine": 0.297,
+   "patch_tfidf_cosine": 0.192,
+   "tests_tfidf_cosine": 0.461,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  }
+ ],
+ "max": {
+  "instruction_tfidf_cosine": 0.297,
+  "patch_tfidf_cosine": 0.192,
+  "tests_tfidf_cosine": 0.461,
+  "files_jaccard": 0.0,
+  "symbols_jaccard": 0.0
+ }
+}

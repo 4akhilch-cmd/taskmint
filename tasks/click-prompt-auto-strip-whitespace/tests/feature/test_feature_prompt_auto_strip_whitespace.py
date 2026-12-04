@@ -1,0 +1,237 @@
+import click
+from click.testing import CliRunner
+
+
+def test_r1_accepts_auto_strip_param_true():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt("Name", auto_strip=True)
+        click.echo(f"VAL:{val}:END")
+
+    result = runner.invoke(cli, input="  alice  \n")
+    assert result.exit_code == 0
+    assert "VAL:alice:END" in result.output
+
+
+def test_r1_accepts_auto_strip_param_false():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt("Name", auto_strip=False)
+        click.echo(f"VAL:{val}:END")
+
+    result = runner.invoke(cli, input="  alice  \n")
+    assert result.exit_code == 0
+    assert "VAL:  alice  :END" in result.output
+
+
+def test_r1_default_auto_strip_is_true():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt("Name")
+        click.echo(f"VAL:{val}:END")
+
+    result = runner.invoke(cli, input="  alice  \n")
+    assert result.exit_code == 0
+    assert "VAL:alice:END" in result.output
+
+
+def test_r2_auto_strip_true_strips_leading_trailing_whitespace():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt("Text", auto_strip=True)
+        click.echo(f"VAL:{val}:END")
+
+    result = runner.invoke(cli, input=" \t hello world \t \n")
+    assert result.exit_code == 0
+    assert "VAL:hello world:END" in result.output
+
+
+def test_r2_auto_strip_true_before_choice_conversion():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt(
+            "Choice", type=click.Choice(["foo", "bar"]), auto_strip=True
+        )
+        click.echo(f"VAL:{val}:END")
+
+    result = runner.invoke(cli, input="  foo  \n")
+    assert result.exit_code == 0
+    assert "VAL:foo:END" in result.output
+
+
+def test_r2_auto_strip_true_before_value_proc():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt(
+            "Value", value_proc=lambda x: f"proc({x})", auto_strip=True
+        )
+        click.echo(f"VAL:{val}:END")
+
+    result = runner.invoke(cli, input="  test  \n")
+    assert result.exit_code == 0
+    assert "VAL:proc(test):END" in result.output
+
+
+def test_r3_auto_strip_false_preserves_whitespace():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt("Text", auto_strip=False)
+        click.echo(f"VAL:{val}:END")
+
+    result = runner.invoke(cli, input=" \t hello \t \n")
+    assert result.exit_code == 0
+    assert "VAL: \t hello \t :END" in result.output
+
+
+def test_r3_auto_strip_false_with_value_proc():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt(
+            "Value", value_proc=lambda x: f"proc({x})", auto_strip=False
+        )
+        click.echo(f"VAL:{val}:END")
+
+    result = runner.invoke(cli, input="  test  \n")
+    assert result.exit_code == 0
+    assert "VAL:proc(  test  ):END" in result.output
+
+
+def test_r3_auto_strip_false_fails_choice_match():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt(
+            "Choice", type=click.Choice(["foo", "bar"]), auto_strip=False
+        )
+        click.echo(f"VAL:{val}:END")
+
+    result = runner.invoke(cli, input="  foo  \nfoo\n")
+    assert result.exit_code == 0
+    assert "Error: '  foo  ' is not one of 'foo', 'bar'." in result.output
+    assert "VAL:foo:END" in result.output
+
+
+def test_r4_whitespace_only_returns_default():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt("Name", default="fallback", auto_strip=True)
+        click.echo(f"VAL:{val}:END")
+
+    result = runner.invoke(cli, input="   \n")
+    assert result.exit_code == 0
+    assert "VAL:fallback:END" in result.output
+
+
+def test_r4_whitespace_only_without_default_reprompts():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt("Name", auto_strip=True)
+        click.echo(f"VAL:{val}:END")
+
+    result = runner.invoke(cli, input="   \nvalid_name\n")
+    assert result.exit_code == 0
+    assert "VAL:valid_name:END" in result.output
+
+
+def test_r4_auto_strip_false_whitespace_only_keeps_spaces():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt("Name", default="fallback", auto_strip=False)
+        click.echo(f"VAL:{val}:END")
+
+    result = runner.invoke(cli, input="   \n")
+    assert result.exit_code == 0
+    assert "VAL:   :END" in result.output
+
+
+
+
+def test_r5_hide_input_explicit_auto_strip_true():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt("Secret", hide_input=True, auto_strip=True)
+        click.echo(f"VAL:{val}:END")
+
+    result = runner.invoke(cli, input="  my_secret  \n")
+    assert result.exit_code == 0
+    assert "VAL:my_secret:END" in result.output
+
+
+def test_r5_hide_input_explicit_auto_strip_false():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt("Secret", hide_input=True, auto_strip=False)
+        click.echo(f"VAL:{val}:END")
+
+    result = runner.invoke(cli, input="  my_secret  \n")
+    assert result.exit_code == 0
+    assert "VAL:  my_secret  :END" in result.output
+
+
+def test_r6_confirmation_prompt_auto_strip_true_matches():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt("Password", confirmation_prompt=True, auto_strip=True)
+        click.echo(f"VAL:{val}:END")
+
+    result = runner.invoke(cli, input="  secret123  \nsecret123  \n")
+    assert result.exit_code == 0
+    assert "VAL:secret123:END" in result.output
+
+
+def test_r6_confirmation_prompt_auto_strip_false_matches():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt("Password", confirmation_prompt=True, auto_strip=False)
+        click.echo(f"VAL:{val}:END")
+
+    result = runner.invoke(cli, input="  secret123  \n  secret123  \n")
+    assert result.exit_code == 0
+    assert "VAL:  secret123  :END" in result.output
+
+
+def test_r6_confirmation_prompt_mismatch_when_auto_strip_false():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt("Password", confirmation_prompt=True, auto_strip=False)
+        click.echo(f"VAL:{val}:END")
+
+    result = runner.invoke(
+        cli, input="  secret123\nsecret123  \n  secret123\n  secret123\n"
+    )
+    assert result.exit_code == 0
+    assert "Error: The two entered values do not match." in result.output
+    assert "VAL:  secret123:END" in result.output

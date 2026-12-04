@@ -1,0 +1,9 @@
+{
+ "model": "deepseek:deepseek-v4-pro",
+ "role": "implement",
+ "text": "{\n  \"edits\": [\n    {\n      \"file\": \"src/click/core.py\",\n      \"search\": \"        return self._parameter_source.get(name)\",\n      \"replace\": \"        return self._parameter_source.get(name)\\n\\n    def get_parameter_sources(self) -> dict[str, ParameterSource]:\\n        \\\"\\\"\\\"Returns a mapping of parameter names to their sources.\\n\\n        :return: A mapping of parameter names to their sources.\\n        \\\"\\\"\\\"\\n        return dict(self._parameter_source)\"\n    }\n  ],\n  \"notes\": \"Adds\\nContext.get_parameter_sources by returning a shallow copy of the existing\\n_parameter_source dict, preserving enum values and fresh-dict semantics.\"\n}",
+ "prompt_tokens": 1066,
+ "output_tokens": 5189,
+ "seconds": 47.74,
+ "ts": 1796407469.1213627
+}

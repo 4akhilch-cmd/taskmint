@@ -1,0 +1,9 @@
+{
+ "model": "gemini:gemini-3.6-flash",
+ "role": "implement",
+ "text": "{\n  \"edits\": [\n    {\n      \"file\": \"src/click/core.py\",\n      \"search\": \"    def get_parameter_source(self, param_name: str) -> ParameterSource | None:\\n        \\\"\\\"\\\"Get the source of a parameter.\\n\\n        :param param_name: The name of the parameter.\\n        \\\"\\\"\\\"\\n        return self._parameter_source.get(param_name)\",\n      \"replace\": \"    def get_parameter_source(self, param_name: str) -> ParameterSource | None:\\n        \\\"\\\"\\\"Get the source of a parameter.\\n\\n        :param param_name: The name of the parameter.\\n        \\\"\\\"\\\"\\n        return self._parameter_source.get(param_name)\\n\\n    def get_all_parameter_sources(self) -> dict[str, ParameterSource]:\\n        \\\"\\\"\\\"Get the origins of all parameters defined on the context's command.\\n\\n        Returns a dictionary mapping parameter names to their resolved\\n        :class:`ParameterSource`.\\n        \\\"\\\"\\\"\\n        if self.command is None:\\n            return {}\\n\\n        sources = {}\\n\\n        for param in self.command.params:\\n            if param.name is not None:\\n                source = self.get_parameter_source(param.name)\\n                sources[param.name] = (\\n                    ParameterSource.DEFAULT if source is None else source\\n                )\\n\\n        return sources\"\n    }\n  ],\n  \"notes\": \"Implemented get_all_parameter_sources on click.Context to return a mapping of parameter names to their ParameterSource values.\"\n}",
+ "prompt_tokens": 841,
+ "output_tokens": 379,
+ "seconds": 28.41,
+ "ts": 1796401735.1148365
+}

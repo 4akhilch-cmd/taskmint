@@ -1,0 +1,18 @@
+{
+ "click-cli-runner-env-reset": {
+  "patch_lines": 154,
+  "reward": 1.0,
+  "f2p_passed": 20,
+  "f2p_total": 20,
+  "regressions": 0,
+  "failed_feature_tests": []
+ },
+ "click-prompt-auto-strip-whitespace": {
+  "patch_lines": 66,
+  "reward": 1.0,
+  "f2p_passed": 17,
+  "f2p_total": 17,
+  "regressions": 0,
+  "failed_feature_tests": []
+ }
+}

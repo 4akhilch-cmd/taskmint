@@ -1,0 +1,77 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..18a4674 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -135,6 +135,9 @@ def _format_default(default: V) -> V | str:
+     return default
+ 
+ 
++_AUTO_STRIP_DEFAULT = object()
++
++
+ @t.overload
+ def prompt(
+     text: str,
+@@ -147,6 +150,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    auto_strip: bool = True,
+ ) -> str: ...
+ 
+ 
+@@ -162,6 +166,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    auto_strip: bool = True,
+ ) -> V: ...
+ 
+ 
+@@ -176,6 +181,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    auto_strip: bool = _AUTO_STRIP_DEFAULT,  # type: ignore[assignment]
+ ) -> V:
+     """Prompts a user for input.  This is a convenience function that can
+     be used to prompt a user for input later.
+@@ -205,6 +211,8 @@ def prompt(
+                          For example if type is a Choice of either day or week,
+                          show_choices is true and text is "Group by" then the
+                          prompt will be "Group by (day, week): ".
++    :param auto_strip: Strip leading and trailing whitespace from user input.
++                       Defaults to ``True`` (or ``False`` when ``hide_input=True``).
+ 
+     .. versionchanged:: 8.5.0
+         Generically typed: the return type is narrowed by ``type``,
+@@ -232,6 +240,11 @@ def prompt(
+ 
+     """
+ 
++    if auto_strip is _AUTO_STRIP_DEFAULT:
++        auto_strip_bool = not hide_input
++    else:
++        auto_strip_bool = bool(auto_strip)
++
+     def prompt_func(text: str) -> str:
+         f = hidden_prompt_func if hide_input else visible_prompt_func
+         try:
+@@ -260,6 +273,8 @@ def prompt(
+     while True:
+         while True:
+             value = prompt_func(prompt)
++            if auto_strip_bool:
++                value = value.strip()
+             if value:
+                 break
+             elif default is not None:
+@@ -278,6 +293,8 @@ def prompt(
+             return result
+         while True:
+             value2 = prompt_func(confirmation_prompt)
++            if auto_strip_bool:
++                value2 = value2.strip()
+             is_empty = not value and not value2
+             if value2 or is_empty:
+                 break

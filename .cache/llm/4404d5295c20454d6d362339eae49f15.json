@@ -1,0 +1,9 @@
+{
+ "model": "deepseek:deepseek-flash",
+ "role": "smoke",
+ "text": "{\"ok\":true}",
+ "prompt_tokens": 62,
+ "output_tokens": 19,
+ "seconds": 0.66,
+ "ts": 1796405776.9562852
+}

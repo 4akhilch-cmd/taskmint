@@ -1,0 +1,41 @@
+{
+ "task": "click-prompt-auto-strip-whitespace",
+ "rounds": [
+  {
+   "spec_edits_applied": 3,
+   "spec_additions": [
+    "When `auto_strip` is omitted, its effective value is `True` unless `hide_input=True`, in which case it is `False`.",
+    "Whitespace-only input after stripping is treated as empty for all purposes: if a default is provided, `click.prompt()` returns it; otherwise, `click.prompt()` repeats the input request.",
+    "The code example in the Public interface section is a public type overload; the runtime implementation may use an internal mechanism to detect whether `auto_strip` was provided."
+   ],
+   "dropped_tests": [],
+   "untested_requirements": [
+    "R5"
+   ],
+   "notes": "Fixed conflicting public default for auto_strip and removed the implementation-specific `val.strip()` instruction. The `test_r5_*` tests only cover explicit `auto_strip` values with `hide_input=True`; they do not exercise the omitted-argument default required by R5.",
+   "f2p": 17,
+   "coverage": {
+    "1": 3,
+    "2": 3,
+    "3": 3,
+    "4": 3,
+    "5": 2,
+    "6": 3
+   },
+   "missing": []
+  }
+ ],
+ "final_f2p": 17,
+ "coverage": {
+  "1": 3,
+  "2": 3,
+  "3": 3,
+  "4": 3,
+  "5": 2,
+  "6": 3
+ },
+ "missing": [],
+ "regressions": 0,
+ "accepted": true,
+ "upstream": "0/17 feature tests pass on upstream main 08b803cf32ce (feature absent upstream)"
+}

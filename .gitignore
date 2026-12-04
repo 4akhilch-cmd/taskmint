@@ -1,0 +1,14 @@
+# secrets
+.env
+.env.*
+# local state
+.venv/
+work/
+logs/
+__pycache__/
+*.pyc
+.pytest_cache/
+.outcomes-*.json
+# Harbor job outputs (summaries are kept in evidence/)
+jobs/
+evidence/harbor/**/agent/

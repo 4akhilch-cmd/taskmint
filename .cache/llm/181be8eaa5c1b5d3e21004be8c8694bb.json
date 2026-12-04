@@ -1,0 +1,9 @@
+{
+ "model": "gemini:gemini-3.6-flash",
+ "role": "implement",
+ "text": "{\n  \"edits\": [\n    {\n      \"file\": \"src/click/core.py\",\n      \"search\": \"    def get_parameter_source(self, param_name: str) -> t.Optional[ParameterSource]:\\n        \\\"\\\"\\\"Get the source of a parameter. This returns a\\n        :class:`~click.core.ParameterSource` enum value, or ``None`` if\\n        the parameter source is not set.\\n        \\\"\\\"\\\"\\n        return self._parameter_source.get(param_name)\",\n      \"replace\": \"    def get_parameter_source(self, param_name: str) -> t.Optional[ParameterSource]:\\n        \\\"\\\"\\\"Get the source of a parameter. This returns a\\n        :class:`~click.core.ParameterSource` enum value, or ``None`` if\\n        the parameter source is not set.\\n        \\\"\\\"\\\"\\n        return self._parameter_source.get(param_name)\\n\\n    def get_all_parameter_sources(self) -> dict[str, ParameterSource]:\\n        \\\"\\\"\\\"Get the source of all parameters defined on :attr:`command`.\\n\\n        Returns a dictionary mapping parameter names to their resolved\\n        :class:`~click.core.ParameterSource` enum values.\\n        \\\"\\\"\\\"\\n        if self.command is None:\\n            return {}\\n\\n        sources: dict[str, ParameterSource] = {}\\n        for param in self.command.params:\\n            if param.name is None:\\n                continue\\n            source = self.get_parameter_source(param.name)\\n            if source is None:\\n                source = ParameterSource.DEFAULT\\n            sources[param.name] = source\\n        return sources\"\n    }\n  ],\n  \"notes\": \"Added get_all_parameter_sources method to Context in src/click/core.py following all specified requirements.\"\n}",
+ "prompt_tokens": 918,
+ "output_tokens": 437,
+ "seconds": 24.79,
+ "ts": 1796401760.1031015
+}
