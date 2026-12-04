@@ -157,7 +157,7 @@
       { label: "1. Candidates", val: f.candidates },
       { label: "2. Novel", val: f.novel },
       { label: "3. Attempted", val: f.attempted },
-      { label: "4. Accepted", val: f.accepted, accepted: true },
+      { label: "4. Shipped", val: f.accepted, accepted: true },
     ];
     const base = isNum(f.candidates) && f.candidates > 0 ? f.candidates : null;
     const stagesHtml = stages.map((s) => {

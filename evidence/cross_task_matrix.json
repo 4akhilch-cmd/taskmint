@@ -3,8 +3,8 @@
   "click-choice-normalization-hint",
   "click-cli-runner-env-reset",
   "click-echo-truncate-width",
-  "click-prompt-auto-strip-whitespace",
-  "click-runner-capture-raw-args"
+  "click-path-extension-metavar",
+  "click-prompt-auto-strip-whitespace"
  ],
  "matrix": [
   [

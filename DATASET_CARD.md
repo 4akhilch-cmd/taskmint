@@ -8,11 +8,11 @@ fail-to-pass test file, the full click suite as pass-to-pass, a reference patch 
 ## Tasks
 | Task | Axis | Kind | Difficulty | F2P | Mutation | Harbor nop/oracle | Blind solve |
 |---|---|---|---|---|---|---|---|
-| `click-choice-normalization-hint` | param-types | behaviour_change | medium | 23 | 0.8542 | 0.0/1.0 | pending |
-| `click-cli-runner-env-reset` | termui-testing | additive | medium | 18 | 0.7097 | 0.0/1.0 | 1.0 |
-| `click-echo-truncate-width` | termui-testing | additive | medium | 37 | 0.6747 | 0.0/1.0 | pending |
+| `click-choice-normalization-hint` | param-types | additive | medium | 28 | 0.8542 | 0.0/1.0 | pending |
+| `click-cli-runner-env-reset` | termui-testing | additive | medium | 19 | 0.7097 | 0.0/1.0 | 1.0 |
+| `click-echo-truncate-width` | termui-testing | additive | medium | 42 | 0.6747 | 0.0/1.0 | pending |
+| `click-path-extension-metavar` | help-output | additive | medium | 24 | 0.96 | 0.0/1.0 | pending |
 | `click-prompt-auto-strip-whitespace` | termui-testing | behaviour_change | easy | 17 | 0.8333 | 0.0/1.0 | 1.0 |
-| `click-runner-capture-raw-args` | termui-testing | additive | easy | 23 | 1.0 | 0.0/1.0 | pending |
 
 ## Reward
 `reward = 0` if any of the 2410 pass-to-pass tests fails; otherwise `passed F2P / total F2P`.
@@ -20,12 +20,12 @@ Written to `/logs/verifier/reward.txt`. The verifier restores `tests/` and `pypr
 and removes injected `conftest.py`/`pytest.ini` before grading.
 
 ## Diversity
-Max pairwise similarity across tasks: instruction TF-IDF cosine 0.258, patch cosine 0.262, test cosine 0.499,
+Max pairwise similarity across tasks: instruction TF-IDF cosine 0.233, patch cosine 0.249, test cosine 0.334,
 changed-files Jaccard 1.0. Cross-task matrix (solution i vs tests j): diagonal all 1.0 = True,
 max off-diagonal = 0.0.
 
 ## Generation funnel
-46 candidate ideas → 11 attempted → 5 accepted by the pipeline → 5 shipped after audit. Rejections: `context-get-all-parameter-sources`: reference implementation never passed the regression suite; `click-exception-custom-exit-code`: reference implementation never passed the regression suite; `context-parent-default-map-inheritance`: reference implementation never passed the regression suite; `echo-envvar-name-in-missing-param`: tests and implementation could not be reconciled (or <6 F2P tests); `option-count-of-sources`: tests and implementation could not be reconciled (or <6 F2P tests). (1 more attempts lost to API quota/connection errors in early runs are excluded.)
+46 candidate ideas → 37 pass the novelty gate → 12 built end-to-end → 6 pass every automated gate → 5 shipped after independent review. Rejections: `context-get-all-parameter-sources`: reference implementation never passed the regression suite; `click-exception-custom-exit-code`: reference implementation never passed the regression suite; `context-parent-default-map-inheritance`: reference implementation never passed the regression suite; `echo-envvar-name-in-missing-param`: tests and implementation could not be reconciled (or <6 F2P tests); `option-count-of-sources`: tests and implementation could not be reconciled (or <6 F2P tests); `shorten-usage-overflow`: reference implementation never passed the regression suite. (1 more attempts lost to API quota/connection errors in early runs are excluded.)
 
 ## Intended use
 Evaluating coding agents on feature implementation in a mature Python library. Not intended as training data

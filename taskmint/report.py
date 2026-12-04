@@ -188,18 +188,24 @@ def site_data(tasks: list[Path], work: Path, div: dict, ctm: dict) -> dict:
             "timings": s.get("timings", {}), "history": s.get("history", [])[-40:], "seed": s.get("_seed"),
         })
     from .repo import ensure_base, upstream_head
-    tot = {"candidates": 0, "attempted": 0, "accepted": 0}
-    for r in runs:
-        for k in tot:
-            tot[k] += int(r["funnel"].get(k, 0) or 0)
+    # funnel over all runs: ideas -> novel -> attempted (excluding API-quota crashes) -> passed all gates -> shipped
+    novelty, ideas = [], 0
+    for cp in sorted((work / "runs").glob("*/candidates.json")):
+        c = _load_json(cp, {})
+        ideas += len(c.get("candidates", []))
+        novelty += c.get("novelty", [])
+    attempted = [s for s in states.values() if not _is_infra(s.get("reject_reason") or "")]
+    tot = {"candidates": ideas, "novel": sum(1 for n in novelty if n.get("novel")),
+           "attempted": len(attempted), "passed_gates": sum(s.get("status") == "ok" for s in attempted),
+           "accepted": len(tasks)}
     return {
         "generated_at": time.strftime("%Y-%m-%d %H:%M:%S"),
         "repo": {"url": CLICK.url, "base_ref": CLICK.base_ref, "base_commit": CLICK.base_commit,
                  "upstream_head": upstream_head(CLICK, ensure_base(CLICK, work))},
-        "models": {"ideation/tests": "deepseek:deepseek-flash", "implementation/arbitration/audit": "deepseek:deepseek-v4-pro",
+        "models": {"generator": "deepseek:deepseek-v4-pro + deepseek-flash", "ideation/tests": "deepseek:deepseek-flash", "implementation/arbitration/audit": "deepseek:deepseek-v4-pro",
                    "early runs": "gemini:gemini-3.6-flash, gemini:gemini-3.5-flash",
                    "blind solver": "Gemini 4 Neon (Antigravity)", "reviewer": "Claude Opus 5.5 (Antigravity)"},
-        "funnel": tot | {"shipped": len(tasks)}, "runs": runs, "usage": usage,
+        "funnel": tot | {"shipped": len(tasks)}, "runs": runs, "usage": usage, "novelty": novelty,
         "rejected": [x for r in runs for x in r["rejected"]],
         "tasks": out_tasks, "diversity": div, "cross_task_matrix": ctm,
     }
@@ -251,8 +257,8 @@ def dataset_card(sd: dict) -> str:
     m = sd["diversity"].get("max", {})
     ctm = sd["cross_task_matrix"]
     f = sd["funnel"]
-    funnel = (f"{f['candidates']} candidate ideas → {f['attempted']} attempted → {f['accepted']} accepted by the "
-              f"pipeline → {f['shipped']} shipped after audit. Rejections: "
+    funnel = (f"{f['candidates']} candidate ideas → {f['novel']} pass the novelty gate → {f['attempted']} built end-to-end → "
+              f"{f['passed_gates']} pass every automated gate → {f['shipped']} shipped after independent review. Rejections: "
               + "; ".join(f"`{r['slug']}`: {r['reason']}" for r in sd["rejected"] if not r.get("infra"))
               + f". ({sum(1 for r in sd['rejected'] if r.get('infra'))} more attempts lost to API quota/connection "
               "errors in early runs are excluded.)")

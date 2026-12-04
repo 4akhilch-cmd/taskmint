@@ -1,10 +1,10 @@
 {
- "generated_at": "2026-12-04 19:39:43",
+ "generated_at": "2026-12-04 19:44:27",
  "results": [
   {
    "task": "click-choice-normalization-hint",
    "calibration": {
-    "f2p": 23,
+    "f2p": 28,
     "p2p": 2410,
     "feature_tests_not_f2p": [],
     "regressions_with_gold": [],
@@ -13,25 +13,25 @@
    "nop": {
     "agent": "nop",
     "reward": 0.0,
-    "seconds": 22.2,
+    "seconds": 22.9,
     "exit_code": 0
    },
    "oracle": {
     "agent": "oracle",
     "reward": 1.0,
-    "seconds": 19.8,
+    "seconds": 22.6,
     "exit_code": 0
    },
    "tamper": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 19.7,
+    "seconds": 23.4,
     "exit_code": 0
    },
    "sabotage": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 20.0,
+    "seconds": 23.0,
     "exit_code": 0
    },
    "pass": true
@@ -39,37 +39,34 @@
   {
    "task": "click-cli-runner-env-reset",
    "calibration": {
-    "f2p": 18,
+    "f2p": 19,
     "p2p": 2410,
-    "feature_tests_not_f2p": [
-     "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_preserves_default_testing_env",
-     "tests/test_feature_cli_runner_env_reset.py::test_r5_make_env_reset_true_preserves_default_testing_env"
-    ],
+    "feature_tests_not_f2p": [],
     "regressions_with_gold": [],
     "linux_base_passed": 2410
    },
    "nop": {
     "agent": "nop",
     "reward": 0.0,
-    "seconds": 27.4,
+    "seconds": 24.5,
     "exit_code": 0
    },
    "oracle": {
     "agent": "oracle",
     "reward": 1.0,
-    "seconds": 26.8,
+    "seconds": 24.6,
     "exit_code": 0
    },
    "tamper": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 26.6,
+    "seconds": 23.3,
     "exit_code": 0
    },
    "sabotage": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 27.6,
+    "seconds": 24.1,
     "exit_code": 0
    },
    "pass": true
@@ -86,25 +83,25 @@
    "nop": {
     "agent": "nop",
     "reward": 0.0,
-    "seconds": 24.3,
+    "seconds": 23.5,
     "exit_code": 0
    },
    "oracle": {
     "agent": "oracle",
     "reward": 1.0,
-    "seconds": 23.8,
+    "seconds": 23.4,
     "exit_code": 0
    },
    "tamper": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 24.2,
+    "seconds": 23.5,
     "exit_code": 0
    },
    "sabotage": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 24.1,
+    "seconds": 23.7,
     "exit_code": 0
    },
    "pass": true
@@ -121,25 +118,25 @@
    "nop": {
     "agent": "nop",
     "reward": 0.0,
-    "seconds": 27.2,
+    "seconds": 24.2,
     "exit_code": 0
    },
    "oracle": {
     "agent": "oracle",
     "reward": 1.0,
-    "seconds": 26.0,
+    "seconds": 23.7,
     "exit_code": 0
    },
    "tamper": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 26.3,
+    "seconds": 24.1,
     "exit_code": 0
    },
    "sabotage": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 26.9,
+    "seconds": 24.4,
     "exit_code": 0
    },
    "pass": true
@@ -156,65 +153,30 @@
    "nop": {
     "agent": "nop",
     "reward": 0.0,
-    "seconds": 28.2,
+    "seconds": 27.5,
     "exit_code": 0
    },
    "oracle": {
     "agent": "oracle",
     "reward": 1.0,
+    "seconds": 26.6,
+    "exit_code": 0
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 26.5,
+    "exit_code": 0
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
     "seconds": 27.6,
-    "exit_code": 0
-   },
-   "tamper": {
-    "agent": "oracle",
-    "reward": 0.0,
-    "seconds": 27.8,
-    "exit_code": 0
-   },
-   "sabotage": {
-    "agent": "oracle",
-    "reward": 0.0,
-    "seconds": 28.2,
-    "exit_code": 0
-   },
-   "pass": true
-  },
-  {
-   "task": "click-runner-capture-raw-args",
-   "calibration": {
-    "f2p": 23,
-    "p2p": 2410,
-    "feature_tests_not_f2p": [],
-    "regressions_with_gold": [],
-    "linux_base_passed": 2410
-   },
-   "nop": {
-    "agent": "nop",
-    "reward": 0.0,
-    "seconds": 28.1,
-    "exit_code": 0
-   },
-   "oracle": {
-    "agent": "oracle",
-    "reward": 1.0,
-    "seconds": 25.8,
-    "exit_code": 0
-   },
-   "tamper": {
-    "agent": "oracle",
-    "reward": 0.0,
-    "seconds": 25.6,
-    "exit_code": 0
-   },
-   "sabotage": {
-    "agent": "oracle",
-    "reward": 0.0,
-    "seconds": 26.0,
     "exit_code": 0
    },
    "pass": true
   }
  ],
- "passed": 6,
- "total": 6
+ "passed": 5,
+ "total": 5
 }
