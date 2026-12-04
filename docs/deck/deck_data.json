@@ -1,0 +1,120 @@
+{
+ "team": "TaskMint",
+ "leader": "Akhil",
+ "cost": "$1.82",
+ "repo": "github.com/4akhilch-cmd/taskmint",
+ "harbor_version": "0.25.0",
+ "n_tasks": 5,
+ "f2p_total": 130,
+ "p2p": 2410,
+ "harbor_pass": 5,
+ "mutation_avg": "0.83",
+ "max_off_diag": 0.0,
+ "div": {
+  "instruction_tfidf_cosine": 0.233,
+  "patch_tfidf_cosine": 0.249,
+  "tests_tfidf_cosine": 0.334,
+  "files_jaccard": 1.0,
+  "symbols_jaccard": 0.0
+ },
+ "funnel": [
+  [
+   "Feature ideas",
+   46
+  ],
+  [
+   "Built end-to-end",
+   12
+  ],
+  [
+   "Passed all gates",
+   6
+  ],
+  [
+   "Passed review",
+   5
+  ]
+ ],
+ "tasks": [
+  {
+   "name": "choice-normalization-hint",
+   "title": "Suggest close Choice matches on invalid choice",
+   "axis": "param-types",
+   "kind": "additive",
+   "difficulty": "medium",
+   "files": "types.py",
+   "f2p": 28,
+   "mutation": "0.88",
+   "nop": "0.0",
+   "oracle": "1.0",
+   "tamper": "0.0",
+   "sabotage": "0.0",
+   "pass": true,
+   "p2p": 2410
+  },
+  {
+   "name": "cli-runner-env-reset",
+   "title": "Support isolated environment execution in CliRunner",
+   "axis": "termui-testing",
+   "kind": "additive",
+   "difficulty": "medium",
+   "files": "testing.py",
+   "f2p": 19,
+   "mutation": "0.60",
+   "nop": "0.0",
+   "oracle": "1.0",
+   "tamper": "0.0",
+   "sabotage": "0.0",
+   "pass": true,
+   "p2p": 2410
+  },
+  {
+   "name": "echo-truncate-width",
+   "title": "Add a max_width truncation option to echo",
+   "axis": "termui-testing",
+   "kind": "additive",
+   "difficulty": "medium",
+   "files": "termui.py, utils.py",
+   "f2p": 42,
+   "mutation": "0.82",
+   "nop": "0.0",
+   "oracle": "1.0",
+   "tamper": "0.0",
+   "sabotage": "0.0",
+   "pass": true,
+   "p2p": 2410
+  },
+  {
+   "name": "path-extension-metavar",
+   "title": "Show allowed file extensions in Path metavar",
+   "axis": "help-output",
+   "kind": "additive",
+   "difficulty": "medium",
+   "files": "types.py",
+   "f2p": 24,
+   "mutation": "1.00",
+   "nop": "0.0",
+   "oracle": "1.0",
+   "tamper": "0.0",
+   "sabotage": "0.0",
+   "pass": true,
+   "p2p": 2410
+  },
+  {
+   "name": "prompt-auto-strip-whitespace",
+   "title": "Support auto-stripping whitespace in interactive prompts",
+   "axis": "termui-testing",
+   "kind": "behaviour change",
+   "difficulty": "easy",
+   "files": "termui.py",
+   "f2p": 17,
+   "mutation": "0.83",
+   "nop": "0.0",
+   "oracle": "1.0",
+   "tamper": "0.0",
+   "sabotage": "0.0",
+   "pass": true,
+   "p2p": 2410
+  }
+ ]
+}

@@ -177,7 +177,7 @@ def site_data(tasks: list[Path], work: Path, div: dict, ctm: dict) -> dict:
             "tests_py": next((t / "tests" / "feature").glob("*.py")).read_text(encoding="utf-8"),
             "f2p": _load_json(t / "tests" / "fail_to_pass.json", []),
             "p2p_count": meta.get("pass_to_pass_count"),
-            "mutation": s.get("mutation", {}),
+            "mutation": _load_json(ROOT / "evidence" / "mutation" / f"{t.name}.json", None) or s.get("mutation", {}),
             "validation": {k: (v[k]["reward"] if isinstance(v.get(k), dict) else v.get(k))
                            for k in ("nop", "oracle", "tamper", "sabotage") if k in v}
                           | ({"calibration": v["calibration"]} if "calibration" in v else {}),
