@@ -148,6 +148,9 @@ def package_run(cfg: RepoConfig, work: Path, out: Path, seed: str, models: list[
     for sp in sorted(run_dir.glob("tasks/*/state.json")):
         t = stages.load(run_dir, sp.parent.name)
         if t.status == "ok":
+            if (out / f"click-{t.slug}" / "task.toml").exists():
+                print(f"== skip click-{t.slug}: already packaged (may contain reviewed edits)")
+                continue
             done.append(write_task(out, cfg, t, p2p, up, models))
             print(f"== packaged {done[-1]}")
     return done

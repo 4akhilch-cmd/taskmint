@@ -1,0 +1,11 @@
+{
+ "task": "click-path-extension-metavar",
+ "checked_at": "2026-12-05 00:52:11",
+ "feature_tests": 24,
+ "f2p": 24,
+ "not_f2p": [],
+ "regressions": [],
+ "upstream_passing": 0,
+ "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+ "ok": true
+}
