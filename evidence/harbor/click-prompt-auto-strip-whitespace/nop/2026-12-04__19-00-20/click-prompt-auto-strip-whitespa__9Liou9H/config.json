@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/click-prompt-auto-strip-whitespace"
+    },
+    "trial_name": "click-prompt-auto-strip-whitespa__9Liou9H",
+    "trials_dir": "evidence/harbor/click-prompt-auto-strip-whitespace/nop/2026-12-04__19-00-20",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "2f255128-32ba-41c7-9afa-56b113cd3917"
+}

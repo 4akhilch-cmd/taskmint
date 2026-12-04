@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "evidence/harbor/click-cli-runner-env-reset/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "tasks/click-cli-runner-env-reset"
+        }
+    ]
+}

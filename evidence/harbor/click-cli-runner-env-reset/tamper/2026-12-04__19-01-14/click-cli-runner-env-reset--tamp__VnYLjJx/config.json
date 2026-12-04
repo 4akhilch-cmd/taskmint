@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "evidence/harbor/_probes/click-cli-runner-env-reset--tamper"
+    },
+    "trial_name": "click-cli-runner-env-reset--tamp__VnYLjJx",
+    "trials_dir": "evidence/harbor/click-cli-runner-env-reset/tamper/2026-12-04__19-01-14",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "267e7507-878b-4a0d-94e3-0ef8e4e3ea37"
+}

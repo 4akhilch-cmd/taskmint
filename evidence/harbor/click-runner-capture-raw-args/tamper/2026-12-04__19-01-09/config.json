@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "evidence/harbor/click-runner-capture-raw-args/tamper",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "evidence/harbor/_probes/click-runner-capture-raw-args--tamper"
+        }
+    ]
+}

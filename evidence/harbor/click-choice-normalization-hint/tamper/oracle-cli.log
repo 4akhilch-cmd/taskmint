@@ -1,0 +1,26 @@
+  1/1 Mean: 0.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:16 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 16s
+Results written to 
+evidence/harbor/click-choice-normalization-hint/tamper/2026-12-04__19-00-53/resu
+lt.json
+Inspect results by running `harbor view 
+evidence/harbor/click-choice-normalization-hint/tamper`
+Share results by running `harbor upload 
+evidence/harbor/click-choice-normalization-hint/tamper/2026-12-04__19-00-53`
+
+
+--- stderr ---

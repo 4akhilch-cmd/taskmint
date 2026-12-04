@@ -1,0 +1,40 @@
+{
+ "generated_at": "2026-12-04 19:01:32",
+ "results": [
+  {
+   "task": "click-choice-normalization-hint",
+   "calibration": {
+    "f2p": 23,
+    "p2p": 2410,
+    "feature_tests_not_f2p": [],
+    "regressions_with_gold": [],
+    "linux_base_passed": 2410
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 22.2,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 19.8,
+    "exit_code": 0
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 19.7,
+    "exit_code": 0
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 20.0,
+    "exit_code": 0
+   },
+   "pass": true
+  }
+ ]
+}

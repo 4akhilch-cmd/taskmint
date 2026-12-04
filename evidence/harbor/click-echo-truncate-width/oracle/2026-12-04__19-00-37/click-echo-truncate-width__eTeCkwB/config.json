@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click-echo-truncate-width"
+    },
+    "trial_name": "click-echo-truncate-width__eTeCkwB",
+    "trials_dir": "evidence/harbor/click-echo-truncate-width/oracle/2026-12-04__19-00-37",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "695ca82a-376c-4408-b22f-089fb99e1147"
+}

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "evidence/harbor/_probes/click-cli-runner-env-reset--sabotage"
+    },
+    "trial_name": "click-cli-runner-env-reset--sabo__8wYN6vj",
+    "trials_dir": "evidence/harbor/click-cli-runner-env-reset/sabotage/2026-12-04__19-01-40",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "84683d39-5a35-4576-af1f-aff4a3150d81"
+}

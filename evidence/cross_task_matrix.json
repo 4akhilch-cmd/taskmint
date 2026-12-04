@@ -1,0 +1,48 @@
+{
+ "tasks": [
+  "click-choice-normalization-hint",
+  "click-cli-runner-env-reset",
+  "click-echo-truncate-width",
+  "click-prompt-auto-strip-whitespace",
+  "click-runner-capture-raw-args"
+ ],
+ "matrix": [
+  [
+   1.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "diagonal_all_one": true,
+ "max_off_diagonal": 0.0
+}

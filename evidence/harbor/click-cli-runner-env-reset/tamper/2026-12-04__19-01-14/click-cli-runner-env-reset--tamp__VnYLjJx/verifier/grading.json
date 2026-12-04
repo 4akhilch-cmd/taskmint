@@ -1,0 +1,29 @@
+{
+ "reward": 0.0,
+ "pytest_exit_code": 1,
+ "fail_to_pass_total": 18,
+ "fail_to_pass_passed": 0,
+ "fail_to_pass_failed": [
+  "tests/test_feature_cli_runner_env_reset.py::test_r1_invoke_accepts_env_reset_kwarg",
+  "tests/test_feature_cli_runner_env_reset.py::test_r1_make_env_accepts_env_reset_kwarg",
+  "tests/test_feature_cli_runner_env_reset.py::test_r1_make_env_and_invoke_with_explicit_env_reset_true",
+  "tests/test_feature_cli_runner_env_reset.py::test_r2_invoke_default_false_inherits_host_env",
+  "tests/test_feature_cli_runner_env_reset.py::test_r2_make_env_default_false_inherits_host_env",
+  "tests/test_feature_cli_runner_env_reset.py::test_r3_make_env_reset_true_clears_multiple_host_vars",
+  "tests/test_feature_cli_runner_env_reset.py::test_r3_make_env_reset_true_excludes_host_env",
+  "tests/test_feature_cli_runner_env_reset.py::test_r3_make_env_reset_true_returns_dict_without_host_vars",
+  "tests/test_feature_cli_runner_env_reset.py::test_r4_invoke_reset_true_applies_runner_and_explicit_env",
+  "tests/test_feature_cli_runner_env_reset.py::test_r4_invoke_reset_true_env_param_overrides_runner_env",
+  "tests/test_feature_cli_runner_env_reset.py::test_r4_make_env_reset_true_override_precedence_over_runner_env",
+  "tests/test_feature_cli_runner_env_reset.py::test_r4_make_env_reset_true_preserves_overrides",
+  "tests/test_feature_cli_runner_env_reset.py::test_r4_make_env_reset_true_preserves_runner_env",
+  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_allows_overriding_default_testing_env",
+  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_host_env_unavailable_during_execution",
+  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_after_completion",
+  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_command_exception",
+  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ"
+ ],
+ "pass_to_pass_total": 2410,
+ "pass_to_pass_failed": [],
+ "pass_to_pass_failed_count": 0
+}

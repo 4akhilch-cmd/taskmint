@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/click-runner-capture-raw-args"
+    },
+    "trial_name": "click-runner-capture-raw-args__cCdxPW3",
+    "trials_dir": "evidence/harbor/click-runner-capture-raw-args/nop/2026-12-04__19-00-16",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "165876bf-9c12-40d0-b8da-582848aafb15"
+}

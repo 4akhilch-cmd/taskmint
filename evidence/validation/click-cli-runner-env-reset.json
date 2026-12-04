@@ -1,0 +1,43 @@
+{
+ "generated_at": "2026-12-04 19:02:07",
+ "results": [
+  {
+   "task": "click-cli-runner-env-reset",
+   "calibration": {
+    "f2p": 18,
+    "p2p": 2410,
+    "feature_tests_not_f2p": [
+     "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_preserves_default_testing_env",
+     "tests/test_feature_cli_runner_env_reset.py::test_r5_make_env_reset_true_preserves_default_testing_env"
+    ],
+    "regressions_with_gold": [],
+    "linux_base_passed": 2410
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 27.4,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 26.8,
+    "exit_code": 0
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 26.6,
+    "exit_code": 0
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 27.6,
+    "exit_code": 0
+   },
+   "pass": true
+  }
+ ]
+}

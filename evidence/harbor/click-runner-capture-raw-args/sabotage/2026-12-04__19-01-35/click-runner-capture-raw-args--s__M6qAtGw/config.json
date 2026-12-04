@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "evidence/harbor/_probes/click-runner-capture-raw-args--sabotage"
+    },
+    "trial_name": "click-runner-capture-raw-args--s__M6qAtGw",
+    "trials_dir": "evidence/harbor/click-runner-capture-raw-args/sabotage/2026-12-04__19-01-35",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "93ca4d28-06a3-4905-9984-271a068bb7a1"
+}

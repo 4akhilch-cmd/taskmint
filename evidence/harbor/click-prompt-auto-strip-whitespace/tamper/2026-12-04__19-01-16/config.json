@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "evidence/harbor/click-prompt-auto-strip-whitespace/tamper",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "evidence/harbor/_probes/click-prompt-auto-strip-whitespace--tamper"
+        }
+    ]
+}

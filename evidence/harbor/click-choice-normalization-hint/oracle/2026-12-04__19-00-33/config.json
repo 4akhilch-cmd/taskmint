@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "evidence/harbor/click-choice-normalization-hint/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click-choice-normalization-hint"
+        }
+    ]
+}

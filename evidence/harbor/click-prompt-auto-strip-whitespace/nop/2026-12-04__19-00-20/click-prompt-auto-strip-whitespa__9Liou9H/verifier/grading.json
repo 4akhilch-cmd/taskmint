@@ -1,0 +1,28 @@
+{
+ "reward": 0.0,
+ "pytest_exit_code": 1,
+ "fail_to_pass_total": 17,
+ "fail_to_pass_passed": 0,
+ "fail_to_pass_failed": [
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r1_accepts_auto_strip_param_false",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r1_accepts_auto_strip_param_true",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r1_default_auto_strip_is_true",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r2_auto_strip_true_before_choice_conversion",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r2_auto_strip_true_before_value_proc",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r2_auto_strip_true_strips_leading_trailing_whitespace",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r3_auto_strip_false_fails_choice_match",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r3_auto_strip_false_preserves_whitespace",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r3_auto_strip_false_with_value_proc",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_auto_strip_false_whitespace_only_keeps_spaces",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_whitespace_only_returns_default",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_whitespace_only_without_default_reprompts",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_explicit_auto_strip_false",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_explicit_auto_strip_true",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_auto_strip_false_matches",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_auto_strip_true_matches",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_mismatch_when_auto_strip_false"
+ ],
+ "pass_to_pass_total": 2410,
+ "pass_to_pass_failed": [],
+ "pass_to_pass_failed_count": 0
+}

@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click-cli-runner-env-reset"
+    },
+    "trial_name": "click-cli-runner-env-reset__nCdV9jk",
+    "trials_dir": "evidence/harbor/click-cli-runner-env-reset/oracle/2026-12-04__19-00-47",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "93935155-b214-42ba-89b9-5a2b21203b3e"
+}

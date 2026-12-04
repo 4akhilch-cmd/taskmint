@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "tasks/click-choice-normalization-hint"
+    },
+    "trial_name": "click-choice-normalization-hint__WzAWEJa",
+    "trials_dir": "evidence/harbor/click-choice-normalization-hint/oracle/2026-12-04__19-00-33",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "dee96966-5006-4987-85f3-66c9002219fc"
+}

@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "evidence/harbor/click-echo-truncate-width/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click-echo-truncate-width"
+        }
+    ]
+}

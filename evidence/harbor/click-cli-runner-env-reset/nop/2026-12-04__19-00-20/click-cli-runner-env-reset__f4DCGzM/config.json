@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "tasks/click-cli-runner-env-reset"
+    },
+    "trial_name": "click-cli-runner-env-reset__f4DCGzM",
+    "trials_dir": "evidence/harbor/click-cli-runner-env-reset/nop/2026-12-04__19-00-20",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "5910efe5-b5d7-463b-b307-27615bd6c13a"
+}

@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "evidence/harbor/click-runner-capture-raw-args/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click-runner-capture-raw-args"
+        }
+    ]
+}

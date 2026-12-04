@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "evidence/harbor/click-cli-runner-env-reset/tamper",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "evidence/harbor/_probes/click-cli-runner-env-reset--tamper"
+        }
+    ]
+}

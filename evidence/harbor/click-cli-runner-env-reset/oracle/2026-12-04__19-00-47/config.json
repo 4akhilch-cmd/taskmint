@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "evidence/harbor/click-cli-runner-env-reset/oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "tasks/click-cli-runner-env-reset"
+        }
+    ]
+}

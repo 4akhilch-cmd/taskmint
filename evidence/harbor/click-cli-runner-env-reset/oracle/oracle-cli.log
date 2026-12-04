@@ -1,0 +1,26 @@
+  1/1 Mean: 1.000 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:00:21 0:00:00
+adhoc • oracle
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 1.000 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 1.0    │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 21s
+Results written to 
+evidence/harbor/click-cli-runner-env-reset/oracle/2026-12-04__19-00-47/result.js
+on
+Inspect results by running `harbor view 
+evidence/harbor/click-cli-runner-env-reset/oracle`
+Share results by running `harbor upload 
+evidence/harbor/click-cli-runner-env-reset/oracle/2026-12-04__19-00-47`
+
+
+--- stderr ---
