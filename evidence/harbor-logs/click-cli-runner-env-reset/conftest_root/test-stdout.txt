@@ -36,7 +36,7 @@ ss..................ss.................................................. [ 66%]
 =================================== FAILURES ===================================
 __________________ test_r1_isolation_accepts_env_reset_kwarg ___________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70353c330620>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71edc4385220>
 
     def test_r1_isolation_accepts_env_reset_kwarg(monkeypatch):
         monkeypatch.setenv("HOST_R1_ISO", "x")
@@ -51,9 +51,9 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <contextlib._GeneratorContextManager object at 0x703535df1fa0>
-func = <function CliRunner.isolation at 0x70353c42c720>
-args = (<click.testing.CliRunner object at 0x703535df2ba0>,)
+self = <contextlib._GeneratorContextManager object at 0x71edbdf72780>
+func = <function CliRunner.isolation at 0x71edc44bc720>
+args = (<click.testing.CliRunner object at 0x71edbdf72540>,)
 kwds = {'env_reset': False}
 
     def __init__(self, func, args, kwds):
@@ -64,7 +64,7 @@ E       TypeError: CliRunner.isolation() got an unexpected keyword argument 'env
 /usr/local/lib/python3.12/contextlib.py:105: TypeError
 ___________________ test_r2_isolation_default_keeps_host_env ___________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x703535df3e90>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71edbdf73aa0>
 
     def test_r2_isolation_default_keeps_host_env(monkeypatch):
         monkeypatch.setenv("HOST_R2_ISO", "kept")
@@ -79,9 +79,9 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <contextlib._GeneratorContextManager object at 0x703535df25a0>
-func = <function CliRunner.isolation at 0x70353c42c720>
-args = (<click.testing.CliRunner object at 0x703535df1b20>,)
+self = <contextlib._GeneratorContextManager object at 0x71edbdf72720>
+func = <function CliRunner.isolation at 0x71edc44bc720>
+args = (<click.testing.CliRunner object at 0x71edbdf713d0>,)
 kwds = {'env_reset': False}
 
     def __init__(self, func, args, kwds):
@@ -92,7 +92,7 @@ E       TypeError: CliRunner.isolation() got an unexpected keyword argument 'env
 /usr/local/lib/python3.12/contextlib.py:105: TypeError
 ________ test_r3_isolation_reset_true_environ_is_exactly_runner_and_env ________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x703535df3bf0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71edbdf73f80>
 
     def test_r3_isolation_reset_true_environ_is_exactly_runner_and_env(monkeypatch):
         monkeypatch.setenv("HOST_R3_A", "1")
@@ -107,9 +107,9 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <contextlib._GeneratorContextManager object at 0x703535df0e30>
-func = <function CliRunner.isolation at 0x70353c42c720>
-args = (<click.testing.CliRunner object at 0x703535df2870>,)
+self = <contextlib._GeneratorContextManager object at 0x71edbdf724b0>
+func = <function CliRunner.isolation at 0x71edc44bc720>
+args = (<click.testing.CliRunner object at 0x71edbdf72cf0>,)
 kwds = {'env': {'BASE': 'b2', 'EXTRA': 'e'}, 'env_reset': True}
 
     def __init__(self, func, args, kwds):
@@ -120,7 +120,7 @@ E       TypeError: CliRunner.isolation() got an unexpected keyword argument 'env
 /usr/local/lib/python3.12/contextlib.py:105: TypeError
 __________ test_r3_isolation_reset_true_restores_environ_after_block ___________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x703535df3c20>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71edbdf73e60>
 
     def test_r3_isolation_reset_true_restores_environ_after_block(monkeypatch):
         monkeypatch.setenv("HOST_R3_B", "keep")
@@ -136,9 +136,9 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <contextlib._GeneratorContextManager object at 0x703535df3ec0>
-func = <function CliRunner.isolation at 0x70353c42c720>
-args = (<click.testing.CliRunner object at 0x7035361915e0>,)
+self = <contextlib._GeneratorContextManager object at 0x71edbdf74260>
+func = <function CliRunner.isolation at 0x71edc44bc720>
+args = (<click.testing.CliRunner object at 0x71edbdf73fb0>,)
 kwds = {'env': {'TMP_R3': 't'}, 'env_reset': True}
 
     def __init__(self, func, args, kwds):
@@ -149,7 +149,7 @@ E       TypeError: CliRunner.isolation() got an unexpected keyword argument 'env
 /usr/local/lib/python3.12/contextlib.py:105: TypeError
 ______________ test_r5_invoke_reset_true_environ_has_no_host_keys ______________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x703535df4b60>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71edbdf74ce0>
 
     def test_r5_invoke_reset_true_environ_has_no_host_keys(monkeypatch):
         monkeypatch.setenv("HOST_R5_ANY", "h")
@@ -168,7 +168,7 @@ E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected ke
 tests/test_feature_cli_runner_env_reset.py:51: AssertionError
 ____________________ test_r1_invoke_accepts_env_reset_kwarg ____________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x703535df5fa0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71edbdf76480>
 
     def test_r1_invoke_accepts_env_reset_kwarg(monkeypatch):
         monkeypatch.setenv("TEST_R1_HOST", "present")
@@ -186,7 +186,7 @@ E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected ke
 tests/test_feature_cli_runner_env_reset.py:64: AssertionError
 ________________ test_r2_invoke_default_false_inherits_host_env ________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x703535df49b0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71edbdf74b00>
 
     def test_r2_invoke_default_false_inherits_host_env(monkeypatch):
         monkeypatch.setenv("TEST_R2_INVOKE_VAR", "inherited_val")
@@ -209,7 +209,7 @@ E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected ke
 tests/test_feature_cli_runner_env_reset.py:86: AssertionError
 __________ test_r4_invoke_reset_true_applies_runner_and_explicit_env ___________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x703535df3bc0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71edbdf73e60>
 
     def test_r4_invoke_reset_true_applies_runner_and_explicit_env(monkeypatch):
         monkeypatch.setenv("HOST_SECRET_R4", "should_not_see")
@@ -229,7 +229,7 @@ E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected ke
 tests/test_feature_cli_runner_env_reset.py:101: AssertionError
 ___________ test_r4_invoke_reset_true_env_param_overrides_runner_env ___________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x703535df2db0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71edbdf73ef0>
 
     def test_r4_invoke_reset_true_env_param_overrides_runner_env(monkeypatch):
         monkeypatch.setenv("HOST_VAR_INVOKE", "host_val")
@@ -249,7 +249,7 @@ E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected ke
 tests/test_feature_cli_runner_env_reset.py:116: AssertionError
 _______ test_r5_invoke_reset_true_host_env_unavailable_during_execution ________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x703535df3c20>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71edbdf73fb0>
 
     def test_r5_invoke_reset_true_host_env_unavailable_during_execution(monkeypatch):
         monkeypatch.setenv("SECRET_API_KEY", "super_secret_123")
@@ -268,7 +268,7 @@ E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected ke
 tests/test_feature_cli_runner_env_reset.py:130: AssertionError
 _______ test_r6_invoke_reset_true_restores_host_environ_after_completion _______
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x703535df5070>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71edbdf75580>
 
     def test_r6_invoke_reset_true_restores_host_environ_after_completion(monkeypatch):
         monkeypatch.setenv("PRESERVED_HOST_VAR", "original_state")
@@ -287,7 +287,7 @@ E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected ke
 tests/test_feature_cli_runner_env_reset.py:144: AssertionError
 _____ test_r6_invoke_reset_true_restores_host_environ_on_command_exception _____
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x703535df64b0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71edbdf76b10>
 
     def test_r6_invoke_reset_true_restores_host_environ_on_command_exception(monkeypatch):
         monkeypatch.setenv("CRASH_TEST_VAR", "must_be_restored")
@@ -307,7 +307,7 @@ E        +    where TypeError("Context.__init__() got an unexpected keyword argu
 tests/test_feature_cli_runner_env_reset.py:161: AssertionError
 __ test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ ___
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x703535df7440>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71edbdf77f20>
 
     def test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ(monkeypatch):
         monkeypatch.setenv("HOST_EXISTING", "original_value")
@@ -326,7 +326,7 @@ E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected ke
 tests/test_feature_cli_runner_env_reset.py:177: AssertionError
 ________ test_r6_invoke_reset_true_restores_host_environ_on_system_exit ________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x703535df68d0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71edbdf76960>
 
     def test_r6_invoke_reset_true_restores_host_environ_on_system_exit(monkeypatch):
         import sys
@@ -346,7 +346,7 @@ E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected ke
 tests/test_feature_cli_runner_env_reset.py:194: AssertionError
 _________________ test_r5_invoke_reset_true_none_value_absent __________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x703535df5280>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71edbdf77c80>
 
     def test_r5_invoke_reset_true_none_value_absent(monkeypatch):
         monkeypatch.setenv("HOST_VAR", "secret")
@@ -363,7 +363,7 @@ E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected ke
 tests/test_feature_cli_runner_env_reset.py:206: AssertionError
 _______________ test_r5_invoke_reset_true_visible_to_subprocess ________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x703535951970>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71edbdc21ac0>
 
     def test_r5_invoke_reset_true_visible_to_subprocess(monkeypatch):
         import subprocess
@@ -396,7 +396,7 @@ E        +  where 1 = <Result TypeError("Context.__init__() got an unexpected ke
 tests/test_feature_cli_runner_env_reset.py:233: AssertionError
 _______ test_r6_invoke_reset_true_restores_environ_on_uncaught_exception _______
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x703535951af0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x71edbdc218b0>
 
     def test_r6_invoke_reset_true_restores_environ_on_uncaught_exception(monkeypatch):
         monkeypatch.setenv("HOST_UNCAUGHT_R6", "original")
@@ -484,7 +484,7 @@ FAILED tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_res
 FAILED tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_none_value_absent
 FAILED tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_visible_to_subprocess
 FAILED tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_environ_on_uncaught_exception
-17 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.27s
+17 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.98s
 feature tests passed: 0/13  regressions failed: 0/2434  canaries failed as required: 4/4
 reward: 0.0
 final reward: 0.0

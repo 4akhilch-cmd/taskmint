@@ -1,0 +1,75 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..b62e3d3 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -147,6 +147,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    auto_strip: bool | None = None,
+ ) -> str: ...
+ 
+ 
+@@ -162,6 +163,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    auto_strip: bool | None = None,
+ ) -> V: ...
+ 
+ 
+@@ -176,6 +178,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    auto_strip: bool | None = None,
+ ) -> V:
+     """Prompts a user for input.  This is a convenience function that can
+     be used to prompt a user for input later.
+@@ -205,6 +208,9 @@ def prompt(
+                          For example if type is a Choice of either day or week,
+                          show_choices is true and text is "Group by" then the
+                          prompt will be "Group by (day, week): ".
++    :param auto_strip: Strip leading and trailing whitespace from input.
++        Defaults to ``True`` unless ``hide_input`` is ``True``, in which
++        case it defaults to ``False``.
+ 
+     .. versionchanged:: 8.5.0
+         Generically typed: the return type is narrowed by ``type``,
+@@ -244,6 +250,9 @@ def prompt(
+                 echo(None, err=err)
+             raise Abort() from None
+ 
++    if auto_strip is None:
++        auto_strip = not hide_input
++
+     if value_proc is None:
+         value_proc = convert_type(type, default)
+ 
+@@ -260,6 +269,8 @@ def prompt(
+     while True:
+         while True:
+             value = prompt_func(prompt)
++            if auto_strip:
++                value = value.strip()
+             if value:
+                 break
+             elif default is not None:
+@@ -276,12 +287,15 @@ def prompt(
+             continue
+         if not confirmation_prompt:
+             return result
++        expected = value.strip() if auto_strip and isinstance(value, str) else value
+         while True:
+             value2 = prompt_func(confirmation_prompt)
+-            is_empty = not value and not value2
++            if auto_strip:
++                value2 = value2.strip()
++            is_empty = not expected and not value2
+             if value2 or is_empty:
+                 break
+-        if value == value2:
++        if expected == value2:
+             return result
+         echo(_("Error: The two entered values do not match."), err=err)
+ 

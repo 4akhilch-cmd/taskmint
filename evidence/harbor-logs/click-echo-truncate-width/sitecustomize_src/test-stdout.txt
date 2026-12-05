@@ -51,7 +51,7 @@ _________________________ test_r1_secho_none_unchanged _________________________
 tests/test_feature_echo_truncate_width.py:21: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abc', file = <_io.StringIO object at 0x738e943efdc0>, nl = True
+message = 'abc', file = <_io.StringIO object at 0x764ae3d37dc0>, nl = True
 err = False, color = None, styles = {'max_width': None}
 
     def secho(
@@ -311,7 +311,7 @@ ____________________ test_r7_secho_styles_before_truncation ____________________
 tests/test_feature_echo_truncate_width.py:217: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x738e8fd86200>
+message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x764adf6da200>
 nl = True, err = False, color = True, styles = {'fg': 'green', 'max_width': 10}
 
     def secho(
@@ -359,7 +359,7 @@ _________________ test_r7_secho_max_width_not_treated_as_style _________________
 tests/test_feature_echo_truncate_width.py:225: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x738e8fd85e40>
+message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x764adf6d9e40>
 nl = True, err = False, color = None, styles = {'max_width': 10}
 
     def secho(
@@ -406,7 +406,7 @@ __________________________ test_r7_secho_returns_none __________________________
 tests/test_feature_echo_truncate_width.py:231: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x738e943ef700>
+message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x764ae3d37700>
 nl = True, err = False, color = None, styles = {'max_width': 10}
 
     def secho(
@@ -452,7 +452,7 @@ ________________ test_r7_secho_exact_width_styled_not_truncated ________________
 tests/test_feature_echo_truncate_width.py:237: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdefghij', file = <_io.StringIO object at 0x738e8fd86200>
+message = 'abcdefghij', file = <_io.StringIO object at 0x764adf6da200>
 nl = True, err = False, color = True, styles = {'fg': 'green', 'max_width': 10}
 
     def secho(
@@ -491,7 +491,7 @@ E           TypeError: style() got an unexpected keyword argument 'max_width'
 src/click/termui.py:809: TypeError
 __________________________ test_r2_cli_echo_truncates __________________________
 
-runner = <click.testing.CliRunner object at 0x738e8f88c320>
+runner = <click.testing.CliRunner object at 0x764adf1e96d0>
 
     def test_r2_cli_echo_truncates(runner):
         @click.command()
@@ -506,7 +506,7 @@ E        +  where 1 = <Result TypeError("echo() got an unexpected keyword argume
 tests/test_feature_echo_truncate_width.py:251: AssertionError
 _________________________ test_r7_cli_secho_truncates __________________________
 
-runner = <click.testing.CliRunner object at 0x738e8f88f860>
+runner = <click.testing.CliRunner object at 0x764adf1ea5a0>
 
     def test_r7_cli_secho_truncates(runner):
         @click.command()
@@ -521,7 +521,7 @@ E        +  where 1 = <Result TypeError("style() got an unexpected keyword argum
 tests/test_feature_echo_truncate_width.py:261: AssertionError
 _______________________ test_r1_cli_echo_none_unchanged ________________________
 
-runner = <click.testing.CliRunner object at 0x738e8f3e46b0>
+runner = <click.testing.CliRunner object at 0x764adf0a0ad0>
 
     def test_r1_cli_echo_none_unchanged(runner):
         @click.command()
@@ -632,13 +632,13 @@ width = 2
     @pytest.mark.parametrize("width", [2, 1, 0, -5])
     def test_r7_secho_width_below_three_raises(width):
         buf = io.StringIO()
-        with pytest.raises(ValueError, match=r"^max_width must be at least 5\.$"):
+        with pytest.raises(ValueError, match=r"^max_width must be at least 3\.$"):
 >           click.secho("abcdef", fg="green", file=buf, max_width=width, color=True)
 
 tests/test_feature_echo_truncate_width.py:320: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdef', file = <_io.StringIO object at 0x738e8fd86bc0>, nl = True
+message = 'abcdef', file = <_io.StringIO object at 0x764adf6dabc0>, nl = True
 err = False, color = True, styles = {'fg': 'green', 'max_width': 2}
 
     def secho(
@@ -682,13 +682,13 @@ width = 1
     @pytest.mark.parametrize("width", [2, 1, 0, -5])
     def test_r7_secho_width_below_three_raises(width):
         buf = io.StringIO()
-        with pytest.raises(ValueError, match=r"^max_width must be at least 5\.$"):
+        with pytest.raises(ValueError, match=r"^max_width must be at least 3\.$"):
 >           click.secho("abcdef", fg="green", file=buf, max_width=width, color=True)
 
 tests/test_feature_echo_truncate_width.py:320: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdef', file = <_io.StringIO object at 0x738e8fd86a40>, nl = True
+message = 'abcdef', file = <_io.StringIO object at 0x764adf6daa40>, nl = True
 err = False, color = True, styles = {'fg': 'green', 'max_width': 1}
 
     def secho(
@@ -732,13 +732,13 @@ width = 0
     @pytest.mark.parametrize("width", [2, 1, 0, -5])
     def test_r7_secho_width_below_three_raises(width):
         buf = io.StringIO()
-        with pytest.raises(ValueError, match=r"^max_width must be at least 5\.$"):
+        with pytest.raises(ValueError, match=r"^max_width must be at least 3\.$"):
 >           click.secho("abcdef", fg="green", file=buf, max_width=width, color=True)
 
 tests/test_feature_echo_truncate_width.py:320: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdef', file = <_io.StringIO object at 0x738e8fd86800>, nl = True
+message = 'abcdef', file = <_io.StringIO object at 0x764adf6da800>, nl = True
 err = False, color = True, styles = {'fg': 'green', 'max_width': 0}
 
     def secho(
@@ -782,13 +782,13 @@ width = -5
     @pytest.mark.parametrize("width", [2, 1, 0, -5])
     def test_r7_secho_width_below_three_raises(width):
         buf = io.StringIO()
-        with pytest.raises(ValueError, match=r"^max_width must be at least 5\.$"):
+        with pytest.raises(ValueError, match=r"^max_width must be at least 3\.$"):
 >           click.secho("abcdef", fg="green", file=buf, max_width=width, color=True)
 
 tests/test_feature_echo_truncate_width.py:320: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdef', file = <_io.StringIO object at 0x738e8fd86500>, nl = True
+message = 'abcdef', file = <_io.StringIO object at 0x764adf6da500>, nl = True
 err = False, color = True, styles = {'fg': 'green', 'max_width': -5}
 
     def secho(
@@ -855,8 +855,8 @@ _____________ test_r1_echo_and_secho_docstrings_document_max_width _____________
         assert click.echo.__doc__ is not None
 >       assert "max_width" in click.echo.__doc__
 E       AssertionError: assert 'max_width' in 'Print a message and newline to stdout or a file. This should be\n    used instead of :func:`print` because it provide...e ``err`` parameter.\n\n    .. versionchanged:: 2.0\n        Support colors on Windows if colorama is installed.\n    '
-E        +  where 'Print a message and newline to stdout or a file. This should be\n    used instead of :func:`print` because it provide...e ``err`` parameter.\n\n    .. versionchanged:: 2.0\n        Support colors on Windows if colorama is installed.\n    ' = <function echo at 0x738e9604ce00>.__doc__
-E        +    where <function echo at 0x738e9604ce00> = click.echo
+E        +  where 'Print a message and newline to stdout or a file. This should be\n    used instead of :func:`print` because it provide...e ``err`` parameter.\n\n    .. versionchanged:: 2.0\n        Support colors on Windows if colorama is installed.\n    ' = <function echo at 0x764ae59ace00>.__doc__
+E        +    where <function echo at 0x764ae59ace00> = click.echo
 
 tests/test_feature_echo_truncate_width.py:365: AssertionError
 __________ test_r4_trailing_cr_at_end_of_message_kept_and_not_counted __________
@@ -945,7 +945,7 @@ FAILED tests/test_feature_echo_truncate_width.py::test_r4_trailing_cr_at_end_of_
 FAILED tests/test_feature_echo_truncate_width.py::test_r4_mid_line_cr_is_not_a_line_separator
 FAILED tests/test_feature_echo_truncate_width.py::test_r3_non_sgr_csi_sequence_not_counted
 FAILED tests/test_feature_echo_truncate_width.py::test_r3_width_counts_code_points_not_bytes
-53 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.15s
-feature tests passed: 0/40  regressions failed: 0/2434  canaries failed as required: 13/13
+53 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.59s
+feature tests passed: 0/43  regressions failed: 0/2434  canaries failed as required: 10/10
 reward: 0.0
 final reward: 0.0

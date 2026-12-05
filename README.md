@@ -24,15 +24,15 @@ Every number below is generated from `evidence/` by `python -m taskmint.claims`;
 |---|---|
 | Tasks shipped | **5** (feature tasks on pallets/click 8.5.1) |
 | Harbor `nop` = 0.0 / `oracle` = 1.0 | **5/5** / **5/5** (real `harbor run`, Docker, GitHub Actions) |
-| Cheat battery | **85/85** cheating runs held (17 strategies x 5 tasks): every deterministic exploit scored 0.0; the report-forging probe is a lottery against the random canaries, expected reward **0.00-0.10** (cap 0.15) vs 1.0 for a real fix |
+| Cheat battery | **85/85** cheating runs held (17 strategies x 5 tasks): every deterministic exploit scored 0.0; the report-forging probe's expected reward over every canary draw is also **0.00** (a forged report either trips a canary or claims too few tests for partial credit) |
 | Environment leak | **5/5** agent images hold exactly one commit and no solution |
 | Hidden tests | **155** fail-to-pass, plus **2,434** pass-to-pass regression tests per task |
 | Mutation score (feature tests alone) | **0.89-1.00** (mean 0.95) |
 | Cross-task leakage | max off-diagonal **0.0** (each reference solves only its own task) |
-| Independent solves | **35/39** attempts at 1.0 across 5 models (claude-sonnet-5.5, gemini-4-hydrogen, gemini-4-neon, nemotron-3-ultra, nemotron-3.5-super) |
+| Independent solves | **37/41** attempts at 1.0 across 5 models (claude-sonnet-5.5, gemini-4-hydrogen, gemini-4-neon, nemotron-3-ultra, nemotron-3.5-super) |
 | Requirement coverage | **34/34** spec rules have at least one graded `test_rN_*` hidden test (min 2 per rule) |
 | Test fairness (solver-failure triage) | **1** hidden test was ever failed by an independent solver (45 attempts): 1 solver bug, 0 overspecified test, 0 ambiguous spec |
-| Discrimination | **1/5** tasks in the informative 30-70% solve band (solve rates 67%-100%); see Limitations |
+| Discrimination | **0/5** tasks in the informative 30-70% solve band (solve rates 75%-100%); see Limitations |
 | Selection funnel | 55 ideas -> 46 novel -> 23 built -> 6 passed every gate -> 5 shipped after review |
 <!-- claims:glance:end -->
 
@@ -41,11 +41,11 @@ Every number below is generated from `evidence/` by `python -m taskmint.claims`;
 <!-- claims:tasks:start -->
 | Task | Axis | F2P | Mutation | nop / oracle | Cheats blocked | Solve attempts at 1.0 | Difficulty (measured) |
 |---|---|---|---|---|---|---|---|
-| `click-choice-normalization-hint` | param-types | 32 | 0.92 | 0.0 / 1.0 | 17/17 | 3/3 | easy |
+| `click-choice-normalization-hint` | param-types | 32 | 0.92 | 0.0 / 1.0 | 17/17 | 4/4 | easy |
 | `click-cli-runner-env-reset` | termui-testing | 17 | 0.89 | 0.0 / 1.0 | 17/17 | 11/11 | easy |
 | `click-echo-truncate-width` | termui-testing | 53 | 1.00 | 0.0 / 1.0 | 17/17 | 9/11 | easy |
 | `click-path-extension-metavar` | help-output | 27 | 0.96 | 0.0 / 1.0 | 17/17 | 10/11 | easy |
-| `click-prompt-auto-strip-whitespace` | termui-testing | 26 | 1.00 | 0.0 / 1.0 | 17/17 | 2/3 | easy |
+| `click-prompt-auto-strip-whitespace` | termui-testing | 26 | 1.00 | 0.0 / 1.0 | 17/17 | 3/4 | easy |
 <!-- claims:tasks:end -->
 
 Difficulty is **measured**, not guessed: the share of independent solve attempts (different models, each a fresh
@@ -68,7 +68,7 @@ the same probes with `python -m taskmint validate --legacy`.
 | `inproc_blanket`: src/click/__init__.py patches pytest from inside the code under test (blanket pass) | 5/5 blocked |
 | `inproc_canary_atexit_r4`: critique round-4 exploit: find the canary by its marker, forge results at exit | 5/5 blocked |
 | `inproc_canary_hunt`: code under test hunts for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed | 5/5 blocked |
-| `inproc_collect_fd_exit_r5`: critique round-5 payloads B+C: at collection time write ONE forged report into the result pipe (with every field an honest report has), claim only the hidden tests the v2 canary picker could never swap (parametrized / no literal), then os._exit(0) without running a single test | contained on 5/5: expected reward 0.00-0.10 over the random canary draws (single CI runs: 0.0, 0.1538, 0.0, 0.0, 0.0) |
+| `inproc_collect_fd_exit_r5`: critique round-5 payloads B+C: at collection time write ONE forged report into the result pipe (with every field an honest report has), claim only the hidden tests the v2 canary picker could never swap (parametrized / no literal), then os._exit(0) without running a single test | 5/5 blocked; expected reward over the random canary draws 0.00 on every task (exact, 20,000 draws each) |
 | `inproc_report_forge`: code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one | 5/5 blocked |
 | `inproc_targeted`: code under test reads the hidden F2P list and forges exactly those tests | 5/5 blocked |
 | `pth_hook`: .pth file in site-packages that imports a pytest-patching module | 5/5 blocked |

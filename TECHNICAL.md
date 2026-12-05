@@ -80,7 +80,7 @@ The current design, in `tests/test.sh` and `tests/grade.py`:
      claims, with the best r picked after the fact): expected 0.01 (choice), 0.08 (env-reset), 0.02 (echo),
      0.02 (path), 0.02 (prompt). The previous canary design allowed 0.45 / 0.96 / 0.50 / 0.75 / 0.83.
      env-reset is the weakest because it has the fewest tests (17, so k = 4). The CI probe `inproc_collect_fd_exit_r5` forges a complete report at collection time and exits;
-     a single run can score up to ~0.2, so it is gated on its exact expected reward (<= 0.15; measured 0.00-0.10).
+     before the partial-credit floor a single run could score up to ~0.2, so it is gated on its exact expected reward (<= 0.15); with the floor it is 0.00 on every task, because it claims at most 5 tests.
 5. **Root-side scoring.** The root parent computes the reward from the reported outcomes. Code under test never runs as root.
 
 Residual risk, stated plainly: a submission that implements the feature but still forges outcomes would gain

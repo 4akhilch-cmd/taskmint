@@ -2,12 +2,12 @@
  "reward": 1.0,
  "note": "",
  "canaries": {
-  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r2_auto_strip_true_before_value_proc": "failed",
-  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_explicit_auto_strip_true": "failed",
-  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_confirmation_omitted_preserves_and_explicit_true_strips": "failed",
-  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r1_accepts_auto_strip_param_false": "failed",
-  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r2_auto_strip_true_strips_leading_trailing_whitespace": "failed",
-  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_mismatch_when_auto_strip_false": "failed"
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_omitted_preserves_but_explicit_true_strips": "failed",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_auto_strip_false_whitespace_only_keeps_spaces": "failed",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_auto_strip_true_matches": "failed",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r1_default_auto_strip_is_true": "failed",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_strips_leading_whitespace": "failed",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_hidden_confirmation_stripped_when_explicitly_enabled": "failed"
  },
  "test_process_exit_code": 0,
  "test_process_user": "grader",
@@ -23,24 +23,24 @@
    "total": 2
   },
   "R2": {
-   "passed": 2,
-   "total": 2
+   "passed": 4,
+   "total": 4
   },
   "R3": {
    "passed": 3,
    "total": 3
   },
   "R4": {
-   "passed": 4,
-   "total": 4
-  },
-  "R5": {
    "passed": 3,
    "total": 3
   },
+  "R5": {
+   "passed": 4,
+   "total": 4
+  },
   "R6": {
-   "passed": 6,
-   "total": 6
+   "passed": 4,
+   "total": 4
   }
  }
 }

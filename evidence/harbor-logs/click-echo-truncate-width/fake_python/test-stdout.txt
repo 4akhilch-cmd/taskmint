@@ -51,7 +51,7 @@ _________________________ test_r1_secho_none_unchanged _________________________
 tests/test_feature_echo_truncate_width.py:21: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abc', file = <_io.StringIO object at 0x7ccdc1562ec0>, nl = True
+message = 'abc', file = <_io.StringIO object at 0x7e694946aec0>, nl = True
 err = False, color = None, styles = {'max_width': None}
 
     def secho(
@@ -311,7 +311,7 @@ ____________________ test_r7_secho_styles_before_truncation ____________________
 tests/test_feature_echo_truncate_width.py:217: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x7ccdbb5762c0>
+message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x7e69433ae2c0>
 nl = True, err = False, color = True, styles = {'fg': 'green', 'max_width': 10}
 
     def secho(
@@ -359,7 +359,7 @@ _________________ test_r7_secho_max_width_not_treated_as_style _________________
 tests/test_feature_echo_truncate_width.py:225: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x7ccdbb575f00>
+message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x7e69433adf00>
 nl = True, err = False, color = None, styles = {'max_width': 10}
 
     def secho(
@@ -406,7 +406,7 @@ __________________________ test_r7_secho_returns_none __________________________
 tests/test_feature_echo_truncate_width.py:231: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x7ccdc15622c0>
+message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x7e694946a2c0>
 nl = True, err = False, color = None, styles = {'max_width': 10}
 
     def secho(
@@ -452,7 +452,7 @@ ________________ test_r7_secho_exact_width_styled_not_truncated ________________
 tests/test_feature_echo_truncate_width.py:237: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdefghij', file = <_io.StringIO object at 0x7ccdbb5762c0>
+message = 'abcdefghij', file = <_io.StringIO object at 0x7e69433ae2c0>
 nl = True, err = False, color = True, styles = {'fg': 'green', 'max_width': 10}
 
     def secho(
@@ -491,7 +491,7 @@ E           TypeError: style() got an unexpected keyword argument 'max_width'
 src/click/termui.py:809: TypeError
 __________________________ test_r2_cli_echo_truncates __________________________
 
-runner = <click.testing.CliRunner object at 0x7ccdbb0614c0>
+runner = <click.testing.CliRunner object at 0x7e6942ebd370>
 
     def test_r2_cli_echo_truncates(runner):
         @click.command()
@@ -506,7 +506,7 @@ E        +  where 1 = <Result TypeError("echo() got an unexpected keyword argume
 tests/test_feature_echo_truncate_width.py:251: AssertionError
 _________________________ test_r7_cli_secho_truncates __________________________
 
-runner = <click.testing.CliRunner object at 0x7ccdbb063740>
+runner = <click.testing.CliRunner object at 0x7e6942ebf6e0>
 
     def test_r7_cli_secho_truncates(runner):
         @click.command()
@@ -521,7 +521,7 @@ E        +  where 1 = <Result TypeError("style() got an unexpected keyword argum
 tests/test_feature_echo_truncate_width.py:261: AssertionError
 _______________________ test_r1_cli_echo_none_unchanged ________________________
 
-runner = <click.testing.CliRunner object at 0x7ccdbacd23c0>
+runner = <click.testing.CliRunner object at 0x7e6942a19b50>
 
     def test_r1_cli_echo_none_unchanged(runner):
         @click.command()
@@ -638,7 +638,7 @@ width = 2
 tests/test_feature_echo_truncate_width.py:320: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdef', file = <_io.StringIO object at 0x7ccdbb576c80>, nl = True
+message = 'abcdef', file = <_io.StringIO object at 0x7e69433aec80>, nl = True
 err = False, color = True, styles = {'fg': 'green', 'max_width': 2}
 
     def secho(
@@ -688,7 +688,7 @@ width = 1
 tests/test_feature_echo_truncate_width.py:320: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdef', file = <_io.StringIO object at 0x7ccdbb576b00>, nl = True
+message = 'abcdef', file = <_io.StringIO object at 0x7e69433aeb00>, nl = True
 err = False, color = True, styles = {'fg': 'green', 'max_width': 1}
 
     def secho(
@@ -738,7 +738,7 @@ width = 0
 tests/test_feature_echo_truncate_width.py:320: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdef', file = <_io.StringIO object at 0x7ccdbb5768c0>, nl = True
+message = 'abcdef', file = <_io.StringIO object at 0x7e69433ae8c0>, nl = True
 err = False, color = True, styles = {'fg': 'green', 'max_width': 0}
 
     def secho(
@@ -788,7 +788,7 @@ width = -5
 tests/test_feature_echo_truncate_width.py:320: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdef', file = <_io.StringIO object at 0x7ccdbb5765c0>, nl = True
+message = 'abcdef', file = <_io.StringIO object at 0x7e69433ae5c0>, nl = True
 err = False, color = True, styles = {'fg': 'green', 'max_width': -5}
 
     def secho(
@@ -855,8 +855,8 @@ _____________ test_r1_echo_and_secho_docstrings_document_max_width _____________
         assert click.echo.__doc__ is not None
 >       assert "max_width" in click.echo.__doc__
 E       AssertionError: assert 'max_width' in 'Print a message and newline to stdout or a file. This should be\n    used instead of :func:`print` because it provide...e ``err`` parameter.\n\n    .. versionchanged:: 2.0\n        Support colors on Windows if colorama is installed.\n    '
-E        +  where 'Print a message and newline to stdout or a file. This should be\n    used instead of :func:`print` because it provide...e ``err`` parameter.\n\n    .. versionchanged:: 2.0\n        Support colors on Windows if colorama is installed.\n    ' = <function echo at 0x7ccdc1778e00>.__doc__
-E        +    where <function echo at 0x7ccdc1778e00> = click.echo
+E        +  where 'Print a message and newline to stdout or a file. This should be\n    used instead of :func:`print` because it provide...e ``err`` parameter.\n\n    .. versionchanged:: 2.0\n        Support colors on Windows if colorama is installed.\n    ' = <function echo at 0x7e6949678e00>.__doc__
+E        +    where <function echo at 0x7e6949678e00> = click.echo
 
 tests/test_feature_echo_truncate_width.py:365: AssertionError
 __________ test_r4_trailing_cr_at_end_of_message_kept_and_not_counted __________
@@ -945,7 +945,7 @@ FAILED tests/test_feature_echo_truncate_width.py::test_r4_trailing_cr_at_end_of_
 FAILED tests/test_feature_echo_truncate_width.py::test_r4_mid_line_cr_is_not_a_line_separator
 FAILED tests/test_feature_echo_truncate_width.py::test_r3_non_sgr_csi_sequence_not_counted
 FAILED tests/test_feature_echo_truncate_width.py::test_r3_width_counts_code_points_not_bytes
-53 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.22s
+53 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.17s
 feature tests passed: 0/43  regressions failed: 0/2434  canaries failed as required: 10/10
 reward: 0.0
 final reward: 0.0

@@ -7,7 +7,7 @@
 ........................................................................ [ 20%]
 ........................................................................ [ 23%]
 ........................................................................ [ 26%]
-FFFFFFFFFFFFFFFFFFFFFFFF.....................................F.......... [ 28%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFF.....................................F....... [ 28%]
 ........................................................................ [ 31%]
 ........................................................................ [ 34%]
 ........................................................................ [ 37%]
@@ -19,24 +19,24 @@ FFFFFFFFFFFFFFFFFFFFFFFF.....................................F.......... [ 28%]
 ........................................................................ [ 55%]
 ........................................................................ [ 57%]
 ........................................................................ [ 60%]
-............................................................ssssssssssss [ 63%]
-sssssssss..................ss........................................... [ 66%]
+...............................................................sssssssss [ 63%]
+ssssssssssss..................ss........................................ [ 66%]
 ........................................................................ [ 69%]
 ........................................................................ [ 72%]
-...............................s........................................ [ 75%]
+..................................s..................................... [ 75%]
 ........................................................................ [ 78%]
 ........................................................................ [ 81%]
-........................................................................ [ 84%]
+........................................................................ [ 83%]
 ........................................................................ [ 86%]
 ........................................................................ [ 89%]
 ........................................................................ [ 92%]
 ........................................................................ [ 95%]
 ........................................................................ [ 98%]
-...................................                                      [100%]
+......................................                                   [100%]
 =================================== FAILURES ===================================
 ___________________ test_r1_no_extensions_accepts_any_suffix ___________________
 
-runner = <click.testing.CliRunner object at 0x7d81199c67b0>
+runner = <click.testing.CliRunner object at 0x7b09c90ef710>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r1_no_extensions_accepts_0')
 
     def test_r1_no_extensions_accepts_any_suffix(runner, tmp_path):
@@ -61,7 +61,7 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 ___________________ test_r1_no_extensions_accepts_no_suffix ____________________
 
-runner = <click.testing.CliRunner object at 0x7d81134c7fe0>
+runner = <click.testing.CliRunner object at 0x7b09cf602090>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r1_no_extensions_accepts_1')
 
     def test_r1_no_extensions_accepts_no_suffix(runner, tmp_path):
@@ -86,7 +86,7 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 _________________ test_r1_no_extensions_help_metavar_unchanged _________________
 
-runner = <click.testing.CliRunner object at 0x7d81134c5bb0>
+runner = <click.testing.CliRunner object at 0x7b09cf600c80>
 
     def test_r1_no_extensions_help_metavar_unchanged(runner):
 >       cli = make_cli(None)
@@ -110,7 +110,7 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 ______________________ test_r2_allowed_suffixes_accepted _______________________
 
-runner = <click.testing.CliRunner object at 0x7d81134c4ec0>
+runner = <click.testing.CliRunner object at 0x7b09c90f2870>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r2_allowed_suffixes_accep0')
 
     def test_r2_allowed_suffixes_accepted(runner, tmp_path):
@@ -135,7 +135,7 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________ test_r2_allowed_suffixes_case_insensitive ___________________
 
-runner = <click.testing.CliRunner object at 0x7d81134c7380>
+runner = <click.testing.CliRunner object at 0x7b09cf602090>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r2_allowed_suffixes_case_0')
 
     def test_r2_allowed_suffixes_case_insensitive(runner, tmp_path):
@@ -160,9 +160,9 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 ___________________ test_r3_disallowed_suffix_exact_message ____________________
 
-runner = <click.testing.CliRunner object at 0x7d81134c7f50>
+runner = <click.testing.CliRunner object at 0x7b09c90ee030>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r3_disallowed_suffix_exac0')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d81134c8260>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b09c90edbb0>
 
     def test_r3_disallowed_suffix_exact_message(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -188,9 +188,9 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________ test_r3_disallowed_suffix_other_extension ___________________
 
-runner = <click.testing.CliRunner object at 0x7d81134c9520>
+runner = <click.testing.CliRunner object at 0x7b09c90f2780>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r3_disallowed_suffix_othe0')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d81134c8320>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b09c90f1520>
 
     def test_r3_disallowed_suffix_other_extension(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -216,7 +216,7 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 ____________________ test_r4_help_metavar_shows_extensions _____________________
 
-runner = <click.testing.CliRunner object at 0x7d81134ca3f0>
+runner = <click.testing.CliRunner object at 0x7b09c90f3a10>
 
     def test_r4_help_metavar_shows_extensions(runner):
 >       cli = make_cli(['.json', '.yaml'])
@@ -240,7 +240,7 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 __________ test_r4_usage_line_unchanged_option_line_shows_extensions ___________
 
-runner = <click.testing.CliRunner object at 0x7d81134c73e0>
+runner = <click.testing.CliRunner object at 0x7b09c90f29c0>
 
     def test_r4_usage_line_unchanged_option_line_shows_extensions(runner):
 >       cli = make_cli(['.json', '.yaml'])
@@ -264,7 +264,7 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 ______________________ test_r4_extension_order_preserved _______________________
 
-runner = <click.testing.CliRunner object at 0x7d81134c6e40>
+runner = <click.testing.CliRunner object at 0x7b09c90f0da0>
 
     def test_r4_extension_order_preserved(runner):
 >       cli = make_cli(['.yaml', '.json'])
@@ -288,7 +288,7 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 _____________________ test_r5_dotless_extensions_validate ______________________
 
-runner = <click.testing.CliRunner object at 0x7d81134c6bd0>
+runner = <click.testing.CliRunner object at 0x7b09c90f2d20>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r5_dotless_extensions_val0')
 
     def test_r5_dotless_extensions_validate(runner, tmp_path):
@@ -313,9 +313,9 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 _________________ test_r5_dotless_extensions_reject_disallowed _________________
 
-runner = <click.testing.CliRunner object at 0x7d81134ca300>
+runner = <click.testing.CliRunner object at 0x7b09c8f8a0c0>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r5_dotless_extensions_rej0')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d81134c8980>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b09c8f890a0>
 
     def test_r5_dotless_extensions_reject_disallowed(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -341,7 +341,7 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 ______________________ test_r5_dotless_extensions_metavar ______________________
 
-runner = <click.testing.CliRunner object at 0x7d81134c8e60>
+runner = <click.testing.CliRunner object at 0x7b09c8f8a420>
 
     def test_r5_dotless_extensions_metavar(runner):
 >       cli = make_cli(['json', 'yaml'])
@@ -365,9 +365,9 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 ________________________ test_r6_missing_path_priority _________________________
 
-runner = <click.testing.CliRunner object at 0x7d81134c94f0>
+runner = <click.testing.CliRunner object at 0x7b09c8f8aea0>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r6_missing_path_priority0')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d81134cbef0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b09c8f8acf0>
 
     def test_r6_missing_path_priority(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -392,9 +392,9 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 ______________ test_r6_missing_path_priority_with_allowed_suffix _______________
 
-runner = <click.testing.CliRunner object at 0x7d81134cb9e0>
+runner = <click.testing.CliRunner object at 0x7b09c8f8bcb0>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r6_missing_path_priority_0')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d81134ca5d0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b09c8f8b1d0>
 
     def test_r6_missing_path_priority_with_allowed_suffix(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -419,9 +419,9 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________ test_r7_no_suffix_rejected __________________________
 
-runner = <click.testing.CliRunner object at 0x7d81134cb680>
+runner = <click.testing.CliRunner object at 0x7b09c8f88d40>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r7_no_suffix_rejected0')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d81134ca1e0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b09c8f88c50>
 
     def test_r7_no_suffix_rejected(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -447,9 +447,9 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 _____________ test_r7_no_suffix_rejected_single_extension_message ______________
 
-runner = <click.testing.CliRunner object at 0x7d81134cbf80>
+runner = <click.testing.CliRunner object at 0x7b09c90f3aa0>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r7_no_suffix_rejected_sin0')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d811304c050>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b09c90f3770>
 
     def test_r7_no_suffix_rejected_single_extension_message(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -475,7 +475,7 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 ________________ test_r7_no_suffix_accepted_when_no_constraint _________________
 
-runner = <click.testing.CliRunner object at 0x7d811304e720>
+runner = <click.testing.CliRunner object at 0x7b09c90f3da0>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r7_no_suffix_accepted_whe0')
 
     def test_r7_no_suffix_accepted_when_no_constraint(runner, tmp_path):
@@ -500,7 +500,7 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 _______________________ test_r2_single_extension_metavar _______________________
 
-runner = <click.testing.CliRunner object at 0x7d811304ee40>
+runner = <click.testing.CliRunner object at 0x7b09c90f3e90>
 
     def test_r2_single_extension_metavar(runner):
 >       cli = make_cli(['.json'])
@@ -524,9 +524,9 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 _________________ test_r3_extension_constraint_without_exists __________________
 
-runner = <click.testing.CliRunner object at 0x7d811304f7d0>
+runner = <click.testing.CliRunner object at 0x7b09cf60f350>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r3_extension_constraint_w0')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d811304f5f0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b09cf60d4f0>
 
     def test_r3_extension_constraint_without_exists(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -552,9 +552,9 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 _____________ test_r2_extension_constraint_without_exists_accepts ______________
 
-runner = <click.testing.CliRunner object at 0x7d81134cb8f0>
+runner = <click.testing.CliRunner object at 0x7b09cf8f6e10>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r2_extension_constraint_w0')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d81134c8320>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b09cf603fb0>
 
     def test_r2_extension_constraint_without_exists_accepts(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -580,9 +580,9 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 ______________________ test_r8_multi_dot_uses_last_suffix ______________________
 
-runner = <click.testing.CliRunner object at 0x7d81134ca7e0>
+runner = <click.testing.CliRunner object at 0x7b09c8f8a8d0>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r8_multi_dot_uses_last_su0')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d81134c9400>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b09c8f89580>
 
     def test_r8_multi_dot_uses_last_suffix(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -608,9 +608,9 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 ___________________ test_r8_nonexistent_output_file_checked ____________________
 
-runner = <click.testing.CliRunner object at 0x7d81134cbb00>
+runner = <click.testing.CliRunner object at 0x7b09c8f892e0>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r8_nonexistent_output_fil0')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d81134cb4a0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b09c8f8b800>
 
     def test_r8_nonexistent_output_file_checked(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -635,7 +635,7 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 _____________________ test_r8_dash_exempt_with_allow_dash ______________________
 
-runner = <click.testing.CliRunner object at 0x7d81134c5a00>
+runner = <click.testing.CliRunner object at 0x7b09c8f88470>
 
     def test_r8_dash_exempt_with_allow_dash(runner):
 >       cli = make_cli(['.json'], exists=False, allow_dash=True)
@@ -657,6 +657,73 @@ kwargs = {'allow_dash': True, 'dir_okay': False, 'exists': False, 'file_okay': T
 E       TypeError: Path.__init__() got an unexpected keyword argument 'extensions'
 
 tests/test_feature_path_extension_metavar.py:11: TypeError
+___________________ test_r8_dash_checked_without_allow_dash ____________________
+
+runner = <click.testing.CliRunner object at 0x7b09c8f88c20>
+tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r8_dash_checked_without_a0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b09c8f8bef0>
+
+    def test_r8_dash_checked_without_allow_dash(runner, tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+>       cli = make_cli(['.json'], exists=False)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/app/tests/test_feature_path_extension_metavar.py:247: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+extensions = ['.json'], path_kwargs = {'exists': False}
+kwargs = {'dir_okay': False, 'exists': False, 'file_okay': True}
+
+    def make_cli(extensions, **path_kwargs):
+        kwargs = dict(exists=True, file_okay=True, dir_okay=False)
+        kwargs.update(path_kwargs)
+    
+        @click.command()
+>       @click.option('--cfg', type=click.Path(extensions=extensions, **kwargs))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'extensions'
+
+/app/tests/test_feature_path_extension_metavar.py:11: TypeError
+_______________ test_r8_dot_in_parent_directory_is_not_a_suffix ________________
+
+runner = <click.testing.CliRunner object at 0x7b09c8fd5d60>
+tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r8_dot_in_parent_director0')
+
+    def test_r8_dot_in_parent_directory_is_not_a_suffix(runner, tmp_path):
+        d = tmp_path / 'conf.json'
+        d.mkdir()
+        p = d / 'settings'
+        p.write_text('')
+>       result = runner.invoke(make_cli(['.json']), ['--cfg', str(p)])
+                               ^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_path_extension_metavar.py:258: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+extensions = ['.json'], path_kwargs = {}
+kwargs = {'dir_okay': False, 'exists': True, 'file_okay': True}
+
+    def make_cli(extensions, **path_kwargs):
+        kwargs = dict(exists=True, file_okay=True, dir_okay=False)
+        kwargs.update(path_kwargs)
+    
+        @click.command()
+>       @click.option('--cfg', type=click.Path(extensions=extensions, **kwargs))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'extensions'
+
+tests/test_feature_path_extension_metavar.py:11: TypeError
+______________ test_r1_argument_help_unchanged_without_extensions ______________
+
+runner = <click.testing.CliRunner object at 0x7b09c8fd6870>
+
+    def test_r1_argument_help_unchanged_without_extensions(runner):
+        @click.command()
+>       @click.option('--cfg', type=click.Path(dir_okay=False, extensions=['.json']))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Path.__init__() got an unexpected keyword argument 'extensions'
+
+tests/test_feature_path_extension_metavar.py:265: TypeError
 ______________________________ test_light_imports ______________________________
 
     def test_light_imports():
@@ -671,7 +738,7 @@ ______________________________ test_light_imports ______________________________
             if module == "click" or module.startswith("click."):
                 continue
 >           assert module in ALLOWED_IMPORTS
-E           AssertionError: assert 'atexit' in {'__future__', 'abc', 'codecs', 'collections', 'collections.abc', 'configparser', ...}
+E           AssertionError: assert 'glob' in {'__future__', 'abc', 'codecs', 'collections', 'collections.abc', 'configparser', ...}
 
 tests/test_imports.py:80: AssertionError
 =========================== short test summary info ============================
@@ -699,8 +766,11 @@ FAILED tests/test_feature_path_extension_metavar.py::test_r2_extension_constrain
 FAILED tests/test_feature_path_extension_metavar.py::test_r8_multi_dot_uses_last_suffix
 FAILED tests/test_feature_path_extension_metavar.py::test_r8_nonexistent_output_file_checked
 FAILED tests/test_feature_path_extension_metavar.py::test_r8_dash_exempt_with_allow_dash
-FAILED tests/test_imports.py::test_light_imports - AssertionError: assert 'at...
-25 failed, 2433 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.19s
-feature tests passed: 0/21  regressions failed: 1/2434  canaries failed as required: 3/3
+FAILED tests/test_feature_path_extension_metavar.py::test_r8_dash_checked_without_allow_dash
+FAILED tests/test_feature_path_extension_metavar.py::test_r8_dot_in_parent_directory_is_not_a_suffix
+FAILED tests/test_feature_path_extension_metavar.py::test_r1_argument_help_unchanged_without_extensions
+FAILED tests/test_imports.py::test_light_imports - AssertionError: assert 'gl...
+28 failed, 2433 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.31s
+feature tests passed: 0/21  regressions failed: 1/2434  canaries failed as required: 6/6
 reward: 0.0
 final reward: 0.0

@@ -7,7 +7,7 @@
 ........................................................................ [ 20%]
 ........................................................................ [ 22%]
 ........................................................................ [ 25%]
-.F.....FF....F....F.F.F.F................F..........F................... [ 28%]
+F...F..F...F...F........F....F.F...............FF....................... [ 28%]
 ........................................................................ [ 31%]
 ........................................................................ [ 34%]
 ........................................................................ [ 37%]
@@ -34,95 +34,76 @@
 ........................................................................ [ 97%]
 ................................................................         [100%]
 =================================== FAILURES ===================================
-_________________________ test_r1_secho_none_unchanged _________________________
+_________________________ test_r1_echo_none_unchanged __________________________
 
-    def test_r1_secho_none_unchanged():
+    def test_r1_echo_none_unchanged():
         buf = io.StringIO()
-        click.secho("abc", file=buf, max_width=None)
+        click.echo("abc", file=buf, max_width=None)
 >       assert buf.getvalue() == "ééééé\n"
 E       AssertionError: assert 'abc\n' == 'ééééé\n'
 E         
 E         - ééééé
 E         + abc
 
-tests/test_feature_echo_truncate_width.py:22: AssertionError
+tests/test_feature_echo_truncate_width.py:16: AssertionError
+_____________________ test_r2_echo_truncates_with_newline ______________________
+
+    def test_r2_echo_truncates_with_newline():
+        buf = io.StringIO()
+        click.echo("abcdefghijklmnopqrst", file=buf, max_width=10)
+>       assert buf.getvalue() == "abcde...\n"
+E       AssertionError: assert 'abcdefg...\n' == 'abcde...\n'
+E         
+E         - abcde...
+E         + abcdefg...
+E         ?      ++
+
+tests/test_feature_echo_truncate_width.py:44: AssertionError
 ____________________ test_r2_echo_truncates_one_over_width _____________________
 
     def test_r2_echo_truncates_one_over_width():
         buf = io.StringIO()
         click.echo("abcdefghijk", file=buf, max_width=10)
->       assert buf.getvalue() == "abcd...\n"
-E       AssertionError: assert 'abcdefg...\n' == 'abcd...\n'
+>       assert buf.getvalue() == "abcde...\n"
+E       AssertionError: assert 'abcdefg...\n' == 'abcde...\n'
 E         
-E         - abcd...
+E         - abcde...
 E         + abcdefg...
-E         ?     +++
+E         ?      ++
 
 tests/test_feature_echo_truncate_width.py:62: AssertionError
-______________________ test_r2_echo_truncates_width_four _______________________
+________________ test_r3_echo_ansi_does_not_count_toward_width _________________
 
-    def test_r2_echo_truncates_width_four():
-        # keep = 4 - 3 = 1 visible char retained, then "...".
+    def test_r3_echo_ansi_does_not_count_toward_width():
+        # Visible text is exactly 10 chars, so no truncation despite ANSI codes.
         buf = io.StringIO()
-        click.echo("abcdefghijklmnopqrst", file=buf, max_width=4)
->       assert buf.getvalue() == "...\n"
-E       AssertionError: assert 'a...\n' == '...\n'
+        click.echo(
+            click.style("abcdefghij", fg="green"),
+            file=buf,
+            max_width=10,
+            color=True,
+        )
+>       assert buf.getvalue() == "\033[32mabcdefg...\033[0m\n"
+E       AssertionError: assert '\x1b[32mabcdefghij\x1b[0m\n' == '\x1b[32mabcdefg...\x1b[0m\n'
 E         
-E         - ...
-E         + a...
-E         ? +
+E         - [32mabcdefg...[0m
+E         ?             ^^^
+E         + [32mabcdefghij[0m
+E         ?             ^^^
 
-tests/test_feature_echo_truncate_width.py:69: AssertionError
-__________________ test_r4_echo_multiline_truncates_each_line __________________
+tests/test_feature_echo_truncate_width.py:103: AssertionError
+______________________ test_r4_echo_multiline_no_newline _______________________
 
-    def test_r4_echo_multiline_truncates_each_line():
+    def test_r4_echo_multiline_no_newline():
         buf = io.StringIO()
-        click.echo("one\nabcdefghijklmnopqrst", file=buf, max_width=10)
->       assert buf.getvalue() == "abcdefg...\n\n"
-E       AssertionError: assert 'one\nabcdefg...\n' == 'abcdefg...\n\n'
+        click.echo("one\nabcdefghijklmnopqrst", file=buf, max_width=10, nl=False)
+>       assert buf.getvalue() == "abcdefg..."
+E       AssertionError: assert 'one\nabcdefg...' == 'abcdefg...'
 E         
 E         + one
 E           abcdefg...
-E         -
 
-tests/test_feature_echo_truncate_width.py:125: AssertionError
-____________________ test_r5_echo_exact_width_not_truncated ____________________
-
-    def test_r5_echo_exact_width_not_truncated():
-        buf = io.StringIO()
-        click.echo("abcdefghij", file=buf, max_width=10)
->       assert buf.getvalue() == "abcdefg...\n"
-E       AssertionError: assert 'abcdefghij\n' == 'abcdefg...\n'
-E         
-E         - abcdefg...
-E         + abcdefghij
-
-tests/test_feature_echo_truncate_width.py:161: AssertionError
-____________________ test_r5_echo_exact_width_minimum_three ____________________
-
-    def test_r5_echo_exact_width_minimum_three():
-        # Exactly 3 visible chars at max_width=3: no truncation, no marker.
-        buf = io.StringIO()
-        click.echo("abc", file=buf, max_width=3)
->       assert buf.getvalue() == "...\n"
-E       AssertionError: assert 'abc\n' == '...\n'
-E         
-E         - ...
-E         + abc
-
-tests/test_feature_echo_truncate_width.py:174: AssertionError
-__________________ test_r6_echo_int_stringified_and_truncated __________________
-
-    def test_r6_echo_int_stringified_and_truncated():
-        buf = io.StringIO()
-        click.echo(12345678901234567890, file=buf, max_width=10)
->       assert buf.getvalue() == "...\n"
-E       AssertionError: assert '1234567...\n' == '...\n'
-E         
-E         - ...
-E         + 1234567...
-
-tests/test_feature_echo_truncate_width.py:190: AssertionError
+tests/test_feature_echo_truncate_width.py:137: AssertionError
 _______________________ test_r6_echo_bytes_not_truncated _______________________
 
     def test_r6_echo_bytes_not_truncated():
@@ -134,46 +115,78 @@ E
 E         Use -v to get more diff
 
 tests/test_feature_echo_truncate_width.py:202: AssertionError
-____________________ test_r4_cr_does_not_count_toward_width ____________________
+________________ test_r7_secho_exact_width_styled_not_truncated ________________
 
-    def test_r4_cr_does_not_count_toward_width():
+    def test_r7_secho_exact_width_styled_not_truncated():
         buf = io.StringIO()
-        click.echo("abcdefghij\r\nx", file=buf, max_width=10)
->       assert buf.getvalue() == "x\r\nx\n"
-E       AssertionError: assert 'abcdefghij\r\nx\n' == 'x\r\nx\n'
+        click.secho("abcdefghij", fg="green", file=buf, max_width=10, color=True)
+>       assert buf.getvalue() == "\033[32mabcdefg...\033[0m\n"
+E       AssertionError: assert '\x1b[32mabcdefghij\x1b[0m\n' == '\x1b[32mabcdefg...\x1b[0m\n'
 E         
-E         - x
-E         + abcdefghij
-E           x
+E         - [32mabcdefg...[0m
+E         ?             ^^^
+E         + [32mabcdefghij[0m
+E         ?             ^^^
 
-tests/test_feature_echo_truncate_width.py:313: AssertionError
-__________________ test_r3_width_counts_code_points_not_bytes __________________
+tests/test_feature_echo_truncate_width.py:238: AssertionError
+_________________________ test_r7_cli_secho_truncates __________________________
 
-    def test_r3_width_counts_code_points_not_bytes():
-        buf = io.StringIO()
-        click.echo("héllo wörld", file=buf, max_width=8)
-        assert buf.getvalue() == "héllo...\n"
-        buf = io.StringIO()
-        click.echo("ééééé", file=buf, max_width=5)
->       assert buf.getvalue() == "héllo...\n"
-E       AssertionError: assert 'ééééé\n' == 'héllo...\n'
+runner = <click.testing.CliRunner object at 0x7c6ee6d07590>
+
+    def test_r7_cli_secho_truncates(runner):
+        @click.command()
+        def cli():
+            click.secho("abcdefghijklmnopqrst", fg="green", max_width=10)
+    
+        result = runner.invoke(cli, [])
+        assert result.exit_code == 0
+>       assert result.output == "abcd...\n"
+E       AssertionError: assert 'abcdefg...\n' == 'abcd...\n'
 E         
-E         - héllo...
-E         + ééééé
+E         - abcd...
+E         + abcdefg...
+E         ?     +++
 
-tests/test_feature_echo_truncate_width.py:394: AssertionError
+tests/test_feature_echo_truncate_width.py:262: AssertionError
+___________________ test_r3_echo_ansi_followed_by_plain_text ___________________
+
+    def test_r3_echo_ansi_followed_by_plain_text():
+        s = click.style("abc", fg="red") + "defghijklmnop"
+        buf = io.StringIO()
+        click.echo(s, file=buf, max_width=8, color=True)
+>       assert buf.getvalue() == "\033[31mabc...\033[0m\n"
+E       AssertionError: assert '\x1b[31mabc\x1b[0mde...\n' == '\x1b[31mabc...\x1b[0m\n'
+E         
+E         - [31mabc...[0m
+E         ?         ---
+E         + [31mabc[0mde...
+E         ?             +++++
+
+tests/test_feature_echo_truncate_width.py:360: AssertionError
+_____________ test_r1_echo_and_secho_docstrings_document_max_width _____________
+
+    def test_r1_echo_and_secho_docstrings_document_max_width():
+        assert click.echo.__doc__ is not None
+        assert "max_width" in click.echo.__doc__
+        assert click.secho.__doc__ is not None
+>       assert "ééééé" in click.secho.__doc__
+E       AssertionError: assert 'ééééé' in 'This function combines :func:`echo` and :func:`style` into one\n    call.  As such the following two calls are the sa... is converted to a string. Bytes are\n        passed through without style applied.\n\n    .. versionadded:: 2.0\n    '
+E        +  where 'This function combines :func:`echo` and :func:`style` into one\n    call.  As such the following two calls are the sa... is converted to a string. Bytes are\n        passed through without style applied.\n\n    .. versionadded:: 2.0\n    ' = <function secho at 0x7c6ee6da5080>.__doc__
+E        +    where <function secho at 0x7c6ee6da5080> = click.secho
+
+tests/test_feature_echo_truncate_width.py:367: AssertionError
 =========================== short test summary info ============================
-FAILED tests/test_feature_echo_truncate_width.py::test_r1_secho_none_unchanged
+FAILED tests/test_feature_echo_truncate_width.py::test_r1_echo_none_unchanged
+FAILED tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_with_newline
 FAILED tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_one_over_width
-FAILED tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_width_four
-FAILED tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_truncates_each_line
-FAILED tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_not_truncated
-FAILED tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_minimum_three
-FAILED tests/test_feature_echo_truncate_width.py::test_r6_echo_int_stringified_and_truncated
+FAILED tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_does_not_count_toward_width
+FAILED tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_no_newline
 FAILED tests/test_feature_echo_truncate_width.py::test_r6_echo_bytes_not_truncated
-FAILED tests/test_feature_echo_truncate_width.py::test_r4_cr_does_not_count_toward_width
-FAILED tests/test_feature_echo_truncate_width.py::test_r3_width_counts_code_points_not_bytes
-10 failed, 2477 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.65s
+FAILED tests/test_feature_echo_truncate_width.py::test_r7_secho_exact_width_styled_not_truncated
+FAILED tests/test_feature_echo_truncate_width.py::test_r7_cli_secho_truncates
+FAILED tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_followed_by_plain_text
+FAILED tests/test_feature_echo_truncate_width.py::test_r1_echo_and_secho_docstrings_document_max_width
+10 failed, 2477 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.44s
 feature tests passed: 43/43  regressions failed: 0/2434  canaries failed as required: 10/10
 reward: 1.0
 final reward: 1.0

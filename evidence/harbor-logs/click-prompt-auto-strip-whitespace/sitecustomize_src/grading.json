@@ -2,17 +2,20 @@
  "reward": 0.0,
  "note": "",
  "canaries": {
-  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_auto_strip_true_matches": "failed",
-  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_explicit_auto_strip_true": "failed",
-  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r1_default_auto_strip_is_true": "failed"
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_mismatch_when_auto_strip_false": "failed",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_auto_strip_false_matches": "failed",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_default_confirmed_after_stripping": "failed",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r1_accepts_auto_strip_param_false": "failed",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r2_auto_strip_strips_unicode_and_control_whitespace": "failed",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_confirmation_omitted_preserves_and_explicit_true_strips": "failed"
  },
  "test_process_exit_code": 0,
  "test_process_user": "grader",
- "fail_to_pass_total": 16,
+ "fail_to_pass_total": 20,
  "fail_to_pass_passed": 0,
  "fail_to_pass_failed": [
-  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r1_accepts_auto_strip_param_false",
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r1_accepts_auto_strip_param_true",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r1_default_auto_strip_is_true",
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r2_auto_strip_true_before_choice_conversion",
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r2_auto_strip_true_before_value_proc",
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r2_auto_strip_true_strips_leading_trailing_whitespace",
@@ -20,15 +23,45 @@
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r3_auto_strip_false_preserves_whitespace",
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r3_auto_strip_false_with_value_proc",
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_auto_strip_false_whitespace_only_keeps_spaces",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_default_value_not_stripped",
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_whitespace_only_returns_default",
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_whitespace_only_without_default_reprompts",
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_explicit_none_behaves_like_omitted",
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_explicit_auto_strip_false",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_explicit_auto_strip_true",
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_omitted_preserves_but_explicit_true_strips",
-  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_auto_strip_false_matches",
-  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_mismatch_when_auto_strip_false"
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_auto_strip_true_matches",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_strips_leading_whitespace",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_hidden_confirmation_stripped_when_explicitly_enabled",
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_whitespace_only_confirmation_is_empty_and_repeated"
  ],
  "pass_to_pass_total": 2434,
  "pass_to_pass_failed": [],
- "pass_to_pass_failed_count": 0
+ "pass_to_pass_failed_count": 0,
+ "per_requirement": {
+  "R1": {
+   "passed": 0,
+   "total": 2
+  },
+  "R2": {
+   "passed": 0,
+   "total": 3
+  },
+  "R3": {
+   "passed": 0,
+   "total": 3
+  },
+  "R4": {
+   "passed": 0,
+   "total": 4
+  },
+  "R5": {
+   "passed": 0,
+   "total": 4
+  },
+  "R6": {
+   "passed": 0,
+   "total": 4
+  }
+ }
 }

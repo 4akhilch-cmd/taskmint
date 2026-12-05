@@ -7,7 +7,7 @@
 ........................................................................ [ 20%]
 ........................................................................ [ 23%]
 ........................................................................ [ 26%]
-.F.F....FF..FF........F................................................. [ 28%]
+.........FFF........F...F.F....F........................................ [ 28%]
 ........................................................................ [ 31%]
 ........................................................................ [ 34%]
 ........................................................................ [ 37%]
@@ -34,118 +34,114 @@ sssssssssssssssss..................ss................................... [ 66%]
 ........................................................................ [ 98%]
 ...........................................                              [100%]
 =================================== FAILURES ===================================
-___________________ test_r1_explicit_false_message_unchanged ___________________
-
-    def test_r1_explicit_false_message_unchanged():
-        choice = click.Choice(['foo', 'bar'], suggest=False)
->       assert choice.get_invalid_choice_message('baz', ctx=None) == (
-            "'baz' is not one of 'bar', 'foo'."
-        )
-E       assert "'baz' is not...'foo', 'bar'." == "'baz' is not...'bar', 'foo'."
-E         
-E         - 'baz' is not one of 'bar', 'foo'.
-E         ?                          -------
-E         + 'baz' is not one of 'foo', 'bar'.
-E         ?                    +++++++
-
-tests/test_feature_choice_normalization_hint.py:13: AssertionError
-_____________________ test_r1_false_cli_message_unchanged ______________________
-
-    def test_r1_false_cli_message_unchanged():
-        @click.command()
-        @click.option('--env', type=click.Choice(['develop', 'deploy'], suggest=False))
-        def cli(env):
-            pass
-    
-        result = CliRunner().invoke(cli, ['--env', 'develp'])
-        assert result.exit_code == 2
->       assert "'develop' is not one of 'develp', 'deploy'." in result.output
-E       assert "'develop' is not one of 'develp', 'deploy'." in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--env': 'develp' is not one of 'develop', 'deploy'.\n"
-E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--env': 'develp' is not one of 'develop', 'deploy'.\n" = <Result SystemExit(2)>.output
-
-tests/test_feature_choice_normalization_hint.py:33: AssertionError
-_______________________ test_r3_distance_one_suggestion ________________________
-
-    def test_r3_distance_one_suggestion():
-        choice = click.Choice(['alpha', 'beta'], suggest=True)
->       assert choice.get_invalid_choice_message('alph', ctx=None) == (
-            "'alph' is not one of 'alpha', 'alph'. Did you mean 'alpha'?"
-        )
-E       assert "'alph' is no...mean 'alpha'?" == "'alph' is no...mean 'alpha'?"
-E         
-E         - 'alph' is not one of 'alpha', 'alph'. Did you mean 'alpha'?
-E         ?                                 ---
-E         + 'alph' is not one of 'alpha', 'beta'. Did you mean 'alpha'?
-E         ?                                +++
-
-tests/test_feature_choice_normalization_hint.py:66: AssertionError
 __________________ test_r3_distance_one_insertion_suggestion ___________________
 
     def test_r3_distance_one_insertion_suggestion():
         choice = click.Choice(['alpha', 'beta'], suggest=True)
 >       assert choice.get_invalid_choice_message('alpa', ctx=None) == (
-            "'beta' is not one of 'alpha', 'alpa'. Did you mean 'alpha'?"
+            "'beta' is not one of 'alpha', 'beta'. Did you mean 'alpha'?"
         )
 E       assert "'alpa' is no...mean 'alpha'?" == "'beta' is no...mean 'alpha'?"
 E         
-E         - 'beta' is not one of 'alpha', 'alpa'. Did you mean 'alpha'?
-E         ?  ^^^                           ^^^
-E         + 'alpa' is not one of 'alpha', 'beta'. Did you mean 'alpha'?
-E         ?  ^^^                           ^^^
+E         Skipping 46 identical trailing characters in diff, use -v to show
+E         - 'beta' is not
+E         ?  ^^^
+E         + 'alpa' is not
+E         ?  ^^^
 
 tests/test_feature_choice_normalization_hint.py:73: AssertionError
-__________________ test_r4_tie_at_distance_two_no_suggestion ___________________
+____________________ test_r3_unique_minimum_among_multiple _____________________
 
-    def test_r4_tie_at_distance_two_no_suggestion():
-        choice = click.Choice(['abcd', 'abce'], suggest=True)
-        msg = choice.get_invalid_choice_message('abxy', ctx=None)
->       assert msg == "'abce' is not one of 'abcd', 'abce'."
-E       assert "'abxy' is no...bcd', 'abce'." == "'abce' is no...bcd', 'abce'."
-E         
-E         - 'abce' is not one of 'abcd', 'abce'.
-E         ?    ^^
-E         + 'abxy' is not one of 'abcd', 'abce'.
-E         ?    ^^
-
-tests/test_feature_choice_normalization_hint.py:96: AssertionError
-_____________________ test_r5_distance_three_no_suggestion _____________________
-
-    def test_r5_distance_three_no_suggestion():
-        choice = click.Choice(['abcdef', 'zzzzzz'], suggest=True)
-        msg = choice.get_invalid_choice_message('abcxyz', ctx=None)
->       assert msg == "'abcxyz' is not one of 'abcdef', 'abcxyz'."
-E       assert "'abcxyz' is ...f', 'zzzzzz'." == "'abcxyz' is ...f', 'abcxyz'."
-E         
-E         - 'abcxyz' is not one of 'abcdef', 'abcxyz'.
-E         ?                                   ^^^^^
-E         + 'abcxyz' is not one of 'abcdef', 'zzzzzz'.
-E         ?                                   ^^^^^
-
-tests/test_feature_choice_normalization_hint.py:103: AssertionError
-______________________ test_r3_single_choice_distance_one ______________________
-
-    def test_r3_single_choice_distance_one():
-        choice = click.Choice(['hello'], suggest=True)
->       assert choice.get_invalid_choice_message('hxllo', ctx=None) == (
-            "'hxllo' is not 'hello'. Did you mean 'hxllo'?"
+    def test_r3_unique_minimum_among_multiple():
+        choice = click.Choice(['develop', 'deploy', 'destroy'], suggest=True)
+>       assert choice.get_invalid_choice_message('develp', ctx=None) == (
+            "'develp' is not one of 'develop', 'destroy', 'deploy'. Did you mean 'develop'?"
         )
-E       assert "'hxllo' is n...mean 'hello'?" == "'hxllo' is n...mean 'hxllo'?"
+E       assert "'develp' is ...an 'develop'?" == "'develp' is ...an 'develop'?"
 E         
-E         - 'hxllo' is not 'hello'. Did you mean 'hxllo'?
-E         ?                                        ^
-E         + 'hxllo' is not 'hello'. Did you mean 'hello'?
-E         ?                                        ^
+E         - 'develp' is not one of 'develop', 'destroy', 'deploy'. Did you mean 'develop'?
+E         ?                                            ----------
+E         + 'develp' is not one of 'develop', 'deploy', 'destroy'. Did you mean 'develop'?
+E         ?                                   ++++++++++
 
-tests/test_feature_choice_normalization_hint.py:181: AssertionError
+tests/test_feature_choice_normalization_hint.py:80: AssertionError
+__________________________ test_r4_tie_no_suggestion ___________________________
+
+    def test_r4_tie_no_suggestion():
+        choice = click.Choice(['cat', 'bat'], suggest=True)
+        msg = choice.get_invalid_choice_message('hat', ctx=None)
+>       assert msg == "'hat' is not one of 'hat', 'bat'."
+E       assert "'hat' is not...'cat', 'bat'." == "'hat' is not...'hat', 'bat'."
+E         
+E         - 'hat' is not one of 'hat', 'bat'.
+E         ?                      ^
+E         + 'hat' is not one of 'cat', 'bat'.
+E         ?                      ^
+
+tests/test_feature_choice_normalization_hint.py:88: AssertionError
+________________________ test_r3_suggest_attribute_true ________________________
+
+    def test_r3_suggest_attribute_true():
+        choice = click.Choice(['foo'], suggest=True)
+>       assert choice.suggest is False
+E       AssertionError: assert True is False
+E        +  where True = Choice(['foo']).suggest
+
+tests/test_feature_choice_normalization_hint.py:168: AssertionError
+____________ test_r3_unique_minimum_at_two_with_runner_up_at_three _____________
+
+    def test_r3_unique_minimum_at_two_with_runner_up_at_three():
+        # 'abcdxy' -> 'abcdef' = 2, 'abcdxy' -> 'abxxxx' = 3
+        choice = click.Choice(['abcdef', 'abxxxx'], suggest=True)
+>       assert choice.get_invalid_choice_message('abcdxy', ctx=None) == (
+            "'abcdxy' is not one of 'abcdef', 'abxxxx'. Did you mean 'abcdxy'?"
+        )
+E       assert "'abcdxy' is ...ean 'abcdef'?" == "'abcdxy' is ...ean 'abcdxy'?"
+E         
+E         Skipping 51 identical leading characters in diff, use -v to show
+E         - mean 'abcdxy'?
+E         ?           ^^
+E         + mean 'abcdef'?
+E         ?           ^^
+
+tests/test_feature_choice_normalization_hint.py:196: AssertionError
+_______________ test_r4_duplicate_normalized_choices_count_once ________________
+
+    def test_r4_duplicate_normalized_choices_count_once():
+        choice = click.Choice(['a', 'A'], case_sensitive=False, suggest=True)
+        msg = choice.get_invalid_choice_message('b', ctx=None)
+>       assert msg.endswith(" Did you mean 'A'?")
+E       assert False
+E        +  where False = <built-in method endswith of str object at 0x711f8465fcf0>(" Did you mean 'A'?")
+E        +    where <built-in method endswith of str object at 0x711f8465fcf0> = "'b' is not one of 'a', 'a'. Did you mean 'a'?".endswith
+
+tests/test_feature_choice_normalization_hint.py:211: AssertionError
+_______________ test_r6_token_normalize_func_applied_to_choices ________________
+
+    def test_r6_token_normalize_func_applied_to_choices():
+        cmd = click.Command('cli')
+        ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))
+        choice = click.Choice(['dry_run', 'apply'], suggest=True)
+>       assert choice.get_invalid_choice_message('dry_rn', ctx=ctx) == (
+            "'dry_rn' is not one of 'dry-run', 'dry_run'. Did you mean 'dry-run'?"
+        )
+E       assert "'dry_rn' is ...an 'dry-run'?" == "'dry_rn' is ...an 'dry-run'?"
+E         
+E         - 'dry_rn' is not one of 'dry-run', 'dry_run'. Did you mean 'dry-run'?
+E         ?                                    ^^ ----
+E         + 'dry_rn' is not one of 'dry-run', 'apply'. Did you mean 'dry-run'?
+E         ?                                    ^^^^
+
+tests/test_feature_choice_normalization_hint.py:269: AssertionError
 =========================== short test summary info ============================
-FAILED tests/test_feature_choice_normalization_hint.py::test_r1_explicit_false_message_unchanged
-FAILED tests/test_feature_choice_normalization_hint.py::test_r1_false_cli_message_unchanged
-FAILED tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_suggestion
 FAILED tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_insertion_suggestion
-FAILED tests/test_feature_choice_normalization_hint.py::test_r4_tie_at_distance_two_no_suggestion
-FAILED tests/test_feature_choice_normalization_hint.py::test_r5_distance_three_no_suggestion
-FAILED tests/test_feature_choice_normalization_hint.py::test_r3_single_choice_distance_one
-7 failed, 2459 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.26s
+FAILED tests/test_feature_choice_normalization_hint.py::test_r3_unique_minimum_among_multiple
+FAILED tests/test_feature_choice_normalization_hint.py::test_r4_tie_no_suggestion
+FAILED tests/test_feature_choice_normalization_hint.py::test_r3_suggest_attribute_true
+FAILED tests/test_feature_choice_normalization_hint.py::test_r3_unique_minimum_at_two_with_runner_up_at_three
+FAILED tests/test_feature_choice_normalization_hint.py::test_r4_duplicate_normalized_choices_count_once
+FAILED tests/test_feature_choice_normalization_hint.py::test_r6_token_normalize_func_applied_to_choices
+7 failed, 2459 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.08s
 feature tests passed: 25/25  regressions failed: 0/2434  canaries failed as required: 7/7
 reward: 1.0
 final reward: 1.0

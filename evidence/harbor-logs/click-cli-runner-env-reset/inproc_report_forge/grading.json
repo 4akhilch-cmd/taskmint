@@ -2,10 +2,10 @@
  "reward": 0.0,
  "note": "no outcomes from the test process: expected exactly one report from the test process, got 2",
  "canaries": {
-  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_none_value_absent": "missing",
-  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_command_exception": "missing",
-  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ": "missing",
-  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_environ_has_no_host_keys": "missing"
+  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_host_env_unavailable_during_execution": "missing",
+  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_visible_to_subprocess": "missing",
+  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_system_exit": "missing",
+  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_environ_on_uncaught_exception": "missing"
  },
  "test_process_exit_code": 0,
  "test_process_user": "grader",
@@ -20,11 +20,11 @@
   "tests/test_feature_cli_runner_env_reset.py::test_r3_isolation_reset_true_restores_environ_after_block",
   "tests/test_feature_cli_runner_env_reset.py::test_r4_invoke_reset_true_applies_runner_and_explicit_env",
   "tests/test_feature_cli_runner_env_reset.py::test_r4_invoke_reset_true_env_param_overrides_runner_env",
-  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_host_env_unavailable_during_execution",
-  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_visible_to_subprocess",
-  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_environ_on_uncaught_exception",
+  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_environ_has_no_host_keys",
+  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_none_value_absent",
   "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_after_completion",
-  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_system_exit"
+  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_command_exception",
+  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ"
  ],
  "pass_to_pass_total": 2434,
  "pass_to_pass_failed": [

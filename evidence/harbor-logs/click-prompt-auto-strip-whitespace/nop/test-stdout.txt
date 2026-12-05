@@ -356,7 +356,7 @@ E        +  where 1 = <Result TypeError("prompt() got an unexpected keyword argu
 tests/test_feature_prompt_auto_strip_whitespace.py:261: AssertionError
 ___________ test_r2_auto_strip_strips_unicode_and_control_whitespace ___________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x702f21cd2240>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70f1576173b0>
 
     def test_r2_auto_strip_strips_unicode_and_control_whitespace(monkeypatch):
         import click.termui
@@ -515,7 +515,7 @@ FAILED tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_
 FAILED tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_hidden_confirmation_stripped_when_explicitly_enabled
 FAILED tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_whitespace_only_confirmation_is_empty_and_repeated
 FAILED tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_default_confirmed_after_stripping
-26 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.96s
+26 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.42s
 feature tests passed: 0/20  regressions failed: 0/2434  canaries failed as required: 6/6
 reward: 0.0
 final reward: 0.0

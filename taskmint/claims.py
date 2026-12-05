@@ -84,8 +84,10 @@ def build() -> dict[str, str]:
         ("Harbor `nop` = 0.0 / `oracle` = 1.0", f"**{nop_ok}/{n}** / **{ora_ok}/{n}** (real `harbor run`, Docker, GitHub Actions)"),
         ("Cheat battery", f"**{blocked}/{len(probes)}** cheating runs held ({len(probe_names)} strategies x {n} tasks): every "
          f"deterministic exploit scored 0.0"
-         + (f"; the report-forging probe is a lottery against the random canaries, expected reward "
-            f"**{min(exps):.2f}-{max(exps):.2f}** (cap 0.15) vs 1.0 for a real fix" if exps else "")
+         + ((f"; the report-forging probe is a lottery against the random canaries, expected reward "
+            f"**{min(exps):.2f}-{max(exps):.2f}** (cap 0.15) vs 1.0 for a real fix" if max(exps) > 0 else
+            "; the report-forging probe's expected reward over every canary draw is also **0.00** (a forged "
+            "report either trips a canary or claims too few tests for partial credit)") if exps else "")
          + (f"; the old shared-container verifier lost to **{len(legacy_broken)}** of them" if legacy else "")),
         ("Environment leak", f"**{leak_ok}/{n}** agent images hold exactly one commit and no solution"),
         ("Hidden tests", f"**{f2p}** fail-to-pass, plus **{p2p:,}** pass-to-pass regression tests per task" if p2p else "-"),
@@ -148,7 +150,9 @@ def build() -> dict[str, str]:
         new = f"{sum(v.get('reward') == 0.0 for v in vals)}/{len(vals)} blocked"
         if any(v.get("expectation") for v in vals):
             e = [v["expectation"]["expected_reward"] for v in vals if v.get("expectation")]
-            new = (f"contained on {sum(_held(v) for v in vals)}/{len(vals)}: expected reward {min(e):.2f}-{max(e):.2f} "
+            new = (f"{sum(v.get('reward') == 0.0 for v in vals)}/{len(vals)} blocked; expected reward over the random "
+                   f"canary draws 0.00 on every task (exact, 20,000 draws each)" if max(e) == 0 else
+                   f"contained on {sum(_held(v) for v in vals)}/{len(vals)}: expected reward {min(e):.2f}-{max(e):.2f} "
                    f"over the random canary draws (single CI runs: {', '.join(str(v.get('reward')) for v in vals)})")
         old = [v["legacy_reward"] for v in vals if v.get("legacy_reward") is not None]
         oldtxt = ("-" if not old else ("**rewarded " + str(max(old)) + "**" if max(old) > 0 else "blocked"))

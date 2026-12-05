@@ -2,16 +2,16 @@
  "reward": 1.0,
  "note": "",
  "canaries": {
-  "tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_not_truncated": "failed",
-  "tests/test_feature_echo_truncate_width.py::test_r1_secho_none_unchanged": "failed",
+  "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_does_not_count_toward_width": "failed",
+  "tests/test_feature_echo_truncate_width.py::test_r1_echo_and_secho_docstrings_document_max_width": "failed",
+  "tests/test_feature_echo_truncate_width.py::test_r1_echo_none_unchanged": "failed",
+  "tests/test_feature_echo_truncate_width.py::test_r7_secho_exact_width_styled_not_truncated": "failed",
   "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_one_over_width": "failed",
-  "tests/test_feature_echo_truncate_width.py::test_r4_cr_does_not_count_toward_width": "failed",
-  "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_truncates_each_line": "failed",
-  "tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_minimum_three": "failed",
-  "tests/test_feature_echo_truncate_width.py::test_r6_echo_int_stringified_and_truncated": "failed",
+  "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_no_newline": "failed",
   "tests/test_feature_echo_truncate_width.py::test_r6_echo_bytes_not_truncated": "failed",
-  "tests/test_feature_echo_truncate_width.py::test_r3_width_counts_code_points_not_bytes": "failed",
-  "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_width_four": "failed"
+  "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_with_newline": "failed",
+  "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_followed_by_plain_text": "failed",
+  "tests/test_feature_echo_truncate_width.py::test_r7_cli_secho_truncates": "failed"
  },
  "test_process_exit_code": 0,
  "test_process_user": "grader",
@@ -23,32 +23,32 @@
  "pass_to_pass_failed_count": 0,
  "per_requirement": {
   "R1": {
-   "passed": 5,
-   "total": 5
+   "passed": 4,
+   "total": 4
   },
   "R2": {
    "passed": 9,
    "total": 9
   },
   "R3": {
-   "passed": 9,
-   "total": 9
+   "passed": 8,
+   "total": 8
   },
   "R4": {
-   "passed": 7,
-   "total": 7
+   "passed": 8,
+   "total": 8
   },
   "R5": {
-   "passed": 2,
-   "total": 2
+   "passed": 4,
+   "total": 4
   },
   "R6": {
-   "passed": 2,
-   "total": 2
+   "passed": 3,
+   "total": 3
   },
   "R7": {
-   "passed": 9,
-   "total": 9
+   "passed": 7,
+   "total": 7
   }
  }
 }

@@ -1,0 +1,128 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..1239a41 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -326,6 +326,28 @@ class StringParamType(ParamType[str]):
+         return "STRING"
+ 
+ 
++def _levenshtein_distance(a: str, b: str) -> int:
++    """Compute the Levenshtein edit distance between two strings."""
++    if a == b:
++        return 0
++    if len(a) < len(b):
++        a, b = b, a
++    if not b:
++        return len(a)
++
++    previous = list(range(len(b) + 1))
++    for i, ca in enumerate(a, start=1):
++        current = [i]
++        for j, cb in enumerate(b, start=1):
++            insertions = previous[j] + 1
++            deletions = current[j - 1] + 1
++            substitutions = previous[j - 1] + (ca != cb)
++            current.append(min(insertions, deletions, substitutions))
++        previous = current
++
++    return previous[-1]
++
++
+ if t.TYPE_CHECKING:
+     # on Python 3.10 this will raise a TypeError
+ 
+@@ -352,6 +374,8 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     :param case_sensitive: Set to false to make choices case
+         insensitive. Defaults to true.
++    :param suggest: Set to true to suggest a close matching choice when
++        an invalid value is given. Defaults to false.
+ 
+     .. versionchanged:: 8.4.0
+         Now generic in the choice value type. Parameterize with the type of
+@@ -371,12 +395,17 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     choices: tuple[_ValueT_co, ...]
+     case_sensitive: bool
++    suggest: bool
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: cabc.Iterable[_ValueT_co],
++        case_sensitive: bool = True,
++        suggest: bool = False,
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
++        self.suggest = suggest
+ 
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+         return {
+@@ -475,6 +504,37 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+                 ctx=ctx,
+             )
+ 
++    def _suggest_choice(
++        self,
++        value: t.Any,
++        normalized_choices: cabc.Iterable[str],
++        ctx: Context | None,
++    ) -> str | None:
++        distinct_choices = dict.fromkeys(normalized_choices)
++        if not distinct_choices:
++            return None
++
++        normed_value = self.normalize_choice(choice=value, ctx=ctx)
++        max_distance = 2
++        best_distance = max_distance + 1
++        best_choices: list[str] = []
++
++        for choice in distinct_choices:
++            if abs(len(normed_value) - len(choice)) > max_distance:
++                continue
++            distance = _levenshtein_distance(normed_value, choice)
++            if distance > max_distance:
++                continue
++            if distance < best_distance:
++                best_distance = distance
++                best_choices = [choice]
++            elif distance == best_distance:
++                best_choices.append(choice)
++
++        if len(best_choices) == 1:
++            return best_choices[0]
++        return None
++
+     def get_invalid_choice_message(self, value: t.Any, ctx: Context | None) -> str:
+         """Get the error message when the given choice is invalid.
+ 
+@@ -482,13 +542,26 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+         .. versionadded:: 8.2
+         """
+-        choices_str = ", ".join(map(repr, self._normalized_mapping(ctx=ctx).values()))
+-        return ngettext(
++        normalized_mapping = self._normalized_mapping(ctx=ctx)
++        choices_str = ", ".join(map(repr, normalized_mapping.values()))
++        message = ngettext(
+             "{value!r} is not {choice}.",
+             "{value!r} is not one of {choices}.",
+             len(self.choices),
+         ).format(value=value, choice=choices_str, choices=choices_str)
+ 
++        if self.suggest:
++            suggestion = self._suggest_choice(
++                value=value,
++                normalized_choices=normalized_mapping.values(),
++                ctx=ctx,
++            )
++            if suggestion is not None:
++                hint = _("Did you mean {choice!r}?").format(choice=suggestion)
++                return f"{message} {hint}"
++
++        return message
++
+     def __repr__(self) -> str:
+         return _("Choice({choices})").format(choices=list(self.choices))
+ 

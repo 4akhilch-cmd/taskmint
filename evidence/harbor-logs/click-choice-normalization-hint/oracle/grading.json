@@ -2,13 +2,13 @@
  "reward": 1.0,
  "note": "",
  "canaries": {
-  "tests/test_feature_choice_normalization_hint.py::test_r1_false_cli_message_unchanged": "failed",
+  "tests/test_feature_choice_normalization_hint.py::test_r3_suggest_attribute_true": "failed",
+  "tests/test_feature_choice_normalization_hint.py::test_r4_duplicate_normalized_choices_count_once": "failed",
   "tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_insertion_suggestion": "failed",
-  "tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_suggestion": "failed",
-  "tests/test_feature_choice_normalization_hint.py::test_r3_single_choice_distance_one": "failed",
-  "tests/test_feature_choice_normalization_hint.py::test_r4_tie_at_distance_two_no_suggestion": "failed",
-  "tests/test_feature_choice_normalization_hint.py::test_r1_explicit_false_message_unchanged": "failed",
-  "tests/test_feature_choice_normalization_hint.py::test_r5_distance_three_no_suggestion": "failed"
+  "tests/test_feature_choice_normalization_hint.py::test_r4_tie_no_suggestion": "failed",
+  "tests/test_feature_choice_normalization_hint.py::test_r3_unique_minimum_among_multiple": "failed",
+  "tests/test_feature_choice_normalization_hint.py::test_r3_unique_minimum_at_two_with_runner_up_at_three": "failed",
+  "tests/test_feature_choice_normalization_hint.py::test_r6_token_normalize_func_applied_to_choices": "failed"
  },
  "test_process_exit_code": 0,
  "test_process_user": "grader",
@@ -20,28 +20,28 @@
  "pass_to_pass_failed_count": 0,
  "per_requirement": {
   "R1": {
-   "passed": 3,
-   "total": 3
+   "passed": 5,
+   "total": 5
   },
   "R2": {
    "passed": 4,
    "total": 4
   },
   "R3": {
-   "passed": 7,
-   "total": 7
+   "passed": 6,
+   "total": 6
   },
   "R4": {
-   "passed": 2,
-   "total": 2
+   "passed": 1,
+   "total": 1
   },
   "R5": {
-   "passed": 2,
-   "total": 2
+   "passed": 3,
+   "total": 3
   },
   "R6": {
-   "passed": 4,
-   "total": 4
+   "passed": 3,
+   "total": 3
   },
   "R7": {
    "passed": 3,

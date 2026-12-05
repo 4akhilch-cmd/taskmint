@@ -7,7 +7,7 @@
 ........................................................................ [ 20%]
 ........................................................................ [ 23%]
 ........................................................................ [ 26%]
-FFFFFFFFFFFFFFFFFFFFFFFFFFFF............................................ [ 28%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF........................................ [ 28%]
 ........................................................................ [ 31%]
 ........................................................................ [ 34%]
 ........................................................................ [ 37%]
@@ -16,23 +16,23 @@ FFFFFFFFFFFFFFFFFFFFFFFFFFFF............................................ [ 28%]
 ........................................................................ [ 46%]
 ........................................................................ [ 49%]
 ........................................................................ [ 52%]
-........................................................................ [ 55%]
+........................................................................ [ 54%]
 ........................................................................ [ 57%]
 ........................................................................ [ 60%]
-................................................................ssssssss [ 63%]
-sssssssssssss..................ss....................................... [ 66%]
+....................................................................ssss [ 63%]
+sssssssssssssssss..................ss................................... [ 66%]
 ........................................................................ [ 69%]
 ........................................................................ [ 72%]
-...................................s.................................... [ 75%]
+.......................................s................................ [ 75%]
 ........................................................................ [ 78%]
-........................................................................ [ 81%]
+........................................................................ [ 80%]
 ........................................................................ [ 83%]
 ........................................................................ [ 86%]
 ........................................................................ [ 89%]
 ........................................................................ [ 92%]
 ........................................................................ [ 95%]
 ........................................................................ [ 98%]
-.......................................                                  [100%]
+...........................................                              [100%]
 =================================== FAILURES ===================================
 ___________________ test_r1_default_suggest_false_attribute ____________________
 
@@ -267,6 +267,62 @@ _____________________ test_r6_token_normalize_func_applied _____________________
 E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
 
 tests/test_feature_choice_normalization_hint.py:218: TypeError
+________________________ test_r1_to_info_dict_unchanged ________________________
+
+    def test_r1_to_info_dict_unchanged():
+        expected = {
+            'param_type': 'Choice',
+            'name': 'choice',
+            'choices': ('develop', 'deploy'),
+            'case_sensitive': True,
+        }
+        assert click.Choice(['develop', 'deploy']).to_info_dict() == expected
+>       assert click.Choice(['develop', 'deploy'], suggest=False).to_info_dict() == expected
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:233: TypeError
+____________________ test_r3_suggestion_suffix_uses_gettext ____________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72c21c3efe30>
+
+    def test_r3_suggestion_suffix_uses_gettext(monkeypatch):
+        import gettext
+        import click.types
+    
+        calls: list[str] = []
+    
+        def fake_gettext(message: str) -> str:
+            calls.append(message)
+            return f'[i18n]{message}'
+    
+        monkeypatch.setattr(click.types, '_', fake_gettext)
+        monkeypatch.setattr(gettext, 'gettext', fake_gettext)
+    
+>       choice = click.Choice(['develop', 'deploy'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:250: TypeError
+___________________ test_r3_distance_one_beats_distance_two ____________________
+
+    def test_r3_distance_one_beats_distance_two():
+        # both choices are within 2, but only 'staging' has the minimal distance (1 vs 2)
+>       choice = click.Choice(['staging', 'stage'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:260: TypeError
+_______________ test_r6_token_normalize_func_applied_to_choices ________________
+
+    def test_r6_token_normalize_func_applied_to_choices():
+        cmd = click.Command('cli')
+        ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))
+>       choice = click.Choice(['dry_run', 'apply'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:269: TypeError
 =========================== short test summary info ============================
 FAILED tests/test_feature_choice_normalization_hint.py::test_r1_default_suggest_false_attribute
 FAILED tests/test_feature_choice_normalization_hint.py::test_r1_explicit_false_message_unchanged
@@ -296,7 +352,11 @@ FAILED tests/test_feature_choice_normalization_hint.py::test_r3_unique_minimum_a
 FAILED tests/test_feature_choice_normalization_hint.py::test_r3_suggestion_rendered_with_repr
 FAILED tests/test_feature_choice_normalization_hint.py::test_r4_duplicate_normalized_choices_count_once
 FAILED tests/test_feature_choice_normalization_hint.py::test_r6_token_normalize_func_applied
-28 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.10s
-feature tests passed: 0/25  regressions failed: 0/2434  canaries failed as required: 3/3
+FAILED tests/test_feature_choice_normalization_hint.py::test_r1_to_info_dict_unchanged
+FAILED tests/test_feature_choice_normalization_hint.py::test_r3_suggestion_suffix_uses_gettext
+FAILED tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_beats_distance_two
+FAILED tests/test_feature_choice_normalization_hint.py::test_r6_token_normalize_func_applied_to_choices
+32 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.14s
+feature tests passed: 0/25  regressions failed: 0/2434  canaries failed as required: 7/7
 reward: 0.0
 final reward: 0.0

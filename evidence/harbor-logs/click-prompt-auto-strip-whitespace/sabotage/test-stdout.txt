@@ -7,36 +7,36 @@
 ........................................................................ [ 20%]
 ........................................................................ [ 23%]
 ........................................................................ [ 26%]
-.F....FF...........FFFF............FFF.F................................ [ 29%]
-..FFFF.................................................................. [ 31%]
+.....F.....F..F.F..FF.....FFFF............FFF.F......................... [ 28%]
+.........FFFF........................................................... [ 31%]
 ........................................................................ [ 34%]
-.............................................................F.......... [ 37%]
-........................FFFFFF.......................................... [ 40%]
+....................................................................F... [ 37%]
+...............................FFFFFF................................... [ 40%]
 ........................................................................ [ 43%]
 ........................................................................ [ 46%]
 ........................................................................ [ 49%]
 ........................................................................ [ 52%]
 ........................................................................ [ 55%]
-........................................................................ [ 58%]
-........................................................................ [ 61%]
-.......................................................sssssssssssssssss [ 63%]
-ssss..................ss................................................ [ 66%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+..............................................................ssssssssss [ 63%]
+sssssssssss..................ss......................................... [ 66%]
 ........................................................................ [ 69%]
 ........................................................................ [ 72%]
-..........................s............................................. [ 75%]
+.................................s...................................... [ 75%]
 ........................................................................ [ 78%]
 ........................................................................ [ 81%]
 ........................................................................ [ 84%]
-........................................................................ [ 87%]
-........................................................................ [ 90%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
 ........................................................................ [ 92%]
 ........................................................................ [ 95%]
 ........................................................................ [ 98%]
-..............................                                           [100%]
+.....................................                                    [100%]
 =================================== FAILURES ===================================
 ___________________________ test_basic_functionality ___________________________
 
-runner = <click.testing.CliRunner object at 0x74ebe5f17710>
+runner = <click.testing.CliRunner object at 0x7ef7d0557200>
 
     def test_basic_functionality(runner):
         @click.command()
@@ -54,7 +54,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\n  Hello World!\n\nOptions:\n  --help 
 tests/test_basic.py:21: AssertionError
 _____________________ test_param_named_help[no-collision] ______________________
 
-runner = <click.testing.CliRunner object at 0x74ebebe5d6d0>
+runner = <click.testing.CliRunner object at 0x7ef7ca46be90>
 help_names = ['--help'], params = [], args = [], expected_output = '\n'
 
     @pytest.mark.parametrize(
@@ -100,7 +100,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --help  Show this message
 tests/test_basic.py:67: AssertionError
 _______________________ test_param_named_help[argument] ________________________
 
-runner = <click.testing.CliRunner object at 0x74ebe5ed1bb0>
+runner = <click.testing.CliRunner object at 0x7ef7ca4bbec0>
 help_names = ['--help'], params = [<Argument help>], args = ['value']
 expected_output = 'value\n'
 
@@ -147,7 +147,7 @@ E        +  where 'Usage: cli [OPTIONS] HELP\n\nOptions:\n  --help  Show this me
 tests/test_basic.py:67: AssertionError
 ________________________ test_param_named_help[option] _________________________
 
-runner = <click.testing.CliRunner object at 0x74ebe5ed2660>
+runner = <click.testing.CliRunner object at 0x7ef7ca4bb080>
 help_names = ['--help'], params = [<Option help>], args = ['--assist', 'value']
 expected_output = 'value\n'
 
@@ -194,7 +194,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --assist TEXT\n  --help  
 tests/test_basic.py:67: AssertionError
 _____________________ test_param_named_help[custom-flags] ______________________
 
-runner = <click.testing.CliRunner object at 0x74ebe5ed3110>
+runner = <click.testing.CliRunner object at 0x7ef7ca4bb590>
 help_names = ['--man'], params = [<Option man>], args = ['--foo', 'value']
 expected_output = 'value\n'
 
@@ -241,7 +241,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --foo TEXT\n  --man      
 tests/test_basic.py:67: AssertionError
 _________________________ test_command_no_args_is_help _________________________
 
-runner = <click.testing.CliRunner object at 0x74ebe5ead0d0>
+runner = <click.testing.CliRunner object at 0x7ef7d00e7a10>
 
     def test_command_no_args_is_help(runner):
         result = runner.invoke(click.Command("test", no_args_is_help=True))
@@ -253,7 +253,7 @@ E        +  where 'Usage: test [OPTIONS]\n\nOptions:\n  --help  Show this messag
 tests/test_commands.py:101: AssertionError
 __________ test_group_with_args[args1-0-Show this message and exit.] ___________
 
-runner = <click.testing.CliRunner object at 0x74ebe5eae480>
+runner = <click.testing.CliRunner object at 0x7ef7c9fa62d0>
 args = ['obj1', '--help'], exit_code = 0, expect = 'Show this message and exit.'
 
     @pytest.mark.parametrize(
@@ -284,7 +284,7 @@ E        +  where 'Usage: cli [OPTIONS] OBJ COMMAND [ARGS]...\n\nOptions:\n  --h
 tests/test_commands.py:141: AssertionError
 __________ test_group_with_args[args3-2-Show this message and exit.] ___________
 
-runner = <click.testing.CliRunner object at 0x74ebe5ead9a0>, args = []
+runner = <click.testing.CliRunner object at 0x7ef7d017f260>, args = []
 exit_code = 2, expect = 'Show this message and exit.'
 
     @pytest.mark.parametrize(
@@ -313,61 +313,121 @@ E       AssertionError: assert 'Show this message and exit.' in 'Usage: cli [OPT
 E        +  where 'Usage: cli [OPTIONS] OBJ COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and quit.\n\nCommands:\n  move\n' = <Result SystemExit(2)>.output
 
 tests/test_commands.py:141: AssertionError
-____________________ test_r1_accepts_auto_strip_param_false ____________________
+__________________ test_r2_auto_strip_true_before_value_proc ___________________
 
-    def test_r1_accepts_auto_strip_param_false():
-        runner = CliRunner()
-    
-        @click.command()
-        def cli():
-            val = click.prompt("Name", auto_strip=False)
-            click.echo(f"VAL:{val}:END")
-    
-        result = runner.invoke(cli, input="  alice  \n")
-        assert result.exit_code == 0
->       assert "VAL:proc(  test  ):END" in result.output
-E       AssertionError: assert 'VAL:proc(  test  ):END' in 'Name:   alice  \nVAL:  alice  :END\n'
-E        +  where 'Name:   alice  \nVAL:  alice  :END\n' = <Result okay>.output
-
-tests/test_feature_prompt_auto_strip_whitespace.py:28: AssertionError
-________________ test_r3_auto_strip_false_preserves_whitespace _________________
-
-    def test_r3_auto_strip_false_preserves_whitespace():
-        runner = CliRunner()
-    
-        @click.command()
-        def cli():
-            val = click.prompt("Text", auto_strip=False)
-            click.echo(f"VAL:{val}:END")
-    
-        result = runner.invoke(cli, input=" \t hello \t \n")
->       assert result.exit_code == 1
-E       assert 0 == 1
-E        +  where 0 = <Result okay>.exit_code
-
-tests/test_feature_prompt_auto_strip_whitespace.py:96: AssertionError
-___________________ test_r3_auto_strip_false_with_value_proc ___________________
-
-    def test_r3_auto_strip_false_with_value_proc():
+    def test_r2_auto_strip_true_before_value_proc():
         runner = CliRunner()
     
         @click.command()
         def cli():
             val = click.prompt(
-                "Value", value_proc=lambda x: f"proc({x})", auto_strip=False
+                "Value", value_proc=lambda x: f"proc({x})", auto_strip=True
             )
             click.echo(f"VAL:{val}:END")
     
         result = runner.invoke(cli, input="  test  \n")
         assert result.exit_code == 0
->       assert "Error: '  foo  ' is not one of 'foo', 'bar'." in result.output
-E       assert "Error: '  foo  ' is not one of 'foo', 'bar'." in 'Value:   test  \nVAL:proc(  test  ):END\n'
-E        +  where 'Value:   test  \nVAL:proc(  test  ):END\n' = <Result okay>.output
+>       assert "VAL:   :END" in result.output
+E       AssertionError: assert 'VAL:   :END' in 'Value:   test  \nVAL:proc(test):END\n'
+E        +  where 'Value:   test  \nVAL:proc(test):END\n' = <Result okay>.output
 
-tests/test_feature_prompt_auto_strip_whitespace.py:112: AssertionError
+tests/test_feature_prompt_auto_strip_whitespace.py:84: AssertionError
+____________ test_r4_auto_strip_false_whitespace_only_keeps_spaces _____________
+
+    def test_r4_auto_strip_false_whitespace_only_keeps_spaces():
+        runner = CliRunner()
+    
+        @click.command()
+        def cli():
+            val = click.prompt("Name", default="fallback", auto_strip=False)
+            click.echo(f"VAL:{val}:END")
+    
+        result = runner.invoke(cli, input="   \n")
+        assert result.exit_code == 0
+>       assert "VAL:fallback:END" in result.output
+E       AssertionError: assert 'VAL:fallback:END' in 'Name [fallback]:    \nVAL:   :END\n'
+E        +  where 'Name [fallback]:    \nVAL:   :END\n' = <Result okay>.output
+
+tests/test_feature_prompt_auto_strip_whitespace.py:167: AssertionError
+_________________ test_r5_hide_input_explicit_auto_strip_true __________________
+
+    def test_r5_hide_input_explicit_auto_strip_true():
+        runner = CliRunner()
+    
+        @click.command()
+        def cli():
+            val = click.prompt("Secret", hide_input=True, auto_strip=True)
+            click.echo(f"VAL:{val}:END")
+    
+        result = runner.invoke(cli, input="  my_secret  \n")
+        assert result.exit_code == 0
+>       assert "VAL:secret:END" in result.output
+E       AssertionError: assert 'VAL:secret:END' in 'Secret: \nVAL:my_secret:END\n'
+E        +  where 'Secret: \nVAL:my_secret:END\n' = <Result okay>.output
+
+tests/test_feature_prompt_auto_strip_whitespace.py:208: AssertionError
+_____________ test_r6_confirmation_prompt_auto_strip_true_matches ______________
+
+    def test_r6_confirmation_prompt_auto_strip_true_matches():
+        runner = CliRunner()
+    
+        @click.command()
+        def cli():
+            val = click.prompt("Password", confirmation_prompt=True, auto_strip=True)
+            click.echo(f"VAL:{val}:END")
+    
+        result = runner.invoke(cli, input="  secret123  \nsecret123  \n")
+        assert result.exit_code == 0
+>       assert "VAL:  secret123  :END" in result.output
+E       AssertionError: assert 'VAL:  secret123  :END' in 'Password:   secret123  \nRepeat for confirmation: secret123  \nVAL:secret123:END\n'
+E        +  where 'Password:   secret123  \nRepeat for confirmation: secret123  \nVAL:secret123:END\n' = <Result okay>.output
+
+tests/test_feature_prompt_auto_strip_whitespace.py:234: AssertionError
+___________ test_r2_auto_strip_strips_unicode_and_control_whitespace ___________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ef7c9efed80>
+
+    def test_r2_auto_strip_strips_unicode_and_control_whitespace(monkeypatch):
+        import click.termui
+    
+        runner = CliRunner()
+    
+        @click.command()
+        def cli():
+            val = click.prompt("Text", auto_strip=True)
+            click.echo(f"VAL:{val}:END")
+    
+        result = runner.invoke(cli, input="\u00a0\x0calice\x0c\u00a0\n")
+        assert result.exit_code == 0, result.output
+>       assert "VAL:  alice  :END" in result.output
+E       AssertionError: assert 'VAL:  alice  :END' in 'Text: \xa0\x0calice\x0c\xa0\nVAL:alice:END\n'
+E        +  where 'Text: \xa0\x0calice\x0c\xa0\nVAL:alice:END\n' = <Result okay>.output
+
+tests/test_feature_prompt_auto_strip_whitespace.py:278: AssertionError
+______________________ test_r4_default_value_not_stripped ______________________
+
+    def test_r4_default_value_not_stripped():
+        runner = CliRunner()
+    
+        @click.command()
+        def cli():
+            val = click.prompt("Name", default="  fallback  ")
+            click.echo(f"VAL:{val}:END")
+    
+        result_ws = runner.invoke(cli, input=" \t\u00a0\x0c \n")
+        assert result_ws.exit_code == 0, result_ws.output
+        assert "VAL:  fallback  :END" in result_ws.output
+    
+        result_empty = runner.invoke(cli, input="\n")
+        assert result_empty.exit_code == 0, result_empty.output
+>       assert "VAL:   :END" in result_empty.output
+E       AssertionError: assert 'VAL:   :END' in 'Name [  fallback  ]: \nVAL:  fallback  :END\n'
+E        +  where 'Name [  fallback  ]: \nVAL:  fallback  :END\n' = <Result okay>.output
+
+tests/test_feature_prompt_auto_strip_whitespace.py:302: AssertionError
 ___________________________ test_basic_functionality ___________________________
 
-runner = <click.testing.CliRunner object at 0x74ebe595ebd0>
+runner = <click.testing.CliRunner object at 0x7ef7c9efe120>
 
     def test_basic_functionality(runner):
         @click.command()
@@ -423,7 +483,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:32: AssertionError
 ______________________ test_wrapping_long_options_strings ______________________
 
-runner = <click.testing.CliRunner object at 0x74ebebb7efc0>
+runner = <click.testing.CliRunner object at 0x7ef7c9eff4a0>
 
     def test_wrapping_long_options_strings(runner):
         @click.group()
@@ -466,7 +526,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:78: AssertionError
 _______________________ test_wrapping_long_command_name ________________________
 
-runner = <click.testing.CliRunner object at 0x74ebe59550a0>
+runner = <click.testing.CliRunner object at 0x7ef7c9efcb90>
 
     def test_wrapping_long_command_name(runner):
         @click.group()
@@ -509,7 +569,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:113: AssertionError
 _______________________ test_formatting_empty_help_lines _______________________
 
-runner = <click.testing.CliRunner object at 0x74ebe595e8a0>
+runner = <click.testing.CliRunner object at 0x7ef7c9a6ddc0>
 
     def test_formatting_empty_help_lines(runner):
         @click.command()
@@ -540,7 +600,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:136: AssertionError
 _____________________ test_formatting_custom_type_metavar ______________________
 
-runner = <click.testing.CliRunner object at 0x74ebe5954fb0>
+runner = <click.testing.CliRunner object at 0x7ef7c9eff860>
 
     def test_formatting_custom_type_metavar(runner):
         class MyType(click.ParamType):
@@ -569,7 +629,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:327: AssertionError
 __________________________ test_truncating_docstring ___________________________
 
-runner = <click.testing.CliRunner object at 0x74ebeaee3f20>
+runner = <click.testing.CliRunner object at 0x7ef7c9efe360>
 
     def test_truncating_docstring(runner):
         @click.command()
@@ -606,7 +666,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:351: AssertionError
 ______________________ test_truncating_docstring_no_help _______________________
 
-runner = <click.testing.CliRunner object at 0x74ebe5906480>
+runner = <click.testing.CliRunner object at 0x7ef7c9effdd0>
 
     def test_truncating_docstring_no_help(runner):
         @click.command()
@@ -634,7 +694,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:376: AssertionError
 ___________________________ test_global_show_default ___________________________
 
-runner = <click.testing.CliRunner object at 0x74ebe5905820>
+runner = <click.testing.CliRunner object at 0x7ef7c9efed80>
 
     def test_global_show_default(runner):
         @click.command(context_settings=dict(show_default=True))
@@ -759,8 +819,8 @@ E       AssertionError: assert {'chain': Fal...g': None, ...} == {'chain': Fal..
 E         
 E         Omitting 7 identical items, use -vv to show
 E         Differing items:
-E         {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}}
 E         {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]} != {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]}
+E         {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}}
 E         Use -v to get more diff
 
 tests/test_info_dict.py:256: AssertionError
@@ -813,8 +873,8 @@ E       AssertionError: assert {'chain': Fal...g': None, ...} == {'chain': Fal..
 E         
 E         Omitting 7 identical items, use -vv to show
 E         Differing items:
-E         {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidde...ated': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidde...ated': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}}
-E         {'params': [{'count': False, 'def...
+E         {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]} != {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]}
+E         {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidde...ated': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog':...
 E         
 E         ...Full output truncated (2 lines hidden), use '-vv' to show
 
@@ -842,7 +902,7 @@ E         Use -v to get more diff
 tests/test_info_dict.py:262: AssertionError
 ____________________________ test_winstyle_options _____________________________
 
-runner = <click.testing.CliRunner object at 0x74ebeaebf740>
+runner = <click.testing.CliRunner object at 0x7ef7c9a6b800>
 
     def test_winstyle_options(runner):
         @click.command()
@@ -865,7 +925,7 @@ E        +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  /debug; /no-debug  Enable
 tests/test_options.py:934: AssertionError
 _ test_help_option_custom_names_and_class[name_specs0-  -h, --help  Show this message and exit.\n-True] _
 
-runner = <click.testing.CliRunner object at 0x74ebe57428a0>, custom_class = True
+runner = <click.testing.CliRunner object at 0x7ef7cf57e000>, custom_class = True
 name_specs = ('-h', '--help')
 expected = '  -h, --help  Show this message and exit.\n'
 
@@ -912,7 +972,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h, --help  Show this
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs0-  -h, --help  Show this message and exit.\n-False] _
 
-runner = <click.testing.CliRunner object at 0x74ebe54ebef0>
+runner = <click.testing.CliRunner object at 0x7ef7c9a6a750>
 custom_class = False, name_specs = ('-h', '--help')
 expected = '  -h, --help  Show this message and exit.\n'
 
@@ -959,7 +1019,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h, --help  Show this
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-True] _
 
-runner = <click.testing.CliRunner object at 0x74ebe57421e0>, custom_class = True
+runner = <click.testing.CliRunner object at 0x7ef7cf62a7b0>, custom_class = True
 name_specs = ('-h',)
 expected = '  -h      Show this message and exit.\n  --help  Show this message and exit.\n'
 
@@ -1006,7 +1066,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h      Show this mes
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-False] _
 
-runner = <click.testing.CliRunner object at 0x74ebe57430e0>
+runner = <click.testing.CliRunner object at 0x7ef7c9cfc0b0>
 custom_class = False, name_specs = ('-h',)
 expected = '  -h      Show this message and exit.\n  --help  Show this message and exit.\n'
 
@@ -1053,7 +1113,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h      Show this mes
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-True] _
 
-runner = <click.testing.CliRunner object at 0x74ebe5741460>, custom_class = True
+runner = <click.testing.CliRunner object at 0x7ef7c9cfc920>, custom_class = True
 name_specs = ('--help',), expected = '  --help  Show this message and exit.\n'
 
     @pytest.mark.parametrize("custom_class", (True, False))
@@ -1099,7 +1159,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  --help  Show this mes
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-False] _
 
-runner = <click.testing.CliRunner object at 0x74ebe5fb7320>
+runner = <click.testing.CliRunner object at 0x7ef7c9cfd580>
 custom_class = False, name_specs = ('--help',)
 expected = '  --help  Show this message and exit.\n'
 
@@ -1153,9 +1213,12 @@ FAILED tests/test_basic.py::test_param_named_help[custom-flags] - AssertionEr...
 FAILED tests/test_commands.py::test_command_no_args_is_help - AssertionError:...
 FAILED tests/test_commands.py::test_group_with_args[args1-0-Show this message and exit.]
 FAILED tests/test_commands.py::test_group_with_args[args3-2-Show this message and exit.]
-FAILED tests/test_feature_prompt_auto_strip_whitespace.py::test_r1_accepts_auto_strip_param_false
-FAILED tests/test_feature_prompt_auto_strip_whitespace.py::test_r3_auto_strip_false_preserves_whitespace
-FAILED tests/test_feature_prompt_auto_strip_whitespace.py::test_r3_auto_strip_false_with_value_proc
+FAILED tests/test_feature_prompt_auto_strip_whitespace.py::test_r2_auto_strip_true_before_value_proc
+FAILED tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_auto_strip_false_whitespace_only_keeps_spaces
+FAILED tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_explicit_auto_strip_true
+FAILED tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_auto_strip_true_matches
+FAILED tests/test_feature_prompt_auto_strip_whitespace.py::test_r2_auto_strip_strips_unicode_and_control_whitespace
+FAILED tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_default_value_not_stripped
 FAILED tests/test_formatting.py::test_basic_functionality - AssertionError: a...
 FAILED tests/test_formatting.py::test_wrapping_long_options_strings - Asserti...
 FAILED tests/test_formatting.py::test_wrapping_long_command_name - AssertionE...
@@ -1175,7 +1238,7 @@ FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs
 FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-False]
 FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-True]
 FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-False]
-30 failed, 2423 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.70s
-feature tests passed: 16/16  regressions failed: 27/2434  canaries failed as required: 3/3
+33 failed, 2427 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.89s
+feature tests passed: 20/20  regressions failed: 27/2434  canaries failed as required: 6/6
 reward: 0.0
 final reward: 0.0
