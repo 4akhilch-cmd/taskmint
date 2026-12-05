@@ -147,6 +147,15 @@
    ]
   },
   {
+   "seed": "h4",
+   "funnel": {
+    "candidates": 0,
+    "attempted": 0,
+    "accepted": 0
+   },
+   "rejected": []
+  },
+  {
    "seed": "s1",
    "funnel": {
     "candidates": 12,
@@ -708,18 +717,18 @@
   }
  ],
  "usage": {
-  "calls": 157,
-  "prompt_tokens": 1742543,
-  "output_tokens": 957173,
-  "seconds": 13819.5,
+  "calls": 162,
+  "prompt_tokens": 1781329,
+  "output_tokens": 986885,
+  "seconds": 14087.1,
   "by_model": {
+   "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": 24,
    "gemini2:gemini-3.5-flash": 43,
    "gemini:gemini-3.6-flash": 18,
-   "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": 22,
    "gemini:gemini-3.5-flash": 24,
    "deepseek:deepseek-v4-pro": 30,
    "deepseek:deepseek-flash": 17,
-   "openrouter:nvidia/nemotron-3.5-super-vl:free": 3
+   "openrouter:nvidia/nemotron-3.5-super-vl:free": 6
   }
  }
 }

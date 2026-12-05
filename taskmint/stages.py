@@ -38,8 +38,8 @@ AXES = {
 }
 
 STD_SCOPE = "5. Implementable as a focused patch of roughly 25-150 lines in 1-3 files under src/click/, keeping every existing test passing (unless the candidate is a behaviour change, in which case list exactly which observable behaviour changes; it must not require editing existing tests)."
-HARD_SCOPE = ("5. HARD task: needs a coordinated patch of roughly 80-300 lines across 2-4 files under src/click/ "
-              "(for example a core.py change plus types.py/parser.py/formatting.py/testing.py support), with "
+HARD_SCOPE = ("5. HARD task: needs a coordinated patch of roughly 140-300 non-docstring lines across 2-4 substantive "
+              "modules under src/click/ (decorators.py pass-throughs and __init__.py re-exports do not count), with "
               "interacting rules where a naive single-function change fails several tests. Every existing test keeps "
               "passing (a behaviour change lists exactly which observable behaviour changes and must not require "
               "editing existing tests).")
@@ -48,23 +48,37 @@ HARD_EXTRA = ("Difficulty: these tasks are used to separate strong coding agents
               "parameter processing order, command resolution, chained groups, help rendering, error propagation), "
               "with edge cases that a quick implementation gets wrong. Still realistic, still fully specifiable.\n")
 
-# Hard mode also gates the reference implementation itself: a "hard" task that turns out tiny is rejected.
-# Either a substantial change (>= 60 added code lines, any number of files: one 60-line change in core.py can be
-# hard) or a coordinated one (>= 2 files and >= 40 lines). Real difficulty is then MEASURED by solve rates.
+# Hard mode also gates the reference implementation itself: a "hard" task that turns out tiny, or that is one
+# change plus pass-through edits, is rejected. It needs real logic in >= 2 modules (>= 15 added code lines each;
+# __init__.py re-exports never count) and >= 80 added code lines in total, or one very large change (>= 150).
+# Lines alone do not make a task hard (review/HARD_R7.md); real difficulty is MEASURED by solve rates.
 HARD_MIN_FILES = 2
-HARD_MIN_ADDED_LINES = 60
-HARD_MIN_MULTIFILE_LINES = 40
+HARD_MIN_LINES_PER_FILE = 15
+HARD_MIN_MULTIFILE_LINES = 80
+HARD_MIN_ADDED_LINES = 150
+
+
+def _added_per_file(patch: str) -> dict[str, int]:
+    per: dict[str, int] = {}
+    cur = None
+    for l in patch.splitlines():
+        if l.startswith("+++ "):
+            cur = l[6:] if l.startswith("+++ b/src/") else None
+        elif cur and l.startswith("+") and l[1:].strip() and not l[1:].strip().startswith("#"):
+            per[cur] = per.get(cur, 0) + 1
+    return per
 
 
 def complexity_gate(patch: str, st: "Settings") -> tuple[bool, str]:
-    files = {l[6:] for l in patch.splitlines() if l.startswith("+++ b/src/")}
-    added = sum(1 for l in patch.splitlines() if l.startswith("+") and not l.startswith("+++")
-                and l[1:].strip() and not l[1:].strip().startswith("#"))
+    per = _added_per_file(patch)
+    added = sum(per.values())
     if st.difficulty != "hard":
-        return True, f"{len(files)} files, {added} added lines"
-    ok = added >= HARD_MIN_ADDED_LINES or (len(files) >= HARD_MIN_FILES and added >= HARD_MIN_MULTIFILE_LINES)
-    return ok, (f"{len(files)} files, {added} added lines (hard mode needs >= {HARD_MIN_ADDED_LINES} lines, "
-                f"or >= {HARD_MIN_FILES} files and >= {HARD_MIN_MULTIFILE_LINES} lines)")
+        return True, f"{len(per)} files, {added} added lines"
+    subst = sorted(f for f, n in per.items() if n >= HARD_MIN_LINES_PER_FILE and not f.endswith("__init__.py"))
+    ok = added >= HARD_MIN_ADDED_LINES or (len(subst) >= HARD_MIN_FILES and added >= HARD_MIN_MULTIFILE_LINES)
+    return ok, (f"{len(per)} files ({len(subst)} substantive: {', '.join(subst) or '-'}), {added} added lines "
+                f"(hard mode needs >= {HARD_MIN_FILES} modules with >= {HARD_MIN_LINES_PER_FILE} lines each and "
+                f">= {HARD_MIN_MULTIFILE_LINES} in total, or >= {HARD_MIN_ADDED_LINES} lines)")
 
 
 SYSTEM = ("You are an expert Python engineer and a meticulous benchmark designer. "
@@ -120,7 +134,7 @@ class TaskState:
 
 def ideate(cfg: RepoConfig, base: Path, st: Settings) -> list[dict]:
     p = prompt(
-        "ideate",
+        "ideate_hard" if st.difficulty == "hard" else "ideate",
         base_ref=cfg.base_ref,
         base_commit=cfg.base_commit,
         repo_map=repo_map(base, cfg),
@@ -169,6 +183,10 @@ def _signatures(src: str) -> dict[str, set[str]]:
             elif isinstance(ch, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 a = ch.args
                 out[prefix + ch.name] = {x.arg for x in a.posonlyargs + a.args + a.kwonlyargs}
+            elif prefix and isinstance(ch, (ast.Assign, ast.AnnAssign)):  # class attributes / enum members
+                for tgt in (ch.targets if isinstance(ch, ast.Assign) else [ch.target]):
+                    if isinstance(tgt, ast.Name):
+                        out.setdefault(prefix + tgt.id, set())
     walk(ast.parse(src), "")
     return out
 
@@ -267,8 +285,8 @@ def select_diverse(cands: list[dict], n: int, n_behaviour: int) -> list[dict]:
 # ----------------------------------------------------------------------------- spec
 
 def write_spec(cfg: RepoConfig, base: Path, t: TaskState, st: Settings) -> None:
-    files = t.candidate.get("primary_files", [])[:3]
-    p = prompt("spec", base_ref=cfg.base_ref, candidate=json.dumps(t.candidate, indent=1),
+    files = t.candidate.get("primary_files", [])[:5]
+    p = prompt("spec_hard" if st.difficulty == "hard" else "spec", base_ref=cfg.base_ref, candidate=json.dumps(t.candidate, indent=1),
                sources=read_files(base, files, max_chars=200000, focus=json.dumps(t.candidate)))
     text = llm.complete(st.gen_model, SYSTEM, p, role="spec", temperature=0.2, salt=st.seed)
     text = re.sub(r"^```(?:markdown|md)?\s*|\s*```$", "", text.strip())
@@ -375,7 +393,7 @@ def _compile_check(repo: Path, cfg: RepoConfig) -> str:
 def implement(cfg: RepoConfig, base: Path, wt: Path, t: TaskState, st: Settings, baseline_pass: set[str],
               extra_feedback: str = "", model: str | None = None, salt_extra: str = "") -> bool:
     """Generate the reference patch; iterate until it compiles and the full regression suite passes."""
-    files = t.candidate.get("primary_files", [])[:3]
+    files = t.candidate.get("primary_files", [])[:5]
     feedback = extra_feedback
     keep = False  # True: the previous round's applied edits stay, only the failed ones are redone
     for rnd in range(st.impl_rounds):

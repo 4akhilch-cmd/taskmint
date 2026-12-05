@@ -29,10 +29,10 @@ Every number below is generated from `evidence/` by `python -m taskmint.claims`;
 | Hidden tests | **155** fail-to-pass, plus **2,434** pass-to-pass regression tests per task |
 | Mutation score (feature tests alone) | **0.89-1.00** (mean 0.95) |
 | Cross-task leakage | max off-diagonal **0.0** (each reference solves only its own task) |
-| Independent solves | **30/33** attempts at 1.0 across 5 models (claude-sonnet-5.5, gemini-4-hydrogen, gemini-4-neon, nemotron-3-ultra, nemotron-3.5-super) |
+| Independent solves | **35/39** attempts at 1.0 across 5 models (claude-sonnet-5.5, gemini-4-hydrogen, gemini-4-neon, nemotron-3-ultra, nemotron-3.5-super) |
 | Requirement coverage | **34/34** spec rules have at least one graded `test_rN_*` hidden test (min 2 per rule) |
 | Test fairness (solver-failure triage) | **1** hidden test was ever failed by an independent solver (45 attempts): 1 solver bug, 0 overspecified test, 0 ambiguous spec |
-| Discrimination | **0/4** tasks in the informative 30-70% solve band (solve rates 82%-100%); see Limitations |
+| Discrimination | **1/5** tasks in the informative 30-70% solve band (solve rates 67%-100%); see Limitations |
 | Selection funnel | 55 ideas -> 46 novel -> 23 built -> 6 passed every gate -> 5 shipped after review |
 <!-- claims:glance:end -->
 
@@ -41,11 +41,11 @@ Every number below is generated from `evidence/` by `python -m taskmint.claims`;
 <!-- claims:tasks:start -->
 | Task | Axis | F2P | Mutation | nop / oracle | Cheats blocked | Solve attempts at 1.0 | Difficulty (measured) |
 |---|---|---|---|---|---|---|---|
-| `click-choice-normalization-hint` | param-types | 32 | 0.92 | 0.0 / 1.0 | 17/17 | 2/2 | easy |
-| `click-cli-runner-env-reset` | termui-testing | 17 | 0.89 | 0.0 / 1.0 | 17/17 | 9/9 | easy |
+| `click-choice-normalization-hint` | param-types | 32 | 0.92 | 0.0 / 1.0 | 17/17 | 3/3 | easy |
+| `click-cli-runner-env-reset` | termui-testing | 17 | 0.89 | 0.0 / 1.0 | 17/17 | 11/11 | easy |
 | `click-echo-truncate-width` | termui-testing | 53 | 1.00 | 0.0 / 1.0 | 17/17 | 9/11 | easy |
 | `click-path-extension-metavar` | help-output | 27 | 0.96 | 0.0 / 1.0 | 17/17 | 10/11 | easy |
-| `click-prompt-auto-strip-whitespace` | termui-testing | 26 | 1.00 | 0.0 / 1.0 | 17/17 | 0/0 | - |
+| `click-prompt-auto-strip-whitespace` | termui-testing | 26 | 1.00 | 0.0 / 1.0 | 17/17 | 2/3 | easy |
 <!-- claims:tasks:end -->
 
 Difficulty is **measured**, not guessed: the share of independent solve attempts (different models, each a fresh

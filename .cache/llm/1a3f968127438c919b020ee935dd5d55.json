@@ -1,0 +1,9 @@
+{
+ "model": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+ "role": "ping",
+ "text": "OK",
+ "prompt_tokens": 23,
+ "output_tokens": 27,
+ "seconds": 0.93,
+ "ts": 1796469646.7171066
+}
