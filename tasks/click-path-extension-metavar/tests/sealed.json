@@ -384,6 +384,7 @@
    null
   ]
  },
+ "params": {},
  "names": {
   "test_c001": "test_r1_no_extensions_accepts_any_suffix",
   "test_c002": "test_r1_no_extensions_accepts_no_suffix",

@@ -162,6 +162,7 @@
    null
   ]
  },
+ "params": {},
  "names": {
   "test_c001": "test_r1_isolation_accepts_env_reset_kwarg",
   "test_c002": "test_r2_isolation_default_keeps_host_env",

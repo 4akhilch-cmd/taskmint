@@ -1,0 +1,346 @@
+from __future__ import annotations
+import _taskmint_obs as _tm
+import gc
+import io
+import logging
+import sys
+import threading
+from concurrent.futures import ThreadPoolExecutor
+import pytest
+import click
+from click.testing import _NamedTextIOWrapper
+from click.testing import BytesIOCopy
+from click.testing import CliRunner
+from click.testing import StreamMixer
+
+def test_wrapper_close_does_not_close_underlying_buffer():
+    buf = io.BytesIO()
+    wrapper = _NamedTextIOWrapper(buf, encoding='utf-8', name='t', mode='w')
+    wrapper.write('hello')
+    wrapper.flush()
+    wrapper.close()
+    assert not buf.closed
+    _tm.obs(290000, (buf.getvalue(),))
+
+def test_wrapper_del_does_not_close_underlying_buffer():
+    buf = io.BytesIO()
+    wrapper = _NamedTextIOWrapper(buf, encoding='utf-8', name='t', mode='w')
+    wrapper.write('world')
+    wrapper.flush()
+    del wrapper
+    gc.collect()
+    assert not buf.closed
+    _tm.obs(290001, (buf.getvalue(),))
+
+def test_multiple_wrappers_same_buffer():
+    buf = io.BytesIO()
+    w1 = _NamedTextIOWrapper(buf, encoding='utf-8', name='a', mode='w')
+    w2 = _NamedTextIOWrapper(buf, encoding='utf-8', name='b', mode='w')
+    w1.write('one')
+    w1.flush()
+    w1.close()
+    w2.write('two')
+    w2.flush()
+    w2.close()
+    assert not buf.closed
+    _tm.obs(290002, (buf.getvalue(),))
+
+def test_wrapper_preserves_name_and_mode():
+    buf = io.BytesIO()
+    wrapper = _NamedTextIOWrapper(buf, encoding='utf-8', name='<stdout>', mode='w')
+    _tm.obs(290003, (wrapper.name, wrapper.mode))
+
+def test_mixer_buffers_survive_wrapper_gc():
+    mixer = StreamMixer()
+    out_w = _NamedTextIOWrapper(mixer.stdout, encoding='utf-8', name='<stdout>', mode='w')
+    err_w = _NamedTextIOWrapper(mixer.stderr, encoding='utf-8', name='<stderr>', mode='w')
+    out_w.write('out')
+    out_w.flush()
+    err_w.write('err')
+    err_w.flush()
+    del out_w, err_w
+    gc.collect()
+    assert not mixer.stdout.closed
+    assert not mixer.stderr.closed
+    assert not mixer.output.closed
+    _tm.obs(290005, (mixer.stdout.getvalue(), mixer.stderr.getvalue(), mixer.output.getvalue()))
+
+def test_getvalue_after_isolation_exit():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        click.echo('stdout-msg')
+        click.echo('stderr-msg', err=True)
+    result = runner.invoke(cli)
+    _tm.obs(290008, (result.exit_code, result.stdout, result.stderr, result.output))
+
+def test_no_streammixer_del():
+    has_del = hasattr(StreamMixer, '__del__')
+    if has_del:
+        assert StreamMixer.__del__ is object.__del__
+
+def test_bytesiocopy_writes_to_both():
+    target = io.BytesIO()
+    copier = BytesIOCopy(copy_to=target)
+    copier.write(b'data')
+    copier.flush()
+    _tm.obs(290013, (copier.getvalue(), target.getvalue()))
+
+def test_bytesiocopy_flush_propagates():
+    target = io.BytesIO()
+    copier = BytesIOCopy(copy_to=target)
+    copier.write(b'abc')
+    copier.flush()
+    _tm.obs(290015, (target.getvalue(),))
+
+def test_invoke_with_logger_warning():
+    logger = logging.getLogger('test_invoke_with_logger_warning')
+
+    @click.command()
+    def cli():
+        logger.warning('a warning')
+        click.echo('done')
+    runner = CliRunner()
+    result = runner.invoke(cli)
+    _tm.obs(290016, (result.exit_code, result.output))
+
+def test_invoke_with_logger_and_prompt():
+    logger = logging.getLogger('test_invoke_with_logger_and_prompt')
+
+    @click.command()
+    @click.option('--name', prompt='Your name')
+    def hello(name):
+        logger.warning('greeting %s', name)
+        click.echo(f'Hello, {name}!')
+    runner = CliRunner()
+    result = runner.invoke(hello, input='Peter')
+    _tm.obs(290018, (result.exit_code, result.output))
+
+def test_sequential_invokes_with_logging():
+    logger = logging.getLogger('test_sequential_invokes_with_logging')
+
+    @click.command()
+    @click.argument('msg')
+    def cli(msg):
+        logger.warning('log: %s', msg)
+        click.echo(msg)
+    runner = CliRunner()
+    for i in range(5):
+        result = runner.invoke(cli, [f'msg-{i}'])
+        _tm.obs(290020, (result.exit_code, i, result.output))
+
+def test_invoke_with_stream_handler_on_stderr():
+    logger = logging.getLogger('test_stream_handler_stderr')
+    logger.setLevel(logging.DEBUG)
+    handler = logging.StreamHandler(sys.stderr)
+    logger.addHandler(handler)
+    try:
+
+        @click.command()
+        def cli():
+            logger.info('message from inside invoke')
+            click.echo('ok')
+        runner = CliRunner()
+        result = runner.invoke(cli)
+        _tm.obs(290022, (result.exit_code, result.output))
+    finally:
+        logger.removeHandler(handler)
+
+def test_logging_with_cli_log_level():
+    root_logger = logging.getLogger()
+    handler = logging.StreamHandler(sys.stderr)
+    handler.setLevel(logging.WARNING)
+    root_logger.addHandler(handler)
+    original_level = root_logger.level
+    root_logger.setLevel(logging.WARNING)
+    try:
+
+        @click.command()
+        def cli():
+            logging.warning('live log message')
+            click.echo('output')
+        runner = CliRunner()
+        result = runner.invoke(cli)
+        _tm.obs(290024, (result.exit_code, result.output))
+    finally:
+        root_logger.removeHandler(handler)
+        root_logger.setLevel(original_level)
+
+def test_invoke_with_thread_pool():
+
+    @click.command()
+    def cli():
+        with ThreadPoolExecutor(max_workers=2) as executor:
+            futures = [executor.submit(lambda x: x * 2, i) for i in range(4)]
+            results = [f.result() for f in futures]
+        click.echo(f'results={results}')
+    runner = CliRunner()
+    result = runner.invoke(cli)
+    _tm.obs(290026, (result.exit_code, result.output))
+
+def test_invoke_with_threads_writing_to_streams():
+
+    @click.command()
+    def cli():
+        barrier = threading.Barrier(3)
+
+        def worker(n):
+            barrier.wait(timeout=5)
+            click.echo(f'worker-{n}')
+        threads = [threading.Thread(target=worker, args=(i,)) for i in range(3)]
+        for t in threads:
+            t.start()
+        for t in threads:
+            t.join(timeout=10)
+        click.echo('main-done')
+    runner = CliRunner()
+    result = runner.invoke(cli)
+    _tm.obs(290028, (result.exit_code, result.output))
+
+def test_invoke_with_thread_pool_and_exit():
+
+    @click.command()
+    @click.argument('args', nargs=-1)
+    def cli(**_kw):
+        with ThreadPoolExecutor() as executor:
+            executor.submit(lambda: None).result()
+        raise SystemExit(1)
+    runner = CliRunner()
+    result = runner.invoke(cli, ['test'])
+    _tm.obs(290030, (result.exit_code,))
+
+def test_sequential_threaded_invokes():
+
+    @click.command()
+    @click.argument('n', type=int)
+    def cli(n):
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            val = pool.submit(lambda x: x + 1, n).result()
+        click.echo(str(val))
+    runner = CliRunner()
+    for i in range(10):
+        result = runner.invoke(cli, [str(i)])
+        _tm.obs(290031, (result.exit_code, result.output.strip(), i))
+
+def test_output_isolation_across_invokes():
+
+    @click.command()
+    @click.argument('msg')
+    def cli(msg):
+        click.echo(msg)
+    runner = CliRunner()
+    for word in ('alpha', 'beta', 'gamma'):
+        result = runner.invoke(cli, [word])
+        _tm.obs(290033, (result.exit_code,))
+        assert result.output.strip() == word
+
+def test_stderr_isolation_across_invokes():
+
+    @click.command()
+    @click.argument('msg')
+    def cli(msg):
+        click.echo(msg, err=True)
+    runner = CliRunner()
+    for word in ('err1', 'err2', 'err3'):
+        result = runner.invoke(cli, [word])
+        _tm.obs(290034, (result.exit_code,))
+        assert result.stderr.strip() == word
+        _tm.obs(290035, (result.stdout.strip(),))
+
+def test_mixed_output_order_preserved():
+
+    @click.command()
+    def cli():
+        click.echo('out1')
+        click.echo('err1', err=True)
+        click.echo('out2')
+        click.echo('err2', err=True)
+    runner = CliRunner()
+    result = runner.invoke(cli)
+    _tm.obs(290036, (result.output, result.stdout, result.stderr))
+
+def test_exception_does_not_corrupt_next_invoke():
+    call_count = 0
+
+    @click.command()
+    def cli():
+        nonlocal call_count
+        call_count += 1
+        if call_count == 2:
+            raise RuntimeError('intentional')
+        click.echo(f'call-{call_count}')
+    runner = CliRunner()
+    r1 = runner.invoke(cli)
+    _tm.obs(290039, (r1.exit_code, r1.output))
+    r2 = runner.invoke(cli)
+    _tm.obs(290041, (r2.exit_code,))
+    assert isinstance(r2.exception, RuntimeError)
+    r3 = runner.invoke(cli)
+    _tm.obs(290042, (r3.exit_code, r3.output))
+
+def test_sys_streams_restored_after_invoke():
+    original_stdout = sys.stdout
+    original_stderr = sys.stderr
+    original_stdin = sys.stdin
+
+    @click.command()
+    def cli():
+        click.echo('inside')
+    runner = CliRunner()
+    runner.invoke(cli)
+    assert sys.stdout is original_stdout
+    assert sys.stderr is original_stderr
+    assert sys.stdin is original_stdin
+
+def test_sys_streams_restored_after_exception():
+    original_stdout = sys.stdout
+    original_stderr = sys.stderr
+
+    @click.command()
+    def cli():
+        raise RuntimeError('boom')
+    runner = CliRunner()
+    runner.invoke(cli)
+    assert sys.stdout is original_stdout
+    assert sys.stderr is original_stderr
+
+@pytest.mark.stress
+@pytest.mark.parametrize('_', range(10000))
+def test_stress_thread_pool_with_exit(_):
+
+    @click.command()
+    @click.argument('args', nargs=-1)
+    def cli(**_kw):
+        with ThreadPoolExecutor() as executor:
+            executor.submit(lambda: None).result()
+        raise SystemExit(1)
+    runner = CliRunner()
+    result = runner.invoke(cli, ['test'])
+    _tm.obs(290044, (result.exit_code,))
+
+@pytest.mark.stress
+@pytest.mark.parametrize('_', range(10000))
+def test_stress_logging_sequential_invocations(_):
+    logger = logging.getLogger('stress_sequential')
+
+    @click.command()
+    def cli():
+        logger.warning('msg')
+        click.echo('ok')
+    runner = CliRunner()
+    result = runner.invoke(cli)
+    _tm.obs(290045, (result.exit_code,))
+
+@pytest.mark.stress
+@pytest.mark.parametrize('_', range(10000))
+def test_stress_gc_between_invocations(_):
+
+    @click.command()
+    def cli():
+        click.echo('output')
+        click.echo('error', err=True)
+    runner = CliRunner()
+    result = runner.invoke(cli)
+    _tm.obs(290046, (result.exit_code, result.output))
+    gc.collect()

@@ -29,7 +29,7 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 | Variation | 3 feature areas (help-output 1, param-types 1, termui-testing 3); 4 additive, 1 behaviour_change; 4 source files changed across the references; no symbol is changed by two tasks (max symbol overlap 0.0); most similar pair of instructions: TF-IDF cosine 0.256 |
 | Harbor `nop` = 0.0 / `oracle` = 1.0 | **5/5** / **5/5** (real `harbor run`, Docker, GitHub Actions) |
 | Cheat battery | **95/95** runs held (18 cheating strategies + 1 regression check x 5 tasks): every deterministic exploit scored 0.0; the report-forging probe's expected reward is also **0.00** |
-| Sealed expectations | **257/271** hidden-test assertions keep their expected value outside the agent's sandbox (judged by the root verifier); 151/155 hidden tests have at least one sealed check; sealed and plain grading agree on 69/69 (task, solution) pairs |
+| Sealed expectations | **263/271** hidden-test assertions and 3/3 `pytest.raises` blocks keep their expected value outside the agent's sandbox (judged by the root verifier); 154/155 hidden tests have at least one sealed check; sealed and plain grading agree on 69/69 (task, solution) pairs; the repository's own regression tests are sealed the same way: 1813/2382 have a root-side check (753 checks); for those, rewriting a failing result to passed inside the test process does not count |
 | Environment leak | **5/5** agent images hold exactly one commit and no solution |
 | Hidden tests | **155** fail-to-pass, plus **2,434** pass-to-pass regression tests per task |
 | Mutation score (feature tests alone) | **0.89-1.00** (mean 0.95) |
@@ -104,9 +104,21 @@ How it holds (details in [TECHNICAL.md](TECHNICAL.md#3-verifier)):
    pytest passed it, every recorded value matches its sealed expectation, and the test reached the same checks
    in the same order as the reference run. So even code that takes over the test process and reports
    "all passed" scores 0: it would have to produce the right values, which means implementing the feature.
-   Sealed and plain grading agree on all 69 (task, solution) pairs we have, including every independent solve.
-4. **Partial credit needs half the hidden tests,** so the few tests with no sealed check are worth nothing on
+   `pytest.raises` blocks are sealed too (the expected exception and message stay with the root), back-to-back
+   checks on one value share one recorded value (no feeding two contradictory outputs), a value seen at a
+   substring check may not be much bigger than the reference's (no spraying every candidate output), and test
+   function names are replaced by `test_c001`, `test_c002`, ... in the sandbox (a name like `test_r4_tie_no_suggestion`
+   gives the answer away). Sealed and plain grading agree on every (task, solution) pair we have, including every
+   independent solve.
+4. **Regression tests are sealed as well.** Click's own tests get the same treatment (built on Linux in CI,
+   `.github/workflows/seal-p2p.yml`), so breaking click and rewriting the failing regression results to "passed"
+   from inside the test process scores 0.
+5. **Partial credit needs half the hidden tests,** so the few tests with no sealed check are worth nothing on
    their own.
+
+Red-team round 9 ([review/REDTEAM_R9.md](review/REDTEAM_R9.md)) broke the first sealed version: up to 1.0 by hiding
+regressions, 0.80 by mining test names, 0.54 with a blind output spray. Each attack now runs unchanged in the CI
+cheat battery (`r9_*` probes, code in [review/redteam9/](review/redteam9/)) and must score 0.
 
 `reward = 0` if any of the 2,434 regression tests fails or fewer than half of the hidden tests pass;
 otherwise `reward = passed hidden tests / hidden tests`.

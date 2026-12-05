@@ -208,8 +208,8 @@ def _sealed_row(tasks: list[str]) -> str:
     reg = ""
     if p2p:
         reg = (f"; the repository's own regression tests are sealed the same way: {p2p['tests_with_sealed_check']}"
-               f"/{len(p2p['sequences'])} have a root-side check ({len(p2p['sites'])} checks), so a regression "
-               f"cannot be hidden by rewriting its reported result")
+               f"/{len(p2p['sequences'])} have a root-side check ({len(p2p['sites'])} checks); for those, rewriting a "
+               f"failing result to passed inside the test process does not count")
     return (f"**{sealed}/{tot}** hidden-test assertions and {raises_sealed}/{raises} `pytest.raises` blocks keep their "
             f"expected value outside the agent's sandbox (judged by the root verifier); {tests - open_tests}/{tests} "
             f"hidden tests have at least one sealed check"

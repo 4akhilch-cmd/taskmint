@@ -448,6 +448,7 @@
    ]
   ]
  },
+ "params": {},
  "names": {
   "test_c001": "test_r1_accepts_auto_strip_param_true",
   "test_c002": "test_r1_accepts_auto_strip_param_false",

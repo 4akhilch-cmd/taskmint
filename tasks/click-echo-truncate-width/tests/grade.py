@@ -106,10 +106,12 @@ def _raised(v, names: tuple, pattern) -> bool:
     return any(n in v[0] for n in names) and (pattern is None or re.search(pattern, v[1][:100_000]) is not None)
 
 
-def evaluate(expr: str, values: list) -> bool:
+def evaluate(expr: str, values: list, params: dict | None = None) -> bool:
+    """`params`: the test's parametrize arguments (root-held, from sealed.json), as `__p['name']`."""
     try:
         return bool(eval(compile(expr, "<sealed>", "eval"), {"__builtins__": SAFE_BUILTINS},  # noqa: S307
-                         {"__v": [decode(v) for v in values], "__raised": _raised}))
+                         {"__v": [decode(v) for v in values], "__raised": _raised,
+                          "__p": {k: decode(v) for k, v in (params or {}).items()}}))
     except Exception:  # noqa: BLE001 - an expectation that cannot even be evaluated is not met
         return False
 
@@ -132,13 +134,15 @@ def judge(outcomes: dict[str, str], obs: dict[str, list], sealed: dict) -> dict[
     bigger than the reference's. Evaluated in the root process, which alone can read sealed.json."""
     sites = {int(k): v for k, v in sealed["sites"].items()}
     sizes = sealed.get("sizes", {})
+    params = sealed.get("params", {})
     out = dict(outcomes)
     for nid, seq in sealed["sequences"].items():
         if out.get(nid) != "passed":
             continue
         got = obs.get(nid, [])
         ref = sizes.get(nid)
-        if [g[0] for g in got] != seq or not all(g[0] in sites and evaluate(sites[g[0]], g[1]) for g in got) \
+        prm = params.get(nid)
+        if [g[0] for g in got] != seq or not all(g[0] in sites and evaluate(sites[g[0]], g[1], prm) for g in got) \
                 or (ref is not None and not all(r is None or (len(g[1]) == len(r) and all(
                     size_ok(size(v), rv) for v, rv in zip(g[1], r))) for g, r in zip(got, ref))):
             out[nid] = "failed"
@@ -149,7 +153,7 @@ def with_regression_checks(sealed: dict, path: Path) -> dict:
     """Add the sealed regression tests (tests/sealed_p2p.json, site ids >= 100000) to a task's sealed checks."""
     if path.exists():
         extra = json.loads(path.read_text())
-        for k in ("sites", "sequences", "sizes"):
+        for k in ("sites", "sequences", "sizes", "params"):
             sealed[k] = {**extra.get(k, {}), **sealed.get(k, {})}
     return sealed
 

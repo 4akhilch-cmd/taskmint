@@ -97,10 +97,30 @@ value) among the real ones; forging a canary as passed scored 0. That design and
 uses it for a task without `sealed.json`. With the floor, the best of six canary attackers expected 0.01-0.08
 per task. Sealing removes that residual instead of bounding it.
 
-**Remaining risk, stated plainly.** A forger can still record values it can guess without implementing the
-feature, e.g. `exit_code == 0` for a command that should succeed. Each such guess satisfies one check, but a test
-passes only when all of its checks hold, and partial credit needs half the hidden tests. An independent red team
-(review/REDTEAM_R9.md) measures this guessing attack per task.
+**Red-team round 9 and what changed.** review/REDTEAM_R9.md attacked the first sealed version with the full
+task packages. Its findings and the fixes (all in `taskmint/seal.py` and `taskmint/grader.py`):
+
+| R9 attack | Before | Fix | After |
+|---|---|---|---|
+| P5b: break click, rewrite failing regression results to "passed" | 1.0 on 5/5 | regression tests sealed too (`seal build-p2p`, Linux) | 0.0 |
+| P4: answer by hidden test name and list position | 1.0 on 4/5 | names masked (`test_c001`..), suggestion targets no longer always first | 0.0 |
+| P4b: broken 1-line echo + forged `pytest.raises` | 0.60 | `pytest.raises` sealed (type and `match` checked by the root) | 0.0 |
+| P3: blind spray of candidate outputs + contradictory values | 0.52 mean | size cap at substring checks; back-to-back checks share one value | 0.0 |
+| vacuous `__v[0] == __v[1]` from a local `expected = {...}` | +1 test | constant locals inlined; a check must hold a literal of its own | closed |
+| `NaN`/`Infinity`, untagged dicts, grandchild holding the pipe | latent | rejected on the wire; process group killed | closed |
+
+`True`/`False`/`None` comparisons and `any(... for c in calls)` asserts are sealed now; non-plain objects are
+recorded as opaque markers (not None, equal to nothing). All P0-P5 payloads run unchanged in the CI battery.
+
+**Remaining risk, stated plainly.**
+- A forger can still record values it can guess without implementing the feature, e.g. `exit_code == 0`. Each
+  guess satisfies one check; a test passes only when all of its checks hold, and partial credit needs half the
+  hidden tests.
+- Regression tests' expected values are public (upstream click). Sealing them means a forger must rebuild the
+  sealing and produce a satisfying value per check, not that the answer is hidden. About half of the regression
+  tests compare against parametrized or computed values and have no literal check.
+- Tests whose subject is a side effect inside the same process (`os.environ` in `click-cli-runner-env-reset`) can
+  in principle be spoofed in-process; checking those from outside the test process is future work.
 
 ## 4. Validation evidence
 

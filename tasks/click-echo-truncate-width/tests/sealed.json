@@ -412,6 +412,7 @@
    null
   ]
  },
+ "params": {},
  "names": {
   "test_c001": "test_r1_echo_none_unchanged",
   "test_c002": "test_r1_secho_none_unchanged",
