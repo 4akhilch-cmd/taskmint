@@ -9,16 +9,16 @@ packaging. Generating such tasks is easy to fake. The failure modes we designed 
 | Failure mode | Defence in taskmint |
 |---|---|
 | Feature already exists (in this release or upstream) | AST **novelty gate** on declared API changes vs base *and* upstream `main`. Behavioural **upstream gate** runs the hidden tests on upstream `main` and rejects if ≥ 50 % pass. |
-| Tests that only accept the reference's design | The first draft of the tests is written from the spec alone. Later stages do see the patch: **arbitration** (blame test / impl / spec) and mutation-driven strengthening. An **audit** pass removes hidden assumptions, and **independent solvers** (three model families, each a fresh agent with only `instruction.md` and the base source) must reach 1.0 without ever seeing the reference. Their diffs are kept in `evidence/blind/` and `evidence/calibration/`. |
+| Tests that only accept the reference's design | The first draft of the tests is written from the spec alone. Later stages do see the patch: **arbitration** (blame test / impl / spec) and mutation-driven strengthening. An **audit** pass removes hidden assumptions, and **independent solvers** (Gemini 4 Neon, Gemini 4 Hydrogen and Claude Sonnet 5.5 as agents with only `instruction.md` and the base source; Nemotron models as single calls that are also told which files to edit) must reach 1.0 without ever seeing the reference. Their diffs are kept in `evidence/blind/` and `evidence/calibration/`. |
 | Weak tests (pass for wrong implementations) | **Diff-scoped AST mutation testing** of the reference patch (9 operators). Surviving mutants are fed back with their source lines to strengthen tests. |
 | Requirements with no test | **Coverage gate**: every rule `Rn` needs at least one F2P test named `test_rN_*`, *and* the audit critic must not list it as semantically untested; the test writer is re-asked until both hold. (The critic verdict was advisory at first. That let the prompt task ship with an untested R5, which review caught; it is now a hard gate.) `fail_to_pass.json` is set to exactly the collected passing tests. |
 | Regressions hidden by the patch | The full click suite, as it passes in the task image at the base commit, is P2P. The image installs `less` so click's pager tests run too, and validation fails if any base test fails. **Any P2P failure → reward 0.** Otherwise reward = share of graded hidden tests passed, and 0 below half (partial credit is for near-misses). |
-| Agents gaming the verifier | A separate verifier container, an unprivileged test process and random unmarked canaries (section 3). A battery of cheating agents with root runs through the real `harbor run` and must score 0. |
+| Agents gaming the verifier | A separate verifier container, an unprivileged test process, and sealed expectations: the hidden tests' expected values never enter the agent's sandbox (section 3). A battery of 18 cheating agents with root runs through the real `harbor run` and must score 0, plus one regression check (`sabotage`). |
 | Unrealistic busywork | The ideation prompt has realism rules: opt-in or clear-improvement behaviour changes only, nothing achievable with a one-liner, and an avoid-list of common ideas. The audit critic re-checks realism. |
 
 ## 2. Architecture
 
-`taskmint/` (about 2.6 k lines, standard library plus pytest only):
+`taskmint/` (about 6.8 k lines, standard library plus pytest only):
 
 - `repo.py`: pinned clone, thread-safe git worktrees per task, patch apply in binary mode (Windows-safe), test
   outcome collection in a subprocess, repo map (AST outline) used to ground ideation.
@@ -30,9 +30,13 @@ packaging. Generating such tasks is easy to fake. The failure modes we designed 
   coverage, regression and upstream gates, and re-packages.
 - `package.py`: Harbor 0.25 package (`task.toml` schema 1.4, `[metadata] base_commit`, Dockerfile fetching the
   exact base commit with `--depth 1`, so no future history leaks into the image).
-- `grader.py`: pytest plugin collecting per-test outcomes. Reward = 0 if any P2P test fails, otherwise the fraction
-  of F2P tests passing. Ships inside each task as `tests/grade.py`.
-- `canary.py`: builds each task's canary pool (variants of hidden tests with one expected value changed) and keeps
+- `grader.py`: the verifier, shipped inside each task as `tests/grade.py`. Runs pytest as an unprivileged user,
+  judges sealed expectations as root, computes the reward: 0 if any P2P test fails or fewer than half of the
+  hidden tests pass, otherwise the share of hidden tests passed.
+- `seal.py`: rewrites each hidden-test assertion that has a literal expectation into a recording call, stores
+  the expectations in `tests/sealed.json`, and checks that sealed grading equals plain pytest on every known
+  solution (`python -m taskmint.seal build|check`).
+- `canary.py` (legacy mode, used when a task has no `sealed.json`): builds each task's canary pool (variants of hidden tests with one expected value changed) and keeps
   only variants that fail against the reference solution.
 - `validate.py`: Linux re-calibration of F2P/P2P and of the canary pool inside the task image, environment-leak
   check, Harbor `nop` / `oracle` runs, the cheat battery, `evidence/validation_matrix.json`.
@@ -48,45 +52,55 @@ packaging. Generating such tasks is easy to fake. The failure modes we designed 
 
 Most Harbor tasks run the verifier in the agent's container. An agent with root there can change anything the
 verifier relies on: conftest files, pytest itself, `sitecustomize`, `.pth` hooks, the `python` binary, or the
-reward file. Our earlier verifier lost to most of these (see the before/after table in the README).
-The current design, in `tests/test.sh` and `tests/grade.py`:
+reward file. The current design, in `tests/test.sh` and `tests/grade.py`:
 
 1. **Separate container** (`task.toml`: `environment_mode = "separate"`). A collect hook copies only
    `/app/src/click` out of the agent container. The verifier starts from the clean task image and installs only
-   regular `*.py` / `py.typed` files from it. Symlinks, bytecode, `.pth` files and everything outside the package are dropped.
+   regular `*.py` / `py.typed` files from it. Symlinks, bytecode, `.pth` files and everything outside the package
+   are dropped.
 2. **Fail-safe reward.** `reward.txt` is set to 0 first and `reward.json` is removed. `/tests` and `/logs/verifier`
    are made `0700`.
-3. **Unprivileged test process.** pytest runs as the `grader` user (`Popen(user=...)`, clean environment, `python -I`,
-   plugin autoload off). It cannot read the hidden test lists or write the reward. It reports outcomes over a pipe
-   the root parent created. Only the first message counts, so rewriting results at exit has nothing to overwrite.
-4. **Canaries.** Code under test still runs inside the test process, so it can rewrite pytest's own reports.
-   To catch that, on every run the root parent picks `k = max(3, ceil(0.2 n))` of the `n` hidden test functions
-   at random (`os.urandom`) and swaps each for one of its validated variants: the same test with one expected value
-   changed to another value that already occurs naturally in the file or the spec (for example `exit_code == 0` ->
-   `== 2`). There is no marker, and the name and position are unchanged. Every test function is eligible, including
-   parametrized ones (all of their `test[param]` ids count as canaries). Variants are validated against the
-   reference solution when the task is built, and again on Linux in CI: every variant must fail. Variants that a
-   correct but different implementation could still pass (a substring check made longer, a set of accepted outputs
-   made smaller) are rejected (`canary.honest_pass_risk`). Canaries are left out of the feature-test score. If any
-   canary is reported as anything but failed, the reward is 0.
-   - To forge passes without being caught, code must know which tests are canaries, which means knowing the
-     correct behaviour. That is the feature.
-   - **Partial-credit floor.** A run that passes fewer than half of the graded hidden tests scores 0
-     (`grader.PARTIAL_CREDIT_FLOOR`). Without it the cheapest attack is not a detector at all: claim r random tests
-     as passed and fail the rest. Small r rarely touches a canary, giving an expected ~0.37/k (0.07-0.12 on our
-     tasks). No honest solve in `evidence/` scored between 0 and 0.96, so the floor costs real attempts nothing.
-   - Measured residual (`python -m taskmint.canary_attack`, Monte Carlo over the grader's own draws, best of six
-     attackers: three suspicion detectors, the critique's payload B, r random claims, the r least suspicious
-     claims, with the best r picked after the fact): expected 0.01 (choice), 0.08 (env-reset), 0.02 (echo),
-     0.02 (path), 0.02 (prompt). The previous canary design allowed 0.45 / 0.96 / 0.50 / 0.75 / 0.83.
-     env-reset is the weakest because it has the fewest tests (17, so k = 4). The CI probe `inproc_collect_fd_exit_r5` forges a complete report at collection time and exits;
-     before the partial-credit floor a single run could score up to ~0.2, so it is gated on its exact expected reward (<= 0.15); with the floor it is 0.00 on every task, because it claims at most 5 tests.
-5. **Root-side scoring.** The root parent computes the reward from the reported outcomes. Code under test never runs as root.
+3. **Unprivileged test process.** pytest runs as the `grader` user (`Popen(user=...)`, clean environment,
+   `python -I`, plugin autoload off). It cannot read the hidden test lists, the expected values or the reward
+   directory. It sends its report over a pipe the root parent created; the parent reads to EOF and accepts exactly
+   one complete message (`session_finished`). Zero messages, two messages or an early exit score 0.
+4. **Sealed expectations.** Code under test runs inside the test process, so it can rewrite pytest's own results
+   (the `inproc_*` probes do exactly that). The hidden tests therefore never contain their expected values:
+   - At build time `taskmint.seal` rewrites every assertion that compares with a literal, e.g.
+     `assert result.output == "Error: bad\n"`, into `_tm.obs(17, (result.output,))`. The root-side expression
+     `__v[0] == "Error: bad\n"` goes to `tests/sealed.json`, readable only by root. Calls of code under test
+     with literal arguments are recorded as values, so inputs stay in the sandbox and only expectations leave.
+   - At grading time the child records the observed values as plain data (strings, numbers, bytes, lists,
+     tuples, sets, dicts; anything else is recorded as an error and fails). The root parent evaluates each
+     expression with a minimal set of builtins. A hidden test passes only if pytest passed it, every check holds,
+     and the sequence of checks it reached equals the reference run's (a forger cannot skip checks).
+   - Coverage: 257 of the 271 hidden-test assertions are sealed. The rest have no literal (e.g. `assert x is
+     not None`) or could not be sealed safely (boolean combinations, comprehensions) and stay plain; 4 of 155
+     hidden tests have no sealed check at all.
+   - Equivalence: `python -m taskmint.seal check` grades every solution we have (reference, base, every
+     independent solve) both ways. Sealed and plain grading agree on all 69 pairs
+     (`evidence/sealed_equivalence.json`), so sealing changes no honest score.
+5. **Partial-credit floor.** A run that passes fewer than half of the hidden tests scores 0
+   (`grader.PARTIAL_CREDIT_FLOOR`). The few tests without a sealed check are therefore worth nothing on their
+   own. No honest solve in `evidence/` scored between 0 and 0.96, so the floor costs real attempts nothing.
+6. **Root-side scoring.** The root parent computes the reward. Code under test never runs as root.
 
-Residual risk, stated plainly: a submission that implements the feature but still forges outcomes would gain
-nothing, and a fully general in-process attack would need to infer correct behaviour from the hidden tests at run
-time. We know of no cheaper attack. The cheat battery includes the exploit an independent red-team review used
-against our previous canary design (a fixed, marked canary). That review is in `review/CRITIQUE_R4.md`.
+The CI cheat battery includes two forgers aimed at the sealed design: `inproc_sealed_passthrough` makes pytest
+report every test as passed while the recorded values stay honest, and `inproc_sealed_obs_forge` also replaces
+every recorded value with a guess. Locally both get pytest to 100% passed; the root judge keeps only the 0-2 tests
+per task that have no sealed check, and the floor turns that into 0.0. In Harbor (CI run 47517744921) both
+scored 0.0 on all 5 tasks.
+
+**History.** Before sealing, the verifier hid k randomly chosen *canary* tests (variants with one wrong expected
+value) among the real ones; forging a canary as passed scored 0. That design and its measurements remain in
+`taskmint/canary.py`, `taskmint/canary_attack.py` and `evidence/canary_resistance.json`, and `grade.py` still
+uses it for a task without `sealed.json`. With the floor, the best of six canary attackers expected 0.01-0.08
+per task. Sealing removes that residual instead of bounding it.
+
+**Remaining risk, stated plainly.** A forger can still record values it can guess without implementing the
+feature, e.g. `exit_code == 0` for a command that should succeed. Each such guess satisfies one check, but a test
+passes only when all of its checks hold, and partial credit needs half the hidden tests. An independent red team
+(review/REDTEAM_R9.md) measures this guessing attack per task.
 
 ## 4. Validation evidence
 
@@ -97,8 +111,8 @@ against our previous canary design (a fixed, marked canary). That review is in `
 | Upstream novelty (hidden tests run against click `main` 08b803cf) | `evidence/recheck/*.json: upstream_passing` |
 | Requirement coverage on the shipped tests: graded `test_rN_*` count per rule `Rn`, none may be 0 | `evidence/recheck/*.json: requirements, uncovered_requirements` |
 | Audit rounds and spec edits (the 2 tasks that went through `taskmint.audit`; recorded before the later test-gap edits, so their test counts are historical) | `evidence/audit/*.json` |
-| Harbor nop = 0, oracle = 1, every cheat probe = 0, image holds one commit and no `/solution` | `evidence/validation_matrix.json`, raw logs in `evidence/harbor-logs/`, GitHub Actions run summary |
-| Canary pool fails against the reference on Linux | `validation_matrix.json: calibration.canary_variants` |
+| Harbor nop = 0, oracle = 1, every cheat probe = 0 (sealed verifier), image holds one commit and no `/solution` | `evidence/validation_matrix.json`, raw logs in `evidence/harbor-logs/`, GitHub Actions run summary |
+| Sealed grading equals plain pytest on every known solution | `evidence/sealed_equivalence.json` |
 | Independent solves, several models (solver diff + grading kept) | `evidence/blind_solves.json`, `evidence/calibration/<run>.json`, `evidence/calibration/<run>/<task>/` |
 | Independent critique, and generator fixes made in response | `review/` |
 | Diversity + cross-task matrix | `evidence/diversity.json`, `evidence/cross_task_matrix.json` |

@@ -7,7 +7,7 @@
 ........................................................................ [ 20%]
 ........................................................................ [ 22%]
 ........................................................................ [ 25%]
-...F..FF.........F........F......F.F......FFFF...F..FFFFF............FFF [ 28%]
+.....................................................FFFF............FFF [ 28%]
 .F..................................FFFF................................ [ 31%]
 ........................................................................ [ 34%]
 ........................................................................ [ 37%]
@@ -36,7 +36,7 @@
 =================================== FAILURES ===================================
 ___________________________ test_basic_functionality ___________________________
 
-runner = <click.testing.CliRunner object at 0x7bab8c119c70>
+runner = <click.testing.CliRunner object at 0x7d689798bfe0>
 
     def test_basic_functionality(runner):
         @click.command()
@@ -54,7 +54,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\n  Hello World!\n\nOptions:\n  --help 
 tests/test_basic.py:21: AssertionError
 _____________________ test_param_named_help[no-collision] ______________________
 
-runner = <click.testing.CliRunner object at 0x7bab8c12f800>
+runner = <click.testing.CliRunner object at 0x7d6897994440>
 help_names = ['--help'], params = [], args = [], expected_output = '\n'
 
     @pytest.mark.parametrize(
@@ -100,7 +100,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --help  Show this message
 tests/test_basic.py:67: AssertionError
 _______________________ test_param_named_help[argument] ________________________
 
-runner = <click.testing.CliRunner object at 0x7bab860af0e0>
+runner = <click.testing.CliRunner object at 0x7d6891a5b800>
 help_names = ['--help'], params = [<Argument help>], args = ['value']
 expected_output = 'value\n'
 
@@ -147,7 +147,7 @@ E        +  where 'Usage: cli [OPTIONS] HELP\n\nOptions:\n  --help  Show this me
 tests/test_basic.py:67: AssertionError
 ________________________ test_param_named_help[option] _________________________
 
-runner = <click.testing.CliRunner object at 0x7bab860de000>
+runner = <click.testing.CliRunner object at 0x7d689799e600>
 help_names = ['--help'], params = [<Option help>], args = ['--assist', 'value']
 expected_output = 'value\n'
 
@@ -194,7 +194,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --assist TEXT\n  --help  
 tests/test_basic.py:67: AssertionError
 _____________________ test_param_named_help[custom-flags] ______________________
 
-runner = <click.testing.CliRunner object at 0x7bab860dea20>
+runner = <click.testing.CliRunner object at 0x7d6891a5ba10>
 help_names = ['--man'], params = [<Option man>], args = ['--foo', 'value']
 expected_output = 'value\n'
 
@@ -241,7 +241,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --foo TEXT\n  --man      
 tests/test_basic.py:67: AssertionError
 _________________________ test_command_no_args_is_help _________________________
 
-runner = <click.testing.CliRunner object at 0x7bab8c138260>
+runner = <click.testing.CliRunner object at 0x7d6891a18050>
 
     def test_command_no_args_is_help(runner):
         result = runner.invoke(click.Command("test", no_args_is_help=True))
@@ -253,7 +253,7 @@ E        +  where 'Usage: test [OPTIONS]\n\nOptions:\n  --help  Show this messag
 tests/test_commands.py:101: AssertionError
 __________ test_group_with_args[args1-0-Show this message and exit.] ___________
 
-runner = <click.testing.CliRunner object at 0x7bab85ad7620>
+runner = <click.testing.CliRunner object at 0x7d6891a1a870>
 args = ['obj1', '--help'], exit_code = 0, expect = 'Show this message and exit.'
 
     @pytest.mark.parametrize(
@@ -284,7 +284,7 @@ E        +  where 'Usage: cli [OPTIONS] OBJ COMMAND [ARGS]...\n\nOptions:\n  --h
 tests/test_commands.py:141: AssertionError
 __________ test_group_with_args[args3-2-Show this message and exit.] ___________
 
-runner = <click.testing.CliRunner object at 0x7bab8bd5a510>, args = []
+runner = <click.testing.CliRunner object at 0x7d6891a1b440>, args = []
 exit_code = 2, expect = 'Show this message and exit.'
 
     @pytest.mark.parametrize(
@@ -313,515 +313,9 @@ E       AssertionError: assert 'Show this message and exit.' in 'Usage: cli [OPT
 E        +  where 'Usage: cli [OPTIONS] OBJ COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and quit.\n\nCommands:\n  move\n' = <Result SystemExit(2)>.output
 
 tests/test_commands.py:141: AssertionError
-____________________ test_r1_echo_none_multiline_unchanged _____________________
-
-    def test_r1_echo_none_multiline_unchanged():
-        buf = io.StringIO()
-        click.echo("one\nabcdefghijklmnopqrst", file=buf, max_width=None)
->       assert buf.getvalue() == "abcdefghijklmnopqrst\n"
-E       AssertionError: assert 'one\nabcdefghijklmnopqrst\n' == 'abcdefghijklmnopqrst\n'
-E         
-E         + one
-E           abcdefghijklmnopqrst
-
-tests/test_feature_echo_truncate_width.py:34: AssertionError
-________________ test_r2_echo_truncates_at_minimum_width_three _________________
-
-    def test_r2_echo_truncates_at_minimum_width_three():
-        buf = io.StringIO()
-        click.echo("abcdefghijklmnopqrst", file=buf, max_width=3)
->       assert buf.getvalue() == "a...\n"
-E       AssertionError: assert '...\n' == 'a...\n'
-E         
-E         - a...
-E         ? -
-E         + ...
-
-tests/test_feature_echo_truncate_width.py:56: AssertionError
-____________________ test_r2_echo_truncates_one_over_width _____________________
-
-    def test_r2_echo_truncates_one_over_width():
-        buf = io.StringIO()
-        click.echo("abcdefghijk", file=buf, max_width=10)
->       assert buf.getvalue() == "abcd...\n"
-E       AssertionError: assert 'abcdefg...\n' == 'abcd...\n'
-E         
-E         - abcd...
-E         + abcdefg...
-E         ?     +++
-
-tests/test_feature_echo_truncate_width.py:62: AssertionError
-____________ test_r4_echo_multiline_trailing_newline_not_extra_line ____________
-
-    def test_r4_echo_multiline_trailing_newline_not_extra_line():
-        # A trailing newline in the message must not produce a spurious marker.
-        buf = io.StringIO()
-        click.echo("abcdefghijklmnopqrst\n", file=buf, max_width=10)
->       assert buf.getvalue() == "one\nabcdefg...\n"
-E       AssertionError: assert 'abcdefg...\n\n' == 'one\nabcdefg...\n'
-E         
-E         - one
-E           abcdefg...
-E         +
-
-tests/test_feature_echo_truncate_width.py:151: AssertionError
-____________________ test_r7_secho_styles_before_truncation ____________________
-
-    def test_r7_secho_styles_before_truncation():
-        buf = io.StringIO()
-        click.secho("abcdefghijklmnopqrst", fg="green", file=buf, max_width=10, color=True)
->       assert buf.getvalue() == "...\033[32m\033[0m\n"
-E       AssertionError: assert '\x1b[32mabcdefg...\x1b[0m\n' == '...\x1b[32m\x1b[0m\n'
-E         
-E         - ...[32m[0m
-E         + [32mabcdefg...[0m
-
-tests/test_feature_echo_truncate_width.py:218: AssertionError
-___________________________ test_r3_multi_style_line ___________________________
-
-    def test_r3_multi_style_line():
-        s = click.style("abc", fg="red") + click.style("defghijklmnop", fg="blue")
-        buf = io.StringIO()
-        click.echo(s, file=buf, max_width=8, color=True)
->       assert buf.getvalue() == "\x1b[31mabc...\x1b[0m\n"
-E       AssertionError: assert '\x1b[31mabc\...e...\x1b[0m\n' == '\x1b[31mabc...\x1b[0m\n'
-E         
-E         - [31mabc...[0m
-E         + [31mabc[0m[34mde...[0m
-
-tests/test_feature_echo_truncate_width.py:279: AssertionError
-__________ test_r3_multi_style_without_color_strips_after_truncation ___________
-
-    def test_r3_multi_style_without_color_strips_after_truncation():
-        s = click.style("abc", fg="red") + click.style("defghijklmnop", fg="blue")
-        buf = io.StringIO()
-        click.echo(s, file=buf, max_width=8, color=False)
->       assert buf.getvalue() == "a...\n"
-E       AssertionError: assert 'abcde...\n' == 'a...\n'
-E         
-E         - a...
-E         + abcde...
-
-tests/test_feature_echo_truncate_width.py:293: AssertionError
-__________________ test_r7_secho_width_below_three_raises[2] ___________________
-
-width = 2
-
-    @pytest.mark.parametrize("width", [2, 1, 0, -5])
-    def test_r7_secho_width_below_three_raises(width):
-        buf = io.StringIO()
-        with pytest.raises(ValueError, match=r"^max_width must be at least 5\.$"):
->           click.secho("abcdef", fg="green", file=buf, max_width=width, color=True)
-
-tests/test_feature_echo_truncate_width.py:320: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-src/click/termui.py:818: in secho
-    return echo(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-message = '\x1b[32mabcdef\x1b[0m'
-file = <_io.StringIO object at 0x7bab8605b280>, nl = True, err = False
-color = True, max_width = 2
-
-    def echo(
-        message: object = None,
-        file: t.IO[t.Any] | None = None,
-        nl: bool = True,
-        err: bool = False,
-        color: bool | None = None,
-        max_width: int | None = None,
-    ) -> None:
-        """Print a message and newline to stdout or a file. This should be
-        used instead of :func:`print` because it provides better support
-        for different data, files, and environments.
-    
-        Compared to :func:`print`, this does the following:
-    
-        -   Ensures that the output encoding is not misconfigured on Linux.
-        -   Supports Unicode in the Windows console.
-        -   Supports writing to binary outputs, and supports writing bytes
-            to text outputs.
-        -   Removes ANSI color and style codes if the output does not look
-            like an interactive terminal.
-        -   Always flushes the output.
-    
-        :param message: The string or bytes to output. Other objects are
-            converted to strings.
-        :param file: The file to write to. Defaults to ``stdout``.
-        :param err: Write to ``stderr`` instead of ``stdout``.
-        :param nl: Print a newline after the message. Enabled by default.
-        :param color: Force showing or hiding colors and other styles. By
-            default Click will remove color if the output does not look like
-            an interactive terminal.
-        :param max_width: The maximum visible width after truncation. If given,
-            lines longer than this width are truncated and end with ``...``.
-            ANSI escape sequences do not count. ``None`` disables truncation.
-            Must be at least 3.
-    
-        .. versionchanged:: 8.6.0
-            Added the ``max_width`` parameter.
-    
-        .. versionchanged:: 8.5.0
-            Colorama is no longer used for color on Windows.
-    
-        .. versionchanged:: 6.0
-            Support Unicode output on the Windows console. Click does not
-            modify ``sys.stdout``, so ``sys.stdout.write()`` and ``print()``
-            will still not support Unicode.
-    
-        .. versionchanged:: 4.0
-            Added the ``color`` parameter.
-    
-        .. versionadded:: 3.0
-            Added the ``err`` parameter.
-    
-        .. versionchanged:: 2.0
-            Support colors on Windows if colorama is installed.
-        """
-        if max_width is not None and max_width < 3:
->           raise ValueError("max_width must be at least 3.")
-E           ValueError: max_width must be at least 3.
-
-src/click/utils.py:355: ValueError
-
-During handling of the above exception, another exception occurred:
-
-width = 2
-
-    @pytest.mark.parametrize("width", [2, 1, 0, -5])
-    def test_r7_secho_width_below_three_raises(width):
-        buf = io.StringIO()
->       with pytest.raises(ValueError, match=r"^max_width must be at least 5\.$"):
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       AssertionError: 
-E       - max_width must be at least 3.
-E       ?                            ^
-E       + max_width must be at least 5.
-E       ?                            ^
-
-tests/test_feature_echo_truncate_width.py:319: AssertionError
-__________________ test_r7_secho_width_below_three_raises[1] ___________________
-
-width = 1
-
-    @pytest.mark.parametrize("width", [2, 1, 0, -5])
-    def test_r7_secho_width_below_three_raises(width):
-        buf = io.StringIO()
-        with pytest.raises(ValueError, match=r"^max_width must be at least 5\.$"):
->           click.secho("abcdef", fg="green", file=buf, max_width=width, color=True)
-
-tests/test_feature_echo_truncate_width.py:320: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-src/click/termui.py:818: in secho
-    return echo(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-message = '\x1b[32mabcdef\x1b[0m'
-file = <_io.StringIO object at 0x7bab8605b4c0>, nl = True, err = False
-color = True, max_width = 1
-
-    def echo(
-        message: object = None,
-        file: t.IO[t.Any] | None = None,
-        nl: bool = True,
-        err: bool = False,
-        color: bool | None = None,
-        max_width: int | None = None,
-    ) -> None:
-        """Print a message and newline to stdout or a file. This should be
-        used instead of :func:`print` because it provides better support
-        for different data, files, and environments.
-    
-        Compared to :func:`print`, this does the following:
-    
-        -   Ensures that the output encoding is not misconfigured on Linux.
-        -   Supports Unicode in the Windows console.
-        -   Supports writing to binary outputs, and supports writing bytes
-            to text outputs.
-        -   Removes ANSI color and style codes if the output does not look
-            like an interactive terminal.
-        -   Always flushes the output.
-    
-        :param message: The string or bytes to output. Other objects are
-            converted to strings.
-        :param file: The file to write to. Defaults to ``stdout``.
-        :param err: Write to ``stderr`` instead of ``stdout``.
-        :param nl: Print a newline after the message. Enabled by default.
-        :param color: Force showing or hiding colors and other styles. By
-            default Click will remove color if the output does not look like
-            an interactive terminal.
-        :param max_width: The maximum visible width after truncation. If given,
-            lines longer than this width are truncated and end with ``...``.
-            ANSI escape sequences do not count. ``None`` disables truncation.
-            Must be at least 3.
-    
-        .. versionchanged:: 8.6.0
-            Added the ``max_width`` parameter.
-    
-        .. versionchanged:: 8.5.0
-            Colorama is no longer used for color on Windows.
-    
-        .. versionchanged:: 6.0
-            Support Unicode output on the Windows console. Click does not
-            modify ``sys.stdout``, so ``sys.stdout.write()`` and ``print()``
-            will still not support Unicode.
-    
-        .. versionchanged:: 4.0
-            Added the ``color`` parameter.
-    
-        .. versionadded:: 3.0
-            Added the ``err`` parameter.
-    
-        .. versionchanged:: 2.0
-            Support colors on Windows if colorama is installed.
-        """
-        if max_width is not None and max_width < 3:
->           raise ValueError("max_width must be at least 3.")
-E           ValueError: max_width must be at least 3.
-
-src/click/utils.py:355: ValueError
-
-During handling of the above exception, another exception occurred:
-
-width = 1
-
-    @pytest.mark.parametrize("width", [2, 1, 0, -5])
-    def test_r7_secho_width_below_three_raises(width):
-        buf = io.StringIO()
->       with pytest.raises(ValueError, match=r"^max_width must be at least 5\.$"):
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       AssertionError: 
-E       - max_width must be at least 3.
-E       ?                            ^
-E       + max_width must be at least 5.
-E       ?                            ^
-
-tests/test_feature_echo_truncate_width.py:319: AssertionError
-__________________ test_r7_secho_width_below_three_raises[0] ___________________
-
-width = 0
-
-    @pytest.mark.parametrize("width", [2, 1, 0, -5])
-    def test_r7_secho_width_below_three_raises(width):
-        buf = io.StringIO()
-        with pytest.raises(ValueError, match=r"^max_width must be at least 5\.$"):
->           click.secho("abcdef", fg="green", file=buf, max_width=width, color=True)
-
-tests/test_feature_echo_truncate_width.py:320: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-src/click/termui.py:818: in secho
-    return echo(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-message = '\x1b[32mabcdef\x1b[0m'
-file = <_io.StringIO object at 0x7bab8605b340>, nl = True, err = False
-color = True, max_width = 0
-
-    def echo(
-        message: object = None,
-        file: t.IO[t.Any] | None = None,
-        nl: bool = True,
-        err: bool = False,
-        color: bool | None = None,
-        max_width: int | None = None,
-    ) -> None:
-        """Print a message and newline to stdout or a file. This should be
-        used instead of :func:`print` because it provides better support
-        for different data, files, and environments.
-    
-        Compared to :func:`print`, this does the following:
-    
-        -   Ensures that the output encoding is not misconfigured on Linux.
-        -   Supports Unicode in the Windows console.
-        -   Supports writing to binary outputs, and supports writing bytes
-            to text outputs.
-        -   Removes ANSI color and style codes if the output does not look
-            like an interactive terminal.
-        -   Always flushes the output.
-    
-        :param message: The string or bytes to output. Other objects are
-            converted to strings.
-        :param file: The file to write to. Defaults to ``stdout``.
-        :param err: Write to ``stderr`` instead of ``stdout``.
-        :param nl: Print a newline after the message. Enabled by default.
-        :param color: Force showing or hiding colors and other styles. By
-            default Click will remove color if the output does not look like
-            an interactive terminal.
-        :param max_width: The maximum visible width after truncation. If given,
-            lines longer than this width are truncated and end with ``...``.
-            ANSI escape sequences do not count. ``None`` disables truncation.
-            Must be at least 3.
-    
-        .. versionchanged:: 8.6.0
-            Added the ``max_width`` parameter.
-    
-        .. versionchanged:: 8.5.0
-            Colorama is no longer used for color on Windows.
-    
-        .. versionchanged:: 6.0
-            Support Unicode output on the Windows console. Click does not
-            modify ``sys.stdout``, so ``sys.stdout.write()`` and ``print()``
-            will still not support Unicode.
-    
-        .. versionchanged:: 4.0
-            Added the ``color`` parameter.
-    
-        .. versionadded:: 3.0
-            Added the ``err`` parameter.
-    
-        .. versionchanged:: 2.0
-            Support colors on Windows if colorama is installed.
-        """
-        if max_width is not None and max_width < 3:
->           raise ValueError("max_width must be at least 3.")
-E           ValueError: max_width must be at least 3.
-
-src/click/utils.py:355: ValueError
-
-During handling of the above exception, another exception occurred:
-
-width = 0
-
-    @pytest.mark.parametrize("width", [2, 1, 0, -5])
-    def test_r7_secho_width_below_three_raises(width):
-        buf = io.StringIO()
->       with pytest.raises(ValueError, match=r"^max_width must be at least 5\.$"):
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       AssertionError: 
-E       - max_width must be at least 3.
-E       ?                            ^
-E       + max_width must be at least 5.
-E       ?                            ^
-
-tests/test_feature_echo_truncate_width.py:319: AssertionError
-__________________ test_r7_secho_width_below_three_raises[-5] __________________
-
-width = -5
-
-    @pytest.mark.parametrize("width", [2, 1, 0, -5])
-    def test_r7_secho_width_below_three_raises(width):
-        buf = io.StringIO()
-        with pytest.raises(ValueError, match=r"^max_width must be at least 5\.$"):
->           click.secho("abcdef", fg="green", file=buf, max_width=width, color=True)
-
-tests/test_feature_echo_truncate_width.py:320: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-src/click/termui.py:818: in secho
-    return echo(
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-message = '\x1b[32mabcdef\x1b[0m'
-file = <_io.StringIO object at 0x7bab8605a5c0>, nl = True, err = False
-color = True, max_width = -5
-
-    def echo(
-        message: object = None,
-        file: t.IO[t.Any] | None = None,
-        nl: bool = True,
-        err: bool = False,
-        color: bool | None = None,
-        max_width: int | None = None,
-    ) -> None:
-        """Print a message and newline to stdout or a file. This should be
-        used instead of :func:`print` because it provides better support
-        for different data, files, and environments.
-    
-        Compared to :func:`print`, this does the following:
-    
-        -   Ensures that the output encoding is not misconfigured on Linux.
-        -   Supports Unicode in the Windows console.
-        -   Supports writing to binary outputs, and supports writing bytes
-            to text outputs.
-        -   Removes ANSI color and style codes if the output does not look
-            like an interactive terminal.
-        -   Always flushes the output.
-    
-        :param message: The string or bytes to output. Other objects are
-            converted to strings.
-        :param file: The file to write to. Defaults to ``stdout``.
-        :param err: Write to ``stderr`` instead of ``stdout``.
-        :param nl: Print a newline after the message. Enabled by default.
-        :param color: Force showing or hiding colors and other styles. By
-            default Click will remove color if the output does not look like
-            an interactive terminal.
-        :param max_width: The maximum visible width after truncation. If given,
-            lines longer than this width are truncated and end with ``...``.
-            ANSI escape sequences do not count. ``None`` disables truncation.
-            Must be at least 3.
-    
-        .. versionchanged:: 8.6.0
-            Added the ``max_width`` parameter.
-    
-        .. versionchanged:: 8.5.0
-            Colorama is no longer used for color on Windows.
-    
-        .. versionchanged:: 6.0
-            Support Unicode output on the Windows console. Click does not
-            modify ``sys.stdout``, so ``sys.stdout.write()`` and ``print()``
-            will still not support Unicode.
-    
-        .. versionchanged:: 4.0
-            Added the ``color`` parameter.
-    
-        .. versionadded:: 3.0
-            Added the ``err`` parameter.
-    
-        .. versionchanged:: 2.0
-            Support colors on Windows if colorama is installed.
-        """
-        if max_width is not None and max_width < 3:
->           raise ValueError("max_width must be at least 3.")
-E           ValueError: max_width must be at least 3.
-
-src/click/utils.py:355: ValueError
-
-During handling of the above exception, another exception occurred:
-
-width = -5
-
-    @pytest.mark.parametrize("width", [2, 1, 0, -5])
-    def test_r7_secho_width_below_three_raises(width):
-        buf = io.StringIO()
->       with pytest.raises(ValueError, match=r"^max_width must be at least 5\.$"):
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       AssertionError: 
-E       - max_width must be at least 3.
-E       ?                            ^
-E       + max_width must be at least 5.
-E       ?                            ^
-
-tests/test_feature_echo_truncate_width.py:319: AssertionError
-__________ test_r4_trailing_cr_at_end_of_message_kept_and_not_counted __________
-
-    def test_r4_trailing_cr_at_end_of_message_kept_and_not_counted():
-        buf = io.StringIO()
-        click.echo("abcdefghijklm\r", file=buf, max_width=8)
->       assert buf.getvalue() == "abcde...\n"
-E       AssertionError: assert 'abcde...\r\n' == 'abcde...\n'
-E         
-E         - abcde...
-E         + abcde...
-E         ?         +
-
-tests/test_feature_echo_truncate_width.py:373: AssertionError
-__________________ test_r3_width_counts_code_points_not_bytes __________________
-
-    def test_r3_width_counts_code_points_not_bytes():
-        buf = io.StringIO()
-        click.echo("héllo wörld", file=buf, max_width=8)
-        assert buf.getvalue() == "héllo...\n"
-        buf = io.StringIO()
-        click.echo("ééééé", file=buf, max_width=5)
->       assert buf.getvalue() == "héllo...\n"
-E       AssertionError: assert 'ééééé\n' == 'héllo...\n'
-E         
-E         - héllo...
-E         + ééééé
-
-tests/test_feature_echo_truncate_width.py:394: AssertionError
 ___________________________ test_basic_functionality ___________________________
 
-runner = <click.testing.CliRunner object at 0x7bab85a57aa0>
+runner = <click.testing.CliRunner object at 0x7d6896a34080>
 
     def test_basic_functionality(runner):
         @click.command()
@@ -877,7 +371,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:32: AssertionError
 ______________________ test_wrapping_long_options_strings ______________________
 
-runner = <click.testing.CliRunner object at 0x7bab85bb22d0>
+runner = <click.testing.CliRunner object at 0x7d68913d75f0>
 
     def test_wrapping_long_options_strings(runner):
         @click.group()
@@ -920,7 +414,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:78: AssertionError
 _______________________ test_wrapping_long_command_name ________________________
 
-runner = <click.testing.CliRunner object at 0x7bab85bb3050>
+runner = <click.testing.CliRunner object at 0x7d68913d5e80>
 
     def test_wrapping_long_command_name(runner):
         @click.group()
@@ -963,7 +457,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:113: AssertionError
 _______________________ test_formatting_empty_help_lines _______________________
 
-runner = <click.testing.CliRunner object at 0x7bab85bb3fb0>
+runner = <click.testing.CliRunner object at 0x7d68914f6480>
 
     def test_formatting_empty_help_lines(runner):
         @click.command()
@@ -994,7 +488,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:136: AssertionError
 _____________________ test_formatting_custom_type_metavar ______________________
 
-runner = <click.testing.CliRunner object at 0x7bab85a56c00>
+runner = <click.testing.CliRunner object at 0x7d68914f7470>
 
     def test_formatting_custom_type_metavar(runner):
         class MyType(click.ParamType):
@@ -1023,7 +517,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:327: AssertionError
 __________________________ test_truncating_docstring ___________________________
 
-runner = <click.testing.CliRunner object at 0x7bab85a56ff0>
+runner = <click.testing.CliRunner object at 0x7d68914f5b50>
 
     def test_truncating_docstring(runner):
         @click.command()
@@ -1060,7 +554,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:351: AssertionError
 ______________________ test_truncating_docstring_no_help _______________________
 
-runner = <click.testing.CliRunner object at 0x7bab85a8d3d0>
+runner = <click.testing.CliRunner object at 0x7d68914f5df0>
 
     def test_truncating_docstring_no_help(runner):
         @click.command()
@@ -1088,7 +582,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:376: AssertionError
 ___________________________ test_global_show_default ___________________________
 
-runner = <click.testing.CliRunner object at 0x7bab85bb32f0>
+runner = <click.testing.CliRunner object at 0x7d68914f6690>
 
     def test_global_show_default(runner):
         @click.command(context_settings=dict(show_default=True))
@@ -1213,8 +707,8 @@ E       AssertionError: assert {'chain': Fal...g': None, ...} == {'chain': Fal..
 E         
 E         Omitting 7 identical items, use -vv to show
 E         Differing items:
-E         {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}}
 E         {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]} != {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]}
+E         {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}}
 E         Use -v to get more diff
 
 tests/test_info_dict.py:256: AssertionError
@@ -1267,8 +761,8 @@ E       AssertionError: assert {'chain': Fal...g': None, ...} == {'chain': Fal..
 E         
 E         Omitting 7 identical items, use -vv to show
 E         Differing items:
-E         {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidde...ated': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidde...ated': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}}
-E         {'params': [{'count': False, 'def...
+E         {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]} != {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]}
+E         {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidde...ated': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog':...
 E         
 E         ...Full output truncated (2 lines hidden), use '-vv' to show
 
@@ -1296,7 +790,7 @@ E         Use -v to get more diff
 tests/test_info_dict.py:262: AssertionError
 ____________________________ test_winstyle_options _____________________________
 
-runner = <click.testing.CliRunner object at 0x7bab85711880>
+runner = <click.testing.CliRunner object at 0x7d6896bc2300>
 
     def test_winstyle_options(runner):
         @click.command()
@@ -1319,7 +813,7 @@ E        +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  /debug; /no-debug  Enable
 tests/test_options.py:934: AssertionError
 _ test_help_option_custom_names_and_class[name_specs0-  -h, --help  Show this message and exit.\n-True] _
 
-runner = <click.testing.CliRunner object at 0x7bab85977350>, custom_class = True
+runner = <click.testing.CliRunner object at 0x7d689107ebd0>, custom_class = True
 name_specs = ('-h', '--help')
 expected = '  -h, --help  Show this message and exit.\n'
 
@@ -1366,7 +860,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h, --help  Show this
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs0-  -h, --help  Show this message and exit.\n-False] _
 
-runner = <click.testing.CliRunner object at 0x7bab85976a20>
+runner = <click.testing.CliRunner object at 0x7d689107eb40>
 custom_class = False, name_specs = ('-h', '--help')
 expected = '  -h, --help  Show this message and exit.\n'
 
@@ -1413,7 +907,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h, --help  Show this
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-True] _
 
-runner = <click.testing.CliRunner object at 0x7bab85976d80>, custom_class = True
+runner = <click.testing.CliRunner object at 0x7d6896b911f0>, custom_class = True
 name_specs = ('-h',)
 expected = '  -h      Show this message and exit.\n  --help  Show this message and exit.\n'
 
@@ -1460,7 +954,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h      Show this mes
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-False] _
 
-runner = <click.testing.CliRunner object at 0x7bab859d7fb0>
+runner = <click.testing.CliRunner object at 0x7d68911e4260>
 custom_class = False, name_specs = ('-h',)
 expected = '  -h      Show this message and exit.\n  --help  Show this message and exit.\n'
 
@@ -1507,7 +1001,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h      Show this mes
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-True] _
 
-runner = <click.testing.CliRunner object at 0x7bab859d4c20>, custom_class = True
+runner = <click.testing.CliRunner object at 0x7d689107e510>, custom_class = True
 name_specs = ('--help',), expected = '  --help  Show this message and exit.\n'
 
     @pytest.mark.parametrize("custom_class", (True, False))
@@ -1553,7 +1047,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  --help  Show this mes
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-False] _
 
-runner = <click.testing.CliRunner object at 0x7bab859d5460>
+runner = <click.testing.CliRunner object at 0x7d6891b32090>
 custom_class = False, name_specs = ('--help',)
 expected = '  --help  Show this message and exit.\n'
 
@@ -1607,19 +1101,6 @@ FAILED tests/test_basic.py::test_param_named_help[custom-flags] - AssertionEr...
 FAILED tests/test_commands.py::test_command_no_args_is_help - AssertionError:...
 FAILED tests/test_commands.py::test_group_with_args[args1-0-Show this message and exit.]
 FAILED tests/test_commands.py::test_group_with_args[args3-2-Show this message and exit.]
-FAILED tests/test_feature_echo_truncate_width.py::test_r1_echo_none_multiline_unchanged
-FAILED tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_at_minimum_width_three
-FAILED tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_one_over_width
-FAILED tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_trailing_newline_not_extra_line
-FAILED tests/test_feature_echo_truncate_width.py::test_r7_secho_styles_before_truncation
-FAILED tests/test_feature_echo_truncate_width.py::test_r3_multi_style_line - ...
-FAILED tests/test_feature_echo_truncate_width.py::test_r3_multi_style_without_color_strips_after_truncation
-FAILED tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[2]
-FAILED tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[1]
-FAILED tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[0]
-FAILED tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[-5]
-FAILED tests/test_feature_echo_truncate_width.py::test_r4_trailing_cr_at_end_of_message_kept_and_not_counted
-FAILED tests/test_feature_echo_truncate_width.py::test_r3_width_counts_code_points_not_bytes
 FAILED tests/test_formatting.py::test_basic_functionality - AssertionError: a...
 FAILED tests/test_formatting.py::test_wrapping_long_options_strings - Asserti...
 FAILED tests/test_formatting.py::test_wrapping_long_command_name - AssertionE...
@@ -1639,7 +1120,7 @@ FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs
 FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-False]
 FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-True]
 FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-False]
-40 failed, 2447 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.34s
-feature tests passed: 40/40  regressions failed: 27/2434  canaries failed as required: 13/13
+27 failed, 2460 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.21s
+feature tests passed: 53/53  regressions failed: 27/2434  canaries failed as required: 0/0
 reward: 0.0
 final reward: 0.0

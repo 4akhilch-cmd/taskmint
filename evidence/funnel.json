@@ -1,13 +1,38 @@
 {
  "funnel": {
-  "candidates": 55,
-  "novel": 46,
-  "attempted": 23,
+  "candidates": 63,
+  "novel": 54,
+  "attempted": 24,
   "passed_gates": 6,
   "accepted": 5,
   "shipped": 5
  },
  "runs": [
+  {
+   "seed": "ag8",
+   "funnel": {
+    "candidates": 8,
+    "attempted": 3,
+    "accepted": 0
+   },
+   "rejected": [
+    {
+     "slug": "response-file-expansion",
+     "reason": "crash: Command '['C:\\\\Users\\\\4akhi\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\\\python.exe', 'C:\\\\dev\\\\innodata\\",
+     "infra": false
+    },
+    {
+     "slug": "union-param-type",
+     "reason": "infrastructure: model API unavailable (quota/connection), not a quality rejection",
+     "infra": true
+    },
+    {
+     "slug": "transactional-chain-rollback",
+     "reason": "infrastructure: model API unavailable (quota/connection), not a quality rejection",
+     "infra": true
+    }
+   ]
+  },
   {
    "seed": "h1",
    "funnel": {
@@ -233,6 +258,62 @@
   }
  ],
  "novelty": [
+  {
+   "slug": "response-file-expansion",
+   "novel": true,
+   "reason": "new in base and upstream: Context.__init__(max_response_file_depth), Context.__init__(response_file_prefix), ParameterSource.RESPONSE_FILE, ResponseFileError",
+   "axis": "context-state",
+   "kind": "additive"
+  },
+  {
+   "slug": "inherited-group-options",
+   "novel": true,
+   "reason": "new in base and upstream: Context.get_inherited_param, Option.__init__(inherit)",
+   "axis": "command-dispatch",
+   "kind": "additive"
+  },
+  {
+   "slug": "collect-errors-multi-usage",
+   "novel": true,
+   "reason": "new in base and upstream: Context.__init__(collect_errors), MultiUsageError",
+   "axis": "errors-exit",
+   "kind": "additive"
+  },
+  {
+   "slug": "union-param-type",
+   "novel": true,
+   "reason": "new in base and upstream: ParamType.__or__, ParamType.__ror__, UnionType",
+   "axis": "param-types",
+   "kind": "additive"
+  },
+  {
+   "slug": "sensitive-param-redaction",
+   "novel": true,
+   "reason": "new in base and upstream: Context.redact, Parameter.__init__(sensitive)",
+   "axis": "errors-exit",
+   "kind": "additive"
+  },
+  {
+   "slug": "transactional-chain-rollback",
+   "novel": true,
+   "reason": "new in base and upstream: ChainError, Context.call_on_rollback, Group.__init__(chain_error_policy)",
+   "axis": "command-dispatch",
+   "kind": "additive"
+  },
+  {
+   "slug": "help-theme-sgr-wrapping",
+   "novel": true,
+   "reason": "new in base and upstream: Context.__init__(help_theme), HelpFormatter.__init__(color), HelpFormatter.__init__(theme), HelpTheme",
+   "axis": "help-output",
+   "kind": "additive"
+  },
+  {
+   "slug": "composite-shell-completion-runner",
+   "novel": true,
+   "reason": "new in base and upstream: CliRunner.complete, CompletionResult, Context.completion_index, Tuple.shell_complete",
+   "axis": "termui-testing",
+   "kind": "additive"
+  },
   {
    "slug": "context-parent-default-map-fallback",
    "novel": true,
@@ -621,6 +702,21 @@
  ],
  "rejected": [
   {
+   "slug": "response-file-expansion",
+   "reason": "crash: Command '['C:\\\\Users\\\\4akhi\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\\\python.exe', 'C:\\\\dev\\\\innodata\\",
+   "infra": false
+  },
+  {
+   "slug": "union-param-type",
+   "reason": "infrastructure: model API unavailable (quota/connection), not a quality rejection",
+   "infra": true
+  },
+  {
+   "slug": "transactional-chain-rollback",
+   "reason": "infrastructure: model API unavailable (quota/connection), not a quality rejection",
+   "infra": true
+  },
+  {
    "slug": "bad-parameter-contextual-did-you-mean",
    "reason": "too small for the requested difficulty: 1 files, 48 added lines (hard mode needs >= 60 lines, or >= 2 files and >= 40 lines)",
    "infra": false
@@ -717,16 +813,17 @@
   }
  ],
  "usage": {
-  "calls": 162,
-  "prompt_tokens": 1781329,
-  "output_tokens": 986885,
-  "seconds": 14087.1,
+  "calls": 170,
+  "prompt_tokens": 2148290,
+  "output_tokens": 1004765,
+  "seconds": 16496.0,
   "by_model": {
-   "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": 24,
+   "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": 31,
    "gemini2:gemini-3.5-flash": 43,
    "gemini:gemini-3.6-flash": 18,
    "gemini:gemini-3.5-flash": 24,
    "deepseek:deepseek-v4-pro": 30,
+   "groq:openai/gpt-oss-120b": 1,
    "deepseek:deepseek-flash": 17,
    "openrouter:nvidia/nemotron-3.5-super-vl:free": 6
   }

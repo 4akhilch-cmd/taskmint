@@ -7,10 +7,11 @@ This file is used in two places:
 
 It depends only on pytest and the standard library.
 
-Reward rule (from the participant guide):
-  * any PASS_TO_PASS (regression) test not passing -> 0.0
-  * all FAIL_TO_PASS (feature) tests passing        -> 1.0
-  * otherwise                                        -> share of passing feature tests
+Reward rule (the participant guide's, plus a partial-credit floor):
+  * any PASS_TO_PASS (regression) test not passing      -> 0.0
+  * fewer than half of the graded feature tests passing -> 0.0 (PARTIAL_CREDIT_FLOOR)
+  * otherwise                                            -> share of passing graded feature tests
+  (in legacy canary mode, a canary reported as anything but failed -> 0.0)
 A test counts as passing only if collected and its setup, call and teardown all
 passed. Missing / uncollectable tests count as failing.
 """
@@ -225,8 +226,8 @@ def verify(repo: str, f2p_path: str, p2p_path: str, canary_path: str, out_dir: s
 
     * pytest runs in a child process as an unprivileged user that can read neither the hidden
       test lists (/tests is 0700) nor the reward directory.
-    * The child reports outcomes over a pipe the root parent created; only the first message
-      counts, so rewriting a results file at exit (atexit) has nothing to overwrite.
+    * The child reports outcomes over a pipe the root parent created. The parent reads to EOF and
+      accepts exactly one complete message; none, two, or a run without session_finished scores 0.
     * Sealed mode (tests/sealed.json present, the default for shipped tasks): the hidden feature tests the
       child runs contain no expected values. Every assert with a literal was rewritten to record the observed
       values; the root parent evaluates the expectations itself (judge). Forging a pass means producing the

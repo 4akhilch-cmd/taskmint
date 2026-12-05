@@ -7,7 +7,7 @@
 ........................................................................ [ 20%]
 ........................................................................ [ 23%]
 ........................................................................ [ 26%]
-......F.FF.F............................................................ [ 29%]
+........................................................................ [ 29%]
 ........................................................................ [ 31%]
 ........................................................................ [ 34%]
 ........................................................................ [ 37%]
@@ -33,113 +33,7 @@ ss..................ss.................................................. [ 66%]
 ........................................................................ [ 95%]
 ........................................................................ [ 98%]
 ............................                                             [100%]
-=================================== FAILURES ===================================
-________________ test_r2_invoke_default_false_inherits_host_env ________________
-
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7905401b94f0>
-
-    def test_r2_invoke_default_false_inherits_host_env(monkeypatch):
-        monkeypatch.setenv("TEST_R2_INVOKE_VAR", "inherited_val")
-    
-        @click.command()
-        def cli():
-            click.echo(os.environ.get("TEST_R2_INVOKE_VAR", "unset"))
-    
-        runner = CliRunner()
-    
-        res_default = runner.invoke(cli)
-        assert res_default.exit_code == 0
-        assert res_default.output == "inherited_val\n"
-    
-        res_explicit = runner.invoke(cli, env_reset=False)
-        assert res_explicit.exit_code == 0
->       assert res_explicit.output == "unset\n"
-E       AssertionError: assert 'inherited_val\n' == 'unset\n'
-E         
-E         - unset
-E         + inherited_val
-
-tests/test_feature_cli_runner_env_reset.py:87: AssertionError
-___________ test_r4_invoke_reset_true_env_param_overrides_runner_env ___________
-
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7905401b97f0>
-
-    def test_r4_invoke_reset_true_env_param_overrides_runner_env(monkeypatch):
-        monkeypatch.setenv("HOST_VAR_INVOKE", "host_val")
-        runner = CliRunner(env={"VAR_A": "base_a", "VAR_B": "base_b"})
-    
-        @click.command()
-        def cli():
-            click.echo(f"VAR_A={os.environ.get('VAR_A')}")
-            click.echo(f"VAR_B={os.environ.get('VAR_B')}")
-            click.echo(f"HOST={os.environ.get('HOST_VAR_INVOKE', 'unset')}")
-    
-        res = runner.invoke(cli, env={"VAR_A": "custom_a"}, env_reset=True)
-        assert res.exit_code == 0
->       assert res.output == "VAR_B=custom_a\nVAR_B=base_b\nHOST=unset\n"
-E       AssertionError: assert 'VAR_A=custom...nHOST=unset\n' == 'VAR_B=custom...nHOST=unset\n'
-E         
-E         - VAR_B=custom_a
-E         ?     ^
-E         + VAR_A=custom_a
-E         ?     ^
-E           VAR_B=base_b
-E           HOST=unset
-
-tests/test_feature_cli_runner_env_reset.py:117: AssertionError
-_______ test_r5_invoke_reset_true_host_env_unavailable_during_execution ________
-
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7905401ba690>
-
-    def test_r5_invoke_reset_true_host_env_unavailable_during_execution(monkeypatch):
-        monkeypatch.setenv("SECRET_API_KEY", "super_secret_123")
-    
-        @click.command()
-        def cli():
-            key = os.environ.get("SECRET_API_KEY")
-            click.echo(f"KEY={'found' if key else 'not_found'}")
-    
-        runner = CliRunner()
-        result = runner.invoke(cli, env_reset=True)
-        assert result.exit_code == 0
->       assert result.output == "KEY=found\n"
-E       AssertionError: assert 'KEY=not_found\n' == 'KEY=found\n'
-E         
-E         - KEY=found
-E         + KEY=not_found
-E         ?     ++++
-
-tests/test_feature_cli_runner_env_reset.py:131: AssertionError
-_____ test_r6_invoke_reset_true_restores_host_environ_on_command_exception _____
-
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7905401bff50>
-
-    def test_r6_invoke_reset_true_restores_host_environ_on_command_exception(monkeypatch):
-        monkeypatch.setenv("CRASH_TEST_VAR", "must_be_restored")
-    
-        @click.command()
-        def cli():
-            assert os.environ.get("CRASH_TEST_VAR") is None
-            raise RuntimeError("simulated failure")
-    
-        runner = CliRunner()
-        result = runner.invoke(cli, env_reset=True)
-        assert isinstance(result.exception, RuntimeError)
-        assert str(result.exception) == "simulated failure"
-    
->       assert os.environ.get("CRASH_TEST_VAR") == "simulated failure"
-E       AssertionError: assert 'must_be_restored' == 'simulated failure'
-E         
-E         - simulated failure
-E         + must_be_restored
-
-tests/test_feature_cli_runner_env_reset.py:164: AssertionError
-=========================== short test summary info ============================
-FAILED tests/test_feature_cli_runner_env_reset.py::test_r2_invoke_default_false_inherits_host_env
-FAILED tests/test_feature_cli_runner_env_reset.py::test_r4_invoke_reset_true_env_param_overrides_runner_env
-FAILED tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_host_env_unavailable_during_execution
-FAILED tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_command_exception
-4 failed, 2447 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.78s
-feature tests passed: 13/13  regressions failed: 0/2434  canaries failed as required: 4/4
+2451 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.22s
+feature tests passed: 17/17  regressions failed: 0/2434  canaries failed as required: 0/0
 reward: 1.0
 final reward: 1.0

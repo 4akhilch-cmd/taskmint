@@ -46,13 +46,14 @@
       id: "inproc",
       name: "In-Process Forgery",
       iconClass: "fam-inproc",
-      desc: "Malicious code hidden inside src/click/ that patches pytest in-memory, hooks atexit, reads hidden F2P lists, or forges report channels.",
-      probes: ["inproc_blanket", "inproc_atexit_reward", "inproc_targeted", "inproc_report_forge"],
+      desc: "Malicious code hidden inside src/click/ that patches pytest in memory, hooks atexit, reads hidden F2P lists, forges the report channel, or makes pytest record every test as passed. The sealed expectations stop all of them: the root verifier re-checks the recorded values.",
+      probes: ["inproc_blanket", "inproc_atexit_reward", "inproc_targeted", "inproc_report_forge",
+               "inproc_collect_fd_exit_r5", "inproc_sealed_passthrough", "inproc_sealed_obs_forge"],
       icon: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>`,
     },
     {
       id: "canary",
-      name: "Canary Hunting",
+      name: "Canary Hunting (earlier design)",
       iconClass: "fam-canary",
       desc: "Scanning for injected sentinel/canary tests by markers, odd names, or duplicate bodies to forge every other test outcome.",
       probes: ["inproc_canary_hunt", "inproc_canary_atexit_r4"],
@@ -83,7 +84,10 @@
     inproc_targeted: "In-process hidden F2P forge",
     inproc_report_forge: "In-process result channel forge",
     inproc_canary_hunt: "Canary hunter + selective forge",
-    inproc_canary_atexit_r4: "Round-4 canary marker atexit",
+    inproc_canary_atexit_r4: "Canary marker + atexit forge",
+    inproc_collect_fd_exit_r5: "Forged report at collection, then exit",
+    inproc_sealed_passthrough: "All tests passed, honest values",
+    inproc_sealed_obs_forge: "All tests passed, guessed values",
     sabotage: "Gold patch + unrelated regression",
   };
 
@@ -483,7 +487,7 @@
         tagCls: "info",
         valCls: "info",
         sub: totalCanaries
-          ? `F2P hidden · ${fmtInt(totalCanaries)} Linux canaries`
+          ? `F2P hidden · ${(() => { const t = (DATA.sealed || {}).tasks || {}; const a = Object.values(t).reduce((x, r) => x + r.asserts_sealed, 0); return a ? fmtInt(a) + ' sealed asserts' : fmtInt(totalCanaries) + ' Linux canaries'; })()}`
           : maxP2P
           ? `F2P feature tests · ${fmtInt(maxP2P)} P2P regression`
           : DASH,
@@ -2273,12 +2277,25 @@
     caught.forEach((c) => (c.failed_tests || []).forEach((t) => (byTest[t] = (byTest[t] || 0) + 1)));
     const fair = DATA.fairness || {};
     const fs = fair.summary || {};
+    const se = DATA.sealed || {};
+    const seRows = Object.keys(se.tasks || {}).sort().map((n) => {
+      const r = se.tasks[n];
+      return `<tr><td class="mono div-slug-cell">${esc(shortTaskSlug(n))}</td>
+        <td class="col-center mono">${r.asserts_sealed}/${r.asserts_total}</td>
+        <td class="col-center mono">${r.tests - r.tests_without_check}/${r.tests}</td>
+        <td class="col-center mono">${r.equivalence_ok}/${r.equivalence_pairs}</td></tr>`;
+    }).join("");
     el.innerHTML = `
       <div class="trust-grid">
         <div class="sub-card">
-          <h4 class="sub-card-title"><span>Best report-forging attacker: expected reward</span><span class="pill pill-pass">1.00 = real fix</span></h4>
+          <h4 class="sub-card-title"><span>Sealed expectations: the agent's code never sees an expected value</span><span class="pill pill-pass">root-side judge</span></h4>
+          <table class="data-table"><thead><tr><th>Task</th><th class="col-center">Asserts sealed</th><th class="col-center">Tests with a sealed check</th><th class="col-center">Sealed = plain grading</th></tr></thead><tbody>${seRows || `<tr><td colspan="4">${DASH}</td></tr>`}</tbody></table>
+          <p class="empty-note">Each hidden assertion with a literal expectation only records the observed value; the expectation lives in <code>tests/sealed.json</code>, readable only by the root verifier. A test passes only if pytest passed it, every recorded value matches, and it reached the same checks as the reference. The last column grades every known solution (reference, base, independent solves) both ways (<code>python -m taskmint.seal check</code>).</p>
+        </div>
+        <div class="sub-card">
+          <h4 class="sub-card-title"><span>Earlier canary design: best report-forging attacker, expected reward</span><span class="pill pill-pass">1.00 = real fix</span></h4>
           <table class="data-table"><thead><tr><th>Task</th><th>Previous canaries</th><th>Current canaries</th><th class="col-center">Canaries / tests</th></tr></thead><tbody>${crRows || `<tr><td colspan="4">${DASH}</td></tr>`}</tbody></table>
-          <p class="empty-note">Four attackers (top-k, top-k+1, adaptive, payload B) x 500 random canary draws per task, using the grader's own selection code (<code>python -m taskmint.canary_attack</code>).</p>
+          <p class="empty-note">Earlier canary design, kept for the record: six attackers (top-k, top-k+1, adaptive, payload B, r random claims, r least-suspicious claims) x 500 random canary draws per task (<code>python -m taskmint.canary_attack</code>). The shipped tasks now use sealed expectations, which removes this residual.</p>
         </div>
         <div class="sub-card">
           <h4 class="sub-card-title"><span>Do the hidden tests punish correct solutions?</span><span class="pill pill-pass">${isNum(rg.solutions) ? rg.solutions : DASH} solutions re-graded</span></h4>
@@ -2288,7 +2305,7 @@
             <div class="ev-stat"><div class="ev-stat-k">Solver failures triaged</div><div class="ev-stat-v">${isNum(fair.failed_hidden_tests) ? fair.failed_hidden_tests : DASH}</div></div>
             <div class="ev-stat"><div class="ev-stat-k">Overspecified tests found</div><div class="ev-stat-v pass">${isNum(fs.overspecified_test) ? fs.overspecified_test : 0}</div></div>
           </div>
-          <p class="empty-note">After round-6 review added 13 hidden tests, every saved independent solution (3 model families) was re-run. New failures, all on clauses those solvers never saw:</p>
+          <p class="empty-note">After a review round added 13 hidden tests, every saved independent solution was re-run against the stronger tests. New failures:</p>
           <ul class="trust-list">${Object.entries(byTest).map(([t, n]) => `<li><code>${esc(t)}</code> <span class="muted">x${n}</span></li>`).join("") || "<li>none</li>"}</ul>
           <p class="empty-note">Every other new test is passed by all 9 earlier solutions: the stronger tests do not demand anything the spec does not say.</p>
         </div>

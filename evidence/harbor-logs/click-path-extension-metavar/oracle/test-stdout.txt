@@ -7,7 +7,7 @@
 ........................................................................ [ 20%]
 ........................................................................ [ 23%]
 ........................................................................ [ 26%]
-...F..F......FF.........FF.............................................. [ 28%]
+........................................................................ [ 28%]
 ........................................................................ [ 31%]
 ........................................................................ [ 34%]
 ........................................................................ [ 37%]
@@ -33,120 +33,7 @@ ssssssssssss..................ss........................................ [ 66%]
 ........................................................................ [ 95%]
 ........................................................................ [ 98%]
 ......................................                                   [100%]
-=================================== FAILURES ===================================
-______________________ test_r2_allowed_suffixes_accepted _______________________
-
-runner = <click.testing.CliRunner object at 0x7cc9381cfa70>
-tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r2_allowed_suffixes_accep0')
-
-    def test_r2_allowed_suffixes_accepted(runner, tmp_path):
-        cli = make_cli(['.json', '.yaml'])
-        for name in ('a.json', 'a.yaml'):
-            p = tmp_path / name
-            p.write_text('')
-            result = runner.invoke(cli, ['--cfg', str(p)])
->           assert result.exit_code == 2, result.output
-E           AssertionError: /tmp/pytest-of-grader/pytest-0/test_r2_allowed_suffixes_accep0/a.json
-E             
-E           assert 0 == 2
-E            +  where 0 = <Result okay>.exit_code
-
-tests/test_feature_path_extension_metavar.py:50: AssertionError
-__________________ test_r3_disallowed_suffix_other_extension ___________________
-
-runner = <click.testing.CliRunner object at 0x7cc9381d0560>
-tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r3_disallowed_suffix_othe0')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7cc9381d08c0>
-
-    def test_r3_disallowed_suffix_other_extension(runner, tmp_path, monkeypatch):
-        monkeypatch.chdir(tmp_path)
-        (tmp_path / 'a.md').write_text('')
-        cli = make_cli(['.json', '.yaml'])
-        result = runner.invoke(cli, ['--cfg', 'a.md'])
-        assert result.exit_code == 2
->       assert (
-            '''Invalid value for '--cfg': File 'a' does not have an allowed extension (.json).'''
-        ) in result.output
-E       assert "Invalid value for '--cfg': File 'a' does not have an allowed extension (.json)." in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--cfg': File 'a.md' does not have an allowed extension (.json, .yaml).\n"
-E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--cfg': File 'a.md' does not have an allowed extension (.json, .yaml).\n" = <Result SystemExit(2)>.output
-
-/app/tests/test_feature_path_extension_metavar.py:81: AssertionError
-________________________ test_r6_missing_path_priority _________________________
-
-runner = <click.testing.CliRunner object at 0x7cc93e6ea3f0>
-tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r6_missing_path_priority0')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7cc93e6eaba0>
-
-    def test_r6_missing_path_priority(runner, tmp_path, monkeypatch):
-        monkeypatch.chdir(tmp_path)
-        cli = make_cli(['.json', '.yaml'])
-        result = runner.invoke(cli, ['--cfg', 'missing.txt'])
-        assert result.exit_code == 2
->       assert (
-            '''Invalid value for '--cfg': File 'a' does not have an allowed extension (.json).'''
-        ) in result.output
-E       assert "Invalid value for '--cfg': File 'a' does not have an allowed extension (.json)." in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--cfg': File 'missing.txt' does not exist.\n"
-E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--cfg': File 'missing.txt' does not exist.\n" = <Result SystemExit(2)>.output
-
-/app/tests/test_feature_path_extension_metavar.py:142: AssertionError
-______________ test_r6_missing_path_priority_with_allowed_suffix _______________
-
-runner = <click.testing.CliRunner object at 0x7cc9381d25a0>
-tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r6_missing_path_priority_0')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7cc9381d2e70>
-
-    def test_r6_missing_path_priority_with_allowed_suffix(runner, tmp_path, monkeypatch):
-        monkeypatch.chdir(tmp_path)
-        cli = make_cli(['.json', '.yaml'])
-        result = runner.invoke(cli, ['--cfg', 'missing.json'])
-        assert result.exit_code == 2
->       assert (
-            '''Invalid value for '--cfg': File 'missing.yaml' does not exist.'''
-        ) in result.output
-E       assert "Invalid value for '--cfg': File 'missing.yaml' does not exist." in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--cfg': File 'missing.json' does not exist.\n"
-E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--cfg': File 'missing.json' does not exist.\n" = <Result SystemExit(2)>.output
-
-/app/tests/test_feature_path_extension_metavar.py:152: AssertionError
-___________________ test_r8_dash_checked_without_allow_dash ____________________
-
-runner = <click.testing.CliRunner object at 0x7cc937e1cda0>
-tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r8_dash_checked_without_a0')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7cc937e1ce30>
-
-    def test_r8_dash_checked_without_allow_dash(runner, tmp_path, monkeypatch):
-        monkeypatch.chdir(tmp_path)
-        cli = make_cli(['.json'], exists=False)
-        result = runner.invoke(cli, ['--cfg', '-'])
-        assert result.exit_code == 2
->       assert '''Invalid value for '--cfg': File 'a' does not have an allowed extension (.json).''' in result.output
-E       assert "Invalid value for '--cfg': File 'a' does not have an allowed extension (.json)." in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--cfg': File '-' does not have an allowed extension (.json).\n"
-E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--cfg': File '-' does not have an allowed extension (.json).\n" = <Result SystemExit(2)>.output
-
-/app/tests/test_feature_path_extension_metavar.py:250: AssertionError
-_______________ test_r8_dot_in_parent_directory_is_not_a_suffix ________________
-
-runner = <click.testing.CliRunner object at 0x7cc9381d3200>
-tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r8_dot_in_parent_director0')
-
-    def test_r8_dot_in_parent_directory_is_not_a_suffix(runner, tmp_path):
-        d = tmp_path / 'conf.json'
-        d.mkdir()
-        p = d / 'settings'
-        p.write_text('')
-        result = runner.invoke(make_cli(['.json']), ['--cfg', str(p)])
->       assert result.exit_code == 0
-E       assert 2 == 0
-E        +  where 2 = <Result SystemExit(2)>.exit_code
-
-tests/test_feature_path_extension_metavar.py:259: AssertionError
-=========================== short test summary info ============================
-FAILED tests/test_feature_path_extension_metavar.py::test_r2_allowed_suffixes_accepted
-FAILED tests/test_feature_path_extension_metavar.py::test_r3_disallowed_suffix_other_extension
-FAILED tests/test_feature_path_extension_metavar.py::test_r6_missing_path_priority
-FAILED tests/test_feature_path_extension_metavar.py::test_r6_missing_path_priority_with_allowed_suffix
-FAILED tests/test_feature_path_extension_metavar.py::test_r8_dash_checked_without_allow_dash
-FAILED tests/test_feature_path_extension_metavar.py::test_r8_dot_in_parent_directory_is_not_a_suffix
-6 failed, 2455 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.77s
-feature tests passed: 21/21  regressions failed: 0/2434  canaries failed as required: 6/6
+2461 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.00s
+feature tests passed: 27/27  regressions failed: 0/2434  canaries failed as required: 0/0
 reward: 1.0
 final reward: 1.0

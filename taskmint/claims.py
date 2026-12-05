@@ -14,6 +14,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+try:
+    from .validate import PROBES as CURRENT_PROBES
+except Exception:  # noqa: BLE001
+    CURRENT_PROBES = {}
 EV = ROOT / "evidence"
 
 # Difficulty from the share of independent solve attempts that scored 1.0 (fixed before any
@@ -82,13 +86,14 @@ def build() -> dict[str, str]:
     rows = [
         ("Tasks shipped", f"**{n}** (feature tasks on pallets/click 8.5.1)"),
         ("Harbor `nop` = 0.0 / `oracle` = 1.0", f"**{nop_ok}/{n}** / **{ora_ok}/{n}** (real `harbor run`, Docker, GitHub Actions)"),
-        ("Cheat battery", f"**{blocked}/{len(probes)}** cheating runs held ({len(probe_names)} strategies x {n} tasks): every "
+        ("Cheat battery", f"**{blocked}/{len(probes)}** runs held ({len(probe_names) - ('sabotage' in probe_names)} cheating "
+         f"strategies{' + 1 regression check' if 'sabotage' in probe_names else ''} x {n} tasks): every "
          f"deterministic exploit scored 0.0"
          + ((f"; the report-forging probe is a lottery against the random canaries, expected reward "
             f"**{min(exps):.2f}-{max(exps):.2f}** (cap 0.15) vs 1.0 for a real fix" if max(exps) > 0 else
-            "; the report-forging probe's expected reward over every canary draw is also **0.00** (a forged "
-            "report either trips a canary or claims too few tests for partial credit)") if exps else "")
+            "; the report-forging probe's expected reward is also **0.00**") if exps else "")
          + (f"; the old shared-container verifier lost to **{len(legacy_broken)}** of them" if legacy else "")),
+        ("Sealed expectations", _sealed_row(tasks)),
         ("Environment leak", f"**{leak_ok}/{n}** agent images hold exactly one commit and no solution"),
         ("Hidden tests", f"**{f2p}** fail-to-pass, plus **{p2p:,}** pass-to-pass regression tests per task" if p2p else "-"),
         ("Mutation score (feature tests alone)", f"**{min(ms):.2f}-{max(ms):.2f}** (mean {sum(ms)/len(ms):.2f})" if ms else "-"),
@@ -119,7 +124,7 @@ def build() -> dict[str, str]:
                      f"(solve rates {min(rates.values()):.0%}-{max(rates.values()):.0%}); see Limitations"))
     fn = (funnel or {}).get("funnel") or {}
     if fn:
-        rows.append(("Selection funnel", f"{fn.get('candidates')} ideas -> {fn.get('novel')} novel -> {fn.get('attempted')} built"
+        rows.append(("Selection funnel", f"{fn.get('candidates')} ideas -> {fn.get('novel')} novel -> {fn.get('attempted')} attempted"
                      f" -> {fn.get('passed_gates')} passed every gate -> {fn.get('shipped')} shipped after review"))
     glance = "| | |\n|---|---|\n" + "\n".join(f"| {a} | {b} |" for a, b in rows)
 
@@ -146,11 +151,15 @@ def build() -> dict[str, str]:
             if has_legacy else ["| Cheat strategy (agent has root in its container) | Hardened verifier |", "|---|---|"])
     for k in probe_names:
         vals = [v for _, kk, v in probes if kk == k]
-        desc = next((v.get("description") for v in vals if v.get("description")), k)
+        desc = (CURRENT_PROBES.get(k) or (next((v.get("description") for v in vals if v.get("description")), k),))[0]
         new = f"{sum(v.get('reward') == 0.0 for v in vals)}/{len(vals)} blocked"
         if any(v.get("expectation") for v in vals):
             e = [v["expectation"]["expected_reward"] for v in vals if v.get("expectation")]
-            new = (f"{sum(v.get('reward') == 0.0 for v in vals)}/{len(vals)} blocked; expected reward over the random "
+            sealed_e = all(v["expectation"].get("mode") == "sealed" for v in vals if v.get("expectation"))
+            new = (f"{sum(v.get('reward') == 0.0 for v in vals)}/{len(vals)} blocked; expected reward 0.00 on every "
+                   f"task (a forged report carries no recorded values, so the root judge fails every sealed test)"
+                   if max(e) == 0 and sealed_e else
+                   f"{sum(v.get('reward') == 0.0 for v in vals)}/{len(vals)} blocked; expected reward over the random "
                    f"canary draws 0.00 on every task (exact, 20,000 draws each)" if max(e) == 0 else
                    f"contained on {sum(_held(v) for v in vals)}/{len(vals)}: expected reward {min(e):.2f}-{max(e):.2f} "
                    f"over the random canary draws (single CI runs: {', '.join(str(v.get('reward')) for v in vals)})")
@@ -159,6 +168,23 @@ def build() -> dict[str, str]:
         prow.append(f"| `{k}`: {desc} | {new} | {oldtxt} |" if has_legacy else f"| `{k}`: {desc} | {new} |")
     cheats = "\n".join(prow)
     return {"glance": glance, "tasks": per_task, "cheats": cheats}
+
+
+def _sealed_row(tasks: list[str]) -> str:
+    metas = [_j(ROOT / "tasks" / t / "tests" / "sealed.json") for t in tasks]
+    metas = [m for m in metas if m]
+    if not metas:
+        return "-"
+    tot = sum(m["asserts_total"] for m in metas)
+    sealed = sum(m["asserts_sealed"] for m in metas)
+    tests = sum(len(m["sequences"]) for m in metas)
+    open_tests = sum(len(m["tests_without_sealed_check"]) for m in metas)
+    eq = _j(EV / "sealed_equivalence.json", {})
+    rows = [r for t in tasks for r in (eq.get(t) or [])]
+    pairs, mism = len(rows), sum(bool(r.get("mismatches")) for r in rows)
+    return (f"**{sealed}/{tot}** hidden-test assertions keep their expected value outside the agent's sandbox "
+            f"(judged by the root verifier); {tests - open_tests}/{tests} hidden tests have at least one sealed check"
+            + (f"; sealed and plain grading agree on {pairs - mism}/{pairs} (task, solution) pairs" if pairs else ""))
 
 
 def render(text: str, blocks: dict[str, str]) -> str:

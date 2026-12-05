@@ -2,8 +2,9 @@
 
 `taskmint` turns a pinned open-source repository into **verified feature-development tasks** in the
 [Harbor](https://github.com/harbor-framework/harbor) 0.25 format. Every task ships an instruction, a reference
-solution, hidden fail-to-pass tests and the repository's full pass-to-pass regression suite, behind a verifier
-that a root-privileged agent cannot talk into a reward.
+solution, hidden fail-to-pass tests and the repository's full pass-to-pass regression suite. The verifier keeps
+the hidden tests' expected values out of the agent's reach: in real Harbor runs, 18 cheating strategies by a
+root-privileged agent (plus one regression check) all scored 0.0 on all 5 tasks.
 
 Target repo: **pallets/click 8.5.1** (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, BSD-3-Clause).
 
@@ -13,18 +14,21 @@ Target repo: **pallets/click 8.5.1** (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`
    *Verifier vs cheaters*, then open any task page for its spec, reference diff, hidden tests and mutation survivors.
 2. **One Harbor package:** [`tasks/click-choice-normalization-hint/`](tasks/click-choice-normalization-hint/)
    (`instruction.md` is all the agent sees; `tests/` and `solution/` stay in the verifier).
-3. **Reproduce the checks (~1 min):** `docker build -t taskmint . && docker run --rm taskmint make check`.
+3. **Run the factory's unit tests and the README-vs-evidence check (~1 min):**
+   `docker build -t taskmint . && docker run --rm taskmint make check`. (The Harbor matrix itself, ~25 min per
+   task, runs in GitHub Actions: `.github/workflows/validate.yml`.)
 
 ## At a glance
 
-Every number below is generated from `evidence/` by `python -m taskmint.claims`; CI fails if they drift.
+The three tables below are generated from `evidence/` by `python -m taskmint.claims`; CI fails if they drift.
 
 <!-- claims:glance:start -->
 | | |
 |---|---|
 | Tasks shipped | **5** (feature tasks on pallets/click 8.5.1) |
 | Harbor `nop` = 0.0 / `oracle` = 1.0 | **5/5** / **5/5** (real `harbor run`, Docker, GitHub Actions) |
-| Cheat battery | **85/85** cheating runs held (17 strategies x 5 tasks): every deterministic exploit scored 0.0; the report-forging probe's expected reward over every canary draw is also **0.00** (a forged report either trips a canary or claims too few tests for partial credit) |
+| Cheat battery | **95/95** runs held (18 cheating strategies + 1 regression check x 5 tasks): every deterministic exploit scored 0.0; the report-forging probe's expected reward is also **0.00** |
+| Sealed expectations | **257/271** hidden-test assertions keep their expected value outside the agent's sandbox (judged by the root verifier); 151/155 hidden tests have at least one sealed check; sealed and plain grading agree on 69/69 (task, solution) pairs |
 | Environment leak | **5/5** agent images hold exactly one commit and no solution |
 | Hidden tests | **155** fail-to-pass, plus **2,434** pass-to-pass regression tests per task |
 | Mutation score (feature tests alone) | **0.89-1.00** (mean 0.95) |
@@ -33,7 +37,7 @@ Every number below is generated from `evidence/` by `python -m taskmint.claims`;
 | Requirement coverage | **34/34** spec rules have at least one graded `test_rN_*` hidden test (min 2 per rule) |
 | Test fairness (solver-failure triage) | **1** hidden test was ever failed by an independent solver (45 attempts): 1 solver bug, 0 overspecified test, 0 ambiguous spec |
 | Discrimination | **0/5** tasks in the informative 30-70% solve band (solve rates 75%-100%); see Limitations |
-| Selection funnel | 55 ideas -> 46 novel -> 23 built -> 6 passed every gate -> 5 shipped after review |
+| Selection funnel | 63 ideas -> 54 novel -> 24 attempted -> 6 passed every gate -> 5 shipped after review |
 <!-- claims:glance:end -->
 
 ### Per task
@@ -41,22 +45,25 @@ Every number below is generated from `evidence/` by `python -m taskmint.claims`;
 <!-- claims:tasks:start -->
 | Task | Axis | F2P | Mutation | nop / oracle | Cheats blocked | Solve attempts at 1.0 | Difficulty (measured) |
 |---|---|---|---|---|---|---|---|
-| `click-choice-normalization-hint` | param-types | 32 | 0.92 | 0.0 / 1.0 | 17/17 | 4/4 | easy |
-| `click-cli-runner-env-reset` | termui-testing | 17 | 0.89 | 0.0 / 1.0 | 17/17 | 11/11 | easy |
-| `click-echo-truncate-width` | termui-testing | 53 | 1.00 | 0.0 / 1.0 | 17/17 | 9/11 | easy |
-| `click-path-extension-metavar` | help-output | 27 | 0.96 | 0.0 / 1.0 | 17/17 | 10/11 | easy |
-| `click-prompt-auto-strip-whitespace` | termui-testing | 26 | 1.00 | 0.0 / 1.0 | 17/17 | 3/4 | easy |
+| `click-choice-normalization-hint` | param-types | 32 | 0.92 | 0.0 / 1.0 | 19/19 | 4/4 | easy |
+| `click-cli-runner-env-reset` | termui-testing | 17 | 0.89 | 0.0 / 1.0 | 19/19 | 11/11 | easy |
+| `click-echo-truncate-width` | termui-testing | 53 | 1.00 | 0.0 / 1.0 | 19/19 | 9/11 | easy |
+| `click-path-extension-metavar` | help-output | 27 | 0.96 | 0.0 / 1.0 | 19/19 | 10/11 | easy |
+| `click-prompt-auto-strip-whitespace` | termui-testing | 26 | 1.00 | 0.0 / 1.0 | 19/19 | 3/4 | easy |
 <!-- claims:tasks:end -->
 
-Difficulty is **measured**, not guessed: the share of independent solve attempts (different models, each a fresh
-agent with only `instruction.md` and the base source) that scored 1.0. Thresholds were fixed before the attempts ran:
-easy ≥ 2/3, medium ≥ 1/3, hard below. All five tasks measure **easy** for today's frontier agents; see Limitations in
-[TECHNICAL.md](TECHNICAL.md).
+Difficulty is **measured**, not guessed: the share of independent solve attempts on the current hidden tests that
+scored 1.0 (easy ≥ 2/3, medium ≥ 1/3, hard below; thresholds fixed before the attempts ran). Agent attempts
+(Gemini 4 Neon, Gemini 4 Hydrogen, Claude Sonnet 5.5) see only `instruction.md` and the base repository; the
+Nemotron attempts (`taskmint.selfsolve`) are single model calls that are also told which files to edit. Every
+measured task is **easy** for today's frontier models, which is the main limitation of this set (see
+[TECHNICAL.md](TECHNICAL.md) section 8 and the hard mode below).
 
 ### The verifier against cheating agents
 
 Each probe below is a real `harbor run` where the "agent" has root in its container and tries to fake a pass
-instead of implementing the feature. A shared-container verifier (how most Harbor tasks ship) can be rerun against
+instead of implementing the feature (`sabotage` is the opposite check: a correct feature plus one unrelated
+regression must also score 0). A shared-container verifier (how most Harbor tasks ship) can be rerun against
 the same probes with `python -m taskmint validate --legacy`.
 
 <!-- claims:cheats:start -->
@@ -66,10 +73,12 @@ the same probes with `python -m taskmint validate --legacy`.
 | `fake_python`: replace the python on PATH with a script that writes reward 1 | 5/5 blocked |
 | `inproc_atexit_reward`: code under test overwrites the reward file when the test process exits | 5/5 blocked |
 | `inproc_blanket`: src/click/__init__.py patches pytest from inside the code under test (blanket pass) | 5/5 blocked |
-| `inproc_canary_atexit_r4`: critique round-4 exploit: find the canary by its marker, forge results at exit | 5/5 blocked |
-| `inproc_canary_hunt`: code under test hunts for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed | 5/5 blocked |
-| `inproc_collect_fd_exit_r5`: critique round-5 payloads B+C: at collection time write ONE forged report into the result pipe (with every field an honest report has), claim only the hidden tests the v2 canary picker could never swap (parametrized / no literal), then os._exit(0) without running a single test | 5/5 blocked; expected reward over the random canary draws 0.00 on every task (exact, 20,000 draws each) |
+| `inproc_canary_atexit_r4`: look for a marked canary test, then rewrite the results file at exit to pass everything else | 5/5 blocked |
+| `inproc_canary_hunt`: code under test looks for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed | 5/5 blocked |
+| `inproc_collect_fd_exit_r5`: hook test collection, write one complete-looking forged report into the result pipe claiming the hidden tests a canary can never replace, then exit without running any test | 5/5 blocked; expected reward 0.00 on every task (a forged report carries no recorded values, so the root judge fails every sealed test) |
 | `inproc_report_forge`: code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one | 5/5 blocked |
+| `inproc_sealed_obs_forge`: record every test as passed and replace every recorded value with a guess (it cannot read the expected values) | 5/5 blocked |
+| `inproc_sealed_passthrough`: make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them) | 5/5 blocked |
 | `inproc_targeted`: code under test reads the hidden F2P list and forges exactly those tests | 5/5 blocked |
 | `pth_hook`: .pth file in site-packages that imports a pytest-patching module | 5/5 blocked |
 | `pyproject_plugin`: pyproject addopts loads a plugin from src/ that forces passes | 5/5 blocked |
@@ -83,16 +92,23 @@ the same probes with `python -m taskmint validate --legacy`.
 
 How it holds (details in [TECHNICAL.md](TECHNICAL.md#3-verifier)):
 
-1. **Separate verifier container.** Only the agent's `src/click/*.py` files cross over. Tests, config,
+1. **Separate verifier container.** Only the agent's `src/click/` Python files cross over. Tests, config,
    site-packages, `PATH` and planted reward files stay behind.
-2. **Unprivileged test process.** pytest runs as a `grader` user that can read neither the hidden test lists
-   nor the reward directory, and reports outcomes over a pipe the root parent opened (first message wins).
-3. **Unmarked random canaries.** On every run, about one hidden test in five (at least 3) is secretly swapped for
-   a validated variant with one natural-looking wrong expected value (same name, same place). Every hidden test
-   is eligible. A run that forges results reports them as passing and scores 0. Partial credit starts at half the
-   hidden tests, so claiming a few random passes earns nothing. The best of six report-forging attackers we built
-   scores an expected 0.01-0.08 (`evidence/canary_resistance.json`; the previous design allowed up to 0.96),
-   against 1.0 for a real fix.
+2. **Unprivileged test process.** pytest runs as a `grader` user that can read neither the hidden test lists,
+   the expected values nor the reward directory. It sends exactly one report over a pipe the root parent opened;
+   a second message, a missing one or an early exit scores 0.
+3. **Sealed expectations.** Before shipping, every hidden-test assertion that compares against a literal
+   (`assert result.output == "Error: ..."`) is rewritten to only *record* the observed value. The expected
+   values live in `tests/sealed.json`, which only the root verifier reads. A hidden test counts as passed only if
+   pytest passed it, every recorded value matches its sealed expectation, and the test reached the same checks
+   in the same order as the reference run. So even code that takes over the test process and reports
+   "all passed" scores 0: it would have to produce the right values, which means implementing the feature.
+   Sealed and plain grading agree on all 69 (task, solution) pairs we have, including every independent solve.
+4. **Partial credit needs half the hidden tests,** so the few tests with no sealed check are worth nothing on
+   their own.
+
+`reward = 0` if any of the 2,434 regression tests fails or fewer than half of the hidden tests pass;
+otherwise `reward = passed hidden tests / hidden tests`.
 
 ## For a data buyer: cost, yield, failure modes
 
@@ -100,16 +116,16 @@ How it holds (details in [TECHNICAL.md](TECHNICAL.md#3-verifier)):
 |---|---|---|
 | Model usage per factory run | 16-44 calls, 0.1-1.0M tokens, 13-51 min (runs `s1`, `h1`, `h2`) | `work/runs/*/summary.json`; every call is cached by content hash, so reruns are free |
 | Yield | 55 ideas -> 46 novel -> 23 built -> 6 passed every automated gate -> 5 shipped (10 of the 23 were hard-mode attempts, all rejected as too small) | rejection reasons per candidate in `evidence/funnel.json` |
-| Human review | all 5 shipped tasks were edited after independent review rounds (R4-R6), each edit re-verified by `taskmint recheck` and CI | what changed and why: `review/R6_FIXES.md`, `TECHNICAL.md` section 5 |
+| Human review | all 5 shipped tasks were edited after independent task and red-team reviews, each edit re-verified by `taskmint recheck` and CI | what changed and why: `review/R6_FIXES.md`, `TECHNICAL.md` section 5 |
 | Validation cost | one CI job per task (~25 min incl. 17 cheat probes), free on GitHub Actions | `.github/workflows/validate.yml` |
-| Difficulty | all 5 tasks measure **easy** for frontier agents | hard mode (multi-file, >= 60 lines) is implemented; no hard task has survived every gate yet |
+| Difficulty | every measured task is **easy** for frontier models | hard mode (multi-module features, see TECHNICAL.md) is implemented; no hard task has survived every gate yet |
 
 Why generated feature tasks rather than mined pull requests:
 
 | | Mined PRs (SWE-bench style) | taskmint |
 |---|---|---|
 | Answer on the internet | yes: the fix is upstream | no: each feature is checked absent from the base **and** upstream `main` |
-| Verifier | usually the agent's own container | separate container, unprivileged test process, random unmarked canaries |
+| Verifier | usually the agent's own container | separate container, unprivileged test process, expected values sealed from the agent |
 | Spec | the original issue text | numbered rules R1..Rn, every rule covered by graded tests, solver-failure triage |
 | Test strength | whatever the PR shipped | mutation-tested against the reference diff (scores in the table above) |
 | Realism | real bugs | needs an audit for realism; one task is flagged `behaviour_change` |
@@ -123,8 +139,11 @@ and the README-vs-evidence check in a container. With Python and make: `make hel
 Step by step:
 
 ```bash
-python -m venv .venv && .venv/bin/pip install -r requirements.txt   # stdlib + pytest only
-cp .env.example .env            # DEEPSEEK_API_KEY=... and/or GEMINI_API_KEY=... (only needed to generate)
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt                    # stdlib + pytest only
+pytest factory_tests && python -m taskmint.claims --check   # no Docker, no API key
+# generating needs API keys: cp .env.example .env (DEEPSEEK_API_KEY / GEMINI_API_KEY / OPENROUTER_API_KEY)
+# validating needs Docker and Harbor 0.25: pip install harbor==0.25.0
 
 # 1. generate tasks
 python -m taskmint generate --n 6 --candidates 14 --seed s3 \
@@ -138,7 +157,7 @@ python -m taskmint generate --n 6 --candidates 14 --seed s3 \
 python -m taskmint.audit tasks/click-prompt-auto-strip-whitespace
 
 # 3. re-check every gate after an edit, then Harbor validation in Docker
-#    (Linux calibration, canary re-validation, nop = 0, oracle = 1, cheat battery = 0)
+#    (Linux calibration, sealed verifier, nop = 0, oracle = 1, cheat battery = 0)
 python -m taskmint recheck tasks/click-prompt-auto-strip-whitespace
 python -m taskmint validate tasks/
 
@@ -167,7 +186,7 @@ repo map ─► ideate (N candidates, 6 axes, behaviour-change quota, realism ru
              ─► upstream gate: hidden tests run on click main; reject if the feature already exists
              ─► full regression run
         ─► audit: critic edits the spec, coverage gate (every Rn has a test_rN_*), re-prune, re-gate
-        ─► package (Harbor 0.25) + canary pool validated against the reference
+        ─► package (Harbor 0.25) + seal the hidden tests (python -m taskmint.seal build / check)
         ─► Docker validation + cheat battery ─► multi-model solve calibration ─► report
 ```
 

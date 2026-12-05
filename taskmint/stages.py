@@ -313,6 +313,13 @@ def _apply_edits(repo: Path, edits: list[dict]) -> list[str]:
             path.write_text(replace, encoding="utf-8", newline="\n")
             continue
         body = path.read_text(encoding="utf-8")
+        if e.get("symbol"):
+            out, err = _symbol_edit(body, str(e["symbol"]), replace, str(e.get("mode", "replace")))
+            if err:
+                errors.append(f"{rel}: {err}")
+            else:
+                path.write_text(out, encoding="utf-8", newline="\n")
+            continue
         n = body.count(search)
         if n != 1:
             # tolerate trailing-whitespace differences
@@ -329,6 +336,38 @@ def _apply_edits(repo: Path, edits: list[dict]) -> list[str]:
                 continue
         path.write_text(body.replace(search, replace, 1), encoding="utf-8", newline="\n")
     return errors
+
+
+def _symbol_edit(body: str, symbol: str, text: str, mode: str = "replace") -> tuple[str, str]:
+    """Replace (or insert after) a whole function / method / class found by name ("Group.__init__",
+    "Context", "_expand_args"), located with ast so the model never has to copy long signatures verbatim.
+    Decorators belong to the symbol. `text` is re-indented to the symbol's indentation."""
+    import ast
+    import textwrap
+    try:
+        tree = ast.parse(body)
+    except SyntaxError as exc:
+        return body, f"file does not parse: {exc}"
+    node, scope = None, tree.body
+    for part in symbol.split("."):
+        node = next((n for n in scope if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef))
+                     and n.name == part), None)
+        if node is None:
+            names = sorted(n.name for n in scope if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)))
+            return body, f"symbol {symbol!r} not found (no {part!r} here; available: {', '.join(names[:60])})"
+        scope = node.body
+    lines = body.splitlines(keepends=True)
+    start = min([node.lineno] + [d.lineno for d in node.decorator_list]) - 1
+    end = node.end_lineno
+    new = textwrap.indent(textwrap.dedent(text).strip("\n") + "\n", " " * node.col_offset)
+    new = "".join(l if l.strip() else "\n" for l in new.splitlines(keepends=True))
+    if mode == "insert_after":
+        return "".join(lines[:end]) + "\n" + new + "".join(lines[end:]), ""
+    if mode == "insert_before":
+        return "".join(lines[:start]) + new + "\n" + "".join(lines[start:]), ""
+    if mode != "replace":
+        return body, f"unknown mode {mode!r} (replace | insert_after | insert_before)"
+    return "".join(lines[:start]) + new + "".join(lines[end:]), ""
 
 
 def _fuzzy_window(body: str, search: str, threshold: float = 0.93) -> str | None:
@@ -430,7 +469,15 @@ def implement(cfg: RepoConfig, base: Path, wt: Path, t: TaskState, st: Settings,
             feedback = "The code does not compile:\n" + cerr[:3000]
             t.log("implement", f"round {rnd}: compile error")
             continue
-        res = outcomes(wt, cfg, [cfg.tests_dir])
+        import subprocess
+        try:
+            res = outcomes(wt, cfg, [cfg.tests_dir], timeout=600)
+        except subprocess.TimeoutExpired:
+            feedback = ("The full test suite did not finish within 10 minutes with your change: it hangs. Look for an "
+                        "infinite loop, a recursion without a base case, or code that now waits for input (stdin, "
+                        "a prompt or a pager) on paths the existing tests use.")
+            t.log("implement", f"round {rnd}: test suite hung")
+            continue
         broken = sorted(k for k in baseline_pass if res.get(k) != "passed")
         if broken:
             fails = "\n".join(broken[:15])

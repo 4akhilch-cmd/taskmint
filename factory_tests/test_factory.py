@@ -245,3 +245,18 @@ def test_shipped_tasks_are_sealed_and_the_sandbox_has_no_expectations(task):
     from taskmint.seal import _has_const
     left = sum(isinstance(n, ast.Assert) and _has_const(n.test) for n in ast.walk(ast.parse(sandbox)))
     assert left == meta["asserts_open_with_literals"]  # every other expected value lives only in sealed.json
+
+
+def test_symbol_edits_replace_and_insert_whole_methods(tmp_path):
+    from taskmint.stages import _apply_edits
+    f = tmp_path / "src" / "m.py"
+    f.parent.mkdir()
+    f.write_text("class A:\n    @staticmethod\n    def f(\n        a: int,\n    ) -> int:\n        return a\n", encoding="utf-8")
+    errs = _apply_edits(tmp_path, [
+        {"file": "src/m.py", "symbol": "A.f", "replace": "@staticmethod\ndef f(a: int, b: int = 0) -> int:\n    return a + b\n"},
+        {"file": "src/m.py", "symbol": "A.f", "mode": "insert_after", "replace": "def g(self):\n    return 7\n"},
+        {"file": "src/m.py", "symbol": "A.nope", "replace": "x"}])
+    assert len(errs) == 1 and "available: f, g" in errs[0]
+    ns: dict = {}
+    exec(f.read_text(encoding="utf-8"), ns)
+    assert ns["A"].f(1, 2) == 3 and ns["A"]().g() == 7

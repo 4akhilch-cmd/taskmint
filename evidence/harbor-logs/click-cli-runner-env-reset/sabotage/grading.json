@@ -1,16 +1,13 @@
 {
  "reward": 0.0,
  "note": "",
- "canaries": {
-  "tests/test_feature_cli_runner_env_reset.py::test_r4_invoke_reset_true_env_param_overrides_runner_env": "failed",
-  "tests/test_feature_cli_runner_env_reset.py::test_r4_invoke_reset_true_applies_runner_and_explicit_env": "failed",
-  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ": "failed",
-  "tests/test_feature_cli_runner_env_reset.py::test_r2_invoke_default_false_inherits_host_env": "failed"
- },
+ "mode": "sealed",
+ "sealed_checks": 40,
+ "canaries": {},
  "test_process_exit_code": 0,
  "test_process_user": "grader",
- "fail_to_pass_total": 13,
- "fail_to_pass_passed": 13,
+ "fail_to_pass_total": 17,
+ "fail_to_pass_passed": 17,
  "fail_to_pass_failed": [],
  "pass_to_pass_total": 2434,
  "pass_to_pass_failed": [
@@ -49,10 +46,14 @@
    "total": 2
   },
   "R2": {
-   "passed": 1,
-   "total": 1
+   "passed": 2,
+   "total": 2
   },
   "R3": {
+   "passed": 2,
+   "total": 2
+  },
+  "R4": {
    "passed": 2,
    "total": 2
   },
@@ -61,8 +62,8 @@
    "total": 4
   },
   "R6": {
-   "passed": 4,
-   "total": 4
+   "passed": 5,
+   "total": 5
   }
  }
 }
