@@ -1,0 +1,118 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..b04f7e9 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -339,6 +339,30 @@ else:
+         case_sensitive: bool
+ 
+ 
++def _levenshtein(a: str, b: str) -> int:
++    """Edit distance with insertions, deletions and substitutions costing 1."""
++    if a == b:
++        return 0
++
++    previous = list(range(len(b) + 1))
++
++    for i, ca in enumerate(a, 1):
++        current = [i]
++
++        for j, cb in enumerate(b, 1):
++            current.append(
++                min(
++                    previous[j] + 1,
++                    current[j - 1] + 1,
++                    previous[j - 1] + (ca != cb),
++                )
++            )
++
++        previous = current
++
++    return previous[-1]
++
++
+ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+     """The choice type allows a value to be checked against a fixed set
+     of supported values.
+@@ -352,6 +376,13 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     :param case_sensitive: Set to false to make choices case
+         insensitive. Defaults to true.
++    :param suggest: If true, an invalid-choice message gets a
++        ``Did you mean ...?`` suffix when exactly one normalized choice is
++        the closest match (Levenshtein distance of at most 2). Defaults
++        to false.
++
++    .. versionchanged:: 8.6
++        Added the ``suggest`` parameter.
+ 
+     .. versionchanged:: 8.4.0
+         Now generic in the choice value type. Parameterize with the type of
+@@ -371,12 +402,17 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     choices: tuple[_ValueT_co, ...]
+     case_sensitive: bool
++    suggest: bool
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: cabc.Iterable[_ValueT_co],
++        case_sensitive: bool = True,
++        suggest: bool = False,
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
++        self.suggest = suggest
+ 
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+         return {
+@@ -482,13 +518,47 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+         .. versionadded:: 8.2
+         """
+-        choices_str = ", ".join(map(repr, self._normalized_mapping(ctx=ctx).values()))
+-        return ngettext(
++        normalized = list(self._normalized_mapping(ctx=ctx).values())
++        choices_str = ", ".join(map(repr, normalized))
++        message = ngettext(
+             "{value!r} is not {choice}.",
+             "{value!r} is not one of {choices}.",
+             len(self.choices),
+         ).format(value=value, choice=choices_str, choices=choices_str)
+ 
++        if self.suggest is True:
++            suggestion = self._suggest_choice(value, normalized, ctx)
++            if suggestion is not None:
++                message += " " + _("Did you mean {choice!r}?").format(
++                    choice=suggestion
++                )
++
++        return message
++
++    def _suggest_choice(
++        self, value: t.Any, normalized: list[str], ctx: Context | None
++    ) -> str | None:
++        """Return the single closest normalized choice within a Levenshtein
++        distance of 2, or ``None`` if there is no unique such choice.
++        """
++        normed_value = self.normalize_choice(choice=value, ctx=ctx)
++        best: list[str] = []
++        best_distance = 3
++
++        for candidate in dict.fromkeys(normalized):
++            distance = _levenshtein(normed_value, candidate)
++
++            if distance < best_distance:
++                best_distance = distance
++                best = [candidate]
++            elif distance == best_distance:
++                best.append(candidate)
++
++        if best_distance <= 2 and len(best) == 1:
++            return best[0]
++
++        return None
++
+     def __repr__(self) -> str:
+         return _("Choice({choices})").format(choices=list(self.choices))
+ 

@@ -1,0 +1,12 @@
+{
+ "patch_lines": 96,
+ "instruction_matches_current": true,
+ "graded_at_tasks_commit": "7df0e0b",
+ "reward": 0.9643,
+ "f2p_passed": 27,
+ "f2p_total": 28,
+ "regressions": 0,
+ "failed_feature_tests": [
+  "tests/test_feature_choice_normalization_hint.py::test_r5_distance_three_no_suggestion"
+ ]
+}

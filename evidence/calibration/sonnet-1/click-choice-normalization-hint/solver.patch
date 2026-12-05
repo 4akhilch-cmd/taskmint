@@ -1,0 +1,76 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..5f0536f 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -339,6 +339,19 @@ else:
+         case_sensitive: bool
+ 
+ 
++def _levenshtein(a: str, b: str) -> int:
++    """Levenshtein edit distance (insert, delete, substitute cost 1)."""
++    if a == b:
++        return 0
++    prev = list(range(len(b) + 1))
++    for i, ca in enumerate(a, 1):
++        cur = [i]
++        for j, cb in enumerate(b, 1):
++            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
++        prev = cur
++    return prev[-1]
++
++
+ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+     """The choice type allows a value to be checked against a fixed set
+     of supported values.
+@@ -371,12 +384,17 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     choices: tuple[_ValueT_co, ...]
+     case_sensitive: bool
++    suggest: bool
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: cabc.Iterable[_ValueT_co],
++        case_sensitive: bool = True,
++        suggest: bool = False,
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
++        self.suggest = suggest
+ 
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+         return {
+@@ -482,13 +500,30 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+         .. versionadded:: 8.2
+         """
+-        choices_str = ", ".join(map(repr, self._normalized_mapping(ctx=ctx).values()))
+-        return ngettext(
++        normalized = list(self._normalized_mapping(ctx=ctx).values())
++        choices_str = ", ".join(map(repr, normalized))
++        message = ngettext(
+             "{value!r} is not {choice}.",
+             "{value!r} is not one of {choices}.",
+             len(self.choices),
+         ).format(value=value, choice=choices_str, choices=choices_str)
+ 
++        if self.suggest is True:
++            normed_value = self.normalize_choice(choice=value, ctx=ctx)
++            distances: dict[str, int] = {}
++            for candidate in normalized:
++                if candidate not in distances:
++                    distances[candidate] = _levenshtein(normed_value, candidate)
++            if distances:
++                best = min(distances.values())
++                matches = [c for c, d in distances.items() if d == best]
++                if best <= 2 and len(matches) == 1:
++                    message += " " + _("Did you mean {choice!r}?").format(
++                        choice=matches[0]
++                    )
++
++        return message
++
+     def __repr__(self) -> str:
+         return _("Choice({choices})").format(choices=list(self.choices))
+ 

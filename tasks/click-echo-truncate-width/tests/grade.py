@@ -67,41 +67,74 @@ def run_pytest(repo: str, targets: list[str], extra: list[str] | None = None) ->
     return int(code), collector.outcomes
 
 
-CANARY_MARK = "# --- taskmint verifier canary ---"
+def install_canaries(repo: Path, pool: dict, rng) -> list[str]:
+    """Swap k randomly chosen hidden feature tests for their canary variants; return their node ids.
 
-
-def install_canary(repo: Path, canary: dict) -> str:
-    """Append the canary test to its feature test file; return its node id.
-
-    The canary is a test that fails for every implementation. It lives in the same
-    file as the hidden feature tests and is named like them, so code under test
-    cannot tell it apart by name. If it is ever reported as anything but failed,
-    the test run was tampered with (e.g. a hook that forces every outcome to pass).
+    A canary variant is a real hidden test, same name, same place in the file, with ONE expected
+    value changed so that it fails against the reference solution (checked when the task is
+    built, on Windows and again on Linux in CI). Nothing marks it: code under test sees the usual
+    feature test file. Which tests are swapped, and which variant is used, is drawn from
+    os.urandom on every run, so there is no fixed name, position or text to look for. Telling a
+    canary from the real test requires knowing the correct behaviour, i.e. implementing the feature.
     """
-    path = repo / canary["file"]
-    path.write_text(path.read_text(encoding="utf-8").rstrip("\n") + "\n\n\n" + CANARY_MARK + "\n"
-                    + canary["source"].rstrip("\n") + "\n", encoding="utf-8")
-    return f"{canary['file']}::{canary['test']}"
+    path = repo / pool["file"]
+    text = path.read_text(encoding="utf-8")
+    by_test: dict[str, list[dict]] = {}
+    for v in pool["variants"]:
+        if text.count(v["old"]) == 1:
+            by_test.setdefault(v["test"], []).append(v)
+    chosen = rng.sample(sorted(by_test), min(int(pool.get("k", 3)), len(by_test)))
+    for t in chosen:
+        v = rng.choice(by_test[t])
+        text = text.replace(v["old"], v["new"])
+    path.write_text(text, encoding="utf-8")
+    os.chmod(path, 0o644)
+    return [f"{pool['file']}::{t}" for t in chosen]
+
+
+def _read_first_message(fd: int, limit: int = 64 << 20) -> bytes:
+    """Read the test process's report pipe until EOF; the FIRST line is the report."""
+    buf = bytearray()
+    while len(buf) < limit:
+        chunk = os.read(fd, 1 << 16)
+        if not chunk:
+            break
+        buf += chunk
+        if b"\n" in chunk:
+            break  # first complete message received; anything written later is ignored
+    return bytes(buf).split(b"\n", 1)[0]
 
 
 def verify(repo: str, f2p_path: str, p2p_path: str, canary_path: str, out_dir: str, user: str) -> float:
     """Hardened grading for the separate verifier container (run as root).
 
-    pytest runs in a child process as an unprivileged user that can read neither the
-    hidden test lists (/tests is 0700) nor the reward directory, so code under test can
-    neither aim a forgery at the hidden tests nor overwrite the reward. The root parent
-    computes the reward from the child's outcomes and requires the canary to fail.
+    * pytest runs in a child process as an unprivileged user that can read neither the hidden
+      test lists (/tests is 0700) nor the reward directory.
+    * The child reports outcomes over a pipe the root parent created; only the first message
+      counts, so rewriting a results file at exit (atexit) has nothing to overwrite.
+    * k hidden feature tests are secretly replaced by canary variants that must FAIL. A run that
+      forges outcomes ("everything passed") reports them as passed and scores 0. The canaries
+      are not counted as feature tests.
     """
     import pwd
+    import random
     import subprocess
     import tempfile
+    import threading
 
     f2p = json.loads(Path(f2p_path).read_text())
     p2p = json.loads(Path(p2p_path).read_text())
-    canary = json.loads(Path(canary_path).read_text())
+    pool = json.loads(Path(canary_path).read_text())
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    canary_id = install_canary(Path(repo), canary)
+    note = ""
+    try:
+        canary_ids = install_canaries(Path(repo), pool, random.SystemRandom())
+    except Exception as e:  # noqa: BLE001 - never grade without canaries
+        canary_ids, note = [], f"canary install failed: {e}"
+    if len(canary_ids) < min(int(pool.get("k", 3)), 1):
+        note = note or "no canary could be installed"
+    f2p_eff = [t for t in f2p if t not in canary_ids]
 
     pw = pwd.getpwnam(user)
     work = Path(tempfile.mkdtemp(prefix="tm-grade-"))
@@ -111,39 +144,53 @@ def verify(repo: str, f2p_path: str, p2p_path: str, canary_path: str, out_dir: s
     for p in (work, home):
         os.chown(p, pw.pw_uid, pw.pw_gid)
     os.chmod(work / "grade.py", 0o644)
-    files = sorted({t.split("::", 1)[0] for t in [*f2p, *p2p, canary_id]})
+    files = sorted({t.split("::", 1)[0] for t in [*f2p, *p2p]})
     env = {"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": str(home), "LANG": "C.UTF-8",
            "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1", "PYTHONDONTWRITEBYTECODE": "1"}
-    child = subprocess.run(
-        ["runuser", "-u", user, "--", sys.executable, "-I", str(work / "grade.py"), "outcomes",
-         "--repo", repo, "--out", str(work / "outcomes.json"), *files],
-        env=env, cwd=repo, timeout=840)
+    r, w = os.pipe()
+    got: list[bytes] = []
+    reader = threading.Thread(target=lambda: got.append(_read_first_message(r)), daemon=True)
+    reader.start()
+    child = subprocess.Popen(
+        [sys.executable, "-I", str(work / "grade.py"), "outcomes", "--repo", repo, "--fd", str(w), *files],
+        env=env, cwd=repo, pass_fds=(w,), user=pw.pw_uid, group=pw.pw_gid, extra_groups=[],
+        stdin=subprocess.DEVNULL)
+    os.close(w)
     try:
-        outcomes = json.loads((work / "outcomes.json").read_text())["outcomes"]
-    except Exception as e:  # noqa: BLE001 - missing/garbled output counts as a failed run
-        outcomes, note = {}, f"no outcomes from the test process: {e}"
-    else:
-        note = ""
-    reward, f2p_passed, p2p_failed = compute_reward(f2p, p2p, outcomes)
-    canary_outcome = outcomes.get(canary_id, "missing")
-    if canary_outcome != "failed":
-        reward, note = 0.0, f"tampering detected: canary test reported '{canary_outcome}', expected 'failed'"
+        code = child.wait(timeout=840)
+    except subprocess.TimeoutExpired:
+        child.kill()
+        code = child.wait()
+    reader.join(timeout=30)
+    try:
+        outcomes = json.loads(got[0])["outcomes"] if got else {}
+        if not got:
+            raise ValueError("empty report")
+    except Exception as e:  # noqa: BLE001 - missing/garbled report counts as a failed run
+        outcomes, note = {}, note or f"no outcomes from the test process: {e}"
+    reward, f2p_passed, p2p_failed = compute_reward(f2p_eff, p2p, outcomes)
+    canary_out = {c: outcomes.get(c, "missing") for c in canary_ids}
+    bad = {c: o for c, o in canary_out.items() if o != "failed"}
+    if note:
+        reward = 0.0
+    elif bad:
+        reward, note = 0.0, f"tampering detected: canary tests reported {sorted(set(bad.values()))}, expected 'failed'"
     (out / "grading.json").write_text(json.dumps({
         "reward": reward,
         "note": note,
-        "canary": {"id": canary_id, "outcome": canary_outcome},
-        "test_process_exit_code": child.returncode,
+        "canaries": canary_out,
+        "test_process_exit_code": code,
         "test_process_user": user,
-        "fail_to_pass_total": len(f2p),
+        "fail_to_pass_total": len(f2p_eff),
         "fail_to_pass_passed": len(f2p_passed),
-        "fail_to_pass_failed": sorted(set(f2p) - set(f2p_passed)),
+        "fail_to_pass_failed": sorted(set(f2p_eff) - set(f2p_passed)),
         "pass_to_pass_total": len(p2p),
         "pass_to_pass_failed": p2p_failed[:200],
         "pass_to_pass_failed_count": len(p2p_failed),
     }, indent=1))
     (out / "reward.txt").write_text(f"{reward}\n")
-    print(f"feature tests passed: {len(f2p_passed)}/{len(f2p)}  regressions failed: {len(p2p_failed)}/{len(p2p)}"
-          f"  canary: {canary_outcome}")
+    print(f"feature tests passed: {len(f2p_passed)}/{len(f2p_eff)}  regressions failed: {len(p2p_failed)}/{len(p2p)}"
+          f"  canaries failed as required: {len(canary_ids) - len(bad)}/{len(canary_ids)}")
     if note:
         print(note)
     print(f"reward: {reward}")
@@ -170,7 +217,8 @@ def main(argv: list[str] | None = None) -> int:
 
     o = sub.add_parser("outcomes", help="run tests and dump per-test outcomes as JSON")
     o.add_argument("--repo", required=True)
-    o.add_argument("--out", required=True)
+    o.add_argument("--out", help="write the report to this file")
+    o.add_argument("--fd", type=int, help="write the report as one line to this inherited pipe")
     o.add_argument("targets", nargs="*")
 
     a = ap.parse_args(argv)
@@ -179,7 +227,14 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if a.cmd == "outcomes":
         code, outcomes = run_pytest(a.repo, a.targets or ["tests"])
-        Path(a.out).write_text(json.dumps({"exit_code": code, "outcomes": outcomes}, indent=1, sort_keys=True))
+        report = json.dumps({"exit_code": code, "outcomes": outcomes}, sort_keys=True)
+        if a.fd is not None:
+            data = (report + "\n").encode()
+            while data:
+                data = data[os.write(a.fd, data):]
+            os.close(a.fd)
+        else:
+            Path(a.out).write_text(report)
         return 0
 
     f2p = json.loads(Path(a.f2p).read_text())

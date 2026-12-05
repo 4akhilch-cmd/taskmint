@@ -129,7 +129,11 @@ def test_env(repo: Path, cfg: RepoConfig) -> dict:
 
 def outcomes(repo: Path, cfg: RepoConfig, targets: list[str], timeout: int = 1200) -> dict[str, str]:
     """Run pytest on `targets` in `repo` (host python, src on PYTHONPATH); return nodeid -> outcome."""
-    out = repo.parent / f".outcomes-{os.getpid()}.json"
+    import tempfile
+    fd, name = tempfile.mkstemp(prefix=".outcomes-", suffix=".json", dir=repo.parent)
+    os.close(fd)
+    out = Path(name)
+    out.unlink()  # the test process creates it; absence means the run produced nothing
     sh([sys.executable, str(GRADER_PATH), "outcomes", "--repo", str(repo), "--out", str(out), *targets],
        cwd=repo, env=test_env(repo, cfg), timeout=timeout, check=False)
     if not out.exists():

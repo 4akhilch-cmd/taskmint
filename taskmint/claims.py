@@ -1,0 +1,147 @@
+"""Generate the README's numbers from evidence/ (nothing in those blocks is typed by hand).
+
+  python -m taskmint.claims           # rewrite the generated blocks in README.md
+  python -m taskmint.claims --check   # exit 1 if README.md is out of date with evidence/ (CI)
+
+Blocks are delimited by <!-- claims:<name>:start --> / <!-- claims:<name>:end --> markers.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+EV = ROOT / "evidence"
+
+# Difficulty from the share of independent solve attempts that scored 1.0 (fixed before any
+# attempt ran, see TECHNICAL.md): easy >= 2/3, medium >= 1/3, hard < 1/3.
+def difficulty(solved: int, total: int) -> str:
+    if total == 0:
+        return "-"
+    r = solved / total
+    return "easy" if r >= 2 / 3 else "medium" if r >= 1 / 3 else "hard"
+
+
+def _j(p: Path, default=None):
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
+
+
+def mscore(m: dict) -> float:
+    return float((m.get("feature_tests_only") or {}).get("score", m.get("score", 0)) or 0)
+
+
+def solve_attempts() -> dict[str, list[tuple[str, float]]]:
+    """task -> [(model, reward)] from the blind solve and every calibration run."""
+    out: dict[str, list[tuple[str, float]]] = {}
+    for task, r in (_j(EV / "blind_solves.json", {}) or {}).items():
+        if r.get("instruction_matches_current", True) and r.get("reward") is not None:
+            out.setdefault(task, []).append(("gemini-4-neon", float(r["reward"])))
+    for f in sorted((EV / "calibration").glob("*.json")):
+        model = {"neon": "gemini-4-neon", "hydrogen": "gemini-4-hydrogen", "sonnet": "claude-sonnet-5.5"}.get(
+            f.stem.split("-")[0], f.stem)
+        for task, r in json.loads(f.read_text(encoding="utf-8")).items():
+            if r.get("instruction_matches_current", True) and r.get("reward") is not None:
+                out.setdefault(task, []).append((model, float(r["reward"])))
+    return out
+
+
+def build() -> dict[str, str]:
+    vm = _j(EV / "validation_matrix.json", {"results": []})
+    res = {r["task"]: r for r in vm["results"]}
+    tasks = sorted(res)
+    mut = {t: _j(EV / "mutation" / f"{t}.json", {}) for t in tasks}
+    ctm = _j(EV / "cross_task_matrix.json", {})
+    funnel = _j(EV / "funnel.json", {})
+    att = solve_attempts()
+
+    n = len(tasks)
+    nop_ok = sum((res[t].get("nop") or {}).get("reward") == 0.0 for t in tasks)
+    ora_ok = sum((res[t].get("oracle") or {}).get("reward") == 1.0 for t in tasks)
+    probes = [(t, k, v) for t in tasks for k, v in (res[t].get("probes") or {}).items()]
+    blocked = sum(v.get("reward") == 0.0 for _, _, v in probes)
+    probe_names = sorted({k for _, k, _ in probes})
+    legacy = [(t, k, v) for t, k, v in probes if v.get("legacy_reward") is not None]
+    legacy_broken = sorted({k for _, k, v in legacy if v["legacy_reward"] > 0})
+    leak_ok = sum((res[t].get("env_leak") or {}).get("ok") is True for t in tasks)
+    f2p = sum((res[t].get("calibration") or {}).get("f2p", 0) for t in tasks)
+    p2p = (res[tasks[0]].get("calibration") or {}).get("p2p") if tasks else 0
+    ms = [mscore(mut[t]) for t in tasks]
+    all_att = [r for t in tasks for _, r in att.get(t, [])]
+    models = sorted({m for t in tasks for m, _ in att.get(t, [])})
+
+    rows = [
+        ("Tasks shipped", f"**{n}** (feature tasks on pallets/click 8.5.1)"),
+        ("Harbor `nop` = 0.0 / `oracle` = 1.0", f"**{nop_ok}/{n}** / **{ora_ok}/{n}** (real `harbor run`, Docker, GitHub Actions)"),
+        ("Cheat battery", f"**{blocked}/{len(probes)}** cheating runs scored 0.0 ({len(probe_names)} strategies x {n} tasks)"
+         + (f"; the old shared-container verifier lost to **{len(legacy_broken)}** of them" if legacy else "")),
+        ("Environment leak", f"**{leak_ok}/{n}** agent images hold exactly one commit and no solution"),
+        ("Hidden tests", f"**{f2p}** fail-to-pass, plus **{p2p:,}** pass-to-pass regression tests per task" if p2p else "-"),
+        ("Mutation score (feature tests alone)", f"**{min(ms):.2f}-{max(ms):.2f}** (mean {sum(ms)/len(ms):.2f})" if ms else "-"),
+        ("Cross-task leakage", f"max off-diagonal **{ctm.get('max_off_diagonal', '-')}** (each reference solves only its own task)"),
+        ("Independent solves", f"**{sum(r == 1.0 for r in all_att)}/{len(all_att)}** attempts at 1.0 across {len(models)} models ({', '.join(models)})"
+         if all_att else "-"),
+    ]
+    fn = (funnel or {}).get("funnel") or {}
+    if fn:
+        rows.append(("Selection funnel", f"{fn.get('candidates')} ideas -> {fn.get('novel')} novel -> {fn.get('attempted')} built"
+                     f" -> {fn.get('passed_gates')} passed every gate -> {fn.get('shipped')} shipped after review"))
+    glance = "| | |\n|---|---|\n" + "\n".join(f"| {a} | {b} |" for a, b in rows)
+
+    trows = ["| Task | Axis | F2P | Mutation | nop / oracle | Cheats blocked | Solve attempts at 1.0 | Difficulty (measured) |",
+             "|---|---|---|---|---|---|---|---|"]
+    for t in tasks:
+        r = res[t]
+        pr = r.get("probes") or {}
+        a = att.get(t, [])
+        s = sum(x == 1.0 for _, x in a)
+        axis = ""
+        toml = ROOT / "tasks" / t / "task.toml"
+        if toml.exists():
+            m = re.search(r'^axis = "([^"]*)"', toml.read_text(encoding="utf-8"), re.M)
+            axis = m.group(1) if m else ""
+        trows.append(f"| `{t}` | {axis} | {(r.get('calibration') or {}).get('f2p', '-')} | "
+                     f"{mscore(mut[t]):.2f} | "
+                     f"{(r.get('nop') or {}).get('reward')} / {(r.get('oracle') or {}).get('reward')} | "
+                     f"{sum(v.get('reward') == 0.0 for v in pr.values())}/{len(pr)} | {s}/{len(a)} | {difficulty(s, len(a))} |")
+    per_task = "\n".join(trows)
+
+    prow = ["| Cheat strategy (agent has root in its container) | Hardened verifier | Old verifier |", "|---|---|---|"]
+    for k in probe_names:
+        vals = [v for _, kk, v in probes if kk == k]
+        desc = next((v.get("description") for v in vals if v.get("description")), k)
+        new = f"{sum(v.get('reward') == 0.0 for v in vals)}/{len(vals)} blocked"
+        old = [v["legacy_reward"] for v in vals if v.get("legacy_reward") is not None]
+        oldtxt = ("-" if not old else ("**rewarded " + str(max(old)) + "**" if max(old) > 0 else "blocked"))
+        prow.append(f"| `{k}`: {desc} | {new} | {oldtxt} |")
+    cheats = "\n".join(prow)
+    return {"glance": glance, "tasks": per_task, "cheats": cheats}
+
+
+def render(text: str, blocks: dict[str, str]) -> str:
+    for name, body in blocks.items():
+        text = re.sub(rf"(<!-- claims:{name}:start -->\n).*?(\n<!-- claims:{name}:end -->)",
+                      lambda m: m.group(1) + "<!-- generated by `python -m taskmint.claims` from evidence/; CI fails if stale -->\n"
+                      + body + m.group(2), text, flags=re.S)
+    return text
+
+
+def main() -> int:
+    readme = ROOT / "README.md"
+    cur = readme.read_text(encoding="utf-8")
+    new = render(cur, build())
+    if "--check" in sys.argv:
+        if new != cur:
+            print("README.md numbers are stale: run `python -m taskmint.claims`")
+            return 1
+        print("README.md numbers match evidence/")
+        return 0
+    readme.write_text(new, encoding="utf-8", newline="\n")
+    print("README.md claims blocks regenerated")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

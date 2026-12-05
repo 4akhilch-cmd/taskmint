@@ -1,0 +1,96 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..e656a23 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1078,6 +1078,14 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+     :param path_type: Convert the incoming path value to this type. If
+         ``None``, keep Python's default, which is ``str``. Useful to
+         convert to :class:`pathlib.Path`.
++    :param extensions: A sequence of allowed file suffixes, with or
++        without the leading dot. Matching is case-insensitive and uses
++        :func:`os.path.splitext`. The allowed extensions are shown in
++        the help metavar. ``None`` disables the check. ``-`` is exempt
++        when ``allow_dash`` is set.
++
++    .. versionchanged:: 8.6.0
++        Added the ``extensions`` parameter.
+ 
+     .. versionchanged:: 8.5.1
+         Reveal the actual type of the value as converted from raw input.
+@@ -1115,6 +1123,7 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+         allow_dash: bool = False,
+         path_type: type[_PathT_co] | None = None,
+         executable: bool = False,
++        extensions: cabc.Sequence[str] | None = None,
+     ) -> None:
+         self.exists = exists
+         self.file_okay = file_okay
+@@ -1125,6 +1134,13 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+         self.resolve_path = resolve_path
+         self.allow_dash = allow_dash
+         self.type: type[_PathT_co] | None = path_type
++        self.extensions: tuple[str, ...] | None = (
++            None
++            if extensions is None
++            else tuple(
++                e if e.startswith(".") else f".{e}" for e in extensions
++            )
++        )
+ 
+         if self.file_okay and not self.dir_okay:
+             self.name = _("file")
+@@ -1144,6 +1160,36 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+             **super().to_info_dict(),
+         }
+ 
++    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
++        if self.extensions is None:
++            return super().get_metavar(param, ctx)
++
++        return f"{self.name.upper()}[{'|'.join(self.extensions)}]"
++
++    def _check_extension(
++        self,
++        value: str | os.PathLike[str],
++        param: Parameter | None,
++        ctx: Context | None,
++    ) -> None:
++        if self.extensions is None:
++            return
++
++        suffix = os.path.splitext(os.fsdecode(value))[1].casefold()
++
++        if suffix and suffix in {e.casefold() for e in self.extensions}:
++            return
++
++        self.fail(
++            _("{name} {filename!r} does not have an allowed extension ({extensions}).").format(
++                name=self.name.title(),
++                filename=format_filename(value),
++                extensions=", ".join(self.extensions),
++            ),
++            param,
++            ctx,
++        )
++
+     def coerce_path_result(self, value: str | os.PathLike[str]) -> _PathT_co:
+         path_type: type[t.Any] | None = self.type
+         rv: t.Any = value
+@@ -1177,6 +1223,7 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+                 st = os.stat(rv)
+             except OSError:
+                 if not self.exists:
++                    self._check_extension(value, param, ctx)
+                     return self.coerce_path_result(rv)
+                 self.fail(
+                     _("{name} {filename!r} does not exist.").format(
+@@ -1203,6 +1250,9 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+                     ctx,
+                 )
+ 
++            if not stat.S_ISDIR(st.st_mode):
++                self._check_extension(value, param, ctx)
++
+             if self.readable and not os.access(rv, os.R_OK):
+                 self.fail(
+                     _("{name} {filename!r} is not readable.").format(

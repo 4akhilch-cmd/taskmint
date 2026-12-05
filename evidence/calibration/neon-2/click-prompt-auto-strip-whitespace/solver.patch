@@ -1,0 +1,51 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..b91cba8 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -147,6 +147,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    auto_strip: bool | None = None,
+ ) -> str: ...
+ 
+ 
+@@ -162,6 +163,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    auto_strip: bool | None = None,
+ ) -> V: ...
+ 
+ 
+@@ -176,6 +178,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    auto_strip: bool | None = None,
+ ) -> V:
+     """Prompts a user for input.  This is a convenience function that can
+     be used to prompt a user for input later.
+@@ -257,9 +260,13 @@ def prompt(
+ 
+         confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)
+ 
++    should_strip = not hide_input if auto_strip is None else auto_strip
++
+     while True:
+         while True:
+             value = prompt_func(prompt)
++            if should_strip:
++                value = value.strip()
+             if value:
+                 break
+             elif default is not None:
+@@ -278,6 +285,8 @@ def prompt(
+             return result
+         while True:
+             value2 = prompt_func(confirmation_prompt)
++            if should_strip:
++                value2 = value2.strip()
+             is_empty = not value and not value2
+             if value2 or is_empty:
+                 break

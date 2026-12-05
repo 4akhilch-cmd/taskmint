@@ -23,8 +23,8 @@ rm -rf src/click && mkdir -p src/click
 (cd "$SUB" && find . -type f \( -name '*.py' -o -name 'py.typed' \) -not -path '*/__pycache__/*' -print0) \
   | while IFS= read -r -d '' f; do install -D -m 644 "$SUB/$f" "src/click/$f"; done
 
-# Hidden feature tests (the canary is appended to them by grade.py).
-cp /tests/feature/*.py tests/
+# Hidden feature tests (grade.py secretly swaps k of them for canary variants that must fail).
+install -m 644 /tests/feature/*.py tests/
 
 python -I /tests/grade.py verify --repo /app --user grader \
   --f2p /tests/fail_to_pass.json --p2p /tests/pass_to_pass.json --canary /tests/canary.json \

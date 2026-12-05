@@ -2,9 +2,10 @@
 
   python -m taskmint.harden tasks/*
 
-Rewrites, per task: tests/test.sh, tests/grade.py, tests/canary.json, the Dockerfile's
-grader account, and the [verifier] section of task.toml (separate verifier container +
-collect hook). Instruction, tests, patch and metadata are left untouched.
+Rewrites, per task: tests/test.sh, tests/grade.py, tests/canary.json (rebuilt and validated
+against the reference solution), the Dockerfile (grader account, `less` for click's pager
+tests), and the [verifier] section of task.toml (separate verifier container + collect hook).
+Instruction, tests, patch and metadata are left untouched.
 """
 
 from __future__ import annotations
@@ -13,7 +14,8 @@ import re
 import sys
 from pathlib import Path
 
-from .package import DOCKERFILE, TEST_SH, make_canary
+from .canary import build as build_canaries
+from .package import DOCKERFILE, TEST_SH
 from .repo import GRADER_PATH
 
 VERIFIER_BLOCK = '''[verifier]
@@ -28,29 +30,31 @@ timeout_sec = 120.0
 
 USERADD = ("\n# Unprivileged account the verifier runs the test suite as.\n"
            "RUN useradd --system --no-create-home --shell /usr/sbin/nologin grader\n")
+APT_OLD = "git ca-certificates \\\n"
+APT_NEW = "git ca-certificates less \\\n"
 
 
 def harden(task: Path) -> None:
-    import json
-
     def w(rel: str, text: str) -> None:
         (task / rel).write_text(text, encoding="utf-8", newline="\n")
 
     w("tests/test.sh", TEST_SH)
     w("tests/grade.py", GRADER_PATH.read_text(encoding="utf-8"))
-    feature = sorted((task / "tests" / "feature").glob("test_*.py"))
-    assert len(feature) == 1, feature
-    w("tests/canary.json", json.dumps(make_canary(task.name, feature[0].name), indent=1) + "\n")
+    build_canaries(task)
 
     df = (task / "environment" / "Dockerfile").read_text(encoding="utf-8")
     if "useradd" not in df:
-        w("environment/Dockerfile", df.rstrip("\n") + "\n" + USERADD)
+        df = df.rstrip("\n") + "\n" + USERADD
+    # click's own pager tests need `less`; without it 24 base tests fail.
+    df = df.replace(APT_OLD, APT_NEW)
+    assert "ca-certificates less" in df, "Dockerfile apt line not recognised"
+    w("environment/Dockerfile", df)
 
     toml = (task / "task.toml").read_text(encoding="utf-8")
     toml = re.sub(r"\[verifier\]\n.*?(?=\n\[agent\])", VERIFIER_BLOCK, toml, flags=re.S)
     w("task.toml", toml)
     assert 'environment_mode = "separate"' in toml and "[[verifier.collect]]" in toml
-    assert "useradd" in DOCKERFILE  # generator and shipped tasks stay in step
+    assert "useradd" in DOCKERFILE and APT_NEW in DOCKERFILE  # generator and shipped tasks stay in step
     print("hardened", task.name)
 
 

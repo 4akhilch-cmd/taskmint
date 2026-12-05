@@ -1,0 +1,52 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..49cae00 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -147,6 +147,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    auto_strip: bool | None = None,
+ ) -> str: ...
+ 
+ 
+@@ -162,6 +163,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    auto_strip: bool | None = None,
+ ) -> V: ...
+ 
+ 
+@@ -176,6 +178,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    auto_strip: bool | None = None,
+ ) -> V:
+     """Prompts a user for input.  This is a convenience function that can
+     be used to prompt a user for input later.
+@@ -232,10 +235,12 @@ def prompt(
+ 
+     """
+ 
++    effective_auto_strip = (not hide_input) if auto_strip is None else auto_strip
++
+     def prompt_func(text: str) -> str:
+         f = hidden_prompt_func if hide_input else visible_prompt_func
+         try:
+-            return _readline_prompt(f, text, err)
++            rv = _readline_prompt(f, text, err)
+         except (KeyboardInterrupt, EOFError):
+             # getpass doesn't print a newline if the user aborts input with ^C.
+             # Allegedly this behavior is inherited from getpass(3).
+@@ -243,6 +248,9 @@ def prompt(
+             if hide_input:
+                 echo(None, err=err)
+             raise Abort() from None
++        if effective_auto_strip and isinstance(rv, str):
++            rv = rv.strip()
++        return rv
+ 
+     if value_proc is None:
+         value_proc = convert_type(type, default)

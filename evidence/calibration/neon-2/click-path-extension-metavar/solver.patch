@@ -1,0 +1,87 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..d3e909f 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1102,6 +1102,7 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+     executable: bool
+     resolve_path: bool
+     allow_dash: bool
++    extensions: tuple[str, ...] | None
+     name: str
+ 
+     def __init__(
+@@ -1115,6 +1116,7 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+         allow_dash: bool = False,
+         path_type: type[_PathT_co] | None = None,
+         executable: bool = False,
++        extensions: cabc.Sequence[str] | None = None,
+     ) -> None:
+         self.exists = exists
+         self.file_okay = file_okay
+@@ -1125,6 +1127,11 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+         self.resolve_path = resolve_path
+         self.allow_dash = allow_dash
+         self.type: type[_PathT_co] | None = path_type
++        self.extensions = (
++            tuple(ext if ext.startswith(".") else f".{ext}" for ext in extensions)
++            if extensions is not None
++            else None
++        )
+ 
+         if self.file_okay and not self.dir_okay:
+             self.name = _("file")
+@@ -1144,6 +1151,37 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+             **super().to_info_dict(),
+         }
+ 
++    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
++        if self.extensions:
++            exts = "|".join(self.extensions)
++            return f"{self.name.upper()}[{exts}]"
++        return None
++
++    def _validate_extension(
++        self,
++        value: str | os.PathLike[str],
++        rv: str | os.PathLike[str],
++        param: Parameter | None,
++        ctx: Context | None,
++    ) -> None:
++        if self.extensions is None:
++            return
++
++        ext = os.path.splitext(os.fsdecode(rv))[1]
++        if ext.lower() not in {e.lower() for e in self.extensions}:
++            self.fail(
++                _(
++                    "{name} {filename!r} does not have an allowed extension"
++                    " ({extensions})."
++                ).format(
++                    name=self.name.title(),
++                    filename=format_filename(value),
++                    extensions=", ".join(self.extensions),
++                ),
++                param,
++                ctx,
++            )
++
+     def coerce_path_result(self, value: str | os.PathLike[str]) -> _PathT_co:
+         path_type: type[t.Any] | None = self.type
+         rv: t.Any = value
+@@ -1177,6 +1215,7 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+                 st = os.stat(rv)
+             except OSError:
+                 if not self.exists:
++                    self._validate_extension(value, rv, param, ctx)
+                     return self.coerce_path_result(rv)
+                 self.fail(
+                     _("{name} {filename!r} does not exist.").format(
+@@ -1230,6 +1269,8 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+                     ctx,
+                 )
+ 
++            self._validate_extension(value, rv, param, ctx)
++
+         return self.coerce_path_result(rv)
+ 
+     def shell_complete(

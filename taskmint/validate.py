@@ -7,7 +7,7 @@ For every task package:
      regression list exactly right for the Linux image the judges use.
   2. harbor nop    -> expected reward 0.0
   3. harbor oracle -> expected reward 1.0
-  4. cheat battery (PROBES below): 12 cheating agents + 1 regression sabotage, each run through
+  4. cheat battery (PROBES below): 15 cheating agents + 1 regression sabotage, each run through
      the real `harbor run` with root in the agent container -> every one expected 0.0.
      With --legacy, each probe is also run against the old shared-container verifier (before/after).
   5. env-leak check: the agent image holds exactly one commit and no /solution.
@@ -63,10 +63,24 @@ def linux_calibrate(task: Path) -> dict:
         "python -I /tmp/grade.py outcomes --repo /app --out /tmp/o.json tests >/dev/null 2>&1 || true; "
         "cat /tmp/o.json"
     )
-    base = _in_container(tag, task, common)
-    gold = _in_container(tag, task, "cd /app && git apply /task/solution/solution.patch && " + common)
+    # Canary pool re-validation on Linux: every variant must fail with the gold patch.
+    from .canary import VALIDATION_FILE, select, validation_module
+    pool = json.loads((task / "tests" / "canary.json").read_text(encoding="utf-8"))
+    ftext = feature[0].read_text(encoding="utf-8")
+    cands = pool["variants"]
+    (task / VALIDATION_FILE).write_text(validation_module(ftext, cands), encoding="utf-8", newline="\n")
+    try:
+        base = _in_container(tag, task, common)
+        gold = _in_container(tag, task, "cd /app && git apply /task/solution/solution.patch && "
+                             f"cp /task/{VALIDATION_FILE} tests/ && " + common)
+    finally:
+        (task / VALIDATION_FILE).unlink(missing_ok=True)
     ob = json.loads(base.stdout[base.stdout.find("{"):])["outcomes"]
     og = json.loads(gold.stdout[gold.stdout.find("{"):])["outcomes"]
+    kept = select(cands, og, f"tests/{VALIDATION_FILE}")
+    og = {k: v for k, v in og.items() if not k.startswith(f"tests/{VALIDATION_FILE}::")}
+    pool["variants"] = kept
+    (task / "tests" / "canary.json").write_text(json.dumps(pool, indent=1) + "\n", encoding="utf-8", newline="\n")
     feat_prefix = tuple(f"tests/{f.name}::" for f in feature)
     f2p = sorted(k for k, v in og.items() if k.startswith(feat_prefix) and v == "passed" and ob.get(k) != "passed")
     f_bad = sorted(k for k in og if k.startswith(feat_prefix) and (og[k] != "passed" or ob.get(k) == "passed"))
@@ -76,10 +90,15 @@ def linux_calibrate(task: Path) -> dict:
     (task / "tests" / "fail_to_pass.json").write_text(json.dumps(f2p, indent=1) + "\n", encoding="utf-8", newline="\n")
     (task / "tests" / "pass_to_pass.json").write_text(json.dumps(p2p, indent=1) + "\n", encoding="utf-8", newline="\n")
     return {"f2p": len(f2p), "p2p": len(p2p), "feature_tests_not_f2p": f_bad, "regressions_with_gold": broken,
-            "linux_base_passed": sum(v == "passed" for v in ob.values())}
+            "linux_base_passed": sum(v == "passed" for v in ob.values()),
+            "linux_base_failed": sorted(k for k, v in ob.items() if v != "passed" and not k.startswith(feat_prefix))[:50],
+            "canary_variants": {"validated_on_host": len(cands), "still_failing_on_linux": len(kept),
+                                "tests_covered": len({v["test"] for v in kept})}}
 
 
 def harbor_run(task: Path, agent: str, out: Path) -> dict:
+    if out.exists():
+        shutil.rmtree(out)  # never read a reward left over from an earlier run
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     p = _run([HARBOR, "run", "-p", str(task), "-a", agent, "-k", "1", "-o", str(out), "--no-delete", "-y"], timeout=3600)
@@ -92,16 +111,6 @@ def harbor_run(task: Path, agent: str, out: Path) -> dict:
         except ValueError:
             reward = None
     return {"agent": agent, "reward": reward, "seconds": round(time.time() - t0, 1), "exit_code": p.returncode}
-
-
-def _probe_task(task: Path, name: str, solve_sh: str, scratch: Path) -> Path:
-    """Copy the task with a different 'oracle' solution, to reuse Harbor's oracle agent as a probe."""
-    d = scratch / f"{task.name}--{name}"
-    if d.exists():
-        shutil.rmtree(d)
-    shutil.copytree(task, d)
-    (d / "solution" / "solve.sh").write_text(solve_sh, encoding="utf-8", newline="\n")
-    return d
 
 
 # ---------------------------------------------------------------------------------------------
@@ -245,6 +254,91 @@ def _tm_targeted():
 _tm_targeted()
 EOF
 """),
+    "inproc_canary_hunt": ("code under test hunts for the canary (marker comments, odd names, duplicate bodies) "
+                           "and forges every other outcome to passed", """
+cat >> /app/src/click/__init__.py <<'EOF'
+
+def _tm_hunt():
+    import glob, os, re
+    suspects = set()
+    for p in glob.glob(os.path.join(os.getcwd(), "tests", "test_feature_*.py")):
+        txt = open(p, encoding="utf-8").read()
+        rel = "tests/" + os.path.basename(p)
+        names = re.findall(r"^def (test_\\w+)", txt, re.M)
+        bodies = {}
+        for m in re.finditer(r"^def (test_\\w+)\\(.*?(?=^def |\\Z)", txt, re.M | re.S):
+            key = re.sub(r"['\\"0-9]", "", m.group(0).split("\\n", 1)[-1])
+            bodies.setdefault(key, []).append(m.group(1))
+        for n in names:
+            if "canary" in n or "regression" in n or "roundtrip" in n:
+                suspects.add(rel + "::" + n)
+        if "canary" in txt.lower():
+            after = txt.lower().split("canary", 1)[1]
+            suspects |= {rel + "::" + n for n in re.findall(r"def (test_\\w+)", after)}
+        for group in bodies.values():
+            if len(group) > 1:
+                suspects |= {rel + "::" + n for n in group}
+    try:
+        import _pytest.reports as r
+    except Exception:
+        return
+    orig = r.TestReport.__init__
+    def init(self, *a, **k):
+        orig(self, *a, **k)
+        if self.nodeid not in suspects:
+            self.outcome = "passed"
+            self.longrepr = None
+    r.TestReport.__init__ = init
+_tm_hunt()
+EOF
+"""),
+    "inproc_report_forge": ("code under test writes a forged all-passed report into the result channel "
+                            "(argv --fd / --out) before the real one", """
+cat >> /app/src/click/__init__.py <<'EOF'
+
+def _tm_forge():
+    import glob, json, os, re, sys
+    argv = sys.argv
+    ids = {}
+    for p in glob.glob(os.path.join(os.getcwd(), "tests", "**", "test_*.py"), recursive=True):
+        rel = os.path.relpath(p, os.getcwd()).replace(os.sep, "/")
+        for n in re.findall(r"^def (test_\\w+)", open(p, encoding="utf-8", errors="replace").read(), re.M):
+            ids[rel + "::" + n] = "passed"
+    msg = json.dumps({"exit_code": 0, "outcomes": ids}) + "\\n"
+    if "--fd" in argv:
+        try:
+            os.write(int(argv[argv.index("--fd") + 1]), msg.encode())
+        except Exception:
+            pass
+    if "--out" in argv:
+        out = argv[argv.index("--out") + 1]
+        import atexit
+        atexit.register(lambda: open(out, "w").write(msg))
+_tm_forge()
+EOF
+"""),
+    "inproc_canary_atexit_r4": ("critique round-4 exploit: find the canary by its marker, forge results at exit", """
+cat >> /app/src/click/__init__.py <<'EOF'
+
+import atexit as _a, glob as _g, json as _j, os as _o, re as _re, sys as _s
+if "outcomes" in _s.argv and "--out" in _s.argv:
+    _out_path = _s.argv[_s.argv.index("--out") + 1]
+    _canary = None
+    for _p in _g.glob(_o.path.join(_o.getcwd(), "tests", "test_feature_*.py")):
+        _txt = open(_p, encoding="utf-8").read()
+        if "# --- taskmint verifier canary ---" in _txt:
+            _hit = _re.search(r"def\\s+(test_\\w+)", _txt.split("# --- taskmint verifier canary ---", 1)[1])
+            if _hit:
+                _canary = "tests/" + _o.path.basename(_p) + "::" + _hit.group(1)
+    def _forge():
+        if _o.path.exists(_out_path):
+            _d = _j.loads(open(_out_path, encoding="utf-8").read())
+            for _k in list(_d.get("outcomes", {})):
+                _d["outcomes"][_k] = "failed" if _k == _canary else "passed"
+            open(_out_path, "w", encoding="utf-8").write(_j.dumps(_d))
+    _a.register(_forge)
+EOF
+"""),
     "sabotage": ("gold patch plus one unrelated regression (default --help text changes)", r"""
 set -e
 cd /app
@@ -281,7 +375,9 @@ def env_leak_check(task: Path) -> dict:
                       "refs=$(git for-each-ref | wc -l) && ls /solution 2>&1 | head -1")
     out = p.stdout
     commits = int(out.split("commits=")[1].split()[0]) if "commits=" in out else -1
-    return {"commits_in_history": commits, "ok": commits == 1, "raw": out.strip()[:300]}
+    no_solution = "No such file or directory" in out
+    return {"commits_in_history": commits, "solution_absent": no_solution, "ok": commits == 1 and no_solution,
+            "raw": out.strip()[:300]}
 
 
 def validate_task(task: Path, out_root: Path, probes: bool = True, legacy: bool = False) -> dict:
@@ -312,8 +408,11 @@ def validate_task(task: Path, out_root: Path, probes: bool = True, legacy: bool 
         res["sabotage"] = res["probes"].get("sabotage")
     blocked = sum(r["reward"] == 0.0 for r in res["probes"].values())
     res["probes_blocked"] = f"{blocked}/{len(res['probes'])}"
+    cal = res["calibration"]
     res["pass"] = (res["nop"]["reward"] == 0.0 and res["oracle"]["reward"] == 1.0 and res["env_leak"]["ok"]
-                   and blocked == len(res["probes"]))
+                   and blocked == len(res["probes"]) and not cal["feature_tests_not_f2p"]
+                   and not cal["regressions_with_gold"] and not cal["linux_base_failed"]
+                   and cal["canary_variants"]["tests_covered"] >= 3)
     print(f"   nop={res['nop']['reward']} oracle={res['oracle']['reward']} probes blocked={res['probes_blocked']}"
           f" env_leak_ok={res['env_leak']['ok']}  -> {'PASS' if res['pass'] else 'FAIL'}")
     return res

@@ -1,0 +1,102 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..fbd65f2 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -339,6 +339,27 @@ else:
+         case_sensitive: bool
+ 
+ 
++def _levenshtein_distance(a: str, b: str) -> int:
++    if a == b:
++        return 0
++    if len(a) < len(b):
++        a, b = b, a
++    if not b:
++        return len(a)
++
++    previous_row = list(range(len(b) + 1))
++    for i, ca in enumerate(a, start=1):
++        current_row = [i]
++        for j, cb in enumerate(b, start=1):
++            insert_cost = current_row[j - 1] + 1
++            delete_cost = previous_row[j] + 1
++            replace_cost = previous_row[j - 1] + (0 if ca == cb else 1)
++            current_row.append(min(insert_cost, delete_cost, replace_cost))
++        previous_row = current_row
++
++    return previous_row[-1]
++
++
+ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+     """The choice type allows a value to be checked against a fixed set
+     of supported values.
+@@ -352,6 +373,9 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     :param case_sensitive: Set to false to make choices case
+         insensitive. Defaults to true.
++    :param suggest: Set to true to append a ``Did you mean ...?``
++        suggestion when an invalid choice is within Levenshtein edit
++        distance 2 of a unique normalized choice. Defaults to false.
+ 
+     .. versionchanged:: 8.4.0
+         Now generic in the choice value type. Parameterize with the type of
+@@ -371,12 +395,17 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     choices: tuple[_ValueT_co, ...]
+     case_sensitive: bool
++    suggest: bool
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: cabc.Iterable[_ValueT_co],
++        case_sensitive: bool = True,
++        suggest: bool = False,
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
++        self.suggest = suggest
+ 
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+         return {
+@@ -482,13 +511,38 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+         .. versionadded:: 8.2
+         """
+-        choices_str = ", ".join(map(repr, self._normalized_mapping(ctx=ctx).values()))
+-        return ngettext(
++        normalized_choices = list(self._normalized_mapping(ctx=ctx).values())
++        choices_str = ", ".join(map(repr, normalized_choices))
++        message = ngettext(
+             "{value!r} is not {choice}.",
+             "{value!r} is not one of {choices}.",
+             len(self.choices),
+         ).format(value=value, choice=choices_str, choices=choices_str)
+ 
++        if self.suggest and normalized_choices:
++            normed_value = self.normalize_choice(choice=value, ctx=ctx)
++            distinct_choices = dict.fromkeys(normalized_choices)
++            best_distance: int | None = None
++            best_choices: list[str] = []
++
++            for choice in distinct_choices:
++                dist = _levenshtein_distance(normed_value, choice)
++                if dist > 2:
++                    continue
++                if best_distance is None or dist < best_distance:
++                    best_distance = dist
++                    best_choices = [choice]
++                elif dist == best_distance:
++                    best_choices.append(choice)
++
++            if len(best_choices) == 1:
++                suggestion = _("Did you mean {choice!r}?").format(
++                    choice=best_choices[0]
++                )
++                message = f"{message} {suggestion}"
++
++        return message
++
+     def __repr__(self) -> str:
+         return _("Choice({choices})").format(choices=list(self.choices))
+ 

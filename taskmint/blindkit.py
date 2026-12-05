@@ -43,7 +43,8 @@ def make(tasks_dir: Path, kits: Path) -> None:
         print("kit", d)
 
 
-def grade(tasks_dir: Path, kits: Path) -> None:
+def grade(tasks_dir: Path, kits: Path, run: str | None = None) -> None:
+    """Grade every kit; with run=<name>, write evidence/calibration/<name>.json instead of blind_solves."""
     base = ensure_base(CLICK, ROOT / "work")
     wt = make_worktree(base, ROOT / "work" / "wt-blindgrade", CLICK.base_commit)
     bpass = json.loads(next((ROOT / "work").glob("baseline-*.json")).read_text())
@@ -78,13 +79,13 @@ def grade(tasks_dir: Path, kits: Path) -> None:
             res.update(reward=reward, f2p_passed=len(passed), f2p_total=len(f2p), regressions=len(p2p_failed),
                        failed_feature_tests=sorted(set(f2p) - set(passed))[:30])
         results[d.name] = res
-        ev = ROOT / "evidence" / "blind" / d.name
+        ev = ROOT / "evidence" / ("calibration/" + run if run else "blind") / d.name
         ev.mkdir(parents=True, exist_ok=True)
         (ev / "solver.patch").write_text(patch, encoding="utf-8", newline="\n")
         (ev / "grading.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
         print(d.name, res.get("reward"), res.get("note", ""))
-    out = ROOT / "evidence" / "blind_solves.json"
-    out.parent.mkdir(exist_ok=True)
+    out = ROOT / "evidence" / (f"calibration/{run}.json" if run else "blind_solves.json")
+    out.parent.mkdir(parents=True, exist_ok=True)
     prev = json.loads(out.read_text()) if out.exists() else {}
     prev.update(results)
     out.write_text(json.dumps(prev, indent=1))
@@ -94,4 +95,7 @@ if __name__ == "__main__":
     cmd = sys.argv[1]
     tasks = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "tasks"
     kits = Path(sys.argv[3]) if len(sys.argv) > 3 else Path("C:/dev/innodata/blind")
-    (make if cmd == "make" else grade)(tasks, kits)
+    if cmd == "make":
+        make(tasks, kits)
+    else:
+        grade(tasks, kits, sys.argv[4] if len(sys.argv) > 4 else None)

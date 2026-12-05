@@ -1,0 +1,135 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..1f1d9d1 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -783,6 +783,7 @@ def secho(
+     nl: bool = True,
+     err: bool = False,
+     color: bool | None = None,
++    max_width: int | None = None,
+     **styles: t.Any,
+ ) -> None:
+     """This function combines :func:`echo` and :func:`style` into one
+@@ -799,6 +800,12 @@ def secho(
+     style. If you want to style bytes that represent text, call
+     :meth:`bytes.decode` first.
+ 
++    ``max_width`` is forwarded to :func:`echo` (it is not a style
++    keyword); styles are applied before truncation.
++
++    .. versionchanged:: 8.6
++        Added the ``max_width`` parameter.
++
+     .. versionchanged:: 8.0
+         A non-string ``message`` is converted to a string. Bytes are
+         passed through without style applied.
+@@ -808,7 +815,9 @@ def secho(
+     if message is not None and not isinstance(message, (bytes, bytearray)):
+         message = style(message, **styles)
+ 
+-    return echo(message, file=file, nl=nl, err=err, color=color)
++    return echo(
++        message, file=file, nl=nl, err=err, color=color, max_width=max_width
++    )
+ 
+ 
+ @t.overload
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..8af5db4 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -237,12 +237,58 @@ class _KeepOpenFile:
+         return iter(self._file)
+ 
+ 
++_truncate_ansi_re = re.compile(r"\033\[[0-?]*[ -/]*[@-~]")
++
++
++def _truncate_line(line: str, max_width: int) -> str:
++    ending = ""
++    if line.endswith("\r"):
++        line = line[:-1]
++        ending = "\r"
++
++    parts: list[tuple[bool, str]] = []
++    pos = 0
++    visible = 0
++    for m in _truncate_ansi_re.finditer(line):
++        if m.start() > pos:
++            parts.append((False, line[pos : m.start()]))
++            visible += m.start() - pos
++        parts.append((True, m.group()))
++        pos = m.end()
++    if pos < len(line):
++        parts.append((False, line[pos:]))
++        visible += len(line) - pos
++
++    if visible <= max_width:
++        return line + ending
++
++    keep = max_width - 3
++    out: list[str] = []
++    if keep == 0:
++        out.append("...")
++    for is_escape, text in parts:
++        if is_escape:
++            out.append(text)
++        elif keep > 0:
++            piece = text[:keep]
++            out.append(piece)
++            keep -= len(piece)
++            if keep == 0:
++                out.append("...")
++    return "".join(out) + ending
++
++
++def _truncate_lines(text: str, max_width: int) -> str:
++    return "\n".join(_truncate_line(x, max_width) for x in text.split("\n"))
++
++
+ def echo(
+     message: object = None,
+     file: t.IO[t.Any] | None = None,
+     nl: bool = True,
+     err: bool = False,
+     color: bool | None = None,
++    max_width: int | None = None,
+ ) -> None:
+     """Print a message and newline to stdout or a file. This should be
+     used instead of :func:`print` because it provides better support
+@@ -266,6 +312,15 @@ def echo(
+     :param color: Force showing or hiding colors and other styles. By
+         default Click will remove color if the output does not look like
+         an interactive terminal.
++    :param max_width: Truncate each line of a text message to at most
++        this many visible characters (ANSI escape sequences are not
++        counted), replacing the removed tail with `...` which counts
++        towards the width. `None` disables truncation. Must be at
++        least 3, otherwise :exc:ValueError is raised. Bytes are not
++        affected.
++
++    .. versionchanged:: 8.6
++        Added the ``max_width`` parameter.
+ 
+     .. versionchanged:: 8.5.0
+         Colorama is no longer used for color on Windows.
+@@ -284,6 +339,9 @@ def echo(
+     .. versionchanged:: 2.0
+         Support colors on Windows if colorama is installed.
+     """
++    if max_width is not None and max_width < 3:
++        raise ValueError("max_width must be at least 3.")
++
+     if file is None:
+         if err:
+             file = _default_text_stderr()
+@@ -303,6 +361,9 @@ def echo(
+         case _:
+             out = str(message)
+ 
++    if max_width is not None and isinstance(out, str):
++        out = _truncate_lines(out, max_width)
++
+     if nl:
+         if isinstance(out, str):
+             out += "\n"

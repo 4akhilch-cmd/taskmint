@@ -1,0 +1,109 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..4006f38 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -783,6 +783,7 @@ def secho(
+     nl: bool = True,
+     err: bool = False,
+     color: bool | None = None,
++    max_width: int | None = None,
+     **styles: t.Any,
+ ) -> None:
+     """This function combines :func:`echo` and :func:`style` into one
+@@ -808,7 +809,7 @@ def secho(
+     if message is not None and not isinstance(message, (bytes, bytearray)):
+         message = style(message, **styles)
+ 
+-    return echo(message, file=file, nl=nl, err=err, color=color)
++    return echo(message, file=file, nl=nl, err=err, color=color, max_width=max_width)
+ 
+ 
+ @t.overload
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..105ad95 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -237,12 +237,48 @@ class _KeepOpenFile:
+         return iter(self._file)
+ 
+ 
++_ansi_split_re = re.compile(r"(\033\[[0-?]*[ -/]*[@-~])")
++
++
++def _truncate_line(line: str, max_width: int) -> str:
++    ending = ""
++    if line.endswith("\r"):
++        line, ending = line[:-1], "\r"
++    parts = _ansi_split_re.split(line)  # odd indexes are escape sequences
++    total = sum(len(p) for i, p in enumerate(parts) if i % 2 == 0)
++    if total <= max_width:
++        return line + ending
++    keep = max_width - 3
++    result: list[str] = []
++    marker_done = False
++    if keep == 0:
++        result.append("...")
++        marker_done = True
++    for i, part in enumerate(parts):
++        if i % 2:
++            result.append(part)
++            continue
++        if keep > 0:
++            take = part[:keep]
++            keep -= len(take)
++            result.append(take)
++            if keep == 0 and not marker_done:
++                result.append("...")
++                marker_done = True
++    return "".join(result) + ending
++
++
++def _truncate_lines(text: str, max_width: int) -> str:
++    return "\n".join(_truncate_line(line, max_width) for line in text.split("\n"))
++
++
+ def echo(
+     message: object = None,
+     file: t.IO[t.Any] | None = None,
+     nl: bool = True,
+     err: bool = False,
+     color: bool | None = None,
++    max_width: int | None = None,
+ ) -> None:
+     """Print a message and newline to stdout or a file. This should be
+     used instead of :func:`print` because it provides better support
+@@ -266,6 +302,14 @@ def echo(
+     :param color: Force showing or hiding colors and other styles. By
+         default Click will remove color if the output does not look like
+         an interactive terminal.
++    :param max_width: Truncate each line of a string message to at most
++        this many visible characters, ending with `...` if truncated.
++        ANSI escape sequences do not count towards the width. Must be at
++        least 3. `None` (default) disables truncation. Bytes are not
++        affected.
++
++    .. versionchanged:: 8.5.0
++        Added the `max_width` parameter.
+ 
+     .. versionchanged:: 8.5.0
+         Colorama is no longer used for color on Windows.
+@@ -284,6 +328,9 @@ def echo(
+     .. versionchanged:: 2.0
+         Support colors on Windows if colorama is installed.
+     """
++    if max_width is not None and max_width < 3:
++        raise ValueError("max_width must be at least 3.")
++
+     if file is None:
+         if err:
+             file = _default_text_stderr()
+@@ -303,6 +350,9 @@ def echo(
+         case _:
+             out = str(message)
+ 
++    if max_width is not None and isinstance(out, str):
++        out = _truncate_lines(out, max_width)
++
+     if nl:
+         if isinstance(out, str):
+             out += "\n"
