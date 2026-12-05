@@ -512,6 +512,8 @@ def implement(cfg: RepoConfig, base: Path, wt: Path, t: TaskState, st: Settings,
 def _failure_details(wt: Path, cfg: RepoConfig, tests: list[str], limit: int = 6000) -> str:
     from .repo import sh
     import sys
+    # parametrized ids can hold regex / repr text that pytest cannot select again: select the function instead
+    tests = list(dict.fromkeys(t.split("[", 1)[0] for t in tests))
     proc = sh([sys.executable, "-m", "pytest", "-x", "-q", "-p", "no:cacheprovider", "--tb=short", "--rootdir", str(wt),
                *tests], cwd=wt, env=test_env(wt, cfg), check=False, timeout=600)
     out = proc.stdout
