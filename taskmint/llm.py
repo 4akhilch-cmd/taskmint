@@ -106,7 +106,8 @@ def _http_json(url: str, payload: dict, headers: dict, timeout: int = 600) -> di
 
 
 def _call_gemini(spec: ModelSpec, system: str, prompt: str, temperature: float, json_mode: bool) -> tuple[str, int, int]:
-    key = (os.environ.get("GEMINI_API_KEY_2") if spec.backend == "gemini2"
+    n = spec.backend[len("gemini"):]  # gemini, gemini2, gemini3, ... -> GEMINI_API_KEY, GEMINI_API_KEY_2, ...
+    key = (os.environ.get(f"GEMINI_API_KEY_{n}") if n
            else os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"))
     if not key:
         raise RuntimeError("GEMINI_API_KEY is not set (put it in .env)")
@@ -131,8 +132,10 @@ def _call_gemini(spec: ModelSpec, system: str, prompt: str, temperature: float, 
 
 def _call_openai(spec: ModelSpec, system: str, prompt: str, temperature: float, json_mode: bool) -> tuple[str, int, int]:
     # Key and endpoint follow the model's backend, never whichever variable happens to be set.
-    if spec.backend in OPENAI_COMPATIBLE:
-        env, base = OPENAI_COMPATIBLE[spec.backend]
+    family, n = _numbered(spec.backend)
+    if family in OPENAI_COMPATIBLE:
+        env, base = OPENAI_COMPATIBLE[family]
+        env = f"{env}_{n}" if n else env   # openrouter2 -> OPENROUTER_API_KEY_2
         key = os.environ.get(env)
     else:
         env = "OPENAI_API_KEY"
@@ -250,6 +253,12 @@ def _call_fileq(spec: ModelSpec, system: str, prompt: str, temperature: float, j
     return text, len(prompt) // 4, len(text) // 4
 
 
+def _numbered(backend: str) -> tuple[str, str]:
+    """'openrouter3' -> ('openrouter', '3'); extra keys of one provider are separate backends in a chain."""
+    m = re.fullmatch(r"([a-z]+?)(\d*)", backend)
+    return (m.group(1), m.group(2)) if m else (backend, "")
+
+
 # OpenAI-compatible providers: backend name -> (API key variable, base URL).
 OPENAI_COMPATIBLE = {
     "deepseek": ("DEEPSEEK_API_KEY", "https://api.deepseek.com"),
@@ -319,7 +328,7 @@ def complete(
         return rec["text"]
     if os.environ.get("TASKMINT_REPLAY") == "1":
         raise ReplayMiss(f"replay cache miss for role={role} key={k}")
-    fn = BACKENDS[spec.backend]
+    fn = BACKENDS.get(spec.backend) or BACKENDS[_numbered(spec.backend)[0]]
     last: Exception | None = None
     for attempt in range(retries):
         t0 = time.time()
