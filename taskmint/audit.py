@@ -53,7 +53,8 @@ def audit_task(task_dir: Path, st: Settings, work: Path, rounds: int = 2) -> dic
     wt_base = make_worktree(base, work / "wt" / f"{slug}-abase", cfg.base_commit)
     wt_gold = make_worktree(base, work / "wt" / f"{slug}-agold", cfg.base_commit)
     apply_patch(wt_gold, t.patch)
-    bpass = set(json.loads(next(work.glob("baseline-*.json")).read_text()))
+    from .pipeline import baseline_pass
+    bpass = baseline_pass(work)
 
     for rnd in range(rounds):
         p = prompt("audit", base_ref=cfg.base_ref, instruction=t.instruction, patch=t.patch[:40000], tests=t.tests)
@@ -127,11 +128,17 @@ def main(argv: list[str]) -> int:
     st = Settings(judge_model="deepseek:deepseek-v4-pro", test_model="deepseek:deepseek-flash",
                   gen_model="deepseek:deepseek-v4-pro")
     names = argv[1:]
-    dirs = sorted(p for p in tasks.iterdir() if (p / "task.toml").exists() and (not names or p.name in names))
+    if (tasks / "task.toml").exists():  # a single task folder
+        dirs = [tasks]
+    else:
+        dirs = sorted(p for p in tasks.iterdir() if (p / "task.toml").exists() and (not names or p.name in names))
+    if not dirs:
+        print(f"no task folders found under {tasks}")
+        return 1
     results = [audit_task(d, st, ROOT / "work") for d in dirs]
     for r in results:
         print(r["task"], "ACCEPTED" if r["accepted"] else f"REJECTED missing={r.get('missing')} f2p={r.get('final_f2p')}")
-    return 0
+    return 0 if all(r["accepted"] for r in results) else 1
 
 
 if __name__ == "__main__":

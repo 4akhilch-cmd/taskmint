@@ -43,7 +43,8 @@ def recheck(task: Path, work: Path) -> dict:
     res["feature_tests"] = len(ids)
     res["f2p"] = len(f2p)
     res["not_f2p"] = sorted(set(ids) - set(f2p))
-    baseline = set(json.loads(next(work.glob(f"baseline-{cfg.base_commit[:12]}.json")).read_text()))
+    from .pipeline import baseline_pass
+    baseline = baseline_pass(work)
     full = outcomes(wt_gold, cfg, [cfg.tests_dir])
     res["regressions"] = sorted(k for k in baseline if full.get(k) != "passed")
     up = upstream_head(cfg, base)

@@ -1,0 +1,140 @@
+"""Unit tests for the factory itself (the task packages are validated separately, in Docker, by CI)."""
+
+from __future__ import annotations
+
+import json
+import random
+from pathlib import Path
+
+import pytest
+
+from taskmint import canary, claims
+from taskmint.grader import compute_reward, install_canaries
+from taskmint.package import DOCKERFILE, TASK_TOML, TEST_SH
+
+ROOT = Path(__file__).resolve().parent.parent
+TASKS = sorted(p for p in (ROOT / "tasks").iterdir() if (p / "task.toml").exists())
+
+FEATURE = '''import click
+from click.testing import CliRunner
+
+
+def test_r1_ok():
+    r = CliRunner().invoke(click.Command("x", callback=lambda: click.echo("hi")), [])
+    assert r.exit_code == 0
+    assert r.output == "hi\\n"
+
+
+@pytest.mark.parametrize("n", [1, 2])
+def test_r2_param(n):
+    assert n in (1, 2)
+'''
+
+
+# --- reward rule ----------------------------------------------------------------------------
+
+def test_reward_all_pass():
+    assert compute_reward(["a", "b"], ["p"], {"a": "passed", "b": "passed", "p": "passed"})[0] == 1.0
+
+
+def test_reward_partial_credit():
+    assert compute_reward(["a", "b"], ["p"], {"a": "passed", "b": "failed", "p": "passed"})[0] == 0.5
+
+
+def test_reward_any_regression_is_zero():
+    assert compute_reward(["a"], ["p", "q"], {"a": "passed", "p": "passed", "q": "skipped"})[0] == 0.0
+
+
+def test_reward_missing_tests_count_as_failing():
+    assert compute_reward(["a"], ["p"], {"p": "passed"})[0] == 0.0
+
+
+# --- canaries -------------------------------------------------------------------------------
+
+def test_candidates_change_exactly_one_literal_and_keep_the_name():
+    cands = canary.candidates(FEATURE)
+    assert cands, "expected variants for test_r1_ok"
+    for v in cands:
+        assert v["test"] == "test_r1_ok"  # parametrized tests are skipped
+        assert v["new"].splitlines()[0] == v["old"].splitlines()[0]  # same def line, same name
+        changed = [a for a, b in zip(v["old"].splitlines(), v["new"].splitlines()) if a != b]
+        assert len(changed) == 1
+
+
+def test_select_keeps_only_variants_that_fail_while_original_passes():
+    cands = canary.candidates(FEATURE)
+    rel = "tests/x.py"
+    outcomes = {f"{rel}::test_r1_ok": "passed", f"{rel}::test_r1_ok__cv0": "failed", f"{rel}::test_r1_ok__cv1": "passed"}
+    kept = canary.select(cands, outcomes, rel)
+    assert kept == [cands[0]]
+
+
+def test_install_canaries_swaps_k_tests_without_any_marker(tmp_path):
+    (tmp_path / "tests").mkdir()
+    src = "\n\n".join(f"def test_r{i}_t():\n    assert {i} == {i}\n" for i in range(6))
+    (tmp_path / "tests" / "test_f.py").write_text(src)
+    pool = {"file": "tests/test_f.py", "k": 3, "variants": [
+        {"test": f"test_r{i}_t", "old": f"def test_r{i}_t():\n    assert {i} == {i}",
+         "new": f"def test_r{i}_t():\n    assert {i} == {i + 1}"} for i in range(6)]}
+    ids = install_canaries(tmp_path, pool, random.Random(1))
+    text = (tmp_path / "tests" / "test_f.py").read_text()
+    assert len(ids) == 3 and len(set(ids)) == 3
+    assert "canary" not in text.lower()
+    for i in range(6):
+        swapped = f"tests/test_f.py::test_r{i}_t" in ids
+        assert (f"assert {i} == {i + 1}" in text) == swapped
+
+
+def test_install_canaries_is_random_per_run(tmp_path):
+    (tmp_path / "tests").mkdir()
+    src = "\n\n".join(f"def test_r{i}_t():\n    assert {i} == {i}\n" for i in range(12))
+    pool = {"file": "tests/test_f.py", "k": 3, "variants": [
+        {"test": f"test_r{i}_t", "old": f"def test_r{i}_t():\n    assert {i} == {i}",
+         "new": f"def test_r{i}_t():\n    assert {i} == {i + 1}"} for i in range(12)]}
+    picks = set()
+    for seed in range(8):
+        (tmp_path / "tests" / "test_f.py").write_text(src)
+        picks.add(tuple(install_canaries(tmp_path, pool, random.Random(seed))))
+    assert len(picks) > 1
+
+
+# --- shipped packages -----------------------------------------------------------------------
+
+@pytest.mark.parametrize("task", TASKS, ids=lambda p: p.name)
+def test_package_is_hardened_and_complete(task):
+    for rel in ("instruction.md", "task.toml", "environment/Dockerfile", "solution/solve.sh", "solution/solution.patch",
+                "tests/test.sh", "tests/grade.py", "tests/fail_to_pass.json", "tests/pass_to_pass.json",
+                "tests/canary.json"):
+        assert (task / rel).exists(), rel
+    toml = (task / "task.toml").read_text(encoding="utf-8")
+    assert 'environment_mode = "separate"' in toml and "[[verifier.collect]]" in toml
+    df = (task / "environment" / "Dockerfile").read_text(encoding="utf-8")
+    assert "ca-certificates less" in df and "useradd" in df
+    assert (task / "tests" / "test.sh").read_text(encoding="utf-8") == TEST_SH
+    assert (task / "tests" / "grade.py").read_text(encoding="utf-8") == (ROOT / "taskmint" / "grader.py").read_text(encoding="utf-8")
+    pool = json.loads((task / "tests" / "canary.json").read_text(encoding="utf-8"))
+    feature = next((task / "tests" / "feature").glob("*.py")).read_text(encoding="utf-8")
+    covered = {v["test"] for v in pool["variants"]}
+    assert len(covered) >= pool["k"] >= 3
+    f2p = json.loads((task / "tests" / "fail_to_pass.json").read_text(encoding="utf-8"))
+    for v in pool["variants"]:
+        assert feature.count(v["old"]) == 1
+        assert f"{pool['file']}::{v['test']}" in f2p
+
+
+def test_generator_templates_match_shipped_hardening():
+    assert "ca-certificates less" in DOCKERFILE and "useradd" in DOCKERFILE
+    assert 'environment_mode = "separate"' in TASK_TOML
+    assert "--canary /tests/canary.json" in TEST_SH
+
+
+# --- README numbers -------------------------------------------------------------------------
+
+@pytest.mark.parametrize("solved,total,label", [(3, 3, "easy"), (2, 3, "easy"), (1, 3, "medium"), (0, 3, "hard"), (0, 0, "-")])
+def test_difficulty_thresholds(solved, total, label):
+    assert claims.difficulty(solved, total) == label
+
+
+def test_readme_numbers_match_evidence():
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert claims.render(readme, claims.build()) == readme, "run `python -m taskmint.claims`"

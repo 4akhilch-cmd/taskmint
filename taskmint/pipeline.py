@@ -15,6 +15,12 @@ from .repo import RepoConfig, ensure_base, make_worktree, outcomes, upstream_hea
 from .stages import Settings, TaskState
 
 
+def baseline_pass(work: Path) -> set[str]:
+    """Base-commit passing tests, computed on first use (fresh clones have no work/ cache)."""
+    from .repo import CLICK, ensure_base
+    return baseline(CLICK, ensure_base(CLICK, work), work)
+
+
 def baseline(cfg: RepoConfig, base: Path, work: Path) -> set[str]:
     cache = work / f"baseline-{cfg.base_commit[:12]}.json"
     if cache.exists():

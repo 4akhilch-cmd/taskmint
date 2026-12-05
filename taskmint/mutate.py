@@ -127,8 +127,17 @@ class _Enumerator(ast.NodeVisitor):
         super().generic_visit(node)
 
 
+def _mark_docstrings(tree: ast.AST) -> None:
+    """Flag real docstrings structurally (first statement of a module/class/function body)."""
+    for n in ast.walk(tree):
+        if isinstance(n, (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)) and n.body:
+            first = n.body[0]
+            if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) and isinstance(first.value.value, str):
+                first.value._tm_docstring = True
+
+
 def _looks_like_docstring(node: ast.Constant) -> bool:
-    return isinstance(node.value, str) and "\n" in node.value
+    return getattr(node, "_tm_docstring", False)
 
 
 def _looks_like_docstring_stmt(node: ast.AST) -> bool:
@@ -184,6 +193,7 @@ class _Replacer(ast.NodeTransformer):
 
 def enumerate_mutants(file_rel: str, source: str, lines: set[int]) -> Iterator[Mutant]:
     tree = ast.parse(source)
+    _mark_docstrings(tree)
     en = _Enumerator(lines)
     en.visit(tree)
     for site_node, op, desc in en.sites:

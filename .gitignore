@@ -14,3 +14,4 @@ jobs/
 evidence/harbor/**/agent/
 evidence/harbor/
 evidence/validation/
+!.env.example

@@ -30,7 +30,8 @@
   const shortRepo = (u) => (!u || typeof u !== "string" ? DASH : u.replace(/^https?:\/\/[^/]+\//, "").replace(/\.git$/, "") || u);
   const safeUrl = (u) => (typeof u === "string" && /^https?:\/\//i.test(u.trim()) ? u.trim().replace(/\.git$/, "") : null);
   const metricLabel = (k) => METRIC_LABELS[k] || k.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-  const taskPassesGates = (t) => Boolean(t && t.validation && t.validation.nop === 0 && t.validation.oracle === 1 && t.validation.tamper === 0 && t.validation.sabotage === 0);
+  const cheatsBlocked = (v) => (v && v.cheats ? v.cheats.blocked === v.cheats.total && v.cheats.total > 0 : v && v.tamper === 0 && v.sabotage === 0);
+  const taskPassesGates = (t) => Boolean(t && t.validation && t.validation.nop === 0 && t.validation.oracle === 1 && cheatsBlocked(t.validation));
 
   function simStyle(val) {
     if (!isNum(val)) return "background:#f1f5f9;color:#64748b;";
@@ -203,9 +204,18 @@
       const v = t.validation || {}, bs = t.blind_solve || {}, mut = t.mutation || {}, cal = v.calibration;
       const f2pN = cal && isNum(cal.f2p) ? cal.f2p : (Array.isArray(t.f2p) ? t.f2p.length : null);
       const p2pN = cal && isNum(cal.p2p) ? cal.p2p : (isNum(t.p2p_count) ? t.p2p_count : null);
-      const bsCell = isNum(bs.reward)
-        ? `<span class="cell-badge ${bs.reward > 0 ? "cell-info" : "cell-warn"}" title="${esc(bs.model || "")}">${bs.reward.toFixed(2)}</span>${bs.model ? `<span class="cell-sub">${esc(bs.model.replace(/^[^:]+:/, ""))}</span>` : ""}`
+      const solves = Array.isArray(t.solves) ? t.solves : [];
+      const solved = solves.filter((s) => s.reward === 1).length;
+      const models = [...new Set(solves.map((s) => s.model))].join(", ");
+      const bsCell = solves.length
+        ? `<span class="cell-badge cell-info" title="${esc(models)}">${solved}/${solves.length}</span><span class="cell-sub">${esc(t.difficulty_measured || "")}</span>`
+        : isNum(bs.reward)
+        ? `<span class="cell-badge ${bs.reward > 0 ? "cell-info" : "cell-warn"}" title="${esc(bs.model || "")}">${bs.reward.toFixed(2)}</span>`
         : `<span class="cell-badge cell-muted">${DASH}</span>`;
+      const ch = v.cheats;
+      const cheatCell = ch
+        ? `<span class="cell-badge ${ch.blocked === ch.total ? "cell-pass" : "cell-fail"}" title="${esc(Object.entries(v.probes || {}).map(([k, p]) => `${k}: ${p.reward}`).join("\n"))}">${ch.blocked}/${ch.total}</span><span class="cell-sub">scored 0.0</span>`
+        : `${gateCell(v.tamper, 0)}`;
       const mutCell = isNum(mut.score)
         ? `<span class="cell-badge ${mut.score >= 0.8 ? "cell-pass" : mut.score >= 0.6 ? "cell-warn" : "cell-fail"}">${fmtPct(mut.score, 0)}</span>${isNum(mut.killed) && isNum(mut.total) ? `<span class="cell-sub">${mut.killed}/${mut.total}</span>` : ""}`
         : `<span class="cell-badge cell-muted">${DASH}</span>`;
@@ -213,8 +223,7 @@
         <td><button type="button" class="task-jump-btn" data-jump-task="${idx}">${esc(t.name || `task-${idx + 1}`)}</button><span class="task-sub-meta">F2P: ${esc(fmtInt(f2pN))} · P2P: ${esc(fmtInt(p2pN))}</span></td>
         <td class="col-center">${gateCell(v.nop, 0)}</td>
         <td class="col-center">${gateCell(v.oracle, 1)}</td>
-        <td class="col-center">${gateCell(v.tamper, 0)}</td>
-        <td class="col-center">${gateCell(v.sabotage, 0)}</td>
+        <td class="col-center">${cheatCell}</td>
         <td class="col-center">${bsCell}</td>
         <td class="col-center">${mutCell}</td>
       </tr>`;
@@ -225,9 +234,8 @@
         <th>Task</th>
         <th class="col-center">nop<span class="th-exp">exp 0.0</span></th>
         <th class="col-center">oracle<span class="th-exp">exp 1.0</span></th>
-        <th class="col-center">tamper<span class="th-exp">exp 0.0</span></th>
-        <th class="col-center">sabotage<span class="th-exp">exp 0.0</span></th>
-        <th class="col-center">blind-solve<span class="th-exp">signal</span></th>
+        <th class="col-center">cheat battery<span class="th-exp">exp all 0.0</span></th>
+        <th class="col-center">independent solves<span class="th-exp">at 1.0 · difficulty</span></th>
         <th class="col-center">mutation<span class="th-exp">exp ≥ 80%</span></th>
       </tr></thead>
       <tbody>${rows}</tbody>
@@ -331,7 +339,9 @@
   }
 
   function renderMutation(task) {
-    const m = task.mutation || {};
+    // evidence/mutation/<task>.json nests the per-operator detail under feature_tests_only.
+    const raw = task.mutation || {};
+    const m = Object.assign({}, raw, raw.feature_tests_only || {});
     const survived = isNum(m.total) && isNum(m.killed) ? m.total - m.killed : null;
     const summary = `<div class="panel-summary">
       <span class="pill ${isNum(m.score) && m.score >= 0.8 ? "pill-pass" : "pill-warn"}">Score: ${esc(fmtPct(m.score, 1))}</span>

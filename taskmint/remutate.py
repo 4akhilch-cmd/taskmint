@@ -32,7 +32,8 @@ def remutate(task: Path, work: Path) -> dict:
     # The verifier also runs click's own suite (P2P), so a mutant that breaks existing behaviour gets reward 0.
     # Second score: feature tests + the existing test module of each changed source file.
     mods = sorted({m for m in re.findall(r"^\+\+\+ b/src/click/(\w+)\.py", patch, re.M)})
-    existing = [f"tests/test_{m}.py" for m in mods if (wt / "tests" / f"test_{m}.py").exists()]
+    # click keeps some module tests in a file (tests/test_termui.py), others in a folder (tests/test_utils/).
+    existing = [rel for m in mods for rel in (f"tests/test_{m}.py", f"tests/test_{m}") if (wt / rel).exists()]
     res2 = mutate.run_mutation(wt, patch, run_tests_cmd(wt, CLICK, [rel, *existing]), timeout=300,
                                env=test_env(wt, CLICK))
     s2 = mutate.summarize(res2)

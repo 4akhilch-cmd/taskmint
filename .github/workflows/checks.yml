@@ -1,0 +1,17 @@
+name: factory-checks
+
+# Fast checks on every push: factory unit tests, shipped packages hardened and complete,
+# README numbers in sync with evidence/ (python -m taskmint.claims --check).
+on: [push, pull_request]
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "pytest==9.0.2"
+      - run: python -m pytest factory_tests -q -p no:cacheprovider
+      - run: python -m taskmint.claims --check

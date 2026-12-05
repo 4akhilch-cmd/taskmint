@@ -1,8 +1,8 @@
 {
  "feature_tests_only": {
-  "total": 49,
+  "total": 48,
   "killed": 43,
-  "score": 0.8776,
+  "score": 0.8958,
   "by_operator": {
    "binop": {
     "killed": 7,
@@ -18,7 +18,7 @@
    },
    "const": {
     "killed": 13,
-    "total": 16
+    "total": 15
    },
    "drop_stmt": {
     "killed": 14,
@@ -34,14 +34,6 @@
    }
   },
   "survivors": [
-   {
-    "file": "src/click/types.py",
-    "line": 343,
-    "operator": "const",
-    "description": "'Compute the Levensht' -> 'XX'",
-    "killed": false,
-    "detail": "SURVIVED"
-   },
    {
     "file": "src/click/types.py",
     "line": 344,
@@ -85,9 +77,9 @@
   ]
  },
  "with_module_regression_tests": {
-  "total": 49,
+  "total": 48,
   "killed": 43,
-  "score": 0.8776,
+  "score": 0.8958,
   "by_operator": {
    "binop": {
     "killed": 7,
@@ -103,7 +95,7 @@
    },
    "const": {
     "killed": 13,
-    "total": 16
+    "total": 15
    },
    "drop_stmt": {
     "killed": 14,
@@ -119,14 +111,6 @@
    }
   },
   "survivors": [
-   {
-    "file": "src/click/types.py",
-    "line": 343,
-    "operator": "const",
-    "description": "'Compute the Levensht' -> 'XX'",
-    "killed": false,
-    "detail": "SURVIVED"
-   },
    {
     "file": "src/click/types.py",
     "line": 344,
@@ -168,10 +152,12 @@
     "detail": "SURVIVED"
    }
   ],
-  "extra_tests": []
+  "extra_tests": [
+   "tests/test_types"
+  ]
  },
- "score": 0.8776,
- "score_with_regression": 0.8776,
+ "score": 0.8958,
+ "score_with_regression": 0.8958,
  "killed": 43,
- "total": 49
+ "total": 48
 }

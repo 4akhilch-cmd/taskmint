@@ -127,8 +127,12 @@ def _call_gemini(spec: ModelSpec, system: str, prompt: str, temperature: float, 
 
 
 def _call_openai(spec: ModelSpec, system: str, prompt: str, temperature: float, json_mode: bool) -> tuple[str, int, int]:
-    key = os.environ.get("OPENAI_API_KEY") or os.environ.get("DEEPSEEK_API_KEY")
-    base = os.environ.get("OPENAI_BASE_URL") or ("https://api.deepseek.com" if os.environ.get("DEEPSEEK_API_KEY") else "https://api.openai.com/v1")
+    # Key and endpoint follow the model's backend, never whichever variable happens to be set.
+    if spec.backend == "deepseek":
+        key, base = os.environ.get("DEEPSEEK_API_KEY"), "https://api.deepseek.com"
+    else:
+        key = os.environ.get("OPENAI_API_KEY")
+        base = os.environ.get("OPENAI_BASE_URL") or "https://api.openai.com/v1"
     if not key:
         raise RuntimeError("OPENAI_API_KEY / DEEPSEEK_API_KEY is not set")
     payload = {

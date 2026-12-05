@@ -1,8 +1,8 @@
 {
  "feature_tests_only": {
-  "total": 93,
-  "killed": 76,
-  "score": 0.8172,
+  "total": 95,
+  "killed": 78,
+  "score": 0.8211,
   "by_operator": {
    "binop": {
     "killed": 6,
@@ -17,8 +17,8 @@
     "total": 8
    },
    "const": {
-    "killed": 16,
-    "total": 19
+    "killed": 18,
+    "total": 21
    },
    "drop_not": {
     "killed": 3,
@@ -181,9 +181,9 @@
   ]
  },
  "with_module_regression_tests": {
-  "total": 93,
-  "killed": 76,
-  "score": 0.8172,
+  "total": 95,
+  "killed": 78,
+  "score": 0.8211,
   "by_operator": {
    "binop": {
     "killed": 6,
@@ -198,8 +198,8 @@
     "total": 8
    },
    "const": {
-    "killed": 16,
-    "total": 19
+    "killed": 18,
+    "total": 21
    },
    "drop_not": {
     "killed": 3,
@@ -361,11 +361,12 @@
    }
   ],
   "extra_tests": [
-   "tests/test_termui.py"
+   "tests/test_termui.py",
+   "tests/test_utils"
   ]
  },
- "score": 0.8172,
- "score_with_regression": 0.8172,
- "killed": 76,
- "total": 93
+ "score": 0.8211,
+ "score_with_regression": 0.8211,
+ "killed": 78,
+ "total": 95
 }

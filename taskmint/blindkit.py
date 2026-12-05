@@ -47,7 +47,8 @@ def grade(tasks_dir: Path, kits: Path, run: str | None = None) -> None:
     """Grade every kit; with run=<name>, write evidence/calibration/<name>.json instead of blind_solves."""
     base = ensure_base(CLICK, ROOT / "work")
     wt = make_worktree(base, ROOT / "work" / "wt-blindgrade", CLICK.base_commit)
-    bpass = json.loads(next((ROOT / "work").glob("baseline-*.json")).read_text())
+    from .pipeline import baseline_pass
+    bpass = sorted(baseline_pass(ROOT / "work"))
     results = {}
     for d in sorted(p for p in kits.iterdir() if (p / "TASK.md").exists()):
         task = tasks_dir / d.name
@@ -94,7 +95,7 @@ def grade(tasks_dir: Path, kits: Path, run: str | None = None) -> None:
 if __name__ == "__main__":
     cmd = sys.argv[1]
     tasks = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "tasks"
-    kits = Path(sys.argv[3]) if len(sys.argv) > 3 else Path("C:/dev/innodata/blind")
+    kits = Path(sys.argv[3]) if len(sys.argv) > 3 else ROOT / "work" / "blind-kits"
     if cmd == "make":
         make(tasks, kits)
     else:

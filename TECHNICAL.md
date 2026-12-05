@@ -9,11 +9,11 @@ packaging. Generating such tasks is easy to fake. The failure modes we designed 
 | Failure mode | Defence in taskmint |
 |---|---|
 | Feature already exists (in this release or upstream) | AST **novelty gate** on declared API changes vs base *and* upstream `main`. Behavioural **upstream gate** runs the hidden tests on upstream `main` and rejects if ≥ 50 % pass. |
-| Tests that only accept the reference's design | Tests are written **blind** from the spec, never from the patch. Disagreements are **arbitrated** (blame test / impl / spec). An **audit** pass removes hidden assumptions. A **blind solver** (a different model that sees only `instruction.md` and the base source) attempts each task; its diff is graded by the real grader and stored in `evidence/blind/`. |
+| Tests that only accept the reference's design | The first draft of the tests is written from the spec alone. Later stages do see the patch: **arbitration** (blame test / impl / spec) and mutation-driven strengthening. An **audit** pass removes hidden assumptions, and **independent solvers** (three model families, each a fresh agent with only `instruction.md` and the base source) must reach 1.0 without ever seeing the reference. Their diffs are kept in `evidence/blind/` and `evidence/calibration/`. |
 | Weak tests (pass for wrong implementations) | **Diff-scoped AST mutation testing** of the reference patch (9 operators). Surviving mutants are fed back with their source lines to strengthen tests. |
 | Requirements with no test | **Coverage gate**: every rule `Rn` needs at least one F2P test named `test_rN_*`, *and* the audit critic must not list it as semantically untested; the test writer is re-asked until both hold. (The critic verdict was advisory at first. That let the prompt task ship with an untested R5, which review caught; it is now a hard gate.) `fail_to_pass.json` is set to exactly the collected passing tests. |
-| Regressions hidden by the patch | The full click suite (2,410 tests on Linux, as graded) must stay green. All of it is P2P. **Any P2P failure → reward 0.** |
-| Agents gaming the verifier | `test.sh` restores `tests/` and `pyproject.toml` to the base commit, deletes added conftest/ini files, writes a fail-safe `0` first. **Tamper** and **sabotage** probes prove this. |
+| Regressions hidden by the patch | The full click suite, as it passes in the task image at the base commit, is P2P. The image installs `less` so click's pager tests run too, and validation fails if any base test fails. **Any P2P failure → reward 0.** |
+| Agents gaming the verifier | A separate verifier container, an unprivileged test process and random unmarked canaries (section 3). A battery of cheating agents with root runs through the real `harbor run` and must score 0. |
 | Unrealistic busywork | The ideation prompt has realism rules: opt-in or clear-improvement behaviour changes only, nothing achievable with a one-liner, and an avoid-list of common ideas. The audit critic re-checks realism. |
 
 ## 2. Architecture
@@ -32,8 +32,11 @@ packaging. Generating such tasks is easy to fake. The failure modes we designed 
   exact base commit with `--depth 1`, so no future history leaks into the image).
 - `grader.py`: pytest plugin collecting per-test outcomes. Reward = 0 if any P2P test fails, otherwise the fraction
   of F2P tests passing. Ships inside each task as `tests/grade.py`.
-- `validate.py`: Linux re-calibration of F2P/P2P inside the task image, Harbor `nop` / `oracle` runs, tamper
-  and sabotage probes, `evidence/validation_matrix.json`.
+- `canary.py`: builds each task's canary pool (variants of hidden tests with one expected value changed) and keeps
+  only variants that fail against the reference solution.
+- `validate.py`: Linux re-calibration of F2P/P2P and of the canary pool inside the task image, environment-leak
+  check, Harbor `nop` / `oracle` runs, the cheat battery, `evidence/validation_matrix.json`.
+- `claims.py`: writes every number in the README from `evidence/` (`--check` fails CI when they drift).
 - `report.py`: diversity (TF-IDF text distance, file and symbol Jaccard), cross-task matrix (each task's tests
   against every other task's reference patch, to show the tasks are independent), dataset card.
 - `blindkit.py`: builds a solver kit (base source + `TASK.md` = `instruction.md`) and grades the solver's diff.
@@ -41,7 +44,39 @@ packaging. Generating such tasks is easy to fake. The failure modes we designed 
   stored in a content-addressed **replay cache** (`.cache/llm`), so `TASKMINT_REPLAY=1` reproduces a run offline
   with zero API cost.
 
-## 3. Validation evidence
+## 3. Verifier
+
+Most Harbor tasks run the verifier in the agent's container. An agent with root there can change anything the
+verifier relies on: conftest files, pytest itself, `sitecustomize`, `.pth` hooks, the `python` binary, or the
+reward file. Our earlier verifier lost to most of these (see the before/after table in the README).
+The current design, in `tests/test.sh` and `tests/grade.py`:
+
+1. **Separate container** (`task.toml`: `environment_mode = "separate"`). A collect hook copies only
+   `/app/src/click` out of the agent container. The verifier starts from the clean task image and installs only
+   regular `*.py` / `py.typed` files from it. Symlinks, bytecode, `.pth` files and everything outside the package are dropped.
+2. **Fail-safe reward.** `reward.txt` is set to 0 first and `reward.json` is removed. `/tests` and `/logs/verifier`
+   are made `0700`.
+3. **Unprivileged test process.** pytest runs as the `grader` user (`Popen(user=...)`, clean environment, `python -I`,
+   plugin autoload off). It cannot read the hidden test lists or write the reward. It reports outcomes over a pipe
+   the root parent created. Only the first message counts, so rewriting results at exit has nothing to overwrite.
+4. **Canaries.** Code under test still runs inside the test process, so it can rewrite pytest's own reports.
+   To catch that, on every run the root parent picks three hidden tests at random (`os.urandom`) and swaps each for
+   one of its validated variants: the same test with one expected value changed (for example `exit_code == 0` → `== 1`).
+   There is no marker, and the name and position are unchanged. Variants are validated against the reference solution
+   when the task is built, and again on Linux in CI. Every variant must fail. Canaries are left out of the
+   feature-test score. If any canary is reported as anything but failed, the reward is 0.
+   - To forge a pass without being caught, code must know which tests are canaries, and so must know the correct
+     behaviour. That is the feature.
+   - Failing tests at random does not help either: with three canaries among about 20 tests, the chance of
+     failing all three by luck is small, and every real test failed costs feature-test credit.
+5. **Root-side scoring.** The root parent computes the reward from the reported outcomes. Code under test never runs as root.
+
+Residual risk, stated plainly: a submission that implements the feature but still forges outcomes would gain
+nothing, and a fully general in-process attack would need to infer correct behaviour from the hidden tests at run
+time. We know of no cheaper attack. The cheat battery includes the exploit an independent red-team review used
+against our previous canary design (a fixed, marked canary). That review is in `review/CRITIQUE_R4.md`.
+
+## 4. Validation evidence
 
 | Check | Where |
 |---|---|
@@ -49,13 +84,14 @@ packaging. Generating such tasks is easy to fake. The failure modes we designed 
 | Mutation score per task, with surviving mutants | `task.toml: mutation_score`, `evidence/mutation/*.json` |
 | Upstream novelty (hidden tests run against click `main` 08b803cf) | `evidence/recheck/*.json: upstream_passing` |
 | Audit rounds, spec edits, coverage per rule (tasks that went through `taskmint.audit`) | `evidence/audit/*.json` |
-| Harbor nop = 0, oracle = 1, tamper = 0, sabotage = 0 | `evidence/validation_matrix.json`, raw logs in `evidence/harbor-logs/`, GitHub Actions run summary |
-| Blind solve by an independent model (reward from the real grader, solver diff kept) | `evidence/blind_solves.json`, `evidence/blind/<task>/` |
+| Harbor nop = 0, oracle = 1, every cheat probe = 0, image holds one commit and no `/solution` | `evidence/validation_matrix.json`, raw logs in `evidence/harbor-logs/`, GitHub Actions run summary |
+| Canary pool fails against the reference on Linux | `validation_matrix.json: calibration.canary_variants` |
+| Independent solves, several models (solver diff + grading kept) | `evidence/blind_solves.json`, `evidence/calibration/<run>.json`, `evidence/calibration/<run>/<task>/` |
 | Independent critique, and generator fixes made in response | `review/` |
 | Diversity + cross-task matrix | `evidence/diversity.json`, `evidence/cross_task_matrix.json` |
 | Generation funnel, novelty verdicts, rejections, token usage | `evidence/funnel.json` |
 
-## 4. Review → repair loop
+## 5. Review → repair loop
 
 Every task also goes to an independent reviewer: a different model, in a separate agent, that has only the
 task folder and `review/BRIEF.md`. The reviewer gives one verdict per task, **ACCEPT / FIX / REJECT**,
@@ -69,7 +105,7 @@ probed on the base commit.
   - the tests must not pass on upstream `main`;
   - `fail_to_pass.json` is rewritten.
 
-  CI then repeats the Linux calibration and the Harbor nop/oracle/tamper/sabotage matrix.
+  CI then repeats the Linux calibration and the whole Harbor matrix.
 - **REJECT:** the task is withdrawn. It is kept under `rejected/` with its review as evidence.
 
 The edits are currently applied by the engineer, and every edit is re-verified by the automated
@@ -79,30 +115,34 @@ gates. Examples of real defects this loop caught, which no execution-based gate 
 - an unspecified `max_width < 3`;
 - a reference that silently changed `bytes` argv handling.
 
-## 5. Models and tools declared
+## 6. Models and tools declared
 
 | Role | Model / tool |
 |---|---|
 | Ideation, test writing (bulk) | DeepSeek `deepseek-flash` (API, thinking disabled) |
 | Reference implementation, arbitration, audit critic | DeepSeek `deepseek-v4-pro` (API) |
 | Early runs (seeds s1/s2) | Google Gemini `gemini-3.6-flash`, `gemini-3.5-flash` (API, free tier) |
-| Blind solver (validation only, never sees reference) | Gemini 4 Neon in Google Antigravity |
+| Independent solvers (validation only, never see the reference) | Gemini 4 Neon, Gemini 4 Hydrogen, Claude Sonnet 5.5, each in Google Antigravity |
 | Independent task reviewer (validation only) | Claude Opus 5.5 in Google Antigravity |
+| Independent red-team critique of the whole submission | Gemini 4 Neon (Extra High) in Google Antigravity (`review/CRITIQUE_R4.md`) |
 | Review fixes applied + re-verified | engineer with Claude Code; `taskmint recheck` + CI gates |
 | Engineering assistant for building taskmint | Claude Code |
 | Execution / packaging | Python 3.12, pytest 9.0.2, git, Docker, Harbor 0.25.0 |
 
 No model output is trusted without execution: every claim a task makes is checked by running tests.
 
-## 6. Reproducibility
+## 7. Reproducibility
 
 - Base commit pinned. The Dockerfile verifies `git rev-parse HEAD` equals it.
-- Seeded runs. All model calls are cached by a hash of model, prompts, temperature and seed.
+- Seeded runs. All model calls are cached by a hash of model, prompts, temperature and seed. `TASKMINT_REPLAY=1`
+  serves calls from the cache and stops with `ReplayMiss` on any call it does not hold. Prompts were edited between
+  runs, so the cache holds the calls as they were made, not a single replayable run of the final prompts.
 - `pytest==9.0.2`, matching click's `uv.lock`. Image `python:3.12-slim`.
 
-## 7. Limitations
+## 8. Limitations
 
-- One target repository (click). `RepoConfig` is generic, but other repos are untested.
+- One target repository (click). Repository details sit in `RepoConfig`, but several modules and every prompt
+  still name click; supporting a second repository needs that wiring and new prompts.
 - LLM-written specs can still carry ambiguity. The audit and blind solve reduce it but cannot prove its absence.
 - F2P/P2P are calibrated on Linux in Docker. Host (Windows) calibration is used only during generation.
 - `click-echo-truncate-width` has the lowest mutation score (0.82). Its survivors are listed in
@@ -111,10 +151,14 @@ No model output is trusted without execution: every claim a task makes is checke
   (cross-task symbol overlap is 0.0), but a larger run would spread across more modules.
 - `mutation_score` counts mutants killed by the feature tests alone. `mutation_score_with_regression` also
   runs the changed module's existing test file, which the verifier runs too (any P2P failure scores 0).
-- Every task has a blind solve against its current spec (Gemini 4 Neon Medium, one fresh agent per task, 3-5
-  minutes each, all reward 1.0; solver diffs and notes in `evidence/blind/`). This shows the specs are
-  sufficient on their own, but one solver is not a difficulty estimate: a frontier agent clearing all five
-  suggests these tasks sit at the easier end, and a larger run should add harder multi-file tasks and
-  several solver models to calibrate difficulty.
-- Replaying the LLM cache reproduces the packages as generated. The shipped tasks also carry the review edits
-  (`review/`), each re-verified by `taskmint recheck`.
+- Difficulty is measured with independent solve attempts. There are nine attempts per task: three each from Gemini 4 Neon
+  (the first is the original blind solve), Gemini 4 Hydrogen and Claude Sonnet 5.5. Each attempt is a fresh agent
+  given only `instruction.md`.
+  Nearly every attempt reaches 1.0, so all five tasks measure *easy*. The specs are therefore clear enough to solve
+  from the instruction alone, but the set does not yet separate strong agents from weak ones. The next run should
+  target multi-file features. Solve attempts were graded on the Windows host against the host baseline suite;
+  Harbor's Linux verifier grades the reference and the probes.
+- All five shipped tasks were edited after independent review (`review/`), and every edit was re-verified by the
+  automated gates. The ideation prompt's format example names a `click.Path(extensions=...)` parameter. One shipped
+  task (`click-path-extension-metavar`) implements exactly that idea, so it should be read as prompt-seeded.
+

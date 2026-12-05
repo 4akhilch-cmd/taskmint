@@ -54,7 +54,9 @@
    }
   },
   "survivors": [],
-  "extra_tests": []
+  "extra_tests": [
+   "tests/test_types"
+  ]
  },
  "score": 1.0,
  "score_with_regression": 1.0,

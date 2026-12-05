@@ -15,7 +15,7 @@ language = "python"
 test_runner = "pytest"
 task_type = "behaviour_change"
 axis = "termui-testing"
-mechanism = "prompt"
+mechanism = "termui.prompt value processing"
 difficulty = "easy"
 estimated_minutes = 40
 fail_to_pass_count = 19
@@ -24,7 +24,7 @@ mutation_score = 1.0
 mutation_score_with_regression = 1.0
 upstream_novelty_checked_against = "08b803cf32ceb2ae6a772c62d5da42757a897d44"
 generator = "taskmint"
-generator_models = ["deepseek:deepseek-flash", "deepseek:deepseek-v4-pro"]
+generator_models = ["gemini:gemini-3.6-flash", "gemini:gemini-3.5-flash", "deepseek:deepseek-v4-pro (audit)"]
 
 [verifier]
 timeout_sec = 900.0
