@@ -110,6 +110,33 @@ How it holds (details in [TECHNICAL.md](TECHNICAL.md#3-verifier)):
 `reward = 0` if any of the 2,434 regression tests fails or fewer than half of the hidden tests pass;
 otherwise `reward = passed hidden tests / hidden tests`.
 
+## What one task looks like
+
+[`click-path-extension-metavar`](tasks/click-path-extension-metavar/): the agent gets `instruction.md`, eight numbered
+rules with exact messages, for example:
+
+> R3. **Disallowed suffix fails with an exact message.** For `click.Path(exists=True, file_okay=True,
+> dir_okay=False, extensions=[".json", ".yaml"])`, when an existing `"a.txt"` is provided, `CliRunner.invoke`
+> exits with code `2` and the output contains exactly:
+> `Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).`
+
+The verifier holds 27 hidden tests (at least two per rule) and click's 2,434 existing tests. Inside the sandbox a
+hidden test only records what it observed; the expected values stay with the root verifier:
+
+```python
+# tests/test_feature_path_extension_metavar.py, as the agent's code sees it at grading time
+def test_r3_disallowed_suffix_exact_message(runner, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / 'a.txt').write_text('')
+    result = runner.invoke(make_cli(['.json', '.yaml']), ['--cfg', 'a.txt'])
+    _tm.obs(7, (result.exit_code,))     # sealed.json, root only:  __v[0] == 2
+    _tm.obs(8, (result.output,))        # "Invalid value for '--cfg': File 'a.txt' does not ..." in __v[0]
+```
+
+The reference solution is a 95-line patch to `types.py`, kept out of the agent's image. The factory is currently
+wired to pallets/click; a second repository needs its own `RepoConfig` (pinned commit, test command) and a
+repo map for the prompts.
+
 ## For a data buyer: cost, yield, failure modes
 
 | | Measured | Notes |
