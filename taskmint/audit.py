@@ -40,9 +40,10 @@ def coverage(instruction: str, f2p: list[str]) -> tuple[list[int], dict[int, int
 
 
 def audit_task(task_dir: Path, st: Settings, work: Path, rounds: int = 2) -> dict:
-    cfg = CLICK
+    from .repo import repo_for_task
+    cfg = repo_for_task(task_dir)
     base = ensure_base(cfg, work)
-    slug = task_dir.name.removeprefix("click-")
+    slug = task_dir.name.removeprefix(f"{cfg.name}-")
     state_file = next((work / "runs").glob(f"*/tasks/{slug}/state.json"), None)
     t = TaskState(**json.loads(state_file.read_text(encoding="utf-8"))) if state_file else TaskState(slug=slug, candidate={})
     t.instruction = (task_dir / "instruction.md").read_text(encoding="utf-8")
@@ -54,10 +55,10 @@ def audit_task(task_dir: Path, st: Settings, work: Path, rounds: int = 2) -> dic
     wt_gold = make_worktree(base, work / "wt" / f"{slug}-agold", cfg.base_commit)
     apply_patch(wt_gold, t.patch)
     from .pipeline import baseline_pass
-    bpass = baseline_pass(work)
+    bpass = baseline_pass(work, cfg)
 
     for rnd in range(rounds):
-        p = prompt("audit", base_ref=cfg.base_ref, instruction=t.instruction, patch=t.patch[:40000], tests=t.tests)
+        p = prompt("audit", cfg, base_ref=cfg.base_ref, instruction=t.instruction, patch=t.patch[:40000], tests=t.tests)
         v = llm.extract_json(llm.complete(st.judge_model, SYSTEM, p, role="audit", temperature=0.1,
                                           json_mode=True, salt=f"audit:{rnd}"))
         applied = 0

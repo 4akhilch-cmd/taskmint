@@ -85,8 +85,10 @@ SYSTEM = ("You are an expert Python engineer and a meticulous benchmark designer
           "You follow output format instructions exactly.")
 
 
-def prompt(name: str, **kw) -> str:
-    return (PROMPTS / f"{name}.md").read_text(encoding="utf-8").format(**kw)
+def prompt(name: str, cfg: RepoConfig | None = None, **kw) -> str:
+    """prompts/<repo>/<name>.md when the repository has its own version, else prompts/<name>.md (click's)."""
+    own = PROMPTS / cfg.name / f"{name}.md" if cfg is not None else None
+    return (own if own is not None and own.exists() else PROMPTS / f"{name}.md").read_text(encoding="utf-8").format(**kw)
 
 
 @dataclass
@@ -133,16 +135,17 @@ class TaskState:
 # ----------------------------------------------------------------------------- ideation
 
 def ideate(cfg: RepoConfig, base: Path, st: Settings) -> list[dict]:
+    pr = profile(cfg)
     p = prompt(
-        "ideate_hard" if st.difficulty == "hard" else "ideate",
+        "ideate_hard" if st.difficulty == "hard" else "ideate", cfg,
         base_ref=cfg.base_ref,
         base_commit=cfg.base_commit,
         repo_map=repo_map(base, cfg),
         n_candidates=st.n_candidates,
-        axes="\n".join(f"- {k}: {v}" for k, v in AXES.items() if not st.axes or k in st.axes),
+        axes="\n".join(f"- {k}: {v}" for k, v in pr["axes"].items() if not st.axes or k in st.axes),
         n_behaviour_change=st.n_behaviour_change,
-        scope_rule=HARD_SCOPE if st.difficulty == "hard" else STD_SCOPE,
-        extra_rules=(HARD_EXTRA if st.difficulty == "hard" else "")
+        scope_rule=pr["hard_scope"] if st.difficulty == "hard" else pr["scope"],
+        extra_rules=(pr["hard_extra"] if st.difficulty == "hard" else "")
         + ("Already shipped, do not propose anything similar: " + "; ".join(st.avoid) + "\n" if st.avoid else ""),
     )
     data = llm.extract_json(llm.complete(st.ideate_model or st.gen_model, SYSTEM, p, role="ideate", temperature=0.9,
@@ -286,7 +289,7 @@ def select_diverse(cands: list[dict], n: int, n_behaviour: int) -> list[dict]:
 
 def write_spec(cfg: RepoConfig, base: Path, t: TaskState, st: Settings) -> None:
     files = t.candidate.get("primary_files", [])[:5]
-    p = prompt("spec_hard" if st.difficulty == "hard" else "spec", base_ref=cfg.base_ref, candidate=json.dumps(t.candidate, indent=1),
+    p = prompt("spec_hard" if st.difficulty == "hard" else "spec", cfg, base_ref=cfg.base_ref, candidate=json.dumps(t.candidate, indent=1),
                sources=read_files(base, files, max_chars=200000, focus=json.dumps(t.candidate)))
     text = llm.complete(st.gen_model, SYSTEM, p, role="spec", temperature=0.2, salt=st.seed)
     text = re.sub(r"^```(?:markdown|md)?\s*|\s*```$", "", text.strip())
@@ -439,7 +442,7 @@ def implement(cfg: RepoConfig, base: Path, wt: Path, t: TaskState, st: Settings,
         if not keep:
             reset_clean(wt)
         keep = False
-        p = prompt("implement", base_ref=cfg.base_ref, instruction=t.instruction,
+        p = prompt("implement", cfg, base_ref=cfg.base_ref, instruction=t.instruction,
                    sources=read_files(wt, files, max_chars=300000, focus=t.instruction),
                    feedback=("FEEDBACK FROM THE PREVIOUS ATTEMPT (fix these problems):\n" + feedback) if feedback else "")
         try:
@@ -543,12 +546,68 @@ def test_choice_option(runner):
 '''
 
 
+# Per-repository knobs. click's are the module-level constants above (its prompts are prompts/*.md);
+# another repository brings its own axes, scope rules, test style and prompts (prompts/<repo>/*.md).
+HUMANIZE_STYLE = """import datetime as dt
+
+import pytest
+
+import humanize
+
+
+@pytest.mark.parametrize(
+    "test_input, expected",
+    [
+        (100, "100"),
+        (1000, "1,000"),
+        (10123, "10,123"),
+        ("1000000", "1,000,000"),
+    ],
+)
+def test_intcomma(test_input, expected):
+    assert humanize.intcomma(test_input) == expected
+
+
+def test_naturalsize_binary():
+    assert humanize.naturalsize(3000000, binary=True) == "2.9 MiB"
+"""
+
+PROFILES = {
+    "humanize": {
+        "axes": {
+            "numbers": "number formatting: intcomma, intword, apnumber, ordinal, fractional, scientific, clamp, metric",
+            "filesize": "file sizes: naturalsize, binary/GNU suffixes, precision and units",
+            "time": "dates and durations: naturaltime, naturaldelta, naturaldate, precisedelta, units and rounding",
+            "lists": "list joining: natural_list and similar text assembly",
+            "i18n": "localisation: activate/deactivate, translated output, locale-aware separators",
+            "api-validation": "argument validation, error messages, edge values (negative, zero, None, inf, NaN)",
+        },
+        "scope": "5. Implementable as a focused patch of roughly 25-150 lines in 1-3 files under src/humanize/, keeping every existing test passing (unless the candidate is a behaviour change, in which case list exactly which observable behaviour changes; it must not require editing existing tests).",
+        "hard_scope": ("5. HARD task: needs a coordinated patch of roughly 140-300 non-docstring lines across 2-4 "
+                       "substantive modules under src/humanize/ (__init__.py re-exports do not count), with interacting "
+                       "rules where a naive single-function change fails several tests. Every existing test keeps "
+                       "passing."),
+        "hard_extra": ("Difficulty: these tasks are used to separate strong coding agents from weak ones. Prefer features "
+                       "whose correct implementation requires understanding how humanize's pieces interact (rounding "
+                       "and unit selection, plural and translation handling, shared helpers between number, filesize and "
+                       "time formatting), with edge cases that a quick implementation gets wrong. Still realistic, still "
+                       "fully specifiable.\n"),
+        "style": HUMANIZE_STYLE,
+    },
+}
+
+
+def profile(cfg: RepoConfig) -> dict:
+    return PROFILES.get(cfg.name) or {"axes": AXES, "scope": STD_SCOPE, "hard_scope": HARD_SCOPE,
+                                      "hard_extra": HARD_EXTRA, "style": STYLE_SNIPPET}
+
+
 def test_file_rel(t: TaskState) -> str:
     return f"tests/test_feature_{t.slug.replace('-', '_')}.py"
 
 
 def write_tests(cfg: RepoConfig, t: TaskState, st: Settings, feedback: str = "", rnd: int = 0) -> None:
-    p = prompt("tests", base_ref=cfg.base_ref, instruction=t.instruction, style=STYLE_SNIPPET,
+    p = prompt("tests", cfg, base_ref=cfg.base_ref, instruction=t.instruction, style=profile(cfg)["style"],
                feedback=feedback)
     text = llm.complete(st.test_model, SYSTEM, p, role="tests", temperature=0.2, salt=f"{st.seed}:t{rnd}")
     text = re.sub(r"^```(?:python)?\s*|\s*```$", "", text.strip())
@@ -595,7 +654,7 @@ def reconcile(cfg: RepoConfig, base: Path, wt_base: Path, wt_gold: Path, t: Task
         if rnd == st.reconcile_rounds:
             break
         details = _failure_details(wt_gold, cfg, gold_fail[:6])
-        p = prompt("arbitrate", base_ref=cfg.base_ref, instruction=t.instruction, patch=t.patch[:30000],
+        p = prompt("arbitrate", cfg, base_ref=cfg.base_ref, instruction=t.instruction, patch=t.patch[:30000],
                    tests=t.tests, failures=details)
         verdict = llm.extract_json(llm.complete(st.gen_model, SYSTEM, p, role="arbitrate", temperature=0.1,
                                                 json_mode=True, salt=f"{st.seed}:a{rnd}"))

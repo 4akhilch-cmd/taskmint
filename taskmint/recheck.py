@@ -22,7 +22,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def recheck(task: Path, work: Path) -> dict:
-    cfg = CLICK
+    from .repo import repo_for_task
+    cfg = repo_for_task(task)
     base = ensure_base(cfg, work)
     slug = task.name
     feat = next((task / "tests" / "feature").glob("*.py"))

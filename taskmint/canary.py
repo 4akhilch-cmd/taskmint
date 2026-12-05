@@ -1309,7 +1309,8 @@ def pool_for(feature_file: str, variants: list[dict], n_tests: int | None = None
 
 def build(task: Path) -> dict:
     """Generate + validate the pool against the reference solution on this host."""
-    from .repo import CLICK, apply_patch, ensure_base, make_worktree, outcomes, reset_clean
+    from .repo import apply_patch, ensure_base, make_worktree, outcomes, repo_for_task, reset_clean
+    cfg = repo_for_task(task)
 
     root = Path(__file__).resolve().parent.parent
     feature = next((task / "tests" / "feature").glob("test_*.py"))
@@ -1322,13 +1323,14 @@ def build(task: Path) -> dict:
     cands = [v for _, v in scored]
     pen_by_key = {(v["test"], v["new"]): pen for pen, v in scored}
 
-    base = ensure_base(CLICK, root / "work")
-    wt = make_worktree(base, root / "work" / "wt-canary", CLICK.base_commit)
+    base = ensure_base(cfg, root / "work")
+    wt = make_worktree(base, root / "work" / ("wt-canary" if cfg.name == "click" else f"wt-canary-{cfg.name}"),
+                       cfg.base_commit)
     reset_clean(wt)
     apply_patch(wt, (task / "solution" / "solution.patch").read_text(encoding="utf-8"))
     rel = f"tests/{VALIDATION_FILE}"
     (wt / rel).write_text(validation_module(text, cands), encoding="utf-8", newline="\n")
-    o = outcomes(wt, CLICK, [rel])
+    o = outcomes(wt, cfg, [rel])
     validated = select(cands, o, rel, limit=None)
 
     by_test: dict[str, list[tuple[float, dict]]] = {}
