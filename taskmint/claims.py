@@ -202,9 +202,19 @@ def _sealed_row(tasks: list[str]) -> str:
     eq = _j(EV / "sealed_equivalence.json", {})
     rows = [r for t in tasks for r in (eq.get(t) or [])]
     pairs, mism = len(rows), sum(bool(r.get("mismatches")) for r in rows)
-    return (f"**{sealed}/{tot}** hidden-test assertions keep their expected value outside the agent's sandbox "
-            f"(judged by the root verifier); {tests - open_tests}/{tests} hidden tests have at least one sealed check"
-            + (f"; sealed and plain grading agree on {pairs - mism}/{pairs} (task, solution) pairs" if pairs else ""))
+    raises = sum(m.get("raises_total", 0) for m in metas)
+    raises_sealed = sum(m.get("raises_sealed", 0) for m in metas)
+    p2p = _j(ROOT / "tasks" / tasks[0] / "tests" / "sealed_p2p.json") if tasks else None
+    reg = ""
+    if p2p:
+        reg = (f"; the repository's own regression tests are sealed the same way: {p2p['tests_with_sealed_check']}"
+               f"/{len(p2p['sequences'])} have a root-side check ({len(p2p['sites'])} checks), so a regression "
+               f"cannot be hidden by rewriting its reported result")
+    return (f"**{sealed}/{tot}** hidden-test assertions and {raises_sealed}/{raises} `pytest.raises` blocks keep their "
+            f"expected value outside the agent's sandbox (judged by the root verifier); {tests - open_tests}/{tests} "
+            f"hidden tests have at least one sealed check"
+            + (f"; sealed and plain grading agree on {pairs - mism}/{pairs} (task, solution) pairs" if pairs else "")
+            + reg)
 
 
 def render(text: str, blocks: dict[str, str]) -> str:

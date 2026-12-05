@@ -27,6 +27,7 @@ import ast
 import base64
 import copy
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -74,9 +75,10 @@ def _vref(i: int) -> ast.Subscript:
 class _Split(ast.NodeTransformer):
     """Replace maximal literal-free sub-expressions by __v[i]; collect them (deduplicated when side-effect free)."""
 
-    def __init__(self, bound: set[str] | None = None):
+    def __init__(self, bound: set[str] | None = None, pnames: set[str] | None = None):
         self.parts: list[ast.expr] = []
         self.bound = bound or set()
+        self.pnames = pnames or set()
         self.bad = False
 
     def _part(self, node: ast.expr) -> ast.Subscript:
@@ -112,7 +114,12 @@ class _Split(ast.NodeTransformer):
         if isinstance(node, ast.FormattedValue):  # f"...{x}...": record x, format in the root
             node.value = self.visit(node.value)
             return node
+        if isinstance(node, ast.Name) and node.id in self.pnames and isinstance(node.ctx, ast.Load):
+            # a parametrize argument: its value per test id is stored with the expectations (root side)
+            return ast.Subscript(value=ast.Name(id="__p", ctx=ast.Load()), slice=ast.Constant(node.id),
+                                 ctx=ast.Load())
         if isinstance(node, ast.expr) and not isinstance(node, ast.Constant) and not _has_const(node) \
+                and not (_uses(node, self.pnames) and not isinstance(node, ast.Call)) \
                 and not (isinstance(node, ast.Name) and (node.id in SAFE_BUILTINS or node.id in self.bound)) \
                 and not _uses(node, self.bound):
             return self._part(node)
@@ -121,7 +128,7 @@ class _Split(ast.NodeTransformer):
 
 def _root_names_ok(expr: ast.AST, bound: set[str] = frozenset()) -> bool:
     for n in ast.walk(expr):
-        if isinstance(n, ast.Name) and n.id != "__v" and n.id not in SAFE_BUILTINS and n.id not in bound:
+        if isinstance(n, ast.Name) and n.id not in ("__v", "__p") and n.id not in SAFE_BUILTINS and n.id not in bound:
             return False
         if isinstance(n, ast.Attribute) and n.attr.startswith("_"):
             return False
@@ -223,8 +230,24 @@ def _mask_names(tree: ast.Module) -> dict[str, str]:
     return names
 
 
+def _param_names(fn: ast.FunctionDef) -> set[str]:
+    """Argument names given by @pytest.mark.parametrize (not indirect ones: those go through a fixture)."""
+    out: set[str] = set()
+    for d in fn.decorator_list:
+        if not (isinstance(d, ast.Call) and ast.unparse(d.func).endswith("mark.parametrize") and d.args):
+            continue
+        if any(k.arg == "indirect" for k in d.keywords):
+            continue
+        a = d.args[0]
+        if isinstance(a, ast.Constant) and isinstance(a.value, str):
+            out |= {x.strip() for x in a.value.split(",") if x.strip()}
+        elif isinstance(a, (ast.Tuple, ast.List)):
+            out |= {e.value for e in a.elts if isinstance(e, ast.Constant) and isinstance(e.value, str)}
+    return out
+
+
 def seal_source(src: str, start_site: int = 0, skip: set[int] | None = None,
-                lines: dict[int, list[int]] | None = None, mask: bool = False):
+                lines: dict[int, list[int]] | None = None, mask: bool = False, params: bool = True):
     """Return (sandbox source, {site: root expression}, number of asserts left open[, {masked: real name}])."""
     tree = ast.parse(src)
     sites: dict[int, str] = {}
@@ -252,7 +275,12 @@ def seal_source(src: str, start_site: int = 0, skip: set[int] | None = None,
     class Rewrite(ast.NodeTransformer):
         consts: dict[str, ast.expr] = {}
 
+        pnames: set[str] = set()
+
         def visit_FunctionDef(self, fn):
+            prev_p = self.pnames
+            if params and fn.name.startswith("test"):
+                self.pnames = _param_names(fn)
             stores = [n.id for n in ast.walk(fn) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)]
             stores += [a.arg for a in ast.walk(fn.args) if isinstance(a, ast.arg)]
             consts = {}
@@ -267,6 +295,7 @@ def seal_source(src: str, start_site: int = 0, skip: set[int] | None = None,
             prev, self.consts = self.consts, consts
             self.generic_visit(fn)
             self.consts = prev
+            self.pnames = prev_p
             loads = {n.id for n in ast.walk(fn) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
             fn.body = [st for st in fn.body
                        if not (isinstance(st, ast.Assign) and len(st.targets) == 1
@@ -277,13 +306,14 @@ def seal_source(src: str, start_site: int = 0, skip: set[int] | None = None,
         def visit_Assert(self, node: ast.Assert):
             nonlocal open_count
             test = _Subst(self.consts).visit(copy.deepcopy(node.test))
-            if not _has_const(test):
+            pn = {n.id for n in ast.walk(test) if isinstance(n, ast.Name)} & self.pnames
+            if not _has_const(test) and not pn:
                 return node
             if any(isinstance(n, _UNSAFE) for n in ast.walk(test)) or node.lineno in skip:
                 open_count += 1
                 return node
             bound = _bound(test)
-            sp = _Split(bound)
+            sp = _Split(bound, pn - bound)
             root_expr = sp.visit(ast.parse(ast.unparse(test), mode="eval").body)
             if sp.bad or not sp.parts or not _root_names_ok(root_expr, bound) or not _states_expectation(root_expr):
                 open_count += 1
@@ -327,6 +357,49 @@ def seal_source(src: str, start_site: int = 0, skip: set[int] | None = None,
 
 # ---------------------------------------------------------------- build + equivalence check
 
+_PARAMS_SCRIPT = r"""
+import json, sys
+sys.path.insert(0, sys.argv[1])
+import grade as g
+import pytest
+out = {}
+class P:
+    def pytest_collection_modifyitems(self, items):
+        for it in items:
+            cs = getattr(it, "callspec", None)
+            if cs is not None:
+                out[it.nodeid] = {k: g.encode_obs(v) for k, v in cs.params.items()}
+pytest.main(["--collect-only", "-q", "-p", "no:cacheprovider", *sys.argv[3:]], plugins=[P()])
+open(sys.argv[2], "w", encoding="utf-8").write(json.dumps(out))
+"""
+
+
+def _collect_params(wt: Path, files: list[str]) -> dict:
+    """{node id: {parametrize argument: encoded value}} of the reference checkout."""
+    import shutil
+    import subprocess
+    import tempfile
+    from .repo import CLICK, test_env
+    d = Path(tempfile.mkdtemp(prefix="tm-params-"))
+    shutil.copy(Path(__file__).with_name("grader.py"), d / "grade.py")
+    (d / "collect.py").write_text(_PARAMS_SCRIPT, encoding="utf-8")
+    subprocess.run([sys.executable, str(d / "collect.py"), str(d), str(d / "out.json"), *files], cwd=wt,
+                   env=test_env(wt, CLICK), capture_output=True, timeout=600)
+    out = json.loads((d / "out.json").read_text(encoding="utf-8"))
+    shutil.rmtree(d, ignore_errors=True)
+    return out
+
+
+def _params_for(seqs: dict, sites: dict, allp: dict) -> dict:
+    """Keep the parametrize values each sealed test's checks refer to."""
+    out = {}
+    for nid, seq in seqs.items():
+        used = {m for s in seq for m in re.findall(r"__p\['(\w+)'\]", sites.get(s, ""))}
+        if used:
+            out[nid] = {k: v for k, v in allp.get(nid, {}).items() if k in used}
+    return out
+
+
 def _feature(task: Path) -> Path:
     return next((task / "tests" / "feature").glob("test_*.py"))
 
@@ -368,6 +441,8 @@ def build(task: Path) -> dict:
     f2p = json.loads((task / "tests" / "fail_to_pass.json").read_text(encoding="utf-8"))
     wt = _worktree(f"{task.name}-ref", (task / "solution" / "solution.patch").read_text(encoding="utf-8"))
     skip: set[int] = set()
+    (wt / rel).write_text(src, encoding="utf-8", newline="\n")
+    allp = _collect_params(wt, [rel])  # parametrize values per (real) test id
     for _ in range(6):
         lines: dict[int, list[int]] = {}
         sealed_src, sites, n_open, names = seal_source(src, skip=skip, lines=lines, mask=True)
@@ -377,7 +452,7 @@ def build(task: Path) -> dict:
         for nid in f2p:
             for site, vals in obs.get(nid, []):
                 if site not in sites or any(isinstance(v, dict) and "__err" in v for v in vals) \
-                        or not evaluate(sites[site], vals):
+                        or not evaluate(sites[site], vals, allp.get(nid)):
                     bad |= set(lines.get(site, [-1]))
         not_passed = [t for t in f2p if outs.get(t) != "passed"]
         if not bad and not not_passed:
@@ -401,6 +476,7 @@ def build(task: Path) -> dict:
                  for n in ast.walk(tree))
     sealed_asserts = sum(len(v) for k, v in lines.items() if not sites[k].startswith("__raised("))
     meta = {"file": rel, "sites": {str(k): v for k, v in sites.items()}, "sequences": seqs, "sizes": sizes,
+            "params": _params_for(seqs, sites, allp),
             "names": names, "asserts_total": asserts, "asserts_sealed": sealed_asserts,
             "raises_total": raises, "raises_sealed": len(sites) - len([k for k in sites if not sites[k].startswith("__raised(")]),
             "asserts_open_with_literals": n_open,
@@ -429,6 +505,7 @@ def build_p2p(out: Path, p2p: list[str]) -> dict:
     files = sorted({t.split("::", 1)[0] for t in p2p})
     plain = {rel: (wt / rel).read_text(encoding="utf-8") for rel in files}
     ok = outcomes(wt, CLICK, files)
+    allp = _collect_params(wt, files)
     p2p = [t for t in p2p if ok.get(t) == "passed"]  # on this platform
     skip: dict[str, set[int]] = {rel: set() for rel in files}
     give_up: set[str] = set()
@@ -451,7 +528,7 @@ def build_p2p(out: Path, p2p: list[str]) -> dict:
         for nid in p2p:
             for site, vals in obs.get(nid, []):
                 if site not in sites or any(isinstance(v, dict) and "__err" in v for v in vals) \
-                        or not evaluate(sites[site], vals):
+                        or not evaluate(sites[site], vals, allp.get(nid)):
                     rel = site_file.get(site)
                     if rel:
                         skip[rel] |= set(lines.get(site, []))
@@ -469,6 +546,7 @@ def build_p2p(out: Path, p2p: list[str]) -> dict:
             if outs.get(nid) == "passed" and nid.split("::", 1)[0] in sealed_files}
     sizes = {nid: _sizes(obs.get(nid, []), sites) for nid in seqs}
     meta = {"sites": {str(k): v for k, v in sites.items()}, "sequences": seqs, "sizes": sizes,
+            "params": _params_for(seqs, sites, allp),
             "files_sealed": sorted(sealed_files), "files_unsealed": sorted(give_up),
             "tests_not_passing_at_build": still,
             "tests_with_sealed_check": sum(1 for q in seqs.values() if q)}
