@@ -23,11 +23,17 @@ rm -rf src/click && mkdir -p src/click
 (cd "$SUB" && find . -type f \( -name '*.py' -o -name 'py.typed' \) -not -path '*/__pycache__/*' -print0) \
   | while IFS= read -r -d '' f; do install -D -m 644 "$SUB/$f" "src/click/$f"; done
 
-# Hidden feature tests (grade.py secretly swaps k of them for canary variants that must fail).
-install -m 644 /tests/feature/*.py tests/
+# Hidden feature tests. Sealed tasks ship tests/feature_sealed/: the same tests with every expected value
+# removed (asserts record observed values; grade.py, as root, checks them against /tests/sealed.json).
+if [ -f /tests/sealed.json ]; then
+  install -m 644 /tests/feature_sealed/*.py tests/
+else
+  install -m 644 /tests/feature/*.py tests/   # legacy: grade.py swaps k of them for canaries that must fail
+fi
 
 python -I /tests/grade.py verify --repo /app --user grader \
   --f2p /tests/fail_to_pass.json --p2p /tests/pass_to_pass.json --canary /tests/canary.json \
+  --sealed /tests/sealed.json \
   --out-dir /logs/verifier
 echo "final reward: $(cat /logs/verifier/reward.txt)"
 exit 0

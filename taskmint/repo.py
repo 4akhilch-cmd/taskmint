@@ -130,18 +130,29 @@ def test_env(repo: Path, cfg: RepoConfig) -> dict:
 
 def outcomes(repo: Path, cfg: RepoConfig, targets: list[str], timeout: int = 1200) -> dict[str, str]:
     """Run pytest on `targets` in `repo` (host python, src on PYTHONPATH); return nodeid -> outcome."""
+    return _outcomes(repo, cfg, targets, timeout)
+
+
+def outcomes_obs(repo: Path, cfg: RepoConfig, targets: list[str], timeout: int = 1200) -> tuple[dict, dict]:
+    """Like outcomes(), for sealed tests: also return the recorded observations (nodeid -> [[site, values]])."""
+    data = _outcomes(repo, cfg, targets, timeout, raw=True)
+    return data.get("outcomes", {}), data.get("obs", {})
+
+
+def _outcomes(repo: Path, cfg: RepoConfig, targets: list[str], timeout: int, raw: bool = False):
     import tempfile
     fd, name = tempfile.mkstemp(prefix=".outcomes-", suffix=".json", dir=repo.parent)
     os.close(fd)
     out = Path(name)
     out.unlink()  # the test process creates it; absence means the run produced nothing
-    sh([sys.executable, str(GRADER_PATH), "outcomes", "--repo", str(repo), "--out", str(out), *targets],
+    sh([sys.executable, str(GRADER_PATH), "outcomes", "--repo", str(repo), "--out", str(out),
+        *(["--obs"] if raw else []), *targets],
        cwd=repo, env=test_env(repo, cfg), timeout=timeout, check=False)
     if not out.exists():
         return {}
     data = json.loads(out.read_text())
     out.unlink(missing_ok=True)
-    return data["outcomes"]
+    return data if raw else data["outcomes"]
 
 
 def run_tests_cmd(repo: Path, cfg: RepoConfig, targets: list[str]) -> list[str]:

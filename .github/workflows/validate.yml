@@ -2,12 +2,13 @@ name: harbor-validation
 
 # Validates every task package in real Docker through Harbor:
 #   Linux F2P/P2P calibration (as the unprivileged grader user), env-leak check, nop = 0.0, oracle = 1.0,
-#   canary re-validation, and a 17-probe cheat battery (16 cheating agents + 1 regression sabotage); deterministic
+#   sealed-assertion verifier (expected values never enter the sandbox), and a 19-probe cheat battery (18 cheating
+#   agents + 1 regression sabotage, incl. two sealed-mode forgers); deterministic
 #   probes must score 0.0, the report-forging probe is gated on its expected reward.
 on:
   push:
     # only what changes a Harbor result: task packages, the verifier, canaries, the validation harness itself
-    paths: ["tasks/**", "taskmint/grader.py", "taskmint/canary.py", "taskmint/validate.py", "taskmint/package.py",
+    paths: ["tasks/**", "taskmint/grader.py", "taskmint/canary.py", "taskmint/validate.py", "taskmint/package.py", "taskmint/seal.py",
             ".github/workflows/validate.yml"]
   workflow_dispatch:
     inputs:

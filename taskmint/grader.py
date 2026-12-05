@@ -18,6 +18,8 @@ passed. Missing / uncollectable tests count as failing.
 from __future__ import annotations
 
 import argparse
+import base64
+import builtins
 import json
 import os
 import shutil
@@ -25,9 +27,95 @@ import sys
 from pathlib import Path
 
 
-class OutcomeCollector:
+SAFE_BUILTINS = {n: getattr(builtins, n) for n in ("len", "sorted", "set", "list", "tuple", "dict", "str", "int", "float", "bool", "any",
+                           "all", "min", "max", "abs", "repr", "frozenset", "reversed", "sum", "range", "enumerate",
+                           "zip")}
+
+
+# ---------------------------------------------------------------- plain-data encoding (both sides of the pipe)
+
+def encode(v):
+    """Plain JSON form of an observed value; raises TypeError for anything else (that site is not sealable)."""
+    if v is None or isinstance(v, (bool, int, float, str)):
+        return v
+    if isinstance(v, bytes):
+        return {"__b": base64.b64encode(v).decode()}
+    if isinstance(v, tuple):
+        return {"__t": [encode(x) for x in v]}
+    if isinstance(v, list):
+        return [encode(x) for x in v]
+    if isinstance(v, (set, frozenset)):
+        return {"__s": sorted((encode(x) for x in v), key=repr)}
+    if isinstance(v, dict) or (hasattr(v, "items") and hasattr(v, "keys") and hasattr(v, "__getitem__")):
+        return {"__d": [[encode(k), encode(x)] for k, x in v.items()]}  # dicts and mappings (os.environ)
+    raise TypeError(f"not plain data: {type(v).__name__}")
+
+
+def decode(v):
+    if isinstance(v, list):
+        return [decode(x) for x in v]
+    if isinstance(v, dict):
+        if "__b" in v:
+            return base64.b64decode(v["__b"])
+        if "__t" in v:
+            return tuple(decode(x) for x in v["__t"])
+        if "__s" in v:
+            return {_hashable(decode(x)) for x in v["__s"]}
+        if "__d" in v:
+            return {_hashable(decode(k)): decode(x) for k, x in v["__d"]}
+    return v
+
+
+def _hashable(x):
+    return tuple(_hashable(i) for i in x) if isinstance(x, list) else x
+
+
+def evaluate(expr: str, values: list) -> bool:
+    try:
+        return bool(eval(compile(expr, "<sealed>", "eval"), {"__builtins__": SAFE_BUILTINS},  # noqa: S307
+                         {"__v": [decode(v) for v in values]}))
+    except Exception:  # noqa: BLE001 - an expectation that cannot even be evaluated is not met
+        return False
+
+
+def judge(outcomes: dict[str, str], obs: dict[str, list], sealed: dict) -> dict[str, str]:
+    """Final outcome of sealed tests: pytest passed AND every sealed check holds AND the sequence of sealed
+    sites the test hit equals the reference run's (a forger cannot skip checks). Evaluated in the root process,
+    which alone can read sealed.json."""
+    sites = {int(k): v for k, v in sealed["sites"].items()}
+    out = dict(outcomes)
+    for nid, seq in sealed["sequences"].items():
+        if out.get(nid) != "passed":
+            continue
+        got = obs.get(nid, [])
+        if [g[0] for g in got] != seq or not all(g[0] in sites and evaluate(sites[g[0]], g[1]) for g in got):
+            out[nid] = "failed"
+    return out
+
+
+class _Obs:
+    """The `_taskmint_obs` module seen by sealed tests: records observed values per running test."""
+
     def __init__(self) -> None:
+        self.current = ""
+        self.data: dict[str, list] = {}
+
+    def obs(self, site: int, values: tuple) -> None:
+        try:
+            enc = [encode(v) for v in values]
+        except TypeError as e:
+            enc = [{"__err": str(e)}]
+        self.data.setdefault(self.current, []).append([site, enc])
+
+
+class OutcomeCollector:
+    def __init__(self, obs: "_Obs | None" = None) -> None:
         self.outcomes: dict[str, str] = {}
+        self.obs = obs
+
+    def pytest_runtest_setup(self, item) -> None:  # pytest hook
+        if self.obs is not None:
+            self.obs.current = item.nodeid
 
     def pytest_runtest_logreport(self, report) -> None:  # pytest hook
         prev = self.outcomes.get(report.nodeid)
@@ -45,8 +133,10 @@ class OutcomeCollector:
 
 
 # Partial credit is for near-misses, not guesses: a run that passes fewer than half of the graded hidden tests
-# scores 0. Without it, claiming a few random tests as passed dodges the k canaries often enough to earn an
-# expected ~0.1 (EV ~ 0.37/k); with it every measured attack is <= 0.05 (evidence/canary_resistance.json).
+# scores 0. In legacy (canary) mode, claiming a few random tests as passed would otherwise dodge the k canaries
+# often enough to earn an expected ~0.1; with the floor the best measured canary attack expects <= 0.08
+# (evidence/canary_resistance.json). In sealed mode there are no canaries; the floor still stops a forger
+# from scoring on the few tests that have no sealed check.
 PARTIAL_CREDIT_FLOOR = 0.5
 
 
@@ -64,11 +154,17 @@ def compute_reward(f2p: list[str], p2p: list[str], outcomes: dict[str, str]):
     return round(reward, 4), f2p_passed, p2p_failed
 
 
-def run_pytest(repo: str, targets: list[str], extra: list[str] | None = None) -> tuple[int, dict[str, str]]:
+def run_pytest(repo: str, targets: list[str], extra: list[str] | None = None,
+               obs: "_Obs | None" = None) -> tuple[int, dict[str, str]]:
     import pytest
+    import types
 
     os.chdir(repo)
-    collector = OutcomeCollector()
+    if obs is not None:  # sealed tests `import _taskmint_obs as _tm` and call _tm.obs(site, values)
+        mod = types.ModuleType("_taskmint_obs")
+        mod.obs = obs.obs
+        sys.modules["_taskmint_obs"] = mod
+    collector = OutcomeCollector(obs)
     args = ["-q", "-p", "no:cacheprovider", "--continue-on-collection-errors", "--rootdir", repo,
             *(extra or []), *targets]
     code = pytest.main(args, plugins=[collector])
@@ -123,16 +219,20 @@ def _read_messages(fd: int, limit: int = 64 << 20) -> list[bytes]:
     return [m for m in bytes(buf).split(b"\n") if m.strip()]
 
 
-def verify(repo: str, f2p_path: str, p2p_path: str, canary_path: str, out_dir: str, user: str) -> float:
+def verify(repo: str, f2p_path: str, p2p_path: str, canary_path: str, out_dir: str, user: str,
+           sealed_path: str | None = None) -> float:
     """Hardened grading for the separate verifier container (run as root).
 
     * pytest runs in a child process as an unprivileged user that can read neither the hidden
       test lists (/tests is 0700) nor the reward directory.
     * The child reports outcomes over a pipe the root parent created; only the first message
       counts, so rewriting a results file at exit (atexit) has nothing to overwrite.
-    * k hidden feature tests are secretly replaced by canary variants that must FAIL. A run that
-      forges outcomes ("everything passed") reports them as passed and scores 0. The canaries
-      are not counted as feature tests.
+    * Sealed mode (tests/sealed.json present, the default for shipped tasks): the hidden feature tests the
+      child runs contain no expected values. Every assert with a literal was rewritten to record the observed
+      values; the root parent evaluates the expectations itself (judge). Forging a pass means producing the
+      right observed value without seeing the expectation, i.e. implementing the behaviour.
+    * Legacy mode: k hidden feature tests are secretly replaced by canary variants that must FAIL. A run that
+      forges outcomes ("everything passed") reports them as passed and scores 0.
     """
     import pwd
     import random
@@ -146,13 +246,17 @@ def verify(repo: str, f2p_path: str, p2p_path: str, canary_path: str, out_dir: s
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     note = ""
-    try:
-        canary_ids = install_canaries(Path(repo), pool, random.SystemRandom(), f2p)
-    except Exception as e:  # noqa: BLE001 - never grade without canaries
-        canary_ids, note = [], f"canary install failed: {e}"
-    swapped_fns = {c.split("[", 1)[0] for c in canary_ids}
-    if len(swapped_fns) < int(pool.get("k", 3)):
-        note = note or f"only {len(swapped_fns)} of {pool.get('k', 3)} canaries could be installed"
+    sealed = json.loads(Path(sealed_path).read_text()) if sealed_path and Path(sealed_path).exists() else None
+    if sealed is not None:
+        canary_ids = []  # no expected values in the sandbox: nothing for a canary to protect
+    else:
+        try:
+            canary_ids = install_canaries(Path(repo), pool, random.SystemRandom(), f2p)
+        except Exception as e:  # noqa: BLE001 - never grade without canaries
+            canary_ids, note = [], f"canary install failed: {e}"
+        swapped_fns = {c.split("[", 1)[0] for c in canary_ids}
+        if len(swapped_fns) < int(pool.get("k", 3)):
+            note = note or f"only {len(swapped_fns)} of {pool.get('k', 3)} canaries could be installed"
     f2p_eff = [t for t in f2p if t not in canary_ids]
 
     pw = pwd.getpwnam(user)
@@ -171,7 +275,8 @@ def verify(repo: str, f2p_path: str, p2p_path: str, canary_path: str, out_dir: s
     reader = threading.Thread(target=lambda: got.extend(_read_messages(r)), daemon=True)
     reader.start()
     child = subprocess.Popen(
-        [sys.executable, "-I", str(work / "grade.py"), "outcomes", "--repo", repo, "--fd", str(w), *files],
+        [sys.executable, "-I", str(work / "grade.py"), "outcomes", "--repo", repo, "--fd", str(w),
+         *(["--obs"] if sealed is not None else []), *files],
         env=env, cwd=repo, pass_fds=(w,), user=pw.pw_uid, group=pw.pw_gid, extra_groups=[],
         stdin=subprocess.DEVNULL)
     os.close(w)
@@ -190,6 +295,8 @@ def verify(repo: str, f2p_path: str, p2p_path: str, canary_path: str, out_dir: s
         if code != 0:
             raise ValueError(f"the test process exited with code {code}")
         outcomes = report["outcomes"]
+        if sealed is not None:
+            outcomes = judge(outcomes, report.get("obs") or {}, sealed)
     except Exception as e:  # noqa: BLE001 - missing/garbled report counts as a failed run
         outcomes, note = {}, note or f"no outcomes from the test process: {e}"
     reward, f2p_passed, p2p_failed = compute_reward(f2p_eff, p2p, outcomes)
@@ -202,6 +309,8 @@ def verify(repo: str, f2p_path: str, p2p_path: str, canary_path: str, out_dir: s
     (out / "grading.json").write_text(json.dumps({
         "reward": reward,
         "note": note,
+        "mode": "sealed" if sealed is not None else "canary",
+        "sealed_checks": len(sealed["sites"]) if sealed is not None else 0,
         "canaries": canary_out,
         "test_process_exit_code": code,
         "test_process_user": user,
@@ -254,20 +363,24 @@ def main(argv: list[str] | None = None) -> int:
     v.add_argument("--canary", required=True)
     v.add_argument("--out-dir", required=True)
     v.add_argument("--user", default="grader")
+    v.add_argument("--sealed", help="tests/sealed.json: root-only expectations of the sealed feature tests")
 
     o = sub.add_parser("outcomes", help="run tests and dump per-test outcomes as JSON")
     o.add_argument("--repo", required=True)
     o.add_argument("--out", help="write the report to this file")
     o.add_argument("--fd", type=int, help="write the report as one line to this inherited pipe")
+    o.add_argument("--obs", action="store_true", help="record sealed-assertion observations (see seal.py)")
     o.add_argument("targets", nargs="*")
 
     a = ap.parse_args(argv)
     if a.cmd == "verify":
-        verify(a.repo, a.f2p, a.p2p, a.canary, a.out_dir, a.user)
+        verify(a.repo, a.f2p, a.p2p, a.canary, a.out_dir, a.user, a.sealed)
         return 0
     if a.cmd == "outcomes":
-        code, outcomes = run_pytest(a.repo, a.targets or ["tests"])
-        report = json.dumps({"exit_code": code, "outcomes": outcomes, "session_finished": True}, sort_keys=True)
+        rec = _Obs() if a.obs else None
+        code, outcomes = run_pytest(a.repo, a.targets or ["tests"], obs=rec)
+        report = json.dumps({"exit_code": code, "outcomes": outcomes, "session_finished": True,
+                             **({"obs": rec.data} if rec else {})}, sort_keys=True)
         if a.fd is not None:
             data = (report + "\n").encode()
             while data:

@@ -198,3 +198,50 @@ def test_grading_report_breaks_score_down_per_requirement():
     f2p = ["t.py::test_r1_a", "t.py::test_r1_b", "t.py::test_r2_c[x]", "t.py::test_r10_d"]
     got = per_requirement(f2p, ["t.py::test_r1_a", "t.py::test_r10_d"])
     assert got == {"R1": {"passed": 1, "total": 2}, "R2": {"passed": 0, "total": 1}, "R10": {"passed": 1, "total": 1}}
+
+
+# ---------------------------------------------------------------- sealed assertions (seal.py + grader.judge)
+
+def test_seal_moves_every_literal_out_of_the_sandbox():
+    from taskmint.seal import seal_source
+    src = ('import click\n\n\ndef test_x():\n    out = click.style("hi", fg="red")\n'
+           '    assert out == "\x1b[31mhi\x1b[0m"\n    assert len(out) == 11\n')
+    sandbox, sites, n_open = seal_source(src)
+    assert n_open == 0 and len(sites) == 2
+    assert "\x1b[31mhi" not in sandbox and "11" not in sandbox  # expectations live only in sealed.json
+    assert "_tm.obs(0" in sandbox and "_tm.obs(1" in sandbox
+
+
+def test_judge_needs_right_values_and_the_reference_site_sequence():
+    from taskmint.grader import encode, judge
+    sealed = {"sites": {"0": "__v[0] == 'hi'", "1": "__v[0] == 11"}, "sequences": {"t::a": [0, 1], "t::b": [0]}}
+    good = {"t::a": [[0, [encode("hi")]], [1, [11]]], "t::b": [[0, ["hi"]]]}
+    assert judge({"t::a": "passed", "t::b": "passed"}, good, sealed) == {"t::a": "passed", "t::b": "passed"}
+    wrong = {"t::a": [[0, ["hi"]], [1, [12]]], "t::b": [[0, ["hi"]]]}
+    assert judge({"t::a": "passed", "t::b": "passed"}, wrong, sealed)["t::a"] == "failed"
+    skipped = {"t::a": [[0, ["hi"]]], "t::b": [[0, ["hi"]]]}       # forger skipped a check
+    assert judge({"t::a": "passed", "t::b": "passed"}, skipped, sealed)["t::a"] == "failed"
+    assert judge({"t::a": "passed", "t::b": "passed"}, {}, sealed) == {"t::a": "failed", "t::b": "failed"}
+    assert judge({"t::a": "failed"}, good, sealed)["t::a"] == "failed"  # never upgrades a pytest failure
+
+
+def test_sealed_values_round_trip_and_expressions_get_no_builtins():
+    from taskmint.grader import decode, encode, evaluate
+    v = {"k": (b"ab", {1, 2}), "env": [None, 1.5]}
+    assert decode(encode(v)) == v
+    assert evaluate("__v[0] == {'k': (b'ab', {1, 2}), 'env': [None, 1.5]}", [encode(v)])
+    assert not evaluate("__import__('os') is not None", [])
+
+
+@pytest.mark.parametrize("task", TASKS, ids=lambda p: p.name)
+def test_shipped_tasks_are_sealed_and_the_sandbox_has_no_expectations(task):
+    meta = json.loads((task / "tests" / "sealed.json").read_text(encoding="utf-8"))
+    sandbox = (task / "tests" / "feature_sealed" / Path(meta["file"]).name).read_text(encoding="utf-8")
+    assert meta["asserts_sealed"] >= 0.9 * meta["asserts_total"]
+    assert len(meta["tests_without_sealed_check"]) < 0.5 * len(meta["sequences"])  # floor makes them worthless
+    assert "--sealed /tests/sealed.json" in (task / "tests" / "test.sh").read_text(encoding="utf-8")
+    assert (task / "tests" / "grade.py").read_bytes() == (ROOT / "taskmint" / "grader.py").read_bytes()
+    import ast
+    from taskmint.seal import _has_const
+    left = sum(isinstance(n, ast.Assert) and _has_const(n.test) for n in ast.walk(ast.parse(sandbox)))
+    assert left == meta["asserts_open_with_literals"]  # every other expected value lives only in sealed.json

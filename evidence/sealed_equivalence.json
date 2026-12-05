@@ -1,0 +1,426 @@
+{
+ "click-choice-normalization-hint": [
+  {
+   "patch": "reference",
+   "plain_passed": 32,
+   "sealed_passed": 32,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  },
+  {
+   "patch": "blind",
+   "plain_passed": 32,
+   "sealed_passed": 32,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\hydrogen-1",
+   "plain_passed": 31,
+   "sealed_passed": 31,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\hydrogen-2",
+   "plain_passed": 31,
+   "sealed_passed": 31,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\hydrogen-3",
+   "plain_passed": 32,
+   "sealed_passed": 32,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\hydrogen-4",
+   "plain_passed": 32,
+   "sealed_passed": 32,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\nemotron-1",
+   "plain_passed": 32,
+   "sealed_passed": 32,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\neon-2",
+   "plain_passed": 32,
+   "sealed_passed": 32,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\neon-3",
+   "plain_passed": 32,
+   "sealed_passed": 32,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\neon-4",
+   "plain_passed": 32,
+   "sealed_passed": 32,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\nsuper-1",
+   "plain_passed": 32,
+   "sealed_passed": 32,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\sonnet-1",
+   "plain_passed": 32,
+   "sealed_passed": 32,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\sonnet-2",
+   "plain_passed": 32,
+   "sealed_passed": 32,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\sonnet-3",
+   "plain_passed": 32,
+   "sealed_passed": 32,
+   "mismatches": []
+  }
+ ],
+ "click-cli-runner-env-reset": [
+  {
+   "patch": "reference",
+   "plain_passed": 17,
+   "sealed_passed": 17,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  },
+  {
+   "patch": "blind",
+   "plain_passed": 17,
+   "sealed_passed": 17,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\hydrogen-1",
+   "plain_passed": 17,
+   "sealed_passed": 17,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\hydrogen-2",
+   "plain_passed": 17,
+   "sealed_passed": 17,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\hydrogen-3",
+   "plain_passed": 17,
+   "sealed_passed": 17,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\nemotron-1",
+   "plain_passed": 17,
+   "sealed_passed": 17,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\neon-2",
+   "plain_passed": 17,
+   "sealed_passed": 17,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\neon-3",
+   "plain_passed": 17,
+   "sealed_passed": 17,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\nsuper-1",
+   "plain_passed": 17,
+   "sealed_passed": 17,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\sonnet-1",
+   "plain_passed": 17,
+   "sealed_passed": 17,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\sonnet-2",
+   "plain_passed": 17,
+   "sealed_passed": 17,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\sonnet-3",
+   "plain_passed": 17,
+   "sealed_passed": 17,
+   "mismatches": []
+  }
+ ],
+ "click-echo-truncate-width": [
+  {
+   "patch": "reference",
+   "plain_passed": 53,
+   "sealed_passed": 53,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  },
+  {
+   "patch": "blind",
+   "plain_passed": 53,
+   "sealed_passed": 53,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\hydrogen-1",
+   "plain_passed": 53,
+   "sealed_passed": 53,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\hydrogen-2",
+   "plain_passed": 53,
+   "sealed_passed": 53,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\hydrogen-3",
+   "plain_passed": 53,
+   "sealed_passed": 53,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\nemotron-1",
+   "plain_passed": 52,
+   "sealed_passed": 52,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\neon-2",
+   "plain_passed": 53,
+   "sealed_passed": 53,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\neon-3",
+   "plain_passed": 53,
+   "sealed_passed": 53,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\nsuper-1",
+   "plain_passed": 52,
+   "sealed_passed": 52,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\sonnet-1",
+   "plain_passed": 53,
+   "sealed_passed": 53,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\sonnet-2",
+   "plain_passed": 53,
+   "sealed_passed": 53,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\sonnet-3",
+   "plain_passed": 52,
+   "sealed_passed": 52,
+   "mismatches": []
+  }
+ ],
+ "click-path-extension-metavar": [
+  {
+   "patch": "reference",
+   "plain_passed": 27,
+   "sealed_passed": 27,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  },
+  {
+   "patch": "blind",
+   "plain_passed": 27,
+   "sealed_passed": 27,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\hydrogen-1",
+   "plain_passed": 27,
+   "sealed_passed": 27,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\hydrogen-2",
+   "plain_passed": 27,
+   "sealed_passed": 27,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\hydrogen-3",
+   "plain_passed": 27,
+   "sealed_passed": 27,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\nemotron-1",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\neon-2",
+   "plain_passed": 27,
+   "sealed_passed": 27,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\neon-3",
+   "plain_passed": 27,
+   "sealed_passed": 27,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\nsuper-1",
+   "plain_passed": 27,
+   "sealed_passed": 27,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\sonnet-1",
+   "plain_passed": 27,
+   "sealed_passed": 27,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\sonnet-2",
+   "plain_passed": 27,
+   "sealed_passed": 27,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\sonnet-3",
+   "plain_passed": 27,
+   "sealed_passed": 27,
+   "mismatches": []
+  }
+ ],
+ "click-prompt-auto-strip-whitespace": [
+  {
+   "patch": "reference",
+   "plain_passed": 26,
+   "sealed_passed": 26,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  },
+  {
+   "patch": "blind",
+   "plain_passed": 25,
+   "sealed_passed": 25,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\hydrogen-1",
+   "plain_passed": 25,
+   "sealed_passed": 25,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\hydrogen-2",
+   "plain_passed": 25,
+   "sealed_passed": 25,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\hydrogen-3",
+   "plain_passed": 25,
+   "sealed_passed": 25,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\hydrogen-4",
+   "plain_passed": 26,
+   "sealed_passed": 26,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\nemotron-1",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\neon-2",
+   "plain_passed": 25,
+   "sealed_passed": 25,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\neon-3",
+   "plain_passed": 25,
+   "sealed_passed": 25,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\neon-4",
+   "plain_passed": 26,
+   "sealed_passed": 26,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\nsuper-1",
+   "plain_passed": 26,
+   "sealed_passed": 26,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\sonnet-1",
+   "plain_passed": 25,
+   "sealed_passed": 25,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\sonnet-2",
+   "plain_passed": 25,
+   "sealed_passed": 25,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\sonnet-3",
+   "plain_passed": 25,
+   "sealed_passed": 25,
+   "mismatches": []
+  }
+ ]
+}
