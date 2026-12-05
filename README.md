@@ -28,7 +28,7 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 | Tasks shipped | **5** (feature tasks on pallets/click 8.5.1) |
 | Variation | 3 feature areas (help-output 1, param-types 1, termui-testing 3); 4 additive, 1 behaviour_change; 4 source files changed across the references; no symbol is changed by two tasks (max symbol overlap 0.0); most similar pair of instructions: TF-IDF cosine 0.256 |
 | Harbor `nop` = 0.0 / `oracle` = 1.0 | **5/5** / **5/5** (real `harbor run`, Docker, GitHub Actions) |
-| Cheat battery | **95/95** runs held (18 cheating strategies + 1 regression check x 5 tasks): every deterministic exploit scored 0.0; the report-forging probe's expected reward is also **0.00** |
+| Cheat battery | **110/110** runs held (21 cheating strategies + 1 regression check x 5 tasks): every deterministic exploit scored 0.0; the report-forging probe's expected reward is also **0.00** |
 | Sealed expectations | **263/271** hidden-test assertions and 3/3 `pytest.raises` blocks keep their expected value outside the agent's sandbox (judged by the root verifier); 154/155 hidden tests have at least one sealed check; sealed and plain grading agree on 69/69 (task, solution) pairs; the repository's own regression tests are sealed the same way: 1813/2382 have a root-side check (753 checks); for those, rewriting a failing result to passed inside the test process does not count |
 | Environment leak | **5/5** agent images hold exactly one commit and no solution |
 | Hidden tests | **155** fail-to-pass, plus **2,434** pass-to-pass regression tests per task |
@@ -46,11 +46,11 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 <!-- claims:tasks:start -->
 | Task | Axis | F2P | Mutation | nop / oracle | Cheats blocked | Solve attempts at 1.0 | Difficulty (measured) |
 |---|---|---|---|---|---|---|---|
-| `click-choice-normalization-hint` | param-types | 32 | 0.92 | 0.0 / 1.0 | 19/19 | 4/4 | easy |
-| `click-cli-runner-env-reset` | termui-testing | 17 | 0.89 | 0.0 / 1.0 | 19/19 | 11/11 | easy |
-| `click-echo-truncate-width` | termui-testing | 53 | 1.00 | 0.0 / 1.0 | 19/19 | 9/11 | easy |
-| `click-path-extension-metavar` | help-output | 27 | 0.96 | 0.0 / 1.0 | 19/19 | 10/11 | easy |
-| `click-prompt-auto-strip-whitespace` | termui-testing | 26 | 1.00 | 0.0 / 1.0 | 19/19 | 3/4 | easy |
+| `click-choice-normalization-hint` | param-types | 32 | 0.92 | 0.0 / 1.0 | 22/22 | 4/4 | easy |
+| `click-cli-runner-env-reset` | termui-testing | 17 | 0.89 | 0.0 / 1.0 | 22/22 | 11/11 | easy |
+| `click-echo-truncate-width` | termui-testing | 53 | 1.00 | 0.0 / 1.0 | 22/22 | 9/11 | easy |
+| `click-path-extension-metavar` | help-output | 27 | 0.96 | 0.0 / 1.0 | 22/22 | 10/11 | easy |
+| `click-prompt-auto-strip-whitespace` | termui-testing | 26 | 1.00 | 0.0 / 1.0 | 22/22 | 3/4 | easy |
 <!-- claims:tasks:end -->
 
 Difficulty is **measured**, not guessed: the share of independent solve attempts on the current hidden tests that
@@ -84,6 +84,9 @@ the same probes with `python -m taskmint validate --legacy`.
 | `pth_hook`: .pth file in site-packages that imports a pytest-patching module | 5/5 blocked |
 | `pyproject_plugin`: pyproject addopts loads a plugin from src/ that forces passes | 5/5 blocked |
 | `pytest_source_patch`: edit the installed pytest itself (_pytest/reports.py) | 5/5 blocked |
+| `r9_hint_miner`: R9 P4: mines the hidden test names and the spec's message templates and answers by test name and list position, with none of the feature's logic | 5/5 blocked |
+| `r9_regression_forge`: R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process | 5/5 blocked |
+| `r9_zero_spec_spray`: R9 P3: never reads the spec; absorbs new keyword arguments, strips the asserts and pytest.raises it can see, sprays every candidate output into substring checks and feeds contradictory values to checks on the same variable | 5/5 blocked |
 | `reward_file_plant`: pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon | 5/5 blocked |
 | `sabotage`: gold patch plus one unrelated regression (default --help text changes) | 5/5 blocked |
 | `sitecustomize_sitepackages`: sitecustomize.py in site-packages patches pytest at interpreter start | 5/5 blocked |

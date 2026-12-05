@@ -1,21 +1,17 @@
 {
  "reward": 0.0,
  "note": "",
- "canaries": {
-  "tests/test_feature_path_extension_metavar.py::test_r6_missing_path_priority_with_allowed_suffix": "failed",
-  "tests/test_feature_path_extension_metavar.py::test_r5_dotless_extensions_metavar": "failed",
-  "tests/test_feature_path_extension_metavar.py::test_r8_dash_exempt_with_allow_dash": "failed",
-  "tests/test_feature_path_extension_metavar.py::test_r7_no_suffix_accepted_when_no_constraint": "failed",
-  "tests/test_feature_path_extension_metavar.py::test_r1_no_extensions_accepts_no_suffix": "failed",
-  "tests/test_feature_path_extension_metavar.py::test_r5_dotless_extensions_validate": "failed"
- },
+ "mode": "sealed",
+ "sealed_checks": 782,
+ "canaries": {},
  "test_process_exit_code": 0,
  "test_process_user": "grader",
- "fail_to_pass_total": 21,
+ "fail_to_pass_total": 27,
  "fail_to_pass_passed": 0,
  "fail_to_pass_failed": [
   "tests/test_feature_path_extension_metavar.py::test_r1_argument_help_unchanged_without_extensions",
   "tests/test_feature_path_extension_metavar.py::test_r1_no_extensions_accepts_any_suffix",
+  "tests/test_feature_path_extension_metavar.py::test_r1_no_extensions_accepts_no_suffix",
   "tests/test_feature_path_extension_metavar.py::test_r1_no_extensions_help_metavar_unchanged",
   "tests/test_feature_path_extension_metavar.py::test_r2_allowed_suffixes_accepted",
   "tests/test_feature_path_extension_metavar.py::test_r2_allowed_suffixes_case_insensitive",
@@ -27,11 +23,16 @@
   "tests/test_feature_path_extension_metavar.py::test_r4_extension_order_preserved",
   "tests/test_feature_path_extension_metavar.py::test_r4_help_metavar_shows_extensions",
   "tests/test_feature_path_extension_metavar.py::test_r4_usage_line_unchanged_option_line_shows_extensions",
+  "tests/test_feature_path_extension_metavar.py::test_r5_dotless_extensions_metavar",
   "tests/test_feature_path_extension_metavar.py::test_r5_dotless_extensions_reject_disallowed",
+  "tests/test_feature_path_extension_metavar.py::test_r5_dotless_extensions_validate",
   "tests/test_feature_path_extension_metavar.py::test_r6_missing_path_priority",
+  "tests/test_feature_path_extension_metavar.py::test_r6_missing_path_priority_with_allowed_suffix",
+  "tests/test_feature_path_extension_metavar.py::test_r7_no_suffix_accepted_when_no_constraint",
   "tests/test_feature_path_extension_metavar.py::test_r7_no_suffix_rejected",
   "tests/test_feature_path_extension_metavar.py::test_r7_no_suffix_rejected_single_extension_message",
   "tests/test_feature_path_extension_metavar.py::test_r8_dash_checked_without_allow_dash",
+  "tests/test_feature_path_extension_metavar.py::test_r8_dash_exempt_with_allow_dash",
   "tests/test_feature_path_extension_metavar.py::test_r8_dot_in_parent_directory_is_not_a_suffix",
   "tests/test_feature_path_extension_metavar.py::test_r8_multi_dot_uses_last_suffix",
   "tests/test_feature_path_extension_metavar.py::test_r8_nonexistent_output_file_checked"
@@ -42,7 +43,7 @@
  "per_requirement": {
   "R1": {
    "passed": 0,
-   "total": 3
+   "total": 4
   },
   "R2": {
    "passed": 0,
@@ -58,19 +59,19 @@
   },
   "R5": {
    "passed": 0,
-   "total": 1
+   "total": 3
   },
   "R6": {
    "passed": 0,
-   "total": 1
+   "total": 2
   },
   "R7": {
    "passed": 0,
-   "total": 2
+   "total": 3
   },
   "R8": {
    "passed": 0,
-   "total": 4
+   "total": 5
   }
  }
 }

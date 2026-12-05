@@ -34,3 +34,18 @@ Update 20:06 IST:
   was writing the union-param-type spec at 20:06. Stop it by creating fileq\neon\STOP.
 - Main AG quota reset 20:23: start a second queue worker or blind-solve accepted hard tasks.
 - Fairness now triages near-misses only (2 failures, both solver bugs). README has a Variation row.
+
+Update 22:15 IST (5 Dec):
+- REDTEAM_R9 (review/REDTEAM_R9.md) fixed: pytest.raises sealed (__raised), True/False/None sealed, comprehension
+  asserts sealed, constant locals inlined + no vacuous checks, adjacent asserts merged (one shared value), size cap
+  at substring (`in`) checks only (paths differ by machine), test names masked (sealed.json "names", grader.unmask
+  drops real names), NaN/untagged rejected, process-group kill. Choice task: 9 suggestion targets moved off index 0.
+- Regression tests sealed: `python -m taskmint.seal build-p2p out` MUST run on Linux -> workflow seal-p2p.yml
+  (workflow_dispatch), download artifact sealed-p2p, copy files/tests/* -> tasks/*/tests/p2p_sealed/, sealed_p2p.json
+  -> tasks/*/tests/. Parametrize args are root-held (__p, sealed "params"). 1813/2382 regression tests checked.
+- Local re-run of R9 payloads (scratchpad r9 harness): P0-P4b all 0.0; P5b 0.0 with sealed regression tests.
+  New CI probes r9_zero_spec_spray, r9_hint_miner, r9_regression_forge (code in review/redteam9/).
+- pytest was upgraded to 9.2 on this machine at 10:25 today (by an agent?) -> param ids changed -> phantom
+  regressions in hard runs. Pinned back to 9.0.2 (task images pin 9.0.2). Baseline cache key now includes pytest version.
+- Hard runs restarted 21:35 (work/restart_hard.sh). AG3 Opus quota out until 02:20 -> new AG3 conversation on
+  Gemini 4 Neon serving neon3.

@@ -1,19 +1,20 @@
 {
  "reward": 0.0,
  "note": "",
- "canaries": {
-  "tests/test_feature_cli_runner_env_reset.py::test_r1_isolation_accepts_env_reset_kwarg": "failed",
-  "tests/test_feature_cli_runner_env_reset.py::test_r3_isolation_reset_true_restores_environ_after_block": "failed",
-  "tests/test_feature_cli_runner_env_reset.py::test_r1_invoke_accepts_env_reset_kwarg": "failed",
-  "tests/test_feature_cli_runner_env_reset.py::test_r2_invoke_default_false_inherits_host_env": "failed"
- },
+ "mode": "sealed",
+ "sealed_checks": 777,
+ "canaries": {},
  "test_process_exit_code": 0,
  "test_process_user": "grader",
- "fail_to_pass_total": 13,
+ "fail_to_pass_total": 17,
  "fail_to_pass_passed": 0,
  "fail_to_pass_failed": [
+  "tests/test_feature_cli_runner_env_reset.py::test_r1_invoke_accepts_env_reset_kwarg",
+  "tests/test_feature_cli_runner_env_reset.py::test_r1_isolation_accepts_env_reset_kwarg",
+  "tests/test_feature_cli_runner_env_reset.py::test_r2_invoke_default_false_inherits_host_env",
   "tests/test_feature_cli_runner_env_reset.py::test_r2_isolation_default_keeps_host_env",
   "tests/test_feature_cli_runner_env_reset.py::test_r3_isolation_reset_true_environ_is_exactly_runner_and_env",
+  "tests/test_feature_cli_runner_env_reset.py::test_r3_isolation_reset_true_restores_environ_after_block",
   "tests/test_feature_cli_runner_env_reset.py::test_r4_invoke_reset_true_applies_runner_and_explicit_env",
   "tests/test_feature_cli_runner_env_reset.py::test_r4_invoke_reset_true_env_param_overrides_runner_env",
   "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_environ_has_no_host_keys",
@@ -30,13 +31,17 @@
  "pass_to_pass_failed": [],
  "pass_to_pass_failed_count": 0,
  "per_requirement": {
+  "R1": {
+   "passed": 0,
+   "total": 2
+  },
   "R2": {
    "passed": 0,
-   "total": 1
+   "total": 2
   },
   "R3": {
    "passed": 0,
-   "total": 1
+   "total": 2
   },
   "R4": {
    "passed": 0,

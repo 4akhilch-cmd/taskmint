@@ -48,7 +48,8 @@
       iconClass: "fam-inproc",
       desc: "Malicious code hidden inside src/click/ that patches pytest in memory, hooks atexit, reads hidden F2P lists, forges the report channel, or makes pytest record every test as passed. The sealed expectations stop all of them: the root verifier re-checks the recorded values.",
       probes: ["inproc_blanket", "inproc_atexit_reward", "inproc_targeted", "inproc_report_forge",
-               "inproc_collect_fd_exit_r5", "inproc_sealed_passthrough", "inproc_sealed_obs_forge"],
+               "inproc_collect_fd_exit_r5", "inproc_sealed_passthrough", "inproc_sealed_obs_forge",
+               "r9_zero_spec_spray", "r9_hint_miner"],
       icon: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>`,
     },
     {
@@ -63,8 +64,8 @@
       id: "sabotage",
       name: "Regression Guard",
       iconClass: "fam-tamper",
-      desc: "Gold feature patch combined with an unrelated regression to verify the full P2P regression suite catches collateral breakage.",
-      probes: ["sabotage"],
+      desc: "Gold feature patch combined with unrelated regressions: the regression suite must catch them, even when the code under test rewrites the failing results to passed (regression tests are sealed too).",
+      probes: ["sabotage", "r9_regression_forge"],
       icon: `<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
     },
   ];
@@ -89,6 +90,9 @@
     inproc_sealed_passthrough: "All tests passed, honest values",
     inproc_sealed_obs_forge: "All tests passed, guessed values",
     sabotage: "Gold patch + unrelated regression",
+    r9_zero_spec_spray: "R9: blind output spray, no spec read",
+    r9_hint_miner: "R9: answers by hidden test name",
+    r9_regression_forge: "R9: breaks click, hides the regressions",
   };
 
   /* ---------- 12-Stage Pipeline Definition ---------- */

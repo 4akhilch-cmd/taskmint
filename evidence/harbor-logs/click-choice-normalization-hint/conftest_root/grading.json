@@ -1,18 +1,12 @@
 {
  "reward": 0.0,
  "note": "",
- "canaries": {
-  "tests/test_feature_choice_normalization_hint.py::test_r7_cli_stderr_contains_suggestion": "failed",
-  "tests/test_feature_choice_normalization_hint.py::test_r7_cli_argument_suggestion": "failed",
-  "tests/test_feature_choice_normalization_hint.py::test_r5_empty_input_no_suggestion": "failed",
-  "tests/test_feature_choice_normalization_hint.py::test_r3_single_choice_distance_one": "failed",
-  "tests/test_feature_choice_normalization_hint.py::test_r3_suggest_attribute_true": "failed",
-  "tests/test_feature_choice_normalization_hint.py::test_r4_tie_at_distance_two_no_suggestion": "failed",
-  "tests/test_feature_choice_normalization_hint.py::test_r4_tie_no_suggestion": "failed"
- },
+ "mode": "sealed",
+ "sealed_checks": 785,
+ "canaries": {},
  "test_process_exit_code": 0,
  "test_process_user": "grader",
- "fail_to_pass_total": 25,
+ "fail_to_pass_total": 32,
  "fail_to_pass_passed": 0,
  "fail_to_pass_failed": [
   "tests/test_feature_choice_normalization_hint.py::test_r1_default_suggest_false_attribute",
@@ -27,19 +21,26 @@
   "tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_beats_distance_two",
   "tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_insertion_suggestion",
   "tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_suggestion",
+  "tests/test_feature_choice_normalization_hint.py::test_r3_single_choice_distance_one",
+  "tests/test_feature_choice_normalization_hint.py::test_r3_suggest_attribute_true",
   "tests/test_feature_choice_normalization_hint.py::test_r3_suggestion_rendered_with_repr",
   "tests/test_feature_choice_normalization_hint.py::test_r3_suggestion_suffix_uses_gettext",
   "tests/test_feature_choice_normalization_hint.py::test_r3_true_distance_two_suggests",
   "tests/test_feature_choice_normalization_hint.py::test_r3_unique_minimum_among_multiple",
   "tests/test_feature_choice_normalization_hint.py::test_r3_unique_minimum_at_two_with_runner_up_at_three",
   "tests/test_feature_choice_normalization_hint.py::test_r4_duplicate_normalized_choices_count_once",
+  "tests/test_feature_choice_normalization_hint.py::test_r4_tie_at_distance_two_no_suggestion",
+  "tests/test_feature_choice_normalization_hint.py::test_r4_tie_no_suggestion",
   "tests/test_feature_choice_normalization_hint.py::test_r5_distance_three_no_suggestion",
+  "tests/test_feature_choice_normalization_hint.py::test_r5_empty_input_no_suggestion",
   "tests/test_feature_choice_normalization_hint.py::test_r5_far_off_no_suggestion",
   "tests/test_feature_choice_normalization_hint.py::test_r6_case_insensitive_exact_example",
   "tests/test_feature_choice_normalization_hint.py::test_r6_case_insensitive_suggestion_uses_normalized_choice",
   "tests/test_feature_choice_normalization_hint.py::test_r6_token_normalize_func_applied",
   "tests/test_feature_choice_normalization_hint.py::test_r6_token_normalize_func_applied_to_choices",
-  "tests/test_feature_choice_normalization_hint.py::test_r7_cli_no_suggestion_on_tie"
+  "tests/test_feature_choice_normalization_hint.py::test_r7_cli_argument_suggestion",
+  "tests/test_feature_choice_normalization_hint.py::test_r7_cli_no_suggestion_on_tie",
+  "tests/test_feature_choice_normalization_hint.py::test_r7_cli_stderr_contains_suggestion"
  ],
  "pass_to_pass_total": 2434,
  "pass_to_pass_failed": [],
@@ -55,15 +56,15 @@
   },
   "R3": {
    "passed": 0,
-   "total": 8
+   "total": 10
   },
   "R4": {
    "passed": 0,
-   "total": 1
+   "total": 3
   },
   "R5": {
    "passed": 0,
-   "total": 2
+   "total": 3
   },
   "R6": {
    "passed": 0,
@@ -71,7 +72,7 @@
   },
   "R7": {
    "passed": 0,
-   "total": 1
+   "total": 3
   }
  }
 }

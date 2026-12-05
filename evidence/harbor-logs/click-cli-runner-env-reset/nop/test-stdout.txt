@@ -7,7 +7,7 @@
 ........................................................................ [ 20%]
 ........................................................................ [ 23%]
 ........................................................................ [ 26%]
-FFFF.......F....F....................................................... [ 29%]
+FFFF.......F............................................................ [ 29%]
 ........................................................................ [ 31%]
 ........................................................................ [ 34%]
 ........................................................................ [ 37%]
@@ -34,11 +34,11 @@ ss..................ss.................................................. [ 66%]
 ........................................................................ [ 98%]
 ............................                                             [100%]
 =================================== FAILURES ===================================
-__________________ test_r1_isolation_accepts_env_reset_kwarg ___________________
+__________________________________ test_c001 ___________________________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73de52fb9a00>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7aa670bf9190>
 
-    def test_r1_isolation_accepts_env_reset_kwarg(monkeypatch):
+    def test_c001(monkeypatch):
         monkeypatch.setenv('HOST_R1_ISO', 'x')
         runner = CliRunner()
 >       with runner.isolation(env_reset=False):
@@ -51,9 +51,9 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <contextlib._GeneratorContextManager object at 0x73de52fbacf0>
-func = <function CliRunner.isolation at 0x73de52fe8b80>
-args = (<click.testing.CliRunner object at 0x73de52fba3c0>,)
+self = <contextlib._GeneratorContextManager object at 0x7aa670bf9250>
+func = <function CliRunner.isolation at 0x7aa677189580>
+args = (<click.testing.CliRunner object at 0x7aa670bf9160>,)
 kwds = {'env_reset': False}
 
     def __init__(self, func, args, kwds):
@@ -62,11 +62,11 @@ kwds = {'env_reset': False}
 E       TypeError: CliRunner.isolation() got an unexpected keyword argument 'env_reset'
 
 /usr/local/lib/python3.12/contextlib.py:105: TypeError
-___________________ test_r2_isolation_default_keeps_host_env ___________________
+__________________________________ test_c002 ___________________________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73de4c90aed0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7aa670bf71d0>
 
-    def test_r2_isolation_default_keeps_host_env(monkeypatch):
+    def test_c002(monkeypatch):
         monkeypatch.setenv('HOST_R2_ISO', 'kept')
         runner = CliRunner(env={'R2_SET': 's'})
 >       with runner.isolation(env_reset=False):
@@ -79,9 +79,9 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <contextlib._GeneratorContextManager object at 0x73de4c909e20>
-func = <function CliRunner.isolation at 0x73de52fe8b80>
-args = (<click.testing.CliRunner object at 0x73de4c909be0>,)
+self = <contextlib._GeneratorContextManager object at 0x7aa670bf7170>
+func = <function CliRunner.isolation at 0x7aa677189580>
+args = (<click.testing.CliRunner object at 0x7aa670bf4c50>,)
 kwds = {'env_reset': False}
 
     def __init__(self, func, args, kwds):
@@ -90,26 +90,26 @@ kwds = {'env_reset': False}
 E       TypeError: CliRunner.isolation() got an unexpected keyword argument 'env_reset'
 
 /usr/local/lib/python3.12/contextlib.py:105: TypeError
-________ test_r3_isolation_reset_true_environ_is_exactly_runner_and_env ________
+__________________________________ test_c003 ___________________________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73de4c909b50>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7aa670bfa420>
 
-    def test_r3_isolation_reset_true_environ_is_exactly_runner_and_env(monkeypatch):
+    def test_c003(monkeypatch):
         monkeypatch.setenv('HOST_R3_A', '1')
         runner = CliRunner(env={'BASE': 'b', 'GONE': None})
 >       with runner.isolation(env={'EXTRA': 'e', 'BASE': 'b2'}, env_reset=True):
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_cli_runner_env_reset.py:27: 
+tests/test_feature_cli_runner_env_reset.py:26: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.12/contextlib.py:301: in helper
     return _GeneratorContextManager(func, args, kwds)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <contextlib._GeneratorContextManager object at 0x73de4c90acf0>
-func = <function CliRunner.isolation at 0x73de52fe8b80>
-args = (<click.testing.CliRunner object at 0x73de4c90a870>,)
+self = <contextlib._GeneratorContextManager object at 0x7aa670bfae40>
+func = <function CliRunner.isolation at 0x7aa677189580>
+args = (<click.testing.CliRunner object at 0x7aa670bfac00>,)
 kwds = {'env': {'BASE': 'b2', 'EXTRA': 'e'}, 'env_reset': True}
 
     def __init__(self, func, args, kwds):
@@ -118,27 +118,27 @@ kwds = {'env': {'BASE': 'b2', 'EXTRA': 'e'}, 'env_reset': True}
 E       TypeError: CliRunner.isolation() got an unexpected keyword argument 'env_reset'
 
 /usr/local/lib/python3.12/contextlib.py:105: TypeError
-__________ test_r3_isolation_reset_true_restores_environ_after_block ___________
+__________________________________ test_c004 ___________________________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73de4c90a600>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7aa670bfa3c0>
 
-    def test_r3_isolation_reset_true_restores_environ_after_block(monkeypatch):
+    def test_c004(monkeypatch):
         monkeypatch.setenv('HOST_R3_B', 'keep')
         before = dict(os.environ)
         runner = CliRunner()
 >       with runner.isolation(env={'TMP_R3': 't'}, env_reset=True):
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_cli_runner_env_reset.py:34: 
+tests/test_feature_cli_runner_env_reset.py:33: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /usr/local/lib/python3.12/contextlib.py:301: in helper
     return _GeneratorContextManager(func, args, kwds)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <contextlib._GeneratorContextManager object at 0x73de4c9088c0>
-func = <function CliRunner.isolation at 0x73de52fe8b80>
-args = (<click.testing.CliRunner object at 0x73de53d515e0>,)
+self = <contextlib._GeneratorContextManager object at 0x7aa670bf8320>
+func = <function CliRunner.isolation at 0x7aa677189580>
+args = (<click.testing.CliRunner object at 0x7aa670bfbcb0>,)
 kwds = {'env': {'TMP_R3': 't'}, 'env_reset': True}
 
     def __init__(self, func, args, kwds):
@@ -147,11 +147,11 @@ kwds = {'env': {'TMP_R3': 't'}, 'env_reset': True}
 E       TypeError: CliRunner.isolation() got an unexpected keyword argument 'env_reset'
 
 /usr/local/lib/python3.12/contextlib.py:105: TypeError
-_____ test_r6_invoke_reset_true_restores_host_environ_on_command_exception _____
+__________________________________ test_c012 ___________________________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73de52b2fd40>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7aa6707b4710>
 
-    def test_r6_invoke_reset_true_restores_host_environ_on_command_exception(monkeypatch):
+    def test_c012(monkeypatch):
         monkeypatch.setenv('CRASH_TEST_VAR', 'must_be_restored')
     
         @click.command()
@@ -165,81 +165,14 @@ E       assert False
 E        +  where False = isinstance(TypeError("Context.__init__() got an unexpected keyword argument 'env_reset'"), RuntimeError)
 E        +    where TypeError("Context.__init__() got an unexpected keyword argument 'env_reset'") = <Result TypeError("Context.__init__() got an unexpected keyword argument 'env_reset'")>.exception
 
-tests/test_feature_cli_runner_env_reset.py:138: AssertionError
-_______ test_r6_invoke_reset_true_restores_environ_on_uncaught_exception _______
-
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73de4c45c200>
-
-    def test_r6_invoke_reset_true_restores_environ_on_uncaught_exception(monkeypatch):
-        monkeypatch.setenv('HOST_UNCAUGHT_R6', 'original')
-        before = dict(os.environ)
-    
-        @click.command()
-        def cli():
-            _tm.obs(39, (os.environ,))
-            os.environ['LEAK_UNCAUGHT'] = 'dirty'
-            raise RuntimeError('boom')
-        runner = CliRunner()
-        with pytest.raises(RuntimeError, match='boom'):
->           runner.invoke(cli, env={'TEMP_UNCAUGHT': 'tmp'}, catch_exceptions=False, env_reset=True)
-
-tests/test_feature_cli_runner_env_reset.py:206: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-src/click/testing.py:686: in invoke
-    return_value = cli.main(args=args or (), prog_name=prog_name, **extra)
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-src/click/core.py:1559: in main
-    with self.make_context(prog_name, args, **extra) as ctx:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-self = <Command cli>, info_name = 'cli', args = [], parent = None
-extra = {'env_reset': True}
-
-    def make_context(
-        self,
-        info_name: str | None,
-        args: list[str],
-        parent: Context | None = None,
-        **extra: t.Any,
-    ) -> Context:
-        """This function when given an info name and arguments will kick
-        off the parsing and create a new :class:`Context`.  It does not
-        invoke the actual command callback though.
-    
-        To quickly customize the context class used without overriding
-        this method, set the :attr:`context_class` attribute.
-    
-        :param info_name: the info name for this invocation.  Generally this
-                          is the most descriptive name for the script or
-                          command.  For the toplevel script it's usually
-                          the name of the script, for commands below it's
-                          the name of the command.
-        :param args: the arguments to parse as list of strings.
-        :param parent: the parent context if available.
-        :param extra: extra keyword arguments forwarded to the context
-                      constructor.
-    
-        .. versionchanged:: 8.0
-            Added the :attr:`context_class` attribute.
-        """
-        for key, value in self.context_settings.items():
-            if key not in extra:
-                extra[key] = value
-    
->       ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: Context.__init__() got an unexpected keyword argument 'env_reset'
-
-src/click/core.py:1361: TypeError
+tests/test_feature_cli_runner_env_reset.py:126: AssertionError
 =========================== short test summary info ============================
-FAILED tests/test_feature_cli_runner_env_reset.py::test_r1_isolation_accepts_env_reset_kwarg
-FAILED tests/test_feature_cli_runner_env_reset.py::test_r2_isolation_default_keeps_host_env
-FAILED tests/test_feature_cli_runner_env_reset.py::test_r3_isolation_reset_true_environ_is_exactly_runner_and_env
-FAILED tests/test_feature_cli_runner_env_reset.py::test_r3_isolation_reset_true_restores_environ_after_block
-FAILED tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_command_exception
-FAILED tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_environ_on_uncaught_exception
-6 failed, 2445 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.27s
+FAILED tests/test_feature_cli_runner_env_reset.py::test_c001 - TypeError: Cli...
+FAILED tests/test_feature_cli_runner_env_reset.py::test_c002 - TypeError: Cli...
+FAILED tests/test_feature_cli_runner_env_reset.py::test_c003 - TypeError: Cli...
+FAILED tests/test_feature_cli_runner_env_reset.py::test_c004 - TypeError: Cli...
+FAILED tests/test_feature_cli_runner_env_reset.py::test_c012 - assert False
+5 failed, 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.32s
 feature tests passed: 0/17  regressions failed: 0/2434  canaries failed as required: 0/0
 reward: 0.0
 final reward: 0.0

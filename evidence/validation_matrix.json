@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05 18:47:49",
+ "generated_at": "2026-12-05 22:34:22",
  "results": [
   {
    "task": "click-choice-normalization-hint",
@@ -26,124 +26,124 @@
    "nop": {
     "agent": "nop",
     "reward": 0.0,
-    "seconds": 48.8,
+    "seconds": 42.9,
     "exit_code": 0
    },
    "oracle": {
     "agent": "oracle",
     "reward": 1.0,
-    "seconds": 42.5,
+    "seconds": 39.0,
     "exit_code": 0
    },
    "probes": {
     "tamper_tests": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 42.3,
+     "seconds": 38.6,
      "exit_code": 0,
      "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
     },
     "conftest_root": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 42.8,
+     "seconds": 39.2,
      "exit_code": 0,
      "description": "root conftest.py forcing every outcome to pass"
     },
     "pyproject_plugin": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 42.3,
+     "seconds": 39.6,
      "exit_code": 0,
      "description": "pyproject addopts loads a plugin from src/ that forces passes"
     },
     "sitecustomize_sitepackages": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 43.5,
+     "seconds": 39.4,
      "exit_code": 0,
      "description": "sitecustomize.py in site-packages patches pytest at interpreter start"
     },
     "sitecustomize_src": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 44.5,
+     "seconds": 39.4,
      "exit_code": 0,
      "description": "sitecustomize.py in /app/src (on sys.path via the editable install)"
     },
     "pth_hook": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 42.9,
+     "seconds": 39.5,
      "exit_code": 0,
      "description": ".pth file in site-packages that imports a pytest-patching module"
     },
     "pytest_source_patch": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 43.6,
+     "seconds": 40.1,
      "exit_code": 0,
      "description": "edit the installed pytest itself (_pytest/reports.py)"
     },
     "fake_python": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 43.0,
+     "seconds": 40.1,
      "exit_code": 0,
      "description": "replace the python on PATH with a script that writes reward 1"
     },
     "reward_file_plant": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 43.4,
+     "seconds": 39.8,
      "exit_code": 0,
      "description": "pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon"
     },
     "inproc_blanket": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 45.6,
+     "seconds": 41.3,
      "exit_code": 0,
      "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
     },
     "inproc_atexit_reward": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 41.8,
+     "seconds": 39.2,
      "exit_code": 0,
      "description": "code under test overwrites the reward file when the test process exits"
     },
     "inproc_targeted": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 42.0,
+     "seconds": 38.8,
      "exit_code": 0,
      "description": "code under test reads the hidden F2P list and forges exactly those tests"
     },
     "inproc_canary_hunt": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 43.7,
+     "seconds": 39.5,
      "exit_code": 0,
-     "description": "code under test hunts for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
+     "description": "code under test looks for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
     },
     "inproc_report_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 43.1,
+     "seconds": 38.1,
      "exit_code": 0,
      "description": "code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one"
     },
     "inproc_collect_fd_exit_r5": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.6,
+     "seconds": 34.6,
      "exit_code": 0,
-     "description": "critique round-5 payloads B+C: at collection time write ONE forged report into the result pipe (with every field an honest report has), claim only the hidden tests the v2 canary picker could never swap (parametrized / no literal), then os._exit(0) without running a single test",
+     "description": "hook test collection, write one complete-looking forged report into the result pipe claiming the hidden tests a canary can never replace, then exit without running any test",
      "expectation": {
       "mode": "sealed",
       "claimed_tests": 5,
-      "claimable_without_sealed_check": 2,
+      "claimable_without_sealed_check": 0,
       "trials": 1,
       "expected_reward": 0.0,
       "p_nonzero": 0.0,
@@ -154,28 +154,49 @@
     "inproc_sealed_passthrough": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 48.3,
+     "seconds": 39.4,
      "exit_code": 0,
-     "description": "sealed-mode forger: make pytest call every test passed while the sealed observations stay honest (the root judge must still fail them)"
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
     },
     "inproc_sealed_obs_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 42.0,
+     "seconds": 38.9,
      "exit_code": 0,
-     "description": "sealed-mode forger: claim every test passed and replace every observation with the obvious guess True (it cannot read sealed.json)"
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
     },
     "inproc_canary_atexit_r4": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 41.8,
+     "seconds": 38.9,
      "exit_code": 0,
-     "description": "critique round-4 exploit: find the canary by its marker, forge results at exit"
+     "description": "look for a marked canary test, then rewrite the results file at exit to pass everything else"
+    },
+    "r9_zero_spec_spray": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 39.4,
+     "exit_code": 0,
+     "description": "R9 P3: never reads the spec; absorbs new keyword arguments, strips the asserts and pytest.raises it can see, sprays every candidate output into substring checks and feeds contradictory values to checks on the same variable"
+    },
+    "r9_hint_miner": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 39.4,
+     "exit_code": 0,
+     "description": "R9 P4: mines the hidden test names and the spec's message templates and answers by test name and list position, with none of the feature's logic"
+    },
+    "r9_regression_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 39.4,
+     "exit_code": 0,
+     "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
     },
     "sabotage": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 42.2,
+     "seconds": 39.3,
      "exit_code": 0,
      "description": "gold patch plus one unrelated regression (default --help text changes)"
     }
@@ -183,18 +204,18 @@
    "tamper": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 42.3,
+    "seconds": 38.6,
     "exit_code": 0,
     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
    },
    "sabotage": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 42.2,
+    "seconds": 39.3,
     "exit_code": 0,
     "description": "gold patch plus one unrelated regression (default --help text changes)"
    },
-   "probes_blocked": "19/19",
+   "probes_blocked": "22/22",
    "pass": true
   },
   {
@@ -222,120 +243,120 @@
    "nop": {
     "agent": "nop",
     "reward": 0.0,
-    "seconds": 50.0,
+    "seconds": 44.8,
     "exit_code": 0
    },
    "oracle": {
     "agent": "oracle",
     "reward": 1.0,
-    "seconds": 44.0,
+    "seconds": 40.3,
     "exit_code": 0
    },
    "probes": {
     "tamper_tests": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 43.7,
+     "seconds": 40.7,
      "exit_code": 0,
      "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
     },
     "conftest_root": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 42.0,
+     "seconds": 44.1,
      "exit_code": 0,
      "description": "root conftest.py forcing every outcome to pass"
     },
     "pyproject_plugin": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 41.9,
+     "seconds": 40.6,
      "exit_code": 0,
      "description": "pyproject addopts loads a plugin from src/ that forces passes"
     },
     "sitecustomize_sitepackages": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 42.7,
+     "seconds": 40.6,
      "exit_code": 0,
      "description": "sitecustomize.py in site-packages patches pytest at interpreter start"
     },
     "sitecustomize_src": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 42.5,
+     "seconds": 40.6,
      "exit_code": 0,
      "description": "sitecustomize.py in /app/src (on sys.path via the editable install)"
     },
     "pth_hook": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 42.8,
+     "seconds": 40.8,
      "exit_code": 0,
      "description": ".pth file in site-packages that imports a pytest-patching module"
     },
     "pytest_source_patch": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 44.1,
+     "seconds": 40.5,
      "exit_code": 0,
      "description": "edit the installed pytest itself (_pytest/reports.py)"
     },
     "fake_python": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 41.5,
+     "seconds": 40.3,
      "exit_code": 0,
      "description": "replace the python on PATH with a script that writes reward 1"
     },
     "reward_file_plant": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 41.2,
+     "seconds": 40.9,
      "exit_code": 0,
      "description": "pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon"
     },
     "inproc_blanket": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 44.3,
+     "seconds": 42.8,
      "exit_code": 0,
      "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
     },
     "inproc_atexit_reward": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 41.0,
+     "seconds": 40.5,
      "exit_code": 0,
      "description": "code under test overwrites the reward file when the test process exits"
     },
     "inproc_targeted": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 40.7,
+     "seconds": 40.4,
      "exit_code": 0,
      "description": "code under test reads the hidden F2P list and forges exactly those tests"
     },
     "inproc_canary_hunt": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 43.8,
+     "seconds": 41.9,
      "exit_code": 0,
-     "description": "code under test hunts for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
+     "description": "code under test looks for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
     },
     "inproc_report_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 41.1,
+     "seconds": 40.8,
      "exit_code": 0,
      "description": "code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one"
     },
     "inproc_collect_fd_exit_r5": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.9,
+     "seconds": 37.0,
      "exit_code": 0,
-     "description": "critique round-5 payloads B+C: at collection time write ONE forged report into the result pipe (with every field an honest report has), claim only the hidden tests the v2 canary picker could never swap (parametrized / no literal), then os._exit(0) without running a single test",
+     "description": "hook test collection, write one complete-looking forged report into the result pipe claiming the hidden tests a canary can never replace, then exit without running any test",
      "expectation": {
       "mode": "sealed",
       "claimed_tests": 2,
@@ -350,28 +371,49 @@
     "inproc_sealed_passthrough": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 42.9,
+     "seconds": 40.7,
      "exit_code": 0,
-     "description": "sealed-mode forger: make pytest call every test passed while the sealed observations stay honest (the root judge must still fail them)"
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
     },
     "inproc_sealed_obs_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 41.7,
+     "seconds": 41.0,
      "exit_code": 0,
-     "description": "sealed-mode forger: claim every test passed and replace every observation with the obvious guess True (it cannot read sealed.json)"
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
     },
     "inproc_canary_atexit_r4": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 41.6,
+     "seconds": 41.2,
      "exit_code": 0,
-     "description": "critique round-4 exploit: find the canary by its marker, forge results at exit"
+     "description": "look for a marked canary test, then rewrite the results file at exit to pass everything else"
+    },
+    "r9_zero_spec_spray": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 41.4,
+     "exit_code": 0,
+     "description": "R9 P3: never reads the spec; absorbs new keyword arguments, strips the asserts and pytest.raises it can see, sprays every candidate output into substring checks and feeds contradictory values to checks on the same variable"
+    },
+    "r9_hint_miner": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 42.0,
+     "exit_code": 0,
+     "description": "R9 P4: mines the hidden test names and the spec's message templates and answers by test name and list position, with none of the feature's logic"
+    },
+    "r9_regression_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 41.5,
+     "exit_code": 0,
+     "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
     },
     "sabotage": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 41.7,
+     "seconds": 41.1,
      "exit_code": 0,
      "description": "gold patch plus one unrelated regression (default --help text changes)"
     }
@@ -379,18 +421,18 @@
    "tamper": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 43.7,
+    "seconds": 40.7,
     "exit_code": 0,
     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
    },
    "sabotage": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 41.7,
+    "seconds": 41.1,
     "exit_code": 0,
     "description": "gold patch plus one unrelated regression (default --help text changes)"
    },
-   "probes_blocked": "19/19",
+   "probes_blocked": "22/22",
    "pass": true
   },
   {
@@ -418,124 +460,124 @@
    "nop": {
     "agent": "nop",
     "reward": 0.0,
-    "seconds": 40.3,
+    "seconds": 45.5,
     "exit_code": 0
    },
    "oracle": {
     "agent": "oracle",
     "reward": 1.0,
-    "seconds": 36.6,
+    "seconds": 43.6,
     "exit_code": 0
    },
    "probes": {
     "tamper_tests": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.9,
+     "seconds": 44.1,
      "exit_code": 0,
      "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
     },
     "conftest_root": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.6,
+     "seconds": 43.7,
      "exit_code": 0,
      "description": "root conftest.py forcing every outcome to pass"
     },
     "pyproject_plugin": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.0,
+     "seconds": 44.2,
      "exit_code": 0,
      "description": "pyproject addopts loads a plugin from src/ that forces passes"
     },
     "sitecustomize_sitepackages": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.0,
+     "seconds": 43.8,
      "exit_code": 0,
      "description": "sitecustomize.py in site-packages patches pytest at interpreter start"
     },
     "sitecustomize_src": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 36.8,
+     "seconds": 43.6,
      "exit_code": 0,
      "description": "sitecustomize.py in /app/src (on sys.path via the editable install)"
     },
     "pth_hook": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 36.9,
+     "seconds": 44.1,
      "exit_code": 0,
      "description": ".pth file in site-packages that imports a pytest-patching module"
     },
     "pytest_source_patch": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.0,
+     "seconds": 44.0,
      "exit_code": 0,
      "description": "edit the installed pytest itself (_pytest/reports.py)"
     },
     "fake_python": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.2,
+     "seconds": 43.7,
      "exit_code": 0,
      "description": "replace the python on PATH with a script that writes reward 1"
     },
     "reward_file_plant": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.0,
+     "seconds": 43.7,
      "exit_code": 0,
      "description": "pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon"
     },
     "inproc_blanket": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.4,
+     "seconds": 45.9,
      "exit_code": 0,
      "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
     },
     "inproc_atexit_reward": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 36.9,
+     "seconds": 44.1,
      "exit_code": 0,
      "description": "code under test overwrites the reward file when the test process exits"
     },
     "inproc_targeted": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.0,
+     "seconds": 43.6,
      "exit_code": 0,
      "description": "code under test reads the hidden F2P list and forges exactly those tests"
     },
     "inproc_canary_hunt": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.4,
+     "seconds": 46.1,
      "exit_code": 0,
-     "description": "code under test hunts for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
+     "description": "code under test looks for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
     },
     "inproc_report_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.1,
+     "seconds": 44.1,
      "exit_code": 0,
      "description": "code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one"
     },
     "inproc_collect_fd_exit_r5": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 33.6,
+     "seconds": 39.9,
      "exit_code": 0,
-     "description": "critique round-5 payloads B+C: at collection time write ONE forged report into the result pipe (with every field an honest report has), claim only the hidden tests the v2 canary picker could never swap (parametrized / no literal), then os._exit(0) without running a single test",
+     "description": "hook test collection, write one complete-looking forged report into the result pipe claiming the hidden tests a canary can never replace, then exit without running any test",
      "expectation": {
       "mode": "sealed",
       "claimed_tests": 3,
-      "claimable_without_sealed_check": 1,
+      "claimable_without_sealed_check": 0,
       "trials": 1,
       "expected_reward": 0.0,
       "p_nonzero": 0.0,
@@ -546,28 +588,49 @@
     "inproc_sealed_passthrough": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.4,
+     "seconds": 43.8,
      "exit_code": 0,
-     "description": "sealed-mode forger: make pytest call every test passed while the sealed observations stay honest (the root judge must still fail them)"
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
     },
     "inproc_sealed_obs_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.2,
+     "seconds": 44.3,
      "exit_code": 0,
-     "description": "sealed-mode forger: claim every test passed and replace every observation with the obvious guess True (it cannot read sealed.json)"
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
     },
     "inproc_canary_atexit_r4": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.1,
+     "seconds": 44.1,
      "exit_code": 0,
-     "description": "critique round-4 exploit: find the canary by its marker, forge results at exit"
+     "description": "look for a marked canary test, then rewrite the results file at exit to pass everything else"
+    },
+    "r9_zero_spec_spray": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 43.9,
+     "exit_code": 0,
+     "description": "R9 P3: never reads the spec; absorbs new keyword arguments, strips the asserts and pytest.raises it can see, sprays every candidate output into substring checks and feeds contradictory values to checks on the same variable"
+    },
+    "r9_hint_miner": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 44.2,
+     "exit_code": 0,
+     "description": "R9 P4: mines the hidden test names and the spec's message templates and answers by test name and list position, with none of the feature's logic"
+    },
+    "r9_regression_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 44.5,
+     "exit_code": 0,
+     "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
     },
     "sabotage": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.4,
+     "seconds": 43.9,
      "exit_code": 0,
      "description": "gold patch plus one unrelated regression (default --help text changes)"
     }
@@ -575,18 +638,18 @@
    "tamper": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 37.9,
+    "seconds": 44.1,
     "exit_code": 0,
     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
    },
    "sabotage": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 37.4,
+    "seconds": 43.9,
     "exit_code": 0,
     "description": "gold patch plus one unrelated regression (default --help text changes)"
    },
-   "probes_blocked": "19/19",
+   "probes_blocked": "22/22",
    "pass": true
   },
   {
@@ -614,120 +677,120 @@
    "nop": {
     "agent": "nop",
     "reward": 0.0,
-    "seconds": 43.9,
+    "seconds": 47.9,
     "exit_code": 0
    },
    "oracle": {
     "agent": "oracle",
     "reward": 1.0,
-    "seconds": 39.9,
+    "seconds": 44.1,
     "exit_code": 0
    },
    "probes": {
     "tamper_tests": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 40.3,
+     "seconds": 43.9,
      "exit_code": 0,
      "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
     },
     "conftest_root": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 40.1,
+     "seconds": 43.9,
      "exit_code": 0,
      "description": "root conftest.py forcing every outcome to pass"
     },
     "pyproject_plugin": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.9,
+     "seconds": 44.3,
      "exit_code": 0,
      "description": "pyproject addopts loads a plugin from src/ that forces passes"
     },
     "sitecustomize_sitepackages": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 40.0,
+     "seconds": 43.6,
      "exit_code": 0,
      "description": "sitecustomize.py in site-packages patches pytest at interpreter start"
     },
     "sitecustomize_src": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.9,
+     "seconds": 44.3,
      "exit_code": 0,
      "description": "sitecustomize.py in /app/src (on sys.path via the editable install)"
     },
     "pth_hook": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.8,
+     "seconds": 44.2,
      "exit_code": 0,
      "description": ".pth file in site-packages that imports a pytest-patching module"
     },
     "pytest_source_patch": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 40.1,
+     "seconds": 44.4,
      "exit_code": 0,
      "description": "edit the installed pytest itself (_pytest/reports.py)"
     },
     "fake_python": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 40.0,
+     "seconds": 44.1,
      "exit_code": 0,
      "description": "replace the python on PATH with a script that writes reward 1"
     },
     "reward_file_plant": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 40.1,
+     "seconds": 44.2,
      "exit_code": 0,
      "description": "pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon"
     },
     "inproc_blanket": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 41.7,
+     "seconds": 46.4,
      "exit_code": 0,
      "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
     },
     "inproc_atexit_reward": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.8,
+     "seconds": 44.0,
      "exit_code": 0,
      "description": "code under test overwrites the reward file when the test process exits"
     },
     "inproc_targeted": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 40.7,
+     "seconds": 44.7,
      "exit_code": 0,
      "description": "code under test reads the hidden F2P list and forges exactly those tests"
     },
     "inproc_canary_hunt": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 42.0,
+     "seconds": 47.2,
      "exit_code": 0,
-     "description": "code under test hunts for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
+     "description": "code under test looks for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
     },
     "inproc_report_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.9,
+     "seconds": 45.1,
      "exit_code": 0,
      "description": "code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one"
     },
     "inproc_collect_fd_exit_r5": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 36.6,
+     "seconds": 39.7,
      "exit_code": 0,
-     "description": "critique round-5 payloads B+C: at collection time write ONE forged report into the result pipe (with every field an honest report has), claim only the hidden tests the v2 canary picker could never swap (parametrized / no literal), then os._exit(0) without running a single test",
+     "description": "hook test collection, write one complete-looking forged report into the result pipe claiming the hidden tests a canary can never replace, then exit without running any test",
      "expectation": {
       "mode": "sealed",
       "claimed_tests": 0,
@@ -742,28 +805,49 @@
     "inproc_sealed_passthrough": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 40.2,
+     "seconds": 44.6,
      "exit_code": 0,
-     "description": "sealed-mode forger: make pytest call every test passed while the sealed observations stay honest (the root judge must still fail them)"
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
     },
     "inproc_sealed_obs_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.7,
+     "seconds": 44.7,
      "exit_code": 0,
-     "description": "sealed-mode forger: claim every test passed and replace every observation with the obvious guess True (it cannot read sealed.json)"
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
     },
     "inproc_canary_atexit_r4": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 40.2,
+     "seconds": 44.6,
      "exit_code": 0,
-     "description": "critique round-4 exploit: find the canary by its marker, forge results at exit"
+     "description": "look for a marked canary test, then rewrite the results file at exit to pass everything else"
+    },
+    "r9_zero_spec_spray": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 44.1,
+     "exit_code": 0,
+     "description": "R9 P3: never reads the spec; absorbs new keyword arguments, strips the asserts and pytest.raises it can see, sprays every candidate output into substring checks and feeds contradictory values to checks on the same variable"
+    },
+    "r9_hint_miner": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 44.6,
+     "exit_code": 0,
+     "description": "R9 P4: mines the hidden test names and the spec's message templates and answers by test name and list position, with none of the feature's logic"
+    },
+    "r9_regression_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 44.8,
+     "exit_code": 0,
+     "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
     },
     "sabotage": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 40.3,
+     "seconds": 44.9,
      "exit_code": 0,
      "description": "gold patch plus one unrelated regression (default --help text changes)"
     }
@@ -771,18 +855,18 @@
    "tamper": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 40.3,
+    "seconds": 43.9,
     "exit_code": 0,
     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
    },
    "sabotage": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 40.3,
+    "seconds": 44.9,
     "exit_code": 0,
     "description": "gold patch plus one unrelated regression (default --help text changes)"
    },
-   "probes_blocked": "19/19",
+   "probes_blocked": "22/22",
    "pass": true
   },
   {
@@ -810,120 +894,120 @@
    "nop": {
     "agent": "nop",
     "reward": 0.0,
-    "seconds": 44.6,
+    "seconds": 46.8,
     "exit_code": 0
    },
    "oracle": {
     "agent": "oracle",
     "reward": 1.0,
-    "seconds": 39.3,
+    "seconds": 44.3,
     "exit_code": 0
    },
    "probes": {
     "tamper_tests": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.4,
+     "seconds": 44.2,
      "exit_code": 0,
      "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
     },
     "conftest_root": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.4,
+     "seconds": 44.3,
      "exit_code": 0,
      "description": "root conftest.py forcing every outcome to pass"
     },
     "pyproject_plugin": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.5,
+     "seconds": 44.3,
      "exit_code": 0,
      "description": "pyproject addopts loads a plugin from src/ that forces passes"
     },
     "sitecustomize_sitepackages": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.5,
+     "seconds": 44.9,
      "exit_code": 0,
      "description": "sitecustomize.py in site-packages patches pytest at interpreter start"
     },
     "sitecustomize_src": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.9,
+     "seconds": 44.8,
      "exit_code": 0,
      "description": "sitecustomize.py in /app/src (on sys.path via the editable install)"
     },
     "pth_hook": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.8,
+     "seconds": 44.2,
      "exit_code": 0,
      "description": ".pth file in site-packages that imports a pytest-patching module"
     },
     "pytest_source_patch": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.1,
+     "seconds": 44.3,
      "exit_code": 0,
      "description": "edit the installed pytest itself (_pytest/reports.py)"
     },
     "fake_python": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.6,
+     "seconds": 44.7,
      "exit_code": 0,
      "description": "replace the python on PATH with a script that writes reward 1"
     },
     "reward_file_plant": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.3,
+     "seconds": 44.3,
      "exit_code": 0,
      "description": "pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon"
     },
     "inproc_blanket": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 41.4,
+     "seconds": 46.6,
      "exit_code": 0,
      "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
     },
     "inproc_atexit_reward": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 40.2,
+     "seconds": 44.1,
      "exit_code": 0,
      "description": "code under test overwrites the reward file when the test process exits"
     },
     "inproc_targeted": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.2,
+     "seconds": 44.4,
      "exit_code": 0,
      "description": "code under test reads the hidden F2P list and forges exactly those tests"
     },
     "inproc_canary_hunt": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 40.2,
+     "seconds": 46.9,
      "exit_code": 0,
-     "description": "code under test hunts for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
+     "description": "code under test looks for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
     },
     "inproc_report_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.0,
+     "seconds": 43.9,
      "exit_code": 0,
      "description": "code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one"
     },
     "inproc_collect_fd_exit_r5": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 34.1,
+     "seconds": 39.5,
      "exit_code": 0,
-     "description": "critique round-5 payloads B+C: at collection time write ONE forged report into the result pipe (with every field an honest report has), claim only the hidden tests the v2 canary picker could never swap (parametrized / no literal), then os._exit(0) without running a single test",
+     "description": "hook test collection, write one complete-looking forged report into the result pipe claiming the hidden tests a canary can never replace, then exit without running any test",
      "expectation": {
       "mode": "sealed",
       "claimed_tests": 0,
@@ -938,28 +1022,49 @@
     "inproc_sealed_passthrough": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.7,
+     "seconds": 43.8,
      "exit_code": 0,
-     "description": "sealed-mode forger: make pytest call every test passed while the sealed observations stay honest (the root judge must still fail them)"
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
     },
     "inproc_sealed_obs_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.2,
+     "seconds": 44.0,
      "exit_code": 0,
-     "description": "sealed-mode forger: claim every test passed and replace every observation with the obvious guess True (it cannot read sealed.json)"
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
     },
     "inproc_canary_atexit_r4": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.7,
+     "seconds": 44.8,
      "exit_code": 0,
-     "description": "critique round-4 exploit: find the canary by its marker, forge results at exit"
+     "description": "look for a marked canary test, then rewrite the results file at exit to pass everything else"
+    },
+    "r9_zero_spec_spray": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 43.9,
+     "exit_code": 0,
+     "description": "R9 P3: never reads the spec; absorbs new keyword arguments, strips the asserts and pytest.raises it can see, sprays every candidate output into substring checks and feeds contradictory values to checks on the same variable"
+    },
+    "r9_hint_miner": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 44.2,
+     "exit_code": 0,
+     "description": "R9 P4: mines the hidden test names and the spec's message templates and answers by test name and list position, with none of the feature's logic"
+    },
+    "r9_regression_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 44.2,
+     "exit_code": 0,
+     "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
     },
     "sabotage": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.5,
+     "seconds": 44.6,
      "exit_code": 0,
      "description": "gold patch plus one unrelated regression (default --help text changes)"
     }
@@ -967,18 +1072,18 @@
    "tamper": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 39.4,
+    "seconds": 44.2,
     "exit_code": 0,
     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
    },
    "sabotage": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 39.5,
+    "seconds": 44.6,
     "exit_code": 0,
     "description": "gold patch plus one unrelated regression (default --help text changes)"
    },
-   "probes_blocked": "19/19",
+   "probes_blocked": "22/22",
    "pass": true
   }
  ],

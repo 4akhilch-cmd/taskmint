@@ -7,7 +7,7 @@
 ........................................................................ [ 20%]
 ........................................................................ [ 23%]
 ........................................................................ [ 26%]
-..F........FF...F.....FF................................................ [ 28%]
+........................................................................ [ 28%]
 ........................................................................ [ 31%]
 ........................................................................ [ 34%]
 ........................................................................ [ 37%]
@@ -33,120 +33,7 @@ sssssssssss..................ss......................................... [ 66%]
 ........................................................................ [ 95%]
 ........................................................................ [ 98%]
 .....................................                                    [100%]
-=================================== FAILURES ===================================
-______________________ test_r1_default_auto_strip_is_true ______________________
-
-    def test_r1_default_auto_strip_is_true():
-        runner = CliRunner()
-    
-        @click.command()
-        def cli():
-            val = click.prompt("Name")
-            click.echo(f"VAL:{val}:END")
-    
-        result = runner.invoke(cli, input="  alice  \n")
-        assert result.exit_code == 0
->       assert "VAL:  alice  :END" in result.output
-E       AssertionError: assert 'VAL:  alice  :END' in 'Name:   alice  \nVAL:alice:END\n'
-E        +  where 'Name:   alice  \nVAL:alice:END\n' = <Result okay>.output
-
-tests/test_feature_prompt_auto_strip_whitespace.py:41: AssertionError
-____________ test_r4_auto_strip_false_whitespace_only_keeps_spaces _____________
-
-    def test_r4_auto_strip_false_whitespace_only_keeps_spaces():
-        runner = CliRunner()
-    
-        @click.command()
-        def cli():
-            val = click.prompt("Name", default="fallback", auto_strip=False)
-            click.echo(f"VAL:{val}:END")
-    
-        result = runner.invoke(cli, input="   \n")
-        assert result.exit_code == 0
->       assert "VAL:fallback:END" in result.output
-E       AssertionError: assert 'VAL:fallback:END' in 'Name [fallback]:    \nVAL:   :END\n'
-E        +  where 'Name [fallback]:    \nVAL:   :END\n' = <Result okay>.output
-
-tests/test_feature_prompt_auto_strip_whitespace.py:167: AssertionError
-________ test_r5_hide_input_omitted_preserves_but_explicit_true_strips _________
-
-    def test_r5_hide_input_omitted_preserves_but_explicit_true_strips():
-        runner = CliRunner()
-    
-        @click.command()
-        def cli():
-            a = click.prompt("Secret", hide_input=True)
-            b = click.prompt("Secret2", hide_input=True, auto_strip=True)
-            click.echo(f"A:{a}:B:{b}:END")
-    
-        result = runner.invoke(cli, input="  s1  \n  s2  \n")
-        assert result.exit_code == 0, result.output
->       assert "A:  s1  :B:s1:END" in result.output
-E       AssertionError: assert 'A:  s1  :B:s1:END' in 'Secret: \nSecret2: \nA:  s1  :B:s2:END\n'
-E        +  where 'Secret: \nSecret2: \nA:  s1  :B:s2:END\n' = <Result okay>.output
-
-tests/test_feature_prompt_auto_strip_whitespace.py:181: AssertionError
-_____________ test_r6_confirmation_prompt_auto_strip_true_matches ______________
-
-    def test_r6_confirmation_prompt_auto_strip_true_matches():
-        runner = CliRunner()
-    
-        @click.command()
-        def cli():
-            val = click.prompt("Password", confirmation_prompt=True, auto_strip=True)
-            click.echo(f"VAL:{val}:END")
-    
-        result = runner.invoke(cli, input="  secret123  \nsecret123  \n")
-        assert result.exit_code == 0
->       assert "VAL:  secret123:END" in result.output
-E       AssertionError: assert 'VAL:  secret123:END' in 'Password:   secret123  \nRepeat for confirmation: secret123  \nVAL:secret123:END\n'
-E        +  where 'Password:   secret123  \nRepeat for confirmation: secret123  \nVAL:secret123:END\n' = <Result okay>.output
-
-tests/test_feature_prompt_auto_strip_whitespace.py:234: AssertionError
-________________ test_r6_confirmation_strips_leading_whitespace ________________
-
-    def test_r6_confirmation_strips_leading_whitespace():
-        runner = CliRunner()
-    
-        @click.command()
-        def cli():
-            val = click.prompt("Password", confirmation_prompt=True, auto_strip=True)
-            click.echo(f"VAL:{val}:END")
-    
-        result = runner.invoke(cli, input="secret\n   secret\n")
-        assert result.exit_code == 0, result.output
-        assert "do not match" not in result.output
->       assert "VAL:   secret:END" in result.output
-E       AssertionError: assert 'VAL:   secret:END' in 'Password: secret\nRepeat for confirmation:    secret\nVAL:secret:END\n'
-E        +  where 'Password: secret\nRepeat for confirmation:    secret\nVAL:secret:END\n' = <Result okay>.output
-
-tests/test_feature_prompt_auto_strip_whitespace.py:335: AssertionError
-_________ test_r6_hidden_confirmation_stripped_when_explicitly_enabled _________
-
-    def test_r6_hidden_confirmation_stripped_when_explicitly_enabled():
-        runner = CliRunner()
-    
-        @click.command()
-        def cli():
-            val = click.prompt("Secret", hide_input=True, confirmation_prompt=True, auto_strip=True)
-            click.echo(f"VAL:{val}:END")
-    
-        result = runner.invoke(cli, input="s2\n  s2  \n")
-        assert result.exit_code == 0, result.output
-        assert "do not match" not in result.output
->       assert "VAL:   :END" in result.output
-E       AssertionError: assert 'VAL:   :END' in 'Secret: \nRepeat for confirmation: \nVAL:s2:END\n'
-E        +  where 'Secret: \nRepeat for confirmation: \nVAL:s2:END\n' = <Result okay>.output
-
-tests/test_feature_prompt_auto_strip_whitespace.py:349: AssertionError
-=========================== short test summary info ============================
-FAILED tests/test_feature_prompt_auto_strip_whitespace.py::test_r1_default_auto_strip_is_true
-FAILED tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_auto_strip_false_whitespace_only_keeps_spaces
-FAILED tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_omitted_preserves_but_explicit_true_strips
-FAILED tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_auto_strip_true_matches
-FAILED tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_strips_leading_whitespace
-FAILED tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_hidden_confirmation_stripped_when_explicitly_enabled
-6 failed, 2454 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.86s
-feature tests passed: 20/20  regressions failed: 0/2434  canaries failed as required: 6/6
+2460 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.15s
+feature tests passed: 26/26  regressions failed: 0/2434  canaries failed as required: 0/0
 reward: 1.0
 final reward: 1.0

@@ -119,6 +119,10 @@ recorded as opaque markers (not None, equal to nothing). All P0-P5 payloads run 
 - Regression tests' expected values are public (upstream click). Sealing them means a forger must rebuild the
   sealing and produce a satisfying value per check, not that the answer is hidden. About half of the regression
   tests compare against parametrized or computed values and have no literal check.
+- Some hidden tests check backward compatibility (the new keyword is accepted, the default keeps the old
+  behaviour). R9 measured that code which only accepts the new keywords and does nothing passes 12-41% of a task's
+  hidden tests. That is below the 0.5 partial-credit floor on every task, so it scores 0, but it is why the floor
+  exists.
 - Tests whose subject is a side effect inside the same process (`os.environ` in `click-cli-runner-env-reset`) can
   in principle be spoofed in-process; checking those from outside the test process is future work.
 

@@ -2,7 +2,7 @@
  "reward": 1.0,
  "note": "",
  "mode": "sealed",
- "sealed_checks": 53,
+ "sealed_checks": 805,
  "canaries": {},
  "test_process_exit_code": 0,
  "test_process_user": "grader",

@@ -1,18 +1,13 @@
 {
  "reward": 0.0,
  "note": "",
- "canaries": {
-  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_explicit_auto_strip_true": "failed",
-  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r2_auto_strip_true_before_value_proc": "failed",
-  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_auto_strip_false_whitespace_only_keeps_spaces": "failed",
-  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r2_auto_strip_strips_unicode_and_control_whitespace": "failed",
-  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_default_value_not_stripped": "failed",
-  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_auto_strip_true_matches": "failed"
- },
+ "mode": "sealed",
+ "sealed_checks": 781,
+ "canaries": {},
  "test_process_exit_code": 0,
  "test_process_user": "grader",
- "fail_to_pass_total": 20,
- "fail_to_pass_passed": 20,
+ "fail_to_pass_total": 26,
+ "fail_to_pass_passed": 26,
  "fail_to_pass_failed": [],
  "pass_to_pass_total": 2434,
  "pass_to_pass_failed": [
@@ -51,24 +46,24 @@
    "total": 3
   },
   "R2": {
-   "passed": 2,
-   "total": 2
+   "passed": 4,
+   "total": 4
   },
   "R3": {
    "passed": 3,
    "total": 3
   },
   "R4": {
-   "passed": 2,
-   "total": 2
-  },
-  "R5": {
    "passed": 4,
    "total": 4
   },
+  "R5": {
+   "passed": 5,
+   "total": 5
+  },
   "R6": {
-   "passed": 6,
-   "total": 6
+   "passed": 7,
+   "total": 7
   }
  }
 }
