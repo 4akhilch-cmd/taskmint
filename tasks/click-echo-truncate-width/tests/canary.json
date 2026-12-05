@@ -1,7 +1,12 @@
 {
  "file": "tests/test_feature_echo_truncate_width.py",
- "k": 9,
+ "k": 10,
  "variants": [
+  {
+   "test": "test_r1_cli_echo_none_unchanged",
+   "old": "def test_r1_cli_echo_none_unchanged(runner):\n    @click.command()\n    def cli():\n        click.echo(\"abcdefghijklmnopqrst\", max_width=None)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"abcdefghijklmnopqrst\\n\"",
+   "new": "def test_r1_cli_echo_none_unchanged(runner):\n    @click.command()\n    def cli():\n        click.echo(\"abcdefghijklmnopqrst\", max_width=None)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"\u00e9\u00e9\u00e9\u00e9\u00e9\\n\""
+  },
   {
    "test": "test_r1_cli_echo_none_unchanged",
    "old": "def test_r1_cli_echo_none_unchanged(runner):\n    @click.command()\n    def cli():\n        click.echo(\"abcdefghijklmnopqrst\", max_width=None)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"abcdefghijklmnopqrst\\n\"",
@@ -13,19 +18,19 @@
    "new": "def test_r1_cli_echo_none_unchanged(runner):\n    @click.command()\n    def cli():\n        click.echo(\"abcdefghijklmnopqrst\", max_width=None)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"one\\nabcdefghijklmnopqrst\\n\""
   },
   {
-   "test": "test_r1_cli_echo_none_unchanged",
-   "old": "def test_r1_cli_echo_none_unchanged(runner):\n    @click.command()\n    def cli():\n        click.echo(\"abcdefghijklmnopqrst\", max_width=None)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"abcdefghijklmnopqrst\\n\"",
-   "new": "def test_r1_cli_echo_none_unchanged(runner):\n    @click.command()\n    def cli():\n        click.echo(\"abcdefghijklmnopqrst\", max_width=None)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"abc\\n\""
+   "test": "test_r1_echo_and_secho_docstrings_document_max_width",
+   "old": "def test_r1_echo_and_secho_docstrings_document_max_width():\n    assert click.echo.__doc__ is not None\n    assert \"max_width\" in click.echo.__doc__\n    assert click.secho.__doc__ is not None\n    assert \"max_width\" in click.secho.__doc__",
+   "new": "def test_r1_echo_and_secho_docstrings_document_max_width():\n    assert click.echo.__doc__ is not None\n    assert \"max_width\" in click.echo.__doc__\n    assert click.secho.__doc__ is not None\n    assert \"\u00e9\u00e9\u00e9\u00e9\u00e9\" in click.secho.__doc__"
   },
   {
    "test": "test_r1_echo_and_secho_docstrings_document_max_width",
    "old": "def test_r1_echo_and_secho_docstrings_document_max_width():\n    assert click.echo.__doc__ is not None\n    assert \"max_width\" in click.echo.__doc__\n    assert click.secho.__doc__ is not None\n    assert \"max_width\" in click.secho.__doc__",
-   "new": "def test_r1_echo_and_secho_docstrings_document_max_width():\n    assert click.echo.__doc__ is not None\n    assert \"max_width\" in click.echo.__doc__\n    assert click.secho.__doc__ is not None\n    assert \"max_width must be at least 3\" in click.secho.__doc__"
+   "new": "def test_r1_echo_and_secho_docstrings_document_max_width():\n    assert click.echo.__doc__ is not None\n    assert \"\u00e9\u00e9\u00e9\u00e9\u00e9\" in click.echo.__doc__\n    assert click.secho.__doc__ is not None\n    assert \"max_width\" in click.secho.__doc__"
   },
   {
-   "test": "test_r1_echo_and_secho_docstrings_document_max_width",
-   "old": "def test_r1_echo_and_secho_docstrings_document_max_width():\n    assert click.echo.__doc__ is not None\n    assert \"max_width\" in click.echo.__doc__\n    assert click.secho.__doc__ is not None\n    assert \"max_width\" in click.secho.__doc__",
-   "new": "def test_r1_echo_and_secho_docstrings_document_max_width():\n    assert click.echo.__doc__ is not None\n    assert \"max_width must be at least 3\" in click.echo.__doc__\n    assert click.secho.__doc__ is not None\n    assert \"max_width\" in click.secho.__doc__"
+   "test": "test_r1_echo_none_long_message_unchanged",
+   "old": "def test_r1_echo_none_long_message_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"abcdefghijklmnopqrst\\n\"",
+   "new": "def test_r1_echo_none_long_message_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"\u00e9\u00e9\u00e9\u00e9\u00e9\\n\""
   },
   {
    "test": "test_r1_echo_none_long_message_unchanged",
@@ -36,11 +41,6 @@
    "test": "test_r1_echo_none_long_message_unchanged",
    "old": "def test_r1_echo_none_long_message_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"abcdefghijklmnopqrst\\n\"",
    "new": "def test_r1_echo_none_long_message_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"one\\nabcdefghijklmnopqrst\\n\""
-  },
-  {
-   "test": "test_r1_echo_none_long_message_unchanged",
-   "old": "def test_r1_echo_none_long_message_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"abcdefghijklmnopqrst\\n\"",
-   "new": "def test_r1_echo_none_long_message_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"abc\\n\""
   },
   {
    "test": "test_r1_echo_none_multiline_unchanged",
@@ -55,12 +55,12 @@
   {
    "test": "test_r1_echo_none_unchanged",
    "old": "def test_r1_echo_none_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abc\", file=buf, max_width=None)\n    assert buf.getvalue() == \"abc\\n\"",
-   "new": "def test_r1_echo_none_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abc\", file=buf, max_width=None)\n    assert buf.getvalue() == \"\\x1b[32mabc\\x1b[0m\\n\""
+   "new": "def test_r1_echo_none_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abc\", file=buf, max_width=None)\n    assert buf.getvalue() == \"\u00e9\u00e9\u00e9\u00e9\u00e9\\n\""
   },
   {
    "test": "test_r1_secho_none_unchanged",
    "old": "def test_r1_secho_none_unchanged():\n    buf = io.StringIO()\n    click.secho(\"abc\", file=buf, max_width=None)\n    assert buf.getvalue() == \"abc\\n\"",
-   "new": "def test_r1_secho_none_unchanged():\n    buf = io.StringIO()\n    click.secho(\"abc\", file=buf, max_width=None)\n    assert buf.getvalue() == \"\\x1b[32mabc\\x1b[0m\\n\""
+   "new": "def test_r1_secho_none_unchanged():\n    buf = io.StringIO()\n    click.secho(\"abc\", file=buf, max_width=None)\n    assert buf.getvalue() == \"\u00e9\u00e9\u00e9\u00e9\u00e9\\n\""
   },
   {
    "test": "test_r2_cli_echo_truncates",
@@ -213,6 +213,26 @@
    "new": "def test_r3_multi_style_without_color_strips_after_truncation():\n    s = click.style(\"abc\", fg=\"red\") + click.style(\"defghijklmnop\", fg=\"blue\")\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=8, color=False)\n    assert buf.getvalue() == \"...\\n\""
   },
   {
+   "test": "test_r3_non_sgr_csi_sequence_not_counted",
+   "old": "def test_r3_non_sgr_csi_sequence_not_counted():\n    buf = io.StringIO()\n    click.echo(\"\\033[2Kabcdefghij\", file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"\\033[2Kabc...\\n\"",
+   "new": "def test_r3_non_sgr_csi_sequence_not_counted():\n    buf = io.StringIO()\n    click.echo(\"\\033[2Kabcdefghij\", file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"\\033[31mabc...\\033[0m\\n\""
+  },
+  {
+   "test": "test_r3_non_sgr_csi_sequence_not_counted",
+   "old": "def test_r3_non_sgr_csi_sequence_not_counted():\n    buf = io.StringIO()\n    click.echo(\"\\033[2Kabcdefghij\", file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"\\033[2Kabc...\\n\"",
+   "new": "def test_r3_non_sgr_csi_sequence_not_counted():\n    buf = io.StringIO()\n    click.echo(\"\\033[2Kabcdefghij\", file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"a...\\n\""
+  },
+  {
+   "test": "test_r3_non_sgr_csi_sequence_not_counted",
+   "old": "def test_r3_non_sgr_csi_sequence_not_counted():\n    buf = io.StringIO()\n    click.echo(\"\\033[2Kabcdefghij\", file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"\\033[2Kabc...\\n\"",
+   "new": "def test_r3_non_sgr_csi_sequence_not_counted():\n    buf = io.StringIO()\n    click.echo(\"\\033[2Kabcdefghij\", file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"...\\n\""
+  },
+  {
+   "test": "test_r3_width_counts_code_points_not_bytes",
+   "old": "def test_r3_width_counts_code_points_not_bytes():\n    buf = io.StringIO()\n    click.echo(\"h\u00e9llo w\u00f6rld\", file=buf, max_width=8)\n    assert buf.getvalue() == \"h\u00e9llo...\\n\"\n    buf = io.StringIO()\n    click.echo(\"\u00e9\u00e9\u00e9\u00e9\u00e9\", file=buf, max_width=5)\n    assert buf.getvalue() == \"\u00e9\u00e9\u00e9\u00e9\u00e9\\n\"",
+   "new": "def test_r3_width_counts_code_points_not_bytes():\n    buf = io.StringIO()\n    click.echo(\"h\u00e9llo w\u00f6rld\", file=buf, max_width=8)\n    assert buf.getvalue() == \"h\u00e9llo...\\n\"\n    buf = io.StringIO()\n    click.echo(\"\u00e9\u00e9\u00e9\u00e9\u00e9\", file=buf, max_width=5)\n    assert buf.getvalue() == \"h\u00e9llo...\\n\""
+  },
+  {
    "test": "test_r4_cr_does_not_count_toward_width",
    "old": "def test_r4_cr_does_not_count_toward_width():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\\r\\nx\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefghij\\r\\nx\\n\"",
    "new": "def test_r4_cr_does_not_count_toward_width():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\\r\\nx\", file=buf, max_width=10)\n    assert buf.getvalue() == \"x\\r\\nx\\n\""
@@ -268,6 +288,21 @@
    "new": "def test_r4_echo_multiline_truncates_each_line():\n    buf = io.StringIO()\n    click.echo(\"one\\nabcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\\n\""
   },
   {
+   "test": "test_r4_mid_line_cr_is_not_a_line_separator",
+   "old": "def test_r4_mid_line_cr_is_not_a_line_separator():\n    buf = io.StringIO()\n    click.echo(\"abcdefgh\\rij\", file=buf, max_width=8)\n    assert buf.getvalue() == \"abcde...\\n\"",
+   "new": "def test_r4_mid_line_cr_is_not_a_line_separator():\n    buf = io.StringIO()\n    click.echo(\"abcdefgh\\rij\", file=buf, max_width=8)\n    assert buf.getvalue() == \"abcd...\\n\""
+  },
+  {
+   "test": "test_r4_trailing_cr_at_end_of_message_kept_and_not_counted",
+   "old": "def test_r4_trailing_cr_at_end_of_message_kept_and_not_counted():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklm\\r\", file=buf, max_width=8)\n    assert buf.getvalue() == \"abcde...\\r\\n\"",
+   "new": "def test_r4_trailing_cr_at_end_of_message_kept_and_not_counted():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklm\\r\", file=buf, max_width=8)\n    assert buf.getvalue() == \"abcde...\\n\""
+  },
+  {
+   "test": "test_r4_trailing_cr_at_end_of_message_kept_and_not_counted",
+   "old": "def test_r4_trailing_cr_at_end_of_message_kept_and_not_counted():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklm\\r\", file=buf, max_width=8)\n    assert buf.getvalue() == \"abcde...\\r\\n\"",
+   "new": "def test_r4_trailing_cr_at_end_of_message_kept_and_not_counted():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklm\\r\", file=buf, max_width=8)\n    assert buf.getvalue() == \"abcd...\\n\""
+  },
+  {
    "test": "test_r5_echo_exact_width_minimum_three",
    "old": "def test_r5_echo_exact_width_minimum_three():\n    # Exactly 3 visible chars at max_width=3: no truncation, no marker.\n    buf = io.StringIO()\n    click.echo(\"abc\", file=buf, max_width=3)\n    assert buf.getvalue() == \"abc\\n\"",
    "new": "def test_r5_echo_exact_width_minimum_three():\n    # Exactly 3 visible chars at max_width=3: no truncation, no marker.\n    buf = io.StringIO()\n    click.echo(\"abc\", file=buf, max_width=3)\n    assert buf.getvalue() == \"...\\n\""
@@ -290,17 +325,17 @@
   {
    "test": "test_r5_echo_exact_width_not_truncated",
    "old": "def test_r5_echo_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefghij\\n\"",
+   "new": "def test_r5_echo_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"\u00e9\u00e9\u00e9\u00e9\u00e9\\n\""
+  },
+  {
+   "test": "test_r5_echo_exact_width_not_truncated",
+   "old": "def test_r5_echo_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefghij\\n\"",
    "new": "def test_r5_echo_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\""
   },
   {
    "test": "test_r5_echo_exact_width_not_truncated",
    "old": "def test_r5_echo_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefghij\\n\"",
    "new": "def test_r5_echo_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcde...\\n\""
-  },
-  {
-   "test": "test_r5_echo_exact_width_not_truncated",
-   "old": "def test_r5_echo_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefghij\\n\"",
-   "new": "def test_r5_echo_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcd...\\n\""
   },
   {
    "test": "test_r6_echo_bytearray_not_truncated",

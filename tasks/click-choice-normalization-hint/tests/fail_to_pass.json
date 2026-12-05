@@ -8,6 +8,7 @@
  "tests/test_feature_choice_normalization_hint.py::test_r2_single_insertion_suggests",
  "tests/test_feature_choice_normalization_hint.py::test_r2_single_substitution_suggests",
  "tests/test_feature_choice_normalization_hint.py::test_r2_transposition_not_used",
+ "tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_beats_distance_two",
  "tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_insertion_suggestion",
  "tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_suggestion",
  "tests/test_feature_choice_normalization_hint.py::test_r3_single_choice_distance_one",
@@ -26,6 +27,7 @@
  "tests/test_feature_choice_normalization_hint.py::test_r6_case_insensitive_exact_example",
  "tests/test_feature_choice_normalization_hint.py::test_r6_case_insensitive_suggestion_uses_normalized_choice",
  "tests/test_feature_choice_normalization_hint.py::test_r6_token_normalize_func_applied",
+ "tests/test_feature_choice_normalization_hint.py::test_r6_token_normalize_func_applied_to_choices",
  "tests/test_feature_choice_normalization_hint.py::test_r7_cli_argument_suggestion",
  "tests/test_feature_choice_normalization_hint.py::test_r7_cli_no_suggestion_on_tie",
  "tests/test_feature_choice_normalization_hint.py::test_r7_cli_stderr_contains_suggestion"

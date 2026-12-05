@@ -1,5 +1,5 @@
 diff --git a/src/click/types.py b/src/click/types.py
-index b6e98a9..7c26926 100644
+index b6e98a9..7483942 100644
 --- a/src/click/types.py
 +++ b/src/click/types.py
 @@ -1100,6 +1100,7 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
@@ -33,22 +33,20 @@ index b6e98a9..7c26926 100644
          self.resolve_path = resolve_path
          self.allow_dash = allow_dash
          self.type: type[_PathT_co] | None = path_type
-@@ -1144,6 +1154,14 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+@@ -1144,6 +1154,12 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
              **super().to_info_dict(),
          }
  
-+    def get_metavar(self, param: Parameter, ctx: Context) -> str:
-+        metavar = self.name.upper()
++    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
++        if self.extensions is None:
++            return super().get_metavar(param, ctx)
 +
-+        if self.extensions is not None:
-+            metavar = f"{metavar}[{'|'.join(self.extensions)}]"
-+
-+        return metavar
++        return f"{self.name.upper()}[{'|'.join(self.extensions)}]"
 +
      def coerce_path_result(self, value: str | os.PathLike[str]) -> _PathT_co:
          path_type: type[t.Any] | None = self.type
          rv: t.Any = value
-@@ -1158,6 +1176,29 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+@@ -1158,6 +1174,29 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
  
          return t.cast("_PathT_co", rv)
  
@@ -78,7 +76,7 @@ index b6e98a9..7c26926 100644
      def convert(
          self,
          value: str | os.PathLike[str],
-@@ -1177,6 +1218,7 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+@@ -1177,6 +1216,7 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
                  st = os.stat(rv)
              except OSError:
                  if not self.exists:
@@ -86,7 +84,7 @@ index b6e98a9..7c26926 100644
                      return self.coerce_path_result(rv)
                  self.fail(
                      _("{name} {filename!r} does not exist.").format(
-@@ -1230,6 +1272,8 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+@@ -1230,6 +1270,8 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
                      ctx,
                  )
  

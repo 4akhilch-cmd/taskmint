@@ -1,8 +1,8 @@
 {
  "task": "click-prompt-auto-strip-whitespace",
- "checked_at": "2026-12-05 13:35:38",
- "feature_tests": 22,
- "f2p": 22,
+ "checked_at": "2026-12-05 15:37:06",
+ "feature_tests": 26,
+ "f2p": 26,
  "not_f2p": [],
  "regressions": [],
  "upstream_passing": 0,
@@ -13,7 +13,7 @@
   "R3": 3,
   "R4": 4,
   "R5": 5,
-  "R6": 3
+  "R6": 7
  },
  "uncovered_requirements": [],
  "ok": true

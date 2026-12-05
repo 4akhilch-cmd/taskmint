@@ -1,4 +1,5 @@
 [
+ "tests/test_feature_path_extension_metavar.py::test_r1_argument_help_unchanged_without_extensions",
  "tests/test_feature_path_extension_metavar.py::test_r1_no_extensions_accepts_any_suffix",
  "tests/test_feature_path_extension_metavar.py::test_r1_no_extensions_accepts_no_suffix",
  "tests/test_feature_path_extension_metavar.py::test_r1_no_extensions_help_metavar_unchanged",
@@ -20,7 +21,9 @@
  "tests/test_feature_path_extension_metavar.py::test_r7_no_suffix_accepted_when_no_constraint",
  "tests/test_feature_path_extension_metavar.py::test_r7_no_suffix_rejected",
  "tests/test_feature_path_extension_metavar.py::test_r7_no_suffix_rejected_single_extension_message",
+ "tests/test_feature_path_extension_metavar.py::test_r8_dash_checked_without_allow_dash",
  "tests/test_feature_path_extension_metavar.py::test_r8_dash_exempt_with_allow_dash",
+ "tests/test_feature_path_extension_metavar.py::test_r8_dot_in_parent_directory_is_not_a_suffix",
  "tests/test_feature_path_extension_metavar.py::test_r8_multi_dot_uses_last_suffix",
  "tests/test_feature_path_extension_metavar.py::test_r8_nonexistent_output_file_checked"
 ]

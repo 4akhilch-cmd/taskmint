@@ -240,3 +240,34 @@ def test_r8_dash_exempt_with_allow_dash(runner):
     result = runner.invoke(cli, ['--cfg', '-'])
     assert result.exit_code == 0, result.output
     assert result.output.strip() == '-'
+
+
+def test_r8_dash_checked_without_allow_dash(runner, tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    cli = make_cli(['.json'], exists=False)
+    result = runner.invoke(cli, ['--cfg', '-'])
+    assert result.exit_code == 2
+    assert "File '-' does not have an allowed extension (.json)." in result.output
+
+
+def test_r8_dot_in_parent_directory_is_not_a_suffix(runner, tmp_path):
+    d = tmp_path / 'conf.json'
+    d.mkdir()
+    p = d / 'settings'
+    p.write_text('')
+    result = runner.invoke(make_cli(['.json']), ['--cfg', str(p)])
+    assert result.exit_code == 2
+    assert 'does not have an allowed extension (.json).' in result.output
+
+
+def test_r1_argument_help_unchanged_without_extensions(runner):
+    @click.command()
+    @click.option('--cfg', type=click.Path(dir_okay=False, extensions=['.json']))
+    @click.argument('src', type=click.Path())
+    def cli(cfg, src):
+        click.echo(src)
+
+    result = runner.invoke(cli, ['--help'])
+    assert result.exit_code == 0
+    assert 'Usage: cli [OPTIONS] SRC' in result.output
+    assert '--cfg FILE[.json]' in result.output

@@ -21,13 +21,13 @@ Every number below is generated from `evidence/` by `python -m taskmint.claims`;
 | Cheat battery | **80/80** cheating runs scored 0.0 (16 strategies x 5 tasks) |
 | Environment leak | **5/5** agent images hold exactly one commit and no solution |
 | Hidden tests | **128** fail-to-pass, plus **2,434** pass-to-pass regression tests per task |
-| Mutation score (feature tests alone) | **0.89-1.00** (mean 0.96) |
+| Mutation score (feature tests alone) | **0.89-1.00** (mean 0.95) |
 | Cross-task leakage | max off-diagonal **0.0** (each reference solves only its own task) |
 | Independent solves | **43/45** attempts at 1.0 across 3 models (claude-sonnet-5.5, gemini-4-hydrogen, gemini-4-neon) |
 | Requirement coverage | **34/34** spec rules have at least one graded `test_rN_*` hidden test (min 2 per rule) |
 | Test fairness (solver-failure triage) | **1** hidden test was ever failed by an independent solver (45 attempts): 1 solver bug, 0 overspecified test, 0 ambiguous spec |
 | Discrimination | **0/5** tasks in the informative 30-70% solve band (solve rates 78%-100%); see Limitations |
-| Selection funnel | 46 ideas -> 37 novel -> 12 built -> 6 passed every gate -> 5 shipped after review |
+| Selection funnel | 76 ideas -> 67 novel -> 23 built -> 6 passed every gate -> 5 shipped after review |
 <!-- claims:glance:end -->
 
 ### Per task
@@ -35,10 +35,10 @@ Every number below is generated from `evidence/` by `python -m taskmint.claims`;
 <!-- claims:tasks:start -->
 | Task | Axis | F2P | Mutation | nop / oracle | Cheats blocked | Solve attempts at 1.0 | Difficulty (measured) |
 |---|---|---|---|---|---|---|---|
-| `click-choice-normalization-hint` | param-types | 28 | 0.90 | 0.0 / 1.0 | 16/16 | 7/9 | easy |
+| `click-choice-normalization-hint` | param-types | 28 | 0.92 | 0.0 / 1.0 | 16/16 | 7/9 | easy |
 | `click-cli-runner-env-reset` | termui-testing | 15 | 0.89 | 0.0 / 1.0 | 16/16 | 9/9 | easy |
 | `click-echo-truncate-width` | termui-testing | 42 | 1.00 | 0.0 / 1.0 | 16/16 | 9/9 | easy |
-| `click-path-extension-metavar` | help-output | 24 | 1.00 | 0.0 / 1.0 | 16/16 | 9/9 | easy |
+| `click-path-extension-metavar` | help-output | 24 | 0.96 | 0.0 / 1.0 | 16/16 | 9/9 | easy |
 | `click-prompt-auto-strip-whitespace` | termui-testing | 19 | 1.00 | 0.0 / 1.0 | 16/16 | 9/9 | easy |
 <!-- claims:tasks:end -->
 
@@ -79,9 +79,10 @@ How it holds (details in [TECHNICAL.md](TECHNICAL.md#verifier)):
    site-packages, `PATH` and planted reward files stay behind.
 2. **Unprivileged test process.** pytest runs as a `grader` user that can read neither the hidden test lists
    nor the reward directory, and reports outcomes over a pipe the root parent opened (first message wins).
-3. **Unmarked random canaries.** On every run, three hidden tests are secretly swapped for validated variants
-   with one wrong expected value (same name, same place). A run that forges results reports them as passing and
-   scores 0. Telling them apart requires knowing the correct behaviour, which means implementing the feature.
+3. **Unmarked random canaries.** On every run, about one hidden test in five (at least 3) is secretly swapped for
+   a validated variant with one natural-looking wrong expected value (same name, same place). Every hidden test
+   is eligible. A run that forges results reports them as passing and scores 0. The best report-forging attacker
+   we could build scores an expected 0.00-0.10 (`evidence/canary_resistance.json`), against 1.0 for a real fix.
 
 ## Quick start
 

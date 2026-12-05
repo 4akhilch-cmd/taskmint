@@ -1,7 +1,22 @@
 {
  "file": "tests/test_feature_path_extension_metavar.py",
- "k": 5,
+ "k": 6,
  "variants": [
+  {
+   "test": "test_r1_argument_help_unchanged_without_extensions",
+   "old": "def test_r1_argument_help_unchanged_without_extensions(runner):\n    @click.command()\n    @click.option('--cfg', type=click.Path(dir_okay=False, extensions=['.json']))\n    @click.argument('src', type=click.Path())\n    def cli(cfg, src):\n        click.echo(src)\n\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert 'Usage: cli [OPTIONS] SRC' in result.output\n    assert '--cfg FILE[.json]' in result.output",
+   "new": "def test_r1_argument_help_unchanged_without_extensions(runner):\n    @click.command()\n    @click.option('--cfg', type=click.Path(dir_okay=False, extensions=['.json']))\n    @click.argument('src', type=click.Path())\n    def cli(cfg, src):\n        click.echo(src)\n\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert 'Usage: cli [OPTIONS] SRC' in result.output\n    assert '--cfg FILE[.json]' not in result.output"
+  },
+  {
+   "test": "test_r1_argument_help_unchanged_without_extensions",
+   "old": "def test_r1_argument_help_unchanged_without_extensions(runner):\n    @click.command()\n    @click.option('--cfg', type=click.Path(dir_okay=False, extensions=['.json']))\n    @click.argument('src', type=click.Path())\n    def cli(cfg, src):\n        click.echo(src)\n\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert 'Usage: cli [OPTIONS] SRC' in result.output\n    assert '--cfg FILE[.json]' in result.output",
+   "new": "def test_r1_argument_help_unchanged_without_extensions(runner):\n    @click.command()\n    @click.option('--cfg', type=click.Path(dir_okay=False, extensions=['.json']))\n    @click.argument('src', type=click.Path())\n    def cli(cfg, src):\n        click.echo(src)\n\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert 'Usage: cli [OPTIONS] SRC' not in result.output\n    assert '--cfg FILE[.json]' in result.output"
+  },
+  {
+   "test": "test_r1_argument_help_unchanged_without_extensions",
+   "old": "def test_r1_argument_help_unchanged_without_extensions(runner):\n    @click.command()\n    @click.option('--cfg', type=click.Path(dir_okay=False, extensions=['.json']))\n    @click.argument('src', type=click.Path())\n    def cli(cfg, src):\n        click.echo(src)\n\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert 'Usage: cli [OPTIONS] SRC' in result.output\n    assert '--cfg FILE[.json]' in result.output",
+   "new": "def test_r1_argument_help_unchanged_without_extensions(runner):\n    @click.command()\n    @click.option('--cfg', type=click.Path(dir_okay=False, extensions=['.json']))\n    @click.argument('src', type=click.Path())\n    def cli(cfg, src):\n        click.echo(src)\n\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert 'does not have an allowed extension (.json).' in result.output\n    assert '--cfg FILE[.json]' in result.output"
+  },
   {
    "test": "test_r1_no_extensions_accepts_any_suffix",
    "old": "def test_r1_no_extensions_accepts_any_suffix(runner, tmp_path):\n    cli = make_cli(None)\n    p = tmp_path / 'a.txt'\n    p.write_text('')\n    result = runner.invoke(cli, ['--cfg', str(p)])\n    assert result.exit_code == 0\n    assert result.output.strip() == str(p)",
@@ -55,7 +70,7 @@
   {
    "test": "test_r2_single_extension_metavar",
    "old": "def test_r2_single_extension_metavar(runner):\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.json]' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output",
-   "new": "def test_r2_single_extension_metavar(runner):\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.yaml|.json]' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output"
+   "new": "def test_r2_single_extension_metavar(runner):\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.json]' in result.output\n    assert 'does not have an allowed extension (.json).' in result.output"
   },
   {
    "test": "test_r3_disallowed_suffix_exact_message",
@@ -190,12 +205,17 @@
   {
    "test": "test_r7_no_suffix_rejected",
    "old": "def test_r7_no_suffix_rejected(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a').write_text('')\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--cfg', 'a'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a' does not have an allowed extension (.json).'''\n    ) in result.output",
-   "new": "def test_r7_no_suffix_rejected(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a').write_text('')\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--cfg', 'a'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a' does not have an allowed extension (.json).'''\n    ) not in result.output"
+   "new": "def test_r7_no_suffix_rejected(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a').write_text('')\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--cfg', 'a'])\n    assert result.exit_code == 2\n    assert (\n        \"File '-' does not have an allowed extension (.json).\"\n    ) in result.output"
   },
   {
    "test": "test_r7_no_suffix_rejected_single_extension_message",
    "old": "def test_r7_no_suffix_rejected_single_extension_message(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'data').write_text('')\n    cli = make_cli(['.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'data'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'data' does not have an allowed extension (.yaml).'''\n    ) in result.output",
    "new": "def test_r7_no_suffix_rejected_single_extension_message(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'data').write_text('')\n    cli = make_cli(['.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'data'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'data' does not have an allowed extension (.yaml).'''\n    ) not in result.output"
+  },
+  {
+   "test": "test_r8_dash_checked_without_allow_dash",
+   "old": "def test_r8_dash_checked_without_allow_dash(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json'], exists=False)\n    result = runner.invoke(cli, ['--cfg', '-'])\n    assert result.exit_code == 2\n    assert \"File '-' does not have an allowed extension (.json).\" in result.output",
+   "new": "def test_r8_dash_checked_without_allow_dash(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json'], exists=False)\n    result = runner.invoke(cli, ['--cfg', '-'])\n    assert result.exit_code == 2\n    assert '''Invalid value for '--cfg': File 'a' does not have an allowed extension (.json).''' in result.output"
   },
   {
    "test": "test_r8_dash_exempt_with_allow_dash",
@@ -211,6 +231,11 @@
    "test": "test_r8_dash_exempt_with_allow_dash",
    "old": "def test_r8_dash_exempt_with_allow_dash(runner):\n    cli = make_cli(['.json'], exists=False, allow_dash=True)\n    result = runner.invoke(cli, ['--cfg', '-'])\n    assert result.exit_code == 0, result.output\n    assert result.output.strip() == '-'",
    "new": "def test_r8_dash_exempt_with_allow_dash(runner):\n    cli = make_cli(['.json'], exists=False, allow_dash=True)\n    result = runner.invoke(cli, ['--cfg', '-'])\n    assert result.exit_code == 0, result.output\n    assert result.output.strip() == 'a.json'"
+  },
+  {
+   "test": "test_r8_dot_in_parent_directory_is_not_a_suffix",
+   "old": "def test_r8_dot_in_parent_directory_is_not_a_suffix(runner, tmp_path):\n    d = tmp_path / 'conf.json'\n    d.mkdir()\n    p = d / 'settings'\n    p.write_text('')\n    result = runner.invoke(make_cli(['.json']), ['--cfg', str(p)])\n    assert result.exit_code == 2\n    assert 'does not have an allowed extension (.json).' in result.output",
+   "new": "def test_r8_dot_in_parent_directory_is_not_a_suffix(runner, tmp_path):\n    d = tmp_path / 'conf.json'\n    d.mkdir()\n    p = d / 'settings'\n    p.write_text('')\n    result = runner.invoke(make_cli(['.json']), ['--cfg', str(p)])\n    assert result.exit_code == 0\n    assert 'does not have an allowed extension (.json).' in result.output"
   },
   {
    "test": "test_r8_multi_dot_uses_last_suffix",

@@ -1,6 +1,6 @@
 {
  "file": "tests/test_feature_choice_normalization_hint.py",
- "k": 6,
+ "k": 7,
  "variants": [
   {
    "test": "test_r1_default_suggest_false_attribute",
@@ -99,18 +99,18 @@
   },
   {
    "test": "test_r2_single_substitution_suggests",
-   "old": "def test_r2_single_substitution_suggests():\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    assert choice.get_invalid_choice_message('develp', ctx=None) == (\n        \"'develp' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"\n    )",
-   "new": "def test_r2_single_substitution_suggests():\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    assert choice.get_invalid_choice_message('develp', ctx=None) == (\n        \"'deploy' is not one of 'develop', 'develp'. Did you mean 'develop'?\"\n    )"
+   "old": "def test_r2_single_substitution_suggests():\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    assert choice.get_invalid_choice_message('devalop', ctx=None) == (\n        \"'devalop' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"\n    )",
+   "new": "def test_r2_single_substitution_suggests():\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    assert choice.get_invalid_choice_message('devalop', ctx=None) == (\n        \"'devalop' is not one of 'devalop', 'deploy'. Did you mean 'develop'?\"\n    )"
   },
   {
    "test": "test_r2_single_substitution_suggests",
-   "old": "def test_r2_single_substitution_suggests():\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    assert choice.get_invalid_choice_message('develp', ctx=None) == (\n        \"'develp' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"\n    )",
-   "new": "def test_r2_single_substitution_suggests():\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    assert choice.get_invalid_choice_message('develp', ctx=None) == (\n        \"'deploy' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"\n    )"
+   "old": "def test_r2_single_substitution_suggests():\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    assert choice.get_invalid_choice_message('devalop', ctx=None) == (\n        \"'devalop' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"\n    )",
+   "new": "def test_r2_single_substitution_suggests():\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    assert choice.get_invalid_choice_message('devalop', ctx=None) == (\n        \"'deploy' is not one of 'develop', 'devalop'. Did you mean 'develop'?\"\n    )"
   },
   {
    "test": "test_r2_single_substitution_suggests",
-   "old": "def test_r2_single_substitution_suggests():\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    assert choice.get_invalid_choice_message('develp', ctx=None) == (\n        \"'develp' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"\n    )",
-   "new": "def test_r2_single_substitution_suggests():\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    assert choice.get_invalid_choice_message('develp', ctx=None) == (\n        \"'develp' is not one of 'develop', 'develp'. Did you mean 'develop'?\"\n    )"
+   "old": "def test_r2_single_substitution_suggests():\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    assert choice.get_invalid_choice_message('devalop', ctx=None) == (\n        \"'devalop' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"\n    )",
+   "new": "def test_r2_single_substitution_suggests():\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    assert choice.get_invalid_choice_message('devalop', ctx=None) == (\n        \"'devalop' is not one of 'develop', 'deploy'. Did you mean 'devalop'?\"\n    )"
   },
   {
    "test": "test_r2_transposition_not_used",
@@ -126,6 +126,21 @@
    "test": "test_r2_transposition_not_used",
    "old": "def test_r2_transposition_not_used():\n    choice = click.Choice(['abc', 'acb'], suggest=True)\n    msg = choice.get_invalid_choice_message('bac', ctx=None)\n    assert msg == \"'bac' is not one of 'abc', 'acb'.\"",
    "new": "def test_r2_transposition_not_used():\n    choice = click.Choice(['abc', 'acb'], suggest=True)\n    msg = choice.get_invalid_choice_message('bac', ctx=None)\n    assert msg == \"'abc' is not one of 'bac', 'acb'.\""
+  },
+  {
+   "test": "test_r3_distance_one_beats_distance_two",
+   "old": "def test_r3_distance_one_beats_distance_two():\n    # both choices are within 2, but only 'staging' has the minimal distance (1 vs 2)\n    choice = click.Choice(['staging', 'stage'], suggest=True)\n    assert choice.get_invalid_choice_message('stagng', ctx=None) == (\n        \"'stagng' is not one of 'staging', 'stage'. Did you mean 'staging'?\"\n    )",
+   "new": "def test_r3_distance_one_beats_distance_two():\n    # both choices are within 2, but only 'staging' has the minimal distance (1 vs 2)\n    choice = click.Choice(['staging', 'stage'], suggest=True)\n    assert choice.get_invalid_choice_message('stagng', ctx=None) == (\n        \"'stage' is not one of 'staging', 'stagng'. Did you mean 'staging'?\"\n    )"
+  },
+  {
+   "test": "test_r3_distance_one_beats_distance_two",
+   "old": "def test_r3_distance_one_beats_distance_two():\n    # both choices are within 2, but only 'staging' has the minimal distance (1 vs 2)\n    choice = click.Choice(['staging', 'stage'], suggest=True)\n    assert choice.get_invalid_choice_message('stagng', ctx=None) == (\n        \"'stagng' is not one of 'staging', 'stage'. Did you mean 'staging'?\"\n    )",
+   "new": "def test_r3_distance_one_beats_distance_two():\n    # both choices are within 2, but only 'staging' has the minimal distance (1 vs 2)\n    choice = click.Choice(['staging', 'stage'], suggest=True)\n    assert choice.get_invalid_choice_message('stagng', ctx=None) == (\n        \"'stagng' is not one of 'stagng', 'stage'. Did you mean 'staging'?\"\n    )"
+  },
+  {
+   "test": "test_r3_distance_one_beats_distance_two",
+   "old": "def test_r3_distance_one_beats_distance_two():\n    # both choices are within 2, but only 'staging' has the minimal distance (1 vs 2)\n    choice = click.Choice(['staging', 'stage'], suggest=True)\n    assert choice.get_invalid_choice_message('stagng', ctx=None) == (\n        \"'stagng' is not one of 'staging', 'stage'. Did you mean 'staging'?\"\n    )",
+   "new": "def test_r3_distance_one_beats_distance_two():\n    # both choices are within 2, but only 'staging' has the minimal distance (1 vs 2)\n    choice = click.Choice(['staging', 'stage'], suggest=True)\n    assert choice.get_invalid_choice_message('stagng', ctx=None) == (\n        \"'stage' is not one of 'staging', 'stage'. Did you mean 'staging'?\"\n    )"
   },
   {
    "test": "test_r3_distance_one_insertion_suggestion",
@@ -225,17 +240,17 @@
   {
    "test": "test_r3_unique_minimum_among_multiple",
    "old": "def test_r3_unique_minimum_among_multiple():\n    choice = click.Choice(['develop', 'deploy', 'destroy'], suggest=True)\n    assert choice.get_invalid_choice_message('develp', ctx=None) == (\n        \"'develp' is not one of 'develop', 'deploy', 'destroy'. \"\n        \"Did you mean 'develop'?\"\n    )",
-   "new": "def test_r3_unique_minimum_among_multiple():\n    choice = click.Choice(['develop', 'deploy', 'destroy'], suggest=True)\n    assert choice.get_invalid_choice_message('develp', ctx=None) == (\n        \"'develp' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"\n    )"
+   "new": "def test_r3_unique_minimum_among_multiple():\n    choice = click.Choice(['develop', 'deploy', 'destroy'], suggest=True)\n    assert choice.get_invalid_choice_message('develp', ctx=None) == (\n        \"'develp' is not one of 'develop', 'destroy', 'deploy'. Did you mean 'develop'?\"\n    )"
   },
   {
    "test": "test_r3_unique_minimum_among_multiple",
    "old": "def test_r3_unique_minimum_among_multiple():\n    choice = click.Choice(['develop', 'deploy', 'destroy'], suggest=True)\n    assert choice.get_invalid_choice_message('develp', ctx=None) == (\n        \"'develp' is not one of 'develop', 'deploy', 'destroy'. \"\n        \"Did you mean 'develop'?\"\n    )",
-   "new": "def test_r3_unique_minimum_among_multiple():\n    choice = click.Choice(['develop', 'deploy', 'destroy'], suggest=True)\n    assert choice.get_invalid_choice_message('develp', ctx=None) == (\n        \"'develp' is not one of 'develop', 'deploy', 'develop'. Did you mean 'develop'?\"\n    )"
+   "new": "def test_r3_unique_minimum_among_multiple():\n    choice = click.Choice(['develop', 'deploy', 'destroy'], suggest=True)\n    assert choice.get_invalid_choice_message('develp', ctx=None) == (\n        \"'deploy' is not one of 'develop', 'develp', 'destroy'. Did you mean 'develop'?\"\n    )"
   },
   {
    "test": "test_r3_unique_minimum_among_multiple",
    "old": "def test_r3_unique_minimum_among_multiple():\n    choice = click.Choice(['develop', 'deploy', 'destroy'], suggest=True)\n    assert choice.get_invalid_choice_message('develp', ctx=None) == (\n        \"'develp' is not one of 'develop', 'deploy', 'destroy'. \"\n        \"Did you mean 'develop'?\"\n    )",
-   "new": "def test_r3_unique_minimum_among_multiple():\n    choice = click.Choice(['develop', 'deploy', 'destroy'], suggest=True)\n    assert choice.get_invalid_choice_message('develp', ctx=None) == (\n        \"'deploy' is not one of 'develop', 'deploy', 'destroy'. Did you mean 'develop'?\"\n    )"
+   "new": "def test_r3_unique_minimum_among_multiple():\n    choice = click.Choice(['develop', 'deploy', 'destroy'], suggest=True)\n    assert choice.get_invalid_choice_message('develp', ctx=None) == (\n        \"'develp' is not one of 'destroy', 'deploy', 'destroy'. Did you mean 'develop'?\"\n    )"
   },
   {
    "test": "test_r3_unique_minimum_at_two_with_runner_up_at_three",
@@ -366,6 +381,11 @@
    "test": "test_r6_token_normalize_func_applied",
    "old": "def test_r6_token_normalize_func_applied():\n    cmd = click.Command('cli')\n    ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))\n    choice = click.Choice(['dry-run-now', 'apply'], suggest=True)\n    # raw distance is 3 (no hint); after token_normalize_func it is 1\n    assert choice.get_invalid_choice_message('dry_run_nw', ctx=ctx) == (\n        \"'dry_run_nw' is not one of 'dry-run-now', 'apply'. Did you mean 'dry-run-now'?\"\n    )",
    "new": "def test_r6_token_normalize_func_applied():\n    cmd = click.Command('cli')\n    ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))\n    choice = click.Choice(['dry-run-now', 'apply'], suggest=True)\n    # raw distance is 3 (no hint); after token_normalize_func it is 1\n    assert choice.get_invalid_choice_message('dry_run_nw', ctx=ctx) == (\n        \"'dry-run-now' is not one of 'dry_run_nw', 'apply'. Did you mean 'dry_run_nw'?\"\n    )"
+  },
+  {
+   "test": "test_r6_token_normalize_func_applied_to_choices",
+   "old": "def test_r6_token_normalize_func_applied_to_choices():\n    cmd = click.Command('cli')\n    ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))\n    choice = click.Choice(['dry_run', 'apply'], suggest=True)\n    assert choice.get_invalid_choice_message('dry_rn', ctx=ctx) == (\n        \"'dry_rn' is not one of 'dry-run', 'apply'. Did you mean 'dry-run'?\"\n    )",
+   "new": "def test_r6_token_normalize_func_applied_to_choices():\n    cmd = click.Command('cli')\n    ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))\n    choice = click.Choice(['dry_run', 'apply'], suggest=True)\n    assert choice.get_invalid_choice_message('dry_rn', ctx=ctx) == (\n        \"'dry_rn' is not one of 'dry-run', 'dry_run'. Did you mean 'dry-run'?\"\n    )"
   },
   {
    "test": "test_r7_cli_argument_suggestion",

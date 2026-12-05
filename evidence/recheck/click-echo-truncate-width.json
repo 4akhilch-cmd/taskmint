@@ -1,8 +1,8 @@
 {
  "task": "click-echo-truncate-width",
- "checked_at": "2026-12-05 13:36:35",
- "feature_tests": 49,
- "f2p": 49,
+ "checked_at": "2026-12-05 15:37:59",
+ "feature_tests": 53,
+ "f2p": 53,
  "not_f2p": [],
  "regressions": [],
  "upstream_passing": 0,
@@ -10,8 +10,8 @@
  "requirements": {
   "R1": 6,
   "R2": 11,
-  "R3": 8,
-  "R4": 7,
+  "R3": 10,
+  "R4": 9,
   "R5": 4,
   "R6": 4,
   "R7": 9

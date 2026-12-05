@@ -1,8 +1,8 @@
 {
  "task": "click-choice-normalization-hint",
- "checked_at": "2026-12-05 13:32:59",
- "feature_tests": 30,
- "f2p": 30,
+ "checked_at": "2026-12-05 15:35:21",
+ "feature_tests": 32,
+ "f2p": 32,
  "not_f2p": [],
  "regressions": [],
  "upstream_passing": 0,
@@ -10,10 +10,10 @@
  "requirements": {
   "R1": 5,
   "R2": 4,
-  "R3": 9,
+  "R3": 10,
   "R4": 3,
   "R5": 3,
-  "R6": 3,
+  "R6": 4,
   "R7": 3
  },
  "uncovered_requirements": [],

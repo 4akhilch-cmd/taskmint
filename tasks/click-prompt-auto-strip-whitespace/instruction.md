@@ -61,3 +61,4 @@ secret = click.prompt("Password", hide_input=True)
 
 ## Clarifications
 - Whitespace-only input after stripping is treated as empty for all purposes: if a default is provided, `click.prompt()` returns it; otherwise, `click.prompt()` repeats the input request.
+- With `confirmation_prompt` and an effective `auto_strip=True`, whitespace-only confirmation input is empty (the confirmation request is repeated, no mismatch error). When the default was used for the first input, the confirmation input is compared with the default after stripping it the same way (typing `fallback` or `  fallback  ` confirms `default="  fallback  "`); the returned value is still the unstripped default.

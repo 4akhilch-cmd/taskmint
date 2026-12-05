@@ -319,3 +319,61 @@ def test_r5_hide_input_confirmation_omitted_preserves_and_explicit_true_strips()
     assert result.exit_code == 0, result.output
     assert "Error: The two entered values do not match." in result.output
     assert "A:  s1  :B:s2:END" in result.output
+
+
+def test_r6_confirmation_strips_leading_whitespace():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt("Password", confirmation_prompt=True, auto_strip=True)
+        click.echo(f"VAL:{val}:END")
+
+    result = runner.invoke(cli, input="secret\n   secret\n")
+    assert result.exit_code == 0, result.output
+    assert "do not match" not in result.output
+    assert "VAL:secret:END" in result.output
+
+
+def test_r6_hidden_confirmation_stripped_when_explicitly_enabled():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt("Secret", hide_input=True, confirmation_prompt=True, auto_strip=True)
+        click.echo(f"VAL:{val}:END")
+
+    result = runner.invoke(cli, input="s2\n  s2  \n")
+    assert result.exit_code == 0, result.output
+    assert "do not match" not in result.output
+    assert "VAL:s2:END" in result.output
+
+
+def test_r6_whitespace_only_confirmation_is_empty_and_repeated():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt("Password", confirmation_prompt=True, auto_strip=True)
+        click.echo(f"VAL:{val}:END")
+
+    result = runner.invoke(cli, input="abc\n   \nabc\n")
+    assert result.exit_code == 0, result.output
+    assert "do not match" not in result.output
+    assert "VAL:abc:END" in result.output
+
+
+def test_r6_default_confirmed_after_stripping():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt("Name", default="  fallback  ", confirmation_prompt=True, auto_strip=True)
+        click.echo(f"VAL:{val}:END")
+
+    for typed in ("fallback", "  fallback  "):
+        result = runner.invoke(cli, input=f"\n{typed}\n")
+        assert result.exit_code == 0, result.output
+        assert "do not match" not in result.output
+        assert "VAL:  fallback  :END" in result.output
+

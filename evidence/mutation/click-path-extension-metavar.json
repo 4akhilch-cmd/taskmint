@@ -1,8 +1,8 @@
 {
  "feature_tests_only": {
-  "total": 25,
-  "killed": 25,
-  "score": 1.0,
+  "total": 24,
+  "killed": 23,
+  "score": 0.9583,
   "by_operator": {
    "cmp": {
     "killed": 4,
@@ -13,8 +13,8 @@
     "total": 8
    },
    "drop_stmt": {
-    "killed": 8,
-    "total": 8
+    "killed": 6,
+    "total": 6
    },
    "negate": {
     "killed": 4,
@@ -22,15 +22,24 @@
    },
    "return_none": {
     "killed": 1,
-    "total": 1
+    "total": 2
    }
   },
-  "survivors": []
+  "survivors": [
+   {
+    "file": "src/click/types.py",
+    "line": 1159,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   }
+  ]
  },
  "with_module_regression_tests": {
-  "total": 25,
-  "killed": 25,
-  "score": 1.0,
+  "total": 24,
+  "killed": 23,
+  "score": 0.9583,
   "by_operator": {
    "cmp": {
     "killed": 4,
@@ -41,8 +50,8 @@
     "total": 8
    },
    "drop_stmt": {
-    "killed": 8,
-    "total": 8
+    "killed": 6,
+    "total": 6
    },
    "negate": {
     "killed": 4,
@@ -50,16 +59,25 @@
    },
    "return_none": {
     "killed": 1,
-    "total": 1
+    "total": 2
    }
   },
-  "survivors": [],
+  "survivors": [
+   {
+    "file": "src/click/types.py",
+    "line": 1159,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   }
+  ],
   "extra_tests": [
    "tests/test_types"
   ]
  },
- "score": 1.0,
- "score_with_regression": 1.0,
- "killed": 25,
- "total": 25
+ "score": 0.9583,
+ "score_with_regression": 0.9583,
+ "killed": 23,
+ "total": 24
 }

@@ -3,35 +3,35 @@
   {
    "a": "click-choice-normalization-hint",
    "b": "click-cli-runner-env-reset",
-   "instruction_tfidf_cosine": 0.186,
+   "instruction_tfidf_cosine": 0.182,
    "patch_tfidf_cosine": 0.103,
-   "tests_tfidf_cosine": 0.172,
+   "tests_tfidf_cosine": 0.18,
    "files_jaccard": 0.0,
    "symbols_jaccard": 0.0
   },
   {
    "a": "click-choice-normalization-hint",
    "b": "click-echo-truncate-width",
-   "instruction_tfidf_cosine": 0.166,
-   "patch_tfidf_cosine": 0.109,
-   "tests_tfidf_cosine": 0.109,
+   "instruction_tfidf_cosine": 0.162,
+   "patch_tfidf_cosine": 0.116,
+   "tests_tfidf_cosine": 0.113,
    "files_jaccard": 0.0,
    "symbols_jaccard": 0.0
   },
   {
    "a": "click-choice-normalization-hint",
    "b": "click-path-extension-metavar",
-   "instruction_tfidf_cosine": 0.233,
-   "patch_tfidf_cosine": 0.25,
-   "tests_tfidf_cosine": 0.12,
+   "instruction_tfidf_cosine": 0.223,
+   "patch_tfidf_cosine": 0.256,
+   "tests_tfidf_cosine": 0.125,
    "files_jaccard": 1.0,
    "symbols_jaccard": 0.0
   },
   {
    "a": "click-choice-normalization-hint",
    "b": "click-prompt-auto-strip-whitespace",
-   "instruction_tfidf_cosine": 0.175,
-   "patch_tfidf_cosine": 0.16,
+   "instruction_tfidf_cosine": 0.199,
+   "patch_tfidf_cosine": 0.179,
    "tests_tfidf_cosine": 0.186,
    "files_jaccard": 0.0,
    "symbols_jaccard": 0.0
@@ -40,61 +40,61 @@
    "a": "click-cli-runner-env-reset",
    "b": "click-echo-truncate-width",
    "instruction_tfidf_cosine": 0.204,
-   "patch_tfidf_cosine": 0.14,
-   "tests_tfidf_cosine": 0.15,
+   "patch_tfidf_cosine": 0.164,
+   "tests_tfidf_cosine": 0.153,
    "files_jaccard": 0.0,
    "symbols_jaccard": 0.0
   },
   {
    "a": "click-cli-runner-env-reset",
    "b": "click-path-extension-metavar",
-   "instruction_tfidf_cosine": 0.201,
-   "patch_tfidf_cosine": 0.134,
-   "tests_tfidf_cosine": 0.323,
-   "files_jaccard": 0.0,
-   "symbols_jaccard": 0.0
-  },
-  {
-   "a": "click-cli-runner-env-reset",
-   "b": "click-prompt-auto-strip-whitespace",
-   "instruction_tfidf_cosine": 0.25,
-   "patch_tfidf_cosine": 0.188,
+   "instruction_tfidf_cosine": 0.199,
+   "patch_tfidf_cosine": 0.137,
    "tests_tfidf_cosine": 0.3,
    "files_jaccard": 0.0,
    "symbols_jaccard": 0.0
   },
   {
+   "a": "click-cli-runner-env-reset",
+   "b": "click-prompt-auto-strip-whitespace",
+   "instruction_tfidf_cosine": 0.256,
+   "patch_tfidf_cosine": 0.214,
+   "tests_tfidf_cosine": 0.312,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
    "a": "click-echo-truncate-width",
    "b": "click-path-extension-metavar",
-   "instruction_tfidf_cosine": 0.192,
-   "patch_tfidf_cosine": 0.099,
-   "tests_tfidf_cosine": 0.12,
+   "instruction_tfidf_cosine": 0.189,
+   "patch_tfidf_cosine": 0.127,
+   "tests_tfidf_cosine": 0.124,
    "files_jaccard": 0.0,
    "symbols_jaccard": 0.0
   },
   {
    "a": "click-echo-truncate-width",
    "b": "click-prompt-auto-strip-whitespace",
-   "instruction_tfidf_cosine": 0.186,
-   "patch_tfidf_cosine": 0.198,
-   "tests_tfidf_cosine": 0.148,
+   "instruction_tfidf_cosine": 0.192,
+   "patch_tfidf_cosine": 0.232,
+   "tests_tfidf_cosine": 0.152,
    "files_jaccard": 0.5,
    "symbols_jaccard": 0.0
   },
   {
    "a": "click-path-extension-metavar",
    "b": "click-prompt-auto-strip-whitespace",
-   "instruction_tfidf_cosine": 0.165,
-   "patch_tfidf_cosine": 0.174,
-   "tests_tfidf_cosine": 0.296,
+   "instruction_tfidf_cosine": 0.189,
+   "patch_tfidf_cosine": 0.183,
+   "tests_tfidf_cosine": 0.32,
    "files_jaccard": 0.0,
    "symbols_jaccard": 0.0
   }
  ],
  "max": {
-  "instruction_tfidf_cosine": 0.25,
-  "patch_tfidf_cosine": 0.25,
-  "tests_tfidf_cosine": 0.323,
+  "instruction_tfidf_cosine": 0.256,
+  "patch_tfidf_cosine": 0.256,
+  "tests_tfidf_cosine": 0.32,
   "files_jaccard": 1.0,
   "symbols_jaccard": 0.0
  }

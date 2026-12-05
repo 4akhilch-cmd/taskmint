@@ -1,48 +1,56 @@
 {
  "feature_tests_only": {
-  "total": 7,
-  "killed": 7,
+  "total": 11,
+  "killed": 11,
   "score": 1.0,
   "by_operator": {
-   "cmp": {
+   "boolop": {
     "killed": 1,
     "total": 1
+   },
+   "cmp": {
+    "killed": 2,
+    "total": 2
    },
    "drop_not": {
     "killed": 1,
     "total": 1
    },
    "drop_stmt": {
-    "killed": 3,
-    "total": 3
+    "killed": 4,
+    "total": 4
    },
    "negate": {
-    "killed": 2,
-    "total": 2
+    "killed": 3,
+    "total": 3
    }
   },
   "survivors": []
  },
  "with_module_regression_tests": {
-  "total": 7,
-  "killed": 7,
+  "total": 11,
+  "killed": 11,
   "score": 1.0,
   "by_operator": {
-   "cmp": {
+   "boolop": {
     "killed": 1,
     "total": 1
+   },
+   "cmp": {
+    "killed": 2,
+    "total": 2
    },
    "drop_not": {
     "killed": 1,
     "total": 1
    },
    "drop_stmt": {
-    "killed": 3,
-    "total": 3
+    "killed": 4,
+    "total": 4
    },
    "negate": {
-    "killed": 2,
-    "total": 2
+    "killed": 3,
+    "total": 3
    }
   },
   "survivors": [],
@@ -52,6 +60,6 @@
  },
  "score": 1.0,
  "score_with_regression": 1.0,
- "killed": 7,
- "total": 7
+ "killed": 11,
+ "total": 11
 }

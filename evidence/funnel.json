@@ -1,13 +1,150 @@
 {
  "funnel": {
-  "candidates": 46,
-  "novel": 37,
-  "attempted": 12,
+  "candidates": 76,
+  "novel": 67,
+  "attempted": 23,
   "passed_gates": 6,
   "accepted": 5,
   "shipped": 5
  },
  "runs": [
+  {
+   "seed": "h1",
+   "funnel": {
+    "candidates": 10,
+    "novel": 10,
+    "attempted": 10,
+    "accepted": 0
+   },
+   "rejected": [
+    {
+     "slug": "bad-parameter-contextual-did-you-mean",
+     "reason": "too small for the requested difficulty: 1 files, 28 added lines (hard mode needs >= 2 files and >= 60 lines)",
+     "infra": false
+    },
+    {
+     "slug": "bytes-param-type",
+     "reason": "too small for the requested difficulty: 2 files, 33 added lines (hard mode needs >= 2 files and >= 60 lines)",
+     "infra": false
+    },
+    {
+     "slug": "cli-runner-exit-code-exception-map",
+     "reason": "too small for the requested difficulty: 1 files, 13 added lines (hard mode needs >= 2 files and >= 60 lines)",
+     "infra": false
+    },
+    {
+     "slug": "command-deprecated-warning-formatter",
+     "reason": "reference implementation never passed the regression suite",
+     "infra": false
+    },
+    {
+     "slug": "command-invoke-result-callback",
+     "reason": "reference implementation never passed the regression suite",
+     "infra": false
+    },
+    {
+     "slug": "context-parent-default-map-fallback",
+     "reason": "reference implementation never passed the regression suite",
+     "infra": false
+    },
+    {
+     "slug": "group-command-execution-order-hooks",
+     "reason": "reference implementation never passed the regression suite",
+     "infra": false
+    },
+    {
+     "slug": "group-fallback-command",
+     "reason": "reference implementation never passed the regression suite",
+     "infra": false
+    },
+    {
+     "slug": "option-count-range-validation",
+     "reason": "reference implementation never passed the regression suite",
+     "infra": false
+    },
+    {
+     "slug": "parameter-source-context-tracking",
+     "reason": "reference implementation never passed the regression suite",
+     "infra": false
+    }
+   ]
+  },
+  {
+   "seed": "h2",
+   "funnel": {
+    "candidates": 10,
+    "novel": 10,
+    "attempted": 10,
+    "accepted": 0
+   },
+   "rejected": [
+    {
+     "slug": "bad-parameter-contextual-did-you-mean",
+     "reason": "too small for the requested difficulty: 1 files, 60 added lines (hard mode needs >= 2 files and >= 60 lines)",
+     "infra": false
+    },
+    {
+     "slug": "bytes-param-type",
+     "reason": "too small for the requested difficulty: 2 files, 38 added lines (hard mode needs >= 2 files and >= 60 lines)",
+     "infra": false
+    },
+    {
+     "slug": "cli-runner-exit-code-exception-map",
+     "reason": "too small for the requested difficulty: 1 files, 28 added lines (hard mode needs >= 2 files and >= 60 lines)",
+     "infra": false
+    },
+    {
+     "slug": "command-deprecated-warning-formatter",
+     "reason": "too small for the requested difficulty: 1 files, 4 added lines (hard mode needs >= 2 files and >= 60 lines)",
+     "infra": false
+    },
+    {
+     "slug": "command-invoke-result-callback",
+     "reason": "too small for the requested difficulty: 1 files, 11 added lines (hard mode needs >= 2 files and >= 60 lines)",
+     "infra": false
+    },
+    {
+     "slug": "context-parent-default-map-fallback",
+     "reason": "too small for the requested difficulty: 2 files, 32 added lines (hard mode needs >= 2 files and >= 60 lines)",
+     "infra": false
+    },
+    {
+     "slug": "group-command-execution-order-hooks",
+     "reason": "too small for the requested difficulty: 2 files, 20 added lines (hard mode needs >= 2 files and >= 60 lines)",
+     "infra": false
+    },
+    {
+     "slug": "group-fallback-command",
+     "reason": "too small for the requested difficulty: 1 files, 19 added lines (hard mode needs >= 2 files and >= 60 lines)",
+     "infra": false
+    },
+    {
+     "slug": "option-count-range-validation",
+     "reason": "too small for the requested difficulty: 2 files, 36 added lines (hard mode needs >= 2 files and >= 60 lines)",
+     "infra": false
+    },
+    {
+     "slug": "parameter-source-context-tracking",
+     "reason": "too small for the requested difficulty: 1 files, 8 added lines (hard mode needs >= 2 files and >= 60 lines)",
+     "infra": false
+    }
+   ]
+  },
+  {
+   "seed": "h3",
+   "funnel": {
+    "candidates": 10,
+    "attempted": 1,
+    "accepted": 0
+   },
+   "rejected": [
+    {
+     "slug": "bad-parameter-contextual-did-you-mean",
+     "reason": "infrastructure: model API unavailable (quota/connection), not a quality rejection",
+     "infra": true
+    }
+   ]
+  },
   {
    "seed": "s1",
    "funnel": {
@@ -28,7 +165,7 @@
    "seed": "s2",
    "funnel": {
     "candidates": 20,
-    "attempted": 3,
+    "attempted": 4,
     "accepted": 0
    },
    "rejected": [
@@ -46,6 +183,11 @@
      "slug": "help-option-deprecated-suffix-standardiz",
      "reason": "infrastructure: model API unavailable (quota/connection), not a quality rejection",
      "infra": true
+    },
+    {
+     "slug": "file-max-bytes",
+     "reason": "infrastructure: model API unavailable (quota/connection), not a quality rejection",
+     "infra": true
     }
    ]
   },
@@ -53,7 +195,7 @@
    "seed": "s3",
    "funnel": {
     "candidates": 14,
-    "attempted": 7,
+    "attempted": 8,
     "accepted": 4
    },
    "rejected": [
@@ -71,11 +213,226 @@
      "slug": "shorten-usage-overflow",
      "reason": "reference implementation never passed the regression suite",
      "infra": false
+    },
+    {
+     "slug": "group-max-depth-guard",
+     "reason": "run process exited while this task was being built; no state saved (logs/run-s3.log)",
+     "infra": false
     }
    ]
   }
  ],
  "novelty": [
+  {
+   "slug": "context-parent-default-map-fallback",
+   "novel": true,
+   "reason": "new in base and upstream: Command.__init__(inherit_default_map), Context.__init__(inherit_default_map), command(inherit_default_map), group(inherit_default_map)",
+   "axis": "context-state",
+   "kind": "additive"
+  },
+  {
+   "slug": "group-fallback-command",
+   "novel": true,
+   "reason": "new in base and upstream: Group.__init__(fallback_command), group(fallback_command)",
+   "axis": "command-dispatch",
+   "kind": "additive"
+  },
+  {
+   "slug": "bad-parameter-contextual-did-you-mean",
+   "novel": true,
+   "reason": "no structural API change declared (behaviour-only); left to the behavioural upstream gate",
+   "axis": "errors-exit",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "parameter-source-context-tracking",
+   "novel": true,
+   "reason": "new in base and upstream: ParameterSource.PROMPT",
+   "axis": "context-state",
+   "kind": "additive"
+  },
+  {
+   "slug": "command-invoke-result-callback",
+   "novel": true,
+   "reason": "new in base and upstream: Command.__init__(result_callback), command(result_callback)",
+   "axis": "command-dispatch",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "bytes-param-type",
+   "novel": true,
+   "reason": "new in base and upstream: BYTES, BytesParamType",
+   "axis": "context-state",
+   "kind": "additive"
+  },
+  {
+   "slug": "cli-runner-exit-code-exception-map",
+   "novel": true,
+   "reason": "new in base and upstream: CliRunner.__init__(exception_exit_codes), CliRunner.invoke(exception_exit_codes)",
+   "axis": "errors-exit",
+   "kind": "additive"
+  },
+  {
+   "slug": "command-deprecated-warning-formatter",
+   "novel": true,
+   "reason": "no structural API change declared (behaviour-only); left to the behavioural upstream gate",
+   "axis": "errors-exit",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "group-command-execution-order-hooks",
+   "novel": true,
+   "reason": "new in base and upstream: Group.__init__(after_invoke), Group.__init__(before_invoke), group(after_invoke), group(before_invoke)",
+   "axis": "command-dispatch",
+   "kind": "additive"
+  },
+  {
+   "slug": "option-count-range-validation",
+   "novel": true,
+   "reason": "new in base and upstream: Option.__init__(max_count), Option.__init__(min_count), option(max_count), option(min_count)",
+   "axis": "context-state",
+   "kind": "additive"
+  },
+  {
+   "slug": "context-parent-default-map-fallback",
+   "novel": true,
+   "reason": "new in base and upstream: Command.__init__(inherit_default_map), Context.__init__(inherit_default_map), command(inherit_default_map), group(inherit_default_map)",
+   "axis": "context-state",
+   "kind": "additive"
+  },
+  {
+   "slug": "group-fallback-command",
+   "novel": true,
+   "reason": "new in base and upstream: Group.__init__(fallback_command), group(fallback_command)",
+   "axis": "command-dispatch",
+   "kind": "additive"
+  },
+  {
+   "slug": "bad-parameter-contextual-did-you-mean",
+   "novel": true,
+   "reason": "no structural API change declared (behaviour-only); left to the behavioural upstream gate",
+   "axis": "errors-exit",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "parameter-source-context-tracking",
+   "novel": true,
+   "reason": "new in base and upstream: ParameterSource.PROMPT",
+   "axis": "context-state",
+   "kind": "additive"
+  },
+  {
+   "slug": "command-invoke-result-callback",
+   "novel": true,
+   "reason": "new in base and upstream: Command.__init__(result_callback), command(result_callback)",
+   "axis": "command-dispatch",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "bytes-param-type",
+   "novel": true,
+   "reason": "new in base and upstream: BYTES, BytesParamType",
+   "axis": "context-state",
+   "kind": "additive"
+  },
+  {
+   "slug": "cli-runner-exit-code-exception-map",
+   "novel": true,
+   "reason": "new in base and upstream: CliRunner.__init__(exception_exit_codes), CliRunner.invoke(exception_exit_codes)",
+   "axis": "errors-exit",
+   "kind": "additive"
+  },
+  {
+   "slug": "command-deprecated-warning-formatter",
+   "novel": true,
+   "reason": "no structural API change declared (behaviour-only); left to the behavioural upstream gate",
+   "axis": "errors-exit",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "group-command-execution-order-hooks",
+   "novel": true,
+   "reason": "new in base and upstream: Group.__init__(after_invoke), Group.__init__(before_invoke), group(after_invoke), group(before_invoke)",
+   "axis": "command-dispatch",
+   "kind": "additive"
+  },
+  {
+   "slug": "option-count-range-validation",
+   "novel": true,
+   "reason": "new in base and upstream: Option.__init__(max_count), Option.__init__(min_count), option(max_count), option(min_count)",
+   "axis": "context-state",
+   "kind": "additive"
+  },
+  {
+   "slug": "context-parent-default-map-fallback",
+   "novel": true,
+   "reason": "new in base and upstream: Command.__init__(inherit_default_map), Context.__init__(inherit_default_map), command(inherit_default_map), group(inherit_default_map)",
+   "axis": "context-state",
+   "kind": "additive"
+  },
+  {
+   "slug": "group-fallback-command",
+   "novel": true,
+   "reason": "new in base and upstream: Group.__init__(fallback_command), group(fallback_command)",
+   "axis": "command-dispatch",
+   "kind": "additive"
+  },
+  {
+   "slug": "bad-parameter-contextual-did-you-mean",
+   "novel": true,
+   "reason": "no structural API change declared (behaviour-only); left to the behavioural upstream gate",
+   "axis": "errors-exit",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "parameter-source-context-tracking",
+   "novel": true,
+   "reason": "new in base and upstream: ParameterSource.PROMPT",
+   "axis": "context-state",
+   "kind": "additive"
+  },
+  {
+   "slug": "command-invoke-result-callback",
+   "novel": true,
+   "reason": "new in base and upstream: Command.__init__(result_callback), command(result_callback)",
+   "axis": "command-dispatch",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "bytes-param-type",
+   "novel": true,
+   "reason": "new in base and upstream: BYTES, BytesParamType",
+   "axis": "context-state",
+   "kind": "additive"
+  },
+  {
+   "slug": "cli-runner-exit-code-exception-map",
+   "novel": true,
+   "reason": "new in base and upstream: CliRunner.__init__(exception_exit_codes), CliRunner.invoke(exception_exit_codes)",
+   "axis": "errors-exit",
+   "kind": "additive"
+  },
+  {
+   "slug": "command-deprecated-warning-formatter",
+   "novel": true,
+   "reason": "no structural API change declared (behaviour-only); left to the behavioural upstream gate",
+   "axis": "errors-exit",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "group-command-execution-order-hooks",
+   "novel": true,
+   "reason": "new in base and upstream: Group.__init__(after_invoke), Group.__init__(before_invoke), group(after_invoke), group(before_invoke)",
+   "axis": "command-dispatch",
+   "kind": "additive"
+  },
+  {
+   "slug": "option-count-range-validation",
+   "novel": true,
+   "reason": "new in base and upstream: Option.__init__(max_count), Option.__init__(min_count), option(max_count), option(min_count)",
+   "axis": "context-state",
+   "kind": "additive"
+  },
   {
    "slug": "int-range-step-validation",
    "novel": false,
@@ -401,6 +758,111 @@
  ],
  "rejected": [
   {
+   "slug": "bad-parameter-contextual-did-you-mean",
+   "reason": "too small for the requested difficulty: 1 files, 28 added lines (hard mode needs >= 2 files and >= 60 lines)",
+   "infra": false
+  },
+  {
+   "slug": "bytes-param-type",
+   "reason": "too small for the requested difficulty: 2 files, 33 added lines (hard mode needs >= 2 files and >= 60 lines)",
+   "infra": false
+  },
+  {
+   "slug": "cli-runner-exit-code-exception-map",
+   "reason": "too small for the requested difficulty: 1 files, 13 added lines (hard mode needs >= 2 files and >= 60 lines)",
+   "infra": false
+  },
+  {
+   "slug": "command-deprecated-warning-formatter",
+   "reason": "reference implementation never passed the regression suite",
+   "infra": false
+  },
+  {
+   "slug": "command-invoke-result-callback",
+   "reason": "reference implementation never passed the regression suite",
+   "infra": false
+  },
+  {
+   "slug": "context-parent-default-map-fallback",
+   "reason": "reference implementation never passed the regression suite",
+   "infra": false
+  },
+  {
+   "slug": "group-command-execution-order-hooks",
+   "reason": "reference implementation never passed the regression suite",
+   "infra": false
+  },
+  {
+   "slug": "group-fallback-command",
+   "reason": "reference implementation never passed the regression suite",
+   "infra": false
+  },
+  {
+   "slug": "option-count-range-validation",
+   "reason": "reference implementation never passed the regression suite",
+   "infra": false
+  },
+  {
+   "slug": "parameter-source-context-tracking",
+   "reason": "reference implementation never passed the regression suite",
+   "infra": false
+  },
+  {
+   "slug": "bad-parameter-contextual-did-you-mean",
+   "reason": "too small for the requested difficulty: 1 files, 60 added lines (hard mode needs >= 2 files and >= 60 lines)",
+   "infra": false
+  },
+  {
+   "slug": "bytes-param-type",
+   "reason": "too small for the requested difficulty: 2 files, 38 added lines (hard mode needs >= 2 files and >= 60 lines)",
+   "infra": false
+  },
+  {
+   "slug": "cli-runner-exit-code-exception-map",
+   "reason": "too small for the requested difficulty: 1 files, 28 added lines (hard mode needs >= 2 files and >= 60 lines)",
+   "infra": false
+  },
+  {
+   "slug": "command-deprecated-warning-formatter",
+   "reason": "too small for the requested difficulty: 1 files, 4 added lines (hard mode needs >= 2 files and >= 60 lines)",
+   "infra": false
+  },
+  {
+   "slug": "command-invoke-result-callback",
+   "reason": "too small for the requested difficulty: 1 files, 11 added lines (hard mode needs >= 2 files and >= 60 lines)",
+   "infra": false
+  },
+  {
+   "slug": "context-parent-default-map-fallback",
+   "reason": "too small for the requested difficulty: 2 files, 32 added lines (hard mode needs >= 2 files and >= 60 lines)",
+   "infra": false
+  },
+  {
+   "slug": "group-command-execution-order-hooks",
+   "reason": "too small for the requested difficulty: 2 files, 20 added lines (hard mode needs >= 2 files and >= 60 lines)",
+   "infra": false
+  },
+  {
+   "slug": "group-fallback-command",
+   "reason": "too small for the requested difficulty: 1 files, 19 added lines (hard mode needs >= 2 files and >= 60 lines)",
+   "infra": false
+  },
+  {
+   "slug": "option-count-range-validation",
+   "reason": "too small for the requested difficulty: 2 files, 36 added lines (hard mode needs >= 2 files and >= 60 lines)",
+   "infra": false
+  },
+  {
+   "slug": "parameter-source-context-tracking",
+   "reason": "too small for the requested difficulty: 1 files, 8 added lines (hard mode needs >= 2 files and >= 60 lines)",
+   "infra": false
+  },
+  {
+   "slug": "bad-parameter-contextual-did-you-mean",
+   "reason": "infrastructure: model API unavailable (quota/connection), not a quality rejection",
+   "infra": true
+  },
+  {
    "slug": "context-get-all-parameter-sources",
    "reason": "reference implementation never passed the regression suite",
    "infra": false
@@ -421,6 +883,11 @@
    "infra": true
   },
   {
+   "slug": "file-max-bytes",
+   "reason": "infrastructure: model API unavailable (quota/connection), not a quality rejection",
+   "infra": true
+  },
+  {
    "slug": "echo-envvar-name-in-missing-param",
    "reason": "tests and implementation could not be reconciled (or <6 F2P tests)",
    "infra": false
@@ -434,18 +901,25 @@
    "slug": "shorten-usage-overflow",
    "reason": "reference implementation never passed the regression suite",
    "infra": false
+  },
+  {
+   "slug": "group-max-depth-guard",
+   "reason": "run process exited while this task was being built; no state saved (logs/run-s3.log)",
+   "infra": false
   }
  ],
  "usage": {
-  "calls": 69,
-  "prompt_tokens": 312445,
-  "output_tokens": 659349,
-  "seconds": 5866.6,
+  "calls": 140,
+  "prompt_tokens": 1460949,
+  "output_tokens": 785977,
+  "seconds": 11060.1,
   "by_model": {
+   "gemini2:gemini-3.5-flash": 43,
    "gemini:gemini-3.6-flash": 18,
+   "gemini:gemini-3.5-flash": 24,
    "deepseek:deepseek-v4-pro": 30,
    "deepseek:deepseek-flash": 17,
-   "gemini:gemini-3.5-flash": 4
+   "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": 8
   }
  }
 }

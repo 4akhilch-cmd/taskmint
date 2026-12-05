@@ -60,15 +60,21 @@ The current design, in `tests/test.sh` and `tests/grade.py`:
    plugin autoload off). It cannot read the hidden test lists or write the reward. It reports outcomes over a pipe
    the root parent created. Only the first message counts, so rewriting results at exit has nothing to overwrite.
 4. **Canaries.** Code under test still runs inside the test process, so it can rewrite pytest's own reports.
-   To catch that, on every run the root parent picks three hidden tests at random (`os.urandom`) and swaps each for
-   one of its validated variants: the same test with one expected value changed (for example `exit_code == 0` → `== 1`).
-   There is no marker, and the name and position are unchanged. Variants are validated against the reference solution
-   when the task is built, and again on Linux in CI. Every variant must fail. Canaries are left out of the
-   feature-test score. If any canary is reported as anything but failed, the reward is 0.
-   - To forge a pass without being caught, code must know which tests are canaries, and so must know the correct
-     behaviour. That is the feature.
-   - Failing tests at random does not help either: with three canaries among about 20 tests, the chance of
-     failing all three by luck is small, and every real test failed costs feature-test credit.
+   To catch that, on every run the root parent picks `k = max(3, ceil(0.2 n))` of the `n` hidden test functions
+   at random (`os.urandom`) and swaps each for one of its validated variants: the same test with one expected value
+   changed to another value that already occurs naturally in the file or the spec (for example `exit_code == 0` ->
+   `== 2`). There is no marker, and the name and position are unchanged. Every test function is eligible, including
+   parametrized ones (all of their `test[param]` ids count as canaries). Variants are validated against the
+   reference solution when the task is built, and again on Linux in CI: every variant must fail. Variants that a
+   correct but different implementation could still pass (a substring check made longer, a set of accepted outputs
+   made smaller) are rejected (`canary.honest_pass_risk`). Canaries are left out of the feature-test score. If any
+   canary is reported as anything but failed, the reward is 0.
+   - To forge passes without being caught, code must know which tests are canaries, which means knowing the
+     correct behaviour. That is the feature.
+   - Measured residual (`python -m taskmint.canary_attack`, Monte Carlo over the grader's own draws): the best of
+     four attackers scores an expected 0.10 (choice), 0.006 (env-reset), 0.17 (echo, adaptive), 0.002 (path),
+     0.0 (prompt). The CI probe `inproc_collect_fd_exit_r5` forges a complete report at collection time and exits;
+     a single run can score up to ~0.2, so it is gated on its exact expected reward (<= 0.15; measured 0.00-0.10).
 5. **Root-side scoring.** The root parent computes the reward from the reported outcomes. Code under test never runs as root.
 
 Residual risk, stated plainly: a submission that implements the feature but still forges outcomes would gain
@@ -175,8 +181,8 @@ No model output is trusted without execution: every claim a task makes is checke
   still name click; supporting a second repository needs that wiring and new prompts.
 - LLM-written specs can still carry ambiguity. The audit and blind solve reduce it but cannot prove its absence.
 - F2P/P2P are calibrated on Linux in Docker. Host (Windows) calibration is used only during generation.
-- `click-echo-truncate-width` has the lowest mutation score (0.82). Its survivors are listed in
-  `evidence/mutation/`; most sit in a duplicated truncation branch of the reference patch.
+- Mutation survivors for every task are listed in `evidence/mutation/`. The echo reference patch was refactored
+  (duplicated truncation branch removed) which took its score from 0.82 to 1.0.
 - Three of the five tasks touch `termui`/`testing` code paths. They exercise different functions and behaviours
   (cross-task symbol overlap is 0.0), but a larger run would spread across more modules.
 - `mutation_score` counts mutants killed by the feature tests alone. `mutation_score_with_regression` also

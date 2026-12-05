@@ -130,6 +130,8 @@ generator_models = {models}
 [verifier]
 timeout_sec = 900.0
 environment_mode = "separate"
+# The grader needs no network: deny egress for the whole verifier phase.
+network_mode = "no-network"
 
 # After the agent finishes: snapshot ONLY the click package for the separate verifier.
 [[verifier.collect]]

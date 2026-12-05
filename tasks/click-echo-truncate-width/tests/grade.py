@@ -203,6 +203,8 @@ def verify(repo: str, f2p_path: str, p2p_path: str, canary_path: str, out_dir: s
         "pass_to_pass_total": len(p2p),
         "pass_to_pass_failed": p2p_failed[:200],
         "pass_to_pass_failed_count": len(p2p_failed),
+        # failure analysis: pass rate per requirement (hidden tests are named test_r<N>_...)
+        "per_requirement": per_requirement(f2p_eff, f2p_passed),
     }, indent=1))
     (out / "reward.txt").write_text(f"{reward}\n")
     print(f"feature tests passed: {len(f2p_passed)}/{len(f2p_eff)}  regressions failed: {len(p2p_failed)}/{len(p2p)}"
@@ -211,6 +213,20 @@ def verify(repo: str, f2p_path: str, p2p_path: str, canary_path: str, out_dir: s
         print(note)
     print(f"reward: {reward}")
     return reward
+
+
+def per_requirement(f2p: list[str], passed: list[str]) -> dict[str, dict]:
+    """{"R3": {"passed": 4, "total": 5}, ...} from hidden test names (test_r<N>_...); diagnostic only."""
+    import re
+    done = set(passed)
+    out: dict[str, dict] = {}
+    for t in f2p:
+        m = re.search(r"::test_r(\d+)_", t)
+        key = f"R{m.group(1)}" if m else "other"
+        r = out.setdefault(key, {"passed": 0, "total": 0})
+        r["total"] += 1
+        r["passed"] += t in done
+    return dict(sorted(out.items(), key=lambda kv: (len(kv[0]), kv[0])))
 
 
 def main(argv: list[str] | None = None) -> int:

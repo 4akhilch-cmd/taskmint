@@ -1,5 +1,5 @@
 diff --git a/src/click/termui.py b/src/click/termui.py
-index 8fe0085..185c24b 100644
+index 8fe0085..b94e7d0 100644
 --- a/src/click/termui.py
 +++ b/src/click/termui.py
 @@ -147,6 +147,7 @@ def prompt(
@@ -54,7 +54,7 @@ index 8fe0085..185c24b 100644
              if value:
                  break
              elif default is not None:
-@@ -278,6 +288,8 @@ def prompt(
+@@ -278,10 +288,14 @@ def prompt(
              return result
          while True:
              value2 = prompt_func(confirmation_prompt)
@@ -63,3 +63,10 @@ index 8fe0085..185c24b 100644
              is_empty = not value and not value2
              if value2 or is_empty:
                  break
+-        if value == value2:
++        # A default that was used is compared in stripped form, like typed input.
++        expected = value.strip() if auto_strip_bool and isinstance(value, str) else value
++        if expected == value2:
+             return result
+         echo(_("Error: The two entered values do not match."), err=err)
+ 

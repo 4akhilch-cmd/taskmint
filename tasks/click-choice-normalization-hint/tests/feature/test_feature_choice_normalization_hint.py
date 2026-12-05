@@ -36,8 +36,8 @@ def test_r1_false_cli_message_unchanged():
 
 def test_r2_single_substitution_suggests():
     choice = click.Choice(['develop', 'deploy'], suggest=True)
-    assert choice.get_invalid_choice_message('develp', ctx=None) == (
-        "'develp' is not one of 'develop', 'deploy'. Did you mean 'develop'?"
+    assert choice.get_invalid_choice_message('devalop', ctx=None) == (
+        "'devalop' is not one of 'develop', 'deploy'. Did you mean 'develop'?"
     )
 
 
@@ -253,3 +253,20 @@ def test_r3_suggestion_suffix_uses_gettext(monkeypatch):
     assert '[i18n]' in msg
     assert "Did you mean 'develop'?" in msg
     assert any('Did you mean' in c and 'develop' not in c for c in calls)
+
+
+def test_r3_distance_one_beats_distance_two():
+    # both choices are within 2, but only 'staging' has the minimal distance (1 vs 2)
+    choice = click.Choice(['staging', 'stage'], suggest=True)
+    assert choice.get_invalid_choice_message('stagng', ctx=None) == (
+        "'stagng' is not one of 'staging', 'stage'. Did you mean 'staging'?"
+    )
+
+
+def test_r6_token_normalize_func_applied_to_choices():
+    cmd = click.Command('cli')
+    ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))
+    choice = click.Choice(['dry_run', 'apply'], suggest=True)
+    assert choice.get_invalid_choice_message('dry_rn', ctx=ctx) == (
+        "'dry_rn' is not one of 'dry-run', 'apply'. Did you mean 'dry-run'?"
+    )

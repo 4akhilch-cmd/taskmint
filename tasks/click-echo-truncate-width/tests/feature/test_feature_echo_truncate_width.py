@@ -365,3 +365,30 @@ def test_r1_echo_and_secho_docstrings_document_max_width():
     assert "max_width" in click.echo.__doc__
     assert click.secho.__doc__ is not None
     assert "max_width" in click.secho.__doc__
+
+
+def test_r4_trailing_cr_at_end_of_message_kept_and_not_counted():
+    buf = io.StringIO()
+    click.echo("abcdefghijklm\r", file=buf, max_width=8)
+    assert buf.getvalue() == "abcde...\r\n"
+
+
+def test_r4_mid_line_cr_is_not_a_line_separator():
+    buf = io.StringIO()
+    click.echo("abcdefgh\rij", file=buf, max_width=8)
+    assert buf.getvalue() == "abcde...\n"
+
+
+def test_r3_non_sgr_csi_sequence_not_counted():
+    buf = io.StringIO()
+    click.echo("\033[2Kabcdefghij", file=buf, max_width=6, color=True)
+    assert buf.getvalue() == "\033[2Kabc...\n"
+
+
+def test_r3_width_counts_code_points_not_bytes():
+    buf = io.StringIO()
+    click.echo("héllo wörld", file=buf, max_width=8)
+    assert buf.getvalue() == "héllo...\n"
+    buf = io.StringIO()
+    click.echo("ééééé", file=buf, max_width=5)
+    assert buf.getvalue() == "ééééé\n"

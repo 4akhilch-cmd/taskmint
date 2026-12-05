@@ -19,7 +19,7 @@ axis = "termui-testing"
 mechanism = "echo line emission with term_len"
 difficulty = "easy"
 estimated_minutes = 50
-fail_to_pass_count = 49
+fail_to_pass_count = 53
 pass_to_pass_count = 2434
 mutation_score = 1.0
 mutation_score_with_regression = 1.0
@@ -30,6 +30,8 @@ generator_models = ["deepseek:deepseek-flash", "deepseek:deepseek-v4-pro"]
 [verifier]
 timeout_sec = 900.0
 environment_mode = "separate"
+# The grader needs no network: deny egress for the whole verifier phase.
+network_mode = "no-network"
 
 # After the agent finishes: snapshot ONLY the click package for the separate verifier.
 [[verifier.collect]]

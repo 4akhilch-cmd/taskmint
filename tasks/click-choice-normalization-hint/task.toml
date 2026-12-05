@@ -19,10 +19,10 @@ axis = "param-types"
 mechanism = "Choice.get_invalid_choice_message"
 difficulty = "easy"
 estimated_minutes = 50
-fail_to_pass_count = 30
+fail_to_pass_count = 32
 pass_to_pass_count = 2434
-mutation_score = 0.8958
-mutation_score_with_regression = 0.8958
+mutation_score = 0.9167
+mutation_score_with_regression = 0.9167
 upstream_novelty_checked_against = "08b803cf32ceb2ae6a772c62d5da42757a897d44"
 generator = "taskmint"
 generator_models = ["deepseek:deepseek-flash", "deepseek:deepseek-v4-pro"]
@@ -30,6 +30,8 @@ generator_models = ["deepseek:deepseek-flash", "deepseek:deepseek-v4-pro"]
 [verifier]
 timeout_sec = 900.0
 environment_mode = "separate"
+# The grader needs no network: deny egress for the whole verifier phase.
+network_mode = "no-network"
 
 # After the agent finishes: snapshot ONLY the click package for the separate verifier.
 [[verifier.collect]]

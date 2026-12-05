@@ -15,3 +15,7 @@ jobs:
       - run: pip install "pytest==9.0.2"
       - run: python -m pytest factory_tests -q -p no:cacheprovider
       - run: python -m taskmint.claims --check
+      # Harbor's own static checks, every rule enabled. root-agent is ignored on purpose: the cheat battery runs
+      # the agent as root to show the separate verifier holds even against a root agent.
+      - run: pip install "harbor==0.25.0"
+      - run: harbor lint --extend-select ALL --ignore root-agent tasks/*

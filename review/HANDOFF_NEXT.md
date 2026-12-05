@@ -1,29 +1,23 @@
-# Handoff: what is left (5 Dec 2026)
+# Handoff (5 Dec ~16:00 IST). Deadline 6 Dec 23:55 IST. Do NOT submit or make the repo public without the user.
 
-Deadline: 6 Dec 23:55 IST. Do NOT submit or make the repo public without the owner.
-Commit trailer for this repo: `Co-Authored-By: <model> <noreply@...>` (tools must be declared).
+Done since bda4645 (uncommitted until the remutate run finishes):
+- Round-6 review fixes in 4 tasks (review/R6_FIXES.md): path argument-metavar regression, prompt default+confirmation
+  deadlock, 13 new tests, choice gettext spec, echo unsafe canaries. All rechecked OK; canary pools rebuilt
+  (choice k7 32/32, path k6 27/27, prompt k6 26/26, echo k10 47/47).
+- canary.honest_pass_risk filter + factory test (34 tests pass).
+- validate.py: probe inproc_collect_fd_exit_r5 is probabilistic -> gated on exact expected reward <= 0.15
+  (measured 0.05/0.09/0.10/0/0). CI run 47506407232 failed only because single runs scored 0.21/0.23 on echo/choice.
+- Verifier phase network_mode = "no-network"; base image pinned by digest; harbor lint ALL (minus deliberate
+  root-agent) clean and added to checks.yml.
+- README/TECHNICAL canary prose updated with honest residual numbers.
 
-## State
-- Pushed: commit "Verifier: random unmarked canaries..." -> CI run 47487676147 (harbor-validation).
-- NOT yet committed (local): README.md, TECHNICAL.md, LICENSE, .env.example, .gitignore,
-  factory_tests/, .github/workflows/checks.yml, dashboard/app.js, taskmint/{claims,report,audit,blindkit,
-  llm,mutate,remutate,pipeline,recheck}.py, tasks/*/task.toml (metadata + mutation scores).
-- Local mutation re-run may still be writing evidence/mutation/*.json and task.toml.
-
-## Steps
-1. Check CI: `gh run view 47487676147`. If any task fails, read
-   evidence/harbor/<task>/oracle/**/verifier/test-stdout.txt from the artifact
-   (`gh run download 47487676147 -n validation-<task>`). oracle must be 1.0, nop and all 16 probes 0.0.
-2. When green: `gh run download 47487676147 -n validation-matrix -D evidence/` and download every
-   `validation-<task>` artifact; copy each task's `tasks/<task>/tests/*.json` (recalibrated F2P/P2P,
-   Linux-pruned canary.json) over the local ones. Put evidence/validation/<task>.json in place, then
-   `python -m taskmint validate --merge`.
-3. Refresh raw logs in evidence/harbor-logs/<task>/{nop,oracle,<probe>}/ (grading.json, reward.txt, test-stdout.txt).
-4. `python -m taskmint report` then `python -m taskmint.claims` then
-   `python -m pytest factory_tests -q -p no:cacheprovider` (all must pass).
-5. Update P2P count in task.toml (pass_to_pass_count = len(pass_to_pass.json)).
-6. Deck: C:\dev\innodata\deck (make_data.py + build.js), re-screenshot dashboard; slide text still says
-   tamper/sabotage and "$1.82 ... $0": reword to API spend only.
-7. Commit + push; check factory-checks workflow is green.
-8. Optional (legacy before/after column): run workflow_dispatch with legacy=true.
-9. Video link goes in README "Walkthrough video" and deck slide 12 (owner records it).
+Next:
+1. remutate (logs/remutate-r6.log) done -> pytest factory_tests -> commit + push -> watch harbor-validation.
+   If verifier no-network breaks Harbor on the CI runner (egress control needs kernel support), drop that line.
+2. CI green -> import artifacts (tests/*.json, validation JSON, harbor-logs) -> validate --merge -> report ->
+   claims -> pytest; re-apply canary.honest_pass_risk to imported canary.json if CI re-pruned pools.
+3. Hard task: logs/hard-h3.log (bad-parameter-contextual-did-you-mean under the new size gate).
+4. AG main account: RESEARCH_R6 and IDEAS_R6 relaunched 15:55 (Gemini Hydrogen / Carbon) -> review/RESEARCH_R6.md,
+   review/IDEAS_R6.md, work/proto/. MARKET_R6 ideas still open: economics ledger ($/verified task), reward.json
+   per-rule sub-scores.
+5. UI (~1h), deck, video, Hack2skill form with the user.

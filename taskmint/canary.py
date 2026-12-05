@@ -1205,7 +1205,44 @@ def _scored_candidates(text: str, instruction_text: str = "") -> list[tuple[floa
         ]
         all_scored.extend(ordered[:16])
 
-    return all_scored
+    return [(sc, v) for sc, v in all_scored if not honest_pass_risk(v)]
+
+
+def _line_strings(line: str) -> list[str]:
+    import io
+    import tokenize
+    out = []
+    try:
+        for tok in tokenize.generate_tokens(io.StringIO(line.strip() + "\n").readline):
+            if tok.type == tokenize.STRING:
+                try:
+                    out.append(str(ast.literal_eval(tok.string)))
+                except Exception:
+                    pass
+    except (tokenize.TokenError, IndentationError, SyntaxError):
+        pass
+    return out
+
+
+def honest_pass_risk(v: dict) -> bool:
+    """True when a spec-conforming implementation other than the reference could PASS the variant.
+
+    A canary must fail for every correct solution, not just for the reference one; otherwise an honest
+    solver gets convicted of tampering. Two narrowing shapes are unsafe (found by the round-6 review):
+    - strengthening a substring check: `"max_width" in doc` -> `"max_width must be at least 3" in doc`
+      (a docstring that says more than the reference passes it);
+    - shrinking a set of accepted alternatives: `out in (a, b)` -> `out in (a, a)` (an implementation that
+      produces `a` passes it).
+    """
+    for a, b in zip(v["old"].splitlines(), v["new"].splitlines()):
+        if a == b:
+            continue
+        olds, news = _line_strings(a), _line_strings(b)
+        if " in " in b and any(o and o != n and o in n for o, n in zip(olds, news)):
+            return True
+        if " in (" in b and news and set(news) < set(olds):
+            return True
+    return False
 
 
 def candidates(text: str, instruction_text: str = "") -> list[dict]:

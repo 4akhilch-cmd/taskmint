@@ -68,7 +68,20 @@ def test_canary_v3_covers_parametrized_tests_and_uses_only_natural_tokens():
         assert canary.unnatural_tokens(v["new"], FEATURE) == []
 
 
-@pytest.mark.parametrize("n,k", [(5, 3), (15, 3), (16, 4), (30, 6), (43, 9)])
+def test_canaries_never_narrow_a_check_an_honest_solution_could_pass():
+    # round-6 review: these shapes let a correct-but-different solution PASS the canary -> false "tampering"
+    risky = [('    assert "max_width" in f.__doc__', '    assert "max_width must be at least 3" in f.__doc__'),
+             ('    assert out in ("a", "b")', '    assert out in ("a", "a")')]
+    for old, new in risky:
+        assert canary.honest_pass_risk({"old": "def test_x():\n" + old, "new": "def test_x():\n" + new})
+    safe = ('    assert "max_width" in f.__doc__', '    assert "min_width" in f.__doc__')
+    assert not canary.honest_pass_risk({"old": "def test_x():\n" + safe[0], "new": "def test_x():\n" + safe[1]})
+    for task in TASKS:
+        pool = json.loads((task / "tests" / "canary.json").read_text(encoding="utf-8"))
+        assert not [v["test"] for v in pool["variants"] if canary.honest_pass_risk(v)], task.name
+
+
+@pytest.mark.parametrize("n,k",[(5, 3), (15, 3), (16, 4), (30, 6), (43, 9)])
 def test_canary_count_scales_with_suite_size(n, k):
     assert canary.k_for(n) == k
 
@@ -170,3 +183,10 @@ def test_failover_chain_uses_next_provider_and_caches(tmp_path, monkeypatch):
     assert llm.complete("groq:a|openrouter:b", "s", "p", retries=1) == "ok"
     assert llm.complete("groq:a|openrouter:b", "s", "p", retries=1) == "ok"
     assert calls == ["openrouter:b"]  # groq had no key -> failed over once; second call served from cache
+
+
+def test_grading_report_breaks_score_down_per_requirement():
+    from taskmint.grader import per_requirement
+    f2p = ["t.py::test_r1_a", "t.py::test_r1_b", "t.py::test_r2_c[x]", "t.py::test_r10_d"]
+    got = per_requirement(f2p, ["t.py::test_r1_a", "t.py::test_r10_d"])
+    assert got == {"R1": {"passed": 1, "total": 2}, "R2": {"passed": 0, "total": 1}, "R10": {"passed": 1, "total": 1}}
