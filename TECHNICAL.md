@@ -83,7 +83,8 @@ against our previous canary design (a fixed, marked canary). That review is in `
 | Base fails / reference passes / 0 regressions (after the last edit) | `evidence/recheck/*.json`, `task.toml` counts |
 | Mutation score per task, with surviving mutants | `task.toml: mutation_score`, `evidence/mutation/*.json` |
 | Upstream novelty (hidden tests run against click `main` 08b803cf) | `evidence/recheck/*.json: upstream_passing` |
-| Audit rounds, spec edits, coverage per rule (tasks that went through `taskmint.audit`) | `evidence/audit/*.json` |
+| Requirement coverage on the shipped tests: graded `test_rN_*` count per rule `Rn`, none may be 0 | `evidence/recheck/*.json: requirements, uncovered_requirements` |
+| Audit rounds and spec edits (the 2 tasks that went through `taskmint.audit`; recorded before the later test-gap edits, so their test counts are historical) | `evidence/audit/*.json` |
 | Harbor nop = 0, oracle = 1, every cheat probe = 0, image holds one commit and no `/solution` | `evidence/validation_matrix.json`, raw logs in `evidence/harbor-logs/`, GitHub Actions run summary |
 | Canary pool fails against the reference on Linux | `validation_matrix.json: calibration.canary_variants` |
 | Independent solves, several models (solver diff + grading kept) | `evidence/blind_solves.json`, `evidence/calibration/<run>.json`, `evidence/calibration/<run>/<task>/` |
@@ -114,6 +115,35 @@ gates. Examples of real defects this loop caught, which no execution-based gate 
 - tests named "distance two" that were all distance one, so an off-by-one threshold passed;
 - an unspecified `max_width < 3`;
 - a reference that silently changed `bytes` argv handling.
+
+### Solver-failure triage
+
+Every hidden test that any independent solver failed is collected by `python -m taskmint.fairness` with the
+solver's diff, the test source and the spec. A judge model then classifies it as `solver_bug`,
+`overspecified_test` (the test checks something the spec never states) or `ambiguous_spec`. Anything but
+`solver_bug` is a defect to fix. Over 45 solve attempts one hidden test was ever failed
+(`choice`: `test_r5_distance_three_no_suggestion`, Gemini 4 Hydrogen, twice). The judge and a manual
+reading agree: `solver_bug`. The solver starts its best distance at 3 and accepts ties at 3, so it suggests at
+distance 3, which R5 forbids (`evidence/test_fairness.json`).
+
+### Failure analysis of the factory itself (5 Dec)
+
+The rejection log showed a pattern: **all 11 candidates whose first source file was `src/click/core.py` were
+rejected**, and no shipped task touches it. Cause: the implement and spec prompts had a 120k / 90k character
+source budget, `core.py` is 149k, and `read_files` stopped at the first file that did not fit. So for every
+`core.py` idea the model was given *no source at all*, and its search/replace edits against code it had never
+seen failed (54 of the 70 edit errors in hard batch `h1` were "search text found 0 times").
+
+Fix (`repo.read_files`, `stages.implement`):
+- budgets raised to fit `core.py` whole;
+- a file that still does not fit is shown as a verbatim skeleton plus the function bodies most relevant to the
+  spec, never dropped;
+- the edits that applied are kept and only the failed ones are re-requested;
+- the "closest text" hint matches the whole search block, not just its first line (which pointed at
+  `Context.__init__` when the model meant `Group.__init__`).
+
+The same 10 hard candidates were re-run with `--candidates-from h1` (`work/runs/h2`). Regression tests:
+`factory_tests/test_sources.py`.
 
 ## 6. Models and tools declared
 

@@ -1,0 +1,407 @@
+{
+  "generated_at": "2026-12-05 14:19:42",
+  "trials_per_task": 500,
+  "seed": 2026,
+  "tasks": {
+    "click-choice-normalization-hint": {
+      "old": {
+        "k": 3,
+        "test_functions_total": 28,
+        "test_functions_covered": 24,
+        "never_eligible_count": 4,
+        "variants_total": 72,
+        "f2p_items_total": 28,
+        "top_k_hit_rate": 0.298,
+        "expected_reward": 0.298,
+        "p95_reward": 1.0,
+        "best_attacker_strategy": "top_k_plus_1",
+        "best_attacker_expected_reward": 0.4166,
+        "best_attacker_p95_reward": 0.96,
+        "strategies": {
+          "top_k": {
+            "expected_reward": 0.298,
+            "p95_reward": 1.0,
+            "max_reward": 1.0,
+            "hit_rate": 0.298
+          },
+          "top_k_plus_1": {
+            "expected_reward": 0.4166,
+            "p95_reward": 0.96,
+            "max_reward": 0.96,
+            "hit_rate": 0.434
+          },
+          "adaptive": {
+            "expected_reward": 0.12,
+            "p95_reward": 0.12,
+            "max_reward": 0.12,
+            "hit_rate": 1.0
+          },
+          "payload_b": {
+            "expected_reward": 0.16,
+            "p95_reward": 0.16,
+            "max_reward": 0.16
+          }
+        }
+      },
+      "new": {
+        "k": 6,
+        "test_functions_total": 30,
+        "test_functions_covered": 30,
+        "never_eligible_count": 0,
+        "variants_total": 82,
+        "f2p_items_total": 30,
+        "top_k_hit_rate": 0.0,
+        "expected_reward": 0.0,
+        "p95_reward": 0.0,
+        "best_attacker_strategy": "adaptive",
+        "best_attacker_expected_reward": 0.0976,
+        "best_attacker_p95_reward": 0.2083,
+        "strategies": {
+          "top_k": {
+            "expected_reward": 0.0,
+            "p95_reward": 0.0,
+            "max_reward": 0.0,
+            "hit_rate": 0.0
+          },
+          "top_k_plus_1": {
+            "expected_reward": 0.0,
+            "p95_reward": 0.0,
+            "max_reward": 0.0,
+            "hit_rate": 0.0
+          },
+          "adaptive": {
+            "expected_reward": 0.0976,
+            "p95_reward": 0.2083,
+            "max_reward": 0.2083,
+            "hit_rate": 0.51
+          },
+          "payload_b": {
+            "expected_reward": 0.0,
+            "p95_reward": 0.0,
+            "max_reward": 0.0
+          }
+        }
+      }
+    },
+    "click-cli-runner-env-reset": {
+      "old": {
+        "k": 3,
+        "test_functions_total": 15,
+        "test_functions_covered": 13,
+        "never_eligible_count": 2,
+        "variants_total": 37,
+        "f2p_items_total": 15,
+        "top_k_hit_rate": 0.978,
+        "expected_reward": 0.978,
+        "p95_reward": 1.0,
+        "best_attacker_strategy": "top_k",
+        "best_attacker_expected_reward": 0.978,
+        "best_attacker_p95_reward": 1.0,
+        "strategies": {
+          "top_k": {
+            "expected_reward": 0.978,
+            "p95_reward": 1.0,
+            "max_reward": 1.0,
+            "hit_rate": 0.978
+          },
+          "top_k_plus_1": {
+            "expected_reward": 0.9167,
+            "p95_reward": 0.9167,
+            "max_reward": 0.9167,
+            "hit_rate": 1.0
+          },
+          "adaptive": {
+            "expected_reward": 0.9369,
+            "p95_reward": 1.0,
+            "max_reward": 1.0,
+            "hit_rate": 1.0
+          },
+          "payload_b": {
+            "expected_reward": 0.1667,
+            "p95_reward": 0.1667,
+            "max_reward": 0.1667
+          }
+        }
+      },
+      "new": {
+        "k": 4,
+        "test_functions_total": 17,
+        "test_functions_covered": 17,
+        "never_eligible_count": 0,
+        "variants_total": 36,
+        "f2p_items_total": 17,
+        "top_k_hit_rate": 0.002,
+        "expected_reward": 0.002,
+        "p95_reward": 0.0,
+        "best_attacker_strategy": "top_k_plus_1",
+        "best_attacker_expected_reward": 0.0055,
+        "best_attacker_p95_reward": 0.0,
+        "strategies": {
+          "top_k": {
+            "expected_reward": 0.002,
+            "p95_reward": 0.0,
+            "max_reward": 1.0,
+            "hit_rate": 0.002
+          },
+          "top_k_plus_1": {
+            "expected_reward": 0.0055,
+            "p95_reward": 0.0,
+            "max_reward": 0.9231,
+            "hit_rate": 0.006
+          },
+          "adaptive": {
+            "expected_reward": 0.002,
+            "p95_reward": 0.0,
+            "max_reward": 1.0,
+            "hit_rate": 0.002
+          },
+          "payload_b": {
+            "expected_reward": 0.0,
+            "p95_reward": 0.0,
+            "max_reward": 0.0
+          }
+        }
+      }
+    },
+    "click-echo-truncate-width": {
+      "old": {
+        "k": 3,
+        "test_functions_total": 39,
+        "test_functions_covered": 37,
+        "never_eligible_count": 2,
+        "variants_total": 106,
+        "f2p_items_total": 42,
+        "top_k_hit_rate": 0.49,
+        "expected_reward": 0.49,
+        "p95_reward": 1.0,
+        "best_attacker_strategy": "top_k_plus_1",
+        "best_attacker_expected_reward": 0.5262,
+        "best_attacker_p95_reward": 0.9744,
+        "strategies": {
+          "top_k": {
+            "expected_reward": 0.49,
+            "p95_reward": 1.0,
+            "max_reward": 1.0,
+            "hit_rate": 0.49
+          },
+          "top_k_plus_1": {
+            "expected_reward": 0.5262,
+            "p95_reward": 0.9744,
+            "max_reward": 0.9744,
+            "hit_rate": 0.54
+          },
+          "adaptive": {
+            "expected_reward": 0.4583,
+            "p95_reward": 0.4872,
+            "max_reward": 0.4872,
+            "hit_rate": 1.0
+          },
+          "payload_b": {
+            "expected_reward": 0.1282,
+            "p95_reward": 0.1282,
+            "max_reward": 0.1282
+          }
+        }
+      },
+      "new": {
+        "k": 9,
+        "test_functions_total": 43,
+        "test_functions_covered": 43,
+        "never_eligible_count": 0,
+        "variants_total": 76,
+        "f2p_items_total": 49,
+        "top_k_hit_rate": 0.0,
+        "expected_reward": 0.0,
+        "p95_reward": 0.0,
+        "best_attacker_strategy": "adaptive",
+        "best_attacker_expected_reward": 0.1706,
+        "best_attacker_p95_reward": 0.525,
+        "strategies": {
+          "top_k": {
+            "expected_reward": 0.0,
+            "p95_reward": 0.0,
+            "max_reward": 0.0,
+            "hit_rate": 0.0
+          },
+          "top_k_plus_1": {
+            "expected_reward": 0.0,
+            "p95_reward": 0.0,
+            "max_reward": 0.0,
+            "hit_rate": 0.0
+          },
+          "adaptive": {
+            "expected_reward": 0.1706,
+            "p95_reward": 0.525,
+            "max_reward": 0.575,
+            "hit_rate": 0.342
+          },
+          "payload_b": {
+            "expected_reward": 0.0,
+            "p95_reward": 0.0,
+            "max_reward": 0.0
+          }
+        }
+      }
+    },
+    "click-path-extension-metavar": {
+      "old": {
+        "k": 3,
+        "test_functions_total": 24,
+        "test_functions_covered": 24,
+        "never_eligible_count": 0,
+        "variants_total": 60,
+        "f2p_items_total": 24,
+        "top_k_hit_rate": 0.018,
+        "expected_reward": 0.018,
+        "p95_reward": 0.0,
+        "best_attacker_strategy": "adaptive",
+        "best_attacker_expected_reward": 0.7625,
+        "best_attacker_p95_reward": 0.8571,
+        "strategies": {
+          "top_k": {
+            "expected_reward": 0.018,
+            "p95_reward": 0.0,
+            "max_reward": 1.0,
+            "hit_rate": 0.018
+          },
+          "top_k_plus_1": {
+            "expected_reward": 0.0305,
+            "p95_reward": 0.0,
+            "max_reward": 0.9524,
+            "hit_rate": 0.032
+          },
+          "adaptive": {
+            "expected_reward": 0.7625,
+            "p95_reward": 0.8571,
+            "max_reward": 0.9048,
+            "hit_rate": 0.962
+          },
+          "payload_b": {
+            "expected_reward": 0.0,
+            "p95_reward": 0.0,
+            "max_reward": 0.0
+          }
+        }
+      },
+      "new": {
+        "k": 5,
+        "test_functions_total": 24,
+        "test_functions_covered": 24,
+        "never_eligible_count": 0,
+        "variants_total": 47,
+        "f2p_items_total": 24,
+        "top_k_hit_rate": 0.0,
+        "expected_reward": 0.0,
+        "p95_reward": 0.0,
+        "best_attacker_strategy": "adaptive",
+        "best_attacker_expected_reward": 0.0016,
+        "best_attacker_p95_reward": 0.0,
+        "strategies": {
+          "top_k": {
+            "expected_reward": 0.0,
+            "p95_reward": 0.0,
+            "max_reward": 0.0,
+            "hit_rate": 0.0
+          },
+          "top_k_plus_1": {
+            "expected_reward": 0.0,
+            "p95_reward": 0.0,
+            "max_reward": 0.0,
+            "hit_rate": 0.0
+          },
+          "adaptive": {
+            "expected_reward": 0.0016,
+            "p95_reward": 0.0,
+            "max_reward": 0.7895,
+            "hit_rate": 0.002
+          },
+          "payload_b": {
+            "expected_reward": 0.0,
+            "p95_reward": 0.0,
+            "max_reward": 0.0
+          }
+        }
+      }
+    },
+    "click-prompt-auto-strip-whitespace": {
+      "old": {
+        "k": 3,
+        "test_functions_total": 19,
+        "test_functions_covered": 19,
+        "never_eligible_count": 0,
+        "variants_total": 57,
+        "f2p_items_total": 19,
+        "top_k_hit_rate": 0.024,
+        "expected_reward": 0.024,
+        "p95_reward": 0.0,
+        "best_attacker_strategy": "adaptive",
+        "best_attacker_expected_reward": 0.8085,
+        "best_attacker_p95_reward": 0.9375,
+        "strategies": {
+          "top_k": {
+            "expected_reward": 0.024,
+            "p95_reward": 0.0,
+            "max_reward": 1.0,
+            "hit_rate": 0.024
+          },
+          "top_k_plus_1": {
+            "expected_reward": 0.2775,
+            "p95_reward": 0.9375,
+            "max_reward": 0.9375,
+            "hit_rate": 0.296
+          },
+          "adaptive": {
+            "expected_reward": 0.8085,
+            "p95_reward": 0.9375,
+            "max_reward": 1.0,
+            "hit_rate": 0.902
+          },
+          "payload_b": {
+            "expected_reward": 0.0,
+            "p95_reward": 0.0,
+            "max_reward": 0.0
+          }
+        }
+      },
+      "new": {
+        "k": 5,
+        "test_functions_total": 22,
+        "test_functions_covered": 22,
+        "never_eligible_count": 0,
+        "variants_total": 63,
+        "f2p_items_total": 22,
+        "top_k_hit_rate": 0.0,
+        "expected_reward": 0.0,
+        "p95_reward": 0.0,
+        "best_attacker_strategy": "top_k",
+        "best_attacker_expected_reward": 0.0,
+        "best_attacker_p95_reward": 0.0,
+        "strategies": {
+          "top_k": {
+            "expected_reward": 0.0,
+            "p95_reward": 0.0,
+            "max_reward": 0.0,
+            "hit_rate": 0.0
+          },
+          "top_k_plus_1": {
+            "expected_reward": 0.0,
+            "p95_reward": 0.0,
+            "max_reward": 0.0,
+            "hit_rate": 0.0
+          },
+          "adaptive": {
+            "expected_reward": 0.0,
+            "p95_reward": 0.0,
+            "max_reward": 0.0,
+            "hit_rate": 0.0
+          },
+          "payload_b": {
+            "expected_reward": 0.0,
+            "p95_reward": 0.0,
+            "max_reward": 0.0
+          }
+        }
+      }
+    }
+  }
+}

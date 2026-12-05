@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+.venv/
+work/
+jobs/
+logs/
+**/__pycache__/
+.git/

@@ -51,8 +51,13 @@ def recheck(task: Path, work: Path) -> dict:
     ou, _ = run(up, "upstream", False)
     res["upstream_passing"] = sum(1 for k in f2p if ou.get(k) == "passed")
     res["upstream_commit"] = up
+    # requirement coverage: every R<n> the instruction states needs at least one graded test_r<n>_* test
+    reqs = sorted({int(n) for n in re.findall(r"\bR(\d+)\b",(task / "instruction.md").read_text(encoding="utf-8"))})
+    per_req = {f"R{n}": sum(1 for k in f2p if re.search(rf"::test_r{n}_", k)) for n in reqs}
+    res["requirements"] = per_req
+    res["uncovered_requirements"] = [r for r, c in per_req.items() if c == 0]
     res["ok"] = (not res["not_f2p"] and not res["regressions"] and len(f2p) >= 6
-                 and res["upstream_passing"] < len(f2p) / 2)
+                 and res["upstream_passing"] < len(f2p) / 2 and not res["uncovered_requirements"])
     if res["ok"]:
         (task / "tests" / "fail_to_pass.json").write_text(json.dumps(f2p, indent=1) + "\n", encoding="utf-8",
                                                           newline="\n")
@@ -63,7 +68,8 @@ def recheck(task: Path, work: Path) -> dict:
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(f"== {slug}: {len(ids)} feature tests, {len(f2p)} F2P, not-F2P {len(res['not_f2p'])}, "
-          f"regressions {len(res['regressions'])}, upstream passing {res['upstream_passing']} -> "
+          f"regressions {len(res['regressions'])}, upstream passing {res['upstream_passing']}, "
+          f"uncovered requirements {res['uncovered_requirements'] or 'none'} -> "
           f"{'OK' if res['ok'] else 'FAIL'}")
     for k in res["not_f2p"]:
         print(f"   not F2P: {k}  base={ob.get(k)} gold={og.get(k)}")

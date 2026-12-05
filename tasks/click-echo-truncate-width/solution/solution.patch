@@ -35,7 +35,7 @@ index 8fe0085..6df155c 100644
  
  @t.overload
 diff --git a/src/click/utils.py b/src/click/utils.py
-index 617ff5e..b798a62 100644
+index 617ff5e..1acd7b0 100644
 --- a/src/click/utils.py
 +++ b/src/click/utils.py
 @@ -17,6 +17,7 @@ from ._compat import binary_streams
@@ -46,7 +46,7 @@ index 617ff5e..b798a62 100644
  from ._compat import text_streams
  from ._compat import WIN
  from .globals import resolve_color_default
-@@ -237,12 +238,92 @@ class _KeepOpenFile:
+@@ -237,12 +238,71 @@ class _KeepOpenFile:
          return iter(self._file)
  
  
@@ -64,47 +64,26 @@ index 617ff5e..b798a62 100644
 +    keep = max_width - 3
 +    result: list[str] = []
 +    visible = 0
-+    pos = 0
 +    truncated = False
 +
-+    for match in _ANSI_RE.finditer(line):
-+        segment = line[pos:match.start()]
-+        if segment and not truncated:
-+            if visible + len(segment) < keep:
-+                result.append(segment)
-+                visible += len(segment)
-+            elif visible + len(segment) == keep:
-+                result.append(segment)
-+                visible = keep
-+                result.append("...")
-+                truncated = True
-+            else:
-+                result.append(segment[: keep - visible])
-+                visible = keep
-+                result.append("...")
-+                truncated = True
-+
-+        result.append(match.group(0))
-+        pos = match.end()
-+
-+    segment = line[pos:]
-+    if segment and not truncated:
++    def take(segment: str) -> None:
++        nonlocal visible, truncated
++        if not segment or truncated:
++            return
 +        if visible + len(segment) < keep:
 +            result.append(segment)
 +            visible += len(segment)
-+        elif visible + len(segment) == keep:
-+            result.append(segment)
-+            visible = keep
-+            result.append("...")
-+            truncated = True
 +        else:
 +            result.append(segment[: keep - visible])
-+            visible = keep
 +            result.append("...")
 +            truncated = True
 +
-+    if not truncated:
-+        result.append("...")
++    pos = 0
++    for match in _ANSI_RE.finditer(line):
++        take(line[pos : match.start()])
++        result.append(match.group(0))
++        pos = match.end()
++    take(line[pos:])
 +
 +    return "".join(result)
 +
@@ -139,7 +118,7 @@ index 617ff5e..b798a62 100644
  ) -> None:
      """Print a message and newline to stdout or a file. This should be
      used instead of :func:`print` because it provides better support
-@@ -266,6 +347,13 @@ def echo(
+@@ -266,6 +326,13 @@ def echo(
      :param color: Force showing or hiding colors and other styles. By
          default Click will remove color if the output does not look like
          an interactive terminal.
@@ -153,7 +132,7 @@ index 617ff5e..b798a62 100644
  
      .. versionchanged:: 8.5.0
          Colorama is no longer used for color on Windows.
-@@ -284,6 +372,9 @@ def echo(
+@@ -284,6 +351,9 @@ def echo(
      .. versionchanged:: 2.0
          Support colors on Windows if colorama is installed.
      """
@@ -163,7 +142,7 @@ index 617ff5e..b798a62 100644
      if file is None:
          if err:
              file = _default_text_stderr()
-@@ -303,6 +394,9 @@ def echo(
+@@ -303,6 +373,9 @@ def echo(
          case _:
              out = str(message)
  

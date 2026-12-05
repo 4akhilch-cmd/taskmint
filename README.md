@@ -21,9 +21,12 @@ Every number below is generated from `evidence/` by `python -m taskmint.claims`;
 | Cheat battery | **80/80** cheating runs scored 0.0 (16 strategies x 5 tasks) |
 | Environment leak | **5/5** agent images hold exactly one commit and no solution |
 | Hidden tests | **128** fail-to-pass, plus **2,434** pass-to-pass regression tests per task |
-| Mutation score (feature tests alone) | **0.82-1.00** (mean 0.92) |
+| Mutation score (feature tests alone) | **0.89-1.00** (mean 0.96) |
 | Cross-task leakage | max off-diagonal **0.0** (each reference solves only its own task) |
 | Independent solves | **43/45** attempts at 1.0 across 3 models (claude-sonnet-5.5, gemini-4-hydrogen, gemini-4-neon) |
+| Requirement coverage | **34/34** spec rules have at least one graded `test_rN_*` hidden test (min 2 per rule) |
+| Test fairness (solver-failure triage) | **1** hidden test was ever failed by an independent solver (45 attempts): 1 solver bug, 0 overspecified test, 0 ambiguous spec |
+| Discrimination | **0/5** tasks in the informative 30-70% solve band (solve rates 78%-100%); see Limitations |
 | Selection funnel | 46 ideas -> 37 novel -> 12 built -> 6 passed every gate -> 5 shipped after review |
 <!-- claims:glance:end -->
 
@@ -34,7 +37,7 @@ Every number below is generated from `evidence/` by `python -m taskmint.claims`;
 |---|---|---|---|---|---|---|---|
 | `click-choice-normalization-hint` | param-types | 28 | 0.90 | 0.0 / 1.0 | 16/16 | 7/9 | easy |
 | `click-cli-runner-env-reset` | termui-testing | 15 | 0.89 | 0.0 / 1.0 | 16/16 | 9/9 | easy |
-| `click-echo-truncate-width` | termui-testing | 42 | 0.82 | 0.0 / 1.0 | 16/16 | 9/9 | easy |
+| `click-echo-truncate-width` | termui-testing | 42 | 1.00 | 0.0 / 1.0 | 16/16 | 9/9 | easy |
 | `click-path-extension-metavar` | help-output | 24 | 1.00 | 0.0 / 1.0 | 16/16 | 9/9 | easy |
 | `click-prompt-auto-strip-whitespace` | termui-testing | 19 | 1.00 | 0.0 / 1.0 | 16/16 | 9/9 | easy |
 <!-- claims:tasks:end -->
@@ -82,6 +85,12 @@ How it holds (details in [TECHNICAL.md](TECHNICAL.md#verifier)):
 
 ## Quick start
 
+No local setup: `docker build -t taskmint . && docker run --rm taskmint make check` runs the factory unit tests
+and the README-vs-evidence check in a container. With Python and make: `make help` lists every entry point
+(`make test`, `make recheck T=tasks/<task>`, `make validate`, `make report`, `make generate-hard`).
+
+Step by step:
+
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt   # stdlib + pytest only
 cp .env.example .env            # DEEPSEEK_API_KEY=... and/or GEMINI_API_KEY=... (only needed to generate)
@@ -89,6 +98,10 @@ cp .env.example .env            # DEEPSEEK_API_KEY=... and/or GEMINI_API_KEY=...
 # 1. generate tasks
 python -m taskmint generate --n 6 --candidates 14 --seed s3 \
     --ideate-model deepseek:deepseek-flash --gen-model deepseek:deepseek-v4-pro --test-model deepseek:deepseek-flash
+# any model argument also takes a failover chain, tried left to right (logged, cache-aware):
+#   --gen-model "gemini:gemini-3.5-flash|openrouter:<model>|deepseek:deepseek-v4-pro"
+# harder tasks (reference patch adds >= 60 code lines, or >= 40 across >= 2 files; difficulty then measured):
+#   --difficulty hard --avoid-shipped
 
 # 2. independent audit of one task or a folder of tasks (spec / test / coverage repair)
 python -m taskmint.audit tasks/click-prompt-auto-strip-whitespace

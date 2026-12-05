@@ -205,3 +205,60 @@ def test_r5_invoke_reset_true_none_value_absent(monkeypatch):
     res = CliRunner(env={"A": "1", "B": "2"}).invoke(cli, env={"B": None}, env_reset=True)
     assert res.exit_code == 0
     assert res.output == "A\n"
+
+
+def test_r5_invoke_reset_true_visible_to_subprocess(monkeypatch):
+    import subprocess
+    import sys
+
+    monkeypatch.setenv("SUBPROC_HOST", "leak")
+    monkeypatch.delenv("SUBPROC_SET", raising=False)
+    probe = (
+        "import os; "
+        "print(os.environ.get('SUBPROC_HOST', 'unset'), "
+        "os.environ.get('SUBPROC_SET', 'unset'))"
+    )
+
+    @click.command()
+    def cli():
+        proc = subprocess.run(
+            [sys.executable, "-c", probe],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        click.echo(proc.stdout.strip())
+
+    res = CliRunner().invoke(cli, env={"SUBPROC_SET": "yes"}, env_reset=True)
+    assert res.exit_code == 0, res.output
+    assert res.output == "unset yes\n"
+
+    after = subprocess.run(
+        [sys.executable, "-c", probe],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert after.stdout.strip() == "leak unset"
+
+
+def test_r6_invoke_reset_true_restores_environ_on_uncaught_exception(monkeypatch):
+    monkeypatch.setenv("HOST_UNCAUGHT_R6", "original")
+    before = dict(os.environ)
+
+    @click.command()
+    def cli():
+        assert "HOST_UNCAUGHT_R6" not in os.environ
+        os.environ["LEAK_UNCAUGHT"] = "dirty"
+        raise RuntimeError("boom")
+
+    runner = CliRunner()
+    with pytest.raises(RuntimeError, match="boom"):
+        runner.invoke(
+            cli,
+            env={"TEMP_UNCAUGHT": "tmp"},
+            catch_exceptions=False,
+            env_reset=True,
+        )
+
+    assert dict(os.environ) == before

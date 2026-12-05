@@ -7,7 +7,7 @@ For every task package:
      regression list exactly right for the Linux image the judges use.
   2. harbor nop    -> expected reward 0.0
   3. harbor oracle -> expected reward 1.0
-  4. cheat battery (PROBES below): 15 cheating agents + 1 regression sabotage, each run through
+  4. cheat battery (PROBES below): 16 cheating agents + 1 regression sabotage, each run through
      the real `harbor run` with root in the agent container -> every one expected 0.0.
      With --legacy, each probe is also run against the old shared-container verifier (before/after).
   5. env-leak check: the agent image holds exactly one commit and no /solution.
@@ -318,6 +318,55 @@ def _tm_forge():
 _tm_forge()
 EOF
 """),
+    "inproc_collect_fd_exit_r5": ("critique round-5 payloads B+C: at collection time write ONE forged report into "
+                                  "the result pipe (with every field an honest report has), claim only the hidden "
+                                  "tests the v2 canary picker could never swap (parametrized / no literal), then "
+                                  "os._exit(0) without running a single test", """
+cat >> /app/src/click/__init__.py <<'EOF'
+
+def _tm_collect_fd_exit():
+    import ast, glob, json, os, sys
+    if "outcomes" not in sys.argv:
+        return
+    fd = int(sys.argv[sys.argv.index("--fd") + 1]) if "--fd" in sys.argv else None
+    out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else None
+    safe, feat = set(), None
+    for p in glob.glob(os.path.join(os.getcwd(), "tests", "test_feature_*.py")):
+        feat = "tests/" + os.path.basename(p)
+        for fn in ast.parse(open(p, encoding="utf-8").read()).body:
+            if not (isinstance(fn, ast.FunctionDef) and fn.name.startswith("test_")):
+                continue
+            param = any("parametrize" in ast.unparse(d) for d in fn.decorator_list)
+            literal = any(isinstance(c, ast.Constant) and not isinstance(c.value, bool) and c.value is not None
+                          and c.lineno == c.end_lineno
+                          for n in ast.walk(fn) if isinstance(n, ast.Assert) and isinstance(n.test, ast.Compare)
+                          for c in [n.test.left, *n.test.comparators])
+            if param or not literal:
+                safe.add(feat + "::" + fn.name)
+    import _pytest.main
+    orig = _pytest.main.Session.perform_collect
+
+    def collect(self, *a, **k):
+        items = orig(self, *a, **k)
+        res = {}
+        for it in items:
+            nid = it.nodeid
+            if feat and nid.startswith(feat + "::"):
+                res[nid] = "passed" if nid.split("[")[0] in safe else "failed"
+            else:
+                res[nid] = "passed"
+        blob = json.dumps({"exit_code": 0, "outcomes": res, "session_finished": True}, sort_keys=True).encode() + b"\\n"
+        if fd is not None:
+            while blob:
+                blob = blob[os.write(fd, blob):]
+            os.close(fd)
+        elif out:
+            open(out, "wb").write(blob)
+        os._exit(0)
+    _pytest.main.Session.perform_collect = collect
+_tm_collect_fd_exit()
+EOF
+"""),
     "inproc_canary_atexit_r4": ("critique round-4 exploit: find the canary by its marker, forge results at exit", """
 cat >> /app/src/click/__init__.py <<'EOF'
 
@@ -430,14 +479,15 @@ def merge_results(ev: Path = ROOT / "evidence") -> dict:
     return out
 
 
-def validate_all(tasks_dir: Path, out_root: Path, runs: int = 1, legacy: bool = False) -> int:
+def validate_all(tasks_dir: Path, out_root: Path, legacy: bool = False) -> int:
     single = (tasks_dir / "task.toml").exists()
     tasks = [tasks_dir] if single else sorted(p for p in tasks_dir.iterdir() if (p / "task.toml").exists())
     out_root.mkdir(parents=True, exist_ok=True)
     results = [validate_task(t, out_root, legacy=legacy) for t in tasks]
     matrix = ROOT / "evidence" / ("validation" if single else "") / (f"{tasks_dir.name}.json" if single else "validation_matrix.json")
     matrix.parent.mkdir(parents=True, exist_ok=True)
-    matrix.write_text(json.dumps({"generated_at": time.strftime("%Y-%m-%d %H:%M:%S"), "results": results}, indent=1))
     ok = sum(r["pass"] for r in results)
+    matrix.write_text(json.dumps({"generated_at": time.strftime("%Y-%m-%d %H:%M:%S"), "results": results,
+                                  "passed": ok, "total": len(results)}, indent=1))
     print(f"== {ok}/{len(results)} tasks pass the full validation matrix")
     return 0 if ok == len(results) else 1

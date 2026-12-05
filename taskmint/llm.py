@@ -1,10 +1,12 @@
 """Model access with a content-addressed replay cache.
 
 Every request is hashed (backend, model, system, prompt, temperature). The response
-is stored under `.cache/llm/<hash>.json`. With TASKMINT_REPLAY=1 the pipeline runs
-entirely from that cache, so judges can reproduce a whole run bit-for-bit with no
-API key and no network. With TASKMINT_REPLAY=0 (default) cached answers are still
-reused, so re-running a stage is free and deterministic.
+is stored under `.cache/llm/<hash>.json`. With TASKMINT_REPLAY=1 every call is served
+from that cache and a call it does not hold raises ReplayMiss, so a stage re-run with the
+same prompts needs no API key and no network. The prompts were edited between the shipped
+runs, so the cache holds the calls as they were made, not one end-to-end replay of the final
+prompts (see TECHNICAL.md, Reproducibility). With TASKMINT_REPLAY=0 (default) cached answers
+are still reused, so re-running a stage is free.
 
 Backends:
   gemini   - Google Generative Language REST API (GEMINI_API_KEY)

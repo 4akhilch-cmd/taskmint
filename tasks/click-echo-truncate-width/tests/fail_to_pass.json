@@ -1,5 +1,6 @@
 [
  "tests/test_feature_echo_truncate_width.py::test_r1_cli_echo_none_unchanged",
+ "tests/test_feature_echo_truncate_width.py::test_r1_echo_and_secho_docstrings_document_max_width",
  "tests/test_feature_echo_truncate_width.py::test_r1_echo_none_long_message_unchanged",
  "tests/test_feature_echo_truncate_width.py::test_r1_echo_none_multiline_unchanged",
  "tests/test_feature_echo_truncate_width.py::test_r1_echo_none_unchanged",
@@ -16,7 +17,9 @@
  "tests/test_feature_echo_truncate_width.py::test_r2_width_below_three_raises[1]",
  "tests/test_feature_echo_truncate_width.py::test_r2_width_below_three_raises[2]",
  "tests/test_feature_echo_truncate_width.py::test_r3_codes_after_cut_preserved_in_order",
+ "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_at_max_width_three",
  "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_does_not_count_toward_width",
+ "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_followed_by_plain_text",
  "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_preserved",
  "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_truncation_keeps_marker_before_reset",
  "tests/test_feature_echo_truncate_width.py::test_r3_multi_style_line",
@@ -40,5 +43,9 @@
  "tests/test_feature_echo_truncate_width.py::test_r7_secho_exact_width_styled_not_truncated",
  "tests/test_feature_echo_truncate_width.py::test_r7_secho_max_width_not_treated_as_style",
  "tests/test_feature_echo_truncate_width.py::test_r7_secho_returns_none",
- "tests/test_feature_echo_truncate_width.py::test_r7_secho_styles_before_truncation"
+ "tests/test_feature_echo_truncate_width.py::test_r7_secho_styles_before_truncation",
+ "tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[-5]",
+ "tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[0]",
+ "tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[1]",
+ "tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[2]"
 ]

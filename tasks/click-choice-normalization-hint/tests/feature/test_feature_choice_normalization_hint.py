@@ -220,3 +220,36 @@ def test_r6_token_normalize_func_applied():
     assert choice.get_invalid_choice_message('dry_run_nw', ctx=ctx) == (
         "'dry_run_nw' is not one of 'dry-run-now', 'apply'. Did you mean 'dry-run-now'?"
     )
+
+
+def test_r1_to_info_dict_unchanged():
+    expected = {
+        'param_type': 'Choice',
+        'name': 'choice',
+        'choices': ('develop', 'deploy'),
+        'case_sensitive': True,
+    }
+    assert click.Choice(['develop', 'deploy']).to_info_dict() == expected
+    assert click.Choice(['develop', 'deploy'], suggest=False).to_info_dict() == expected
+    assert click.Choice(['develop', 'deploy'], suggest=True).to_info_dict() == expected
+
+
+def test_r3_suggestion_suffix_uses_gettext(monkeypatch):
+    import gettext
+    import click.types
+
+    calls: list[str] = []
+
+    def fake_gettext(message: str) -> str:
+        calls.append(message)
+        return f'[i18n]{message}'
+
+    monkeypatch.setattr(click.types, '_', fake_gettext)
+    monkeypatch.setattr(gettext, 'gettext', fake_gettext)
+
+    choice = click.Choice(['develop', 'deploy'], suggest=True)
+    msg = choice.get_invalid_choice_message('develp', ctx=None)
+
+    assert '[i18n]' in msg
+    assert "Did you mean 'develop'?" in msg
+    assert any('Did you mean' in c and 'develop' not in c for c in calls)

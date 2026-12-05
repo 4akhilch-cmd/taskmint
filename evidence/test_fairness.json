@@ -1,0 +1,33 @@
+{
+ "generated_at": "2026-12-05 13:55:10",
+ "solve_attempts": 45,
+ "failed_hidden_tests": 1,
+ "summary": {
+  "solver_bug": 1,
+  "overspecified_test": 0,
+  "ambiguous_spec": 0,
+  "untriaged": 0
+ },
+ "failures": [
+  {
+   "task": "click-choice-normalization-hint",
+   "test": "tests/test_feature_choice_normalization_hint.py::test_r5_distance_three_no_suggestion",
+   "failed_by": [
+    "hydrogen-1",
+    "hydrogen-2"
+   ],
+   "patches": [
+    "evidence/calibration/hydrogen-1/click-choice-normalization-hint/solver.patch",
+    "evidence/calibration/hydrogen-2/click-choice-normalization-hint/solver.patch"
+   ],
+   "solve_attempts_total": 45,
+   "triage": {
+    "verdict": "solver_bug",
+    "rule": "R5",
+    "quote": "If the minimal distance is `> 2`, no suggestion is appended.",
+    "explanation": "The agent initialized `best_dist = 3` and used `elif dist == best_dist: best_choices.append(choice)`, causing any single choice with a Levenshtein distance of 3 to be recorded into `best_choices` and accepted as a suggestion. This directly violates R5 (and R3), which mandates that distances greater than 2 must not produce a suggestion.",
+    "judge": "gemini2:gemini-3.5-flash"
+   }
+  }
+ ]
+}

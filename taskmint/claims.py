@@ -84,6 +84,27 @@ def build() -> dict[str, str]:
         ("Independent solves", f"**{sum(r == 1.0 for r in all_att)}/{len(all_att)}** attempts at 1.0 across {len(models)} models ({', '.join(models)})"
          if all_att else "-"),
     ]
+    rechecks = [_j(EV / "recheck" / f"{t}.json", {}) for t in tasks]
+    reqs = [r.get("requirements") for r in rechecks if r.get("requirements")]
+    if reqs and len(reqs) == n:
+        rules = sum(len(r) for r in reqs)
+        uncovered = sum(1 for r in reqs for c in r.values() if c == 0)
+        rows.append(("Requirement coverage", f"**{rules - uncovered}/{rules}** spec rules have at least one graded "
+                     f"`test_rN_*` hidden test (min {min(c for r in reqs for c in r.values())} per rule)"))
+    fair = _j(EV / "test_fairness.json")
+    if fair:
+        s = fair["summary"]
+        rows.append(("Test fairness (solver-failure triage)",
+                     f"**{fair['failed_hidden_tests']}** hidden test{'' if fair['failed_hidden_tests'] == 1 else 's'} "
+                     f"{'was' if fair['failed_hidden_tests'] == 1 else 'were'} ever failed by an independent solver "
+                     f"({fair['solve_attempts']} attempts): {s.get('solver_bug', 0)} solver bug, "
+                     f"{s.get('overspecified_test', 0)} overspecified test, {s.get('ambiguous_spec', 0)} ambiguous spec"
+                     + (f", {s['untriaged']} untriaged" if s.get("untriaged") else "")))
+    if all_att:
+        rates = {t: sum(x == 1.0 for _, x in att.get(t, [])) / len(att[t]) for t in tasks if att.get(t)}
+        mid = sum(1 for v in rates.values() if 0.3 <= v <= 0.7)
+        rows.append(("Discrimination", f"**{mid}/{len(rates)}** tasks in the informative 30-70% solve band "
+                     f"(solve rates {min(rates.values()):.0%}-{max(rates.values()):.0%}); see Limitations"))
     fn = (funnel or {}).get("funnel") or {}
     if fn:
         rows.append(("Selection funnel", f"{fn.get('candidates')} ideas -> {fn.get('novel')} novel -> {fn.get('attempted')} built"

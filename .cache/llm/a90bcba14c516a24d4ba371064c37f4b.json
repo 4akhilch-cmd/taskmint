@@ -1,0 +1,9 @@
+{
+ "model": "gemini:gemini-3.5-flash",
+ "role": "implement",
+ "text": "{\n  \"edits\": [\n    {\n      \"file\": \"src/click/core.py\",\n      \"search\": \"class ParameterSource(enum.Enum):\\n    \\\"\\\"\\\"An enum representing the source of a parameter value passed to\\n    a command.\\n    \\\"\\\"\\\"\\n\\n    DEFAULT = enum.auto()\\n    ENVIRONMENT = enum.auto()\\n    COMMANDLINE = enum.auto()\\n    DEFAULT_MAP = enum.auto()\",\n      \"replace\": \"class ParameterSource(enum.Enum):\\n    \\\"\\\"\\\"An enum representing the source of a parameter value passed to\\n    a command.\\n    \\\"\\\"\\\"\\n\\n    DEFAULT = enum.auto()\\n    ENVIRONMENT = enum.auto()\\n    COMMANDLINE = enum.auto()\\n    DEFAULT_MAP = enum.auto()\\n    PROMPT = enum.auto()\"\n    },\n    {\n      \"file\": \"src/click/core.py\",\n      \"search\": \"        if value is None and self.prompt is not None:\\n            if not ctx.resilient_parsing:\\n                value = self.prompt_for_value(ctx)\",\n      \"replace\": \"        if value is None and self.prompt is not None:\\n            if not ctx.resilient_parsing:\\n                value = self.prompt_for_value(ctx)\\n                source = ParameterSource.PROMPT\"\n    }\n  ],\n  \"notes\": \"Added PROMPT to ParameterSource enum in click.core and set source to ParameterSource.PROMPT in Option.handle_parse_result when value is prompted.\"\n}",
+ "prompt_tokens": 1013,
+ "output_tokens": 356,
+ "seconds": 61.24,
+ "ts": 1796457700.5976124
+}

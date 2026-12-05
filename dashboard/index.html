@@ -1,9 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TaskMint — Evidence Dashboard</title>
+  <title>TaskMint — Verified Coding Task Factory</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("taskmint-theme");
+        if (saved === "light" || saved === "dark") {
+          document.documentElement.setAttribute("data-theme", saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,102 +24,223 @@
     </div>
   </div>
 
-  <header class="site-header">
-    <div class="container">
-      <div class="header-top">
-        <div class="brand">
-          <div class="brand-row">
-            <span class="brand-mark" aria-hidden="true">TM</span>
-            <h1>TaskMint</h1>
-            <span class="brand-tag">Evidence Report</span>
-          </div>
-          <p class="brand-sub">Automated coding task factory &amp; validation telemetry</p>
-        </div>
-        <nav class="section-nav" aria-label="Dashboard sections">
-          <a href="#funnel-section">Funnel</a>
-          <a href="#validation-section">Validation</a>
-          <a href="#cross-task-section">Cross-Task</a>
-          <a href="#diversity-section">Diversity</a>
-          <a href="#tasks-section">Tasks</a>
-        </nav>
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="container topbar-inner">
+      <a href="#overview" class="brand-home" id="brand-home-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/>
+            <path d="M9 12l2 2 4-4"/>
+          </svg>
+        </span>
+        <span class="brand-name">TaskMint</span>
+        <span class="brand-badge">Evidence Report</span>
+      </a>
+
+      <div class="nav-links" id="nav-links" role="navigation" aria-label="Dashboard sections">
+        <a href="#verifier-section" data-nav="verifier-section">Verifier</a>
+        <a href="#pipeline-section" data-nav="pipeline-section">Pipeline</a>
+        <a href="#funnel-section" data-nav="funnel-section">Funnel</a>
+        <a href="#validation-section" data-nav="validation-section">Validation</a>
+        <a href="#cross-task-section" data-nav="cross-task-section">Isolation</a>
+        <a href="#tasks-section" data-nav="tasks-section">Tasks</a>
       </div>
 
-      <div id="repo-meta" class="meta-bar" aria-label="Run metadata"></div>
-      <div id="kpi-grid" class="kpi-grid" aria-label="Key metrics"></div>
+      <div class="topbar-actions">
+        <div class="task-jump-wrap">
+          <label for="quick-task-select" class="sr-only">Open task page</label>
+          <select id="quick-task-select" class="task-select" aria-label="Open a per-task page"></select>
+        </div>
+        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme" title="Switch dark / light theme">
+          <span class="theme-icon theme-icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+          </span>
+          <span class="theme-icon theme-icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </span>
+          <span class="theme-label" id="theme-label">Light</span>
+        </button>
+      </div>
     </div>
-  </header>
+  </nav>
 
-  <main class="container main-content">
-    <section id="funnel-section" class="panel" aria-labelledby="funnel-heading">
-      <div class="panel-head">
-        <div>
-          <h2 id="funnel-heading">Pipeline Funnel</h2>
-          <p class="panel-desc">Progression from generated candidates through novelty filtering, synthesis, and Harbor gate acceptance.</p>
+  <!-- ==================== OVERVIEW VIEW ==================== -->
+  <div id="overview-view">
+    <header class="hero" id="overview">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-top">
+          <div class="hero-copy">
+            <div class="hero-eyebrow" id="hero-eyebrow">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Automated Benchmark Task Factory · Harbor Verified</span>
+            </div>
+            <h1 class="hero-title">Verified, ungameable, measured coding tasks — <span class="hero-accent">proven in Docker.</span></h1>
+            <p class="hero-pitch" id="hero-pitch">
+              TaskMint turns a pinned open-source repository into isolated feature-development benchmarks, hardening every task against adversarial reward hacking, weak test suites, and upstream leakage before shipping.
+            </p>
+          </div>
+          <div class="hero-cta-group">
+            <a href="#verifier-section" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+              <span>Inspect Cheat Defense</span>
+            </a>
+            <button type="button" class="btn btn-secondary" id="hero-open-first-task">
+              <span>Explore Task Dossiers</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="kpi-grid" class="kpi-grid" aria-label="Headline telemetry metrics"></div>
+        <div id="repo-meta" class="meta-bar" aria-label="Run metadata and model inventory"></div>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <!-- 1. CENTREPIECE: VERIFIER VS CHEATERS -->
+      <section id="verifier-section" class="panel panel-centrepiece" aria-labelledby="verifier-heading">
+        <div class="panel-head">
+          <div>
+            <div class="section-eyebrow">01 · Adversarial Security Centrepiece</div>
+            <h2 id="verifier-heading">Verifier vs Cheaters</h2>
+            <p class="panel-desc">Every shipped task is attacked inside Docker by automated exploit suites spanning five cheating classes plus regression sabotage. Every exploit must score exactly <code>0.00</code>.</p>
+          </div>
+          <div id="verifier-verdict" class="verdict-cluster"></div>
+        </div>
+        <div id="verifier-hero-strip" class="verifier-hero-strip"></div>
+        <div id="verifier-controls" class="verifier-controls"></div>
+        <div id="verifier-body" class="verifier-body"></div>
+        <div id="probe-inspector" class="probe-inspector" hidden></div>
+      </section>
+
+      <!-- 2. ANIMATED CLICKABLE PIPELINE VIEW -->
+      <section id="pipeline-section" class="panel" aria-labelledby="pipeline-heading">
+        <div class="panel-head">
+          <div>
+            <div class="section-eyebrow">02 · End-to-End Factory Telemetry</div>
+            <h2 id="pipeline-heading">12-Stage Verification Pipeline</h2>
+            <p class="panel-desc">Click any stage to inspect its exact timings, arbitration logs, mutation results, and verification evidence for the selected task.</p>
+          </div>
+          <div class="pipeline-head-controls">
+            <button type="button" id="pipeline-play-btn" class="btn btn-ghost btn-sm" aria-pressed="false">
+              <span id="pipeline-play-icon" aria-hidden="true">▶</span>
+              <span id="pipeline-play-label">Walk Stages</span>
+            </button>
+          </div>
+        </div>
+        <div id="pipeline-task-bar" class="pipeline-task-bar" role="group" aria-label="Select task for pipeline evidence"></div>
+        <div id="pipeline-flow" class="pipeline-flow" role="tablist" aria-label="Pipeline stages"></div>
+        <div id="pipeline-evidence" class="pipeline-evidence" aria-live="polite"></div>
+      </section>
+
+      <!-- 3. FUNNEL CHART & REJECTIONS -->
+      <section id="funnel-section" class="panel" aria-labelledby="funnel-heading">
+        <div class="panel-head">
+          <div>
+            <div class="section-eyebrow">03 · Candidate Yield &amp; Gate Attrition</div>
+            <h2 id="funnel-heading">Pipeline Selection Funnel</h2>
+            <p class="panel-desc">Progression from ideated feature candidates through static novelty filtering, synthesis, automated gates, and final shipment.</p>
+          </div>
+          <div id="funnel-summary" class="panel-summary"></div>
+        </div>
+        <div id="funnel-body"></div>
+      </section>
+
+      <!-- 4. VALIDATION MATRIX -->
+      <section id="validation-section" class="panel" aria-labelledby="validation-heading">
+        <div class="panel-head">
+          <div>
+            <div class="section-eyebrow">04 · Per-Task Gate Scorecard</div>
+            <h2 id="validation-heading">Validation Matrix</h2>
+            <p class="panel-desc">Docker Harbor baseline/oracle checks, anti-cheat battery results, multi-model independent solves, measured difficulty, and AST mutation score.</p>
+          </div>
+          <div id="validation-summary" class="panel-summary"></div>
+        </div>
+        <div id="validation-body" class="table-wrap"></div>
+      </section>
+
+      <!-- 5. CROSS-TASK ISOLATION & DIVERSITY -->
+      <section id="cross-task-section" class="panel" aria-labelledby="cross-task-heading">
+        <div class="panel-head">
+          <div>
+            <div class="section-eyebrow">05 · Independence &amp; Orthogonality</div>
+            <h2 id="cross-task-heading">Cross-Task Isolation Matrix</h2>
+            <p class="panel-desc">Row reference patch evaluated against column hidden test suite. Diagonal must be <code>1.00</code>; every off-diagonal cell near <code>0.00</code>.</p>
+          </div>
+          <div id="cross-task-summary" class="panel-summary"></div>
+        </div>
+        <div id="cross-task-body" class="matrix-wrap"></div>
+      </section>
+
+      <section id="diversity-section" class="panel" aria-labelledby="diversity-heading">
+        <div class="panel-head">
+          <div>
+            <div class="section-eyebrow">06 · Lexical &amp; Structural Spread</div>
+            <h2 id="diversity-heading">Task Diversity</h2>
+            <p class="panel-desc">Pairwise TF-IDF cosine and Jaccard overlap across shipped tasks. Lower values prove non-redundant coverage of the target codebase.</p>
+          </div>
+          <div class="legend-inline" aria-label="Similarity color scale">
+            <span>0.00 distinct</span>
+            <span class="legend-bar" aria-hidden="true"></span>
+            <span>1.00 identical</span>
+          </div>
+        </div>
+        <div id="diversity-max" class="diversity-max-grid"></div>
+        <div id="diversity-body" class="table-wrap"></div>
+      </section>
+
+      <!-- 6. TASK EXPLORER (INLINE + DEEP LINK TO PER-TASK PAGE) -->
+      <section id="tasks-section" class="panel" aria-labelledby="tasks-heading">
+        <div class="panel-head">
+          <div>
+            <div class="section-eyebrow">07 · Task Dossiers</div>
+            <h2 id="tasks-heading">Task Explorer</h2>
+            <p class="panel-desc">Select a task to preview inline, or open its dedicated full-screen Per-Task Page to inspect markdown spec, syntax-highlighted diff, hidden tests, mutation survivors, and solve telemetry.</p>
+          </div>
+          <div id="tasks-count" class="panel-summary"></div>
+        </div>
+        <div id="task-cards" class="task-card-grid" role="list"></div>
+        <div id="task-detail" class="task-detail" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== DEDICATED PER-TASK PAGE VIEW ==================== -->
+  <div id="task-page-view" class="task-page-view" hidden>
+    <div class="task-page-bar">
+      <div class="container task-page-bar-inner">
+        <button type="button" id="back-to-overview" class="btn btn-ghost btn-sm">
+          <span aria-hidden="true">←</span>
+          <span>Back to Overview</span>
+        </button>
+        <div id="task-page-switcher" class="task-page-switcher" role="navigation" aria-label="Switch shipped task"></div>
+        <div class="task-page-arrows">
+          <button type="button" id="task-prev-btn" class="btn btn-ghost btn-sm" title="Previous task">← Prev</button>
+          <button type="button" id="task-next-btn" class="btn btn-ghost btn-sm" title="Next task">Next →</button>
         </div>
       </div>
-      <div id="funnel-body"></div>
-    </section>
-
-    <section id="validation-section" class="panel" aria-labelledby="validation-heading">
-      <div class="panel-head">
-        <div>
-          <h2 id="validation-heading">Validation Matrix</h2>
-          <p class="panel-desc">Harbor benchmark execution, anti-cheat probes, blind-solve signal, and mutation score per accepted task.</p>
-        </div>
-        <div id="validation-summary" class="panel-summary"></div>
-      </div>
-      <div id="validation-body" class="table-wrap"></div>
-    </section>
-
-    <section id="cross-task-section" class="panel" aria-labelledby="cross-task-heading">
-      <div class="panel-head">
-        <div>
-          <h2 id="cross-task-heading">Cross-Task Isolation Matrix</h2>
-          <p class="panel-desc">Row patch evaluated against column test suite. Diagonal should be <code>1.00</code>; off-diagonal near <code>0.00</code>.</p>
-        </div>
-        <div id="cross-task-summary" class="panel-summary"></div>
-      </div>
-      <div id="cross-task-body" class="matrix-wrap"></div>
-    </section>
-
-    <section id="diversity-section" class="panel" aria-labelledby="diversity-heading">
-      <div class="panel-head">
-        <div>
-          <h2 id="diversity-heading">Task Diversity</h2>
-          <p class="panel-desc">Pairwise lexical and structural similarity across accepted tasks. Lower values indicate distinct tasks.</p>
-        </div>
-        <div class="legend-inline" aria-label="Similarity color scale">
-          <span>0.00 distinct</span>
-          <span class="legend-bar" aria-hidden="true"></span>
-          <span>1.00 identical</span>
-        </div>
-      </div>
-      <div id="diversity-max" class="diversity-max-grid"></div>
-      <div id="diversity-body" class="table-wrap"></div>
-    </section>
-
-    <section id="tasks-section" class="panel" aria-labelledby="tasks-heading">
-      <div class="panel-head">
-        <div>
-          <h2 id="tasks-heading">Task Explorer</h2>
-          <p class="panel-desc">Select a task to inspect its specification, reference patch, hidden test suite, F2P targets, mutation analysis, and run timeline.</p>
-        </div>
-        <div id="tasks-count" class="panel-summary"></div>
-      </div>
-      <div id="task-cards" class="task-card-grid" role="list"></div>
-      <div id="task-detail" class="task-detail" aria-live="polite"></div>
-    </section>
-  </main>
+    </div>
+    <main class="container task-page-main" id="task-page-content" aria-live="polite"></main>
+  </div>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>TaskMint Factory Evidence Report</span>
-      <span id="footer-meta"></span>
+      <div class="footer-left">
+        <span class="footer-brand">TaskMint</span>
+        <span>Automated Harbor Coding Task Factory · Static Zero-Dependency Report</span>
+      </div>
+      <span id="footer-meta" class="mono"></span>
     </div>
   </footer>
 
   <script src="site_data.sample.js"></script>
   <script src="site_data.js" onerror="void 0"></script>
+  <script src="highlighter.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

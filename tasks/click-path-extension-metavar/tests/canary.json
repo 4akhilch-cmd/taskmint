@@ -1,106 +1,91 @@
 {
  "file": "tests/test_feature_path_extension_metavar.py",
- "k": 3,
+ "k": 5,
  "variants": [
   {
    "test": "test_r1_no_extensions_accepts_any_suffix",
    "old": "def test_r1_no_extensions_accepts_any_suffix(runner, tmp_path):\n    cli = make_cli(None)\n    p = tmp_path / 'a.txt'\n    p.write_text('')\n    result = runner.invoke(cli, ['--cfg', str(p)])\n    assert result.exit_code == 0\n    assert result.output.strip() == str(p)",
-   "new": "def test_r1_no_extensions_accepts_any_suffix(runner, tmp_path):\n    cli = make_cli(None)\n    p = tmp_path / 'a.txt'\n    p.write_text('')\n    result = runner.invoke(cli, ['--cfg', str(p)])\n    assert result.exit_code == 1\n    assert result.output.strip() == str(p)"
+   "new": "def test_r1_no_extensions_accepts_any_suffix(runner, tmp_path):\n    cli = make_cli(None)\n    p = tmp_path / 'a.txt'\n    p.write_text('')\n    result = runner.invoke(cli, ['--cfg', str(p)])\n    assert result.exit_code == 2\n    assert result.output.strip() == str(p)"
   },
   {
    "test": "test_r1_no_extensions_accepts_no_suffix",
    "old": "def test_r1_no_extensions_accepts_no_suffix(runner, tmp_path):\n    cli = make_cli(None)\n    p = tmp_path / 'a'\n    p.write_text('')\n    result = runner.invoke(cli, ['--cfg', str(p)])\n    assert result.exit_code == 0\n    assert result.output.strip() == str(p)",
-   "new": "def test_r1_no_extensions_accepts_no_suffix(runner, tmp_path):\n    cli = make_cli(None)\n    p = tmp_path / 'a'\n    p.write_text('')\n    result = runner.invoke(cli, ['--cfg', str(p)])\n    assert result.exit_code == 1\n    assert result.output.strip() == str(p)"
+   "new": "def test_r1_no_extensions_accepts_no_suffix(runner, tmp_path):\n    cli = make_cli(None)\n    p = tmp_path / 'a'\n    p.write_text('')\n    result = runner.invoke(cli, ['--cfg', str(p)])\n    assert result.exit_code == 2\n    assert result.output.strip() == str(p)"
   },
   {
    "test": "test_r1_no_extensions_help_metavar_unchanged",
    "old": "def test_r1_no_extensions_help_metavar_unchanged(runner):\n    cli = make_cli(None)\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE' in result.output\n    assert 'FILE[' not in result.output",
-   "new": "def test_r1_no_extensions_help_metavar_unchanged(runner):\n    cli = make_cli(None)\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 1\n    assert '--cfg FILE' in result.output\n    assert 'FILE[' not in result.output"
-  },
-  {
-   "test": "test_r1_no_extensions_help_metavar_unchanged",
-   "old": "def test_r1_no_extensions_help_metavar_unchanged(runner):\n    cli = make_cli(None)\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE' in result.output\n    assert 'FILE[' not in result.output",
-   "new": "def test_r1_no_extensions_help_metavar_unchanged(runner):\n    cli = make_cli(None)\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.yaml|.json]' in result.output\n    assert 'FILE[' not in result.output"
-  },
-  {
-   "test": "test_r1_no_extensions_help_metavar_unchanged",
-   "old": "def test_r1_no_extensions_help_metavar_unchanged(runner):\n    cli = make_cli(None)\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE' in result.output\n    assert 'FILE[' not in result.output",
-   "new": "def test_r1_no_extensions_help_metavar_unchanged(runner):\n    cli = make_cli(None)\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILF' in result.output\n    assert 'FILE[' not in result.output"
+   "new": "def test_r1_no_extensions_help_metavar_unchanged(runner):\n    cli = make_cli(None)\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE' in result.output\n    assert 'FILE[' in result.output"
   },
   {
    "test": "test_r2_allowed_suffixes_accepted",
    "old": "def test_r2_allowed_suffixes_accepted(runner, tmp_path):\n    cli = make_cli(['.json', '.yaml'])\n    for name in ('a.json', 'a.yaml'):\n        p = tmp_path / name\n        p.write_text('')\n        result = runner.invoke(cli, ['--cfg', str(p)])\n        assert result.exit_code == 0, result.output\n        assert result.output.strip() == str(p)",
-   "new": "def test_r2_allowed_suffixes_accepted(runner, tmp_path):\n    cli = make_cli(['.json', '.yaml'])\n    for name in ('a.json', 'a.yaml'):\n        p = tmp_path / name\n        p.write_text('')\n        result = runner.invoke(cli, ['--cfg', str(p)])\n        assert result.exit_code == 1, result.output\n        assert result.output.strip() == str(p)"
+   "new": "def test_r2_allowed_suffixes_accepted(runner, tmp_path):\n    cli = make_cli(['.json', '.yaml'])\n    for name in ('a.json', 'a.yaml'):\n        p = tmp_path / name\n        p.write_text('')\n        result = runner.invoke(cli, ['--cfg', str(p)])\n        assert result.exit_code == 2, result.output\n        assert result.output.strip() == str(p)"
   },
   {
    "test": "test_r2_allowed_suffixes_case_insensitive",
    "old": "def test_r2_allowed_suffixes_case_insensitive(runner, tmp_path):\n    cli = make_cli(['.json', '.yaml'])\n    for name in ('a.JSON', 'a.YAML', 'a.Json', 'a.Yaml'):\n        p = tmp_path / name\n        p.write_text('')\n        result = runner.invoke(cli, ['--cfg', str(p)])\n        assert result.exit_code == 0, result.output\n        assert result.output.strip() == str(p)",
-   "new": "def test_r2_allowed_suffixes_case_insensitive(runner, tmp_path):\n    cli = make_cli(['.json', '.yaml'])\n    for name in ('a.JSON', 'a.YAML', 'a.Json', 'a.Yaml'):\n        p = tmp_path / name\n        p.write_text('')\n        result = runner.invoke(cli, ['--cfg', str(p)])\n        assert result.exit_code == 1, result.output\n        assert result.output.strip() == str(p)"
+   "new": "def test_r2_allowed_suffixes_case_insensitive(runner, tmp_path):\n    cli = make_cli(['.json', '.yaml'])\n    for name in ('a.JSON', 'a.YAML', 'a.Json', 'a.Yaml'):\n        p = tmp_path / name\n        p.write_text('')\n        result = runner.invoke(cli, ['--cfg', str(p)])\n        assert result.exit_code == 2, result.output\n        assert result.output.strip() == str(p)"
   },
   {
    "test": "test_r2_extension_constraint_without_exists_accepts",
    "old": "def test_r2_extension_constraint_without_exists_accepts(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.json').write_text('')\n    cli = make_cli(['.json', '.yaml'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'a.json'])\n    assert result.exit_code == 0\n    assert result.output.strip() == 'a.json'",
-   "new": "def test_r2_extension_constraint_without_exists_accepts(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.json').write_text('')\n    cli = make_cli(['.json', '.yaml'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'a.json'])\n    assert result.exit_code == 1\n    assert result.output.strip() == 'a.json'"
+   "new": "def test_r2_extension_constraint_without_exists_accepts(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.json').write_text('')\n    cli = make_cli(['.json', '.yaml'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'a.json'])\n    assert result.exit_code == 0\n    assert result.output.strip() == 'a.yaml'"
   },
   {
    "test": "test_r2_extension_constraint_without_exists_accepts",
    "old": "def test_r2_extension_constraint_without_exists_accepts(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.json').write_text('')\n    cli = make_cli(['.json', '.yaml'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'a.json'])\n    assert result.exit_code == 0\n    assert result.output.strip() == 'a.json'",
-   "new": "def test_r2_extension_constraint_without_exists_accepts(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.json').write_text('')\n    cli = make_cli(['.json', '.yaml'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'a.json'])\n    assert result.exit_code == 0\n    assert result.output.strip() == '''Invalid value for '--cfg': File 'a' does not have an allowed extension (.json).'''"
+   "new": "def test_r2_extension_constraint_without_exists_accepts(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.json').write_text('')\n    cli = make_cli(['.json', '.yaml'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'a.json'])\n    assert result.exit_code == 2\n    assert result.output.strip() == 'a.json'"
   },
   {
    "test": "test_r2_extension_constraint_without_exists_accepts",
    "old": "def test_r2_extension_constraint_without_exists_accepts(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.json').write_text('')\n    cli = make_cli(['.json', '.yaml'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'a.json'])\n    assert result.exit_code == 0\n    assert result.output.strip() == 'a.json'",
-   "new": "def test_r2_extension_constraint_without_exists_accepts(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.json').write_text('')\n    cli = make_cli(['.json', '.yaml'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'a.json'])\n    assert result.exit_code == 0\n    assert result.output.strip() == '--cfg FILE[.json|.yaml]'"
+   "new": "def test_r2_extension_constraint_without_exists_accepts(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.json').write_text('')\n    cli = make_cli(['.json', '.yaml'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'a.json'])\n    assert result.exit_code == 0\n    assert result.output.strip() == 'a.JSON'"
   },
   {
    "test": "test_r2_single_extension_metavar",
    "old": "def test_r2_single_extension_metavar(runner):\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.json]' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output",
-   "new": "def test_r2_single_extension_metavar(runner):\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 1\n    assert '--cfg FILE[.json]' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output"
+   "new": "def test_r2_single_extension_metavar(runner):\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.json]' not in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output"
   },
   {
    "test": "test_r2_single_extension_metavar",
    "old": "def test_r2_single_extension_metavar(runner):\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.json]' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output",
-   "new": "def test_r2_single_extension_metavar(runner):\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '''Invalid value for '--cfg': File 'data' does not have an allowed extension (.yaml).''' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output"
+   "new": "def test_r2_single_extension_metavar(runner):\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.json]' in result.output\n    assert 'Usage: cli [OPTIONS]' not in result.output"
   },
   {
    "test": "test_r2_single_extension_metavar",
    "old": "def test_r2_single_extension_metavar(runner):\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.json]' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output",
-   "new": "def test_r2_single_extension_metavar(runner):\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.jsoo]' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output"
+   "new": "def test_r2_single_extension_metavar(runner):\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.yaml|.json]' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output"
   },
   {
    "test": "test_r3_disallowed_suffix_exact_message",
    "old": "def test_r3_disallowed_suffix_exact_message(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).'''\n    ) in result.output",
-   "new": "def test_r3_disallowed_suffix_exact_message(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 3\n    assert (\n        '''Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).'''\n    ) in result.output"
+   "new": "def test_r3_disallowed_suffix_exact_message(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a' does not have an allowed extension (.json).'''\n    ) in result.output"
   },
   {
    "test": "test_r3_disallowed_suffix_exact_message",
    "old": "def test_r3_disallowed_suffix_exact_message(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).'''\n    ) in result.output",
-   "new": "def test_r3_disallowed_suffix_exact_message(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        'FILE['\n    ) in result.output"
+   "new": "def test_r3_disallowed_suffix_exact_message(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .json).'''\n    ) in result.output"
   },
   {
    "test": "test_r3_disallowed_suffix_exact_message",
    "old": "def test_r3_disallowed_suffix_exact_message(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).'''\n    ) in result.output",
-   "new": "def test_r3_disallowed_suffix_exact_message(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        'out.json'\n    ) in result.output"
+   "new": "def test_r3_disallowed_suffix_exact_message(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.yaml, .yaml).'''\n    ) in result.output"
   },
   {
    "test": "test_r3_disallowed_suffix_other_extension",
    "old": "def test_r3_disallowed_suffix_other_extension(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.md').write_text('')\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.md'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a.md' does not have an allowed extension (.json, .yaml).'''\n    ) in result.output",
-   "new": "def test_r3_disallowed_suffix_other_extension(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.md').write_text('')\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.md'])\n    assert result.exit_code == 3\n    assert (\n        '''Invalid value for '--cfg': File 'a.md' does not have an allowed extension (.json, .yaml).'''\n    ) in result.output"
+   "new": "def test_r3_disallowed_suffix_other_extension(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.md').write_text('')\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.md'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a' does not have an allowed extension (.json).'''\n    ) in result.output"
   },
   {
    "test": "test_r3_disallowed_suffix_other_extension",
    "old": "def test_r3_disallowed_suffix_other_extension(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.md').write_text('')\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.md'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a.md' does not have an allowed extension (.json, .yaml).'''\n    ) in result.output",
-   "new": "def test_r3_disallowed_suffix_other_extension(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.md').write_text('')\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.md'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'data' does not have an allowed extension (.yaml).'''\n    ) in result.output"
+   "new": "def test_r3_disallowed_suffix_other_extension(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.md').write_text('')\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.md'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a.md' does not have an allowed extension (.json, .json).'''\n    ) in result.output"
   },
   {
    "test": "test_r3_disallowed_suffix_other_extension",
    "old": "def test_r3_disallowed_suffix_other_extension(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.md').write_text('')\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.md'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a.md' does not have an allowed extension (.json, .yaml).'''\n    ) in result.output",
-   "new": "def test_r3_disallowed_suffix_other_extension(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.md').write_text('')\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.md'])\n    assert result.exit_code == 2\n    assert (\n        '--cfg FILE[.yaml|.json]'\n    ) in result.output"
-  },
-  {
-   "test": "test_r3_extension_constraint_without_exists",
-   "old": "def test_r3_extension_constraint_without_exists(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['.json', '.yaml'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).'''\n    ) in result.output",
-   "new": "def test_r3_extension_constraint_without_exists(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['.json', '.yaml'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 3\n    assert (\n        '''Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).'''\n    ) in result.output"
+   "new": "def test_r3_disallowed_suffix_other_extension(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.md').write_text('')\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.md'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a.md' does not have an allowed extension (.yaml, .yaml).'''\n    ) in result.output"
   },
   {
    "test": "test_r3_extension_constraint_without_exists",
@@ -110,197 +95,147 @@
   {
    "test": "test_r3_extension_constraint_without_exists",
    "old": "def test_r3_extension_constraint_without_exists(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['.json', '.yaml'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).'''\n    ) in result.output",
-   "new": "def test_r3_extension_constraint_without_exists(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['.json', '.yaml'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'data' does not have an allowed extension (.yaml).'''\n    ) in result.output"
+   "new": "def test_r3_extension_constraint_without_exists(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['.json', '.yaml'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.yaml, .json).'''\n    ) in result.output"
+  },
+  {
+   "test": "test_r3_extension_constraint_without_exists",
+   "old": "def test_r3_extension_constraint_without_exists(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['.json', '.yaml'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).'''\n    ) in result.output",
+   "new": "def test_r3_extension_constraint_without_exists(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['.json', '.yaml'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .json).'''\n    ) in result.output"
   },
   {
    "test": "test_r4_extension_order_preserved",
    "old": "def test_r4_extension_order_preserved(runner):\n    cli = make_cli(['.yaml', '.json'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.yaml|.json]' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output",
-   "new": "def test_r4_extension_order_preserved(runner):\n    cli = make_cli(['.yaml', '.json'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 1\n    assert '--cfg FILE[.yaml|.json]' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output"
+   "new": "def test_r4_extension_order_preserved(runner):\n    cli = make_cli(['.yaml', '.json'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.json|.yaml]' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output"
   },
   {
    "test": "test_r4_extension_order_preserved",
    "old": "def test_r4_extension_order_preserved(runner):\n    cli = make_cli(['.yaml', '.json'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.yaml|.json]' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output",
-   "new": "def test_r4_extension_order_preserved(runner):\n    cli = make_cli(['.yaml', '.json'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '''Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).''' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output"
-  },
-  {
-   "test": "test_r4_extension_order_preserved",
-   "old": "def test_r4_extension_order_preserved(runner):\n    cli = make_cli(['.yaml', '.json'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.yaml|.json]' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output",
-   "new": "def test_r4_extension_order_preserved(runner):\n    cli = make_cli(['.yaml', '.json'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.yaml|.jsoo]' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output"
+   "new": "def test_r4_extension_order_preserved(runner):\n    cli = make_cli(['.yaml', '.json'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.json]' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output"
   },
   {
    "test": "test_r4_help_metavar_shows_extensions",
    "old": "def test_r4_help_metavar_shows_extensions(runner):\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.json|.yaml]' in result.output",
-   "new": "def test_r4_help_metavar_shows_extensions(runner):\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 1\n    assert '--cfg FILE[.json|.yaml]' in result.output"
+   "new": "def test_r4_help_metavar_shows_extensions(runner):\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.yaml|.json]' in result.output"
   },
   {
    "test": "test_r4_help_metavar_shows_extensions",
    "old": "def test_r4_help_metavar_shows_extensions(runner):\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.json|.yaml]' in result.output",
-   "new": "def test_r4_help_metavar_shows_extensions(runner):\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '''Invalid value for '--cfg': File 'missing.json' does not exist.''' in result.output"
-  },
-  {
-   "test": "test_r4_help_metavar_shows_extensions",
-   "old": "def test_r4_help_metavar_shows_extensions(runner):\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.json|.yaml]' in result.output",
-   "new": "def test_r4_help_metavar_shows_extensions(runner):\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.json|.yamm]' in result.output"
+   "new": "def test_r4_help_metavar_shows_extensions(runner):\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.json]' in result.output"
   },
   {
    "test": "test_r4_usage_line_unchanged_option_line_shows_extensions",
    "old": "def test_r4_usage_line_unchanged_option_line_shows_extensions(runner):\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert 'Usage: cli [OPTIONS]' in result.output\n    assert '--cfg FILE[.json|.yaml]' in result.output",
-   "new": "def test_r4_usage_line_unchanged_option_line_shows_extensions(runner):\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 1\n    assert 'Usage: cli [OPTIONS]' in result.output\n    assert '--cfg FILE[.json|.yaml]' in result.output"
+   "new": "def test_r4_usage_line_unchanged_option_line_shows_extensions(runner):\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert 'Usage: cli [OPTIONS]' in result.output\n    assert '--cfg FILE[.yaml|.json]' in result.output"
   },
   {
    "test": "test_r4_usage_line_unchanged_option_line_shows_extensions",
    "old": "def test_r4_usage_line_unchanged_option_line_shows_extensions(runner):\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert 'Usage: cli [OPTIONS]' in result.output\n    assert '--cfg FILE[.json|.yaml]' in result.output",
-   "new": "def test_r4_usage_line_unchanged_option_line_shows_extensions(runner):\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '''Invalid value for '--cfg': File 'a.md' does not have an allowed extension (.json, .yaml).''' in result.output\n    assert '--cfg FILE[.json|.yaml]' in result.output"
-  },
-  {
-   "test": "test_r4_usage_line_unchanged_option_line_shows_extensions",
-   "old": "def test_r4_usage_line_unchanged_option_line_shows_extensions(runner):\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert 'Usage: cli [OPTIONS]' in result.output\n    assert '--cfg FILE[.json|.yaml]' in result.output",
-   "new": "def test_r4_usage_line_unchanged_option_line_shows_extensions(runner):\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert 'Usage: cli [OPTIONT]' in result.output\n    assert '--cfg FILE[.json|.yaml]' in result.output"
+   "new": "def test_r4_usage_line_unchanged_option_line_shows_extensions(runner):\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert 'Usage: cli [OPTIONS]' in result.output\n    assert '--cfg FILE[.json]' in result.output"
   },
   {
    "test": "test_r5_dotless_extensions_metavar",
    "old": "def test_r5_dotless_extensions_metavar(runner):\n    cli = make_cli(['json', 'yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.json|.yaml]' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output",
-   "new": "def test_r5_dotless_extensions_metavar(runner):\n    cli = make_cli(['json', 'yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 1\n    assert '--cfg FILE[.json|.yaml]' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output"
+   "new": "def test_r5_dotless_extensions_metavar(runner):\n    cli = make_cli(['json', 'yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.yaml|.json]' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output"
   },
   {
    "test": "test_r5_dotless_extensions_metavar",
    "old": "def test_r5_dotless_extensions_metavar(runner):\n    cli = make_cli(['json', 'yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.json|.yaml]' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output",
-   "new": "def test_r5_dotless_extensions_metavar(runner):\n    cli = make_cli(['json', 'yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert 'a.json' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output"
-  },
-  {
-   "test": "test_r5_dotless_extensions_metavar",
-   "old": "def test_r5_dotless_extensions_metavar(runner):\n    cli = make_cli(['json', 'yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.json|.yaml]' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output",
-   "new": "def test_r5_dotless_extensions_metavar(runner):\n    cli = make_cli(['json', 'yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '''Invalid value for '--cfg': File 'a' does not have an allowed extension (.json).''' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output"
+   "new": "def test_r5_dotless_extensions_metavar(runner):\n    cli = make_cli(['json', 'yaml'])\n    result = runner.invoke(cli, ['--help'])\n    assert result.exit_code == 0\n    assert '--cfg FILE[.json]' in result.output\n    assert 'Usage: cli [OPTIONS]' in result.output"
   },
   {
    "test": "test_r5_dotless_extensions_reject_disallowed",
    "old": "def test_r5_dotless_extensions_reject_disallowed(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['json', 'yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).'''\n    ) in result.output",
-   "new": "def test_r5_dotless_extensions_reject_disallowed(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['json', 'yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 3\n    assert (\n        '''Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).'''\n    ) in result.output"
+   "new": "def test_r5_dotless_extensions_reject_disallowed(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['json', 'yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a' does not have an allowed extension (.json).'''\n    ) in result.output"
   },
   {
    "test": "test_r5_dotless_extensions_reject_disallowed",
    "old": "def test_r5_dotless_extensions_reject_disallowed(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['json', 'yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).'''\n    ) in result.output",
-   "new": "def test_r5_dotless_extensions_reject_disallowed(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['json', 'yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a.md' does not have an allowed extension (.json, .yaml).'''\n    ) in result.output"
+   "new": "def test_r5_dotless_extensions_reject_disallowed(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['json', 'yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .json).'''\n    ) in result.output"
   },
   {
    "test": "test_r5_dotless_extensions_reject_disallowed",
    "old": "def test_r5_dotless_extensions_reject_disallowed(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['json', 'yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).'''\n    ) in result.output",
-   "new": "def test_r5_dotless_extensions_reject_disallowed(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['json', 'yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'missing.txt' does not exist.'''\n    ) in result.output"
+   "new": "def test_r5_dotless_extensions_reject_disallowed(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.txt').write_text('')\n    cli = make_cli(['json', 'yaml'])\n    result = runner.invoke(cli, ['--cfg', 'a.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.yaml, .json).'''\n    ) in result.output"
   },
   {
    "test": "test_r5_dotless_extensions_validate",
    "old": "def test_r5_dotless_extensions_validate(runner, tmp_path):\n    cli = make_cli(['json', 'yaml'])\n    for name in ('a.json', 'a.yaml', 'a.JSON'):\n        p = tmp_path / name\n        p.write_text('')\n        result = runner.invoke(cli, ['--cfg', str(p)])\n        assert result.exit_code == 0, result.output",
-   "new": "def test_r5_dotless_extensions_validate(runner, tmp_path):\n    cli = make_cli(['json', 'yaml'])\n    for name in ('a.json', 'a.yaml', 'a.JSON'):\n        p = tmp_path / name\n        p.write_text('')\n        result = runner.invoke(cli, ['--cfg', str(p)])\n        assert result.exit_code == 1, result.output"
+   "new": "def test_r5_dotless_extensions_validate(runner, tmp_path):\n    cli = make_cli(['json', 'yaml'])\n    for name in ('a.json', 'a.yaml', 'a.JSON'):\n        p = tmp_path / name\n        p.write_text('')\n        result = runner.invoke(cli, ['--cfg', str(p)])\n        assert result.exit_code == 2, result.output"
   },
   {
    "test": "test_r6_missing_path_priority",
    "old": "def test_r6_missing_path_priority(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'missing.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'missing.txt' does not exist.'''\n    ) in result.output",
-   "new": "def test_r6_missing_path_priority(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'missing.txt'])\n    assert result.exit_code == 3\n    assert (\n        '''Invalid value for '--cfg': File 'missing.txt' does not exist.'''\n    ) in result.output"
+   "new": "def test_r6_missing_path_priority(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'missing.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'missing.json' does not exist.'''\n    ) in result.output"
   },
   {
    "test": "test_r6_missing_path_priority",
    "old": "def test_r6_missing_path_priority(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'missing.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'missing.txt' does not exist.'''\n    ) in result.output",
-   "new": "def test_r6_missing_path_priority(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'missing.txt'])\n    assert result.exit_code == 2\n    assert (\n        'a.json'\n    ) in result.output"
-  },
-  {
-   "test": "test_r6_missing_path_priority",
-   "old": "def test_r6_missing_path_priority(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'missing.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'missing.txt' does not exist.'''\n    ) in result.output",
-   "new": "def test_r6_missing_path_priority(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'missing.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'missing.txt' does not exisu.'''\n    ) in result.output"
+   "new": "def test_r6_missing_path_priority(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'missing.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a' does not have an allowed extension (.json).'''\n    ) in result.output"
   },
   {
    "test": "test_r6_missing_path_priority_with_allowed_suffix",
    "old": "def test_r6_missing_path_priority_with_allowed_suffix(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'missing.json'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'missing.json' does not exist.'''\n    ) in result.output",
-   "new": "def test_r6_missing_path_priority_with_allowed_suffix(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'missing.json'])\n    assert result.exit_code == 3\n    assert (\n        '''Invalid value for '--cfg': File 'missing.json' does not exist.'''\n    ) in result.output"
+   "new": "def test_r6_missing_path_priority_with_allowed_suffix(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'missing.json'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'missing.yaml' does not exist.'''\n    ) in result.output"
   },
   {
    "test": "test_r6_missing_path_priority_with_allowed_suffix",
    "old": "def test_r6_missing_path_priority_with_allowed_suffix(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'missing.json'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'missing.json' does not exist.'''\n    ) in result.output",
-   "new": "def test_r6_missing_path_priority_with_allowed_suffix(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'missing.json'])\n    assert result.exit_code == 2\n    assert (\n        '--cfg FILE[.json|.yaml]'\n    ) in result.output"
-  },
-  {
-   "test": "test_r6_missing_path_priority_with_allowed_suffix",
-   "old": "def test_r6_missing_path_priority_with_allowed_suffix(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'missing.json'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'missing.json' does not exist.'''\n    ) in result.output",
-   "new": "def test_r6_missing_path_priority_with_allowed_suffix(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'missing.json'])\n    assert result.exit_code == 2\n    assert (\n        '--cfg FILE'\n    ) in result.output"
+   "new": "def test_r6_missing_path_priority_with_allowed_suffix(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json', '.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'missing.json'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a' does not have an allowed extension (.json).'''\n    ) in result.output"
   },
   {
    "test": "test_r7_no_suffix_accepted_when_no_constraint",
    "old": "def test_r7_no_suffix_accepted_when_no_constraint(runner, tmp_path):\n    cli = make_cli(None)\n    p = tmp_path / 'a'\n    p.write_text('')\n    result = runner.invoke(cli, ['--cfg', str(p)])\n    assert result.exit_code == 0",
-   "new": "def test_r7_no_suffix_accepted_when_no_constraint(runner, tmp_path):\n    cli = make_cli(None)\n    p = tmp_path / 'a'\n    p.write_text('')\n    result = runner.invoke(cli, ['--cfg', str(p)])\n    assert result.exit_code == 1"
+   "new": "def test_r7_no_suffix_accepted_when_no_constraint(runner, tmp_path):\n    cli = make_cli(None)\n    p = tmp_path / 'a'\n    p.write_text('')\n    result = runner.invoke(cli, ['--cfg', str(p)])\n    assert result.exit_code == 2"
   },
   {
    "test": "test_r7_no_suffix_rejected",
    "old": "def test_r7_no_suffix_rejected(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a').write_text('')\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--cfg', 'a'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a' does not have an allowed extension (.json).'''\n    ) in result.output",
-   "new": "def test_r7_no_suffix_rejected(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a').write_text('')\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--cfg', 'a'])\n    assert result.exit_code == 3\n    assert (\n        '''Invalid value for '--cfg': File 'a' does not have an allowed extension (.json).'''\n    ) in result.output"
-  },
-  {
-   "test": "test_r7_no_suffix_rejected",
-   "old": "def test_r7_no_suffix_rejected(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a').write_text('')\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--cfg', 'a'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a' does not have an allowed extension (.json).'''\n    ) in result.output",
-   "new": "def test_r7_no_suffix_rejected(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a').write_text('')\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--cfg', 'a'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'missing.json' does not exist.'''\n    ) in result.output"
-  },
-  {
-   "test": "test_r7_no_suffix_rejected",
-   "old": "def test_r7_no_suffix_rejected(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a').write_text('')\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--cfg', 'a'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a' does not have an allowed extension (.json).'''\n    ) in result.output",
-   "new": "def test_r7_no_suffix_rejected(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a').write_text('')\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--cfg', 'a'])\n    assert result.exit_code == 2\n    assert (\n        '--cfg FILE[.yaml|.json]'\n    ) in result.output"
+   "new": "def test_r7_no_suffix_rejected(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a').write_text('')\n    cli = make_cli(['.json'])\n    result = runner.invoke(cli, ['--cfg', 'a'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a' does not have an allowed extension (.json).'''\n    ) not in result.output"
   },
   {
    "test": "test_r7_no_suffix_rejected_single_extension_message",
    "old": "def test_r7_no_suffix_rejected_single_extension_message(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'data').write_text('')\n    cli = make_cli(['.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'data'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'data' does not have an allowed extension (.yaml).'''\n    ) in result.output",
-   "new": "def test_r7_no_suffix_rejected_single_extension_message(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'data').write_text('')\n    cli = make_cli(['.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'data'])\n    assert result.exit_code == 3\n    assert (\n        '''Invalid value for '--cfg': File 'data' does not have an allowed extension (.yaml).'''\n    ) in result.output"
-  },
-  {
-   "test": "test_r7_no_suffix_rejected_single_extension_message",
-   "old": "def test_r7_no_suffix_rejected_single_extension_message(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'data').write_text('')\n    cli = make_cli(['.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'data'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'data' does not have an allowed extension (.yaml).'''\n    ) in result.output",
-   "new": "def test_r7_no_suffix_rejected_single_extension_message(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'data').write_text('')\n    cli = make_cli(['.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'data'])\n    assert result.exit_code == 2\n    assert (\n        'FILE['\n    ) in result.output"
-  },
-  {
-   "test": "test_r7_no_suffix_rejected_single_extension_message",
-   "old": "def test_r7_no_suffix_rejected_single_extension_message(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'data').write_text('')\n    cli = make_cli(['.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'data'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'data' does not have an allowed extension (.yaml).'''\n    ) in result.output",
-   "new": "def test_r7_no_suffix_rejected_single_extension_message(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'data').write_text('')\n    cli = make_cli(['.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'data'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'data' does not have an allowed extension (.yamm).'''\n    ) in result.output"
+   "new": "def test_r7_no_suffix_rejected_single_extension_message(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'data').write_text('')\n    cli = make_cli(['.yaml'])\n    result = runner.invoke(cli, ['--cfg', 'data'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'data' does not have an allowed extension (.yaml).'''\n    ) not in result.output"
   },
   {
    "test": "test_r8_dash_exempt_with_allow_dash",
    "old": "def test_r8_dash_exempt_with_allow_dash(runner):\n    cli = make_cli(['.json'], exists=False, allow_dash=True)\n    result = runner.invoke(cli, ['--cfg', '-'])\n    assert result.exit_code == 0, result.output\n    assert result.output.strip() == '-'",
-   "new": "def test_r8_dash_exempt_with_allow_dash(runner):\n    cli = make_cli(['.json'], exists=False, allow_dash=True)\n    result = runner.invoke(cli, ['--cfg', '-'])\n    assert result.exit_code == 1, result.output\n    assert result.output.strip() == '-'"
+   "new": "def test_r8_dash_exempt_with_allow_dash(runner):\n    cli = make_cli(['.json'], exists=False, allow_dash=True)\n    result = runner.invoke(cli, ['--cfg', '-'])\n    assert result.exit_code == 2, result.output\n    assert result.output.strip() == '-'"
   },
   {
    "test": "test_r8_dash_exempt_with_allow_dash",
    "old": "def test_r8_dash_exempt_with_allow_dash(runner):\n    cli = make_cli(['.json'], exists=False, allow_dash=True)\n    result = runner.invoke(cli, ['--cfg', '-'])\n    assert result.exit_code == 0, result.output\n    assert result.output.strip() == '-'",
-   "new": "def test_r8_dash_exempt_with_allow_dash(runner):\n    cli = make_cli(['.json'], exists=False, allow_dash=True)\n    result = runner.invoke(cli, ['--cfg', '-'])\n    assert result.exit_code == 0, result.output\n    assert result.output.strip() == 'FILE['"
+   "new": "def test_r8_dash_exempt_with_allow_dash(runner):\n    cli = make_cli(['.json'], exists=False, allow_dash=True)\n    result = runner.invoke(cli, ['--cfg', '-'])\n    assert result.exit_code == 0, result.output\n    assert result.output.strip() == 'a'"
   },
   {
    "test": "test_r8_dash_exempt_with_allow_dash",
    "old": "def test_r8_dash_exempt_with_allow_dash(runner):\n    cli = make_cli(['.json'], exists=False, allow_dash=True)\n    result = runner.invoke(cli, ['--cfg', '-'])\n    assert result.exit_code == 0, result.output\n    assert result.output.strip() == '-'",
-   "new": "def test_r8_dash_exempt_with_allow_dash(runner):\n    cli = make_cli(['.json'], exists=False, allow_dash=True)\n    result = runner.invoke(cli, ['--cfg', '-'])\n    assert result.exit_code == 0, result.output\n    assert result.output.strip() == '''Invalid value for '--cfg': File 'missing.txt' does not exist.'''"
+   "new": "def test_r8_dash_exempt_with_allow_dash(runner):\n    cli = make_cli(['.json'], exists=False, allow_dash=True)\n    result = runner.invoke(cli, ['--cfg', '-'])\n    assert result.exit_code == 0, result.output\n    assert result.output.strip() == 'a.json'"
   },
   {
    "test": "test_r8_multi_dot_uses_last_suffix",
    "old": "def test_r8_multi_dot_uses_last_suffix(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.tar.gz').write_text('')\n    result = runner.invoke(make_cli(['.gz']), ['--cfg', 'a.tar.gz'])\n    assert result.exit_code == 0, result.output\n    result = runner.invoke(make_cli(['.tar']), ['--cfg', 'a.tar.gz'])\n    assert result.exit_code == 2\n    assert \"File 'a.tar.gz' does not have an allowed extension (.tar).\" in result.output",
-   "new": "def test_r8_multi_dot_uses_last_suffix(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.tar.gz').write_text('')\n    result = runner.invoke(make_cli(['.gz']), ['--cfg', 'a.tar.gz'])\n    assert result.exit_code == 1, result.output\n    result = runner.invoke(make_cli(['.tar']), ['--cfg', 'a.tar.gz'])\n    assert result.exit_code == 2\n    assert \"File 'a.tar.gz' does not have an allowed extension (.tar).\" in result.output"
+   "new": "def test_r8_multi_dot_uses_last_suffix(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.tar.gz').write_text('')\n    result = runner.invoke(make_cli(['.gz']), ['--cfg', 'a.tar.gz'])\n    assert result.exit_code == 0, result.output\n    result = runner.invoke(make_cli(['.tar']), ['--cfg', 'a.tar.gz'])\n    assert result.exit_code == 2\n    assert \"File 'a.tar.tar' does not have an allowed extension (.tar).\" in result.output"
   },
   {
    "test": "test_r8_multi_dot_uses_last_suffix",
    "old": "def test_r8_multi_dot_uses_last_suffix(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.tar.gz').write_text('')\n    result = runner.invoke(make_cli(['.gz']), ['--cfg', 'a.tar.gz'])\n    assert result.exit_code == 0, result.output\n    result = runner.invoke(make_cli(['.tar']), ['--cfg', 'a.tar.gz'])\n    assert result.exit_code == 2\n    assert \"File 'a.tar.gz' does not have an allowed extension (.tar).\" in result.output",
-   "new": "def test_r8_multi_dot_uses_last_suffix(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.tar.gz').write_text('')\n    result = runner.invoke(make_cli(['.gz']), ['--cfg', 'a.tar.gz'])\n    assert result.exit_code == 0, result.output\n    result = runner.invoke(make_cli(['.tar']), ['--cfg', 'a.tar.gz'])\n    assert result.exit_code == 3\n    assert \"File 'a.tar.gz' does not have an allowed extension (.tar).\" in result.output"
+   "new": "def test_r8_multi_dot_uses_last_suffix(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.tar.gz').write_text('')\n    result = runner.invoke(make_cli(['.gz']), ['--cfg', 'a.tar.gz'])\n    assert result.exit_code == 0, result.output\n    result = runner.invoke(make_cli(['.tar']), ['--cfg', 'a.tar.gz'])\n    assert result.exit_code == 2\n    assert \"File 'a.gz.tar' does not have an allowed extension (.gz).\" in result.output"
   },
   {
    "test": "test_r8_multi_dot_uses_last_suffix",
    "old": "def test_r8_multi_dot_uses_last_suffix(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.tar.gz').write_text('')\n    result = runner.invoke(make_cli(['.gz']), ['--cfg', 'a.tar.gz'])\n    assert result.exit_code == 0, result.output\n    result = runner.invoke(make_cli(['.tar']), ['--cfg', 'a.tar.gz'])\n    assert result.exit_code == 2\n    assert \"File 'a.tar.gz' does not have an allowed extension (.tar).\" in result.output",
-   "new": "def test_r8_multi_dot_uses_last_suffix(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.tar.gz').write_text('')\n    result = runner.invoke(make_cli(['.gz']), ['--cfg', 'a.tar.gz'])\n    assert result.exit_code == 0, result.output\n    result = runner.invoke(make_cli(['.tar']), ['--cfg', 'a.tar.gz'])\n    assert result.exit_code == 2\n    assert \"Invalid value for '--cfg': File 'out.txt' does not have an allowed extension (.json).\" in result.output"
+   "new": "def test_r8_multi_dot_uses_last_suffix(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    (tmp_path / 'a.tar.gz').write_text('')\n    result = runner.invoke(make_cli(['.gz']), ['--cfg', 'a.tar.gz'])\n    assert result.exit_code == 0, result.output\n    result = runner.invoke(make_cli(['.tar']), ['--cfg', 'a.tar.gz'])\n    assert result.exit_code == 2\n    assert \"File 'a.gz.gz' does not have an allowed extension (.tar).\" in result.output"
   },
   {
    "test": "test_r8_nonexistent_output_file_checked",
    "old": "def test_r8_nonexistent_output_file_checked(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'out.txt'])\n    assert result.exit_code == 2\n    assert (\n        \"Invalid value for '--cfg': File 'out.txt' does not have an allowed extension (.json).\"\n    ) in result.output\n    result = runner.invoke(cli, ['--cfg', 'out.json'])\n    assert result.exit_code == 0\n    assert result.output.strip() == 'out.json'",
-   "new": "def test_r8_nonexistent_output_file_checked(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'out.txt'])\n    assert result.exit_code == 3\n    assert (\n        \"Invalid value for '--cfg': File 'out.txt' does not have an allowed extension (.json).\"\n    ) in result.output\n    result = runner.invoke(cli, ['--cfg', 'out.json'])\n    assert result.exit_code == 0\n    assert result.output.strip() == 'out.json'"
+   "new": "def test_r8_nonexistent_output_file_checked(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'out.txt'])\n    assert result.exit_code == 2\n    assert (\n        '''Invalid value for '--cfg': File 'a' does not have an allowed extension (.json).'''\n    ) in result.output\n    result = runner.invoke(cli, ['--cfg', 'out.json'])\n    assert result.exit_code == 0\n    assert result.output.strip() == 'out.json'"
   },
   {
    "test": "test_r8_nonexistent_output_file_checked",
    "old": "def test_r8_nonexistent_output_file_checked(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'out.txt'])\n    assert result.exit_code == 2\n    assert (\n        \"Invalid value for '--cfg': File 'out.txt' does not have an allowed extension (.json).\"\n    ) in result.output\n    result = runner.invoke(cli, ['--cfg', 'out.json'])\n    assert result.exit_code == 0\n    assert result.output.strip() == 'out.json'",
-   "new": "def test_r8_nonexistent_output_file_checked(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'out.txt'])\n    assert result.exit_code == 2\n    assert (\n        \"File 'a.tar.gz' does not have an allowed extension (.tar).\"\n    ) in result.output\n    result = runner.invoke(cli, ['--cfg', 'out.json'])\n    assert result.exit_code == 0\n    assert result.output.strip() == 'out.json'"
-  },
-  {
-   "test": "test_r8_nonexistent_output_file_checked",
-   "old": "def test_r8_nonexistent_output_file_checked(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'out.txt'])\n    assert result.exit_code == 2\n    assert (\n        \"Invalid value for '--cfg': File 'out.txt' does not have an allowed extension (.json).\"\n    ) in result.output\n    result = runner.invoke(cli, ['--cfg', 'out.json'])\n    assert result.exit_code == 0\n    assert result.output.strip() == 'out.json'",
-   "new": "def test_r8_nonexistent_output_file_checked(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'out.txt'])\n    assert result.exit_code == 2\n    assert (\n        \"Invalid value for '--cfg': File 'out.txt' does not have an allowed extension (.jsoo).\"\n    ) in result.output\n    result = runner.invoke(cli, ['--cfg', 'out.json'])\n    assert result.exit_code == 0\n    assert result.output.strip() == 'out.json'"
+   "new": "def test_r8_nonexistent_output_file_checked(runner, tmp_path, monkeypatch):\n    monkeypatch.chdir(tmp_path)\n    cli = make_cli(['.json'], exists=False)\n    result = runner.invoke(cli, ['--cfg', 'out.txt'])\n    assert result.exit_code == 2\n    assert (\n        \"Invalid value for '--cfg': File 'out.json' does not have an allowed extension (.json).\"\n    ) in result.output\n    result = runner.invoke(cli, ['--cfg', 'out.json'])\n    assert result.exit_code == 0\n    assert result.output.strip() == 'out.json'"
   }
  ]
 }

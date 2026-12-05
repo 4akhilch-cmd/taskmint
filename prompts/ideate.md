@@ -34,10 +34,10 @@ Return ONLY JSON:
       "kind": "additive" | "behaviour_change",
       "user_need": "one sentence",
       "summary": "2-4 sentences describing the feature precisely",
-      "public_api": ["exact new/changed signatures or parameters, e.g. click.Path(..., extensions: Sequence[str] | None = None)"],
+      "public_api": ["exact new/changed signatures or parameters, e.g. click.SomeType(..., new_option: int | None = None)"],
       "api_changes": [
-        {{"module": "click.types", "target": "Path.__init__", "new_param": "extensions"}},
-        {{"module": "click.core", "new_symbol": "Context.get_parameter_sources"}}
+        {{"module": "click.<module>", "target": "SomeType.__init__", "new_param": "new_option"}},
+        {{"module": "click.<module>", "new_symbol": "SomeClass.new_method"}}
       ],
       "rules": ["R1: ...", "R2: ..."],
       "primary_files": ["src/click/....py"],

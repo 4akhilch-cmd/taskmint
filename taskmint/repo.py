@@ -5,6 +5,7 @@ from __future__ import annotations
 import ast
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -188,17 +189,145 @@ def _short_args(fn: ast.FunctionDef) -> str:
     return s if len(s) < 140 else s[:137] + "..."
 
 
-def read_files(repo: Path, rels: list[str], max_chars: int = 160000) -> str:
-    chunks = []
-    total = 0
+def read_files(repo: Path, rels: list[str], max_chars: int = 160000, focus: str = "") -> str:
+    """Source files for a prompt, within a character budget.
+
+    Files that fit are shown whole. A file that does not fit is never dropped (an earlier version
+    silently skipped it, so every feature in click's 149 KB core.py was implemented blind): it is
+    shown as a skeleton, every module-level statement, class body and def line, with the bodies of
+    the functions most relevant to `focus` filled in until the budget is used. Shown text is
+    verbatim, so it can be copied into search/replace edits.
+    """
+    files = []
     for rel in rels:
         p = repo / rel
-        if not p.exists() or not p.is_file():
-            continue
-        body = p.read_text(encoding="utf-8")
-        block = f"===== FILE: {rel} =====\n{body}\n"
-        if total + len(block) > max_chars:
+        if p.exists() and p.is_file():
+            files.append((rel, p.read_text(encoding="utf-8")))
+    whole = [f"===== FILE: {rel} =====\n{body}\n" for rel, body in files]
+    if sum(map(len, whole)) <= max_chars:
+        return "".join(whole)
+    # smallest files whole first; the rest focused into what is left of the budget
+    order = sorted(range(len(files)), key=lambda i: len(whole[i]))
+    out: dict[int, str] = {}
+    left = max_chars
+    big = []
+    for i in order:
+        reserve = min(20000, max_chars // (2 * len(files)))  # kept for each larger file still to place
+        if len(whole[i]) <= left - reserve * (len(files) - len(out) - 1):
+            out[i] = whole[i]
+            left -= len(whole[i])
+        else:
+            big.append(i)
+    for n, i in enumerate(big):
+        share = left // (len(big) - n)
+        rel, body = files[i]
+        out[i] = focused_view(rel, body, share, focus)
+        left -= len(out[i])
+    return "".join(out[i] for i in range(len(files)))
+
+
+def _focus_terms(focus: str) -> set[str]:
+    terms = set()
+    for w in re.findall(r"[A-Za-z_][A-Za-z0-9_]{3,}", focus):
+        terms.add(w.lower())
+        terms.update(p.lower() for p in re.findall(r"[A-Z]?[a-z]+|[A-Z]+(?![a-z])", w) if len(p) > 3)
+    return terms - {"self", "none", "true", "false", "return", "click", "with", "that", "this", "must", "when",
+                    "from", "should", "test", "tests", "value", "values", "string"}
+
+
+def focused_view(rel: str, body: str, budget: int, focus: str) -> str:
+    """Skeleton of a Python file plus the most relevant function bodies, at most ~budget chars."""
+    lines = body.splitlines(keepends=True)
+    try:
+        tree = ast.parse(body)
+    except SyntaxError:
+        return f"===== FILE: {rel} (first {budget} chars) =====\n{body[:budget]}\n"
+    funcs = []  # (start_idx, body_start_idx, end_idx, qualname, node)
+
+    def collect(nodes, prefix):
+        for node in nodes:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.body:
+                start = min([d.lineno for d in node.decorator_list] + [node.lineno]) - 1
+                first = node.body[0]
+                bstart = (min([d.lineno for d in getattr(first, "decorator_list", [])] + [first.lineno]) - 1)
+                funcs.append((start, bstart, node.end_lineno, prefix + node.name))
+            elif isinstance(node, ast.ClassDef):
+                collect(node.body, prefix + node.name + ".")
+
+    collect(tree.body, "")
+    terms = _focus_terms(focus)
+
+    def score(f):
+        start, _, end, name = f
+        text = "".join(lines[start:end]).lower()
+        s = sum(5 for t in terms if t in name.lower()) + sum(min(text.count(t), 3) for t in terms)
+        return s / (1 + (end - start) / 400)  # prefer focused hits over huge functions
+
+    hidden = {f[3]: f for f in funcs}
+    compact = False  # True: a hidden function disappears entirely (one comment line), for very large files
+
+    def render() -> str:
+        keep = [True] * len(lines)
+        stubs: dict[int, str] = {}
+        for start, bstart, end, name in hidden.values():
+            if bstart >= end:
+                continue
+            first = start if compact else bstart
+            for k in range(first, end):
+                keep[k] = False
+            indent = re.match(r"\s*", lines[first]).group(0)
+            stubs[first] = (f"{indent}# def {name.split('.')[-1]}(...) omitted (lines {start + 1}-{end})\n" if compact
+                            else f"{indent}...  # body omitted (lines {bstart + 1}-{end}); not editable as shown\n")
+        out = []
+        for k, line in enumerate(lines):
+            if k in stubs:
+                out.append(stubs[k])
+            if keep[k]:
+                out.append(line)
+        if not compact:
+            return "".join(out)
+        # fold runs of omitted functions (and the blank lines between them) into one summary line
+        folded, run = [], []
+
+        def flush():
+            stubs_in = [l for l in run if l.strip()]
+            if len(stubs_in) <= 2:
+                folded.extend(run)
+            else:
+                indent = re.match(r"\s*", stubs_in[0]).group(0)
+                names = [re.search(r"def (\w+)", l).group(1) for l in stubs_in]
+                lo = re.search(r"lines (\d+)-", stubs_in[0]).group(1)
+                hi = re.search(r"-(\d+)\)", stubs_in[-1]).group(1)
+                shown = ", ".join(names[:12]) + (f" and {len(names) - 12} more" if len(names) > 12 else "")
+                folded.append(f"{indent}# {len(names)} functions omitted (lines {lo}-{hi}): {shown}\n\n")
+            run.clear()
+
+        for l in out:
+            if (" omitted (lines " in l and l.lstrip().startswith("# def ")) or (run and not l.strip()):
+                run.append(l)
+            else:
+                flush()
+                folded.append(l)
+        flush()
+        return "".join(folded)
+
+    # nested functions are inside their parent's body: only top-level bodies are toggled
+    nested = {f[3] for f in funcs for g in funcs if g is not f and g[1] <= f[0] and f[2] <= g[2]}
+    for n in nested:
+        hidden.pop(n, None)
+    text = render()
+    if len(text) > budget * 0.6:
+        compact = True
+        text = render()
+    for f in sorted((hidden[n] for n in list(hidden)), key=score, reverse=True):
+        if score(f) <= 0:
             break
-        chunks.append(block)
-        total += len(block)
-    return "".join(chunks)
+        size = sum(len(l) for l in lines[f[1]:f[2]])
+        if len(text) + size > budget:
+            continue
+        hidden.pop(f[3])
+        text = render()
+    head = (f"===== FILE: {rel} (large file: shown as a skeleton with the most relevant function bodies; "
+            f"omitted bodies are marked; to change an omitted function, replace its whole def line(s) "
+            f"or add new code next to shown text) =====\n")
+    return head + text + "\n"

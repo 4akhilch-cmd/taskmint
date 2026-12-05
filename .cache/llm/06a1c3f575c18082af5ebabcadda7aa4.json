@@ -1,0 +1,9 @@
+{
+ "model": "gemini:gemini-3.5-flash",
+ "role": "implement",
+ "text": "{\n  \"edits\": [\n    {\n      \"file\": \"src/click/core.py\",\n      \"search\": \"    def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:\\n        return {\\n            \\\"name\\\": self.name,\\n            \\\"params\\\": [param.to_info_dict() for param in self.get_params(ctx)],\\n            \\\"help\\\": self.help,\\n            \\\"epilog\\\": self.epilog,\\n            \\\"short_help\\\": self.short_help,\\n            \\\"hidden\\\": self.hidden,\\n            \\\"deprecated\\\": self.deprecated,\\n        }\",\n      \"replace\": \"    def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:\\n        params = []\\n        for param in self.get_params(ctx):\\n            param_dict = param.to_info_dict()\\n            source = ctx.get_parameter_source(param.name)\\n            if source is not None:\\n                param_dict[\\\"source\\\"] = source.name.lower()\\n            params.append(param_dict)\\n\\n        return {\\n            \\\"name\\\": self.name,\\n            \\\"params\\\": params,\\n            \\\"help\\\": self.help,\\n            \\\"epilog\\\": self.epilog,\\n            \\\"short_help\\\": self.short_help,\\n            \\\"hidden\\\": self.hidden,\\n            \\\"deprecated\\\": self.deprecated,\\n        }\"\n    }\n  ],\n  \"notes\": \"Update Command.to_info_dict to record lowercased parameter source in parameter dictionaries when parameter source state is tracked in Context.\"\n}",
+ "prompt_tokens": 55240,
+ "output_tokens": 378,
+ "seconds": 104.36,
+ "ts": 1796461002.228855
+}

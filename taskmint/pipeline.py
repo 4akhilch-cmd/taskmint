@@ -87,7 +87,8 @@ def run_task(cfg: RepoConfig, base: Path, work: Path, run_dir: Path, cand: dict,
         stages.save(run_dir, t)
 
 
-def run(cfg: RepoConfig, work: Path, out: Path, st: Settings, workers: int = 3, only: list[str] | None = None) -> dict:
+def run(cfg: RepoConfig, work: Path, out: Path, st: Settings, workers: int = 3, only: list[str] | None = None,
+        candidates_from: str | None = None) -> dict:
     run_dir = work / "runs" / st.seed
     run_dir.mkdir(parents=True, exist_ok=True)
     print(f"== base: {cfg.url} @ {cfg.base_ref} {cfg.base_commit}")
@@ -97,7 +98,11 @@ def run(cfg: RepoConfig, work: Path, out: Path, st: Settings, workers: int = 3, 
     bpass = baseline(cfg, base, work)
     print(f"== baseline: {len(bpass)} existing tests pass at base commit")
 
-    cands = stages.ideate(cfg, base, st)
+    if candidates_from:  # reuse another run's ideas (A/B comparisons of later stages, resuming a crashed run)
+        cands = json.loads((work / "runs" / candidates_from / "candidates.json").read_text())["candidates"]
+        print(f"== candidates reused from run {candidates_from}")
+    else:
+        cands = stages.ideate(cfg, base, st)
     funnel = {"candidates": len(cands)}
     novel = []
     gate_log = []

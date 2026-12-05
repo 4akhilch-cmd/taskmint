@@ -1,11 +1,21 @@
 {
  "task": "click-echo-truncate-width",
- "checked_at": "2026-12-05 00:42:49",
- "feature_tests": 42,
- "f2p": 42,
+ "checked_at": "2026-12-05 13:36:35",
+ "feature_tests": 49,
+ "f2p": 49,
  "not_f2p": [],
  "regressions": [],
  "upstream_passing": 0,
  "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+ "requirements": {
+  "R1": 6,
+  "R2": 11,
+  "R3": 8,
+  "R4": 7,
+  "R5": 4,
+  "R6": 4,
+  "R7": 9
+ },
+ "uncovered_requirements": [],
  "ok": true
 }

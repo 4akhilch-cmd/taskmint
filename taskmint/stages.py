@@ -49,8 +49,11 @@ HARD_EXTRA = ("Difficulty: these tasks are used to separate strong coding agents
               "with edge cases that a quick implementation gets wrong. Still realistic, still fully specifiable.\n")
 
 # Hard mode also gates the reference implementation itself: a "hard" task that turns out tiny is rejected.
+# Either a substantial change (>= 60 added code lines, any number of files: one 60-line change in core.py can be
+# hard) or a coordinated one (>= 2 files and >= 40 lines). Real difficulty is then MEASURED by solve rates.
 HARD_MIN_FILES = 2
 HARD_MIN_ADDED_LINES = 60
+HARD_MIN_MULTIFILE_LINES = 40
 
 
 def complexity_gate(patch: str, st: "Settings") -> tuple[bool, str]:
@@ -59,9 +62,9 @@ def complexity_gate(patch: str, st: "Settings") -> tuple[bool, str]:
                 and l[1:].strip() and not l[1:].strip().startswith("#"))
     if st.difficulty != "hard":
         return True, f"{len(files)} files, {added} added lines"
-    ok = len(files) >= HARD_MIN_FILES and added >= HARD_MIN_ADDED_LINES
-    return ok, (f"{len(files)} files, {added} added lines "
-                f"(hard mode needs >= {HARD_MIN_FILES} files and >= {HARD_MIN_ADDED_LINES} lines)")
+    ok = added >= HARD_MIN_ADDED_LINES or (len(files) >= HARD_MIN_FILES and added >= HARD_MIN_MULTIFILE_LINES)
+    return ok, (f"{len(files)} files, {added} added lines (hard mode needs >= {HARD_MIN_ADDED_LINES} lines, "
+                f"or >= {HARD_MIN_FILES} files and >= {HARD_MIN_MULTIFILE_LINES} lines)")
 
 
 SYSTEM = ("You are an expert Python engineer and a meticulous benchmark designer. "
@@ -143,6 +146,16 @@ def ideate(cfg: RepoConfig, base: Path, st: Settings) -> list[dict]:
     return out
 
 
+def _module_path(mod: str) -> str:
+    """'click.termui', 'click/termui.py' or 'src/click/termui.py' -> 'src/click/termui.py'."""
+    mod = mod.strip().replace("\\", "/")
+    if mod.endswith(".py"):
+        mod = mod[:-3]
+    if mod.startswith("src/"):
+        mod = mod[4:]
+    return "src/" + mod.replace(".", "/") + ".py"
+
+
 def _signatures(src: str) -> dict[str, set[str]]:
     """qualname -> set of parameter names, for every function/method in a module source."""
     import ast
@@ -178,8 +191,7 @@ def novelty_gate(cfg: RepoConfig, base: Path, cand: dict) -> tuple[bool, str]:
     for ref, label in ((cfg.base_commit, "base"), (f"origin/{cfg.upstream_branch}", "upstream main")):
         cache: dict[str, dict] = {}
         for c in changes:
-            mod = str(c.get("module", "")).replace(".", "/")
-            rel = f"src/{mod}.py" if not mod.startswith("src/") else mod
+            rel = _module_path(str(c.get("module", "")))
             if rel not in cache:
                 srcs = _module_src(base, ref, rel)
                 cache[rel] = _signatures(srcs) if srcs.strip() else {}
@@ -257,7 +269,7 @@ def select_diverse(cands: list[dict], n: int, n_behaviour: int) -> list[dict]:
 def write_spec(cfg: RepoConfig, base: Path, t: TaskState, st: Settings) -> None:
     files = t.candidate.get("primary_files", [])[:3]
     p = prompt("spec", base_ref=cfg.base_ref, candidate=json.dumps(t.candidate, indent=1),
-               sources=read_files(base, files, max_chars=90000))
+               sources=read_files(base, files, max_chars=200000, focus=json.dumps(t.candidate)))
     text = llm.complete(st.gen_model, SYSTEM, p, role="spec", temperature=0.2, salt=st.seed)
     text = re.sub(r"^```(?:markdown|md)?\s*|\s*```$", "", text.strip())
     t.instruction = text.strip() + "\n"
@@ -326,16 +338,27 @@ def _fuzzy_window(body: str, search: str, threshold: float = 0.93) -> str | None
 
 
 def _closest_hint(body: str, search: str) -> str:
+    """The block of the file most similar to the WHOLE search text (not just its first line, which
+    for `def __init__(` matches the wrong class), with line numbers."""
     import difflib
     blines, slines = body.splitlines(), search.splitlines()
     if not slines:
         return ""
-    first = slines[0].strip()
-    best = difflib.get_close_matches(first, [l.strip() for l in blines], n=1, cutoff=0.5)
-    if not best:
+    k = len(slines)
+    target = "\n".join(l.strip() for l in slines)
+    anchors = {l.strip() for l in slines if len(l.strip()) > 12}
+    best, best_i = 0.0, -1
+    for i in range(0, max(1, len(blines) - k + 1)):
+        window = blines[i:i + k]
+        if anchors and not any(w.strip() in anchors for w in window):
+            continue
+        r = difflib.SequenceMatcher(None, "\n".join(l.strip() for l in window), target).ratio()
+        if r > best:
+            best, best_i = r, i
+    if best_i < 0 or best < 0.4:
         return ""
-    idx = [l.strip() for l in blines].index(best[0])
-    return "\n".join(blines[max(0, idx - 2): idx + len(slines) + 2])
+    lo, hi = max(0, best_i - 2), min(len(blines), best_i + k + 2)
+    return "\n".join(f"{n + 1:5d}| {blines[n]}" for n in range(lo, hi))
 
 
 def _compile_check(repo: Path, cfg: RepoConfig) -> str:
@@ -354,10 +377,13 @@ def implement(cfg: RepoConfig, base: Path, wt: Path, t: TaskState, st: Settings,
     """Generate the reference patch; iterate until it compiles and the full regression suite passes."""
     files = t.candidate.get("primary_files", [])[:3]
     feedback = extra_feedback
+    keep = False  # True: the previous round's applied edits stay, only the failed ones are redone
     for rnd in range(st.impl_rounds):
-        reset_clean(wt)
+        if not keep:
+            reset_clean(wt)
+        keep = False
         p = prompt("implement", base_ref=cfg.base_ref, instruction=t.instruction,
-                   sources=read_files(wt, files, max_chars=120000),
+                   sources=read_files(wt, files, max_chars=300000, focus=t.instruction),
                    feedback=("FEEDBACK FROM THE PREVIOUS ATTEMPT (fix these problems):\n" + feedback) if feedback else "")
         try:
             data = llm.extract_json(llm.complete(model or st.gen_model, SYSTEM, p, role="implement", temperature=0.2,
@@ -365,10 +391,20 @@ def implement(cfg: RepoConfig, base: Path, wt: Path, t: TaskState, st: Settings,
         except Exception as e:  # noqa: BLE001
             feedback = f"Your previous answer was not valid JSON ({e}). Return only the JSON object."
             continue
-        errs = _apply_edits(wt, data.get("edits", []))
+        edits = data.get("edits", [])
+        errs = _apply_edits(wt, edits)
         if errs:
-            feedback = "Some edits could not be applied:\n" + "\n".join(errs)
-            t.log("implement", f"round {rnd}: {len(errs)} edit errors")
+            applied = len(edits) - len(errs)
+            if applied > 0 and rnd < st.impl_rounds - 1:
+                keep = True
+                feedback = (f"{applied} of your {len(edits)} edits were applied and are ALREADY in the files shown "
+                            f"below. These {len(errs)} could not be applied. Return ONLY the edits still needed to "
+                            f"finish the change (do not repeat applied edits; copy search text from the files "
+                            f"below):\n" + "\n".join(errs))
+            else:
+                feedback = "Some edits could not be applied:\n" + "\n".join(errs)
+            t.log("implement", f"round {rnd}: {len(errs)} edit errors ({applied} applied"
+                               f"{', kept' if keep else ''})")
             t.history.append("edit errors: " + " | ".join(errs)[:1500])
             continue
         cerr = _compile_check(wt, cfg)
@@ -446,7 +482,7 @@ def _install_tests(wt: Path, t: TaskState) -> str:
 def classify(cfg: RepoConfig, base: Path, wt_base: Path, wt_gold: Path, t: TaskState) -> tuple[dict, dict]:
     """Run the feature test module on the base and on the gold patch."""
     rel = _install_tests(wt_base, t)
-    o_base = {k: v for k, v in outcomes(wt_base, cfg, [rel]).items() if not k.startswith("<collect>") or True}
+    o_base = outcomes(wt_base, cfg, [rel])
     (wt_base / rel).unlink(missing_ok=True)
     rel = _install_tests(wt_gold, t)
     o_gold = outcomes(wt_gold, cfg, [rel])
@@ -504,10 +540,16 @@ def _drop_tests(src: str, names: list[str]) -> str:
     lines = src.splitlines(keepends=True)
     kill: list[tuple[int, int]] = []
     base_names = {n.split("[")[0] for n in names}
-    for node in tree.body:
-        if isinstance(node, ast.FunctionDef) and node.name in base_names:
+    def consider(node):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name in base_names:
             start = min([d.lineno for d in node.decorator_list] + [node.lineno]) - 1
             kill.append((start, node.end_lineno))
+
+    for node in tree.body:
+        consider(node)
+        if isinstance(node, ast.ClassDef):  # test methods inside Test* classes
+            for ch in node.body:
+                consider(ch)
     for s, e in sorted(kill, reverse=True):
         del lines[s:e]
     return "".join(lines)

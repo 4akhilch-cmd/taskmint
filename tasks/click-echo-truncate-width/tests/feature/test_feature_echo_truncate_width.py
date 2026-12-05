@@ -311,3 +311,57 @@ def test_r4_cr_does_not_count_toward_width():
     buf = io.StringIO()
     click.echo("abcdefghij\r\nx", file=buf, max_width=10)
     assert buf.getvalue() == "abcdefghij\r\nx\n"
+
+
+@pytest.mark.parametrize("width", [2, 1, 0, -5])
+def test_r7_secho_width_below_three_raises(width):
+    buf = io.StringIO()
+    with pytest.raises(ValueError, match=r"^max_width must be at least 3\.$"):
+        click.secho("abcdef", fg="green", file=buf, max_width=width, color=True)
+    assert buf.getvalue() == ""
+
+
+def test_r3_echo_ansi_at_max_width_three():
+    # Visible length > 3 with ANSI codes: 0 visible chars retained plus "...",
+    # keeping all escape sequences in original order.
+    buf = io.StringIO()
+    click.echo(
+        click.style("abcdef", fg="green"),
+        file=buf,
+        max_width=3,
+        color=True,
+    )
+    assert buf.getvalue() in ("\033[32m...\033[0m\n", "...\033[32m\033[0m\n")
+
+    buf_plain = io.StringIO()
+    click.echo(
+        click.style("abcdef", fg="green"),
+        file=buf_plain,
+        max_width=3,
+        color=False,
+    )
+    assert buf_plain.getvalue() == "...\n"
+
+    # Visible length == 3 with ANSI codes: no truncation at max_width=3.
+    buf_exact = io.StringIO()
+    click.echo(
+        click.style("abc", fg="green"),
+        file=buf_exact,
+        max_width=3,
+        color=True,
+    )
+    assert buf_exact.getvalue() == "\033[32mabc\033[0m\n"
+
+
+def test_r3_echo_ansi_followed_by_plain_text():
+    s = click.style("abc", fg="red") + "defghijklmnop"
+    buf = io.StringIO()
+    click.echo(s, file=buf, max_width=8, color=True)
+    assert buf.getvalue() == "\033[31mabc\033[0mde...\n"
+
+
+def test_r1_echo_and_secho_docstrings_document_max_width():
+    assert click.echo.__doc__ is not None
+    assert "max_width" in click.echo.__doc__
+    assert click.secho.__doc__ is not None
+    assert "max_width" in click.secho.__doc__

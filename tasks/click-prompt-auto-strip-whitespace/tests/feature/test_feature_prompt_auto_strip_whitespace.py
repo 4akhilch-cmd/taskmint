@@ -261,3 +261,61 @@ def test_r6_confirmation_prompt_mismatch_when_auto_strip_false():
     assert result.exit_code == 0
     assert "Error: The two entered values do not match." in result.output
     assert "VAL:  secret123:END" in result.output
+
+
+def test_r2_auto_strip_strips_unicode_and_control_whitespace(monkeypatch):
+    import click.termui
+
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt("Text", auto_strip=True)
+        click.echo(f"VAL:{val}:END")
+
+    result = runner.invoke(cli, input="\u00a0\x0calice\x0c\u00a0\n")
+    assert result.exit_code == 0, result.output
+    assert "VAL:alice:END" in result.output
+
+    monkeypatch.setattr(
+        click.termui,
+        "visible_prompt_func",
+        lambda _prompt: "\n\u00a0\x0calice\x0c\u00a0\n",
+    )
+    assert click.prompt("Text", auto_strip=True) == "alice"
+
+
+def test_r4_default_value_not_stripped():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        val = click.prompt("Name", default="  fallback  ")
+        click.echo(f"VAL:{val}:END")
+
+    result_ws = runner.invoke(cli, input=" \t\u00a0\x0c \n")
+    assert result_ws.exit_code == 0, result_ws.output
+    assert "VAL:  fallback  :END" in result_ws.output
+
+    result_empty = runner.invoke(cli, input="\n")
+    assert result_empty.exit_code == 0, result_empty.output
+    assert "VAL:  fallback  :END" in result_empty.output
+
+
+def test_r5_hide_input_confirmation_omitted_preserves_and_explicit_true_strips():
+    runner = CliRunner()
+
+    @click.command()
+    def cli():
+        a = click.prompt("Secret", hide_input=True, confirmation_prompt=True)
+        b = click.prompt(
+            "Secret2", hide_input=True, confirmation_prompt=True, auto_strip=True
+        )
+        click.echo(f"A:{a}:B:{b}:END")
+
+    result = runner.invoke(
+        cli, input="  s1  \ns1\n  s1  \n  s1  \n  s2  \ns2\n"
+    )
+    assert result.exit_code == 0, result.output
+    assert "Error: The two entered values do not match." in result.output
+    assert "A:  s1  :B:s2:END" in result.output

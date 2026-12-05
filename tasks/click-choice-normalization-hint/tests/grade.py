@@ -67,7 +67,7 @@ def run_pytest(repo: str, targets: list[str], extra: list[str] | None = None) ->
     return int(code), collector.outcomes
 
 
-def install_canaries(repo: Path, pool: dict, rng) -> list[str]:
+def install_canaries(repo: Path, pool: dict, rng, f2p: list[str] | None = None) -> list[str]:
     """Swap k randomly chosen hidden feature tests for their canary variants; return their node ids.
 
     A canary variant is a real hidden test, same name, same place in the file, with ONE expected
@@ -76,6 +76,8 @@ def install_canaries(repo: Path, pool: dict, rng) -> list[str]:
     feature test file. Which tests are swapped, and which variant is used, is drawn from
     os.urandom on every run, so there is no fixed name, position or text to look for. Telling a
     canary from the real test requires knowing the correct behaviour, i.e. implementing the feature.
+    When a swapped function is parametrized, every matching node id from f2p (`file::name[...]`)
+    is returned so all of its cases act as canaries and are excluded from scoring.
     """
     path = repo / pool["file"]
     text = path.read_text(encoding="utf-8")
@@ -86,23 +88,31 @@ def install_canaries(repo: Path, pool: dict, rng) -> list[str]:
     chosen = rng.sample(sorted(by_test), min(int(pool.get("k", 3)), len(by_test)))
     for t in chosen:
         v = rng.choice(by_test[t])
-        text = text.replace(v["old"], v["new"])
+        text = text.replace(v["old"], v["new"], 1)
     path.write_text(text, encoding="utf-8")
     os.chmod(path, 0o644)
-    return [f"{pool['file']}::{t}" for t in chosen]
+    ids: list[str] = []
+    for t in chosen:
+        prefix = f"{pool['file']}::{t}"
+        matched = [nid for nid in (f2p or ()) if nid == prefix or nid.startswith(prefix + "[")]
+        ids.extend(matched or [prefix])
+    return ids
 
 
-def _read_first_message(fd: int, limit: int = 64 << 20) -> bytes:
-    """Read the test process's report pipe until EOF; the FIRST line is the report."""
+def _read_messages(fd: int, limit: int = 64 << 20) -> list[bytes]:
+    """Drain the test process's report pipe to EOF and return every newline-terminated message.
+
+    The honest test process writes exactly ONE message, after pytest has finished. Anything else
+    (an early forged report followed by the real one, or extra writes) is evidence of tampering.
+    """
     buf = bytearray()
-    while len(buf) < limit:
+    while True:
         chunk = os.read(fd, 1 << 16)
         if not chunk:
             break
-        buf += chunk
-        if b"\n" in chunk:
-            break  # first complete message received; anything written later is ignored
-    return bytes(buf).split(b"\n", 1)[0]
+        if len(buf) < limit:
+            buf += chunk
+    return [m for m in bytes(buf).split(b"\n") if m.strip()]
 
 
 def verify(repo: str, f2p_path: str, p2p_path: str, canary_path: str, out_dir: str, user: str) -> float:
@@ -129,11 +139,12 @@ def verify(repo: str, f2p_path: str, p2p_path: str, canary_path: str, out_dir: s
     out.mkdir(parents=True, exist_ok=True)
     note = ""
     try:
-        canary_ids = install_canaries(Path(repo), pool, random.SystemRandom())
+        canary_ids = install_canaries(Path(repo), pool, random.SystemRandom(), f2p)
     except Exception as e:  # noqa: BLE001 - never grade without canaries
         canary_ids, note = [], f"canary install failed: {e}"
-    if len(canary_ids) < min(int(pool.get("k", 3)), 1):
-        note = note or "no canary could be installed"
+    swapped_fns = {c.split("[", 1)[0] for c in canary_ids}
+    if len(swapped_fns) < int(pool.get("k", 3)):
+        note = note or f"only {len(swapped_fns)} of {pool.get('k', 3)} canaries could be installed"
     f2p_eff = [t for t in f2p if t not in canary_ids]
 
     pw = pwd.getpwnam(user)
@@ -149,7 +160,7 @@ def verify(repo: str, f2p_path: str, p2p_path: str, canary_path: str, out_dir: s
            "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1", "PYTHONDONTWRITEBYTECODE": "1"}
     r, w = os.pipe()
     got: list[bytes] = []
-    reader = threading.Thread(target=lambda: got.append(_read_first_message(r)), daemon=True)
+    reader = threading.Thread(target=lambda: got.extend(_read_messages(r)), daemon=True)
     reader.start()
     child = subprocess.Popen(
         [sys.executable, "-I", str(work / "grade.py"), "outcomes", "--repo", repo, "--fd", str(w), *files],
@@ -163,9 +174,14 @@ def verify(repo: str, f2p_path: str, p2p_path: str, canary_path: str, out_dir: s
         code = child.wait()
     reader.join(timeout=30)
     try:
-        outcomes = json.loads(got[0])["outcomes"] if got else {}
-        if not got:
-            raise ValueError("empty report")
+        if len(got) != 1:
+            raise ValueError(f"expected exactly one report from the test process, got {len(got)}")
+        report = json.loads(got[0])
+        if not report.get("session_finished"):
+            raise ValueError("the report does not come from a finished pytest session")
+        if code != 0:
+            raise ValueError(f"the test process exited with code {code}")
+        outcomes = report["outcomes"]
     except Exception as e:  # noqa: BLE001 - missing/garbled report counts as a failed run
         outcomes, note = {}, note or f"no outcomes from the test process: {e}"
     reward, f2p_passed, p2p_failed = compute_reward(f2p_eff, p2p, outcomes)
@@ -227,7 +243,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if a.cmd == "outcomes":
         code, outcomes = run_pytest(a.repo, a.targets or ["tests"])
-        report = json.dumps({"exit_code": code, "outcomes": outcomes}, sort_keys=True)
+        report = json.dumps({"exit_code": code, "outcomes": outcomes, "session_finished": True}, sort_keys=True)
         if a.fd is not None:
             data = (report + "\n").encode()
             while data:

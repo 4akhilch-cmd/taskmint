@@ -34,13 +34,14 @@ APT_OLD = "git ca-certificates \\\n"
 APT_NEW = "git ca-certificates less \\\n"
 
 
-def harden(task: Path) -> None:
+def harden(task: Path, rebuild_canaries: bool = True) -> None:
     def w(rel: str, text: str) -> None:
         (task / rel).write_text(text, encoding="utf-8", newline="\n")
 
     w("tests/test.sh", TEST_SH)
     w("tests/grade.py", GRADER_PATH.read_text(encoding="utf-8"))
-    build_canaries(task)
+    if rebuild_canaries or not (task / "tests" / "canary.json").exists():
+        build_canaries(task)
 
     df = (task / "environment" / "Dockerfile").read_text(encoding="utf-8")
     if "useradd" not in df:
@@ -59,5 +60,7 @@ def harden(task: Path) -> None:
 
 
 if __name__ == "__main__":
+    keep = "--keep-canaries" in sys.argv  # pools already built and validated (python -m taskmint.canary)
     for arg in sys.argv[1:]:
-        harden(Path(arg))
+        if not arg.startswith("--"):
+            harden(Path(arg), rebuild_canaries=not keep)

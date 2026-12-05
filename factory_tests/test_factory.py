@@ -51,14 +51,26 @@ def test_reward_missing_tests_count_as_failing():
 
 # --- canaries -------------------------------------------------------------------------------
 
-def test_candidates_change_exactly_one_literal_and_keep_the_name():
+def test_candidates_change_exactly_one_line_and_keep_the_name():
     cands = canary.candidates(FEATURE)
-    assert cands, "expected variants for test_r1_ok"
+    assert cands
     for v in cands:
-        assert v["test"] == "test_r1_ok"  # parametrized tests are skipped
-        assert v["new"].splitlines()[0] == v["old"].splitlines()[0]  # same def line, same name
+        assert v["new"].splitlines()[0] == v["old"].splitlines()[0] or v["old"].lstrip().startswith("@")
         changed = [a for a, b in zip(v["old"].splitlines(), v["new"].splitlines()) if a != b]
         assert len(changed) == 1
+
+
+def test_canary_v3_covers_parametrized_tests_and_uses_only_natural_tokens():
+    # v2 never swapped parametrized tests, so passing exactly those was a guaranteed partial-credit exploit
+    cands = canary.candidates(FEATURE)
+    assert {v["test"] for v in cands} == {"test_r1_ok", "test_r2_param"}
+    for v in cands:  # v2 produced tokens like 'FILF' / '\033[0n' that appear nowhere else (detectable)
+        assert canary.unnatural_tokens(v["new"], FEATURE) == []
+
+
+@pytest.mark.parametrize("n,k", [(5, 3), (15, 3), (16, 4), (30, 6), (43, 9)])
+def test_canary_count_scales_with_suite_size(n, k):
+    assert canary.k_for(n) == k
 
 
 def test_select_keeps_only_variants_that_fail_while_original_passes():
@@ -119,7 +131,8 @@ def test_package_is_hardened_and_complete(task):
     f2p = json.loads((task / "tests" / "fail_to_pass.json").read_text(encoding="utf-8"))
     for v in pool["variants"]:
         assert feature.count(v["old"]) == 1
-        assert f"{pool['file']}::{v['test']}" in f2p
+        nid = f"{pool['file']}::{v['test']}"
+        assert nid in f2p or any(x.startswith(nid + "[") for x in f2p)  # parametrized tests: test[param] ids
 
 
 def test_generator_templates_match_shipped_hardening():

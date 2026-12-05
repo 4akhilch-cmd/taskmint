@@ -36,6 +36,7 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--work", default=str(ROOT / "work"))
     g.add_argument("--out", default=str(ROOT / "tasks"))
     g.add_argument("--only", nargs="*", help="restrict to these candidate slugs")
+    g.add_argument("--candidates-from", default=None, help="reuse the candidate ideas of an earlier run (its seed)")
 
     k = sub.add_parser("package", help="package accepted tasks of a (possibly interrupted) run from saved state")
     k.add_argument("--seed", required=True)
@@ -50,7 +51,6 @@ def main(argv: list[str] | None = None) -> int:
     v = sub.add_parser("validate", help="Harbor nop/oracle (+probes) for task packages, in Docker")
     v.add_argument("tasks", nargs="?", default=str(ROOT / "tasks"))
     v.add_argument("--out", default=str(ROOT / "evidence" / "harbor"))
-    v.add_argument("--runs", type=int, default=1)
     v.add_argument("--merge", action="store_true", help="only merge evidence/validation/*.json into the matrix")
     v.add_argument("--legacy", action="store_true", help="also run every probe against the old shared-container verifier")
 
@@ -81,7 +81,8 @@ def main(argv: list[str] | None = None) -> int:
                 m = _re.search(r'^description = "(.*)"', toml.read_text(encoding="utf-8"), _re.M)
                 if m and m.group(1) not in st.avoid:
                     st.avoid.append(m.group(1))
-        summary = run(REPOS[a.repo], Path(a.work), Path(a.out), st, workers=a.workers, only=a.only)
+        summary = run(REPOS[a.repo], Path(a.work), Path(a.out), st, workers=a.workers, only=a.only,
+                      candidates_from=a.candidates_from)
         print(json.dumps(summary["funnel"], indent=1))
         return 0 if len(summary["accepted"]) >= a.n else 1
     if a.cmd == "recheck":
@@ -99,7 +100,7 @@ def main(argv: list[str] | None = None) -> int:
             m = merge_results()
             print(f"== {m['passed']}/{m['total']} tasks pass the full validation matrix")
             return 0 if m["passed"] == m["total"] else 1
-        return validate_all(Path(a.tasks), Path(a.out), runs=a.runs, legacy=a.legacy)
+        return validate_all(Path(a.tasks), Path(a.out), legacy=a.legacy)
     if a.cmd == "report":
         from .report import build
         return build(Path(a.tasks), Path(a.work), a.seed, matrix=not a.no_matrix)
