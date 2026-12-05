@@ -47,6 +47,7 @@ def main(argv: list[str] | None = None) -> int:
     v.add_argument("--out", default=str(ROOT / "evidence" / "harbor"))
     v.add_argument("--runs", type=int, default=1)
     v.add_argument("--merge", action="store_true", help="only merge evidence/validation/*.json into the matrix")
+    v.add_argument("--legacy", action="store_true", help="also run every probe against the old shared-container verifier")
 
     r = sub.add_parser("report", help="build evidence report + dataset card")
     r.add_argument("--tasks", default=str(ROOT / "tasks"))
@@ -84,7 +85,7 @@ def main(argv: list[str] | None = None) -> int:
             m = merge_results()
             print(f"== {m['passed']}/{m['total']} tasks pass the full validation matrix")
             return 0 if m["passed"] == m["total"] else 1
-        return validate_all(Path(a.tasks), Path(a.out), runs=a.runs)
+        return validate_all(Path(a.tasks), Path(a.out), runs=a.runs, legacy=a.legacy)
     if a.cmd == "report":
         from .report import build
         return build(Path(a.tasks), Path(a.work), a.seed, matrix=not a.no_matrix)

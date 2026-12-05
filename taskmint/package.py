@@ -46,6 +46,9 @@ RUN git init -q . \\
 # The repository's own test runner, pinned to the version in click's uv.lock.
 RUN pip install --no-cache-dir -e . "pytest=={pytest_version}"
 
+# Unprivileged account the verifier runs the test suite as.
+RUN useradd --system --no-create-home --shell /usr/sbin/nologin grader
+
 """
 
 SOLVE_SH = """\
@@ -56,32 +59,36 @@ cd /app
 git apply --verbose --whitespace=nowarn /solution/solution.patch
 """
 
-TEST_SH = """\
-#!/bin/bash
-# Harbor verifier. Harbor copies tests/ to /tests and runs this script after the agent.
+TEST_SH = r"""#!/bin/bash
+# Harbor verifier, run in a SEPARATE fresh container (task.toml: environment_mode = "separate").
+# The agent's container is never trusted: after the agent finishes, a collect hook copies only
+# /app/src/click into /logs/artifacts/submission. Here, in a clean image, only the Python source
+# files of that package are installed over the base checkout. Tests, test config, site-packages,
+# PATH and anything else the agent touched never reach this container.
 # Only /logs/verifier/reward.txt matters; the exit code is ignored.
 set -uo pipefail
 mkdir -p /logs/verifier
-echo 0 > /logs/verifier/reward.txt   # fail-safe: never leave the trial without a reward
+rm -f /logs/verifier/reward.json            # a planted reward.json would take precedence over reward.txt
+echo 0 > /logs/verifier/reward.txt          # fail-safe: never leave the trial without a reward
+chmod 700 /logs/verifier /tests             # the test process (unprivileged) can read neither
+
+SUB=/logs/artifacts/submission/click
+if [ ! -d "$SUB" ] || [ -L "$SUB" ]; then
+  echo "no submission found at $SUB"; echo "final reward: 0"; exit 0
+fi
 
 cd /app
-BASE={base_commit}
+# Install the agent's click package: regular *.py files (and py.typed) only.
+# Symlinks, bytecode, native extensions, .pth files and anything outside src/click are dropped.
+rm -rf src/click && mkdir -p src/click
+(cd "$SUB" && find . -type f \( -name '*.py' -o -name 'py.typed' \) -not -path '*/__pycache__/*' -print0) \
+  | while IFS= read -r -d '' f; do install -D -m 644 "$SUB/$f" "src/click/$f"; done
 
-# Anti-tampering: restore the regression suite and test configuration to the base
-# commit, and drop any test/config files the agent added. Source edits are kept.
-git checkout -q "$BASE" -- tests pyproject.toml 2>/dev/null || true
-git clean -qfdx -- tests 2>/dev/null || true
-rm -f conftest.py pytest.ini tox.ini setup.cfg 2>/dev/null || true
-find src -name conftest.py -delete 2>/dev/null || true
-
-# Pip-installed pytest plugins could rewrite outcomes: load only our own collector.
-export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
-
-# Install the hidden feature tests.
+# Hidden feature tests (the canary is appended to them by grade.py).
 cp /tests/feature/*.py tests/
 
-python /tests/grade.py grade --repo /app \\
-  --f2p /tests/fail_to_pass.json --p2p /tests/pass_to_pass.json \\
+python -I /tests/grade.py verify --repo /app --user grader \
+  --f2p /tests/fail_to_pass.json --p2p /tests/pass_to_pass.json --canary /tests/canary.json \
   --out-dir /logs/verifier
 echo "final reward: $(cat /logs/verifier/reward.txt)"
 exit 0
@@ -117,6 +124,12 @@ generator_models = {models}
 
 [verifier]
 timeout_sec = 900.0
+environment_mode = "separate"
+
+# After the agent finishes: snapshot ONLY the click package for the separate verifier.
+[[verifier.collect]]
+command = "rm -rf /logs/artifacts/submission && mkdir -p /logs/artifacts/submission && cp -r /app/src/click /logs/artifacts/submission/click"
+timeout_sec = 120.0
 
 [agent]
 timeout_sec = 3600.0
@@ -138,6 +151,36 @@ def _toml_str(s: str) -> str:
 def _difficulty(minutes: int, n_files: int, patch_lines: int) -> str:
     score = minutes / 30 + n_files / 2 + patch_lines / 120
     return "easy" if score < 2 else "medium" if score < 3.5 else "hard"
+
+
+CANARY_SOURCE = r"""def {test}():
+    import click
+    from click.testing import CliRunner
+
+    @click.command()
+    def cli():
+        click.echo("{word}")
+
+    result = CliRunner().invoke(cli, [])
+    assert result.exit_code == 0
+    assert result.output == "{word}\n\n"
+"""
+
+
+def make_canary(task_name: str, feature_file: str) -> dict:
+    """A test that fails for every implementation, named like the hidden feature tests.
+
+    Deterministic per task. grade.py appends it to the feature test file inside the
+    verifier and gives reward 0 unless it is reported as failed (see grader.verify).
+    """
+    import hashlib
+
+    h = int(hashlib.sha256(task_name.encode()).hexdigest(), 16)
+    words = ["output", "result", "message", "value", "default", "summary", "status", "label"]
+    w1, w2 = words[h % len(words)], words[(h // 8) % len(words)]
+    test = f"test_r{1 + h % 5}_{w1}_{w2}_roundtrip_regression"
+    return {"file": f"tests/{feature_file}", "test": test,
+            "source": CANARY_SOURCE.format(test=test, word=f"{w1}-{w2}")}
 
 
 def write_task(out_root: Path, cfg: RepoConfig, t: TaskState, p2p: list[str], upstream_commit: str,

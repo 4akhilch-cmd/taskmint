@@ -1,0 +1,5 @@
+{
+ "file": "tests/test_feature_prompt_auto_strip_whitespace.py",
+ "test": "test_r5_value_message_roundtrip_regression",
+ "source": "def test_r5_value_message_roundtrip_regression():\n    import click\n    from click.testing import CliRunner\n\n    @click.command()\n    def cli():\n        click.echo(\"value-message\")\n\n    result = CliRunner().invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"value-message\\n\\n\"\n"
+}

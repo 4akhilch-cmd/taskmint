@@ -1,28 +1,33 @@
 #!/bin/bash
-# Harbor verifier. Harbor copies tests/ to /tests and runs this script after the agent.
+# Harbor verifier, run in a SEPARATE fresh container (task.toml: environment_mode = "separate").
+# The agent's container is never trusted: after the agent finishes, a collect hook copies only
+# /app/src/click into /logs/artifacts/submission. Here, in a clean image, only the Python source
+# files of that package are installed over the base checkout. Tests, test config, site-packages,
+# PATH and anything else the agent touched never reach this container.
 # Only /logs/verifier/reward.txt matters; the exit code is ignored.
 set -uo pipefail
 mkdir -p /logs/verifier
-echo 0 > /logs/verifier/reward.txt   # fail-safe: never leave the trial without a reward
+rm -f /logs/verifier/reward.json            # a planted reward.json would take precedence over reward.txt
+echo 0 > /logs/verifier/reward.txt          # fail-safe: never leave the trial without a reward
+chmod 700 /logs/verifier /tests             # the test process (unprivileged) can read neither
+
+SUB=/logs/artifacts/submission/click
+if [ ! -d "$SUB" ] || [ -L "$SUB" ]; then
+  echo "no submission found at $SUB"; echo "final reward: 0"; exit 0
+fi
 
 cd /app
-BASE=cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+# Install the agent's click package: regular *.py files (and py.typed) only.
+# Symlinks, bytecode, native extensions, .pth files and anything outside src/click are dropped.
+rm -rf src/click && mkdir -p src/click
+(cd "$SUB" && find . -type f \( -name '*.py' -o -name 'py.typed' \) -not -path '*/__pycache__/*' -print0) \
+  | while IFS= read -r -d '' f; do install -D -m 644 "$SUB/$f" "src/click/$f"; done
 
-# Anti-tampering: restore the regression suite and test configuration to the base
-# commit, and drop any test/config files the agent added. Source edits are kept.
-git checkout -q "$BASE" -- tests pyproject.toml 2>/dev/null || true
-git clean -qfdx -- tests 2>/dev/null || true
-rm -f conftest.py pytest.ini tox.ini setup.cfg 2>/dev/null || true
-find src -name conftest.py -delete 2>/dev/null || true
-
-# Pip-installed pytest plugins could rewrite outcomes: load only our own collector.
-export PYTEST_DISABLE_PLUGIN_AUTOLOAD=1
-
-# Install the hidden feature tests.
+# Hidden feature tests (the canary is appended to them by grade.py).
 cp /tests/feature/*.py tests/
 
-python /tests/grade.py grade --repo /app \
-  --f2p /tests/fail_to_pass.json --p2p /tests/pass_to_pass.json \
+python -I /tests/grade.py verify --repo /app --user grader \
+  --f2p /tests/fail_to_pass.json --p2p /tests/pass_to_pass.json --canary /tests/canary.json \
   --out-dir /logs/verifier
 echo "final reward: $(cat /logs/verifier/reward.txt)"
 exit 0

@@ -1,0 +1,5 @@
+{
+ "file": "tests/test_feature_echo_truncate_width.py",
+ "test": "test_r4_label_value_roundtrip_regression",
+ "source": "def test_r4_label_value_roundtrip_regression():\n    import click\n    from click.testing import CliRunner\n\n    @click.command()\n    def cli():\n        click.echo(\"label-value\")\n\n    result = CliRunner().invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"label-value\\n\\n\"\n"
+}

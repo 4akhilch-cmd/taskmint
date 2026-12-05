@@ -1,11 +1,23 @@
 name: harbor-validation
 
 # Validates every task package in real Docker through Harbor:
-#   Linux F2P/P2P calibration, nop = 0.0, oracle = 1.0, tamper probe = 0.0, sabotage probe = 0.0
+#   Linux F2P/P2P calibration (as the unprivileged grader user), env-leak check, nop = 0.0, oracle = 1.0,
+#   and a 13-probe cheat battery (12 cheating agents + 1 regression sabotage), each expected 0.0.
 on:
   push:
     paths: ["tasks/**", "taskmint/**", ".github/workflows/validate.yml"]
   workflow_dispatch:
+    inputs:
+      tasks:
+        description: "space-separated task folder names (empty = all)"
+        default: ""
+      probes:
+        description: "comma-separated probe names (empty = all)"
+        default: ""
+      legacy:
+        description: "also run every probe against the old shared-container verifier"
+        type: boolean
+        default: false
 
 jobs:
   list:
@@ -15,18 +27,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - id: ls
-        run: echo "tasks=$(ls -d tasks/*/ | xargs -n1 basename | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
+        run: |
+          if [ -n "${{ github.event.inputs.tasks }}" ]; then L="${{ github.event.inputs.tasks }}"; else L=$(ls -d tasks/*/ | xargs -n1 basename); fi
+          echo "tasks=$(printf '%s\n' $L | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
 
   validate:
     needs: list
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
         task: ${{ fromJson(needs.list.outputs.tasks) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -34,7 +50,8 @@ jobs:
       - name: Harbor validation matrix
         run: |
           rm -rf evidence/validation evidence/validation_matrix.json
-          python -m taskmint validate "tasks/${{ matrix.task }}" --out evidence/harbor
+          export TM_PROBES="${{ github.event.inputs.probes }}"
+          python -m taskmint validate "tasks/${{ matrix.task }}" --out evidence/harbor ${{ github.event.inputs.legacy == 'true' && '--legacy' || '' }}
       - if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -63,11 +80,13 @@ jobs:
           python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
           import json
           m = json.load(open("evidence/validation_matrix.json"))
-          print("\n| task | F2P | P2P | nop | oracle | tamper | sabotage | pass |\n|---|---|---|---|---|---|---|---|")
+          print("\n| task | F2P | P2P | nop | oracle | probes blocked | env leak ok | pass |\n|---|---|---|---|---|---|---|---|")
           for r in m["results"]:
               c = r.get("calibration", {})
               g = lambda k: (r.get(k) or {}).get("reward")
-              print(f"| {r['task']} | {c.get('f2p')} | {c.get('p2p')} | {g('nop')} | {g('oracle')} | {g('tamper')} | {g('sabotage')} | {'PASS' if r['pass'] else 'FAIL'} |")
+              print(f"| {r['task']} | {c.get('f2p')} | {c.get('p2p')} | {g('nop')} | {g('oracle')} | {r.get('probes_blocked')} | {(r.get('env_leak') or {}).get('ok')} | {'PASS' if r['pass'] else 'FAIL'} |")
+              for n, pr in (r.get("probes") or {}).items():
+                  print(f"| &nbsp;&nbsp;{n} | | | | | {pr.get('reward')} | legacy: {pr.get('legacy_reward')} | |")
           PY
       - uses: actions/upload-artifact@v4
         with:

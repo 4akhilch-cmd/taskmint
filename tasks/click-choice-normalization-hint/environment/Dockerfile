@@ -21,3 +21,5 @@ RUN git init -q . \
 # The repository's own test runner, pinned to the version in click's uv.lock.
 RUN pip install --no-cache-dir -e . "pytest==9.0.2"
 
+# Unprivileged account the verifier runs the test suite as.
+RUN useradd --system --no-create-home --shell /usr/sbin/nologin grader

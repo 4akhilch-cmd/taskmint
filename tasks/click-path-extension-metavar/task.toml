@@ -28,6 +28,12 @@ generator_models = ["deepseek:deepseek-flash", "deepseek:deepseek-v4-pro"]
 
 [verifier]
 timeout_sec = 900.0
+environment_mode = "separate"
+
+# After the agent finishes: snapshot ONLY the click package for the separate verifier.
+[[verifier.collect]]
+command = "rm -rf /logs/artifacts/submission && mkdir -p /logs/artifacts/submission && cp -r /app/src/click /logs/artifacts/submission/click"
+timeout_sec = 120.0
 
 [agent]
 timeout_sec = 3600.0

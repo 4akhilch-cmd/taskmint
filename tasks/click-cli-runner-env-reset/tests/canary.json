@@ -1,0 +1,5 @@
+{
+ "file": "tests/test_feature_cli_runner_env_reset.py",
+ "test": "test_r1_status_label_roundtrip_regression",
+ "source": "def test_r1_status_label_roundtrip_regression():\n    import click\n    from click.testing import CliRunner\n\n    @click.command()\n    def cli():\n        click.echo(\"status-label\")\n\n    result = CliRunner().invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"status-label\\n\\n\"\n"
+}
