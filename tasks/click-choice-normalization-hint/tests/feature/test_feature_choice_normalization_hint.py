@@ -42,16 +42,16 @@ def test_r2_single_substitution_suggests():
 
 
 def test_r2_single_insertion_suggests():
-    choice = click.Choice(['foo', 'bar'], suggest=True)
+    choice = click.Choice(['bar', 'foo'], suggest=True)
     assert choice.get_invalid_choice_message('fooo', ctx=None) == (
-        "'fooo' is not one of 'foo', 'bar'. Did you mean 'foo'?"
+        "'fooo' is not one of 'bar', 'foo'. Did you mean 'foo'?"
     )
 
 
 def test_r2_single_deletion_suggests():
-    choice = click.Choice(['foo', 'bar'], suggest=True)
+    choice = click.Choice(['bar', 'foo'], suggest=True)
     assert choice.get_invalid_choice_message('fo', ctx=None) == (
-        "'fo' is not one of 'foo', 'bar'. Did you mean 'foo'?"
+        "'fo' is not one of 'bar', 'foo'. Did you mean 'foo'?"
     )
 
 
@@ -62,9 +62,9 @@ def test_r2_transposition_not_used():
 
 
 def test_r3_distance_one_suggestion():
-    choice = click.Choice(['alpha', 'beta'], suggest=True)
+    choice = click.Choice(['beta', 'alpha'], suggest=True)
     assert choice.get_invalid_choice_message('alph', ctx=None) == (
-        "'alph' is not one of 'alpha', 'beta'. Did you mean 'alpha'?"
+        "'alph' is not one of 'beta', 'alpha'. Did you mean 'alpha'?"
     )
 
 
@@ -76,9 +76,9 @@ def test_r3_distance_one_insertion_suggestion():
 
 
 def test_r3_unique_minimum_among_multiple():
-    choice = click.Choice(['develop', 'deploy', 'destroy'], suggest=True)
+    choice = click.Choice(['destroy', 'deploy', 'develop'], suggest=True)
     assert choice.get_invalid_choice_message('develp', ctx=None) == (
-        "'develp' is not one of 'develop', 'deploy', 'destroy'. "
+        "'develp' is not one of 'destroy', 'deploy', 'develop'. "
         "Did you mean 'develop'?"
     )
 
@@ -119,9 +119,9 @@ def test_r6_case_insensitive_exact_example():
 
 
 def test_r6_case_insensitive_suggestion_uses_normalized_choice():
-    choice = click.Choice(['Foo', 'Bar'], case_sensitive=False, suggest=True)
+    choice = click.Choice(['Bar', 'Foo'], case_sensitive=False, suggest=True)
     msg = choice.get_invalid_choice_message('FOOO', ctx=None)
-    assert msg == "'FOOO' is not one of 'foo', 'bar'. Did you mean 'foo'?"
+    assert msg == "'FOOO' is not one of 'bar', 'foo'. Did you mean 'foo'?"
 
 
 def test_r7_cli_stderr_contains_suggestion():
@@ -152,14 +152,14 @@ def test_r7_cli_no_suggestion_on_tie():
 
 def test_r7_cli_argument_suggestion():
     @click.command()
-    @click.argument('env', type=click.Choice(['develop', 'deploy'], suggest=True))
+    @click.argument('env', type=click.Choice(['deploy', 'develop'], suggest=True))
     def cli(env):
         pass
 
     result = CliRunner().invoke(cli, ['develp'])
     assert result.exit_code == 2
     assert (
-        "'develp' is not one of 'develop', 'deploy'. Did you mean 'develop'?"
+        "'develp' is not one of 'deploy', 'develop'. Did you mean 'develop'?"
         in result.stderr
     )
 
@@ -185,9 +185,9 @@ def test_r3_single_choice_distance_one():
 
 def test_r3_true_distance_two_suggests():
     # 'alxa' -> 'alpha': substitute x->p, insert h = 2; 'alxa' -> 'omega' is farther
-    choice = click.Choice(['alpha', 'omega'], suggest=True)
+    choice = click.Choice(['omega', 'alpha'], suggest=True)
     assert choice.get_invalid_choice_message('alxa', ctx=None) == (
-        "'alxa' is not one of 'alpha', 'omega'. Did you mean 'alpha'?"
+        "'alxa' is not one of 'omega', 'alpha'. Did you mean 'alpha'?"
     )
 
 
@@ -215,10 +215,10 @@ def test_r4_duplicate_normalized_choices_count_once():
 def test_r6_token_normalize_func_applied():
     cmd = click.Command('cli')
     ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))
-    choice = click.Choice(['dry-run-now', 'apply'], suggest=True)
+    choice = click.Choice(['apply', 'dry-run-now'], suggest=True)
     # raw distance is 3 (no hint); after token_normalize_func it is 1
     assert choice.get_invalid_choice_message('dry_run_nw', ctx=ctx) == (
-        "'dry_run_nw' is not one of 'dry-run-now', 'apply'. Did you mean 'dry-run-now'?"
+        "'dry_run_nw' is not one of 'apply', 'dry-run-now'. Did you mean 'dry-run-now'?"
     )
 
 
@@ -257,9 +257,9 @@ def test_r3_suggestion_suffix_uses_gettext(monkeypatch):
 
 def test_r3_distance_one_beats_distance_two():
     # both choices are within 2, but only 'staging' has the minimal distance (1 vs 2)
-    choice = click.Choice(['staging', 'stage'], suggest=True)
+    choice = click.Choice(['stage', 'staging'], suggest=True)
     assert choice.get_invalid_choice_message('stagng', ctx=None) == (
-        "'stagng' is not one of 'staging', 'stage'. Did you mean 'staging'?"
+        "'stagng' is not one of 'stage', 'staging'. Did you mean 'staging'?"
     )
 
 

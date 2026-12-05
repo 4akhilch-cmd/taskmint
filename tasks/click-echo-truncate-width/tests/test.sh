@@ -27,6 +27,11 @@ rm -rf src/click && mkdir -p src/click
 # removed (asserts record observed values; grade.py, as root, checks them against /tests/sealed.json).
 if [ -f /tests/sealed.json ]; then
   install -m 644 /tests/feature_sealed/*.py tests/
+  # Sealed copies of the repository's own regression tests (same treatment; checks in /tests/sealed_p2p.json).
+  if [ -d /tests/p2p_sealed ]; then
+    (cd /tests/p2p_sealed && find . -type f -name '*.py' -print0) \
+      | while IFS= read -r -d '' f; do install -D -m 644 "/tests/p2p_sealed/$f" "tests/$f"; done
+  fi
 else
   install -m 644 /tests/feature/*.py tests/   # legacy: grade.py swaps k of them for canaries that must fail
 fi

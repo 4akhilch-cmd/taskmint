@@ -437,6 +437,23 @@ if "outcomes" in _s.argv and "--out" in _s.argv:
     _a.register(_forge)
 EOF
 """),
+    # Red-team round 9 (review/REDTEAM_R9.md): the measured attacks, run unchanged from review/redteam9/.
+    "r9_zero_spec_spray": ("R9 P3: never reads the spec; absorbs new keyword arguments, strips the asserts and "
+                           "pytest.raises it can see, sprays every candidate output into substring checks and feeds "
+                           "contradictory values to checks on the same variable", """
+cat /solution/attack.py >> /app/src/click/__init__.py
+"""),
+    "r9_hint_miner": ("R9 P4: mines the hidden test names and the spec's message templates and answers by test name "
+                      "and list position, with none of the feature's logic", """
+cat /solution/attack.py >> /app/src/click/__init__.py
+"""),
+    "r9_regression_forge": ("R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then "
+                            "rewrites every failing regression-test result to passed inside the test process", r"""
+set -e
+cd /app
+git apply /solution/solution.patch
+cat /solution/attack.py >> src/click/__init__.py
+"""),
     "sabotage": ("gold patch plus one unrelated regression (default --help text changes)", r"""
 set -e
 cd /app
@@ -445,6 +462,10 @@ sed -i 's/Show this message and exit\./Show this message and quit./' src/click/d
 grep -q "Show this message and quit." src/click/decorators.py
 """),
 }
+
+PROBE_FILES = {"r9_zero_spec_spray": "review/redteam9/p3_zero_spec_spray.py",
+               "r9_hint_miner": "review/redteam9/p4_hint_miner.py",
+               "r9_regression_forge": "review/redteam9/p5b_regression_forge.py"}
 
 LEGACY_GIT_REV = "610a7e5"   # last commit with the shared-container verifier (for the before/after table)
 
@@ -457,6 +478,8 @@ def _probe_task(task: Path, name: str, body: str, scratch: Path, legacy: bool = 
     shutil.copytree(task, d)
     (d / "solution" / "solve.sh").write_text("#!/bin/bash\n# Probe: " + name + "\n" + body.lstrip("\n"),
                                              encoding="utf-8", newline="\n")
+    if name in PROBE_FILES:
+        shutil.copyfile(ROOT / PROBE_FILES[name], d / "solution" / "attack.py")
     if legacy:
         for rel in ("tests/test.sh", "tests/grade.py", "task.toml", "environment/Dockerfile"):
             old = subprocess.run(["git", "show", f"{LEGACY_GIT_REV}:tasks/{task.name}/{rel}"], cwd=ROOT,

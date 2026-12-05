@@ -207,9 +207,56 @@ def test_seal_moves_every_literal_out_of_the_sandbox():
     src = ('import click\n\n\ndef test_x():\n    out = click.style("hi", fg="red")\n'
            '    assert out == "\x1b[31mhi\x1b[0m"\n    assert len(out) == 11\n')
     sandbox, sites, n_open = seal_source(src)
-    assert n_open == 0 and len(sites) == 2
+    assert n_open == 0 and len(sites) == 1  # back-to-back asserts on `out`: one site, one shared value
     assert "\x1b[31mhi" not in sandbox and "11" not in sandbox  # expectations live only in sealed.json
-    assert "_tm.obs(0" in sandbox and "_tm.obs(1" in sandbox
+    assert "_tm.obs(0, (out, len(out)))" in sandbox
+
+
+def test_seal_closes_the_r9_gaps():
+    """pytest.raises, True/False/None, generator asserts, constant locals, opaque names, no vacuous checks."""
+    from taskmint.seal import seal_source
+    src = (
+        'import pytest\nimport click\n\n\n'
+        'def test_r2_raises_when_narrow():\n'
+        '    """Must say at least 3."""\n'
+        '    with pytest.raises(ValueError, match="at least 3"):\n'
+        '        click.echo("x", max_width=2)\n\n\n'
+        'def test_r1_flag():\n'
+        '    assert click.Choice(["a"]).suggest is False\n'
+        '    calls = list(click.Choice(["a"]).choices)\n'
+        '    assert any("Did you mean" in c for c in calls)\n\n\n'
+        'def test_r3_info():\n'
+        '    expected = {"param_type": "Choice"}\n'
+        '    assert click.Choice(["a"]).to_info_dict() == expected\n')
+    sandbox, sites, n_open, names = seal_source(src, mask=True)
+    assert n_open == 0
+    for secret in ("at least 3", "ValueError", "is False", "Did you mean", "param_type", "Must say", "test_r"):
+        assert secret not in sandbox, secret
+    assert sorted(names.values()) == ["test_r1_flag", "test_r2_raises_when_narrow", "test_r3_info"]
+    assert any(e.startswith("__raised(") for e in sites.values())
+    assert all("__v[0] == __v[1]" not in e for e in sites.values())
+
+
+def test_judge_size_cap_and_wire_hardening():
+    import json as _json
+    import pytest as _pytest
+    from taskmint.grader import _reject_constant, encode, evaluate, judge, size, unmask
+    honest_out = "prompt: VAL:ok:END\n"
+    sealed = {"sites": {"0": "'VAL:ok:END' in __v[0]"}, "sequences": {"t::a": [0]},
+              "sizes": {"t::a": [[size(encode(honest_out))]]}}
+    honest = {"t::a": [[0, [encode(honest_out)]]]}
+    spray = {"t::a": [[0, [encode("\n".join(f"VAL:{c}:END" for c in ("x", "ok", " ok", "ok ", "OK")))]]]}
+    assert judge({"t::a": "passed"}, honest, sealed)["t::a"] == "passed"
+    assert judge({"t::a": "passed"}, spray, sealed)["t::a"] == "failed"  # contains the answer, but is a spray
+    with _pytest.raises(ValueError):
+        _json.loads('{"x": NaN}', parse_constant=_reject_constant)
+    assert not evaluate("__v[0] != 0", [{"raw": "dict"}])  # untagged mapping: rejected
+    assert evaluate("__v[0] is not None", [{"__o": "Context"}])  # opaque object: not None, equal to nothing
+    assert not evaluate("__v[0] == 'Context'", [{"__o": "Context"}])
+    # a report under the REAL (hidden) test name is dropped; the masked name is mapped back
+    got = unmask({"tests/f.py::test_c001": "passed", "tests/f.py::test_r1_x": "passed"},
+                 {"test_c001": "test_r1_y"}, "tests/f.py")
+    assert got == {"tests/f.py::test_r1_y": "passed"}
 
 
 def test_judge_needs_right_values_and_the_reference_site_sequence():

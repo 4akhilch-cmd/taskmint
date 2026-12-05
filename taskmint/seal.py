@@ -25,18 +25,21 @@ from __future__ import annotations
 
 import ast
 import base64
+import copy
 import json
 import sys
 from pathlib import Path
 
-from .grader import SAFE_BUILTINS, decode, encode, evaluate, judge  # noqa: F401  (runtime half lives in grade.py)
+from .grader import SAFE_BUILTINS, decode, encode, evaluate, judge, size, unmask  # noqa: F401  (runtime half: grade.py)
 
 
 # ---------------------------------------------------------------- build: rewrite asserts
 
 def _has_const(node: ast.AST) -> bool:
-    return any(isinstance(n, ast.Constant) and not isinstance(n.value, bool) and n.value is not None
-               and not (isinstance(n.value, int) and n.value in (0, 1) and _is_index(n, node))
+    # True/False/None count: `assert x is None`, `assert flag is True` state expectations too
+    return any(isinstance(n, ast.Constant)
+               and not (isinstance(n.value, int) and not isinstance(n.value, bool) and n.value in (0, 1)
+                        and _is_index(n, node))
                for n in ast.walk(node))
 
 
@@ -49,18 +52,41 @@ def _is_index(c: ast.Constant, root: ast.AST) -> bool:  # `x[0]`, `x[-1]` indice
 
 PLAIN_METHODS = {m for t in (str, bytes, list, tuple, dict, set) for m in dir(t) if not m.startswith('_')}
 
-_UNSAFE = (ast.BoolOp, ast.IfExp, ast.Lambda, ast.ListComp, ast.SetComp, ast.DictComp, ast.GeneratorExp,
-           ast.NamedExpr, ast.Await, ast.Yield, ast.YieldFrom, ast.Starred)
+# Short-circuit `and`/`or` and comprehensions are sealed too (their free values are recorded, the logic runs in
+# the root); these stay open:
+_UNSAFE = (ast.IfExp, ast.Lambda, ast.NamedExpr, ast.Await, ast.Yield, ast.YieldFrom, ast.Starred)
+
+
+def _bound(node: ast.AST) -> set[str]:
+    """Names bound by comprehensions inside `node` (`c` in `any('x' in c for c in calls)`)."""
+    return {t.id for n in ast.walk(node) if isinstance(n, ast.comprehension)
+            for t in ast.walk(n.target) if isinstance(t, ast.Name)}
+
+
+def _uses(node: ast.AST, names: set[str]) -> bool:
+    return bool(names) and any(isinstance(n, ast.Name) and n.id in names for n in ast.walk(node))
+
+
+def _vref(i: int) -> ast.Subscript:
+    return ast.Subscript(value=ast.Name(id="__v", ctx=ast.Load()), slice=ast.Constant(value=i), ctx=ast.Load())
 
 
 class _Split(ast.NodeTransformer):
-    """Replace maximal literal-free sub-expressions by __v[i]; collect them."""
+    """Replace maximal literal-free sub-expressions by __v[i]; collect them (deduplicated when side-effect free)."""
 
-    def __init__(self):
+    def __init__(self, bound: set[str] | None = None):
         self.parts: list[ast.expr] = []
+        self.bound = bound or set()
+        self.bad = False
 
-    def generic_visit(self, node):
-        return super().generic_visit(node)
+    def _part(self, node: ast.expr) -> ast.Subscript:
+        if not any(isinstance(n, ast.Call) for n in ast.walk(node)):  # `result.output` twice -> one value
+            d = ast.dump(node)
+            for i, p in enumerate(self.parts):
+                if ast.dump(p) == d:
+                    return _vref(i)
+        self.parts.append(node)
+        return _vref(len(self.parts) - 1)
 
     def visit_Call(self, node: ast.Call):
         f = node.func
@@ -73,34 +99,133 @@ class _Split(ast.NodeTransformer):
             return node
         if isinstance(f, ast.Name) and f.id in SAFE_BUILTINS:
             return self.generic_visit(node)
+        if _uses(node, self.bound):  # code under test called per comprehension item: cannot be recorded
+            self.bad = True
+            return node
         # any other call is the code under test being exercised: its literal arguments are INPUTS, not
         # expectations, so the whole call runs in the sandbox and only its result is recorded
-        self.parts.append(node)
-        return ast.Subscript(value=ast.Name(id="__v", ctx=ast.Load()),
-                             slice=ast.Constant(value=len(self.parts) - 1), ctx=ast.Load())
+        return self._part(node)
 
     def visit(self, node):
+        if isinstance(getattr(node, "ctx", None), ast.Store):
+            return node
+        if isinstance(node, ast.FormattedValue):  # f"...{x}...": record x, format in the root
+            node.value = self.visit(node.value)
+            return node
         if isinstance(node, ast.expr) and not isinstance(node, ast.Constant) and not _has_const(node) \
-                and not (isinstance(node, ast.Name) and node.id in SAFE_BUILTINS) \
-                and not isinstance(node, (ast.Load, ast.Store)):
-            self.parts.append(node)
-            return ast.Subscript(value=ast.Name(id="__v", ctx=ast.Load()),
-                                 slice=ast.Constant(value=len(self.parts) - 1), ctx=ast.Load())
+                and not (isinstance(node, ast.Name) and (node.id in SAFE_BUILTINS or node.id in self.bound)) \
+                and not _uses(node, self.bound):
+            return self._part(node)
         return super().visit(node)
 
 
-def _root_names_ok(expr: ast.AST) -> bool:
+def _root_names_ok(expr: ast.AST, bound: set[str] = frozenset()) -> bool:
     for n in ast.walk(expr):
-        if isinstance(n, ast.Name) and n.id != "__v" and n.id not in SAFE_BUILTINS:
+        if isinstance(n, ast.Name) and n.id != "__v" and n.id not in SAFE_BUILTINS and n.id not in bound:
             return False
         if isinstance(n, ast.Attribute) and n.attr.startswith("_"):
             return False
     return True
 
 
+def _states_expectation(expr: ast.AST) -> bool:
+    """The root expression must compare against a literal of its own: `__v[0] == __v[1]` (both sides computed in
+    the sandbox) checks nothing a forger cannot satisfy."""
+    idx = {id(n.slice) for n in ast.walk(expr) if isinstance(n, ast.Subscript)
+           and isinstance(n.value, ast.Name) and n.value.id == "__v"}
+    return any(isinstance(n, ast.Constant) and id(n) not in idx for n in ast.walk(expr))
+
+
+def _exc_names(node: ast.AST) -> list[str] | None:
+    if isinstance(node, ast.Name):
+        return [node.id]
+    if isinstance(node, ast.Attribute):
+        return [node.attr]
+    if isinstance(node, ast.Tuple):
+        out = [_exc_names(e) for e in node.elts]
+        return None if any(o is None for o in out) else [n for o in out for n in o]
+    return None
+
+
+def _obs_call(st: ast.stmt):
+    """(site, parts) if `st` is `_tm.obs(SITE, (parts...))`."""
+    if isinstance(st, ast.Expr) and isinstance(st.value, ast.Call) and isinstance(st.value.func, ast.Attribute) \
+            and st.value.func.attr == "obs" and isinstance(st.value.func.value, ast.Name) \
+            and st.value.func.value.id == "_tm":
+        return st.value.args[0].value, st.value.args[1].elts
+    return None
+
+
+class _Reindex(ast.NodeTransformer):
+    def __init__(self, mapping: dict[int, int]):
+        self.mapping = mapping
+
+    def visit_Subscript(self, node):
+        if isinstance(node.value, ast.Name) and node.value.id == "__v" and isinstance(node.slice, ast.Constant):
+            return _vref(self.mapping[node.slice.value])
+        return self.generic_visit(node)
+
+
+def _merge_adjacent(tree: ast.AST, sites: dict[int, str], lines: dict[int, list[int]]) -> None:
+    """Back-to-back sealed asserts become ONE site with one shared set of values: two checks on `result.output`
+    cannot be fed two different (contradictory) outputs."""
+    for node in ast.walk(tree):
+        for field in ("body", "orelse", "finalbody"):
+            body = getattr(node, field, None)
+            if not isinstance(body, list) or not body or not isinstance(body[0], ast.stmt):
+                continue
+            out: list[ast.stmt] = []
+            for st in body:
+                a = _obs_call(out[-1]) if out else None
+                b = _obs_call(st)
+                if a and b:
+                    (sa, pa), (sb, pb) = a, b
+                    mapping = {}
+                    for i, p in enumerate(pb):
+                        d = ast.dump(p)
+                        j = next((k for k, q in enumerate(pa) if ast.dump(q) == d
+                                  and not any(isinstance(n, ast.Call) for n in ast.walk(p))), None)
+                        if j is None:
+                            pa.append(p)
+                            j = len(pa) - 1
+                        mapping[i] = j
+                    eb = _Reindex(mapping).visit(ast.parse(sites[sb], mode="eval").body)
+                    sites[sa] = f"({sites[sa]}) and ({ast.unparse(eb)})"
+                    lines[sa] = lines[sa] + lines.pop(sb)
+                    del sites[sb]
+                    continue
+                out.append(st)
+            setattr(node, field, out)
+
+
+def _strip_docstrings(tree: ast.AST) -> None:
+    """Docstrings of the module and of test functions (they describe the expected behaviour). Docstrings of
+    commands defined inside a test are inputs (help text) and stay."""
+    for n in [tree, *(f for f in ast.walk(tree) if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef))
+                      and f.name.startswith("test"))]:
+        if n.body \
+                and isinstance(n.body[0], ast.Expr) and isinstance(n.body[0].value, ast.Constant) \
+                and isinstance(n.body[0].value.value, str):
+            n.body = n.body[1:] or [ast.Pass()]
+
+
+def _mask_names(tree: ast.Module) -> dict[str, str]:
+    """Rename test functions to test_c001, test_c002, ...: a name like `test_r3_no_suggestion_when_far` tells code
+    under test which answer the test wants. Returns {masked: real}."""
+    names: dict[str, str] = {}
+    scopes = [tree.body] + [c.body for c in tree.body if isinstance(c, ast.ClassDef)]
+    for body in scopes:
+        for f in body:
+            if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef)) and f.name.startswith("test"):
+                new = f"test_c{len(names) + 1:03d}"
+                names[new] = f.name
+                f.name = new
+    return names
+
+
 def seal_source(src: str, start_site: int = 0, skip: set[int] | None = None,
-                lines: dict[int, int] | None = None) -> tuple[str, dict[int, str], int]:
-    """Return (sandbox source, {site: root expression}, number of asserts left open)."""
+                lines: dict[int, list[int]] | None = None, mask: bool = False):
+    """Return (sandbox source, {site: root expression}, number of asserts left open[, {masked: real name}])."""
     tree = ast.parse(src)
     sites: dict[int, str] = {}
     lines = {} if lines is None else lines
@@ -108,33 +233,96 @@ def seal_source(src: str, start_site: int = 0, skip: set[int] | None = None,
     counter = [start_site]
     skip = skip or set()
 
+    def new_site(expr: str, lineno: int) -> int:
+        site = counter[0]
+        counter[0] += 1
+        sites[site] = expr
+        lines[site] = [lineno]
+        return site
+
+    class _Subst(ast.NodeTransformer):
+        def __init__(self, consts):
+            self.consts = consts
+
+        def visit_Name(self, node):
+            if isinstance(node.ctx, ast.Load) and node.id in self.consts:
+                return ast.copy_location(copy.deepcopy(self.consts[node.id]), node)
+            return node
+
     class Rewrite(ast.NodeTransformer):
+        consts: dict[str, ast.expr] = {}
+
+        def visit_FunctionDef(self, fn):
+            stores = [n.id for n in ast.walk(fn) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)]
+            stores += [a.arg for a in ast.walk(fn.args) if isinstance(a, ast.arg)]
+            consts = {}
+            for st in fn.body:  # `expected = {...}` assigned once at the top level of the test: a literal
+                if isinstance(st, ast.Assign) and len(st.targets) == 1 and isinstance(st.targets[0], ast.Name) \
+                        and stores.count(st.targets[0].id) == 1 and _has_const(st.value):
+                    try:
+                        ast.literal_eval(st.value)
+                    except (ValueError, TypeError, SyntaxError, MemoryError, RecursionError):
+                        continue
+                    consts[st.targets[0].id] = st.value
+            prev, self.consts = self.consts, consts
+            self.generic_visit(fn)
+            self.consts = prev
+            loads = {n.id for n in ast.walk(fn) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)}
+            fn.body = [st for st in fn.body
+                       if not (isinstance(st, ast.Assign) and len(st.targets) == 1
+                               and isinstance(st.targets[0], ast.Name) and st.targets[0].id in consts
+                               and st.targets[0].id not in loads)] or [ast.Pass()]
+            return fn
+
         def visit_Assert(self, node: ast.Assert):
             nonlocal open_count
-            test = node.test
-            if not _has_const(test) or any(isinstance(n, _UNSAFE) for n in ast.walk(test)) \
-                    or node.lineno in skip:
-                if _has_const(test):
-                    open_count += 1
+            test = _Subst(self.consts).visit(copy.deepcopy(node.test))
+            if not _has_const(test):
                 return node
-            sp = _Split()
-            root_expr = sp.visit(ast.parse(ast.unparse(test), mode="eval").body)
-            if not sp.parts or not _root_names_ok(root_expr):
+            if any(isinstance(n, _UNSAFE) for n in ast.walk(test)) or node.lineno in skip:
                 open_count += 1
                 return node
-            site = counter[0]
-            counter[0] += 1
-            sites[site] = ast.unparse(root_expr)
-            lines[site] = node.lineno
+            bound = _bound(test)
+            sp = _Split(bound)
+            root_expr = sp.visit(ast.parse(ast.unparse(test), mode="eval").body)
+            if sp.bad or not sp.parts or not _root_names_ok(root_expr, bound) or not _states_expectation(root_expr):
+                open_count += 1
+                return node
+            site = new_site(ast.unparse(root_expr), node.lineno)
             call = ast.Expr(ast.Call(
                 func=ast.Attribute(value=ast.Name(id="_tm", ctx=ast.Load()), attr="obs", ctx=ast.Load()),
                 args=[ast.Constant(site), ast.Tuple(elts=sp.parts, ctx=ast.Load())], keywords=[]))
             return ast.copy_location(call, node)
 
+        def visit_With(self, node: ast.With):
+            self.generic_visit(node)
+            if len(node.items) != 1 or node.lineno in skip:
+                return node
+            c = node.items[0].context_expr
+            if not (isinstance(c, ast.Call) and ast.unparse(c.func) in ("pytest.raises", "raises") and len(c.args) == 1):
+                return node
+            names = _exc_names(c.args[0])
+            kw = {k.arg: k.value for k in c.keywords}
+            if not names or set(kw) - {"match"} or ("match" in kw and not (
+                    isinstance(kw["match"], ast.Constant) and isinstance(kw["match"].value, str))):
+                return node
+            pattern = kw["match"].value if "match" in kw else None
+            site = new_site(f"__raised(__v[0], {tuple(names)!r}, {pattern!r})", node.lineno)
+            node.items[0].context_expr = ast.Call(
+                func=ast.Attribute(value=ast.Name(id="_tm", ctx=ast.Load()), attr="raises", ctx=ast.Load()),
+                args=[ast.Constant(site)], keywords=[])
+            return node
+
     tree = Rewrite().visit(tree)
-    tree.body.insert(0, ast.Import(names=[ast.alias(name="_taskmint_obs", asname="_tm")]))
+    _merge_adjacent(tree, sites, lines)
+    _strip_docstrings(tree)
+    names = _mask_names(tree) if mask else {}
+    at = next((i for i, st in enumerate(tree.body)
+               if not (isinstance(st, ast.ImportFrom) and st.module == "__future__")), len(tree.body))
+    tree.body.insert(at, ast.Import(names=[ast.alias(name="_taskmint_obs", asname="_tm")]))
     ast.fix_missing_locations(tree)
-    return ast.unparse(tree) + "\n", sites, open_count
+    out = ast.unparse(tree) + "\n"
+    return (out, sites, open_count, names) if mask else (out, sites, open_count)
 
 
 # ---------------------------------------------------------------- build + equivalence check
@@ -159,6 +347,19 @@ def _worktree(name: str, patch: str) -> Path:
     return wt
 
 
+def _substring_site(expr: str) -> bool:
+    """`'x' in __v[0]`: the only kind of check a bigger value (a spray of candidate outputs) can satisfy."""
+    return any(isinstance(n, ast.Compare) and any(isinstance(o, ast.In) for o in n.ops)
+               for n in ast.walk(ast.parse(expr, mode="eval")))
+
+
+def _sizes(obs: list, sites: dict) -> list:
+    """Reference size of every value observed at a substring check (None elsewhere: exact checks need no cap,
+    and paths in values differ in length between machines)."""
+    return [[size(v) for v in vals] if site in sites and _substring_site(sites[site]) else None
+            for site, vals in obs]
+
+
 def build(task: Path) -> dict:
     """Seal the task's feature tests; drop (re-open) any site the reference cannot pass when sealed."""
     feat = _feature(task)
@@ -167,35 +368,118 @@ def build(task: Path) -> dict:
     f2p = json.loads((task / "tests" / "fail_to_pass.json").read_text(encoding="utf-8"))
     wt = _worktree(f"{task.name}-ref", (task / "solution" / "solution.patch").read_text(encoding="utf-8"))
     skip: set[int] = set()
-    for _ in range(4):
-        lines: dict[int, int] = {}
-        sealed_src, sites, n_open = seal_source(src, skip=skip, lines=lines)
+    for _ in range(6):
+        lines: dict[int, list[int]] = {}
+        sealed_src, sites, n_open, names = seal_source(src, skip=skip, lines=lines, mask=True)
         outs, obs = _run(wt, rel, sealed_src, sealed=True)
+        outs, obs = unmask(outs, names), unmask(obs, names)
         bad = set()
         for nid in f2p:
             for site, vals in obs.get(nid, []):
                 if site not in sites or any(isinstance(v, dict) and "__err" in v for v in vals) \
                         or not evaluate(sites[site], vals):
-                    bad.add(lines.get(site, -1))
+                    bad |= set(lines.get(site, [-1]))
         not_passed = [t for t in f2p if outs.get(t) != "passed"]
         if not bad and not not_passed:
             break
-        if not bad:  # pytest itself failed a sealed test on the reference: give up sealing that test's asserts
-            raise RuntimeError(f"reference fails sealed tests {not_passed[:5]}")
+        if not bad:  # pytest failed a sealed test on the reference: re-open the raises blocks of those tests
+            fns = {t.split("::", 1)[1].split("[", 1)[0] for t in not_passed}
+            tree = ast.parse(src)
+            more = {w.lineno for f in ast.walk(tree) if isinstance(f, ast.FunctionDef) and f.name in fns
+                    for w in ast.walk(f) if isinstance(w, ast.With)}
+            if not more - skip:
+                raise RuntimeError(f"reference fails sealed tests {not_passed[:5]}")
+            bad = more
         skip |= bad
     else:
         raise RuntimeError("could not seal: reference keeps failing sealed sites")
     seqs = {nid: [s for s, _ in obs.get(nid, [])] for nid in f2p}
-    asserts = sum(isinstance(n, ast.Assert) for n in ast.walk(ast.parse(src)))
-    meta = {"file": rel, "sites": {str(k): v for k, v in sites.items()}, "sequences": seqs,
-            "asserts_total": asserts, "asserts_sealed": len(sites), "asserts_open_with_literals": n_open,
+    sizes = {nid: _sizes(obs.get(nid, []), sites) for nid in f2p}
+    tree = ast.parse(src)
+    asserts = sum(isinstance(n, ast.Assert) for n in ast.walk(tree))
+    raises = sum(isinstance(n, ast.With) and any("raises" in ast.unparse(i.context_expr) for i in n.items)
+                 for n in ast.walk(tree))
+    sealed_asserts = sum(len(v) for k, v in lines.items() if not sites[k].startswith("__raised("))
+    meta = {"file": rel, "sites": {str(k): v for k, v in sites.items()}, "sequences": seqs, "sizes": sizes,
+            "names": names, "asserts_total": asserts, "asserts_sealed": sealed_asserts,
+            "raises_total": raises, "raises_sealed": len(sites) - len([k for k in sites if not sites[k].startswith("__raised(")]),
+            "asserts_open_with_literals": n_open,
             "tests_without_sealed_check": sorted(t for t, q in seqs.items() if not q)}
     out_dir = task / "tests" / "feature_sealed"
     out_dir.mkdir(exist_ok=True)
     (out_dir / feat.name).write_text(sealed_src, encoding="utf-8", newline="\n")
     (task / "tests" / "sealed.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8", newline="\n")
-    print(f"{task.name}: {len(sites)}/{asserts} asserts sealed, {n_open} with literals left open, "
+    print(f"{task.name}: {sealed_asserts}/{asserts} asserts sealed ({len(sites)} sites), "
+          f"{meta['raises_sealed']}/{raises} pytest.raises sealed, {n_open} with literals left open, "
           f"{len(meta['tests_without_sealed_check'])}/{len(f2p)} tests have no sealed check")
+    return meta
+
+
+def build_p2p(out: Path, p2p: list[str]) -> dict:
+    """Seal the repository's own regression tests (PASS_TO_PASS) the same way.
+
+    Without this, a regression test's outcome is whatever the test process reports, and code under test can
+    rewrite failing regression outcomes to "passed" (review/REDTEAM_R9.md, P5b). Sealed, a regression test
+    passes only if its observed values satisfy the root-held checks. Their expected values are public (upstream
+    tests), so this raises the cost of forging rather than hiding the answer: a forger must rebuild the
+    sealing and produce, per check, a value that satisfies it. Built on the verifier's platform (Linux, CI).
+    """
+    from .repo import CLICK, outcomes, outcomes_obs
+    wt = _worktree("p2p-base", "")
+    files = sorted({t.split("::", 1)[0] for t in p2p})
+    plain = {rel: (wt / rel).read_text(encoding="utf-8") for rel in files}
+    ok = outcomes(wt, CLICK, files)
+    p2p = [t for t in p2p if ok.get(t) == "passed"]  # on this platform
+    skip: dict[str, set[int]] = {rel: set() for rel in files}
+    give_up: set[str] = set()
+    for rnd in range(8):
+        sites: dict[int, str] = {}
+        lines: dict[int, list[int]] = {}
+        site_file: dict[int, str] = {}
+        for i, rel in enumerate(files):
+            if rel in give_up:
+                (wt / rel).write_text(plain[rel], encoding="utf-8", newline="\n")
+                continue
+            ln: dict[int, list[int]] = {}
+            src, st, _ = seal_source(plain[rel], start_site=100_000 + 10_000 * i, skip=skip[rel], lines=ln)
+            (wt / rel).write_text(src, encoding="utf-8", newline="\n")
+            sites.update(st)
+            lines.update(ln)
+            site_file.update({k: rel for k in st})
+        outs, obs = outcomes_obs(wt, CLICK, files)
+        bad = 0
+        for nid in p2p:
+            for site, vals in obs.get(nid, []):
+                if site not in sites or any(isinstance(v, dict) and "__err" in v for v in vals) \
+                        or not evaluate(sites[site], vals):
+                    rel = site_file.get(site)
+                    if rel:
+                        skip[rel] |= set(lines.get(site, []))
+                    bad += 1
+        failing = [t for t in p2p if outs.get(t) != "passed"]
+        print(f"  round {rnd}: {len(sites)} sites, {bad} bad observations, {len(failing)} regression tests "
+              f"not passing", flush=True)
+        if not bad and not failing:
+            break
+        if not bad:
+            give_up |= {t.split("::", 1)[0] for t in failing}  # a file that fails for another reason ships plain
+    sealed_files = {rel: (wt / rel).read_text(encoding="utf-8") for rel in files if rel not in give_up}
+    still = [t for t in p2p if outs.get(t) != "passed"]
+    seqs = {nid: [s for s, _ in obs.get(nid, [])] for nid in p2p
+            if outs.get(nid) == "passed" and nid.split("::", 1)[0] in sealed_files}
+    sizes = {nid: _sizes(obs.get(nid, []), sites) for nid in seqs}
+    meta = {"sites": {str(k): v for k, v in sites.items()}, "sequences": seqs, "sizes": sizes,
+            "files_sealed": sorted(sealed_files), "files_unsealed": sorted(give_up),
+            "tests_not_passing_at_build": still,
+            "tests_with_sealed_check": sum(1 for q in seqs.values() if q)}
+    out.mkdir(parents=True, exist_ok=True)
+    for rel, text in sealed_files.items():
+        dst = out / "files" / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(text, encoding="utf-8", newline="\n")
+    (out / "sealed_p2p.json").write_text(json.dumps(meta, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"regression tests: {len(sealed_files)}/{len(files)} files sealed, {len(sites)} sites, "
+          f"{meta['tests_with_sealed_check']}/{len(p2p)} tests with a sealed check, {len(still)} not passing")
     return meta
 
 
@@ -212,7 +496,8 @@ def check(task: Path, patches: list[tuple[str, str]]) -> list[dict]:
         wt = _worktree(f"{task.name}-chk", patch)
         a, _ = _run(wt, rel, plain_src, sealed=False)
         o, obs = _run(wt, rel, sealed_src, sealed=True)
-        b = judge(o, obs, meta)
+        names = meta.get("names", {})
+        b = judge(unmask(o, names), unmask(obs, names), meta)
         diff = [t for t in f2p if (a.get(t) == "passed") != (b.get(t) == "passed")]
         rows.append({"patch": name, "plain_passed": sum(a.get(t) == "passed" for t in f2p),
                      "sealed_passed": sum(b.get(t) == "passed" for t in f2p), "mismatches": diff})
@@ -237,6 +522,10 @@ def main(argv: list[str]) -> int:
     tasks = [root / "tasks" / n for n in names] or sorted(p for p in (root / "tasks").iterdir()
                                                            if (p / "task.toml").exists())
     report = {}
+    if cmd == "build-p2p":  # python -m taskmint.seal build-p2p <out_dir>
+        p2p = json.loads(next((root / "tasks").glob("*/tests/pass_to_pass.json")).read_text(encoding="utf-8"))
+        build_p2p(Path(names[0]), p2p)
+        return 0
     for t in tasks:
         if cmd == "build":
             build(t)

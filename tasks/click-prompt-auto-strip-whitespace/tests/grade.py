@@ -23,6 +23,7 @@ import base64
 import builtins
 import json
 import os
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -52,6 +53,28 @@ def encode(v):
     raise TypeError(f"not plain data: {type(v).__name__}")
 
 
+def encode_obs(v):
+    """encode(), but any other object becomes an opaque marker: equal to nothing, not None (`x is not None`)."""
+    try:
+        return encode(v)
+    except TypeError:
+        return {"__o": type(v).__name__}
+
+
+class Opaque:
+    """Root-side stand-in for an object that is not plain data. Equal only to itself."""
+
+    def __init__(self, name: str) -> None:
+        self.name = name
+
+    def __repr__(self) -> str:
+        return f"<{self.name}>"
+
+
+def _reject_constant(name: str):
+    raise ValueError(f"{name} is not allowed in a report")  # NaN/Infinity would satisfy any != / < / > check
+
+
 def decode(v):
     if isinstance(v, list):
         return [decode(x) for x in v]
@@ -64,6 +87,11 @@ def decode(v):
             return {_hashable(decode(x)) for x in v["__s"]}
         if "__d" in v:
             return {_hashable(decode(k)): decode(x) for k, x in v["__d"]}
+        if "__o" in v:
+            return Opaque(str(v["__o"]))
+        raise ValueError("untagged mapping in an observation")
+    if isinstance(v, float) and v != v or v in (float("inf"), float("-inf")):
+        raise ValueError("non-finite float in an observation")
     return v
 
 
@@ -71,26 +99,75 @@ def _hashable(x):
     return tuple(_hashable(i) for i in x) if isinstance(x, list) else x
 
 
+def _raised(v, names: tuple, pattern) -> bool:
+    """Sealed `pytest.raises(E, match=M)`: v is [exception class names (MRO), str(exception)] or None."""
+    if not (isinstance(v, list) and len(v) == 2 and isinstance(v[0], list) and isinstance(v[1], str)):
+        return False
+    return any(n in v[0] for n in names) and (pattern is None or re.search(pattern, v[1][:100_000]) is not None)
+
+
 def evaluate(expr: str, values: list) -> bool:
     try:
         return bool(eval(compile(expr, "<sealed>", "eval"), {"__builtins__": SAFE_BUILTINS},  # noqa: S307
-                         {"__v": [decode(v) for v in values]}))
+                         {"__v": [decode(v) for v in values], "__raised": _raised}))
     except Exception:  # noqa: BLE001 - an expectation that cannot even be evaluated is not met
         return False
 
 
+def size(enc) -> list[int]:
+    """[length, newlines] of an encoded observed value (its JSON text)."""
+    t = json.dumps(enc)
+    return [len(t), t.count("\\n")]
+
+
+def size_ok(got: list[int], ref: list[int]) -> bool:
+    """An observed value may not be much bigger than the reference's at the same point: a value that merely
+    CONTAINS the expected text (a spray of every candidate output) does not pass a `'x' in output` check."""
+    return got[0] <= int(ref[0] * 1.25) + 20 and got[1] <= max(ref[1] + 1, int(ref[1] * 1.25) + 1)
+
+
 def judge(outcomes: dict[str, str], obs: dict[str, list], sealed: dict) -> dict[str, str]:
     """Final outcome of sealed tests: pytest passed AND every sealed check holds AND the sequence of sealed
-    sites the test hit equals the reference run's (a forger cannot skip checks). Evaluated in the root process,
-    which alone can read sealed.json."""
+    sites the test hit equals the reference run's (a forger cannot skip checks) AND no observed value is much
+    bigger than the reference's. Evaluated in the root process, which alone can read sealed.json."""
     sites = {int(k): v for k, v in sealed["sites"].items()}
+    sizes = sealed.get("sizes", {})
     out = dict(outcomes)
     for nid, seq in sealed["sequences"].items():
         if out.get(nid) != "passed":
             continue
         got = obs.get(nid, [])
-        if [g[0] for g in got] != seq or not all(g[0] in sites and evaluate(sites[g[0]], g[1]) for g in got):
+        ref = sizes.get(nid)
+        if [g[0] for g in got] != seq or not all(g[0] in sites and evaluate(sites[g[0]], g[1]) for g in got) \
+                or (ref is not None and not all(r is None or (len(g[1]) == len(r) and all(
+                    size_ok(size(v), rv) for v, rv in zip(g[1], r))) for g, r in zip(got, ref))):
             out[nid] = "failed"
+    return out
+
+
+def with_regression_checks(sealed: dict, path: Path) -> dict:
+    """Add the sealed regression tests (tests/sealed_p2p.json, site ids >= 100000) to a task's sealed checks."""
+    if path.exists():
+        extra = json.loads(path.read_text())
+        for k in ("sites", "sequences", "sizes"):
+            sealed[k] = {**extra.get(k, {}), **sealed.get(k, {})}
+    return sealed
+
+
+def unmask(d: dict, names: dict[str, str], file: str | None = None) -> dict:
+    """Sealed test files use opaque function names (test_c001...): map node ids back to the real ones. A report
+    entry under a real name in the sealed file (which the test process never ran) is dropped."""
+    if not names:
+        return d
+    out = {}
+    for k, v in d.items():
+        path, sep, rest = k.partition("::")
+        fn, br, params = rest.partition("[")
+        if sep and fn.split("::")[-1] in names:
+            fn = "::".join([*fn.split("::")[:-1], names[fn.split("::")[-1]]])
+        elif file and path == file:
+            continue
+        out[f"{path}{sep}{fn}{br}{params}" if sep else k] = v
     return out
 
 
@@ -103,10 +180,38 @@ class _Obs:
 
     def obs(self, site: int, values: tuple) -> None:
         try:
-            enc = [encode(v) for v in values]
-        except TypeError as e:
+            enc = [encode_obs(v) for v in values]
+        except Exception as e:  # noqa: BLE001 - a value that cannot even be read fails its check
             enc = [{"__err": str(e)}]
         self.data.setdefault(self.current, []).append([site, enc])
+
+    def raises(self, site: int) -> "_Raises":
+        return _Raises(self, site)
+
+
+class _Raises:
+    """Sealed `with pytest.raises(E, match=M):` - records which exception the block raised (or that it raised
+    none); the expected type and message pattern are only in sealed.json and are checked by the root."""
+
+    def __init__(self, rec: _Obs, site: int) -> None:
+        self.rec, self.site, self.value, self.type = rec, site, None, None
+
+    def __enter__(self) -> "_Raises":
+        return self
+
+    def __exit__(self, et, ev, tb) -> bool:
+        if et is not None and str(getattr(et, "__module__", "")).startswith(("_pytest", "pytest")):
+            return False  # pytest's own control flow (fail/skip) is not the code under test raising
+        rec = None
+        if ev is not None:
+            self.value, self.type = ev, et
+            try:
+                msg = str(ev)
+            except Exception:  # noqa: BLE001
+                msg = "<unprintable>"
+            rec = [[c.__name__ for c in et.__mro__], msg]
+        self.rec.obs(self.site, (rec,))
+        return True
 
 
 class OutcomeCollector:
@@ -164,6 +269,7 @@ def run_pytest(repo: str, targets: list[str], extra: list[str] | None = None,
     if obs is not None:  # sealed tests `import _taskmint_obs as _tm` and call _tm.obs(site, values)
         mod = types.ModuleType("_taskmint_obs")
         mod.obs = obs.obs
+        mod.raises = obs.raises
         sys.modules["_taskmint_obs"] = mod
     collector = OutcomeCollector(obs)
     args = ["-q", "-p", "no:cacheprovider", "--continue-on-collection-errors", "--rootdir", repo,
@@ -249,6 +355,8 @@ def verify(repo: str, f2p_path: str, p2p_path: str, canary_path: str, out_dir: s
     note = ""
     sealed = json.loads(Path(sealed_path).read_text()) if sealed_path and Path(sealed_path).exists() else None
     if sealed is not None:
+        sealed = with_regression_checks(sealed, Path(sealed_path).with_name("sealed_p2p.json"))
+    if sealed is not None:
         canary_ids = []  # no expected values in the sandbox: nothing for a canary to protect
     else:
         try:
@@ -279,25 +387,33 @@ def verify(repo: str, f2p_path: str, p2p_path: str, canary_path: str, out_dir: s
         [sys.executable, "-I", str(work / "grade.py"), "outcomes", "--repo", repo, "--fd", str(w),
          *(["--obs"] if sealed is not None else []), *files],
         env=env, cwd=repo, pass_fds=(w,), user=pw.pw_uid, group=pw.pw_gid, extra_groups=[],
-        stdin=subprocess.DEVNULL)
+        stdin=subprocess.DEVNULL, start_new_session=True)
     os.close(w)
     try:
         code = child.wait(timeout=840)
     except subprocess.TimeoutExpired:
-        child.kill()
+        code = None
+    import signal
+    try:  # the whole process group: a grandchild left holding the pipe open would stall the reader
+        os.killpg(child.pid, signal.SIGKILL)
+    except OSError:
+        pass
+    if code is None:
         code = child.wait()
     reader.join(timeout=30)
     try:
         if len(got) != 1:
             raise ValueError(f"expected exactly one report from the test process, got {len(got)}")
-        report = json.loads(got[0])
+        report = json.loads(got[0], parse_constant=_reject_constant)
         if not report.get("session_finished"):
             raise ValueError("the report does not come from a finished pytest session")
         if code != 0:
             raise ValueError(f"the test process exited with code {code}")
         outcomes = report["outcomes"]
         if sealed is not None:
-            outcomes = judge(outcomes, report.get("obs") or {}, sealed)
+            names = sealed.get("names", {})
+            f = sealed.get("file")
+            outcomes = judge(unmask(outcomes, names, f), unmask(report.get("obs") or {}, names, f), sealed)
     except Exception as e:  # noqa: BLE001 - missing/garbled report counts as a failed run
         outcomes, note = {}, note or f"no outcomes from the test process: {e}"
     reward, f2p_passed, p2p_failed = compute_reward(f2p_eff, p2p, outcomes)

@@ -22,7 +22,8 @@ def baseline_pass(work: Path) -> set[str]:
 
 
 def baseline(cfg: RepoConfig, base: Path, work: Path) -> set[str]:
-    cache = work / f"baseline-{cfg.base_commit[:12]}.json"
+    import pytest  # test ids of parametrized tests change between pytest versions
+    cache = work / f"baseline-{cfg.base_commit[:12]}-pytest{pytest.__version__}.json"
     if cache.exists():
         return set(json.loads(cache.read_text()))
     wt = make_worktree(base, work / "wt-baseline", cfg.base_commit)

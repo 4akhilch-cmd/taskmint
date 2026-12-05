@@ -1,0 +1,22 @@
+name: seal-regression-tests
+
+# Builds the sealed copy of click's own regression tests (PASS_TO_PASS) on Linux, the verifier's platform:
+# which checks run, and in which order, can differ by platform. Output: artifact `sealed-p2p`
+# (files/tests/**/*.py + sealed_p2p.json), copied into every task's tests/ by `python -m taskmint.package_p2p`.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: python:3.12-slim
+    steps:
+      - run: apt-get update && apt-get install -y --no-install-recommends git ca-certificates
+      - uses: actions/checkout@v4
+      - run: git config --global --add safe.directory '*'
+      - run: pip install "pytest==9.0.2"
+      - run: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m taskmint.seal build-p2p out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sealed-p2p
+          path: out

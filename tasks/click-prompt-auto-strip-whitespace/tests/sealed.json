@@ -1,190 +1,485 @@
 {
  "file": "tests/test_feature_prompt_auto_strip_whitespace.py",
  "sites": {
-  "0": "__v[0] == 0",
-  "1": "'VAL:alice:END' in __v[0]",
-  "2": "__v[0] == 0",
-  "3": "'VAL:  alice  :END' in __v[0]",
-  "4": "__v[0] == 0",
-  "5": "'VAL:alice:END' in __v[0]",
-  "6": "__v[0] == 0",
-  "7": "'VAL:hello world:END' in __v[0]",
-  "8": "__v[0] == 0",
-  "9": "'VAL:foo:END' in __v[0]",
-  "10": "__v[0] == 0",
-  "11": "'VAL:proc(test):END' in __v[0]",
-  "12": "__v[0] == 0",
-  "13": "'VAL: \\t hello \\t :END' in __v[0]",
-  "14": "__v[0] == 0",
-  "15": "'VAL:proc(  test  ):END' in __v[0]",
-  "16": "__v[0] == 0",
-  "17": "\"Error: '  foo  ' is not one of 'foo', 'bar'.\" in __v[0]",
-  "18": "'VAL:foo:END' in __v[0]",
-  "19": "__v[0] == 0",
-  "20": "'VAL:fallback:END' in __v[0]",
-  "21": "__v[0] == 0",
-  "22": "'VAL:valid_name:END' in __v[0]",
-  "23": "__v[0] == 0",
-  "24": "'VAL:   :END' in __v[0]",
-  "25": "__v[0] == 0",
-  "26": "'A:  s1  :B:s2:END' in __v[0]",
-  "27": "__v[0] == 0",
-  "28": "'A:n:B:  s  :END' in __v[0]",
-  "29": "__v[0] == 0",
-  "30": "'VAL:my_secret:END' in __v[0]",
-  "31": "__v[0] == 0",
-  "32": "'VAL:  my_secret  :END' in __v[0]",
-  "33": "__v[0] == 0",
-  "34": "'VAL:secret123:END' in __v[0]",
-  "35": "__v[0] == 0",
-  "36": "'VAL:  secret123  :END' in __v[0]",
-  "37": "__v[0] == 0",
-  "38": "'Error: The two entered values do not match.' in __v[0]",
-  "39": "'VAL:  secret123:END' in __v[0]",
-  "40": "__v[0] == 0",
-  "41": "'VAL:alice:END' in __v[0]",
+  "0": "(__v[0] == 0) and ('VAL:alice:END' in __v[1])",
+  "2": "(__v[0] == 0) and ('VAL:  alice  :END' in __v[1])",
+  "4": "(__v[0] == 0) and ('VAL:alice:END' in __v[1])",
+  "6": "(__v[0] == 0) and ('VAL:hello world:END' in __v[1])",
+  "8": "(__v[0] == 0) and ('VAL:foo:END' in __v[1])",
+  "10": "(__v[0] == 0) and ('VAL:proc(test):END' in __v[1])",
+  "12": "(__v[0] == 0) and ('VAL: \\t hello \\t :END' in __v[1])",
+  "14": "(__v[0] == 0) and ('VAL:proc(  test  ):END' in __v[1])",
+  "16": "((__v[0] == 0) and (\"Error: '  foo  ' is not one of 'foo', 'bar'.\" in __v[1])) and ('VAL:foo:END' in __v[1])",
+  "19": "(__v[0] == 0) and ('VAL:fallback:END' in __v[1])",
+  "21": "(__v[0] == 0) and ('VAL:valid_name:END' in __v[1])",
+  "23": "(__v[0] == 0) and ('VAL:   :END' in __v[1])",
+  "25": "(__v[0] == 0) and ('A:  s1  :B:s2:END' in __v[1])",
+  "27": "(__v[0] == 0) and ('A:n:B:  s  :END' in __v[1])",
+  "29": "(__v[0] == 0) and ('VAL:my_secret:END' in __v[1])",
+  "31": "(__v[0] == 0) and ('VAL:  my_secret  :END' in __v[1])",
+  "33": "(__v[0] == 0) and ('VAL:secret123:END' in __v[1])",
+  "35": "(__v[0] == 0) and ('VAL:  secret123  :END' in __v[1])",
+  "37": "((__v[0] == 0) and ('Error: The two entered values do not match.' in __v[1])) and ('VAL:  secret123:END' in __v[1])",
+  "40": "(__v[0] == 0) and ('VAL:alice:END' in __v[1])",
   "42": "__v[0] == 'alice'",
-  "43": "__v[0] == 0",
-  "44": "'VAL:  fallback  :END' in __v[0]",
-  "45": "__v[0] == 0",
-  "46": "'VAL:  fallback  :END' in __v[0]",
-  "47": "__v[0] == 0",
-  "48": "'Error: The two entered values do not match.' in __v[0]",
-  "49": "'A:  s1  :B:s2:END' in __v[0]",
-  "50": "__v[0] == 0",
-  "51": "'do not match' not in __v[0]",
-  "52": "'VAL:secret:END' in __v[0]",
-  "53": "__v[0] == 0",
-  "54": "'do not match' not in __v[0]",
-  "55": "'VAL:s2:END' in __v[0]",
-  "56": "__v[0] == 0",
-  "57": "'do not match' not in __v[0]",
-  "58": "'VAL:abc:END' in __v[0]",
-  "59": "__v[0] == 0",
-  "60": "'do not match' not in __v[0]",
-  "61": "'VAL:  fallback  :END' in __v[0]"
+  "43": "(__v[0] == 0) and ('VAL:  fallback  :END' in __v[1])",
+  "45": "(__v[0] == 0) and ('VAL:  fallback  :END' in __v[1])",
+  "47": "((__v[0] == 0) and ('Error: The two entered values do not match.' in __v[1])) and ('A:  s1  :B:s2:END' in __v[1])",
+  "50": "((__v[0] == 0) and ('do not match' not in __v[1])) and ('VAL:secret:END' in __v[1])",
+  "53": "((__v[0] == 0) and ('do not match' not in __v[1])) and ('VAL:s2:END' in __v[1])",
+  "56": "((__v[0] == 0) and ('do not match' not in __v[1])) and ('VAL:abc:END' in __v[1])",
+  "59": "((__v[0] == 0) and ('do not match' not in __v[1])) and ('VAL:  fallback  :END' in __v[1])"
  },
  "sequences": {
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r1_accepts_auto_strip_param_false": [
-   2,
-   3
+   2
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r1_accepts_auto_strip_param_true": [
-   0,
-   1
+   0
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r1_default_auto_strip_is_true": [
-   4,
-   5
+   4
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r2_auto_strip_strips_unicode_and_control_whitespace": [
    40,
-   41,
    42
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r2_auto_strip_true_before_choice_conversion": [
-   8,
-   9
+   8
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r2_auto_strip_true_before_value_proc": [
-   10,
-   11
+   10
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r2_auto_strip_true_strips_leading_trailing_whitespace": [
-   6,
-   7
+   6
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r3_auto_strip_false_fails_choice_match": [
-   16,
-   17,
-   18
+   16
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r3_auto_strip_false_preserves_whitespace": [
-   12,
-   13
+   12
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r3_auto_strip_false_with_value_proc": [
-   14,
-   15
+   14
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_auto_strip_false_whitespace_only_keeps_spaces": [
-   23,
-   24
+   23
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_default_value_not_stripped": [
    43,
-   44,
-   45,
-   46
+   45
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_whitespace_only_returns_default": [
-   19,
-   20
+   19
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_whitespace_only_without_default_reprompts": [
-   21,
-   22
+   21
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_explicit_none_behaves_like_omitted": [
-   27,
-   28
+   27
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_confirmation_omitted_preserves_and_explicit_true_strips": [
-   47,
-   48,
-   49
+   47
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_explicit_auto_strip_false": [
-   31,
-   32
+   31
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_explicit_auto_strip_true": [
-   29,
-   30
+   29
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_omitted_preserves_but_explicit_true_strips": [
-   25,
-   26
+   25
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_auto_strip_false_matches": [
-   35,
-   36
+   35
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_auto_strip_true_matches": [
-   33,
-   34
+   33
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_mismatch_when_auto_strip_false": [
-   37,
-   38,
-   39
+   37
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_strips_leading_whitespace": [
-   50,
-   51,
-   52
+   50
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_default_confirmed_after_stripping": [
    59,
-   60,
-   61,
-   59,
-   60,
-   61
+   59
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_hidden_confirmation_stripped_when_explicitly_enabled": [
-   53,
-   54,
-   55
+   53
   ],
   "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_whitespace_only_confirmation_is_empty_and_repeated": [
-   56,
-   57,
-   58
+   56
   ]
+ },
+ "sizes": {
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r1_accepts_auto_strip_param_false": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     38,
+     2
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r1_accepts_auto_strip_param_true": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     34,
+     2
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r1_default_auto_strip_is_true": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     34,
+     2
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r2_auto_strip_strips_unicode_and_control_whitespace": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     46,
+     2
+    ]
+   ],
+   null
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r2_auto_strip_true_before_choice_conversion": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     43,
+     2
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r2_auto_strip_true_before_value_proc": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     39,
+     2
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r2_auto_strip_true_strips_leading_trailing_whitespace": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     50,
+     2
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r3_auto_strip_false_fails_choice_match": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     113,
+     4
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r3_auto_strip_false_preserves_whitespace": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     46,
+     2
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r3_auto_strip_false_with_value_proc": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     43,
+     2
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_auto_strip_false_whitespace_only_keeps_spaces": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     37,
+     2
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_default_value_not_stripped": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     59,
+     2
+    ]
+   ],
+   [
+    [
+     1,
+     0
+    ],
+    [
+     47,
+     2
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_whitespace_only_returns_default": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     42,
+     2
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r4_whitespace_only_without_default_reprompts": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     51,
+     3
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_explicit_none_behaves_like_omitted": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     42,
+     3
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_confirmation_omitted_preserves_and_explicit_true_strips": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     178,
+     8
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_explicit_auto_strip_false": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     35,
+     2
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_explicit_auto_strip_true": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     31,
+     2
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r5_hide_input_omitted_preserves_but_explicit_true_strips": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     42,
+     3
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_auto_strip_false_matches": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     90,
+     3
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_auto_strip_true_matches": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     84,
+     3
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_prompt_mismatch_when_auto_strip_false": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     190,
+     6
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_confirmation_strips_leading_whitespace": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     72,
+     3
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_default_confirmed_after_stripping": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     82,
+     3
+    ]
+   ],
+   [
+    [
+     1,
+     0
+    ],
+    [
+     86,
+     3
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_hidden_confirmation_stripped_when_explicitly_enabled": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     51,
+     3
+    ]
+   ]
+  ],
+  "tests/test_feature_prompt_auto_strip_whitespace.py::test_r6_whitespace_only_confirmation_is_empty_and_repeated": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     90,
+     4
+    ]
+   ]
+  ]
+ },
+ "names": {
+  "test_c001": "test_r1_accepts_auto_strip_param_true",
+  "test_c002": "test_r1_accepts_auto_strip_param_false",
+  "test_c003": "test_r1_default_auto_strip_is_true",
+  "test_c004": "test_r2_auto_strip_true_strips_leading_trailing_whitespace",
+  "test_c005": "test_r2_auto_strip_true_before_choice_conversion",
+  "test_c006": "test_r2_auto_strip_true_before_value_proc",
+  "test_c007": "test_r3_auto_strip_false_preserves_whitespace",
+  "test_c008": "test_r3_auto_strip_false_with_value_proc",
+  "test_c009": "test_r3_auto_strip_false_fails_choice_match",
+  "test_c010": "test_r4_whitespace_only_returns_default",
+  "test_c011": "test_r4_whitespace_only_without_default_reprompts",
+  "test_c012": "test_r4_auto_strip_false_whitespace_only_keeps_spaces",
+  "test_c013": "test_r5_hide_input_omitted_preserves_but_explicit_true_strips",
+  "test_c014": "test_r5_explicit_none_behaves_like_omitted",
+  "test_c015": "test_r5_hide_input_explicit_auto_strip_true",
+  "test_c016": "test_r5_hide_input_explicit_auto_strip_false",
+  "test_c017": "test_r6_confirmation_prompt_auto_strip_true_matches",
+  "test_c018": "test_r6_confirmation_prompt_auto_strip_false_matches",
+  "test_c019": "test_r6_confirmation_prompt_mismatch_when_auto_strip_false",
+  "test_c020": "test_r2_auto_strip_strips_unicode_and_control_whitespace",
+  "test_c021": "test_r4_default_value_not_stripped",
+  "test_c022": "test_r5_hide_input_confirmation_omitted_preserves_and_explicit_true_strips",
+  "test_c023": "test_r6_confirmation_strips_leading_whitespace",
+  "test_c024": "test_r6_hidden_confirmation_stripped_when_explicitly_enabled",
+  "test_c025": "test_r6_whitespace_only_confirmation_is_empty_and_repeated",
+  "test_c026": "test_r6_default_confirmed_after_stripping"
  },
  "asserts_total": 62,
  "asserts_sealed": 62,
+ "raises_total": 0,
+ "raises_sealed": 0,
  "asserts_open_with_literals": 0,
  "tests_without_sealed_check": []
 }
