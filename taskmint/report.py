@@ -79,24 +79,28 @@ def diversity(tasks: list[Path]) -> dict:
 def cross_task_matrix(tasks: list[Path], work: Path) -> dict:
     """Apply solution i, run feature tests of task j (host). Diagonal must be 1.0; off-diagonal
     shows behavioural independence (a solution for one task does not solve another)."""
-    from .repo import CLICK, ensure_base, make_worktree, outcomes, apply_patch, reset_clean
-    base = ensure_base(CLICK, work)
-    wt = make_worktree(base, work / "wt-matrix", CLICK.base_commit)
+    from .repo import ensure_base, make_worktree, outcomes, apply_patch, reset_clean, repo_for_task
     names = [t.name for t in tasks]
     m = []
     for ti in tasks:
+        cfg = repo_for_task(ti)
+        base = ensure_base(cfg, work)
+        wt = make_worktree(base, work / ("wt-matrix" if cfg.name == "click" else f"wt-matrix-{cfg.name}"), cfg.base_commit)
         reset_clean(wt)
         apply_patch(wt, (ti / "solution" / "solution.patch").read_text(encoding="utf-8"))
         row = []
         for tj in tasks:
+            if repo_for_task(tj).name != cfg.name:
+                row.append(0.0)  # a solution for another repository cannot solve this one
+                continue
             f = next((tj / "tests" / "feature").glob("*.py"))
             (wt / "tests" / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
-            o = outcomes(wt, CLICK, [f"tests/{f.name}"])
+            o = outcomes(wt, cfg, [f"tests/{f.name}"])
             (wt / "tests" / f.name).unlink()
             vals = [v for k, v in o.items() if not k.startswith("<")]
             row.append(round(sum(v == "passed" for v in vals) / len(vals), 3) if vals else 0.0)
         m.append(row)
-    reset_clean(wt)
+        reset_clean(wt)
     return {"tasks": names, "matrix": m,
             "diagonal_all_one": all(m[i][i] == 1.0 for i in range(len(m))),
             "max_off_diagonal": max([m[i][j] for i in range(len(m)) for j in range(len(m)) if i != j] or [0.0])}
@@ -193,7 +197,7 @@ def site_data(tasks: list[Path], work: Path, div: dict, ctm: dict) -> dict:
     out_tasks = []
     for t in tasks:
         meta = _toml_meta(t)
-        slug = t.name.removeprefix("click-")
+        slug = t.name.split("-", 1)[1] if t.name.split("-", 1)[0] in ("click", "humanize") else t.name
         s = states.get(slug, {})
         v = val.get(t.name, {})
         b = blind.get(t.name)
