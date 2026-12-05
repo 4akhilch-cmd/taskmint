@@ -199,7 +199,7 @@ def _call_geminicli(spec: ModelSpec, system: str, prompt: str, temperature: floa
             + ("\nReturn ONLY the JSON object." if json_mode else ""))
     with tempfile.TemporaryDirectory(prefix="tm-gcli-") as scratch:
         proc = subprocess.run(
-            [exe, "-m", spec.model, "-o", "json", "--approval-mode", "plan", "-p", " "],
+            [exe, "-m", spec.model, "-o", "json", "--approval-mode", "plan", "--skip-trust", "-p", " "],
             input=full, capture_output=True, text=True, encoding="utf-8", errors="replace",
             cwd=scratch, timeout=1200)
     raw = proc.stdout.strip()

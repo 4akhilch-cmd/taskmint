@@ -813,18 +813,18 @@
   }
  ],
  "usage": {
-  "calls": 170,
-  "prompt_tokens": 2148290,
-  "output_tokens": 1004765,
-  "seconds": 16496.0,
+  "calls": 176,
+  "prompt_tokens": 2217359,
+  "output_tokens": 1049188,
+  "seconds": 16944.1,
   "by_model": {
    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": 31,
    "gemini2:gemini-3.5-flash": 43,
    "gemini:gemini-3.6-flash": 18,
    "gemini:gemini-3.5-flash": 24,
-   "deepseek:deepseek-v4-pro": 30,
-   "groq:openai/gpt-oss-120b": 1,
-   "deepseek:deepseek-flash": 17,
+   "deepseek:deepseek-v4-pro": 31,
+   "groq:openai/gpt-oss-120b": 3,
+   "deepseek:deepseek-flash": 20,
    "openrouter:nvidia/nemotron-3.5-super-vl:free": 6
   }
  }

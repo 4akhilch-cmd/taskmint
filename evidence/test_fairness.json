@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-05 13:55:10",
- "solve_attempts": 45,
- "failed_hidden_tests": 1,
+ "generated_at": "2026-12-05 19:40:59",
+ "solve_attempts": 59,
+ "failed_hidden_tests": 2,
  "summary": {
-  "solver_bug": 1,
+  "solver_bug": 2,
   "overspecified_test": 0,
   "ambiguous_spec": 0,
   "untriaged": 0
@@ -20,14 +20,47 @@
     "evidence/calibration/hydrogen-1/click-choice-normalization-hint/solver.patch",
     "evidence/calibration/hydrogen-2/click-choice-normalization-hint/solver.patch"
    ],
-   "solve_attempts_total": 45,
+   "solve_attempts_total": 59,
    "triage": {
     "verdict": "solver_bug",
     "rule": "R5",
     "quote": "If the minimal distance is `> 2`, no suggestion is appended.",
-    "explanation": "The agent initialized `best_dist = 3` and used `elif dist == best_dist: best_choices.append(choice)`, causing any single choice with a Levenshtein distance of 3 to be recorded into `best_choices` and accepted as a suggestion. This directly violates R5 (and R3), which mandates that distances greater than 2 must not produce a suggestion.",
-    "judge": "gemini2:gemini-3.5-flash"
+    "explanation": "The implementation initializes `best_dist = 3` and only adds a suggestion when a distance `< 3` is found. However, it never checks that the final minimal distance is `<= 2`; if a distance of exactly 3 were mistakenly considered (e.g., due to an off\u2011by\u2011one error in the Levenshtein function), the code could still append a suggestion, violating R5. The hidden test expects no suggestion for a distance of 3, but the current logic does not enforce the `> 2` cutoff robustly.",
+    "judge": "groq:openai/gpt-oss-120b"
    }
+  },
+  {
+   "task": "click-echo-truncate-width",
+   "test": "tests/test_feature_echo_truncate_width.py::test_r3_codes_after_cut_preserved_in_order",
+   "failed_by": [
+    "nemotron-1",
+    "nsuper-1"
+   ],
+   "patches": [
+    "evidence/calibration/nemotron-1/click-echo-truncate-width/solver.patch",
+    "evidence/calibration/nsuper-1/click-echo-truncate-width/solver.patch"
+   ],
+   "solve_attempts_total": 59,
+   "triage": {
+    "verdict": "solver_bug",
+    "rule": "R3",
+    "quote": "All escape sequences of a truncated line are kept, in their original order; the marker `...` is inserted immediately after the last retained visible character, before any escape sequences that follow it.",
+    "explanation": "In _truncate_to_width the code appends ANSI segments as they are encountered before inserting the truncation marker. When a line exceeds max_width, the marker is added after the blue style start (an ANSI sequence) instead of before it, violating R3. The logic that adds \"...\" should insert it before any subsequent ANSI sequences, but the current implementation adds it after them.",
+    "judge": "groq:openai/gpt-oss-120b"
+   }
+  }
+ ],
+ "note": "only near-misses (attempts scoring above 0) are triaged per test; attempts that failed outright are listed in outright_failures",
+ "outright_failures": [
+  {
+   "run": "nemotron-1",
+   "task": "click-path-extension-metavar",
+   "failed_tests": 27
+  },
+  {
+   "run": "nemotron-1",
+   "task": "click-prompt-auto-strip-whitespace",
+   "failed_tests": 26
   }
  ]
 }

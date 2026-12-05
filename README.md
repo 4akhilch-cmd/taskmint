@@ -35,7 +35,7 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 | Cross-task leakage | max off-diagonal **0.0** (each reference solves only its own task) |
 | Independent solves | **37/41** attempts at 1.0 across 5 models (claude-sonnet-5.5, gemini-4-hydrogen, gemini-4-neon, nemotron-3-ultra, nemotron-3.5-super) |
 | Requirement coverage | **34/34** spec rules have at least one graded `test_rN_*` hidden test (min 2 per rule) |
-| Test fairness (solver-failure triage) | **1** hidden test was ever failed by an independent solver (45 attempts): 1 solver bug, 0 overspecified test, 0 ambiguous spec |
+| Test fairness (solver-failure triage) | **2** hidden tests were ever failed by an independent solver (59 attempts): 2 solver bug, 0 overspecified test, 0 ambiguous spec (2 attempts that failed outright, e.g. code that did not compile, are not triaged per test) |
 | Discrimination | **0/5** tasks in the informative 30-70% solve band (solve rates 75%-100%); see Limitations |
 | Selection funnel | 63 ideas -> 54 novel -> 24 attempted -> 6 passed every gate -> 5 shipped after review |
 <!-- claims:glance:end -->

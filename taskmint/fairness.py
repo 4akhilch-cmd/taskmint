@@ -73,6 +73,9 @@ def _test_source(task: Path, nodeid: str) -> str:
     return f"# test {nodeid} not found in the current feature tests"
 
 
+OUTRIGHT: list[dict] = []
+
+
 def failures() -> list[dict]:
     """Every (task, hidden test) an independent solver failed, with who failed it and their diff."""
     runs = []
@@ -87,6 +90,9 @@ def failures() -> list[dict]:
             if not isinstance(r, dict) or r.get("reward") is None:
                 continue
             attempts += 1
+            if not r.get("reward"):  # failed outright (no compile, crash, floor): says nothing about one test
+                OUTRIGHT.append({"run": run, "task": task, "failed_tests": len(r.get("failed_feature_tests", []))})
+                continue
             for nodeid in r.get("failed_feature_tests", []):
                 item = found.setdefault((task, nodeid), {"task": task, "test": nodeid, "failed_by": [], "patches": []})
                 item["failed_by"].append(run)
@@ -135,7 +141,9 @@ def main(argv: list[str] | None = None) -> int:
         for r in json.loads(f.read_text(encoding="utf-8")).values() if isinstance(r, dict) and r.get("reward") is not None)
     summary = {v: sum(1 for i in items if i["triage"]["verdict"] == v) for v in (*VERDICTS, "untriaged")}
     out = {"generated_at": time.strftime("%Y-%m-%d %H:%M:%S"), "solve_attempts": attempts,
-           "failed_hidden_tests": len(items), "summary": summary, "failures": items}
+           "failed_hidden_tests": len(items), "summary": summary, "failures": items,
+           "note": "only near-misses (attempts scoring above 0) are triaged per test; attempts that failed outright "
+                   "are listed in outright_failures", "outright_failures": OUTRIGHT}
     (EV / "test_fairness.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     bad = summary["overspecified_test"] + summary["ambiguous_spec"]
     print(f"== {len(items)} hidden tests failed by an independent solver over {attempts} attempts: {summary}")

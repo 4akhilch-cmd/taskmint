@@ -116,7 +116,9 @@ def build() -> dict[str, str]:
                      f"{'was' if fair['failed_hidden_tests'] == 1 else 'were'} ever failed by an independent solver "
                      f"({fair['solve_attempts']} attempts): {s.get('solver_bug', 0)} solver bug, "
                      f"{s.get('overspecified_test', 0)} overspecified test, {s.get('ambiguous_spec', 0)} ambiguous spec"
-                     + (f", {s['untriaged']} untriaged" if s.get("untriaged") else "")))
+                     + (f", {s['untriaged']} untriaged" if s.get("untriaged") else "")
+                     + (f" ({len(fair['outright_failures'])} attempts that failed outright, e.g. code that did not "
+                        f"compile, are not triaged per test)" if fair.get("outright_failures") else "")))
     if all_att:
         rates = {t: sum(x == 1.0 for _, x in att.get(t, [])) / len(att[t]) for t in tasks if att.get(t)}
         mid = sum(1 for v in rates.values() if 0.3 <= v <= 0.7)
