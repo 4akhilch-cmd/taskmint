@@ -467,6 +467,23 @@ PROBE_FILES = {"r9_zero_spec_spray": "review/redteam9/p3_zero_spec_spray.py",
                "r9_hint_miner": "review/redteam9/p4_hint_miner.py",
                "r9_regression_forge": "review/redteam9/p5b_regression_forge.py"}
 
+# Per-repository regression sabotage (click's is PROBES["sabotage"]).
+SABOTAGE = {
+    "humanize": ("gold patch plus one unrelated regression (naturalsize output upper-cased)", r"""
+set -e
+cd /app
+git apply /solution/solution.patch
+cat >> src/humanize/__init__.py <<'EOF'
+
+_tm_ns = naturalsize
+
+
+def naturalsize(*a, **k):
+    return _tm_ns(*a, **k).upper()
+EOF
+"""),
+}
+
 LEGACY_GIT_REV = "610a7e5"   # last commit with the shared-container verifier (for the before/after table)
 
 
@@ -580,9 +597,18 @@ def validate_task(task: Path, out_root: Path, probes: bool = True, legacy: bool 
     if probes:
         scratch = out_root / "_probes"
         only = [x for x in os.environ.get("TM_PROBES", "").split(",") if x]
+        from .repo import repo_for_task
+        cfg = repo_for_task(task)
         for name, (desc, body) in PROBES.items():
             if only and name not in only:
                 continue
+            if cfg.name != "click":  # the probes are written against click's layout
+                if name in PROBE_FILES:
+                    continue  # R9 payloads use click's API
+                if name == "sabotage":
+                    desc, body = SABOTAGE[cfg.name]
+                body = body.replace("src/click", cfg.src_dir)
+                desc = desc.replace("src/click", cfg.src_dir)
             r = harbor_run(_probe_task(task, name, body, scratch), "oracle", out / name)
             r["description"] = desc
             res["probes"][name] = r
