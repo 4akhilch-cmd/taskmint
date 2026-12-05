@@ -1,5 +1,5 @@
 diff --git a/src/click/termui.py b/src/click/termui.py
-index 8fe0085..bdd3623 100644
+index 8fe0085..e69eaab 100644
 --- a/src/click/termui.py
 +++ b/src/click/termui.py
 @@ -147,6 +147,7 @@ def prompt(
@@ -26,40 +26,41 @@ index 8fe0085..bdd3623 100644
  ) -> V:
      """Prompts a user for input.  This is a convenience function that can
      be used to prompt a user for input later.
-@@ -205,6 +208,10 @@ def prompt(
+@@ -205,6 +208,11 @@ def prompt(
                           For example if type is a Choice of either day or week,
                           show_choices is true and text is "Group by" then the
                           prompt will be "Group by (day, week): ".
-+    :param auto_strip: Strip leading and trailing whitespace from user input.
-+                       Defaults to ``True`` when ``hide_input`` is ``False``,
-+                       and ``False`` when ``hide_input`` is ``True`` unless
-+                       explicitly passed.
++    :param auto_strip: Strip leading and trailing whitespace from user
++                       input before checking for empty input and before
++                       type conversion or ``value_proc`` execution. When
++                       ``None`` (the default), whitespace is stripped
++                       unless ``hide_input`` is ``True``.
  
      .. versionchanged:: 8.5.0
          Generically typed: the return type is narrowed by ``type``,
-@@ -231,11 +238,13 @@ def prompt(
-         Added the `err` parameter.
+@@ -232,10 +240,13 @@ def prompt(
  
      """
+ 
 +    if auto_strip is None:
 +        auto_strip = not hide_input
- 
++
      def prompt_func(text: str) -> str:
          f = hidden_prompt_func if hide_input else visible_prompt_func
          try:
 -            return _readline_prompt(f, text, err)
-+            val = _readline_prompt(f, text, err)
++            value = _readline_prompt(f, text, err)
          except (KeyboardInterrupt, EOFError):
              # getpass doesn't print a newline if the user aborts input with ^C.
              # Allegedly this behavior is inherited from getpass(3).
-@@ -244,6 +253,11 @@ def prompt(
+@@ -244,6 +255,11 @@ def prompt(
                  echo(None, err=err)
              raise Abort() from None
  
 +        if auto_strip:
-+            return val.strip()
++            value = value.strip()
 +
-+        return val
++        return value
 +
      if value_proc is None:
          value_proc = convert_type(type, default)

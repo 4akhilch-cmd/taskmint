@@ -1,13 +1,10 @@
 {
- "patch_lines": 154,
- "instruction_matches_current": false,
- "graded_at_tasks_commit": "6a1edcb",
- "reward": 0.8667,
- "f2p_passed": 13,
+ "patch_lines": 115,
+ "instruction_matches_current": true,
+ "graded_at_tasks_commit": "950dfcd",
+ "reward": 1.0,
+ "f2p_passed": 15,
  "f2p_total": 15,
  "regressions": 0,
- "failed_feature_tests": [
-  "tests/test_feature_cli_runner_env_reset.py::test_r3_isolation_reset_true_environ_is_exactly_runner_and_env",
-  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_environ_has_no_host_keys"
- ]
+ "failed_feature_tests": []
 }

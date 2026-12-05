@@ -179,12 +179,12 @@ async function icon(Comp, color, size = 256) {
   // ---------- 7. per task table
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
   s.addText("Validation evidence per task", { placeholder: "title" });
-  const th = ["Task", "Area", "F2P", "Mutation", "nop", "oracle", "tamper", "sabotage"].map(head);
-  s.addTable([th, ...D.tasks.map((t) => [t.name, t.axis, String(t.f2p), t.mutation, t.nop, t.oracle, t.tamper, t.sabotage])], {
-    x: 0.5, y: 1.2, w: 9.0, colW: [2.75, 1.55, 0.6, 0.95, 0.7, 0.8, 0.8, 0.85], fontSize: 11, color: C.text1,
+  const th = ["Task", "Area", "F2P", "Mutation", "nop", "oracle", "tamper", "sabotage", "blind"].map(head);
+  s.addTable([th, ...D.tasks.map((t) => [t.name, t.axis, String(t.f2p), t.mutation, t.nop, t.oracle, t.tamper, t.sabotage, t.blind])], {
+    x: 0.5, y: 1.2, w: 9.0, colW: [2.55, 1.45, 0.55, 0.9, 0.6, 0.7, 0.7, 0.8, 0.75], fontSize: 11, color: C.text1,
     border: { type: "solid", pt: 0.5, color: HEX.accent5 }, rowH: 0.42, valign: "middle", margin: 0.05,
   });
-  txt(s, `Harbor ${D.harbor_version} in Docker on GitHub Actions; ${D.p2p.toLocaleString("en-US")} pass-to-pass tests per task, any P2P failure → reward 0. Cross-task matrix: each reference patch solves only its own task (off-diagonal ${D.max_off_diag}).`,
+  txt(s, `Harbor ${D.harbor_version} in Docker on GitHub Actions; ${D.p2p.toLocaleString("en-US")} pass-to-pass tests per task, any P2P failure → reward 0. Cross-task matrix: each reference patch solves only its own task (off-diagonal ${D.max_off_diag}). Blind: a fresh Gemini 4 agent given only instruction.md, graded by the real verifier.`,
     { x: 0.5, y: 4.0, w: 9, h: 0.8, fontSize: 12, color: C.accent4 });
 
   // ---------- 8. quality funnel + review loop

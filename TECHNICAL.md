@@ -111,8 +111,10 @@ No model output is trusted without execution: every claim a task makes is checke
   (cross-task symbol overlap is 0.0), but a larger run would spread across more modules.
 - `mutation_score` counts mutants killed by the feature tests alone. `mutation_score_with_regression` also
   runs the changed module's existing test file, which the verifier runs too (any P2P failure scores 0).
-- Blind solves use one independent model, and not every task has one yet (see the dataset card). One solver is
-  evidence of solvability, not a difficulty estimate. A solve made against an earlier revision of a spec is
-  labelled as such and re-graded against the current tests.
+- Every task has a blind solve against its current spec (Gemini 4 Neon Medium, one fresh agent per task, 3-5
+  minutes each, all reward 1.0; solver diffs and notes in `evidence/blind/`). This shows the specs are
+  sufficient on their own, but one solver is not a difficulty estimate: a frontier agent clearing all five
+  suggests these tasks sit at the easier end, and a larger run should add harder multi-file tasks and
+  several solver models to calibrate difficulty.
 - Replaying the LLM cache reproduces the packages as generated. The shipped tasks also carry the review edits
   (`review/`), each re-verified by `taskmint recheck`.

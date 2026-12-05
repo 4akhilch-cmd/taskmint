@@ -1,7 +1,7 @@
 {
- "patch_lines": 66,
- "instruction_matches_current": false,
- "graded_at_tasks_commit": "6a1edcb",
+ "patch_lines": 67,
+ "instruction_matches_current": true,
+ "graded_at_tasks_commit": "950dfcd",
  "reward": 1.0,
  "f2p_passed": 19,
  "f2p_total": 19,

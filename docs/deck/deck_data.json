@@ -50,7 +50,8 @@
    "tamper": "0.0",
    "sabotage": "0.0",
    "pass": true,
-   "p2p": 2410
+   "p2p": 2410,
+   "blind": "1.0"
   },
   {
    "name": "cli-runner-env-reset",
@@ -66,7 +67,8 @@
    "tamper": "0.0",
    "sabotage": "0.0",
    "pass": true,
-   "p2p": 2410
+   "p2p": 2410,
+   "blind": "1.0"
   },
   {
    "name": "echo-truncate-width",
@@ -82,7 +84,8 @@
    "tamper": "0.0",
    "sabotage": "0.0",
    "pass": true,
-   "p2p": 2410
+   "p2p": 2410,
+   "blind": "1.0"
   },
   {
    "name": "path-extension-metavar",
@@ -98,7 +101,8 @@
    "tamper": "0.0",
    "sabotage": "0.0",
    "pass": true,
-   "p2p": 2410
+   "p2p": 2410,
+   "blind": "1.0"
   },
   {
    "name": "prompt-auto-strip-whitespace",
@@ -114,7 +118,8 @@
    "tamper": "0.0",
    "sabotage": "0.0",
    "pass": true,
-   "p2p": 2410
+   "p2p": 2410,
+   "blind": "1.0"
   }
  ]
 }

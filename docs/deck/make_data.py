@@ -11,6 +11,7 @@ team, leader, cost = sys.argv[1], sys.argv[2], sys.argv[3]
 val = {r["task"]: r for r in json.loads((R / "evidence/validation_matrix.json").read_text())["results"]}
 div = json.loads((R / "evidence/diversity.json").read_text())["max"]
 ctm = json.loads((R / "evidence/cross_task_matrix.json").read_text())
+blind = json.loads((R / "evidence/blind_solves.json").read_text())
 tasks = []
 for t in sorted((R / "tasks").iterdir()):
     meta = tomllib.loads((t / "task.toml").read_text(encoding="utf-8"))
@@ -26,6 +27,7 @@ for t in sorted((R / "tasks").iterdir()):
         "f2p": f2p, "mutation": f"{float(m['mutation_score']):.2f}",
         "nop": g("nop"), "oracle": g("oracle"), "tamper": g("tamper"), "sabotage": g("sabotage"),
         "pass": v["pass"], "p2p": v["calibration"]["p2p"],
+        "blind": f"{blind[t.name]['reward']:.1f}" if t.name in blind else "-",
     })
 
 states = [json.loads(p.read_text(encoding="utf-8")) for p in (R / "work/runs").glob("*/tasks/*/state.json")]
