@@ -1,10 +1,17 @@
 {
  "reward": 0.0,
- "pytest_exit_code": 1,
- "fail_to_pass_total": 15,
- "fail_to_pass_passed": 15,
+ "note": "",
+ "canaries": {
+  "tests/test_feature_cli_runner_env_reset.py::test_r1_invoke_accepts_env_reset_kwarg": "failed",
+  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_command_exception": "failed",
+  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_after_completion": "failed"
+ },
+ "test_process_exit_code": 0,
+ "test_process_user": "grader",
+ "fail_to_pass_total": 12,
+ "fail_to_pass_passed": 12,
  "fail_to_pass_failed": [],
- "pass_to_pass_total": 2410,
+ "pass_to_pass_total": 2434,
  "pass_to_pass_failed": [
   "tests/test_basic.py::test_basic_functionality",
   "tests/test_basic.py::test_param_named_help[argument]",

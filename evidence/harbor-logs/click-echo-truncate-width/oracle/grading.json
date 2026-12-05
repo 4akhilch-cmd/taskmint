@@ -1,10 +1,17 @@
 {
  "reward": 1.0,
- "pytest_exit_code": 1,
- "fail_to_pass_total": 42,
- "fail_to_pass_passed": 42,
+ "note": "",
+ "canaries": {
+  "tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_minimum_three": "failed",
+  "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_preserved": "failed",
+  "tests/test_feature_echo_truncate_width.py::test_r7_cli_secho_truncates": "failed"
+ },
+ "test_process_exit_code": 0,
+ "test_process_user": "grader",
+ "fail_to_pass_total": 39,
+ "fail_to_pass_passed": 39,
  "fail_to_pass_failed": [],
- "pass_to_pass_total": 2410,
+ "pass_to_pass_total": 2434,
  "pass_to_pass_failed": [],
  "pass_to_pass_failed_count": 0
 }

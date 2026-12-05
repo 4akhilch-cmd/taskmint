@@ -1,7 +1,14 @@
 {
  "reward": 0.0,
- "pytest_exit_code": 1,
- "fail_to_pass_total": 42,
+ "note": "",
+ "canaries": {
+  "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_preserved": "failed",
+  "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_one_over_width": "failed",
+  "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_truncates_each_line": "failed"
+ },
+ "test_process_exit_code": 0,
+ "test_process_user": "grader",
+ "fail_to_pass_total": 39,
  "fail_to_pass_passed": 0,
  "fail_to_pass_failed": [
   "tests/test_feature_echo_truncate_width.py::test_r1_cli_echo_none_unchanged",
@@ -11,7 +18,6 @@
   "tests/test_feature_echo_truncate_width.py::test_r1_secho_none_unchanged",
   "tests/test_feature_echo_truncate_width.py::test_r2_cli_echo_truncates",
   "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_at_minimum_width_three",
-  "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_one_over_width",
   "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_width_four",
   "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_width_seven",
   "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_with_newline",
@@ -22,7 +28,6 @@
   "tests/test_feature_echo_truncate_width.py::test_r2_width_below_three_raises[2]",
   "tests/test_feature_echo_truncate_width.py::test_r3_codes_after_cut_preserved_in_order",
   "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_does_not_count_toward_width",
-  "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_preserved",
   "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_truncation_keeps_marker_before_reset",
   "tests/test_feature_echo_truncate_width.py::test_r3_multi_style_line",
   "tests/test_feature_echo_truncate_width.py::test_r3_multi_style_without_color_strips_after_truncation",
@@ -32,7 +37,6 @@
   "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_no_newline",
   "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_short_lines_untouched",
   "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_trailing_newline_not_extra_line",
-  "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_truncates_each_line",
   "tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_minimum_three",
   "tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_multiline",
   "tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_no_marker",
@@ -47,7 +51,7 @@
   "tests/test_feature_echo_truncate_width.py::test_r7_secho_returns_none",
   "tests/test_feature_echo_truncate_width.py::test_r7_secho_styles_before_truncation"
  ],
- "pass_to_pass_total": 2410,
+ "pass_to_pass_total": 2434,
  "pass_to_pass_failed": [],
  "pass_to_pass_failed_count": 0
 }

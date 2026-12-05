@@ -91,7 +91,8 @@ def linux_calibrate(task: Path) -> dict:
     (task / "tests" / "pass_to_pass.json").write_text(json.dumps(p2p, indent=1) + "\n", encoding="utf-8", newline="\n")
     return {"f2p": len(f2p), "p2p": len(p2p), "feature_tests_not_f2p": f_bad, "regressions_with_gold": broken,
             "linux_base_passed": sum(v == "passed" for v in ob.values()),
-            "linux_base_failed": sorted(k for k, v in ob.items() if v != "passed" and not k.startswith(feat_prefix))[:50],
+            "linux_base_failed": sorted(k for k, v in ob.items() if v in ("failed", "error") and not k.startswith(feat_prefix))[:50],
+            "linux_base_skipped": sum(v == "skipped" for v in ob.values()),
             "canary_variants": {"validated_on_host": len(cands), "still_failing_on_linux": len(kept),
                                 "tests_covered": len({v["test"] for v in kept})}}
 

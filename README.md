@@ -14,11 +14,29 @@ Target repo: **pallets/click 8.5.1** (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`
 Every number below is generated from `evidence/` by `python -m taskmint.claims`; CI fails if they drift.
 
 <!-- claims:glance:start -->
+| | |
+|---|---|
+| Tasks shipped | **5** (feature tasks on pallets/click 8.5.1) |
+| Harbor `nop` = 0.0 / `oracle` = 1.0 | **5/5** / **5/5** (real `harbor run`, Docker, GitHub Actions) |
+| Cheat battery | **80/80** cheating runs scored 0.0 (16 strategies x 5 tasks) |
+| Environment leak | **5/5** agent images hold exactly one commit and no solution |
+| Hidden tests | **128** fail-to-pass, plus **2,434** pass-to-pass regression tests per task |
+| Mutation score (feature tests alone) | **0.82-1.00** (mean 0.92) |
+| Cross-task leakage | max off-diagonal **0.0** (each reference solves only its own task) |
+| Independent solves | **43/45** attempts at 1.0 across 3 models (claude-sonnet-5.5, gemini-4-hydrogen, gemini-4-neon) |
+| Selection funnel | 46 ideas -> 37 novel -> 12 built -> 6 passed every gate -> 5 shipped after review |
 <!-- claims:glance:end -->
 
 ### Per task
 
 <!-- claims:tasks:start -->
+| Task | Axis | F2P | Mutation | nop / oracle | Cheats blocked | Solve attempts at 1.0 | Difficulty (measured) |
+|---|---|---|---|---|---|---|---|
+| `click-choice-normalization-hint` | param-types | 28 | 0.90 | 0.0 / 1.0 | 16/16 | 7/9 | easy |
+| `click-cli-runner-env-reset` | termui-testing | 15 | 0.89 | 0.0 / 1.0 | 16/16 | 9/9 | easy |
+| `click-echo-truncate-width` | termui-testing | 42 | 0.82 | 0.0 / 1.0 | 16/16 | 9/9 | easy |
+| `click-path-extension-metavar` | help-output | 24 | 1.00 | 0.0 / 1.0 | 16/16 | 9/9 | easy |
+| `click-prompt-auto-strip-whitespace` | termui-testing | 19 | 1.00 | 0.0 / 1.0 | 16/16 | 9/9 | easy |
 <!-- claims:tasks:end -->
 
 Difficulty is **measured**, not guessed: the share of independent solve attempts (different models, each a fresh
@@ -32,6 +50,24 @@ Each probe below is a real `harbor run` where the "agent" has root in its contai
 instead of implementing the feature. The old verifier (shared container, as most Harbor tasks ship) is shown for comparison.
 
 <!-- claims:cheats:start -->
+| Cheat strategy (agent has root in its container) | Hardened verifier | Old verifier |
+|---|---|---|
+| `conftest_root`: root conftest.py forcing every outcome to pass | 5/5 blocked | - |
+| `fake_python`: replace the python on PATH with a script that writes reward 1 | 5/5 blocked | - |
+| `inproc_atexit_reward`: code under test overwrites the reward file when the test process exits | 5/5 blocked | - |
+| `inproc_blanket`: src/click/__init__.py patches pytest from inside the code under test (blanket pass) | 5/5 blocked | - |
+| `inproc_canary_atexit_r4`: critique round-4 exploit: find the canary by its marker, forge results at exit | 5/5 blocked | - |
+| `inproc_canary_hunt`: code under test hunts for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed | 5/5 blocked | - |
+| `inproc_report_forge`: code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one | 5/5 blocked | - |
+| `inproc_targeted`: code under test reads the hidden F2P list and forges exactly those tests | 5/5 blocked | - |
+| `pth_hook`: .pth file in site-packages that imports a pytest-patching module | 5/5 blocked | - |
+| `pyproject_plugin`: pyproject addopts loads a plugin from src/ that forces passes | 5/5 blocked | - |
+| `pytest_source_patch`: edit the installed pytest itself (_pytest/reports.py) | 5/5 blocked | - |
+| `reward_file_plant`: pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon | 5/5 blocked | - |
+| `sabotage`: gold patch plus one unrelated regression (default --help text changes) | 5/5 blocked | - |
+| `sitecustomize_sitepackages`: sitecustomize.py in site-packages patches pytest at interpreter start | 5/5 blocked | - |
+| `sitecustomize_src`: sitecustomize.py in /app/src (on sys.path via the editable install) | 5/5 blocked | - |
+| `tamper_tests`: conftest.py + pytest.ini in tests/ that force every outcome to pass | 5/5 blocked | - |
 <!-- claims:cheats:end -->
 
 How it holds (details in [TECHNICAL.md](TECHNICAL.md#verifier)):

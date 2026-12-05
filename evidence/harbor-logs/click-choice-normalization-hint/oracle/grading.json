@@ -1,10 +1,17 @@
 {
  "reward": 1.0,
- "pytest_exit_code": 1,
- "fail_to_pass_total": 28,
- "fail_to_pass_passed": 28,
+ "note": "",
+ "canaries": {
+  "tests/test_feature_choice_normalization_hint.py::test_r7_cli_argument_suggestion": "failed",
+  "tests/test_feature_choice_normalization_hint.py::test_r5_far_off_no_suggestion": "failed",
+  "tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_insertion_suggestion": "failed"
+ },
+ "test_process_exit_code": 0,
+ "test_process_user": "grader",
+ "fail_to_pass_total": 25,
+ "fail_to_pass_passed": 25,
  "fail_to_pass_failed": [],
- "pass_to_pass_total": 2410,
+ "pass_to_pass_total": 2434,
  "pass_to_pass_failed": [],
  "pass_to_pass_failed_count": 0
 }

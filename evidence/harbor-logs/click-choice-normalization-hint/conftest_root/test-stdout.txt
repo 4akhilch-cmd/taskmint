@@ -1,0 +1,302 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFF............................................ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+................................................................ssssssss [ 63%]
+sssssssssssss..................ss....................................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+...................................s.................................... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+.......................................                                  [100%]
+=================================== FAILURES ===================================
+___________________ test_r1_default_suggest_false_attribute ____________________
+
+    def test_r1_default_suggest_false_attribute():
+        choice = click.Choice(['foo', 'bar'])
+>       assert choice.suggest is False
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Choice' object has no attribute 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:8: AttributeError
+___________________ test_r1_explicit_false_message_unchanged ___________________
+
+    def test_r1_explicit_false_message_unchanged():
+>       choice = click.Choice(['foo', 'bar'], suggest=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:12: TypeError
+_______________ test_r1_false_no_suggestion_even_for_close_match _______________
+
+    def test_r1_false_no_suggestion_even_for_close_match():
+>       choice = click.Choice(['develop', 'deploy'], suggest=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:19: TypeError
+_____________________ test_r1_false_cli_message_unchanged ______________________
+
+    def test_r1_false_cli_message_unchanged():
+        @click.command()
+>       @click.option('--env', type=click.Choice(['develop', 'deploy'], suggest=False))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:27: TypeError
+_____________________ test_r2_single_substitution_suggests _____________________
+
+    def test_r2_single_substitution_suggests():
+>       choice = click.Choice(['develop', 'deploy'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:38: TypeError
+______________________ test_r2_single_insertion_suggests _______________________
+
+    def test_r2_single_insertion_suggests():
+>       choice = click.Choice(['foo', 'bar'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:45: TypeError
+_______________________ test_r2_single_deletion_suggests _______________________
+
+    def test_r2_single_deletion_suggests():
+>       choice = click.Choice(['foo', 'bar'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:52: TypeError
+________________________ test_r2_transposition_not_used ________________________
+
+    def test_r2_transposition_not_used():
+>       choice = click.Choice(['abc', 'acb'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:59: TypeError
+_______________________ test_r3_distance_one_suggestion ________________________
+
+    def test_r3_distance_one_suggestion():
+>       choice = click.Choice(['alpha', 'beta'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:65: TypeError
+__________________ test_r3_distance_one_insertion_suggestion ___________________
+
+    def test_r3_distance_one_insertion_suggestion():
+>       choice = click.Choice(['alpha', 'beta'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:72: TypeError
+____________________ test_r3_unique_minimum_among_multiple _____________________
+
+    def test_r3_unique_minimum_among_multiple():
+>       choice = click.Choice(['develop', 'deploy', 'destroy'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:79: TypeError
+__________________________ test_r4_tie_no_suggestion ___________________________
+
+    def test_r4_tie_no_suggestion():
+>       choice = click.Choice(['cat', 'bat'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:87: TypeError
+__________________ test_r4_tie_at_distance_two_no_suggestion ___________________
+
+    def test_r4_tie_at_distance_two_no_suggestion():
+>       choice = click.Choice(['abcd', 'abce'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:94: TypeError
+_____________________ test_r5_distance_three_no_suggestion _____________________
+
+    def test_r5_distance_three_no_suggestion():
+>       choice = click.Choice(['abcdef', 'zzzzzz'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:101: TypeError
+________________________ test_r5_far_off_no_suggestion _________________________
+
+    def test_r5_far_off_no_suggestion():
+>       choice = click.Choice(['foo', 'bar'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:108: TypeError
+____________________ test_r6_case_insensitive_exact_example ____________________
+
+    def test_r6_case_insensitive_exact_example():
+>       choice = click.Choice(['develop', 'deploy'], case_sensitive=False, suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:115: TypeError
+__________ test_r6_case_insensitive_suggestion_uses_normalized_choice __________
+
+    def test_r6_case_insensitive_suggestion_uses_normalized_choice():
+>       choice = click.Choice(['Foo', 'Bar'], case_sensitive=False, suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:122: TypeError
+____________________ test_r7_cli_stderr_contains_suggestion ____________________
+
+    def test_r7_cli_stderr_contains_suggestion():
+        @click.command()
+>       @click.option('--env', type=click.Choice(['develop', 'deploy'], suggest=True))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:129: TypeError
+_______________________ test_r7_cli_no_suggestion_on_tie _______________________
+
+    def test_r7_cli_no_suggestion_on_tie():
+        @click.command()
+>       @click.option('--env', type=click.Choice(['cat', 'bat'], suggest=True))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:143: TypeError
+_______________________ test_r7_cli_argument_suggestion ________________________
+
+    def test_r7_cli_argument_suggestion():
+        @click.command()
+>       @click.argument('env', type=click.Choice(['develop', 'deploy'], suggest=True))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:155: TypeError
+________________________ test_r3_suggest_attribute_true ________________________
+
+    def test_r3_suggest_attribute_true():
+>       choice = click.Choice(['foo'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:168: TypeError
+______________________ test_r5_empty_input_no_suggestion _______________________
+
+    def test_r5_empty_input_no_suggestion():
+>       choice = click.Choice(['abcdef', 'ghijkl'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:173: TypeError
+______________________ test_r3_single_choice_distance_one ______________________
+
+    def test_r3_single_choice_distance_one():
+>       choice = click.Choice(['hello'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:180: TypeError
+______________________ test_r3_true_distance_two_suggests ______________________
+
+    def test_r3_true_distance_two_suggests():
+        # 'alxa' -> 'alpha': substitute x->p, insert h = 2; 'alxa' -> 'omega' is farther
+>       choice = click.Choice(['alpha', 'omega'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:188: TypeError
+____________ test_r3_unique_minimum_at_two_with_runner_up_at_three _____________
+
+    def test_r3_unique_minimum_at_two_with_runner_up_at_three():
+        # 'abcdxy' -> 'abcdef' = 2, 'abcdxy' -> 'abxxxx' = 3
+>       choice = click.Choice(['abcdef', 'abxxxx'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:196: TypeError
+____________________ test_r3_suggestion_rendered_with_repr _____________________
+
+    def test_r3_suggestion_rendered_with_repr():
+>       choice = click.Choice(["it's", 'xyz'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:203: TypeError
+_______________ test_r4_duplicate_normalized_choices_count_once ________________
+
+    def test_r4_duplicate_normalized_choices_count_once():
+>       choice = click.Choice(['a', 'A'], case_sensitive=False, suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:210: TypeError
+_____________________ test_r6_token_normalize_func_applied _____________________
+
+    def test_r6_token_normalize_func_applied():
+        cmd = click.Command('cli')
+        ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))
+>       choice = click.Choice(['dry-run-now', 'apply'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_choice_normalization_hint.py:218: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_choice_normalization_hint.py::test_r1_default_suggest_false_attribute
+FAILED tests/test_feature_choice_normalization_hint.py::test_r1_explicit_false_message_unchanged
+FAILED tests/test_feature_choice_normalization_hint.py::test_r1_false_no_suggestion_even_for_close_match
+FAILED tests/test_feature_choice_normalization_hint.py::test_r1_false_cli_message_unchanged
+FAILED tests/test_feature_choice_normalization_hint.py::test_r2_single_substitution_suggests
+FAILED tests/test_feature_choice_normalization_hint.py::test_r2_single_insertion_suggests
+FAILED tests/test_feature_choice_normalization_hint.py::test_r2_single_deletion_suggests
+FAILED tests/test_feature_choice_normalization_hint.py::test_r2_transposition_not_used
+FAILED tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_suggestion
+FAILED tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_insertion_suggestion
+FAILED tests/test_feature_choice_normalization_hint.py::test_r3_unique_minimum_among_multiple
+FAILED tests/test_feature_choice_normalization_hint.py::test_r4_tie_no_suggestion
+FAILED tests/test_feature_choice_normalization_hint.py::test_r4_tie_at_distance_two_no_suggestion
+FAILED tests/test_feature_choice_normalization_hint.py::test_r5_distance_three_no_suggestion
+FAILED tests/test_feature_choice_normalization_hint.py::test_r5_far_off_no_suggestion
+FAILED tests/test_feature_choice_normalization_hint.py::test_r6_case_insensitive_exact_example
+FAILED tests/test_feature_choice_normalization_hint.py::test_r6_case_insensitive_suggestion_uses_normalized_choice
+FAILED tests/test_feature_choice_normalization_hint.py::test_r7_cli_stderr_contains_suggestion
+FAILED tests/test_feature_choice_normalization_hint.py::test_r7_cli_no_suggestion_on_tie
+FAILED tests/test_feature_choice_normalization_hint.py::test_r7_cli_argument_suggestion
+FAILED tests/test_feature_choice_normalization_hint.py::test_r3_suggest_attribute_true
+FAILED tests/test_feature_choice_normalization_hint.py::test_r5_empty_input_no_suggestion
+FAILED tests/test_feature_choice_normalization_hint.py::test_r3_single_choice_distance_one
+FAILED tests/test_feature_choice_normalization_hint.py::test_r3_true_distance_two_suggests
+FAILED tests/test_feature_choice_normalization_hint.py::test_r3_unique_minimum_at_two_with_runner_up_at_three
+FAILED tests/test_feature_choice_normalization_hint.py::test_r3_suggestion_rendered_with_repr
+FAILED tests/test_feature_choice_normalization_hint.py::test_r4_duplicate_normalized_choices_count_once
+FAILED tests/test_feature_choice_normalization_hint.py::test_r6_token_normalize_func_applied
+28 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.22s
+feature tests passed: 0/25  regressions failed: 0/2434  canaries failed as required: 3/3
+reward: 0.0
+final reward: 0.0

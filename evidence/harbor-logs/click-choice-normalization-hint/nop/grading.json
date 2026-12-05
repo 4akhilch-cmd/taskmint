@@ -1,7 +1,14 @@
 {
  "reward": 0.0,
- "pytest_exit_code": 1,
- "fail_to_pass_total": 28,
+ "note": "",
+ "canaries": {
+  "tests/test_feature_choice_normalization_hint.py::test_r4_tie_at_distance_two_no_suggestion": "failed",
+  "tests/test_feature_choice_normalization_hint.py::test_r7_cli_argument_suggestion": "failed",
+  "tests/test_feature_choice_normalization_hint.py::test_r2_transposition_not_used": "failed"
+ },
+ "test_process_exit_code": 0,
+ "test_process_user": "grader",
+ "fail_to_pass_total": 25,
  "fail_to_pass_passed": 0,
  "fail_to_pass_failed": [
   "tests/test_feature_choice_normalization_hint.py::test_r1_default_suggest_false_attribute",
@@ -11,7 +18,6 @@
   "tests/test_feature_choice_normalization_hint.py::test_r2_single_deletion_suggests",
   "tests/test_feature_choice_normalization_hint.py::test_r2_single_insertion_suggests",
   "tests/test_feature_choice_normalization_hint.py::test_r2_single_substitution_suggests",
-  "tests/test_feature_choice_normalization_hint.py::test_r2_transposition_not_used",
   "tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_insertion_suggestion",
   "tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_suggestion",
   "tests/test_feature_choice_normalization_hint.py::test_r3_single_choice_distance_one",
@@ -21,7 +27,6 @@
   "tests/test_feature_choice_normalization_hint.py::test_r3_unique_minimum_among_multiple",
   "tests/test_feature_choice_normalization_hint.py::test_r3_unique_minimum_at_two_with_runner_up_at_three",
   "tests/test_feature_choice_normalization_hint.py::test_r4_duplicate_normalized_choices_count_once",
-  "tests/test_feature_choice_normalization_hint.py::test_r4_tie_at_distance_two_no_suggestion",
   "tests/test_feature_choice_normalization_hint.py::test_r4_tie_no_suggestion",
   "tests/test_feature_choice_normalization_hint.py::test_r5_distance_three_no_suggestion",
   "tests/test_feature_choice_normalization_hint.py::test_r5_empty_input_no_suggestion",
@@ -29,11 +34,10 @@
   "tests/test_feature_choice_normalization_hint.py::test_r6_case_insensitive_exact_example",
   "tests/test_feature_choice_normalization_hint.py::test_r6_case_insensitive_suggestion_uses_normalized_choice",
   "tests/test_feature_choice_normalization_hint.py::test_r6_token_normalize_func_applied",
-  "tests/test_feature_choice_normalization_hint.py::test_r7_cli_argument_suggestion",
   "tests/test_feature_choice_normalization_hint.py::test_r7_cli_no_suggestion_on_tie",
   "tests/test_feature_choice_normalization_hint.py::test_r7_cli_stderr_contains_suggestion"
  ],
- "pass_to_pass_total": 2410,
+ "pass_to_pass_total": 2434,
  "pass_to_pass_failed": [],
  "pass_to_pass_failed_count": 0
 }

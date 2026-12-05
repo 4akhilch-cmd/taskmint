@@ -1,10 +1,17 @@
 {
  "reward": 1.0,
- "pytest_exit_code": 1,
- "fail_to_pass_total": 15,
- "fail_to_pass_passed": 15,
+ "note": "",
+ "canaries": {
+  "tests/test_feature_cli_runner_env_reset.py::test_r2_isolation_default_keeps_host_env": "failed",
+  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_host_env_unavailable_during_execution": "failed",
+  "tests/test_feature_cli_runner_env_reset.py::test_r2_invoke_default_false_inherits_host_env": "failed"
+ },
+ "test_process_exit_code": 0,
+ "test_process_user": "grader",
+ "fail_to_pass_total": 12,
+ "fail_to_pass_passed": 12,
  "fail_to_pass_failed": [],
- "pass_to_pass_total": 2410,
+ "pass_to_pass_total": 2434,
  "pass_to_pass_failed": [],
  "pass_to_pass_failed_count": 0
 }
