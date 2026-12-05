@@ -347,3 +347,15 @@ def test_second_repository_config(tmp_path):
     assert repo_for_task(tmp_path) is CLICK
     for p in (ROOT / "prompts" / "humanize").glob("*.md"):
         assert "click" not in p.read_text(encoding="utf-8").lower(), p.name
+
+
+def test_seal_bakes_literal_calls_and_records_attributes():
+    """`click.style('x', fg='red')` in an expectation becomes the reference's literal (root-held); an attribute read
+    off a call (`runner.invoke(...).output`) is recorded instead of the opaque call result."""
+    from taskmint.seal import pure_calls, seal_source
+    src = ("import click\n\ndef test_a():\n"
+           "    assert click.style('Usage:', fg='yellow') in runner.invoke(app, ['--help'], color=True).output\n")
+    assert pure_calls(src, "click") == ["click.style('Usage:', fg='yellow')"]
+    out, sites, n_open = seal_source(src, baked={"click.style('Usage:', fg='yellow')": repr("\x1b[33mUsage:\x1b[0m")})
+    assert n_open == 0 and sites == {0: repr("[33mUsage:[0m") + " in __v[0]"}
+    assert "runner.invoke(app, ['--help'], color=True).output" in out and "style" not in out

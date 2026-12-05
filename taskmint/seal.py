@@ -111,6 +111,11 @@ class _Split(ast.NodeTransformer):
     def visit(self, node):
         if isinstance(getattr(node, "ctx", None), ast.Store):
             return node
+        if isinstance(node, ast.Attribute) and isinstance(node.ctx, ast.Load) and not node.attr.startswith("_")                 and isinstance(node.value, ast.Call) and not _uses(node, self.bound) and not _uses(node, self.pnames):
+            f = node.value.func
+            if not (isinstance(f, ast.Name) and f.id in SAFE_BUILTINS)                     and not (isinstance(f, ast.Attribute) and f.attr in PLAIN_METHODS and not _has_const(f.value)):
+                # `runner.invoke(app, ['--help']).output`: record the attribute, not the (opaque) call result
+                return self._part(node)
         if isinstance(node, ast.FormattedValue):  # f"...{x}...": record x, format in the root
             node.value = self.visit(node.value)
             return node
@@ -246,10 +251,83 @@ def _param_names(fn: ast.FunctionDef) -> set[str]:
     return out
 
 
+def _pure_call(node: ast.AST, pkg: str) -> bool:
+    """`click.style('Usage:', fg='yellow')`: a call into the package whose arguments are all literals (or such calls)."""
+    if not isinstance(node, ast.Call):
+        return False
+    f, parts = node.func, []
+    while isinstance(f, ast.Attribute):
+        parts.append(f.attr)
+        f = f.value
+    if not (isinstance(f, ast.Name) and f.id == pkg) or any(p.startswith("_") for p in parts) or not parts:
+        return False
+    args = list(node.args) + [k.value for k in node.keywords if k.arg]
+    if len(args) != len(node.args) + len(node.keywords):
+        return False
+    return all(isinstance(a, ast.Constant) or _pure_call(a, pkg) for a in args)
+
+
+def pure_calls(src: str, pkg: str) -> list[str]:
+    """Source of every pure call inside an assert (see _pure_call)."""
+    out = []
+    for a in ast.walk(ast.parse(src)):
+        if isinstance(a, ast.Assert):
+            out += [ast.unparse(n) for n in ast.walk(a.test) if _pure_call(n, pkg)]
+    return sorted(set(out))
+
+
+_BAKE_SCRIPT = r"""
+import json, sys
+mod = __import__(sys.argv[1])
+out = {}
+for e in json.loads(open(sys.argv[2], encoding="utf-8").read()):
+    try:
+        v = eval(e, {sys.argv[1]: mod})
+    except Exception:
+        continue
+    if isinstance(v, (str, bytes, int, float, bool)) or v is None:
+        out[e] = repr(v)
+open(sys.argv[3], "w", encoding="utf-8").write(json.dumps(out))
+"""
+
+
+def _bake(wt: Path, src: str) -> dict[str, str]:
+    """{call source: repr of its value on the reference checkout} for the pure calls in the tests' asserts.
+
+    Such a call computes an expected value (`click.style('Usage:', fg='yellow')`), not the behaviour under
+    test. Evaluated in the sandbox it would be agent-controlled, so the assert stayed open; evaluated once
+    here on the reference it becomes a literal held by the root like any other expectation."""
+    import subprocess
+    import tempfile
+    from .repo import test_env
+    cfg = _cfg()
+    exprs = pure_calls(src, cfg.package or cfg.name)
+    if not exprs:
+        return {}
+    d = Path(tempfile.mkdtemp(prefix="tm-bake-"))
+    (d / "bake.py").write_text(_BAKE_SCRIPT, encoding="utf-8")
+    (d / "in.json").write_text(json.dumps(exprs), encoding="utf-8")
+    subprocess.run([sys.executable, str(d / "bake.py"), cfg.package or cfg.name, str(d / "in.json"),
+                    str(d / "out.json")], cwd=wt, env=test_env(wt, cfg), capture_output=True, timeout=300)
+    try:
+        return json.loads((d / "out.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
 def seal_source(src: str, start_site: int = 0, skip: set[int] | None = None,
-                lines: dict[int, list[int]] | None = None, mask: bool = False, params: bool = True):
+                lines: dict[int, list[int]] | None = None, mask: bool = False, params: bool = True,
+                baked: dict[str, str] | None = None):
     """Return (sandbox source, {site: root expression}, number of asserts left open[, {masked: real name}])."""
     tree = ast.parse(src)
+    baked = baked or {}
+
+    class _Bake(ast.NodeTransformer):
+        def visit_Call(self, node):
+            v = baked.get(ast.unparse(node))
+            if v is not None:
+                return ast.copy_location(ast.parse(v, mode="eval").body, node)
+            return self.generic_visit(node)
     sites: dict[int, str] = {}
     lines = {} if lines is None else lines
     open_count = 0
@@ -305,7 +383,7 @@ def seal_source(src: str, start_site: int = 0, skip: set[int] | None = None,
 
         def visit_Assert(self, node: ast.Assert):
             nonlocal open_count
-            test = _Subst(self.consts).visit(copy.deepcopy(node.test))
+            test = _Bake().visit(_Subst(self.consts).visit(copy.deepcopy(node.test)))
             pn = {n.id for n in ast.walk(test) if isinstance(n, ast.Name)} & self.pnames
             if not _has_const(test) and not pn:
                 return node
@@ -459,9 +537,10 @@ def build(task: Path) -> dict:
     skip: set[int] = set()
     (wt / rel).write_text(src, encoding="utf-8", newline="\n")
     allp = _collect_params(wt, [rel])  # parametrize values per (real) test id
+    baked = _bake(wt, src)  # expected values computed by literal-only calls into the package
     for _ in range(6):
         lines: dict[int, list[int]] = {}
-        sealed_src, sites, n_open, names = seal_source(src, skip=skip, lines=lines, mask=True)
+        sealed_src, sites, n_open, names = seal_source(src, skip=skip, lines=lines, mask=True, baked=baked)
         outs, obs = _run(wt, rel, sealed_src, sealed=True)
         outs, obs = unmask(outs, names), unmask(obs, names)
         bad = set()

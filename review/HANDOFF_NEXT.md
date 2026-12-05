@@ -49,3 +49,12 @@ Update 22:15 IST (5 Dec):
   regressions in hard runs. Pinned back to 9.0.2 (task images pin 9.0.2). Baseline cache key now includes pytest version.
 - Hard runs restarted 21:35 (work/restart_hard.sh). AG3 Opus quota out until 02:20 -> new AG3 conversation on
   Gemini 4 Neon serving neon3.
+
+## Update 22:45 (5 Dec)
+- Harbor CI 47543732089 (Linux) passed for the R9 fixes: 110/110 cheat runs held, nop 0 / oracle 1 on 5/5. Imported + pushed (bc424fd).
+- Second target repository: branch `multirepo` (worktree C:\dev\innodata\taskmint-multi), python-humanize/humanize 4.17.0
+  (MIT, 732 baseline tests). package/seal/canary/audit/recheck/validate/claims/cross-task matrix take the task's repo
+  (repo_for_task); prompts/humanize/*.md; humanize sabotage probe; seal-p2p workflow has a `repo` input.
+  click outputs byte-identical (factory tests 49 pass). Merge into main only after the hard runs finish.
+- Run hum1 (standard, fileq:neon) generating humanize tasks into taskmint-multi/work/hum-out (logs/hum1.log).
+- Then: seal build + check for humanize tasks, dispatch seal-p2p with repo=humanize, copy p2p, validation CI.
