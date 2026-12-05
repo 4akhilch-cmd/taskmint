@@ -25,3 +25,12 @@ In flight:
   (C:\dev\innodata\hard-ideas\BRIEF.md), carbon-1 calibration (C:\dev\innodata\cal\carbon-1, 3 of 5 tasks done).
 
 With the user: deck, video, Hack2skill form. Never enable AI Credit overages.
+
+Update 20:06 IST:
+- User will NOT pay for APIs (DeepSeek balance empty, HTTP 402). Free only. User may add keys to .env:
+  GEMINI_API_KEY_3.., OPENROUTER_API_KEY_2.., CEREBRAS_API_KEY (llm.py now maps geminiN/openrouterN -> *_N).
+- fileq backend live: hard run `--seed ag8q` (4 candidates, all roles = fileq:neon) -> logs/hard-ag8q.log;
+  AG2 conversation "Executing BRIEF.md File Queue" serves C:\dev\innodata\fileq\neon (brief: fileq\BRIEF.md),
+  was writing the union-param-type spec at 20:06. Stop it by creating fileq\neon\STOP.
+- Main AG quota reset 20:23: start a second queue worker or blind-solve accepted hard tasks.
+- Fairness now triages near-misses only (2 failures, both solver bugs). README has a Variation row.
