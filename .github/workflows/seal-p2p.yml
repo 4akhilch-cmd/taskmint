@@ -15,10 +15,11 @@ jobs:
     runs-on: ubuntu-latest
     container: python:3.12-slim
     steps:
-      - run: apt-get update && apt-get install -y --no-install-recommends git ca-certificates
+      - run: apt-get update && apt-get install -y --no-install-recommends git ca-certificates less
       - uses: actions/checkout@v4
       - run: git config --global --add safe.directory '*'
-      - run: pip install "pytest==9.0.2" "freezegun==1.5.1"
+      # the packages' own metadata (importlib.metadata.version): some regression tests read it
+      - run: pip install "pytest==9.0.2" "freezegun==1.5.1" && pip install --no-deps "click==8.5.1" && (pip install --no-deps "humanize==4.17.0" || true)
       - run: PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 python -m taskmint.seal build-p2p out "${{ inputs.repo || 'click' }}"
       - uses: actions/upload-artifact@v4
         with:

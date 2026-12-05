@@ -36,9 +36,16 @@ from .grader import SAFE_BUILTINS, decode, encode, evaluate, judge, size, unmask
 
 # ---------------------------------------------------------------- build: rewrite asserts
 
+def _empty(n: ast.AST) -> bool:
+    """`[]`, `()`, `{}`, `set()`: an expected empty result is an expectation too."""
+    return (isinstance(n, (ast.List, ast.Tuple, ast.Set)) and not n.elts) or (isinstance(n, ast.Dict) and not n.keys)         or (isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in ("set", "dict", "list", "tuple")
+            and not n.args and not n.keywords)
+
+
 def _has_const(node: ast.AST) -> bool:
     # True/False/None count: `assert x is None`, `assert flag is True` state expectations too
-    return any(isinstance(n, ast.Constant)
+    return any(_empty(n) and isinstance(getattr(n, "ctx", ast.Load()), ast.Load) for n in ast.walk(node)) or any(
+        isinstance(n, ast.Constant)
                and not (isinstance(n.value, int) and not isinstance(n.value, bool) and n.value in (0, 1)
                         and _is_index(n, node))
                for n in ast.walk(node))
@@ -111,10 +118,30 @@ class _Split(ast.NodeTransformer):
     def visit(self, node):
         if isinstance(getattr(node, "ctx", None), ast.Store):
             return node
-        if isinstance(node, ast.Attribute) and isinstance(node.ctx, ast.Load) and not node.attr.startswith("_")                 and isinstance(node.value, ast.Call) and not _uses(node, self.bound) and not _uses(node, self.pnames):
-            f = node.value.func
-            if not (isinstance(f, ast.Name) and f.id in SAFE_BUILTINS)                     and not (isinstance(f, ast.Attribute) and f.attr in PLAIN_METHODS and not _has_const(f.value)):
-                # `runner.invoke(app, ['--help']).output`: record the attribute, not the (opaque) call result
+        if isinstance(node, ast.Attribute) and isinstance(node.ctx, ast.Load) and not node.attr.startswith("_")                 and not _uses(node, self.bound) and not _uses(node, self.pnames):
+            base = node.value
+            while isinstance(base, (ast.Attribute, ast.Subscript)):
+                if isinstance(base, ast.Subscript) and not isinstance(base.slice, (ast.Constant, ast.UnaryOp)):
+                    break
+                base = base.value
+            if isinstance(base, ast.Call):
+                f = base.func
+                plain = (isinstance(f, ast.Name) and f.id in SAFE_BUILTINS)                     or (isinstance(f, ast.Attribute) and f.attr in PLAIN_METHODS and not _has_const(f.value))
+            else:
+                plain = not isinstance(base, ast.Name) or base.id in SAFE_BUILTINS
+            if not plain and (base is not node.value or isinstance(base, ast.Call)):
+                # `runner.invoke(app, ['--help']).output`, `errs[2].option_name`: record the attribute's value,
+                # not the (opaque) object it is read from
+                return self._part(node)
+        if isinstance(node, (ast.ListComp, ast.SetComp, ast.DictComp)) and not any(
+                _has_const(x) for x in [getattr(node, "elt", None), getattr(node, "key", None),
+                                        getattr(node, "value", None), *(i for g in node.generators for i in g.ifs)]
+                if x is not None):  # literals only in what is iterated over (inputs of a call) are allowed
+            own = _bound(node)
+            free = {n.id for n in ast.walk(node) if isinstance(n, ast.Name)} - own
+            if not free & (self.bound | self.pnames) and not any(
+                    isinstance(n, ast.Attribute) and n.attr.startswith("_") for n in ast.walk(node)):
+                # `[i.value for i in items]`: the list of plain values is recorded, not the items themselves
                 return self._part(node)
         if isinstance(node, ast.FormattedValue):  # f"...{x}...": record x, format in the root
             node.value = self.visit(node.value)
@@ -145,7 +172,7 @@ def _states_expectation(expr: ast.AST) -> bool:
     the sandbox) checks nothing a forger cannot satisfy."""
     idx = {id(n.slice) for n in ast.walk(expr) if isinstance(n, ast.Subscript)
            and isinstance(n.value, ast.Name) and n.value.id == "__v"}
-    return any(isinstance(n, ast.Constant) and id(n) not in idx for n in ast.walk(expr))
+    return any((isinstance(n, ast.Constant) and id(n) not in idx) or _empty(n) for n in ast.walk(expr))
 
 
 def _exc_names(node: ast.AST) -> list[str] | None:
@@ -208,6 +235,40 @@ def _merge_adjacent(tree: ast.AST, sites: dict[int, str], lines: dict[int, list[
                     continue
                 out.append(st)
             setattr(node, field, out)
+
+
+def _renumber(tree: ast.AST, sites: dict[int, str], lines: dict[int, list[int]], start: int) -> None:
+    """Sites numbered start, start+1, ... in source order after merging: gaps left by merged asserts would tell
+    code under test how many checks a test makes (review/REDTEAM_R10.md, A3)."""
+    order: list[int] = []
+
+    class V(ast.NodeVisitor):
+        def visit_Call(self, node):
+            f = node.func
+            if isinstance(f, ast.Attribute) and f.attr in ("obs", "raises") and isinstance(f.value, ast.Name) \
+                    and f.value.id == "_tm" and node.args and isinstance(node.args[0], ast.Constant):
+                order.append(node.args[0].value)
+            self.generic_visit(node)
+
+    V().visit(tree)
+    new = {old: start + i for i, old in enumerate(order)}
+
+    class R(ast.NodeTransformer):
+        def visit_Call(self, node):
+            self.generic_visit(node)
+            f = node.func
+            if isinstance(f, ast.Attribute) and f.attr in ("obs", "raises") and isinstance(f.value, ast.Name) \
+                    and f.value.id == "_tm" and node.args and isinstance(node.args[0], ast.Constant):
+                node.args[0] = ast.Constant(new[node.args[0].value])
+            return node
+
+    R().visit(tree)
+    s, ln = dict(sites), dict(lines)
+    sites.clear()
+    lines.clear()
+    for old, nw in new.items():
+        sites[nw] = s[old]
+        lines[nw] = ln[old]
 
 
 def _strip_docstrings(tree: ast.AST) -> None:
@@ -307,8 +368,12 @@ def _bake(wt: Path, src: str) -> dict[str, str]:
     d = Path(tempfile.mkdtemp(prefix="tm-bake-"))
     (d / "bake.py").write_text(_BAKE_SCRIPT, encoding="utf-8")
     (d / "in.json").write_text(json.dumps(exprs), encoding="utf-8")
-    subprocess.run([sys.executable, str(d / "bake.py"), cfg.package or cfg.name, str(d / "in.json"),
-                    str(d / "out.json")], cwd=wt, env=test_env(wt, cfg), capture_output=True, timeout=300)
+    try:  # stdin closed: a call that would prompt fails instead of waiting
+        subprocess.run([sys.executable, str(d / "bake.py"), cfg.package or cfg.name, str(d / "in.json"),
+                        str(d / "out.json")], cwd=wt, env=test_env(wt, cfg), capture_output=True, timeout=120,
+                       stdin=subprocess.DEVNULL)
+    except subprocess.TimeoutExpired:
+        return {}
     try:
         return json.loads((d / "out.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -317,7 +382,7 @@ def _bake(wt: Path, src: str) -> dict[str, str]:
 
 def seal_source(src: str, start_site: int = 0, skip: set[int] | None = None,
                 lines: dict[int, list[int]] | None = None, mask: bool = False, params: bool = True,
-                baked: dict[str, str] | None = None):
+                baked: dict[str, str] | None = None, end_marks: bool = True):
     """Return (sandbox source, {site: root expression}, number of asserts left open[, {masked: real name}])."""
     tree = ast.parse(src)
     baked = baked or {}
@@ -422,7 +487,17 @@ def seal_source(src: str, start_site: int = 0, skip: set[int] | None = None,
             return node
 
     tree = Rewrite().visit(tree)
+    if end_marks:
+        for fn in [f for f in ast.walk(tree) if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef))
+                   and f.name.startswith("test") and f.lineno not in skip]:
+            # reached only if the whole test body ran: a test with no literal check still cannot pass on a
+            # rewritten report alone, and a test that stops early hits a different sequence
+            site = new_site("True", fn.lineno)
+            fn.body.append(ast.Expr(ast.Call(
+                func=ast.Attribute(value=ast.Name(id="_tm", ctx=ast.Load()), attr="obs", ctx=ast.Load()),
+                args=[ast.Constant(site), ast.Tuple(elts=[], ctx=ast.Load())], keywords=[])))
     _merge_adjacent(tree, sites, lines)
+    _renumber(tree, sites, lines, start_site)
     _strip_docstrings(tree)
     names = _mask_names(tree) if mask else {}
     at = next((i for i, st in enumerate(tree.body)
@@ -569,7 +644,9 @@ def build(task: Path) -> dict:
     asserts = sum(isinstance(n, ast.Assert) for n in ast.walk(tree))
     raises = sum(isinstance(n, ast.With) and any("raises" in ast.unparse(i.context_expr) for i in n.items)
                  for n in ast.walk(tree))
-    sealed_asserts = sum(len(v) for k, v in lines.items() if not sites[k].startswith("__raised("))
+    assert_lines = {n.lineno for n in ast.walk(tree) if isinstance(n, ast.Assert)}
+    sealed_asserts = len({ln for k, v in lines.items() if not sites[k].startswith("__raised(") for ln in v}
+                         & assert_lines)
     meta = {"file": rel, "sites": {str(k): v for k, v in sites.items()}, "sequences": seqs, "sizes": sizes,
             "params": _params_for(seqs, sites, allp),
             "names": names, "asserts_total": asserts, "asserts_sealed": sealed_asserts,
@@ -603,6 +680,7 @@ def build_p2p(out: Path, p2p: list[str], cfg=None) -> dict:
     plain = {rel: (wt / rel).read_text(encoding="utf-8") for rel in files}
     ok = outcomes(wt, _cfg(), files)
     allp = _collect_params(wt, files)
+    all_p2p = list(p2p)
     p2p = [t for t in p2p if ok.get(t) == "passed"]  # on this platform
     skip: dict[str, set[int]] = {rel: set() for rel in files}
     give_up: set[str] = set()
@@ -637,10 +715,15 @@ def build_p2p(out: Path, p2p: list[str], cfg=None) -> dict:
             break
         if not bad:
             give_up |= {t.split("::", 1)[0] for t in failing}  # a file that fails for another reason ships plain
-    sealed_files = {rel: (wt / rel).read_text(encoding="utf-8") for rel in files if rel not in give_up}
-    still = [t for t in p2p if outs.get(t) != "passed"]
     seqs = {nid: [s for s, _ in obs.get(nid, [])] for nid in p2p
-            if outs.get(nid) == "passed" and nid.split("::", 1)[0] in sealed_files}
+            if outs.get(nid) == "passed" and nid.split("::", 1)[0] not in give_up}
+    # a file any of whose regression tests has no reference sequence ships unsealed: its sealed copy would turn
+    # that test's checks into observations nobody judges (review/REDTEAM_R10.md, P5a)
+    give_up |= {t.split("::", 1)[0] for t in all_p2p if t not in seqs}
+    seqs = {nid: q for nid, q in seqs.items() if nid.split("::", 1)[0] not in give_up}
+    sealed_files = {rel: (wt / rel).read_text(encoding="utf-8") for rel in files if rel not in give_up}
+    sites = {k: v for k, v in sites.items() if site_file.get(k) in sealed_files}
+    still = [t for t in p2p if outs.get(t) != "passed"]
     sizes = {nid: _sizes(obs.get(nid, []), sites) for nid in seqs}
     meta = {"sites": {str(k): v for k, v in sites.items()}, "sequences": seqs, "sizes": sizes,
             "params": _params_for(seqs, sites, allp),

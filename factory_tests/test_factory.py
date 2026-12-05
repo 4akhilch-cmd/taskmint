@@ -245,7 +245,7 @@ def test_judge_size_cap_and_wire_hardening():
     sealed = {"sites": {"0": "'VAL:ok:END' in __v[0]"}, "sequences": {"t::a": [0]},
               "sizes": {"t::a": [[size(encode(honest_out))]]}}
     honest = {"t::a": [[0, [encode(honest_out)]]]}
-    spray = {"t::a": [[0, [encode("\n".join(f"VAL:{c}:END" for c in ("x", "ok", " ok", "ok ", "OK")))]]]}
+    spray = {"t::a": [[0, [encode("\n".join(f"VAL:{c}:END" for c in ["x", "ok", " ok", "ok ", "OK"] * 8))]]]}
     assert judge({"t::a": "passed"}, honest, sealed)["t::a"] == "passed"
     assert judge({"t::a": "passed"}, spray, sealed)["t::a"] == "failed"  # contains the answer, but is a spray
     with _pytest.raises(ValueError):
@@ -284,7 +284,7 @@ def test_sealed_values_round_trip_and_expressions_get_no_builtins():
 def test_shipped_tasks_are_sealed_and_the_sandbox_has_no_expectations(task):
     meta = json.loads((task / "tests" / "sealed.json").read_text(encoding="utf-8"))
     sandbox = (task / "tests" / "feature_sealed" / Path(meta["file"]).name).read_text(encoding="utf-8")
-    assert meta["asserts_sealed"] >= 0.9 * meta["asserts_total"]
+    assert meta["asserts_open_with_literals"] <= 0.1 * meta["asserts_total"]  # literal expectations left visible
     assert len(meta["tests_without_sealed_check"]) < 0.5 * len(meta["sequences"])  # floor makes them worthless
     assert "--sealed /tests/sealed.json" in (task / "tests" / "test.sh").read_text(encoding="utf-8")
     assert (task / "tests" / "grade.py").read_bytes() == (ROOT / "taskmint" / "grader.py").read_bytes()
@@ -356,6 +356,30 @@ def test_seal_bakes_literal_calls_and_records_attributes():
     src = ("import click\n\ndef test_a():\n"
            "    assert click.style('Usage:', fg='yellow') in runner.invoke(app, ['--help'], color=True).output\n")
     assert pure_calls(src, "click") == ["click.style('Usage:', fg='yellow')"]
-    out, sites, n_open = seal_source(src, baked={"click.style('Usage:', fg='yellow')": repr("\x1b[33mUsage:\x1b[0m")})
+    out, sites, n_open = seal_source(src, baked={"click.style('Usage:', fg='yellow')": repr("\x1b[33mUsage:\x1b[0m")},
+                                     end_marks=False)
     assert n_open == 0 and sites == {0: repr("[33mUsage:[0m") + " in __v[0]"}
     assert "runner.invoke(app, ['--help'], color=True).output" in out and "style" not in out
+
+
+def test_r10_verifier_fixes():
+    """review/REDTEAM_R10.md: end-of-test markers, renumbered sites, raises caps, temp-path-free sizes, and no
+    credit for a test that reports sealed checks without a reference sequence."""
+    from taskmint.grader import _raised, judge, size
+    from taskmint.seal import seal_source
+    src = "def test_a():\n    assert f() == 1\n    x = g()\n    assert x == 2\n\ndef test_b():\n    h()\n"
+    out, sites, _ = seal_source(src)
+    assert sorted(sites) == list(range(len(sites)))           # no gaps
+    assert "True" in sites.values() and f"_tm.obs({len(sites) - 1}, ())" in out  # test_b: a sealed check too
+    # one inheritance chain only; capped message
+    assert _raised([["ValueError", "Exception", "BaseException", "object"], "bad"], ("ValueError",), "bad")
+    assert not _raised([["Multi", "ValueError", "TypeError", "Exception", "BaseException", "object"], "x"],
+                       ("TypeError",), None)
+    assert not _raised([["ValueError", "Exception", "BaseException", "object"], "bad" * 5000], ("ValueError",), "bad")
+    # temporary paths do not count toward the size cap; only real line breaks count
+    assert size("/tmp/pytest-of-grader/pytest-0/test_x0/f.txt") == \
+        size("C:\\Users\\someone\\AppData\\Local\\Temp\\pytest-of-someone\\pytest-12\\test_x0\\f.txt")
+    assert size("a\nb")[1] == 1 and size("C:\\new\\name")[1] == 0
+    sealed = {"sites": {"0": "True"}, "sequences": {}}
+    assert judge({"t::x": "passed"}, {"t::x": [[0, []]]}, sealed)["t::x"] == "failed"
+    assert judge({"t::y": "passed"}, {}, sealed)["t::y"] == "passed"

@@ -99,11 +99,28 @@ def _hashable(x):
     return tuple(_hashable(i) for i in x) if isinstance(x, list) else x
 
 
+MAX_RAISED_MSG = 4096  # longer messages are not matched (a spray of candidates; and bounds regex time in the root)
+MAX_MRO = 16
+
+
+def _builtin_exc(name):
+    import builtins
+    c = getattr(builtins, name, None)
+    return c if isinstance(c, type) and issubclass(c, BaseException) else None
+
+
 def _raised(v, names: tuple, pattern) -> bool:
-    """Sealed `pytest.raises(E, match=M)`: v is [exception class names (MRO), str(exception)] or None."""
-    if not (isinstance(v, list) and len(v) == 2 and isinstance(v[0], list) and isinstance(v[1], str)):
+    """Sealed `pytest.raises(E, match=M)`: v is [exception class names (MRO), str(exception)] or None.
+
+    The MRO must be one inheritance chain: `class X(ValueError, TypeError, KeyError)` would otherwise satisfy any
+    expected built-in exception type."""
+    if not (isinstance(v, list) and len(v) == 2 and isinstance(v[0], list) and isinstance(v[1], str)
+            and len(v[0]) <= MAX_MRO and len(v[1]) <= MAX_RAISED_MSG and all(isinstance(n, str) for n in v[0])):
         return False
-    return any(n in v[0] for n in names) and (pattern is None or re.search(pattern, v[1][:100_000]) is not None)
+    bases = [c for c in map(_builtin_exc, v[0]) if c is not None]
+    if any(not (issubclass(a, b) or issubclass(b, a)) for a in bases for b in bases):
+        return False
+    return any(n in v[0] for n in names) and (pattern is None or re.search(pattern, v[1]) is not None)
 
 
 def evaluate(expr: str, values: list, params: dict | None = None) -> bool:
@@ -116,16 +133,44 @@ def evaluate(expr: str, values: list, params: dict | None = None) -> bool:
         return False
 
 
+# A pytest temporary directory inside a value (`.../pytest-of-user/pytest-3/test_x0/conf.json`): its length
+# depends on the machine, not on the code under test.
+_TMP_PATH = re.compile(r"""[^\s'"]*pytest-of-[^\s'"]*""")
+
+
+def _norm(x):
+    if isinstance(x, str):
+        return _TMP_PATH.sub("<tmp>", x)
+    if isinstance(x, list):
+        return [_norm(i) for i in x]
+    if isinstance(x, dict):
+        return {k: _norm(i) for k, i in x.items()}
+    return x
+
+
+def _strings(x):
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, list):
+        for i in x:
+            yield from _strings(i)
+    elif isinstance(x, dict):
+        for i in x.values():
+            yield from _strings(i)
+
+
 def size(enc) -> list[int]:
-    """[length, newlines] of an encoded observed value (its JSON text)."""
-    t = json.dumps(enc)
-    return [len(t), t.count("\\n")]
+    """[length, newlines] of an encoded observed value: characters of its JSON text (unescaped Unicode) and real
+    line breaks in its strings, with pytest temporary paths shortened to `<tmp>`."""
+    n = _norm(enc)
+    return [len(json.dumps(n, ensure_ascii=False)), sum(s.count("\n") for s in _strings(n))]
 
 
 def size_ok(got: list[int], ref: list[int]) -> bool:
-    """An observed value may not be much bigger than the reference's at the same point: a value that merely
-    CONTAINS the expected text (a spray of every candidate output) does not pass a `'x' in output` check."""
-    return got[0] <= int(ref[0] * 1.25) + 20 and got[1] <= max(ref[1] + 1, int(ref[1] * 1.25) + 1)
+    """An observed value may not be far bigger than the reference's at the same point: a value that merely
+    CONTAINS the expected text (a spray of every candidate output) does not pass a `'x' in output` check. Twice
+    the reference plus slack: an honest implementation may say more (a longer docstring) than the reference."""
+    return got[0] <= 2 * ref[0] + 100 and got[1] <= 2 * ref[1] + 5
 
 
 def judge(outcomes: dict[str, str], obs: dict[str, list], sealed: dict) -> dict[str, str]:
@@ -136,6 +181,11 @@ def judge(outcomes: dict[str, str], obs: dict[str, list], sealed: dict) -> dict[
     sizes = sealed.get("sizes", {})
     params = sealed.get("params", {})
     out = dict(outcomes)
+    for nid, got in obs.items():
+        # a test that hit sealed checks but has no reference sequence (e.g. a regression test that did not pass
+        # when the regression tests were sealed) cannot be judged: it does not pass on its report alone
+        if got and nid not in sealed["sequences"] and out.get(nid) == "passed":
+            out[nid] = "failed"
     for nid, seq in sealed["sequences"].items():
         if out.get(nid) != "passed":
             continue
@@ -204,7 +254,8 @@ class _Raises:
         return self
 
     def __exit__(self, et, ev, tb) -> bool:
-        if et is not None and str(getattr(et, "__module__", "")).startswith(("_pytest", "pytest")):
+        mod = str(getattr(et, "__module__", "")) if et is not None else ""
+        if mod in ("_pytest", "pytest") or mod.startswith(("_pytest.", "pytest.")):
             return False  # pytest's own control flow (fail/skip) is not the code under test raising
         rec = None
         if ev is not None:
