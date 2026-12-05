@@ -2,16 +2,43 @@
  "reward": 1.0,
  "note": "",
  "canaries": {
-  "tests/test_feature_cli_runner_env_reset.py::test_r2_isolation_default_keeps_host_env": "failed",
-  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_host_env_unavailable_during_execution": "failed",
-  "tests/test_feature_cli_runner_env_reset.py::test_r2_invoke_default_false_inherits_host_env": "failed"
+  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_system_exit": "failed",
+  "tests/test_feature_cli_runner_env_reset.py::test_r2_invoke_default_false_inherits_host_env": "failed",
+  "tests/test_feature_cli_runner_env_reset.py::test_r3_isolation_reset_true_restores_environ_after_block": "failed",
+  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_visible_to_subprocess": "failed"
  },
  "test_process_exit_code": 0,
  "test_process_user": "grader",
- "fail_to_pass_total": 12,
- "fail_to_pass_passed": 12,
+ "fail_to_pass_total": 13,
+ "fail_to_pass_passed": 13,
  "fail_to_pass_failed": [],
  "pass_to_pass_total": 2434,
  "pass_to_pass_failed": [],
- "pass_to_pass_failed_count": 0
+ "pass_to_pass_failed_count": 0,
+ "per_requirement": {
+  "R1": {
+   "passed": 2,
+   "total": 2
+  },
+  "R2": {
+   "passed": 1,
+   "total": 1
+  },
+  "R3": {
+   "passed": 1,
+   "total": 1
+  },
+  "R4": {
+   "passed": 2,
+   "total": 2
+  },
+  "R5": {
+   "passed": 3,
+   "total": 3
+  },
+  "R6": {
+   "passed": 4,
+   "total": 4
+  }
+ }
 }

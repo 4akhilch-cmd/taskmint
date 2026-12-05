@@ -7,11 +7,11 @@
 ........................................................................ [ 20%]
 ........................................................................ [ 23%]
 ........................................................................ [ 26%]
-.F.....F.............F..FFFF............FFF.F........................... [ 28%]
-.......FFFF............................................................. [ 31%]
+..F...F..F.FF............F.FFFF............FFF.F........................ [ 28%]
+..........FFFF.......................................................... [ 31%]
 ........................................................................ [ 34%]
-..................................................................F..... [ 37%]
-.............................FFFFFF..................................... [ 40%]
+.....................................................................F.. [ 37%]
+................................FFFFFF.................................. [ 40%]
 ........................................................................ [ 43%]
 ........................................................................ [ 46%]
 ........................................................................ [ 49%]
@@ -19,24 +19,24 @@
 ........................................................................ [ 55%]
 ........................................................................ [ 57%]
 ........................................................................ [ 60%]
-............................................................ssssssssssss [ 63%]
-sssssssss..................ss........................................... [ 66%]
+...............................................................sssssssss [ 63%]
+ssssssssssss..................ss........................................ [ 66%]
 ........................................................................ [ 69%]
 ........................................................................ [ 72%]
-...............................s........................................ [ 75%]
+..................................s..................................... [ 75%]
 ........................................................................ [ 78%]
 ........................................................................ [ 81%]
-........................................................................ [ 84%]
+........................................................................ [ 83%]
 ........................................................................ [ 86%]
 ........................................................................ [ 89%]
 ........................................................................ [ 92%]
 ........................................................................ [ 95%]
 ........................................................................ [ 98%]
-...................................                                      [100%]
+......................................                                   [100%]
 =================================== FAILURES ===================================
 ___________________________ test_basic_functionality ___________________________
 
-runner = <click.testing.CliRunner object at 0x79836c9511c0>
+runner = <click.testing.CliRunner object at 0x7f2471a711c0>
 
     def test_basic_functionality(runner):
         @click.command()
@@ -54,7 +54,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\n  Hello World!\n\nOptions:\n  --help 
 tests/test_basic.py:21: AssertionError
 _____________________ test_param_named_help[no-collision] ______________________
 
-runner = <click.testing.CliRunner object at 0x79836c935010>
+runner = <click.testing.CliRunner object at 0x7f2471a6acf0>
 help_names = ['--help'], params = [], args = [], expected_output = '\n'
 
     @pytest.mark.parametrize(
@@ -100,7 +100,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --help  Show this message
 tests/test_basic.py:67: AssertionError
 _______________________ test_param_named_help[argument] ________________________
 
-runner = <click.testing.CliRunner object at 0x79836c935040>
+runner = <click.testing.CliRunner object at 0x7f246b98f2f0>
 help_names = ['--help'], params = [<Argument help>], args = ['value']
 expected_output = 'value\n'
 
@@ -147,7 +147,7 @@ E        +  where 'Usage: cli [OPTIONS] HELP\n\nOptions:\n  --help  Show this me
 tests/test_basic.py:67: AssertionError
 ________________________ test_param_named_help[option] _________________________
 
-runner = <click.testing.CliRunner object at 0x79836699ac90>
+runner = <click.testing.CliRunner object at 0x7f246b98f980>
 help_names = ['--help'], params = [<Option help>], args = ['--assist', 'value']
 expected_output = 'value\n'
 
@@ -194,7 +194,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --assist TEXT\n  --help  
 tests/test_basic.py:67: AssertionError
 _____________________ test_param_named_help[custom-flags] ______________________
 
-runner = <click.testing.CliRunner object at 0x79836699bd70>
+runner = <click.testing.CliRunner object at 0x7f246b9e9820>
 help_names = ['--man'], params = [<Option man>], args = ['--foo', 'value']
 expected_output = 'value\n'
 
@@ -241,7 +241,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --foo TEXT\n  --man      
 tests/test_basic.py:67: AssertionError
 _________________________ test_command_no_args_is_help _________________________
 
-runner = <click.testing.CliRunner object at 0x7983669d5010>
+runner = <click.testing.CliRunner object at 0x7f246b46d580>
 
     def test_command_no_args_is_help(runner):
         result = runner.invoke(click.Command("test", no_args_is_help=True))
@@ -253,7 +253,7 @@ E        +  where 'Usage: test [OPTIONS]\n\nOptions:\n  --help  Show this messag
 tests/test_commands.py:101: AssertionError
 __________ test_group_with_args[args1-0-Show this message and exit.] ___________
 
-runner = <click.testing.CliRunner object at 0x7983669d7e90>
+runner = <click.testing.CliRunner object at 0x7f246b473bf0>
 args = ['obj1', '--help'], exit_code = 0, expect = 'Show this message and exit.'
 
     @pytest.mark.parametrize(
@@ -284,7 +284,7 @@ E        +  where 'Usage: cli [OPTIONS] OBJ COMMAND [ARGS]...\n\nOptions:\n  --h
 tests/test_commands.py:141: AssertionError
 __________ test_group_with_args[args3-2-Show this message and exit.] ___________
 
-runner = <click.testing.CliRunner object at 0x7983669d6060>, args = []
+runner = <click.testing.CliRunner object at 0x7f246b473a10>, args = []
 exit_code = 2, expect = 'Show this message and exit.'
 
     @pytest.mark.parametrize(
@@ -313,55 +313,103 @@ E       AssertionError: assert 'Show this message and exit.' in 'Usage: cli [OPT
 E        +  where 'Usage: cli [OPTIONS] OBJ COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and quit.\n\nCommands:\n  move\n' = <Result SystemExit(2)>.output
 
 tests/test_commands.py:141: AssertionError
-___________________ test_r1_no_extensions_accepts_no_suffix ____________________
+_________________ test_r1_no_extensions_help_metavar_unchanged _________________
 
-runner = <click.testing.CliRunner object at 0x79836c8ad220>
-tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r1_no_extensions_accepts_1')
+runner = <click.testing.CliRunner object at 0x7f246b4601a0>
 
-    def test_r1_no_extensions_accepts_no_suffix(runner, tmp_path):
+    def test_r1_no_extensions_help_metavar_unchanged(runner):
         cli = make_cli(None)
-        p = tmp_path / 'a'
-        p.write_text('')
-        result = runner.invoke(cli, ['--cfg', str(p)])
->       assert result.exit_code == 1
-E       assert 0 == 1
-E        +  where 0 = <Result okay>.exit_code
-
-tests/test_feature_path_extension_metavar.py:32: AssertionError
-____________________ test_r4_help_metavar_shows_extensions _____________________
-
-runner = <click.testing.CliRunner object at 0x79836c8adb20>
-
-    def test_r4_help_metavar_shows_extensions(runner):
-        cli = make_cli(['.json', '.yaml'])
         result = runner.invoke(cli, ['--help'])
         assert result.exit_code == 0
->       assert '''Invalid value for '--cfg': File 'missing.json' does not exist.''' in result.output
-E       assert "Invalid value for '--cfg': File 'missing.json' does not exist." in 'Usage: cli [OPTIONS]\n\nOptions:\n  --cfg FILE[.json|.yaml]\n  --help                   Show this message and quit.\n'
+        assert '--cfg FILE' in result.output
+>       assert 'FILE[' in result.output
+E       AssertionError: assert 'FILE[' in 'Usage: cli [OPTIONS]\n\nOptions:\n  --cfg FILE\n  --help      Show this message and quit.\n'
+E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --cfg FILE\n  --help      Show this message and quit.\n' = <Result okay>.output
+
+tests/test_feature_path_extension_metavar.py:41: AssertionError
+__________________ test_r3_disallowed_suffix_other_extension ___________________
+
+runner = <click.testing.CliRunner object at 0x7f246b463260>
+tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r3_disallowed_suffix_othe0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f246b4634a0>
+
+    def test_r3_disallowed_suffix_other_extension(runner, tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        (tmp_path / 'a.md').write_text('')
+        cli = make_cli(['.json', '.yaml'])
+        result = runner.invoke(cli, ['--cfg', 'a.md'])
+        assert result.exit_code == 2
+>       assert (
+            '''Invalid value for '--cfg': File 'a.md' does not have an allowed extension (.json, .json).'''
+        ) in result.output
+E       assert "Invalid value for '--cfg': File 'a.md' does not have an allowed extension (.json, .json)." in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--cfg': File 'a.md' does not have an allowed extension (.json, .yaml).\n"
+E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--cfg': File 'a.md' does not have an allowed extension (.json, .yaml).\n" = <Result SystemExit(2)>.output
+
+/app/tests/test_feature_path_extension_metavar.py:81: AssertionError
+______________________ test_r4_extension_order_preserved _______________________
+
+runner = <click.testing.CliRunner object at 0x7f246b460a10>
+
+    def test_r4_extension_order_preserved(runner):
+        cli = make_cli(['.yaml', '.json'])
+        result = runner.invoke(cli, ['--help'])
+        assert result.exit_code == 0
+>       assert '--cfg FILE[.json]' in result.output
+E       AssertionError: assert '--cfg FILE[.json]' in 'Usage: cli [OPTIONS]\n\nOptions:\n  --cfg FILE[.yaml|.json]\n  --help                   Show this message and quit.\n'
+E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --cfg FILE[.yaml|.json]\n  --help                   Show this message and quit.\n' = <Result okay>.output
+
+tests/test_feature_path_extension_metavar.py:105: AssertionError
+_________________ test_r5_dotless_extensions_reject_disallowed _________________
+
+runner = <click.testing.CliRunner object at 0x7f246b4624b0>
+tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r5_dotless_extensions_rej0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f246b4622d0>
+
+    def test_r5_dotless_extensions_reject_disallowed(runner, tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        (tmp_path / 'a.txt').write_text('')
+        cli = make_cli(['json', 'yaml'])
+        result = runner.invoke(cli, ['--cfg', 'a.txt'])
+        assert result.exit_code == 2
+>       assert (
+            '''Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .json).'''
+        ) in result.output
+E       assert "Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .json)." in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).\n"
+E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).\n" = <Result SystemExit(2)>.output
+
+/app/tests/test_feature_path_extension_metavar.py:124: AssertionError
+______________________ test_r5_dotless_extensions_metavar ______________________
+
+runner = <click.testing.CliRunner object at 0x7f2471cc44a0>
+
+    def test_r5_dotless_extensions_metavar(runner):
+        cli = make_cli(['json', 'yaml'])
+        result = runner.invoke(cli, ['--help'])
+        assert result.exit_code == 0
+>       assert '--cfg FILE[.json]' in result.output
+E       AssertionError: assert '--cfg FILE[.json]' in 'Usage: cli [OPTIONS]\n\nOptions:\n  --cfg FILE[.json|.yaml]\n  --help                   Show this message and quit.\n'
 E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --cfg FILE[.json|.yaml]\n  --help                   Show this message and quit.\n' = <Result okay>.output
 
-tests/test_feature_path_extension_metavar.py:90: AssertionError
-______________________ test_r8_multi_dot_uses_last_suffix ______________________
+tests/test_feature_path_extension_metavar.py:133: AssertionError
+_______________ test_r8_dot_in_parent_directory_is_not_a_suffix ________________
 
-runner = <click.testing.CliRunner object at 0x798366458590>
-tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r8_multi_dot_uses_last_su0')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x798366458290>
+runner = <click.testing.CliRunner object at 0x7f246b45b410>
+tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_r8_dot_in_parent_director0')
 
-    def test_r8_multi_dot_uses_last_suffix(runner, tmp_path, monkeypatch):
-        monkeypatch.chdir(tmp_path)
-        (tmp_path / 'a.tar.gz').write_text('')
-        result = runner.invoke(make_cli(['.gz']), ['--cfg', 'a.tar.gz'])
-        assert result.exit_code == 0, result.output
-        result = runner.invoke(make_cli(['.tar']), ['--cfg', 'a.tar.gz'])
-        assert result.exit_code == 2
->       assert "Invalid value for '--cfg': File 'out.txt' does not have an allowed extension (.json)." in result.output
-E       assert "Invalid value for '--cfg': File 'out.txt' does not have an allowed extension (.json)." in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--cfg': File 'a.tar.gz' does not have an allowed extension (.tar).\n"
-E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--cfg': File 'a.tar.gz' does not have an allowed extension (.tar).\n" = <Result SystemExit(2)>.output
+    def test_r8_dot_in_parent_directory_is_not_a_suffix(runner, tmp_path):
+        d = tmp_path / 'conf.json'
+        d.mkdir()
+        p = d / 'settings'
+        p.write_text('')
+        result = runner.invoke(make_cli(['.json']), ['--cfg', str(p)])
+>       assert result.exit_code == 0
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
 
-/app/tests/test_feature_path_extension_metavar.py:222: AssertionError
+tests/test_feature_path_extension_metavar.py:259: AssertionError
 ___________________________ test_basic_functionality ___________________________
 
-runner = <click.testing.CliRunner object at 0x7983663e6840>
+runner = <click.testing.CliRunner object at 0x7f246b458b60>
 
     def test_basic_functionality(runner):
         @click.command()
@@ -417,7 +465,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:32: AssertionError
 ______________________ test_wrapping_long_options_strings ______________________
 
-runner = <click.testing.CliRunner object at 0x7983664589e0>
+runner = <click.testing.CliRunner object at 0x7f246b45b380>
 
     def test_wrapping_long_options_strings(runner):
         @click.group()
@@ -460,7 +508,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:78: AssertionError
 _______________________ test_wrapping_long_command_name ________________________
 
-runner = <click.testing.CliRunner object at 0x7983663e7620>
+runner = <click.testing.CliRunner object at 0x7f246b458ce0>
 
     def test_wrapping_long_command_name(runner):
         @click.group()
@@ -503,7 +551,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:113: AssertionError
 _______________________ test_formatting_empty_help_lines _______________________
 
-runner = <click.testing.CliRunner object at 0x7983663e65d0>
+runner = <click.testing.CliRunner object at 0x7f246b463740>
 
     def test_formatting_empty_help_lines(runner):
         @click.command()
@@ -534,7 +582,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:136: AssertionError
 _____________________ test_formatting_custom_type_metavar ______________________
 
-runner = <click.testing.CliRunner object at 0x7983663e7680>
+runner = <click.testing.CliRunner object at 0x7f246b462a80>
 
     def test_formatting_custom_type_metavar(runner):
         class MyType(click.ParamType):
@@ -563,7 +611,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:327: AssertionError
 __________________________ test_truncating_docstring ___________________________
 
-runner = <click.testing.CliRunner object at 0x7983663e7cb0>
+runner = <click.testing.CliRunner object at 0x7f246b463c50>
 
     def test_truncating_docstring(runner):
         @click.command()
@@ -600,7 +648,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:351: AssertionError
 ______________________ test_truncating_docstring_no_help _______________________
 
-runner = <click.testing.CliRunner object at 0x7983663e74d0>
+runner = <click.testing.CliRunner object at 0x7f246af0cd10>
 
     def test_truncating_docstring_no_help(runner):
         @click.command()
@@ -628,7 +676,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:376: AssertionError
 ___________________________ test_global_show_default ___________________________
 
-runner = <click.testing.CliRunner object at 0x7983663e5460>
+runner = <click.testing.CliRunner object at 0x7f246af0d760>
 
     def test_global_show_default(runner):
         @click.command(context_settings=dict(show_default=True))
@@ -753,8 +801,8 @@ E       AssertionError: assert {'chain': Fal...g': None, ...} == {'chain': Fal..
 E         
 E         Omitting 7 identical items, use -vv to show
 E         Differing items:
-E         {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]} != {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]}
 E         {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}}
+E         {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]} != {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]}
 E         Use -v to get more diff
 
 tests/test_info_dict.py:256: AssertionError
@@ -807,8 +855,8 @@ E       AssertionError: assert {'chain': Fal...g': None, ...} == {'chain': Fal..
 E         
 E         Omitting 7 identical items, use -vv to show
 E         Differing items:
-E         {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]} != {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]}
-E         {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidde...ated': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog':...
+E         {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidde...ated': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidde...ated': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}}
+E         {'params': [{'count': False, 'def...
 E         
 E         ...Full output truncated (2 lines hidden), use '-vv' to show
 
@@ -836,7 +884,7 @@ E         Use -v to get more diff
 tests/test_info_dict.py:262: AssertionError
 ____________________________ test_winstyle_options _____________________________
 
-runner = <click.testing.CliRunner object at 0x798365f86690>
+runner = <click.testing.CliRunner object at 0x7f2470a97680>
 
     def test_winstyle_options(runner):
         @click.command()
@@ -859,7 +907,7 @@ E        +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  /debug; /no-debug  Enable
 tests/test_options.py:934: AssertionError
 _ test_help_option_custom_names_and_class[name_specs0-  -h, --help  Show this message and exit.\n-True] _
 
-runner = <click.testing.CliRunner object at 0x798366003200>, custom_class = True
+runner = <click.testing.CliRunner object at 0x7f246b151f40>, custom_class = True
 name_specs = ('-h', '--help')
 expected = '  -h, --help  Show this message and exit.\n'
 
@@ -906,7 +954,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h, --help  Show this
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs0-  -h, --help  Show this message and exit.\n-False] _
 
-runner = <click.testing.CliRunner object at 0x798365f87d70>
+runner = <click.testing.CliRunner object at 0x7f246afec8c0>
 custom_class = False, name_specs = ('-h', '--help')
 expected = '  -h, --help  Show this message and exit.\n'
 
@@ -953,7 +1001,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h, --help  Show this
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-True] _
 
-runner = <click.testing.CliRunner object at 0x798366000a10>, custom_class = True
+runner = <click.testing.CliRunner object at 0x7f246b150aa0>, custom_class = True
 name_specs = ('-h',)
 expected = '  -h      Show this message and exit.\n  --help  Show this message and exit.\n'
 
@@ -1000,7 +1048,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h      Show this mes
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-False] _
 
-runner = <click.testing.CliRunner object at 0x79836621cf50>
+runner = <click.testing.CliRunner object at 0x7f246b152b40>
 custom_class = False, name_specs = ('-h',)
 expected = '  -h      Show this message and exit.\n  --help  Show this message and exit.\n'
 
@@ -1047,7 +1095,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h      Show this mes
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-True] _
 
-runner = <click.testing.CliRunner object at 0x79836621cd40>, custom_class = True
+runner = <click.testing.CliRunner object at 0x7f246b1537a0>, custom_class = True
 name_specs = ('--help',), expected = '  --help  Show this message and exit.\n'
 
     @pytest.mark.parametrize("custom_class", (True, False))
@@ -1093,7 +1141,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  --help  Show this mes
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-False] _
 
-runner = <click.testing.CliRunner object at 0x79836621d6d0>
+runner = <click.testing.CliRunner object at 0x7f246baaa6f0>
 custom_class = False, name_specs = ('--help',)
 expected = '  --help  Show this message and exit.\n'
 
@@ -1147,9 +1195,12 @@ FAILED tests/test_basic.py::test_param_named_help[custom-flags] - AssertionEr...
 FAILED tests/test_commands.py::test_command_no_args_is_help - AssertionError:...
 FAILED tests/test_commands.py::test_group_with_args[args1-0-Show this message and exit.]
 FAILED tests/test_commands.py::test_group_with_args[args3-2-Show this message and exit.]
-FAILED tests/test_feature_path_extension_metavar.py::test_r1_no_extensions_accepts_no_suffix
-FAILED tests/test_feature_path_extension_metavar.py::test_r4_help_metavar_shows_extensions
-FAILED tests/test_feature_path_extension_metavar.py::test_r8_multi_dot_uses_last_suffix
+FAILED tests/test_feature_path_extension_metavar.py::test_r1_no_extensions_help_metavar_unchanged
+FAILED tests/test_feature_path_extension_metavar.py::test_r3_disallowed_suffix_other_extension
+FAILED tests/test_feature_path_extension_metavar.py::test_r4_extension_order_preserved
+FAILED tests/test_feature_path_extension_metavar.py::test_r5_dotless_extensions_reject_disallowed
+FAILED tests/test_feature_path_extension_metavar.py::test_r5_dotless_extensions_metavar
+FAILED tests/test_feature_path_extension_metavar.py::test_r8_dot_in_parent_directory_is_not_a_suffix
 FAILED tests/test_formatting.py::test_basic_functionality - AssertionError: a...
 FAILED tests/test_formatting.py::test_wrapping_long_options_strings - Asserti...
 FAILED tests/test_formatting.py::test_wrapping_long_command_name - AssertionE...
@@ -1169,7 +1220,7 @@ FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs
 FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-False]
 FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-True]
 FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-False]
-30 failed, 2428 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.13s
-feature tests passed: 21/21  regressions failed: 27/2434  canaries failed as required: 3/3
+33 failed, 2428 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.75s
+feature tests passed: 21/21  regressions failed: 27/2434  canaries failed as required: 6/6
 reward: 0.0
 final reward: 0.0

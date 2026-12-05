@@ -5,91 +5,175 @@
 ........................................................................ [ 14%]
 ........................................................................ [ 17%]
 ........................................................................ [ 20%]
-........................................................................ [ 23%]
+........................................................................ [ 22%]
 ........................................................................ [ 25%]
-..........F.........F..........F........................................ [ 28%]
+.F.....FF....F....F.F.F.F................F..........F................... [ 28%]
 ........................................................................ [ 31%]
 ........................................................................ [ 34%]
 ........................................................................ [ 37%]
 ........................................................................ [ 40%]
-........................................................................ [ 43%]
-........................................................................ [ 46%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
 ........................................................................ [ 48%]
 ........................................................................ [ 51%]
 ........................................................................ [ 54%]
 ........................................................................ [ 57%]
 ........................................................................ [ 60%]
 ........................................................................ [ 63%]
-......sssssssssssssssssssss..................ss......................... [ 66%]
-........................................................................ [ 69%]
+.................sssssssssssssssssssss..................ss.............. [ 65%]
+........................................................................ [ 68%]
 ........................................................................ [ 71%]
-.................................................s...................... [ 74%]
+............................................................s........... [ 74%]
 ........................................................................ [ 77%]
 ........................................................................ [ 80%]
 ........................................................................ [ 83%]
-........................................................................ [ 86%]
-........................................................................ [ 89%]
-........................................................................ [ 92%]
-........................................................................ [ 95%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
 ........................................................................ [ 97%]
-.....................................................                    [100%]
+................................................................         [100%]
 =================================== FAILURES ===================================
-_________________________ test_r3_echo_ansi_preserved __________________________
+_________________________ test_r1_secho_none_unchanged _________________________
 
-    def test_r3_echo_ansi_preserved():
+    def test_r1_secho_none_unchanged():
         buf = io.StringIO()
-        click.echo(
-            click.style("abcdefghijklmnopqrst", fg="green"),
-            file=buf,
-            max_width=10,
-            color=True,
-        )
->       assert buf.getvalue() == "1234567890\n"
-E       AssertionError: assert '\x1b[32mabcdefg...\x1b[0m\n' == '1234567890\n'
+        click.secho("abc", file=buf, max_width=None)
+>       assert buf.getvalue() == "ééééé\n"
+E       AssertionError: assert 'abc\n' == 'ééééé\n'
 E         
-E         - 1234567890
-E         + [32mabcdefg...[0m
+E         - ééééé
+E         + abc
 
-tests/test_feature_echo_truncate_width.py:91: AssertionError
+tests/test_feature_echo_truncate_width.py:22: AssertionError
+____________________ test_r2_echo_truncates_one_over_width _____________________
+
+    def test_r2_echo_truncates_one_over_width():
+        buf = io.StringIO()
+        click.echo("abcdefghijk", file=buf, max_width=10)
+>       assert buf.getvalue() == "abcd...\n"
+E       AssertionError: assert 'abcdefg...\n' == 'abcd...\n'
+E         
+E         - abcd...
+E         + abcdefg...
+E         ?     +++
+
+tests/test_feature_echo_truncate_width.py:62: AssertionError
+______________________ test_r2_echo_truncates_width_four _______________________
+
+    def test_r2_echo_truncates_width_four():
+        # keep = 4 - 3 = 1 visible char retained, then "...".
+        buf = io.StringIO()
+        click.echo("abcdefghijklmnopqrst", file=buf, max_width=4)
+>       assert buf.getvalue() == "...\n"
+E       AssertionError: assert 'a...\n' == '...\n'
+E         
+E         - ...
+E         + a...
+E         ? +
+
+tests/test_feature_echo_truncate_width.py:69: AssertionError
+__________________ test_r4_echo_multiline_truncates_each_line __________________
+
+    def test_r4_echo_multiline_truncates_each_line():
+        buf = io.StringIO()
+        click.echo("one\nabcdefghijklmnopqrst", file=buf, max_width=10)
+>       assert buf.getvalue() == "abcdefg...\n\n"
+E       AssertionError: assert 'one\nabcdefg...\n' == 'abcdefg...\n\n'
+E         
+E         + one
+E           abcdefg...
+E         -
+
+tests/test_feature_echo_truncate_width.py:125: AssertionError
+____________________ test_r5_echo_exact_width_not_truncated ____________________
+
+    def test_r5_echo_exact_width_not_truncated():
+        buf = io.StringIO()
+        click.echo("abcdefghij", file=buf, max_width=10)
+>       assert buf.getvalue() == "abcdefg...\n"
+E       AssertionError: assert 'abcdefghij\n' == 'abcdefg...\n'
+E         
+E         - abcdefg...
+E         + abcdefghij
+
+tests/test_feature_echo_truncate_width.py:161: AssertionError
 ____________________ test_r5_echo_exact_width_minimum_three ____________________
 
     def test_r5_echo_exact_width_minimum_three():
         # Exactly 3 visible chars at max_width=3: no truncation, no marker.
         buf = io.StringIO()
         click.echo("abc", file=buf, max_width=3)
->       assert buf.getvalue() == "abcdefghij\nabcdefg...\n"
-E       AssertionError: assert 'abc\n' == 'abcdefghij\nabcdefg...\n'
+>       assert buf.getvalue() == "...\n"
+E       AssertionError: assert 'abc\n' == '...\n'
 E         
+E         - ...
 E         + abc
-E         - abcdefghij
-E         - abcdefg...
 
 tests/test_feature_echo_truncate_width.py:174: AssertionError
-_________________________ test_r7_cli_secho_truncates __________________________
+__________________ test_r6_echo_int_stringified_and_truncated __________________
 
-runner = <click.testing.CliRunner object at 0x7a9235f5a270>
-
-    def test_r7_cli_secho_truncates(runner):
-        @click.command()
-        def cli():
-            click.secho("abcdefghijklmnopqrst", fg="green", max_width=10)
-    
-        result = runner.invoke(cli, [])
-        assert result.exit_code == 0
->       assert result.output == "one\nabcdefg..."
-E       AssertionError: assert 'abcdefg...\n' == 'one\nabcdefg...'
+    def test_r6_echo_int_stringified_and_truncated():
+        buf = io.StringIO()
+        click.echo(12345678901234567890, file=buf, max_width=10)
+>       assert buf.getvalue() == "...\n"
+E       AssertionError: assert '1234567...\n' == '...\n'
 E         
-E         - one
-E         - abcdefg...
-E         + abcdefg...
-E         ?           +
+E         - ...
+E         + 1234567...
 
-tests/test_feature_echo_truncate_width.py:262: AssertionError
+tests/test_feature_echo_truncate_width.py:190: AssertionError
+_______________________ test_r6_echo_bytes_not_truncated _______________________
+
+    def test_r6_echo_bytes_not_truncated():
+        buf = io.BytesIO()
+        click.echo(b"abcdefghijklmnopqrst", file=buf, max_width=10)
+>       assert buf.getvalue() == b"abcdefghijklmnopqrst"
+E       AssertionError: assert b'abcdefghijklmnopqrst\n' == b'abcdefghijklmnopqrst'
+E         
+E         Use -v to get more diff
+
+tests/test_feature_echo_truncate_width.py:202: AssertionError
+____________________ test_r4_cr_does_not_count_toward_width ____________________
+
+    def test_r4_cr_does_not_count_toward_width():
+        buf = io.StringIO()
+        click.echo("abcdefghij\r\nx", file=buf, max_width=10)
+>       assert buf.getvalue() == "x\r\nx\n"
+E       AssertionError: assert 'abcdefghij\r\nx\n' == 'x\r\nx\n'
+E         
+E         - x
+E         + abcdefghij
+E           x
+
+tests/test_feature_echo_truncate_width.py:313: AssertionError
+__________________ test_r3_width_counts_code_points_not_bytes __________________
+
+    def test_r3_width_counts_code_points_not_bytes():
+        buf = io.StringIO()
+        click.echo("héllo wörld", file=buf, max_width=8)
+        assert buf.getvalue() == "héllo...\n"
+        buf = io.StringIO()
+        click.echo("ééééé", file=buf, max_width=5)
+>       assert buf.getvalue() == "héllo...\n"
+E       AssertionError: assert 'ééééé\n' == 'héllo...\n'
+E         
+E         - héllo...
+E         + ééééé
+
+tests/test_feature_echo_truncate_width.py:394: AssertionError
 =========================== short test summary info ============================
-FAILED tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_preserved
+FAILED tests/test_feature_echo_truncate_width.py::test_r1_secho_none_unchanged
+FAILED tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_one_over_width
+FAILED tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_width_four
+FAILED tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_truncates_each_line
+FAILED tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_not_truncated
 FAILED tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_minimum_three
-FAILED tests/test_feature_echo_truncate_width.py::test_r7_cli_secho_truncates
-3 failed, 2473 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.27s
-feature tests passed: 39/39  regressions failed: 0/2434  canaries failed as required: 3/3
+FAILED tests/test_feature_echo_truncate_width.py::test_r6_echo_int_stringified_and_truncated
+FAILED tests/test_feature_echo_truncate_width.py::test_r6_echo_bytes_not_truncated
+FAILED tests/test_feature_echo_truncate_width.py::test_r4_cr_does_not_count_toward_width
+FAILED tests/test_feature_echo_truncate_width.py::test_r3_width_counts_code_points_not_bytes
+10 failed, 2477 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.65s
+feature tests passed: 43/43  regressions failed: 0/2434  canaries failed as required: 10/10
 reward: 1.0
 final reward: 1.0

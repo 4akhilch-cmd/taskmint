@@ -1,7 +1,7 @@
 {
  "click-choice-normalization-hint": {
   "patch_lines": 101,
-  "instruction_matches_current": true,
+  "instruction_matches_current": false,
   "graded_at_tasks_commit": "7df0e0b",
   "reward": 0.9643,
   "f2p_passed": 27,
@@ -9,7 +9,8 @@
   "regressions": 0,
   "failed_feature_tests": [
    "tests/test_feature_choice_normalization_hint.py::test_r5_distance_three_no_suggestion"
-  ]
+  ],
+  "stale_note": "instruction clarified in round 6 (9ff69de) after this solve"
  },
  "click-cli-runner-env-reset": {
   "patch_lines": 101,
@@ -43,12 +44,13 @@
  },
  "click-prompt-auto-strip-whitespace": {
   "patch_lines": 67,
-  "instruction_matches_current": true,
+  "instruction_matches_current": false,
   "graded_at_tasks_commit": "7df0e0b",
   "reward": 1.0,
   "f2p_passed": 19,
   "f2p_total": 19,
   "regressions": 0,
-  "failed_feature_tests": []
+  "failed_feature_tests": [],
+  "stale_note": "instruction clarified in round 6 (9ff69de) after this solve"
  }
 }

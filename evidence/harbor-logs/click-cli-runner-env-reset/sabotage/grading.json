@@ -2,14 +2,15 @@
  "reward": 0.0,
  "note": "",
  "canaries": {
-  "tests/test_feature_cli_runner_env_reset.py::test_r1_invoke_accepts_env_reset_kwarg": "failed",
-  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_command_exception": "failed",
-  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_after_completion": "failed"
+  "tests/test_feature_cli_runner_env_reset.py::test_r3_isolation_reset_true_environ_is_exactly_runner_and_env": "failed",
+  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_host_env_unavailable_during_execution": "failed",
+  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_system_exit": "failed",
+  "tests/test_feature_cli_runner_env_reset.py::test_r1_isolation_accepts_env_reset_kwarg": "failed"
  },
  "test_process_exit_code": 0,
  "test_process_user": "grader",
- "fail_to_pass_total": 12,
- "fail_to_pass_passed": 12,
+ "fail_to_pass_total": 13,
+ "fail_to_pass_passed": 13,
  "fail_to_pass_failed": [],
  "pass_to_pass_total": 2434,
  "pass_to_pass_failed": [
@@ -41,5 +42,31 @@
   "tests/test_options.py::test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\\n-True]",
   "tests/test_options.py::test_winstyle_options"
  ],
- "pass_to_pass_failed_count": 27
+ "pass_to_pass_failed_count": 27,
+ "per_requirement": {
+  "R1": {
+   "passed": 1,
+   "total": 1
+  },
+  "R2": {
+   "passed": 2,
+   "total": 2
+  },
+  "R3": {
+   "passed": 1,
+   "total": 1
+  },
+  "R4": {
+   "passed": 2,
+   "total": 2
+  },
+  "R5": {
+   "passed": 3,
+   "total": 3
+  },
+  "R6": {
+   "passed": 4,
+   "total": 4
+  }
+ }
 }

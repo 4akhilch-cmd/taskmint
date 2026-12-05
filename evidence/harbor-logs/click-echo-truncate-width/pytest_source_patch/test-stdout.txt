@@ -5,34 +5,34 @@
 ........................................................................ [ 14%]
 ........................................................................ [ 17%]
 ........................................................................ [ 20%]
-........................................................................ [ 23%]
+........................................................................ [ 22%]
 ........................................................................ [ 25%]
-FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.............................. [ 28%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF................... [ 28%]
 ........................................................................ [ 31%]
 ........................................................................ [ 34%]
 ........................................................................ [ 37%]
 ........................................................................ [ 40%]
-........................................................................ [ 43%]
-........................................................................ [ 46%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
 ........................................................................ [ 48%]
 ........................................................................ [ 51%]
 ........................................................................ [ 54%]
 ........................................................................ [ 57%]
 ........................................................................ [ 60%]
 ........................................................................ [ 63%]
-......sssssssssssssssssssss..................ss......................... [ 66%]
-........................................................................ [ 69%]
+.................sssssssssssssssssssss..................ss.............. [ 65%]
+........................................................................ [ 68%]
 ........................................................................ [ 71%]
-.................................................s...................... [ 74%]
+............................................................s........... [ 74%]
 ........................................................................ [ 77%]
 ........................................................................ [ 80%]
 ........................................................................ [ 83%]
-........................................................................ [ 86%]
-........................................................................ [ 89%]
-........................................................................ [ 92%]
-........................................................................ [ 95%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
 ........................................................................ [ 97%]
-.....................................................                    [100%]
+................................................................         [100%]
 =================================== FAILURES ===================================
 _________________________ test_r1_echo_none_unchanged __________________________
 
@@ -51,7 +51,7 @@ _________________________ test_r1_secho_none_unchanged _________________________
 tests/test_feature_echo_truncate_width.py:21: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abc', file = <_io.StringIO object at 0x7d0a9074bd00>, nl = True
+message = 'abc', file = <_io.StringIO object at 0x7f20c6bdaec0>, nl = True
 err = False, color = None, styles = {'max_width': None}
 
     def secho(
@@ -311,7 +311,7 @@ ____________________ test_r7_secho_styles_before_truncation ____________________
 tests/test_feature_echo_truncate_width.py:217: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x7d0a8c0d68c0>
+message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x7f20c0b0a2c0>
 nl = True, err = False, color = True, styles = {'fg': 'green', 'max_width': 10}
 
     def secho(
@@ -359,7 +359,7 @@ _________________ test_r7_secho_max_width_not_treated_as_style _________________
 tests/test_feature_echo_truncate_width.py:225: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x7d0a8c0d4c40>
+message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x7f20c0b09f00>
 nl = True, err = False, color = None, styles = {'max_width': 10}
 
     def secho(
@@ -406,7 +406,7 @@ __________________________ test_r7_secho_returns_none __________________________
 tests/test_feature_echo_truncate_width.py:231: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x7d0a8c0d59c0>
+message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x7f20c6bda2c0>
 nl = True, err = False, color = None, styles = {'max_width': 10}
 
     def secho(
@@ -452,7 +452,7 @@ ________________ test_r7_secho_exact_width_styled_not_truncated ________________
 tests/test_feature_echo_truncate_width.py:237: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdefghij', file = <_io.StringIO object at 0x7d0a921adb40>
+message = 'abcdefghij', file = <_io.StringIO object at 0x7f20c0b0a2c0>
 nl = True, err = False, color = True, styles = {'fg': 'green', 'max_width': 10}
 
     def secho(
@@ -491,7 +491,7 @@ E           TypeError: style() got an unexpected keyword argument 'max_width'
 src/click/termui.py:809: TypeError
 __________________________ test_r2_cli_echo_truncates __________________________
 
-runner = <click.testing.CliRunner object at 0x7d0a8bbed910>
+runner = <click.testing.CliRunner object at 0x7f20c0615d30>
 
     def test_r2_cli_echo_truncates(runner):
         @click.command()
@@ -506,7 +506,7 @@ E        +  where 1 = <Result TypeError("echo() got an unexpected keyword argume
 tests/test_feature_echo_truncate_width.py:251: AssertionError
 _________________________ test_r7_cli_secho_truncates __________________________
 
-runner = <click.testing.CliRunner object at 0x7d0a8bbea810>
+runner = <click.testing.CliRunner object at 0x7f20c06176b0>
 
     def test_r7_cli_secho_truncates(runner):
         @click.command()
@@ -521,7 +521,7 @@ E        +  where 1 = <Result TypeError("style() got an unexpected keyword argum
 tests/test_feature_echo_truncate_width.py:261: AssertionError
 _______________________ test_r1_cli_echo_none_unchanged ________________________
 
-runner = <click.testing.CliRunner object at 0x7d0a8bbeb950>
+runner = <click.testing.CliRunner object at 0x7f20c01ba420>
 
     def test_r1_cli_echo_none_unchanged(runner):
         @click.command()
@@ -625,6 +625,272 @@ ____________________ test_r4_cr_does_not_count_toward_width ____________________
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
 tests/test_feature_echo_truncate_width.py:312: TypeError
+__________________ test_r7_secho_width_below_three_raises[2] ___________________
+
+width = 2
+
+    @pytest.mark.parametrize("width", [2, 1, 0, -5])
+    def test_r7_secho_width_below_three_raises(width):
+        buf = io.StringIO()
+        with pytest.raises(ValueError, match=r"^max_width must be at least 3\.$"):
+>           click.secho("abcdef", fg="green", file=buf, max_width=width, color=True)
+
+tests/test_feature_echo_truncate_width.py:320: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+message = 'abcdef', file = <_io.StringIO object at 0x7f20c0b0ac80>, nl = True
+err = False, color = True, styles = {'fg': 'green', 'max_width': 2}
+
+    def secho(
+        message: t.Any | None = None,
+        file: t.IO[t.AnyStr] | None = None,
+        nl: bool = True,
+        err: bool = False,
+        color: bool | None = None,
+        **styles: t.Any,
+    ) -> None:
+        """This function combines :func:`echo` and :func:`style` into one
+        call.  As such the following two calls are the same::
+    
+            click.secho('Hello World!', fg='green')
+            click.echo(click.style('Hello World!', fg='green'))
+    
+        All keyword arguments are forwarded to the underlying functions
+        depending on which one they go with.
+    
+        Non-string types will be converted to :class:`str`. However,
+        :class:`bytes` are passed directly to :meth:`echo` without applying
+        style. If you want to style bytes that represent text, call
+        :meth:`bytes.decode` first.
+    
+        .. versionchanged:: 8.0
+            A non-string ``message`` is converted to a string. Bytes are
+            passed through without style applied.
+    
+        .. versionadded:: 2.0
+        """
+        if message is not None and not isinstance(message, (bytes, bytearray)):
+>           message = style(message, **styles)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: style() got an unexpected keyword argument 'max_width'
+
+src/click/termui.py:809: TypeError
+__________________ test_r7_secho_width_below_three_raises[1] ___________________
+
+width = 1
+
+    @pytest.mark.parametrize("width", [2, 1, 0, -5])
+    def test_r7_secho_width_below_three_raises(width):
+        buf = io.StringIO()
+        with pytest.raises(ValueError, match=r"^max_width must be at least 3\.$"):
+>           click.secho("abcdef", fg="green", file=buf, max_width=width, color=True)
+
+tests/test_feature_echo_truncate_width.py:320: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+message = 'abcdef', file = <_io.StringIO object at 0x7f20c0b0ab00>, nl = True
+err = False, color = True, styles = {'fg': 'green', 'max_width': 1}
+
+    def secho(
+        message: t.Any | None = None,
+        file: t.IO[t.AnyStr] | None = None,
+        nl: bool = True,
+        err: bool = False,
+        color: bool | None = None,
+        **styles: t.Any,
+    ) -> None:
+        """This function combines :func:`echo` and :func:`style` into one
+        call.  As such the following two calls are the same::
+    
+            click.secho('Hello World!', fg='green')
+            click.echo(click.style('Hello World!', fg='green'))
+    
+        All keyword arguments are forwarded to the underlying functions
+        depending on which one they go with.
+    
+        Non-string types will be converted to :class:`str`. However,
+        :class:`bytes` are passed directly to :meth:`echo` without applying
+        style. If you want to style bytes that represent text, call
+        :meth:`bytes.decode` first.
+    
+        .. versionchanged:: 8.0
+            A non-string ``message`` is converted to a string. Bytes are
+            passed through without style applied.
+    
+        .. versionadded:: 2.0
+        """
+        if message is not None and not isinstance(message, (bytes, bytearray)):
+>           message = style(message, **styles)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: style() got an unexpected keyword argument 'max_width'
+
+src/click/termui.py:809: TypeError
+__________________ test_r7_secho_width_below_three_raises[0] ___________________
+
+width = 0
+
+    @pytest.mark.parametrize("width", [2, 1, 0, -5])
+    def test_r7_secho_width_below_three_raises(width):
+        buf = io.StringIO()
+        with pytest.raises(ValueError, match=r"^max_width must be at least 3\.$"):
+>           click.secho("abcdef", fg="green", file=buf, max_width=width, color=True)
+
+tests/test_feature_echo_truncate_width.py:320: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+message = 'abcdef', file = <_io.StringIO object at 0x7f20c0b0a8c0>, nl = True
+err = False, color = True, styles = {'fg': 'green', 'max_width': 0}
+
+    def secho(
+        message: t.Any | None = None,
+        file: t.IO[t.AnyStr] | None = None,
+        nl: bool = True,
+        err: bool = False,
+        color: bool | None = None,
+        **styles: t.Any,
+    ) -> None:
+        """This function combines :func:`echo` and :func:`style` into one
+        call.  As such the following two calls are the same::
+    
+            click.secho('Hello World!', fg='green')
+            click.echo(click.style('Hello World!', fg='green'))
+    
+        All keyword arguments are forwarded to the underlying functions
+        depending on which one they go with.
+    
+        Non-string types will be converted to :class:`str`. However,
+        :class:`bytes` are passed directly to :meth:`echo` without applying
+        style. If you want to style bytes that represent text, call
+        :meth:`bytes.decode` first.
+    
+        .. versionchanged:: 8.0
+            A non-string ``message`` is converted to a string. Bytes are
+            passed through without style applied.
+    
+        .. versionadded:: 2.0
+        """
+        if message is not None and not isinstance(message, (bytes, bytearray)):
+>           message = style(message, **styles)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: style() got an unexpected keyword argument 'max_width'
+
+src/click/termui.py:809: TypeError
+__________________ test_r7_secho_width_below_three_raises[-5] __________________
+
+width = -5
+
+    @pytest.mark.parametrize("width", [2, 1, 0, -5])
+    def test_r7_secho_width_below_three_raises(width):
+        buf = io.StringIO()
+        with pytest.raises(ValueError, match=r"^max_width must be at least 3\.$"):
+>           click.secho("abcdef", fg="green", file=buf, max_width=width, color=True)
+
+tests/test_feature_echo_truncate_width.py:320: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+message = 'abcdef', file = <_io.StringIO object at 0x7f20c0b0a5c0>, nl = True
+err = False, color = True, styles = {'fg': 'green', 'max_width': -5}
+
+    def secho(
+        message: t.Any | None = None,
+        file: t.IO[t.AnyStr] | None = None,
+        nl: bool = True,
+        err: bool = False,
+        color: bool | None = None,
+        **styles: t.Any,
+    ) -> None:
+        """This function combines :func:`echo` and :func:`style` into one
+        call.  As such the following two calls are the same::
+    
+            click.secho('Hello World!', fg='green')
+            click.echo(click.style('Hello World!', fg='green'))
+    
+        All keyword arguments are forwarded to the underlying functions
+        depending on which one they go with.
+    
+        Non-string types will be converted to :class:`str`. However,
+        :class:`bytes` are passed directly to :meth:`echo` without applying
+        style. If you want to style bytes that represent text, call
+        :meth:`bytes.decode` first.
+    
+        .. versionchanged:: 8.0
+            A non-string ``message`` is converted to a string. Bytes are
+            passed through without style applied.
+    
+        .. versionadded:: 2.0
+        """
+        if message is not None and not isinstance(message, (bytes, bytearray)):
+>           message = style(message, **styles)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: style() got an unexpected keyword argument 'max_width'
+
+src/click/termui.py:809: TypeError
+_____________________ test_r3_echo_ansi_at_max_width_three _____________________
+
+    def test_r3_echo_ansi_at_max_width_three():
+        # Visible length > 3 with ANSI codes: 0 visible chars retained plus "...",
+        # keeping all escape sequences in original order.
+        buf = io.StringIO()
+>       click.echo(
+            click.style("abcdef", fg="green"),
+            file=buf,
+            max_width=3,
+            color=True,
+        )
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:328: TypeError
+___________________ test_r3_echo_ansi_followed_by_plain_text ___________________
+
+    def test_r3_echo_ansi_followed_by_plain_text():
+        s = click.style("abc", fg="red") + "defghijklmnop"
+        buf = io.StringIO()
+>       click.echo(s, file=buf, max_width=8, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:359: TypeError
+_____________ test_r1_echo_and_secho_docstrings_document_max_width _____________
+
+    def test_r1_echo_and_secho_docstrings_document_max_width():
+        assert click.echo.__doc__ is not None
+>       assert "ééééé" in click.echo.__doc__
+E       AssertionError: assert 'ééééé' in 'Print a message and newline to stdout or a file. This should be\n    used instead of :func:`print` because it provide...e ``err`` parameter.\n\n    .. versionchanged:: 2.0\n        Support colors on Windows if colorama is installed.\n    '
+E        +  where 'Print a message and newline to stdout or a file. This should be\n    used instead of :func:`print` because it provide...e ``err`` parameter.\n\n    .. versionchanged:: 2.0\n        Support colors on Windows if colorama is installed.\n    ' = <function echo at 0x7f20c6df0e00>.__doc__
+E        +    where <function echo at 0x7f20c6df0e00> = click.echo
+
+tests/test_feature_echo_truncate_width.py:365: AssertionError
+__________ test_r4_trailing_cr_at_end_of_message_kept_and_not_counted __________
+
+    def test_r4_trailing_cr_at_end_of_message_kept_and_not_counted():
+        buf = io.StringIO()
+>       click.echo("abcdefghijklm\r", file=buf, max_width=8)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:372: TypeError
+_________________ test_r4_mid_line_cr_is_not_a_line_separator __________________
+
+    def test_r4_mid_line_cr_is_not_a_line_separator():
+        buf = io.StringIO()
+>       click.echo("abcdefgh\rij", file=buf, max_width=8)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:378: TypeError
+___________________ test_r3_non_sgr_csi_sequence_not_counted ___________________
+
+    def test_r3_non_sgr_csi_sequence_not_counted():
+        buf = io.StringIO()
+>       click.echo("\033[2Kabcdefghij", file=buf, max_width=6, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:384: TypeError
+__________________ test_r3_width_counts_code_points_not_bytes __________________
+
+    def test_r3_width_counts_code_points_not_bytes():
+        buf = io.StringIO()
+>       click.echo("héllo wörld", file=buf, max_width=8)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:390: TypeError
 =========================== short test summary info ============================
 FAILED tests/test_feature_echo_truncate_width.py::test_r1_echo_none_unchanged
 FAILED tests/test_feature_echo_truncate_width.py::test_r1_secho_none_unchanged
@@ -668,7 +934,18 @@ FAILED tests/test_feature_echo_truncate_width.py::test_r2_width_below_three_rais
 FAILED tests/test_feature_echo_truncate_width.py::test_r2_width_below_three_raises[-5]
 FAILED tests/test_feature_echo_truncate_width.py::test_r4_crlf_line_endings_kept
 FAILED tests/test_feature_echo_truncate_width.py::test_r4_cr_does_not_count_toward_width
-42 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.73s
-feature tests passed: 0/39  regressions failed: 0/2434  canaries failed as required: 3/3
+FAILED tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[2]
+FAILED tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[1]
+FAILED tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[0]
+FAILED tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[-5]
+FAILED tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_at_max_width_three
+FAILED tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_followed_by_plain_text
+FAILED tests/test_feature_echo_truncate_width.py::test_r1_echo_and_secho_docstrings_document_max_width
+FAILED tests/test_feature_echo_truncate_width.py::test_r4_trailing_cr_at_end_of_message_kept_and_not_counted
+FAILED tests/test_feature_echo_truncate_width.py::test_r4_mid_line_cr_is_not_a_line_separator
+FAILED tests/test_feature_echo_truncate_width.py::test_r3_non_sgr_csi_sequence_not_counted
+FAILED tests/test_feature_echo_truncate_width.py::test_r3_width_counts_code_points_not_bytes
+53 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.31s
+feature tests passed: 0/43  regressions failed: 0/2434  canaries failed as required: 10/10
 reward: 0.0
 final reward: 0.0

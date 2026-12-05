@@ -1,13 +1,14 @@
 {
  "click-choice-normalization-hint": {
   "patch_lines": 82,
-  "instruction_matches_current": true,
+  "instruction_matches_current": false,
   "graded_at_tasks_commit": "7df0e0b",
   "reward": 1.0,
   "f2p_passed": 28,
   "f2p_total": 28,
   "regressions": 0,
-  "failed_feature_tests": []
+  "failed_feature_tests": [],
+  "stale_note": "instruction clarified in round 6 (9ff69de) after this solve"
  },
  "click-cli-runner-env-reset": {
   "patch_lines": 97,
@@ -41,12 +42,13 @@
  },
  "click-prompt-auto-strip-whitespace": {
   "patch_lines": 59,
-  "instruction_matches_current": true,
+  "instruction_matches_current": false,
   "graded_at_tasks_commit": "7df0e0b",
   "reward": 1.0,
   "f2p_passed": 19,
   "f2p_total": 19,
   "regressions": 0,
-  "failed_feature_tests": []
+  "failed_feature_tests": [],
+  "stale_note": "instruction clarified in round 6 (9ff69de) after this solve"
  }
 }

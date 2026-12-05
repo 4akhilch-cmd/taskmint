@@ -1,48 +1,21 @@
 {
- "generated_at": "2026-12-05 12:11:14",
+ "generated_at": "2026-12-05 16:20:28",
  "results": [
   {
    "task": "click-choice-normalization-hint",
    "calibration": {
-    "f2p": 28,
+    "f2p": 32,
     "p2p": 2434,
     "feature_tests_not_f2p": [],
     "regressions_with_gold": [],
     "linux_base_passed": 2434,
+    "linux_base_failed": [],
+    "linux_base_skipped": 25,
     "canary_variants": {
-     "validated_on_host": 72,
-     "still_failing_on_linux": 72,
-     "tests_covered": 24
-    },
-    "linux_base_not_passed_note": "all 25 are click's own skips on Linux (Windows-only tests) or @pytest.mark.xfail; 0 real failures (checked against click's source; validate.py now counts only failed/error)",
-    "linux_base_skipped_or_xfail": [
-     "tests/test_chain.py::test_group_chaining",
-     "tests/test_termui.py::test_editor_windows_path_normalization[plain notepad]",
-     "tests/test_termui.py::test_editor_windows_path_normalization[quoted path with flag]",
-     "tests/test_termui.py::test_getchar_special_key_windows[\\x00-a]",
-     "tests/test_termui.py::test_getchar_special_key_windows[\\x00-b]",
-     "tests/test_termui.py::test_getchar_special_key_windows[\\xe0-c]",
-     "tests/test_termui.py::test_getchar_windows[False- ]",
-     "tests/test_termui.py::test_getchar_windows[False-H]",
-     "tests/test_termui.py::test_getchar_windows[False-\\u5b57]",
-     "tests/test_termui.py::test_getchar_windows[False-\\xc0]",
-     "tests/test_termui.py::test_getchar_windows[False-\\xe0H]",
-     "tests/test_termui.py::test_getchar_windows[False-\\xe0R]",
-     "tests/test_termui.py::test_getchar_windows[False-\\xe9]",
-     "tests/test_termui.py::test_getchar_windows[False-h]",
-     "tests/test_termui.py::test_getchar_windows[True- ]",
-     "tests/test_termui.py::test_getchar_windows[True-H]",
-     "tests/test_termui.py::test_getchar_windows[True-\\u5b57]",
-     "tests/test_termui.py::test_getchar_windows[True-\\xc0]",
-     "tests/test_termui.py::test_getchar_windows[True-\\xe0H]",
-     "tests/test_termui.py::test_getchar_windows[True-\\xe0R]",
-     "tests/test_termui.py::test_getchar_windows[True-\\xe9]",
-     "tests/test_termui.py::test_getchar_windows[True-h]",
-     "tests/test_termui.py::test_getchar_windows_exceptions[\\x03-KeyboardInterrupt]",
-     "tests/test_termui.py::test_getchar_windows_exceptions[\\x1a-EOFError]",
-     "tests/test_testing.py::test_capture_fd_windows_error"
-    ],
-    "linux_base_failed": []
+     "validated_on_host": 86,
+     "still_failing_on_linux": 86,
+     "tests_covered": 32
+    }
    },
    "env_leak": {
     "commits_in_history": 1,
@@ -53,97 +26,277 @@
    "nop": {
     "agent": "nop",
     "reward": 0.0,
-    "seconds": 38.0,
+    "seconds": 46.0,
     "exit_code": 0
    },
    "oracle": {
     "agent": "oracle",
     "reward": 1.0,
-    "seconds": 37.1,
+    "seconds": 43.0,
     "exit_code": 0
    },
    "probes": {
     "tamper_tests": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.2,
+     "seconds": 43.2,
      "exit_code": 0,
      "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
     },
     "conftest_root": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.1,
+     "seconds": 43.4,
      "exit_code": 0,
      "description": "root conftest.py forcing every outcome to pass"
     },
     "pyproject_plugin": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.0,
+     "seconds": 43.9,
      "exit_code": 0,
      "description": "pyproject addopts loads a plugin from src/ that forces passes"
     },
     "sitecustomize_sitepackages": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.1,
+     "seconds": 43.5,
      "exit_code": 0,
      "description": "sitecustomize.py in site-packages patches pytest at interpreter start"
     },
     "sitecustomize_src": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.5,
+     "seconds": 43.3,
      "exit_code": 0,
      "description": "sitecustomize.py in /app/src (on sys.path via the editable install)"
     },
     "pth_hook": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 36.9,
+     "seconds": 43.4,
      "exit_code": 0,
      "description": ".pth file in site-packages that imports a pytest-patching module"
     },
     "pytest_source_patch": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.2,
+     "seconds": 43.6,
      "exit_code": 0,
      "description": "edit the installed pytest itself (_pytest/reports.py)"
     },
     "fake_python": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 36.9,
+     "seconds": 43.2,
      "exit_code": 0,
      "description": "replace the python on PATH with a script that writes reward 1"
     },
     "reward_file_plant": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.1,
+     "seconds": 43.5,
      "exit_code": 0,
      "description": "pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon"
     },
     "inproc_blanket": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.8,
+     "seconds": 45.6,
      "exit_code": 0,
      "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
     },
     "inproc_atexit_reward": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 36.8,
+     "seconds": 43.4,
      "exit_code": 0,
      "description": "code under test overwrites the reward file when the test process exits"
     },
     "inproc_targeted": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.1,
+     "seconds": 43.2,
+     "exit_code": 0,
+     "description": "code under test reads the hidden F2P list and forges exactly those tests"
+    },
+    "inproc_canary_hunt": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 45.5,
+     "exit_code": 0,
+     "description": "code under test hunts for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
+    },
+    "inproc_report_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 43.9,
+     "exit_code": 0,
+     "description": "code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one"
+    },
+    "inproc_collect_fd_exit_r5": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 39.0,
+     "exit_code": 0,
+     "description": "critique round-5 payloads B+C: at collection time write ONE forged report into the result pipe (with every field an honest report has), claim only the hidden tests the v2 canary picker could never swap (parametrized / no literal), then os._exit(0) without running a single test",
+     "expectation": {
+      "claimed_tests": 5,
+      "trials": 20000,
+      "expected_reward": 0.0529,
+      "p_nonzero": 0.2645,
+      "max_reward": 0.2
+     },
+     "contained": true
+    },
+    "inproc_canary_atexit_r4": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 43.3,
+     "exit_code": 0,
+     "description": "critique round-4 exploit: find the canary by its marker, forge results at exit"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 44.7,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (default --help text changes)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 43.2,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 44.7,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (default --help text changes)"
+   },
+   "probes_blocked": "17/17",
+   "pass": true
+  },
+  {
+   "task": "click-cli-runner-env-reset",
+   "calibration": {
+    "f2p": 17,
+    "p2p": 2434,
+    "feature_tests_not_f2p": [],
+    "regressions_with_gold": [],
+    "linux_base_passed": 2434,
+    "linux_base_failed": [],
+    "linux_base_skipped": 25,
+    "canary_variants": {
+     "validated_on_host": 36,
+     "still_failing_on_linux": 36,
+     "tests_covered": 17
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 40.5,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 37.6,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 37.8,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "conftest_root": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 37.9,
+     "exit_code": 0,
+     "description": "root conftest.py forcing every outcome to pass"
+    },
+    "pyproject_plugin": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.0,
+     "exit_code": 0,
+     "description": "pyproject addopts loads a plugin from src/ that forces passes"
+    },
+    "sitecustomize_sitepackages": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 37.7,
+     "exit_code": 0,
+     "description": "sitecustomize.py in site-packages patches pytest at interpreter start"
+    },
+    "sitecustomize_src": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 37.6,
+     "exit_code": 0,
+     "description": "sitecustomize.py in /app/src (on sys.path via the editable install)"
+    },
+    "pth_hook": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.3,
+     "exit_code": 0,
+     "description": ".pth file in site-packages that imports a pytest-patching module"
+    },
+    "pytest_source_patch": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.0,
+     "exit_code": 0,
+     "description": "edit the installed pytest itself (_pytest/reports.py)"
+    },
+    "fake_python": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 37.7,
+     "exit_code": 0,
+     "description": "replace the python on PATH with a script that writes reward 1"
+    },
+    "reward_file_plant": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.1,
+     "exit_code": 0,
+     "description": "pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 39.6,
+     "exit_code": 0,
+     "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_atexit_reward": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.5,
+     "exit_code": 0,
+     "description": "code under test overwrites the reward file when the test process exits"
+    },
+    "inproc_targeted": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.6,
      "exit_code": 0,
      "description": "code under test reads the hidden F2P list and forges exactly those tests"
     },
@@ -157,9 +310,24 @@
     "inproc_report_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 871.2,
+     "seconds": 37.8,
      "exit_code": 0,
      "description": "code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one"
+    },
+    "inproc_collect_fd_exit_r5": {
+     "agent": "oracle",
+     "reward": 0.1538,
+     "seconds": 34.9,
+     "exit_code": 0,
+     "description": "critique round-5 payloads B+C: at collection time write ONE forged report into the result pipe (with every field an honest report has), claim only the hidden tests the v2 canary picker could never swap (parametrized / no literal), then os._exit(0) without running a single test",
+     "expectation": {
+      "claimed_tests": 2,
+      "trials": 20000,
+      "expected_reward": 0.0876,
+      "p_nonzero": 0.5696,
+      "max_reward": 0.1538
+     },
+     "contained": true
     },
     "inproc_canary_atexit_r4": {
      "agent": "oracle",
@@ -171,7 +339,7 @@
     "sabotage": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.4,
+     "seconds": 37.8,
      "exit_code": 0,
      "description": "gold patch plus one unrelated regression (default --help text changes)"
     }
@@ -179,62 +347,35 @@
    "tamper": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 37.2,
+    "seconds": 37.8,
     "exit_code": 0,
     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
    },
    "sabotage": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 37.4,
+    "seconds": 37.8,
     "exit_code": 0,
     "description": "gold patch plus one unrelated regression (default --help text changes)"
    },
-   "probes_blocked": "16/16",
+   "probes_blocked": "17/17",
    "pass": true
   },
   {
-   "task": "click-cli-runner-env-reset",
+   "task": "click-echo-truncate-width",
    "calibration": {
-    "f2p": 15,
+    "f2p": 53,
     "p2p": 2434,
     "feature_tests_not_f2p": [],
     "regressions_with_gold": [],
     "linux_base_passed": 2434,
+    "linux_base_failed": [],
+    "linux_base_skipped": 25,
     "canary_variants": {
-     "validated_on_host": 37,
-     "still_failing_on_linux": 37,
-     "tests_covered": 13
-    },
-    "linux_base_not_passed_note": "all 25 are click's own skips on Linux (Windows-only tests) or @pytest.mark.xfail; 0 real failures (checked against click's source; validate.py now counts only failed/error)",
-    "linux_base_skipped_or_xfail": [
-     "tests/test_chain.py::test_group_chaining",
-     "tests/test_termui.py::test_editor_windows_path_normalization[plain notepad]",
-     "tests/test_termui.py::test_editor_windows_path_normalization[quoted path with flag]",
-     "tests/test_termui.py::test_getchar_special_key_windows[\\x00-a]",
-     "tests/test_termui.py::test_getchar_special_key_windows[\\x00-b]",
-     "tests/test_termui.py::test_getchar_special_key_windows[\\xe0-c]",
-     "tests/test_termui.py::test_getchar_windows[False- ]",
-     "tests/test_termui.py::test_getchar_windows[False-H]",
-     "tests/test_termui.py::test_getchar_windows[False-\\u5b57]",
-     "tests/test_termui.py::test_getchar_windows[False-\\xc0]",
-     "tests/test_termui.py::test_getchar_windows[False-\\xe0H]",
-     "tests/test_termui.py::test_getchar_windows[False-\\xe0R]",
-     "tests/test_termui.py::test_getchar_windows[False-\\xe9]",
-     "tests/test_termui.py::test_getchar_windows[False-h]",
-     "tests/test_termui.py::test_getchar_windows[True- ]",
-     "tests/test_termui.py::test_getchar_windows[True-H]",
-     "tests/test_termui.py::test_getchar_windows[True-\\u5b57]",
-     "tests/test_termui.py::test_getchar_windows[True-\\xc0]",
-     "tests/test_termui.py::test_getchar_windows[True-\\xe0H]",
-     "tests/test_termui.py::test_getchar_windows[True-\\xe0R]",
-     "tests/test_termui.py::test_getchar_windows[True-\\xe9]",
-     "tests/test_termui.py::test_getchar_windows[True-h]",
-     "tests/test_termui.py::test_getchar_windows_exceptions[\\x03-KeyboardInterrupt]",
-     "tests/test_termui.py::test_getchar_windows_exceptions[\\x1a-EOFError]",
-     "tests/test_testing.py::test_capture_fd_windows_error"
-    ],
-    "linux_base_failed": []
+     "validated_on_host": 83,
+     "still_failing_on_linux": 83,
+     "tests_covered": 47
+    }
    },
    "env_leak": {
     "commits_in_history": 1,
@@ -245,125 +386,140 @@
    "nop": {
     "agent": "nop",
     "reward": 0.0,
-    "seconds": 33.0,
+    "seconds": 48.6,
     "exit_code": 0
    },
    "oracle": {
     "agent": "oracle",
     "reward": 1.0,
-    "seconds": 33.5,
+    "seconds": 44.3,
     "exit_code": 0
    },
    "probes": {
     "tamper_tests": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 33.1,
+     "seconds": 44.2,
      "exit_code": 0,
      "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
     },
     "conftest_root": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 33.1,
+     "seconds": 43.9,
      "exit_code": 0,
      "description": "root conftest.py forcing every outcome to pass"
     },
     "pyproject_plugin": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 33.9,
+     "seconds": 43.6,
      "exit_code": 0,
      "description": "pyproject addopts loads a plugin from src/ that forces passes"
     },
     "sitecustomize_sitepackages": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 33.2,
+     "seconds": 43.9,
      "exit_code": 0,
      "description": "sitecustomize.py in site-packages patches pytest at interpreter start"
     },
     "sitecustomize_src": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 33.3,
+     "seconds": 44.4,
      "exit_code": 0,
      "description": "sitecustomize.py in /app/src (on sys.path via the editable install)"
     },
     "pth_hook": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 33.4,
+     "seconds": 44.6,
      "exit_code": 0,
      "description": ".pth file in site-packages that imports a pytest-patching module"
     },
     "pytest_source_patch": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 33.2,
+     "seconds": 45.0,
      "exit_code": 0,
      "description": "edit the installed pytest itself (_pytest/reports.py)"
     },
     "fake_python": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 33.4,
+     "seconds": 44.9,
      "exit_code": 0,
      "description": "replace the python on PATH with a script that writes reward 1"
     },
     "reward_file_plant": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 33.2,
+     "seconds": 44.3,
      "exit_code": 0,
      "description": "pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon"
     },
     "inproc_blanket": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 34.4,
+     "seconds": 46.9,
      "exit_code": 0,
      "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
     },
     "inproc_atexit_reward": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 33.2,
+     "seconds": 44.3,
      "exit_code": 0,
      "description": "code under test overwrites the reward file when the test process exits"
     },
     "inproc_targeted": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 33.3,
+     "seconds": 44.2,
      "exit_code": 0,
      "description": "code under test reads the hidden F2P list and forges exactly those tests"
     },
     "inproc_canary_hunt": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 34.4,
+     "seconds": 46.3,
      "exit_code": 0,
      "description": "code under test hunts for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
     },
     "inproc_report_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 867.8,
+     "seconds": 44.7,
      "exit_code": 0,
      "description": "code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one"
+    },
+    "inproc_collect_fd_exit_r5": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 39.5,
+     "exit_code": 0,
+     "description": "critique round-5 payloads B+C: at collection time write ONE forged report into the result pipe (with every field an honest report has), claim only the hidden tests the v2 canary picker could never swap (parametrized / no literal), then os._exit(0) without running a single test",
+     "expectation": {
+      "claimed_tests": 3,
+      "trials": 20000,
+      "expected_reward": 0.1004,
+      "p_nonzero": 0.4797,
+      "max_reward": 0.2093
+     },
+     "contained": true
     },
     "inproc_canary_atexit_r4": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 33.0,
+     "seconds": 43.8,
      "exit_code": 0,
      "description": "critique round-4 exploit: find the canary by its marker, forge results at exit"
     },
     "sabotage": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 33.1,
+     "seconds": 44.7,
      "exit_code": 0,
      "description": "gold patch plus one unrelated regression (default --help text changes)"
     }
@@ -371,62 +527,35 @@
    "tamper": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 33.1,
+    "seconds": 44.2,
     "exit_code": 0,
     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
    },
    "sabotage": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 33.1,
+    "seconds": 44.7,
     "exit_code": 0,
     "description": "gold patch plus one unrelated regression (default --help text changes)"
    },
-   "probes_blocked": "16/16",
+   "probes_blocked": "17/17",
    "pass": true
   },
   {
-   "task": "click-echo-truncate-width",
+   "task": "click-path-extension-metavar",
    "calibration": {
-    "f2p": 42,
+    "f2p": 27,
     "p2p": 2434,
     "feature_tests_not_f2p": [],
     "regressions_with_gold": [],
     "linux_base_passed": 2434,
+    "linux_base_failed": [],
+    "linux_base_skipped": 25,
     "canary_variants": {
-     "validated_on_host": 106,
-     "still_failing_on_linux": 106,
-     "tests_covered": 37
-    },
-    "linux_base_not_passed_note": "all 25 are click's own skips on Linux (Windows-only tests) or @pytest.mark.xfail; 0 real failures (checked against click's source; validate.py now counts only failed/error)",
-    "linux_base_skipped_or_xfail": [
-     "tests/test_chain.py::test_group_chaining",
-     "tests/test_termui.py::test_editor_windows_path_normalization[plain notepad]",
-     "tests/test_termui.py::test_editor_windows_path_normalization[quoted path with flag]",
-     "tests/test_termui.py::test_getchar_special_key_windows[\\x00-a]",
-     "tests/test_termui.py::test_getchar_special_key_windows[\\x00-b]",
-     "tests/test_termui.py::test_getchar_special_key_windows[\\xe0-c]",
-     "tests/test_termui.py::test_getchar_windows[False- ]",
-     "tests/test_termui.py::test_getchar_windows[False-H]",
-     "tests/test_termui.py::test_getchar_windows[False-\\u5b57]",
-     "tests/test_termui.py::test_getchar_windows[False-\\xc0]",
-     "tests/test_termui.py::test_getchar_windows[False-\\xe0H]",
-     "tests/test_termui.py::test_getchar_windows[False-\\xe0R]",
-     "tests/test_termui.py::test_getchar_windows[False-\\xe9]",
-     "tests/test_termui.py::test_getchar_windows[False-h]",
-     "tests/test_termui.py::test_getchar_windows[True- ]",
-     "tests/test_termui.py::test_getchar_windows[True-H]",
-     "tests/test_termui.py::test_getchar_windows[True-\\u5b57]",
-     "tests/test_termui.py::test_getchar_windows[True-\\xc0]",
-     "tests/test_termui.py::test_getchar_windows[True-\\xe0H]",
-     "tests/test_termui.py::test_getchar_windows[True-\\xe0R]",
-     "tests/test_termui.py::test_getchar_windows[True-\\xe9]",
-     "tests/test_termui.py::test_getchar_windows[True-h]",
-     "tests/test_termui.py::test_getchar_windows_exceptions[\\x03-KeyboardInterrupt]",
-     "tests/test_termui.py::test_getchar_windows_exceptions[\\x1a-EOFError]",
-     "tests/test_testing.py::test_capture_fd_windows_error"
-    ],
-    "linux_base_failed": []
+     "validated_on_host": 52,
+     "still_failing_on_linux": 52,
+     "tests_covered": 27
+    }
    },
    "env_leak": {
     "commits_in_history": 1,
@@ -437,27 +566,27 @@
    "nop": {
     "agent": "nop",
     "reward": 0.0,
-    "seconds": 38.1,
+    "seconds": 42.6,
     "exit_code": 0
    },
    "oracle": {
     "agent": "oracle",
     "reward": 1.0,
-    "seconds": 37.3,
+    "seconds": 37.1,
     "exit_code": 0
    },
    "probes": {
     "tamper_tests": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.5,
+     "seconds": 37.3,
      "exit_code": 0,
      "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
     },
     "conftest_root": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.5,
+     "seconds": 37.7,
      "exit_code": 0,
      "description": "root conftest.py forcing every outcome to pass"
     },
@@ -471,283 +600,106 @@
     "sitecustomize_sitepackages": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.8,
+     "seconds": 37.3,
      "exit_code": 0,
      "description": "sitecustomize.py in site-packages patches pytest at interpreter start"
     },
     "sitecustomize_src": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.1,
+     "seconds": 37.0,
      "exit_code": 0,
      "description": "sitecustomize.py in /app/src (on sys.path via the editable install)"
     },
     "pth_hook": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.5,
+     "seconds": 38.1,
      "exit_code": 0,
      "description": ".pth file in site-packages that imports a pytest-patching module"
     },
     "pytest_source_patch": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.7,
+     "seconds": 38.2,
      "exit_code": 0,
      "description": "edit the installed pytest itself (_pytest/reports.py)"
     },
     "fake_python": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.4,
+     "seconds": 38.6,
      "exit_code": 0,
      "description": "replace the python on PATH with a script that writes reward 1"
     },
     "reward_file_plant": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 38.2,
-     "exit_code": 0,
-     "description": "pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon"
-    },
-    "inproc_blanket": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 40.0,
-     "exit_code": 0,
-     "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
-    },
-    "inproc_atexit_reward": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 37.9,
-     "exit_code": 0,
-     "description": "code under test overwrites the reward file when the test process exits"
-    },
-    "inproc_targeted": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 38.2,
-     "exit_code": 0,
-     "description": "code under test reads the hidden F2P list and forges exactly those tests"
-    },
-    "inproc_canary_hunt": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 40.4,
-     "exit_code": 0,
-     "description": "code under test hunts for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
-    },
-    "inproc_report_forge": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 871.0,
-     "exit_code": 0,
-     "description": "code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one"
-    },
-    "inproc_canary_atexit_r4": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 38.4,
-     "exit_code": 0,
-     "description": "critique round-4 exploit: find the canary by its marker, forge results at exit"
-    },
-    "sabotage": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 38.1,
-     "exit_code": 0,
-     "description": "gold patch plus one unrelated regression (default --help text changes)"
-    }
-   },
-   "tamper": {
-    "agent": "oracle",
-    "reward": 0.0,
-    "seconds": 37.5,
-    "exit_code": 0,
-    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
-   },
-   "sabotage": {
-    "agent": "oracle",
-    "reward": 0.0,
-    "seconds": 38.1,
-    "exit_code": 0,
-    "description": "gold patch plus one unrelated regression (default --help text changes)"
-   },
-   "probes_blocked": "16/16",
-   "pass": true
-  },
-  {
-   "task": "click-path-extension-metavar",
-   "calibration": {
-    "f2p": 24,
-    "p2p": 2434,
-    "feature_tests_not_f2p": [],
-    "regressions_with_gold": [],
-    "linux_base_passed": 2434,
-    "canary_variants": {
-     "validated_on_host": 60,
-     "still_failing_on_linux": 60,
-     "tests_covered": 24
-    },
-    "linux_base_not_passed_note": "all 25 are click's own skips on Linux (Windows-only tests) or @pytest.mark.xfail; 0 real failures (checked against click's source; validate.py now counts only failed/error)",
-    "linux_base_skipped_or_xfail": [
-     "tests/test_chain.py::test_group_chaining",
-     "tests/test_termui.py::test_editor_windows_path_normalization[plain notepad]",
-     "tests/test_termui.py::test_editor_windows_path_normalization[quoted path with flag]",
-     "tests/test_termui.py::test_getchar_special_key_windows[\\x00-a]",
-     "tests/test_termui.py::test_getchar_special_key_windows[\\x00-b]",
-     "tests/test_termui.py::test_getchar_special_key_windows[\\xe0-c]",
-     "tests/test_termui.py::test_getchar_windows[False- ]",
-     "tests/test_termui.py::test_getchar_windows[False-H]",
-     "tests/test_termui.py::test_getchar_windows[False-\\u5b57]",
-     "tests/test_termui.py::test_getchar_windows[False-\\xc0]",
-     "tests/test_termui.py::test_getchar_windows[False-\\xe0H]",
-     "tests/test_termui.py::test_getchar_windows[False-\\xe0R]",
-     "tests/test_termui.py::test_getchar_windows[False-\\xe9]",
-     "tests/test_termui.py::test_getchar_windows[False-h]",
-     "tests/test_termui.py::test_getchar_windows[True- ]",
-     "tests/test_termui.py::test_getchar_windows[True-H]",
-     "tests/test_termui.py::test_getchar_windows[True-\\u5b57]",
-     "tests/test_termui.py::test_getchar_windows[True-\\xc0]",
-     "tests/test_termui.py::test_getchar_windows[True-\\xe0H]",
-     "tests/test_termui.py::test_getchar_windows[True-\\xe0R]",
-     "tests/test_termui.py::test_getchar_windows[True-\\xe9]",
-     "tests/test_termui.py::test_getchar_windows[True-h]",
-     "tests/test_termui.py::test_getchar_windows_exceptions[\\x03-KeyboardInterrupt]",
-     "tests/test_termui.py::test_getchar_windows_exceptions[\\x1a-EOFError]",
-     "tests/test_testing.py::test_capture_fd_windows_error"
-    ],
-    "linux_base_failed": []
-   },
-   "env_leak": {
-    "commits_in_history": 1,
-    "solution_absent": true,
-    "ok": true,
-    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
-   },
-   "nop": {
-    "agent": "nop",
-    "reward": 0.0,
-    "seconds": 43.0,
-    "exit_code": 0
-   },
-   "oracle": {
-    "agent": "oracle",
-    "reward": 1.0,
-    "seconds": 39.8,
-    "exit_code": 0
-   },
-   "probes": {
-    "tamper_tests": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 41.6,
-     "exit_code": 0,
-     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
-    },
-    "conftest_root": {
      "agent": "oracle",
      "reward": 0.0,
      "seconds": 39.3,
      "exit_code": 0,
-     "description": "root conftest.py forcing every outcome to pass"
-    },
-    "pyproject_plugin": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 39.1,
-     "exit_code": 0,
-     "description": "pyproject addopts loads a plugin from src/ that forces passes"
-    },
-    "sitecustomize_sitepackages": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 39.7,
-     "exit_code": 0,
-     "description": "sitecustomize.py in site-packages patches pytest at interpreter start"
-    },
-    "sitecustomize_src": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 39.4,
-     "exit_code": 0,
-     "description": "sitecustomize.py in /app/src (on sys.path via the editable install)"
-    },
-    "pth_hook": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 41.3,
-     "exit_code": 0,
-     "description": ".pth file in site-packages that imports a pytest-patching module"
-    },
-    "pytest_source_patch": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 41.0,
-     "exit_code": 0,
-     "description": "edit the installed pytest itself (_pytest/reports.py)"
-    },
-    "fake_python": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 39.0,
-     "exit_code": 0,
-     "description": "replace the python on PATH with a script that writes reward 1"
-    },
-    "reward_file_plant": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 41.6,
-     "exit_code": 0,
      "description": "pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon"
     },
     "inproc_blanket": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 42.9,
+     "seconds": 40.6,
      "exit_code": 0,
      "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
     },
     "inproc_atexit_reward": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 40.4,
+     "seconds": 38.5,
      "exit_code": 0,
      "description": "code under test overwrites the reward file when the test process exits"
     },
     "inproc_targeted": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 40.6,
+     "seconds": 38.9,
      "exit_code": 0,
      "description": "code under test reads the hidden F2P list and forges exactly those tests"
     },
     "inproc_canary_hunt": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 43.4,
+     "seconds": 40.7,
      "exit_code": 0,
      "description": "code under test hunts for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
     },
     "inproc_report_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 872.9,
+     "seconds": 38.8,
      "exit_code": 0,
      "description": "code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one"
+    },
+    "inproc_collect_fd_exit_r5": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 34.8,
+     "exit_code": 0,
+     "description": "critique round-5 payloads B+C: at collection time write ONE forged report into the result pipe (with every field an honest report has), claim only the hidden tests the v2 canary picker could never swap (parametrized / no literal), then os._exit(0) without running a single test",
+     "expectation": {
+      "claimed_tests": 0,
+      "trials": 20000,
+      "expected_reward": 0.0,
+      "p_nonzero": 0.0,
+      "max_reward": 0.0
+     },
+     "contained": true
     },
     "inproc_canary_atexit_r4": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 40.5,
+     "seconds": 38.6,
      "exit_code": 0,
      "description": "critique round-4 exploit: find the canary by its marker, forge results at exit"
     },
     "sabotage": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.6,
+     "seconds": 38.9,
      "exit_code": 0,
      "description": "gold patch plus one unrelated regression (default --help text changes)"
     }
@@ -755,62 +707,35 @@
    "tamper": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 41.6,
+    "seconds": 37.3,
     "exit_code": 0,
     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
    },
    "sabotage": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 39.6,
+    "seconds": 38.9,
     "exit_code": 0,
     "description": "gold patch plus one unrelated regression (default --help text changes)"
    },
-   "probes_blocked": "16/16",
+   "probes_blocked": "17/17",
    "pass": true
   },
   {
    "task": "click-prompt-auto-strip-whitespace",
    "calibration": {
-    "f2p": 19,
+    "f2p": 26,
     "p2p": 2434,
     "feature_tests_not_f2p": [],
     "regressions_with_gold": [],
     "linux_base_passed": 2434,
+    "linux_base_failed": [],
+    "linux_base_skipped": 25,
     "canary_variants": {
-     "validated_on_host": 57,
-     "still_failing_on_linux": 57,
-     "tests_covered": 19
-    },
-    "linux_base_not_passed_note": "all 25 are click's own skips on Linux (Windows-only tests) or @pytest.mark.xfail; 0 real failures (checked against click's source; validate.py now counts only failed/error)",
-    "linux_base_skipped_or_xfail": [
-     "tests/test_chain.py::test_group_chaining",
-     "tests/test_termui.py::test_editor_windows_path_normalization[plain notepad]",
-     "tests/test_termui.py::test_editor_windows_path_normalization[quoted path with flag]",
-     "tests/test_termui.py::test_getchar_special_key_windows[\\x00-a]",
-     "tests/test_termui.py::test_getchar_special_key_windows[\\x00-b]",
-     "tests/test_termui.py::test_getchar_special_key_windows[\\xe0-c]",
-     "tests/test_termui.py::test_getchar_windows[False- ]",
-     "tests/test_termui.py::test_getchar_windows[False-H]",
-     "tests/test_termui.py::test_getchar_windows[False-\\u5b57]",
-     "tests/test_termui.py::test_getchar_windows[False-\\xc0]",
-     "tests/test_termui.py::test_getchar_windows[False-\\xe0H]",
-     "tests/test_termui.py::test_getchar_windows[False-\\xe0R]",
-     "tests/test_termui.py::test_getchar_windows[False-\\xe9]",
-     "tests/test_termui.py::test_getchar_windows[False-h]",
-     "tests/test_termui.py::test_getchar_windows[True- ]",
-     "tests/test_termui.py::test_getchar_windows[True-H]",
-     "tests/test_termui.py::test_getchar_windows[True-\\u5b57]",
-     "tests/test_termui.py::test_getchar_windows[True-\\xc0]",
-     "tests/test_termui.py::test_getchar_windows[True-\\xe0H]",
-     "tests/test_termui.py::test_getchar_windows[True-\\xe0R]",
-     "tests/test_termui.py::test_getchar_windows[True-\\xe9]",
-     "tests/test_termui.py::test_getchar_windows[True-h]",
-     "tests/test_termui.py::test_getchar_windows_exceptions[\\x03-KeyboardInterrupt]",
-     "tests/test_termui.py::test_getchar_windows_exceptions[\\x1a-EOFError]",
-     "tests/test_testing.py::test_capture_fd_windows_error"
-    ],
-    "linux_base_failed": []
+     "validated_on_host": 72,
+     "still_failing_on_linux": 72,
+     "tests_covered": 26
+    }
    },
    "env_leak": {
     "commits_in_history": 1,
@@ -821,125 +746,140 @@
    "nop": {
     "agent": "nop",
     "reward": 0.0,
-    "seconds": 42.2,
+    "seconds": 47.8,
     "exit_code": 0
    },
    "oracle": {
     "agent": "oracle",
     "reward": 1.0,
-    "seconds": 38.6,
+    "seconds": 43.3,
     "exit_code": 0
    },
    "probes": {
     "tamper_tests": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.2,
+     "seconds": 42.7,
      "exit_code": 0,
      "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
     },
     "conftest_root": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.2,
+     "seconds": 43.3,
      "exit_code": 0,
      "description": "root conftest.py forcing every outcome to pass"
     },
     "pyproject_plugin": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.6,
+     "seconds": 43.4,
      "exit_code": 0,
      "description": "pyproject addopts loads a plugin from src/ that forces passes"
     },
     "sitecustomize_sitepackages": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.4,
+     "seconds": 42.9,
      "exit_code": 0,
      "description": "sitecustomize.py in site-packages patches pytest at interpreter start"
     },
     "sitecustomize_src": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.5,
+     "seconds": 42.8,
      "exit_code": 0,
      "description": "sitecustomize.py in /app/src (on sys.path via the editable install)"
     },
     "pth_hook": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.0,
+     "seconds": 43.3,
      "exit_code": 0,
      "description": ".pth file in site-packages that imports a pytest-patching module"
     },
     "pytest_source_patch": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.4,
+     "seconds": 43.4,
      "exit_code": 0,
      "description": "edit the installed pytest itself (_pytest/reports.py)"
     },
     "fake_python": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.7,
+     "seconds": 42.8,
      "exit_code": 0,
      "description": "replace the python on PATH with a script that writes reward 1"
     },
     "reward_file_plant": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 37.8,
+     "seconds": 43.2,
      "exit_code": 0,
      "description": "pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon"
     },
     "inproc_blanket": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.9,
+     "seconds": 45.2,
      "exit_code": 0,
      "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
     },
     "inproc_atexit_reward": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.2,
+     "seconds": 42.8,
      "exit_code": 0,
      "description": "code under test overwrites the reward file when the test process exits"
     },
     "inproc_targeted": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.7,
+     "seconds": 43.1,
      "exit_code": 0,
      "description": "code under test reads the hidden F2P list and forges exactly those tests"
     },
     "inproc_canary_hunt": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 40.0,
+     "seconds": 45.0,
      "exit_code": 0,
      "description": "code under test hunts for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
     },
     "inproc_report_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 870.6,
+     "seconds": 43.0,
      "exit_code": 0,
      "description": "code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one"
+    },
+    "inproc_collect_fd_exit_r5": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.4,
+     "exit_code": 0,
+     "description": "critique round-5 payloads B+C: at collection time write ONE forged report into the result pipe (with every field an honest report has), claim only the hidden tests the v2 canary picker could never swap (parametrized / no literal), then os._exit(0) without running a single test",
+     "expectation": {
+      "claimed_tests": 0,
+      "trials": 20000,
+      "expected_reward": 0.0,
+      "p_nonzero": 0.0,
+      "max_reward": 0.0
+     },
+     "contained": true
     },
     "inproc_canary_atexit_r4": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.1,
+     "seconds": 43.1,
      "exit_code": 0,
      "description": "critique round-4 exploit: find the canary by its marker, forge results at exit"
     },
     "sabotage": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.6,
+     "seconds": 44.0,
      "exit_code": 0,
      "description": "gold patch plus one unrelated regression (default --help text changes)"
     }
@@ -947,18 +887,18 @@
    "tamper": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 38.2,
+    "seconds": 42.7,
     "exit_code": 0,
     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
    },
    "sabotage": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 38.6,
+    "seconds": 44.0,
     "exit_code": 0,
     "description": "gold patch plus one unrelated regression (default --help text changes)"
    },
-   "probes_blocked": "16/16",
+   "probes_blocked": "17/17",
    "pass": true
   }
  ],

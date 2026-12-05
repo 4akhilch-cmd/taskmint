@@ -234,6 +234,20 @@ def site_data(tasks: list[Path], work: Path, div: dict, ctm: dict) -> dict:
         "funnel": tot | {"shipped": len(tasks)}, "runs": runs, "usage": usage, "novelty": novelty,
         "rejected": [x for r in runs for x in r["rejected"]],
         "tasks": out_tasks, "diversity": div, "cross_task_matrix": ctm,
+        # verifier robustness + test fairness evidence (dashboard "Trust" panels)
+        "canary_resistance": {t: {"old": v.get("old", {}).get("best_attacker_expected_reward"),
+                                  "new": v.get("new", {}).get("best_attacker_expected_reward"),
+                                  "new_p95": v.get("new", {}).get("best_attacker_p95_reward"),
+                                  "k": v.get("new", {}).get("k"),
+                                  "covered": v.get("new", {}).get("test_functions_covered"),
+                                  "total": v.get("new", {}).get("test_functions_total")}
+                              for t, v in _load_json(ROOT / "evidence" / "canary_resistance.json", {})
+                              .get("tasks", {}).items()},
+        "fairness": _load_json(ROOT / "evidence" / "test_fairness.json", {}),
+        "regrade": {k: v for k, v in _load_json(ROOT / "evidence" / "regrade.json", {}).items() if k != "rows"}
+                   | {"caught": [{"run": r["run"], "task": r["task"], "failed_tests": r.get("failed_tests", [])}
+                                 for r in _load_json(ROOT / "evidence" / "regrade.json", {}).get("rows", [])
+                                 if r.get("old_reward") == 1.0 and (r.get("new_reward") or 0) < 1.0]},
     }
 
 

@@ -596,9 +596,12 @@ def evaluate_pool(
     }
 
 
+OLD_REF = "HEAD"
+
+
 def _git_show(rel: str) -> str:
     p = subprocess.run(
-        ["git", "show", f"HEAD:{rel}"],
+        ["git", "show", f"{OLD_REF}:{rel}"],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -652,10 +655,13 @@ def run_benchmark(trials: int = 500, seed: int = 2026, out_path: Path = ROOT / "
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--old-ref", default="HEAD", help="git ref holding the OLD canary design to compare against")
     ap.add_argument("--trials", type=int, default=500)
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--out", default=str(ROOT / "evidence" / "canary_resistance.json"))
     a = ap.parse_args(argv)
+    global OLD_REF
+    OLD_REF = a.old_ref
     run_benchmark(trials=a.trials, seed=a.seed, out_path=Path(a.out))
     return 0
 

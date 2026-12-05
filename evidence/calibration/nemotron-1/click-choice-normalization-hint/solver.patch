@@ -1,0 +1,114 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..064f0a2 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -352,6 +352,9 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     :param case_sensitive: Set to false to make choices case
+         insensitive. Defaults to true.
++    :param suggest: If true, append a close-match suggestion to the
++        invalid-choice message when exactly one choice is a close match.
++        Defaults to false.
+ 
+     .. versionchanged:: 8.4.0
+         Now generic in the choice value type. Parameterize with the type of
+@@ -371,12 +374,14 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     choices: tuple[_ValueT_co, ...]
+     case_sensitive: bool
++    suggest: bool
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True, suggest: bool = False
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
++        self.suggest = suggest
+ 
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+         return {
+@@ -475,6 +480,31 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+                 ctx=ctx,
+             )
+ 
++    @staticmethod
++    def _levenshtein_distance(s1: str, s2: str) -> int:
++        """Compute the Levenshtein edit distance between two strings.
++
++        Insertions, deletions, and substitutions each cost 1.
++        Transpositions are not counted as a single operation.
++        """
++        if len(s1) < len(s2):
++            s1, s2 = s2, s1
++
++        if len(s2) == 0:
++            return len(s1)
++
++        previous_row = list(range(len(s2) + 1))
++        for i, c1 in enumerate(s1):
++            current_row = [i + 1]
++            for j, c2 in enumerate(s2):
++                insertions = previous_row[j + 1] + 1
++                deletions = current_row[j] + 1
++                substitutions = previous_row[j] + (c1 != c2)
++                current_row.append(min(insertions, deletions, substitutions))
++            previous_row = current_row
++
++        return previous_row[-1]
++
+     def get_invalid_choice_message(self, value: t.Any, ctx: Context | None) -> str:
+         """Get the error message when the given choice is invalid.
+ 
+@@ -482,13 +512,49 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+         .. versionadded:: 8.2
+         """
+-        choices_str = ", ".join(map(repr, self._normalized_mapping(ctx=ctx).values()))
+-        return ngettext(
++        normalized_mapping = self._normalized_mapping(ctx=ctx)
++        choices_str = ", ".join(map(repr, normalized_mapping.values()))
++        message = ngettext(
+             "{value!r} is not {choice}.",
+             "{value!r} is not one of {choices}.",
+             len(self.choices),
+         ).format(value=value, choice=choices_str, choices=choices_str)
+ 
++        if not self.suggest:
++            return message
++
++        # Normalize the input value for comparison
++        normed_value = self.normalize_choice(choice=value, ctx=ctx)
++
++        # Get distinct normalized choices in order of first appearance
++        distinct_normed_choices = list(dict.fromkeys(normalized_mapping.values()))
++
++        # Compute distances to each distinct normalized choice
++        distances = [
++            (self._levenshtein_distance(normed_value, choice), choice)
++            for choice in distinct_normed_choices
++        ]
++
++        if not distances:
++            return message
++
++        # Find minimal distance
++        min_distance = min(dist for dist, _ in distances)
++
++        # Only suggest if minimal distance <= 2
++        if min_distance > 2:
++            return message
++
++        # Find choices with minimal distance
++        closest = [choice for dist, choice in distances if dist == min_distance]
++
++        # Only suggest if exactly one choice has the minimal distance
++        if len(closest) == 1:
++            suggestion = _("Did you mean {choice!r}?").format(choice=closest[0])
++            return f"{message} {suggestion}"
++
++        return message
++
+     def __repr__(self) -> str:
+         return _("Choice({choices})").format(choices=list(self.choices))
+ 

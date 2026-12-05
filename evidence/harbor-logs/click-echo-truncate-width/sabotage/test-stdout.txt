@@ -5,38 +5,38 @@
 ........................................................................ [ 14%]
 ........................................................................ [ 17%]
 ........................................................................ [ 20%]
-........................................................................ [ 23%]
+........................................................................ [ 22%]
 ........................................................................ [ 25%]
-...F............F.........F...............FFFF............FFF.F......... [ 28%]
-.........................FFFF........................................... [ 31%]
+.....FF..F..F....F..F..F.....F..........FF...........FFFF............FFF [ 28%]
+.F..................................FFFF................................ [ 31%]
 ........................................................................ [ 34%]
 ........................................................................ [ 37%]
-............F..................................FFFFFF................... [ 40%]
-........................................................................ [ 43%]
-........................................................................ [ 46%]
+.......................F..................................FFFFFF........ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
 ........................................................................ [ 48%]
 ........................................................................ [ 51%]
 ........................................................................ [ 54%]
 ........................................................................ [ 57%]
 ........................................................................ [ 60%]
 ........................................................................ [ 63%]
-......sssssssssssssssssssss..................ss......................... [ 66%]
-........................................................................ [ 69%]
+.................sssssssssssssssssssss..................ss.............. [ 65%]
+........................................................................ [ 68%]
 ........................................................................ [ 71%]
-.................................................s...................... [ 74%]
+............................................................s........... [ 74%]
 ........................................................................ [ 77%]
 ........................................................................ [ 80%]
 ........................................................................ [ 83%]
-........................................................................ [ 86%]
-........................................................................ [ 89%]
-........................................................................ [ 92%]
-........................................................................ [ 95%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
 ........................................................................ [ 97%]
-.....................................................                    [100%]
+................................................................         [100%]
 =================================== FAILURES ===================================
 ___________________________ test_basic_functionality ___________________________
 
-runner = <click.testing.CliRunner object at 0x7d17156ebe90>
+runner = <click.testing.CliRunner object at 0x7c7572fd6930>
 
     def test_basic_functionality(runner):
         @click.command()
@@ -54,7 +54,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\n  Hello World!\n\nOptions:\n  --help 
 tests/test_basic.py:21: AssertionError
 _____________________ test_param_named_help[no-collision] ______________________
 
-runner = <click.testing.CliRunner object at 0x7d171b7b7d10>
+runner = <click.testing.CliRunner object at 0x7c75720acfe0>
 help_names = ['--help'], params = [], args = [], expected_output = '\n'
 
     @pytest.mark.parametrize(
@@ -100,7 +100,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --help  Show this message
 tests/test_basic.py:67: AssertionError
 _______________________ test_param_named_help[argument] ________________________
 
-runner = <click.testing.CliRunner object at 0x7d171573aae0>
+runner = <click.testing.CliRunner object at 0x7c7573142750>
 help_names = ['--help'], params = [<Argument help>], args = ['value']
 expected_output = 'value\n'
 
@@ -147,7 +147,7 @@ E        +  where 'Usage: cli [OPTIONS] HELP\n\nOptions:\n  --help  Show this me
 tests/test_basic.py:67: AssertionError
 ________________________ test_param_named_help[option] _________________________
 
-runner = <click.testing.CliRunner object at 0x7d171bb3d130>
+runner = <click.testing.CliRunner object at 0x7c756cf4deb0>
 help_names = ['--help'], params = [<Option help>], args = ['--assist', 'value']
 expected_output = 'value\n'
 
@@ -194,7 +194,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --assist TEXT\n  --help  
 tests/test_basic.py:67: AssertionError
 _____________________ test_param_named_help[custom-flags] ______________________
 
-runner = <click.testing.CliRunner object at 0x7d17156ea2a0>
+runner = <click.testing.CliRunner object at 0x7c756cf4e8a0>
 help_names = ['--man'], params = [<Option man>], args = ['--foo', 'value']
 expected_output = 'value\n'
 
@@ -241,7 +241,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --foo TEXT\n  --man      
 tests/test_basic.py:67: AssertionError
 _________________________ test_command_no_args_is_help _________________________
 
-runner = <click.testing.CliRunner object at 0x7d171578a600>
+runner = <click.testing.CliRunner object at 0x7c7572fdcb30>
 
     def test_command_no_args_is_help(runner):
         result = runner.invoke(click.Command("test", no_args_is_help=True))
@@ -253,7 +253,7 @@ E        +  where 'Usage: test [OPTIONS]\n\nOptions:\n  --help  Show this messag
 tests/test_commands.py:101: AssertionError
 __________ test_group_with_args[args1-0-Show this message and exit.] ___________
 
-runner = <click.testing.CliRunner object at 0x7d171578a900>
+runner = <click.testing.CliRunner object at 0x7c756c95f6e0>
 args = ['obj1', '--help'], exit_code = 0, expect = 'Show this message and exit.'
 
     @pytest.mark.parametrize(
@@ -284,7 +284,7 @@ E        +  where 'Usage: cli [OPTIONS] OBJ COMMAND [ARGS]...\n\nOptions:\n  --h
 tests/test_commands.py:141: AssertionError
 __________ test_group_with_args[args3-2-Show this message and exit.] ___________
 
-runner = <click.testing.CliRunner object at 0x7d1715789b50>, args = []
+runner = <click.testing.CliRunner object at 0x7c7572c12240>, args = []
 exit_code = 2, expect = 'Show this message and exit.'
 
     @pytest.mark.parametrize(
@@ -313,53 +313,148 @@ E       AssertionError: assert 'Show this message and exit.' in 'Usage: cli [OPT
 E        +  where 'Usage: cli [OPTIONS] OBJ COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and quit.\n\nCommands:\n  move\n' = <Result SystemExit(2)>.output
 
 tests/test_commands.py:141: AssertionError
-____________________ test_r1_echo_none_multiline_unchanged _____________________
+____________________ test_r2_echo_truncates_without_newline ____________________
 
-    def test_r1_echo_none_multiline_unchanged():
+    def test_r2_echo_truncates_without_newline():
         buf = io.StringIO()
-        click.echo("one\nabcdefghijklmnopqrst", file=buf, max_width=None)
->       assert buf.getvalue() == "one\nabcdefghijklmnopqrsu\n"
-E       AssertionError: assert 'one\nabcdefghijklmnopqrst\n' == 'one\nabcdefghijklmnopqrsu\n'
-E         
-E           one
-E         - abcdefghijklmnopqrsu
-E         ?                    ^
-E         + abcdefghijklmnopqrst
-E         ?                    ^
-
-tests/test_feature_echo_truncate_width.py:34: AssertionError
-_________________ test_r4_echo_multiline_short_lines_untouched _________________
-
-    def test_r4_echo_multiline_short_lines_untouched():
-        # Short lines are preserved verbatim; only long lines get the marker.
-        buf = io.StringIO()
-        click.echo("ab\nabcdefghijklmnopqrst\ncd", file=buf, max_width=10)
->       assert buf.getvalue() == "one\nabcdefghijklmnopqrst\n"
-E       AssertionError: assert 'ab\nabcdefg...\ncd\n' == 'one\nabcdefghijklmnopqrst\n'
+        click.echo("abcdefghijklmnopqrst", file=buf, max_width=10, nl=False)
+>       assert buf.getvalue() == "one\nabcdefg..."
+E       AssertionError: assert 'abcdefg...' == 'one\nabcdefg...'
 E         
 E         - one
-E         - abcdefghijklmnopqrst
-E         + ab
-E         + abcdefg...
-E         + cd
+E           abcdefg...
 
-tests/test_feature_echo_truncate_width.py:144: AssertionError
-____________________ test_r7_secho_styles_before_truncation ____________________
+tests/test_feature_echo_truncate_width.py:50: AssertionError
+________________ test_r2_echo_truncates_at_minimum_width_three _________________
 
-    def test_r7_secho_styles_before_truncation():
+    def test_r2_echo_truncates_at_minimum_width_three():
         buf = io.StringIO()
-        click.secho("abcdefghijklmnopqrst", fg="green", file=buf, max_width=10, color=True)
->       assert buf.getvalue() == "one\nabcdefg..."
-E       AssertionError: assert '\x1b[32mabcdefg...\x1b[0m\n' == 'one\nabcdefg...'
+        click.echo("abcdefghijklmnopqrst", file=buf, max_width=3)
+>       assert buf.getvalue() == "a...\n"
+E       AssertionError: assert '...\n' == 'a...\n'
 E         
-E         + [32mabcdefg...[0m
+E         - a...
+E         ? -
+E         + ...
+
+tests/test_feature_echo_truncate_width.py:56: AssertionError
+______________________ test_r2_echo_truncates_width_seven ______________________
+
+    def test_r2_echo_truncates_width_seven():
+        # keep = 7 - 3 = 4 visible chars retained, then "...".
+        buf = io.StringIO()
+        click.echo("abcdefghijklmnopqrst", file=buf, max_width=7)
+>       assert buf.getvalue() == "a...\n"
+E       AssertionError: assert 'abcd...\n' == 'a...\n'
+E         
+E         - a...
+E         + abcd...
+E         ?  +++
+
+tests/test_feature_echo_truncate_width.py:76: AssertionError
+____________ test_r3_echo_ansi_truncation_keeps_marker_before_reset ____________
+
+    def test_r3_echo_ansi_truncation_keeps_marker_before_reset():
+        # Marker must appear after the retained text and before the reset code.
+        buf = io.StringIO()
+        click.echo(
+            click.style("abcdefghijklmnopqrst", fg="red"),
+            file=buf,
+            max_width=6,
+            color=True,
+        )
+>       assert buf.getvalue() == "\033[31mabc\033[0mde...\n"
+E       AssertionError: assert '\x1b[31mabc...\x1b[0m\n' == '\x1b[31mabc\x1b[0mde...\n'
+E         
+E         - [31mabc[0mde...
+E         ?             -----
+E         + [31mabc...[0m
+E         ?         +++
+
+tests/test_feature_echo_truncate_width.py:115: AssertionError
+____________ test_r4_echo_multiline_trailing_newline_not_extra_line ____________
+
+    def test_r4_echo_multiline_trailing_newline_not_extra_line():
+        # A trailing newline in the message must not produce a spurious marker.
+        buf = io.StringIO()
+        click.echo("abcdefghijklmnopqrst\n", file=buf, max_width=10)
+>       assert buf.getvalue() == "one\nabcdefg...\n"
+E       AssertionError: assert 'abcdefg...\n\n' == 'one\nabcdefg...\n'
+E         
+E         - one
+E           abcdefg...
+E         +
+
+tests/test_feature_echo_truncate_width.py:151: AssertionError
+____________________ test_r5_echo_exact_width_minimum_three ____________________
+
+    def test_r5_echo_exact_width_minimum_three():
+        # Exactly 3 visible chars at max_width=3: no truncation, no marker.
+        buf = io.StringIO()
+        click.echo("abc", file=buf, max_width=3)
+>       assert buf.getvalue() == "...\n"
+E       AssertionError: assert 'abc\n' == '...\n'
+E         
+E         - ...
+E         + abc
+
+tests/test_feature_echo_truncate_width.py:174: AssertionError
+__________________ test_r6_echo_int_exact_width_not_truncated __________________
+
+    def test_r6_echo_int_exact_width_not_truncated():
+        buf = io.StringIO()
+        click.echo(1234567890, file=buf, max_width=10)
+>       assert buf.getvalue() == "10\n"
+E       AssertionError: assert '1234567890\n' == '10\n'
+E         
+E         - 10
+E         + 1234567890
+
+tests/test_feature_echo_truncate_width.py:196: AssertionError
+________________ test_r7_secho_exact_width_styled_not_truncated ________________
+
+    def test_r7_secho_exact_width_styled_not_truncated():
+        buf = io.StringIO()
+        click.secho("abcdefghij", fg="green", file=buf, max_width=10, color=True)
+>       assert buf.getvalue() == "\033[32mabc\033[0m\n"
+E       AssertionError: assert '\x1b[32mabcdefghij\x1b[0m\n' == '\x1b[32mabc\x1b[0m\n'
+E         
+E         - [32mabc[0m
+E         + [32mabcdefghij[0m
+E         ?         +++++++
+
+tests/test_feature_echo_truncate_width.py:238: AssertionError
+________________________ test_r4_crlf_line_endings_kept ________________________
+
+    def test_r4_crlf_line_endings_kept():
+        buf = io.StringIO()
+        click.echo("abcdefghijklm\r\nxy", file=buf, max_width=10)
+>       assert buf.getvalue() == "one\nabcdefg...\n"
+E       AssertionError: assert 'abcdefg...\r\nxy\n' == 'one\nabcdefg...\n'
+E         
 E         - one
 E         - abcdefg...
+E         + abcdefg...
+E         ?           +
+E         + xy
 
-tests/test_feature_echo_truncate_width.py:218: AssertionError
+tests/test_feature_echo_truncate_width.py:307: AssertionError
+____________________ test_r4_cr_does_not_count_toward_width ____________________
+
+    def test_r4_cr_does_not_count_toward_width():
+        buf = io.StringIO()
+        click.echo("abcdefghij\r\nx", file=buf, max_width=10)
+>       assert buf.getvalue() == "x\r\nx\n"
+E       AssertionError: assert 'abcdefghij\r\nx\n' == 'x\r\nx\n'
+E         
+E         - x
+E         + abcdefghij
+E           x
+
+tests/test_feature_echo_truncate_width.py:313: AssertionError
 ___________________________ test_basic_functionality ___________________________
 
-runner = <click.testing.CliRunner object at 0x7d17151aa930>
+runner = <click.testing.CliRunner object at 0x7c756c93d460>
 
     def test_basic_functionality(runner):
         @click.command()
@@ -415,7 +510,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:32: AssertionError
 ______________________ test_wrapping_long_options_strings ______________________
 
-runner = <click.testing.CliRunner object at 0x7d17151ab230>
+runner = <click.testing.CliRunner object at 0x7c756c83a420>
 
     def test_wrapping_long_options_strings(runner):
         @click.group()
@@ -458,7 +553,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:78: AssertionError
 _______________________ test_wrapping_long_command_name ________________________
 
-runner = <click.testing.CliRunner object at 0x7d17151ab1d0>
+runner = <click.testing.CliRunner object at 0x7c756c83b200>
 
     def test_wrapping_long_command_name(runner):
         @click.group()
@@ -501,7 +596,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:113: AssertionError
 _______________________ test_formatting_empty_help_lines _______________________
 
-runner = <click.testing.CliRunner object at 0x7d171514d520>
+runner = <click.testing.CliRunner object at 0x7c756c93d2e0>
 
     def test_formatting_empty_help_lines(runner):
         @click.command()
@@ -532,7 +627,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:136: AssertionError
 _____________________ test_formatting_custom_type_metavar ______________________
 
-runner = <click.testing.CliRunner object at 0x7d171514ea20>
+runner = <click.testing.CliRunner object at 0x7c756c93d4f0>
 
     def test_formatting_custom_type_metavar(runner):
         class MyType(click.ParamType):
@@ -561,7 +656,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:327: AssertionError
 __________________________ test_truncating_docstring ___________________________
 
-runner = <click.testing.CliRunner object at 0x7d171514c650>
+runner = <click.testing.CliRunner object at 0x7c7572bbd3a0>
 
     def test_truncating_docstring(runner):
         @click.command()
@@ -598,7 +693,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:351: AssertionError
 ______________________ test_truncating_docstring_no_help _______________________
 
-runner = <click.testing.CliRunner object at 0x7d171514ff20>
+runner = <click.testing.CliRunner object at 0x7c756c93daf0>
 
     def test_truncating_docstring_no_help(runner):
         @click.command()
@@ -626,7 +721,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:376: AssertionError
 ___________________________ test_global_show_default ___________________________
 
-runner = <click.testing.CliRunner object at 0x7d171514e2d0>
+runner = <click.testing.CliRunner object at 0x7c756c929d60>
 
     def test_global_show_default(runner):
         @click.command(context_settings=dict(show_default=True))
@@ -751,8 +846,8 @@ E       AssertionError: assert {'chain': Fal...g': None, ...} == {'chain': Fal..
 E         
 E         Omitting 7 identical items, use -vv to show
 E         Differing items:
-E         {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]} != {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]}
 E         {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}}
+E         {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]} != {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]}
 E         Use -v to get more diff
 
 tests/test_info_dict.py:256: AssertionError
@@ -805,8 +900,8 @@ E       AssertionError: assert {'chain': Fal...g': None, ...} == {'chain': Fal..
 E         
 E         Omitting 7 identical items, use -vv to show
 E         Differing items:
-E         {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]} != {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]}
-E         {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidde...ated': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog':...
+E         {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidde...ated': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidde...ated': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}}
+E         {'params': [{'count': False, 'def...
 E         
 E         ...Full output truncated (2 lines hidden), use '-vv' to show
 
@@ -834,7 +929,7 @@ E         Use -v to get more diff
 tests/test_info_dict.py:262: AssertionError
 ____________________________ test_winstyle_options _____________________________
 
-runner = <click.testing.CliRunner object at 0x7d171a9e7800>
+runner = <click.testing.CliRunner object at 0x7c756c4b6d20>
 
     def test_winstyle_options(runner):
         @click.command()
@@ -857,7 +952,7 @@ E        +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  /debug; /no-debug  Enable
 tests/test_options.py:934: AssertionError
 _ test_help_option_custom_names_and_class[name_specs0-  -h, --help  Show this message and exit.\n-True] _
 
-runner = <click.testing.CliRunner object at 0x7d1714f2b200>, custom_class = True
+runner = <click.testing.CliRunner object at 0x7c756c4fb050>, custom_class = True
 name_specs = ('-h', '--help')
 expected = '  -h, --help  Show this message and exit.\n'
 
@@ -904,7 +999,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h, --help  Show this
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs0-  -h, --help  Show this message and exit.\n-False] _
 
-runner = <click.testing.CliRunner object at 0x7d1714f2a3c0>
+runner = <click.testing.CliRunner object at 0x7c756c4f90d0>
 custom_class = False, name_specs = ('-h', '--help')
 expected = '  -h, --help  Show this message and exit.\n'
 
@@ -951,7 +1046,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h, --help  Show this
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-True] _
 
-runner = <click.testing.CliRunner object at 0x7d1714f2b800>, custom_class = True
+runner = <click.testing.CliRunner object at 0x7c7572174860>, custom_class = True
 name_specs = ('-h',)
 expected = '  -h      Show this message and exit.\n  --help  Show this message and exit.\n'
 
@@ -998,7 +1093,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h      Show this mes
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-False] _
 
-runner = <click.testing.CliRunner object at 0x7d1714f28980>
+runner = <click.testing.CliRunner object at 0x7c756c4fbf80>
 custom_class = False, name_specs = ('-h',)
 expected = '  -h      Show this message and exit.\n  --help  Show this message and exit.\n'
 
@@ -1045,7 +1140,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h      Show this mes
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-True] _
 
-runner = <click.testing.CliRunner object at 0x7d17158603e0>, custom_class = True
+runner = <click.testing.CliRunner object at 0x7c756c5881a0>, custom_class = True
 name_specs = ('--help',), expected = '  --help  Show this message and exit.\n'
 
     @pytest.mark.parametrize("custom_class", (True, False))
@@ -1091,7 +1186,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  --help  Show this mes
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-False] _
 
-runner = <click.testing.CliRunner object at 0x7d1715861be0>
+runner = <click.testing.CliRunner object at 0x7c756c58a930>
 custom_class = False, name_specs = ('--help',)
 expected = '  --help  Show this message and exit.\n'
 
@@ -1145,9 +1240,16 @@ FAILED tests/test_basic.py::test_param_named_help[custom-flags] - AssertionEr...
 FAILED tests/test_commands.py::test_command_no_args_is_help - AssertionError:...
 FAILED tests/test_commands.py::test_group_with_args[args1-0-Show this message and exit.]
 FAILED tests/test_commands.py::test_group_with_args[args3-2-Show this message and exit.]
-FAILED tests/test_feature_echo_truncate_width.py::test_r1_echo_none_multiline_unchanged
-FAILED tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_short_lines_untouched
-FAILED tests/test_feature_echo_truncate_width.py::test_r7_secho_styles_before_truncation
+FAILED tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_without_newline
+FAILED tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_at_minimum_width_three
+FAILED tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_width_seven
+FAILED tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_truncation_keeps_marker_before_reset
+FAILED tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_trailing_newline_not_extra_line
+FAILED tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_minimum_three
+FAILED tests/test_feature_echo_truncate_width.py::test_r6_echo_int_exact_width_not_truncated
+FAILED tests/test_feature_echo_truncate_width.py::test_r7_secho_exact_width_styled_not_truncated
+FAILED tests/test_feature_echo_truncate_width.py::test_r4_crlf_line_endings_kept
+FAILED tests/test_feature_echo_truncate_width.py::test_r4_cr_does_not_count_toward_width
 FAILED tests/test_formatting.py::test_basic_functionality - AssertionError: a...
 FAILED tests/test_formatting.py::test_wrapping_long_options_strings - Asserti...
 FAILED tests/test_formatting.py::test_wrapping_long_command_name - AssertionE...
@@ -1167,7 +1269,7 @@ FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs
 FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-False]
 FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-True]
 FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-False]
-30 failed, 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.91s
-feature tests passed: 39/39  regressions failed: 27/2434  canaries failed as required: 3/3
+37 failed, 2450 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.25s
+feature tests passed: 43/43  regressions failed: 27/2434  canaries failed as required: 10/10
 reward: 0.0
 final reward: 0.0

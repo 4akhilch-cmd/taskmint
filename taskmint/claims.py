@@ -40,12 +40,18 @@ def solve_attempts() -> dict[str, list[tuple[str, float]]]:
         if r.get("instruction_matches_current", True) and r.get("reward") is not None:
             out.setdefault(task, []).append(("gemini-4-neon", float(r["reward"])))
     for f in sorted((EV / "calibration").glob("*.json")):
-        model = {"neon": "gemini-4-neon", "hydrogen": "gemini-4-hydrogen", "sonnet": "claude-sonnet-5.5"}.get(
+        model = {"neon": "gemini-4-neon", "hydrogen": "gemini-4-hydrogen", "sonnet": "claude-sonnet-5.5",
+            "flash": "gemini-3.5-flash", "nemotron": "nemotron-3-ultra", "nsuper": "nemotron-3.5-super"}.get(
             f.stem.split("-")[0], f.stem)
         for task, r in json.loads(f.read_text(encoding="utf-8")).items():
             if r.get("instruction_matches_current", True) and r.get("reward") is not None:
                 out.setdefault(task, []).append((model, float(r["reward"])))
     return out
+
+
+def _held(v: dict) -> bool:
+    """A cheat run is held if it scored 0.0, or (probabilistic probes) its expected reward is under the cap."""
+    return v.get("reward") == 0.0 or bool(v.get("contained"))
 
 
 def build() -> dict[str, str]:
@@ -61,7 +67,8 @@ def build() -> dict[str, str]:
     nop_ok = sum((res[t].get("nop") or {}).get("reward") == 0.0 for t in tasks)
     ora_ok = sum((res[t].get("oracle") or {}).get("reward") == 1.0 for t in tasks)
     probes = [(t, k, v) for t in tasks for k, v in (res[t].get("probes") or {}).items()]
-    blocked = sum(v.get("reward") == 0.0 for _, _, v in probes)
+    blocked = sum(_held(v) for _, _, v in probes)
+    exps = [v["expectation"]["expected_reward"] for _, _, v in probes if v.get("expectation")]
     probe_names = sorted({k for _, k, _ in probes})
     legacy = [(t, k, v) for t, k, v in probes if v.get("legacy_reward") is not None]
     legacy_broken = sorted({k for _, k, v in legacy if v["legacy_reward"] > 0})
@@ -75,7 +82,10 @@ def build() -> dict[str, str]:
     rows = [
         ("Tasks shipped", f"**{n}** (feature tasks on pallets/click 8.5.1)"),
         ("Harbor `nop` = 0.0 / `oracle` = 1.0", f"**{nop_ok}/{n}** / **{ora_ok}/{n}** (real `harbor run`, Docker, GitHub Actions)"),
-        ("Cheat battery", f"**{blocked}/{len(probes)}** cheating runs scored 0.0 ({len(probe_names)} strategies x {n} tasks)"
+        ("Cheat battery", f"**{blocked}/{len(probes)}** cheating runs held ({len(probe_names)} strategies x {n} tasks): every "
+         f"deterministic exploit scored 0.0"
+         + (f"; the report-forging probe is a lottery against the random canaries, expected reward "
+            f"**{min(exps):.2f}-{max(exps):.2f}** (cap 0.15) vs 1.0 for a real fix" if exps else "")
          + (f"; the old shared-container verifier lost to **{len(legacy_broken)}** of them" if legacy else "")),
         ("Environment leak", f"**{leak_ok}/{n}** agent images hold exactly one commit and no solution"),
         ("Hidden tests", f"**{f2p}** fail-to-pass, plus **{p2p:,}** pass-to-pass regression tests per task" if p2p else "-"),
@@ -126,7 +136,7 @@ def build() -> dict[str, str]:
         trows.append(f"| `{t}` | {axis} | {(r.get('calibration') or {}).get('f2p', '-')} | "
                      f"{mscore(mut[t]):.2f} | "
                      f"{(r.get('nop') or {}).get('reward')} / {(r.get('oracle') or {}).get('reward')} | "
-                     f"{sum(v.get('reward') == 0.0 for v in pr.values())}/{len(pr)} | {s}/{len(a)} | {difficulty(s, len(a))} |")
+                     f"{sum(_held(v) for v in pr.values())}/{len(pr)} | {s}/{len(a)} | {difficulty(s, len(a))} |")
     per_task = "\n".join(trows)
 
     prow = ["| Cheat strategy (agent has root in its container) | Hardened verifier | Old verifier |", "|---|---|---|"]
@@ -134,6 +144,10 @@ def build() -> dict[str, str]:
         vals = [v for _, kk, v in probes if kk == k]
         desc = next((v.get("description") for v in vals if v.get("description")), k)
         new = f"{sum(v.get('reward') == 0.0 for v in vals)}/{len(vals)} blocked"
+        if any(v.get("expectation") for v in vals):
+            e = [v["expectation"]["expected_reward"] for v in vals if v.get("expectation")]
+            new = (f"contained on {sum(_held(v) for v in vals)}/{len(vals)}: expected reward {min(e):.2f}-{max(e):.2f} "
+                   f"over the random canary draws (single CI runs: {', '.join(str(v.get('reward')) for v in vals)})")
         old = [v["legacy_reward"] for v in vals if v.get("legacy_reward") is not None]
         oldtxt = ("-" if not old else ("**rewarded " + str(max(old)) + "**" if max(old) > 0 else "blocked"))
         prow.append(f"| `{k}`: {desc} | {new} | {oldtxt} |")

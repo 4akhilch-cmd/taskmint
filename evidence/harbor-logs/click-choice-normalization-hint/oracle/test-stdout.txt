@@ -7,7 +7,7 @@
 ........................................................................ [ 20%]
 ........................................................................ [ 23%]
 ........................................................................ [ 26%]
-.........F....F....F.................................................... [ 28%]
+.F.F....FF..FF........F................................................. [ 28%]
 ........................................................................ [ 31%]
 ........................................................................ [ 34%]
 ........................................................................ [ 37%]
@@ -16,75 +16,136 @@
 ........................................................................ [ 46%]
 ........................................................................ [ 49%]
 ........................................................................ [ 52%]
-........................................................................ [ 55%]
+........................................................................ [ 54%]
 ........................................................................ [ 57%]
 ........................................................................ [ 60%]
-................................................................ssssssss [ 63%]
-sssssssssssss..................ss....................................... [ 66%]
+....................................................................ssss [ 63%]
+sssssssssssssssss..................ss................................... [ 66%]
 ........................................................................ [ 69%]
 ........................................................................ [ 72%]
-...................................s.................................... [ 75%]
+.......................................s................................ [ 75%]
 ........................................................................ [ 78%]
-........................................................................ [ 81%]
+........................................................................ [ 80%]
 ........................................................................ [ 83%]
 ........................................................................ [ 86%]
 ........................................................................ [ 89%]
 ........................................................................ [ 92%]
 ........................................................................ [ 95%]
 ........................................................................ [ 98%]
-.......................................                                  [100%]
+...........................................                              [100%]
 =================================== FAILURES ===================================
+___________________ test_r1_explicit_false_message_unchanged ___________________
+
+    def test_r1_explicit_false_message_unchanged():
+        choice = click.Choice(['foo', 'bar'], suggest=False)
+>       assert choice.get_invalid_choice_message('baz', ctx=None) == (
+            "'baz' is not one of 'bar', 'foo'."
+        )
+E       assert "'baz' is not...'foo', 'bar'." == "'baz' is not...'bar', 'foo'."
+E         
+E         - 'baz' is not one of 'bar', 'foo'.
+E         ?                          -------
+E         + 'baz' is not one of 'foo', 'bar'.
+E         ?                    +++++++
+
+tests/test_feature_choice_normalization_hint.py:13: AssertionError
+_____________________ test_r1_false_cli_message_unchanged ______________________
+
+    def test_r1_false_cli_message_unchanged():
+        @click.command()
+        @click.option('--env', type=click.Choice(['develop', 'deploy'], suggest=False))
+        def cli(env):
+            pass
+    
+        result = CliRunner().invoke(cli, ['--env', 'develp'])
+        assert result.exit_code == 2
+>       assert "'develop' is not one of 'develp', 'deploy'." in result.output
+E       assert "'develop' is not one of 'develp', 'deploy'." in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--env': 'develp' is not one of 'develop', 'deploy'.\n"
+E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--env': 'develp' is not one of 'develop', 'deploy'.\n" = <Result SystemExit(2)>.output
+
+tests/test_feature_choice_normalization_hint.py:33: AssertionError
+_______________________ test_r3_distance_one_suggestion ________________________
+
+    def test_r3_distance_one_suggestion():
+        choice = click.Choice(['alpha', 'beta'], suggest=True)
+>       assert choice.get_invalid_choice_message('alph', ctx=None) == (
+            "'alph' is not one of 'alpha', 'alph'. Did you mean 'alpha'?"
+        )
+E       assert "'alph' is no...mean 'alpha'?" == "'alph' is no...mean 'alpha'?"
+E         
+E         - 'alph' is not one of 'alpha', 'alph'. Did you mean 'alpha'?
+E         ?                                 ---
+E         + 'alph' is not one of 'alpha', 'beta'. Did you mean 'alpha'?
+E         ?                                +++
+
+tests/test_feature_choice_normalization_hint.py:66: AssertionError
 __________________ test_r3_distance_one_insertion_suggestion ___________________
 
     def test_r3_distance_one_insertion_suggestion():
         choice = click.Choice(['alpha', 'beta'], suggest=True)
 >       assert choice.get_invalid_choice_message('alpa', ctx=None) == (
-            "'alpa' is not one of 'alpha', 'beta'. Did you mean 'alphb'?"
+            "'beta' is not one of 'alpha', 'alpa'. Did you mean 'alpha'?"
         )
-E       assert "'alpa' is no...mean 'alpha'?" == "'alpa' is no...mean 'alphb'?"
+E       assert "'alpa' is no...mean 'alpha'?" == "'beta' is no...mean 'alpha'?"
 E         
-E         Skipping 46 identical leading characters in diff, use -v to show
-E         - mean 'alphb'?
-E         ?           ^
-E         + mean 'alpha'?
-E         ?           ^
+E         - 'beta' is not one of 'alpha', 'alpa'. Did you mean 'alpha'?
+E         ?  ^^^                           ^^^
+E         + 'alpa' is not one of 'alpha', 'beta'. Did you mean 'alpha'?
+E         ?  ^^^                           ^^^
 
 tests/test_feature_choice_normalization_hint.py:73: AssertionError
-________________________ test_r5_far_off_no_suggestion _________________________
+__________________ test_r4_tie_at_distance_two_no_suggestion ___________________
 
-    def test_r5_far_off_no_suggestion():
-        choice = click.Choice(['foo', 'bar'], suggest=True)
-        msg = choice.get_invalid_choice_message('quux', ctx=None)
->       assert msg == "'alpa' is not one of 'alpha', 'beta'. Did you mean 'alpha'?"
-E       assert "'quux' is no...'foo', 'bar'." == "'alpa' is no...mean 'alpha'?"
+    def test_r4_tie_at_distance_two_no_suggestion():
+        choice = click.Choice(['abcd', 'abce'], suggest=True)
+        msg = choice.get_invalid_choice_message('abxy', ctx=None)
+>       assert msg == "'abce' is not one of 'abcd', 'abce'."
+E       assert "'abxy' is no...bcd', 'abce'." == "'abce' is no...bcd', 'abce'."
 E         
-E         - 'alpa' is not one of 'alpha', 'beta'. Did you mean 'alpha'?
-E         + 'quux' is not one of 'foo', 'bar'.
+E         - 'abce' is not one of 'abcd', 'abce'.
+E         ?    ^^
+E         + 'abxy' is not one of 'abcd', 'abce'.
+E         ?    ^^
 
-tests/test_feature_choice_normalization_hint.py:110: AssertionError
-_______________________ test_r7_cli_argument_suggestion ________________________
+tests/test_feature_choice_normalization_hint.py:96: AssertionError
+_____________________ test_r5_distance_three_no_suggestion _____________________
 
-    def test_r7_cli_argument_suggestion():
-        @click.command()
-        @click.argument('env', type=click.Choice(['develop', 'deploy'], suggest=True))
-        def cli(env):
-            pass
-    
-        result = CliRunner().invoke(cli, ['develp'])
-        assert result.exit_code == 2
->       assert (
-            "'fooo' is not one of 'foo', 'bar'. Did you mean 'foo'?"
-            in result.stderr
+    def test_r5_distance_three_no_suggestion():
+        choice = click.Choice(['abcdef', 'zzzzzz'], suggest=True)
+        msg = choice.get_invalid_choice_message('abcxyz', ctx=None)
+>       assert msg == "'abcxyz' is not one of 'abcdef', 'abcxyz'."
+E       assert "'abcxyz' is ...f', 'zzzzzz'." == "'abcxyz' is ...f', 'abcxyz'."
+E         
+E         - 'abcxyz' is not one of 'abcdef', 'abcxyz'.
+E         ?                                   ^^^^^
+E         + 'abcxyz' is not one of 'abcdef', 'zzzzzz'.
+E         ?                                   ^^^^^
+
+tests/test_feature_choice_normalization_hint.py:103: AssertionError
+______________________ test_r3_single_choice_distance_one ______________________
+
+    def test_r3_single_choice_distance_one():
+        choice = click.Choice(['hello'], suggest=True)
+>       assert choice.get_invalid_choice_message('hxllo', ctx=None) == (
+            "'hxllo' is not 'hello'. Did you mean 'hxllo'?"
         )
-E       assert "'fooo' is not one of 'foo', 'bar'. Did you mean 'foo'?" in "Usage: cli [OPTIONS] {develop|deploy}\nTry 'cli --help' for help.\n\nError: Invalid value for '{develop|deploy}': 'develp' is not one of 'develop', 'deploy'. Did you mean 'develop'?\n"
-E        +  where "Usage: cli [OPTIONS] {develop|deploy}\nTry 'cli --help' for help.\n\nError: Invalid value for '{develop|deploy}': 'develp' is not one of 'develop', 'deploy'. Did you mean 'develop'?\n" = <Result SystemExit(2)>.stderr
+E       assert "'hxllo' is n...mean 'hello'?" == "'hxllo' is n...mean 'hxllo'?"
+E         
+E         - 'hxllo' is not 'hello'. Did you mean 'hxllo'?
+E         ?                                        ^
+E         + 'hxllo' is not 'hello'. Did you mean 'hello'?
+E         ?                                        ^
 
-tests/test_feature_choice_normalization_hint.py:161: AssertionError
+tests/test_feature_choice_normalization_hint.py:181: AssertionError
 =========================== short test summary info ============================
+FAILED tests/test_feature_choice_normalization_hint.py::test_r1_explicit_false_message_unchanged
+FAILED tests/test_feature_choice_normalization_hint.py::test_r1_false_cli_message_unchanged
+FAILED tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_suggestion
 FAILED tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_insertion_suggestion
-FAILED tests/test_feature_choice_normalization_hint.py::test_r5_far_off_no_suggestion
-FAILED tests/test_feature_choice_normalization_hint.py::test_r7_cli_argument_suggestion
-3 failed, 2459 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.05s
-feature tests passed: 25/25  regressions failed: 0/2434  canaries failed as required: 3/3
+FAILED tests/test_feature_choice_normalization_hint.py::test_r4_tie_at_distance_two_no_suggestion
+FAILED tests/test_feature_choice_normalization_hint.py::test_r5_distance_three_no_suggestion
+FAILED tests/test_feature_choice_normalization_hint.py::test_r3_single_choice_distance_one
+7 failed, 2459 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.26s
+feature tests passed: 25/25  regressions failed: 0/2434  canaries failed as required: 7/7
 reward: 1.0
 final reward: 1.0

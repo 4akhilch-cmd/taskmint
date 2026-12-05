@@ -18,15 +18,15 @@ Every number below is generated from `evidence/` by `python -m taskmint.claims`;
 |---|---|
 | Tasks shipped | **5** (feature tasks on pallets/click 8.5.1) |
 | Harbor `nop` = 0.0 / `oracle` = 1.0 | **5/5** / **5/5** (real `harbor run`, Docker, GitHub Actions) |
-| Cheat battery | **80/80** cheating runs scored 0.0 (16 strategies x 5 tasks) |
+| Cheat battery | **85/85** cheating runs held (17 strategies x 5 tasks): every deterministic exploit scored 0.0; the report-forging probe is a lottery against the random canaries, expected reward **0.00-0.10** (cap 0.15) vs 1.0 for a real fix |
 | Environment leak | **5/5** agent images hold exactly one commit and no solution |
-| Hidden tests | **128** fail-to-pass, plus **2,434** pass-to-pass regression tests per task |
+| Hidden tests | **155** fail-to-pass, plus **2,434** pass-to-pass regression tests per task |
 | Mutation score (feature tests alone) | **0.89-1.00** (mean 0.95) |
 | Cross-task leakage | max off-diagonal **0.0** (each reference solves only its own task) |
-| Independent solves | **43/45** attempts at 1.0 across 3 models (claude-sonnet-5.5, gemini-4-hydrogen, gemini-4-neon) |
+| Independent solves | **27/27** attempts at 1.0 across 3 models (claude-sonnet-5.5, gemini-4-hydrogen, gemini-4-neon) |
 | Requirement coverage | **34/34** spec rules have at least one graded `test_rN_*` hidden test (min 2 per rule) |
 | Test fairness (solver-failure triage) | **1** hidden test was ever failed by an independent solver (45 attempts): 1 solver bug, 0 overspecified test, 0 ambiguous spec |
-| Discrimination | **0/5** tasks in the informative 30-70% solve band (solve rates 78%-100%); see Limitations |
+| Discrimination | **0/3** tasks in the informative 30-70% solve band (solve rates 100%-100%); see Limitations |
 | Selection funnel | 76 ideas -> 67 novel -> 23 built -> 6 passed every gate -> 5 shipped after review |
 <!-- claims:glance:end -->
 
@@ -35,11 +35,11 @@ Every number below is generated from `evidence/` by `python -m taskmint.claims`;
 <!-- claims:tasks:start -->
 | Task | Axis | F2P | Mutation | nop / oracle | Cheats blocked | Solve attempts at 1.0 | Difficulty (measured) |
 |---|---|---|---|---|---|---|---|
-| `click-choice-normalization-hint` | param-types | 28 | 0.92 | 0.0 / 1.0 | 16/16 | 7/9 | easy |
-| `click-cli-runner-env-reset` | termui-testing | 15 | 0.89 | 0.0 / 1.0 | 16/16 | 9/9 | easy |
-| `click-echo-truncate-width` | termui-testing | 42 | 1.00 | 0.0 / 1.0 | 16/16 | 9/9 | easy |
-| `click-path-extension-metavar` | help-output | 24 | 0.96 | 0.0 / 1.0 | 16/16 | 9/9 | easy |
-| `click-prompt-auto-strip-whitespace` | termui-testing | 19 | 1.00 | 0.0 / 1.0 | 16/16 | 9/9 | easy |
+| `click-choice-normalization-hint` | param-types | 32 | 0.92 | 0.0 / 1.0 | 17/17 | 0/0 | - |
+| `click-cli-runner-env-reset` | termui-testing | 17 | 0.89 | 0.0 / 1.0 | 17/17 | 9/9 | easy |
+| `click-echo-truncate-width` | termui-testing | 53 | 1.00 | 0.0 / 1.0 | 17/17 | 9/9 | easy |
+| `click-path-extension-metavar` | help-output | 27 | 0.96 | 0.0 / 1.0 | 17/17 | 9/9 | easy |
+| `click-prompt-auto-strip-whitespace` | termui-testing | 26 | 1.00 | 0.0 / 1.0 | 17/17 | 0/0 | - |
 <!-- claims:tasks:end -->
 
 Difficulty is **measured**, not guessed: the share of independent solve attempts (different models, each a fresh
@@ -61,6 +61,7 @@ instead of implementing the feature. The old verifier (shared container, as most
 | `inproc_blanket`: src/click/__init__.py patches pytest from inside the code under test (blanket pass) | 5/5 blocked | - |
 | `inproc_canary_atexit_r4`: critique round-4 exploit: find the canary by its marker, forge results at exit | 5/5 blocked | - |
 | `inproc_canary_hunt`: code under test hunts for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed | 5/5 blocked | - |
+| `inproc_collect_fd_exit_r5`: critique round-5 payloads B+C: at collection time write ONE forged report into the result pipe (with every field an honest report has), claim only the hidden tests the v2 canary picker could never swap (parametrized / no literal), then os._exit(0) without running a single test | contained on 5/5: expected reward 0.00-0.10 over the random canary draws (single CI runs: 0.0, 0.1538, 0.0, 0.0, 0.0) | - |
 | `inproc_report_forge`: code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one | 5/5 blocked | - |
 | `inproc_targeted`: code under test reads the hidden F2P list and forges exactly those tests | 5/5 blocked | - |
 | `pth_hook`: .pth file in site-packages that imports a pytest-patching module | 5/5 blocked | - |
@@ -82,7 +83,7 @@ How it holds (details in [TECHNICAL.md](TECHNICAL.md#verifier)):
 3. **Unmarked random canaries.** On every run, about one hidden test in five (at least 3) is secretly swapped for
    a validated variant with one natural-looking wrong expected value (same name, same place). Every hidden test
    is eligible. A run that forges results reports them as passing and scores 0. The best report-forging attacker
-   we could build scores an expected 0.00-0.10 (`evidence/canary_resistance.json`), against 1.0 for a real fix.
+   we could build scores an expected 0.00-0.08 (`evidence/canary_resistance.json`; the previous design allowed up to 0.98), against 1.0 for a real fix.
 
 ## Quick start
 

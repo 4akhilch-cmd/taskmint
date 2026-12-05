@@ -7,36 +7,36 @@
 ........................................................................ [ 20%]
 ........................................................................ [ 23%]
 ........................................................................ [ 26%]
-..F....F.....F..............FFFF............FFF.F....................... [ 28%]
-...........FFFF......................................................... [ 31%]
+..F.F......F..F.......F.F......FFFFF............FFF.F................... [ 28%]
+...............FFFF..................................................... [ 31%]
 ........................................................................ [ 34%]
-......................................................................F. [ 37%]
-.................................FFFFFF................................. [ 40%]
+........................................................................ [ 37%]
+..F..................................FFFFFF............................. [ 40%]
 ........................................................................ [ 43%]
 ........................................................................ [ 46%]
 ........................................................................ [ 49%]
 ........................................................................ [ 52%]
-........................................................................ [ 55%]
+........................................................................ [ 54%]
 ........................................................................ [ 57%]
 ........................................................................ [ 60%]
-................................................................ssssssss [ 63%]
-sssssssssssss..................ss....................................... [ 66%]
+....................................................................ssss [ 63%]
+sssssssssssssssss..................ss................................... [ 66%]
 ........................................................................ [ 69%]
 ........................................................................ [ 72%]
-...................................s.................................... [ 75%]
+.......................................s................................ [ 75%]
 ........................................................................ [ 78%]
-........................................................................ [ 81%]
+........................................................................ [ 80%]
 ........................................................................ [ 83%]
 ........................................................................ [ 86%]
 ........................................................................ [ 89%]
 ........................................................................ [ 92%]
 ........................................................................ [ 95%]
 ........................................................................ [ 98%]
-.......................................                                  [100%]
+...........................................                              [100%]
 =================================== FAILURES ===================================
 ___________________________ test_basic_functionality ___________________________
 
-runner = <click.testing.CliRunner object at 0x7fbcfdcfd2b0>
+runner = <click.testing.CliRunner object at 0x7796e12ce420>
 
     def test_basic_functionality(runner):
         @click.command()
@@ -54,7 +54,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\n  Hello World!\n\nOptions:\n  --help 
 tests/test_basic.py:21: AssertionError
 _____________________ test_param_named_help[no-collision] ______________________
 
-runner = <click.testing.CliRunner object at 0x7fbcfdce7dd0>
+runner = <click.testing.CliRunner object at 0x7796db1c7f50>
 help_names = ['--help'], params = [], args = [], expected_output = '\n'
 
     @pytest.mark.parametrize(
@@ -100,7 +100,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --help  Show this message
 tests/test_basic.py:67: AssertionError
 _______________________ test_param_named_help[argument] ________________________
 
-runner = <click.testing.CliRunner object at 0x7fbcf7c56870>
+runner = <click.testing.CliRunner object at 0x7796db2a30b0>
 help_names = ['--help'], params = [<Argument help>], args = ['value']
 expected_output = 'value\n'
 
@@ -147,7 +147,7 @@ E        +  where 'Usage: cli [OPTIONS] HELP\n\nOptions:\n  --help  Show this me
 tests/test_basic.py:67: AssertionError
 ________________________ test_param_named_help[option] _________________________
 
-runner = <click.testing.CliRunner object at 0x7fbcf7c57440>
+runner = <click.testing.CliRunner object at 0x7796e12b5dc0>
 help_names = ['--help'], params = [<Option help>], args = ['--assist', 'value']
 expected_output = 'value\n'
 
@@ -194,7 +194,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --assist TEXT\n  --help  
 tests/test_basic.py:67: AssertionError
 _____________________ test_param_named_help[custom-flags] ______________________
 
-runner = <click.testing.CliRunner object at 0x7fbcf7c55910>
+runner = <click.testing.CliRunner object at 0x7796db2a3a40>
 help_names = ['--man'], params = [<Option man>], args = ['--foo', 'value']
 expected_output = 'value\n'
 
@@ -241,7 +241,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --foo TEXT\n  --man      
 tests/test_basic.py:67: AssertionError
 _________________________ test_command_no_args_is_help _________________________
 
-runner = <click.testing.CliRunner object at 0x7fbcf7cbe750>
+runner = <click.testing.CliRunner object at 0x7796db257260>
 
     def test_command_no_args_is_help(runner):
         result = runner.invoke(click.Command("test", no_args_is_help=True))
@@ -253,7 +253,7 @@ E        +  where 'Usage: test [OPTIONS]\n\nOptions:\n  --help  Show this messag
 tests/test_commands.py:101: AssertionError
 __________ test_group_with_args[args1-0-Show this message and exit.] ___________
 
-runner = <click.testing.CliRunner object at 0x7fbcf7cbd6a0>
+runner = <click.testing.CliRunner object at 0x7796db254290>
 args = ['obj1', '--help'], exit_code = 0, expect = 'Show this message and exit.'
 
     @pytest.mark.parametrize(
@@ -284,7 +284,7 @@ E        +  where 'Usage: cli [OPTIONS] OBJ COMMAND [ARGS]...\n\nOptions:\n  --h
 tests/test_commands.py:141: AssertionError
 __________ test_group_with_args[args3-2-Show this message and exit.] ___________
 
-runner = <click.testing.CliRunner object at 0x7fbcf7cbfcb0>, args = []
+runner = <click.testing.CliRunner object at 0x7796dad21a30>, args = []
 exit_code = 2, expect = 'Show this message and exit.'
 
     @pytest.mark.parametrize(
@@ -318,44 +318,107 @@ _______________ test_r1_false_no_suggestion_even_for_close_match _______________
     def test_r1_false_no_suggestion_even_for_close_match():
         choice = click.Choice(['develop', 'deploy'], suggest=False)
         msg = choice.get_invalid_choice_message('develp', ctx=None)
->       assert msg == "'DEVELP' is not one of 'develop', 'deploy'. Did you mean 'develop'?"
-E       assert "'develp' is ...p', 'deploy'." == "'DEVELP' is ...an 'develop'?"
+>       assert msg == "'develop' is not one of 'develp', 'deploy'."
+E       assert "'develp' is ...p', 'deploy'." == "'develop' is...p', 'deploy'."
 E         
-E         - 'DEVELP' is not one of 'develop', 'deploy'. Did you mean 'develop'?
+E         - 'develop' is not one of 'develp', 'deploy'.
 E         + 'develp' is not one of 'develop', 'deploy'.
 
 tests/test_feature_choice_normalization_hint.py:21: AssertionError
-________________________ test_r2_transposition_not_used ________________________
+_____________________ test_r2_single_substitution_suggests _____________________
 
-    def test_r2_transposition_not_used():
-        choice = click.Choice(['abc', 'acb'], suggest=True)
-        msg = choice.get_invalid_choice_message('bac', ctx=None)
->       assert msg == "'bac' is not one of 'abc', 'acc'."
-E       assert "'bac' is not...'abc', 'acb'." == "'bac' is not...'abc', 'acc'."
+    def test_r2_single_substitution_suggests():
+        choice = click.Choice(['develop', 'deploy'], suggest=True)
+>       assert choice.get_invalid_choice_message('devalop', ctx=None) == (
+            "'devalop' is not one of 'devalop', 'deploy'. Did you mean 'develop'?"
+        )
+E       assert "'devalop' is...an 'develop'?" == "'devalop' is...an 'develop'?"
 E         
-E         - 'bac' is not one of 'abc', 'acc'.
-E         ?                               ^
-E         + 'bac' is not one of 'abc', 'acb'.
-E         ?                               ^
+E         - 'devalop' is not one of 'devalop', 'deploy'. Did you mean 'develop'?
+E         ?                             ^
+E         + 'devalop' is not one of 'develop', 'deploy'. Did you mean 'develop'?
+E         ?                             ^
 
-tests/test_feature_choice_normalization_hint.py:61: AssertionError
-_____________________ test_r5_distance_three_no_suggestion _____________________
+tests/test_feature_choice_normalization_hint.py:39: AssertionError
+__________________________ test_r4_tie_no_suggestion ___________________________
 
-    def test_r5_distance_three_no_suggestion():
-        choice = click.Choice(['abcdef', 'zzzzzz'], suggest=True)
-        msg = choice.get_invalid_choice_message('abcxyz', ctx=None)
->       assert msg == "'abcxyz' is not one of 'abcdef', 'zzzzzy'."
-E       assert "'abcxyz' is ...f', 'zzzzzz'." == "'abcxyz' is ...f', 'zzzzzy'."
+    def test_r4_tie_no_suggestion():
+        choice = click.Choice(['cat', 'bat'], suggest=True)
+        msg = choice.get_invalid_choice_message('hat', ctx=None)
+>       assert msg == "'hat' is not one of 'cat', 'hat'."
+E       assert "'hat' is not...'cat', 'bat'." == "'hat' is not...'cat', 'hat'."
 E         
-E         - 'abcxyz' is not one of 'abcdef', 'zzzzzy'.
+E         - 'hat' is not one of 'cat', 'hat'.
+E         ?                             ^
+E         + 'hat' is not one of 'cat', 'bat'.
+E         ?                             ^
+
+tests/test_feature_choice_normalization_hint.py:89: AssertionError
+________________________ test_r5_far_off_no_suggestion _________________________
+
+    def test_r5_far_off_no_suggestion():
+        choice = click.Choice(['foo', 'bar'], suggest=True)
+        msg = choice.get_invalid_choice_message('quux', ctx=None)
+>       assert msg == "'quux' is not one of 'bar', 'foo'."
+E       assert "'quux' is no...'foo', 'bar'." == "'quux' is no...'bar', 'foo'."
+E         
+E         - 'quux' is not one of 'bar', 'foo'.
+E         ?                           -------
+E         + 'quux' is not one of 'foo', 'bar'.
+E         ?                     +++++++
+
+tests/test_feature_choice_normalization_hint.py:110: AssertionError
+______________________ test_r3_single_choice_distance_one ______________________
+
+    def test_r3_single_choice_distance_one():
+        choice = click.Choice(['hello'], suggest=True)
+>       assert choice.get_invalid_choice_message('hxllo', ctx=None) == (
+            "'hxllo' is not 'hello'. Did you mean 'hxllo'?"
+        )
+E       assert "'hxllo' is n...mean 'hello'?" == "'hxllo' is n...mean 'hxllo'?"
+E         
+E         - 'hxllo' is not 'hello'. Did you mean 'hxllo'?
 E         ?                                        ^
-E         + 'abcxyz' is not one of 'abcdef', 'zzzzzz'.
+E         + 'hxllo' is not 'hello'. Did you mean 'hello'?
 E         ?                                        ^
 
-tests/test_feature_choice_normalization_hint.py:103: AssertionError
+tests/test_feature_choice_normalization_hint.py:181: AssertionError
+____________ test_r3_unique_minimum_at_two_with_runner_up_at_three _____________
+
+    def test_r3_unique_minimum_at_two_with_runner_up_at_three():
+        # 'abcdxy' -> 'abcdef' = 2, 'abcdxy' -> 'abxxxx' = 3
+        choice = click.Choice(['abcdef', 'abxxxx'], suggest=True)
+>       assert choice.get_invalid_choice_message('abcdxy', ctx=None) == (
+            "'abxxxx' is not one of 'abcdef', 'abcdxy'. Did you mean 'abcdef'?"
+        )
+E       assert "'abcdxy' is ...ean 'abcdef'?" == "'abxxxx' is ...ean 'abcdef'?"
+E         
+E         - 'abxxxx' is not one of 'abcdef', 'abcdxy'. Did you mean 'abcdef'?
+E         ?     ^^^                             -- ^
+E         + 'abcdxy' is not one of 'abcdef', 'abxxxx'. Did you mean 'abcdef'?
+E         ?    ++ ^                              ^^^
+
+tests/test_feature_choice_normalization_hint.py:197: AssertionError
+_______________ test_r6_token_normalize_func_applied_to_choices ________________
+
+    def test_r6_token_normalize_func_applied_to_choices():
+        cmd = click.Command('cli')
+        ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))
+        choice = click.Choice(['dry_run', 'apply'], suggest=True)
+>       assert choice.get_invalid_choice_message('dry_rn', ctx=ctx) == (
+            "'dry_rn' is not one of 'dry-run', 'dry_run'. Did you mean 'dry-run'?"
+        )
+E       assert "'dry_rn' is ...an 'dry-run'?" == "'dry_rn' is ...an 'dry-run'?"
+E         
+E         - 'dry_rn' is not one of 'dry-run', 'dry_run'. Did you mean 'dry-run'?
+E         ?                                    ^^ ----
+E         + 'dry_rn' is not one of 'dry-run', 'apply'. Did you mean 'dry-run'?
+E         ?                                    ^^^^
+
+tests/test_feature_choice_normalization_hint.py:270: AssertionError
 ___________________________ test_basic_functionality ___________________________
 
-runner = <click.testing.CliRunner object at 0x7fbcf75fcf20>
+runner = <click.testing.CliRunner object at 0x7796dac35130>
 
     def test_basic_functionality(runner):
         @click.command()
@@ -411,7 +474,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:32: AssertionError
 ______________________ test_wrapping_long_options_strings ______________________
 
-runner = <click.testing.CliRunner object at 0x7fbcf761a510>
+runner = <click.testing.CliRunner object at 0x7796dac36f60>
 
     def test_wrapping_long_options_strings(runner):
         @click.group()
@@ -454,7 +517,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:78: AssertionError
 _______________________ test_wrapping_long_command_name ________________________
 
-runner = <click.testing.CliRunner object at 0x7fbcf75fe2d0>
+runner = <click.testing.CliRunner object at 0x7796dac354f0>
 
     def test_wrapping_long_command_name(runner):
         @click.group()
@@ -497,7 +560,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:113: AssertionError
 _______________________ test_formatting_empty_help_lines _______________________
 
-runner = <click.testing.CliRunner object at 0x7fbcf75fe990>
+runner = <click.testing.CliRunner object at 0x7796dac36630>
 
     def test_formatting_empty_help_lines(runner):
         @click.command()
@@ -528,7 +591,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:136: AssertionError
 _____________________ test_formatting_custom_type_metavar ______________________
 
-runner = <click.testing.CliRunner object at 0x7fbcf7739d90>
+runner = <click.testing.CliRunner object at 0x7796dac11e20>
 
     def test_formatting_custom_type_metavar(runner):
         class MyType(click.ParamType):
@@ -557,7 +620,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:327: AssertionError
 __________________________ test_truncating_docstring ___________________________
 
-runner = <click.testing.CliRunner object at 0x7fbcfcda7bf0>
+runner = <click.testing.CliRunner object at 0x7796dac37ef0>
 
     def test_truncating_docstring(runner):
         @click.command()
@@ -594,7 +657,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:351: AssertionError
 ______________________ test_truncating_docstring_no_help _______________________
 
-runner = <click.testing.CliRunner object at 0x7fbcf773aab0>
+runner = <click.testing.CliRunner object at 0x7796dac370b0>
 
     def test_truncating_docstring_no_help(runner):
         @click.command()
@@ -622,7 +685,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:376: AssertionError
 ___________________________ test_global_show_default ___________________________
 
-runner = <click.testing.CliRunner object at 0x7fbcf7739af0>
+runner = <click.testing.CliRunner object at 0x7796dac37980>
 
     def test_global_show_default(runner):
         @click.command(context_settings=dict(show_default=True))
@@ -747,8 +810,8 @@ E       AssertionError: assert {'chain': Fal...g': None, ...} == {'chain': Fal..
 E         
 E         Omitting 7 identical items, use -vv to show
 E         Differing items:
-E         {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]} != {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]}
 E         {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}}
+E         {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]} != {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]}
 E         Use -v to get more diff
 
 tests/test_info_dict.py:256: AssertionError
@@ -801,8 +864,8 @@ E       AssertionError: assert {'chain': Fal...g': None, ...} == {'chain': Fal..
 E         
 E         Omitting 7 identical items, use -vv to show
 E         Differing items:
-E         {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]} != {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]}
-E         {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidde...ated': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog':...
+E         {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidde...ated': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidde...ated': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}}
+E         {'params': [{'count': False, 'def...
 E         
 E         ...Full output truncated (2 lines hidden), use '-vv' to show
 
@@ -830,7 +893,7 @@ E         Use -v to get more diff
 tests/test_info_dict.py:262: AssertionError
 ____________________________ test_winstyle_options _____________________________
 
-runner = <click.testing.CliRunner object at 0x7fbcfcd60650>
+runner = <click.testing.CliRunner object at 0x7796da817e30>
 
     def test_winstyle_options(runner):
         @click.command()
@@ -853,7 +916,7 @@ E        +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  /debug; /no-debug  Enable
 tests/test_options.py:934: AssertionError
 _ test_help_option_custom_names_and_class[name_specs0-  -h, --help  Show this message and exit.\n-True] _
 
-runner = <click.testing.CliRunner object at 0x7fbcf74d2930>, custom_class = True
+runner = <click.testing.CliRunner object at 0x7796da88bc20>, custom_class = True
 name_specs = ('-h', '--help')
 expected = '  -h, --help  Show this message and exit.\n'
 
@@ -900,7 +963,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h, --help  Show this
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs0-  -h, --help  Show this message and exit.\n-False] _
 
-runner = <click.testing.CliRunner object at 0x7fbcf7295c70>
+runner = <click.testing.CliRunner object at 0x7796e03e75f0>
 custom_class = False, name_specs = ('-h', '--help')
 expected = '  -h, --help  Show this message and exit.\n'
 
@@ -947,7 +1010,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h, --help  Show this
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-True] _
 
-runner = <click.testing.CliRunner object at 0x7fbcf74d2300>, custom_class = True
+runner = <click.testing.CliRunner object at 0x7796daab33b0>, custom_class = True
 name_specs = ('-h',)
 expected = '  -h      Show this message and exit.\n  --help  Show this message and exit.\n'
 
@@ -994,7 +1057,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h      Show this mes
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-False] _
 
-runner = <click.testing.CliRunner object at 0x7fbcf74d31a0>
+runner = <click.testing.CliRunner object at 0x7796daab0d70>
 custom_class = False, name_specs = ('-h',)
 expected = '  -h      Show this message and exit.\n  --help  Show this message and exit.\n'
 
@@ -1041,7 +1104,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h      Show this mes
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-True] _
 
-runner = <click.testing.CliRunner object at 0x7fbcf74d3e90>, custom_class = True
+runner = <click.testing.CliRunner object at 0x7796daab1520>, custom_class = True
 name_specs = ('--help',), expected = '  --help  Show this message and exit.\n'
 
     @pytest.mark.parametrize("custom_class", (True, False))
@@ -1087,7 +1150,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  --help  Show this mes
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-False] _
 
-runner = <click.testing.CliRunner object at 0x7fbcf7d692b0>
+runner = <click.testing.CliRunner object at 0x7796daab1fd0>
 custom_class = False, name_specs = ('--help',)
 expected = '  --help  Show this message and exit.\n'
 
@@ -1142,8 +1205,12 @@ FAILED tests/test_commands.py::test_command_no_args_is_help - AssertionError:...
 FAILED tests/test_commands.py::test_group_with_args[args1-0-Show this message and exit.]
 FAILED tests/test_commands.py::test_group_with_args[args3-2-Show this message and exit.]
 FAILED tests/test_feature_choice_normalization_hint.py::test_r1_false_no_suggestion_even_for_close_match
-FAILED tests/test_feature_choice_normalization_hint.py::test_r2_transposition_not_used
-FAILED tests/test_feature_choice_normalization_hint.py::test_r5_distance_three_no_suggestion
+FAILED tests/test_feature_choice_normalization_hint.py::test_r2_single_substitution_suggests
+FAILED tests/test_feature_choice_normalization_hint.py::test_r4_tie_no_suggestion
+FAILED tests/test_feature_choice_normalization_hint.py::test_r5_far_off_no_suggestion
+FAILED tests/test_feature_choice_normalization_hint.py::test_r3_single_choice_distance_one
+FAILED tests/test_feature_choice_normalization_hint.py::test_r3_unique_minimum_at_two_with_runner_up_at_three
+FAILED tests/test_feature_choice_normalization_hint.py::test_r6_token_normalize_func_applied_to_choices
 FAILED tests/test_formatting.py::test_basic_functionality - AssertionError: a...
 FAILED tests/test_formatting.py::test_wrapping_long_options_strings - Asserti...
 FAILED tests/test_formatting.py::test_wrapping_long_command_name - AssertionE...
@@ -1163,7 +1230,7 @@ FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs
 FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-False]
 FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-True]
 FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-False]
-30 failed, 2432 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.54s
-feature tests passed: 25/25  regressions failed: 27/2434  canaries failed as required: 3/3
+34 failed, 2432 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.08s
+feature tests passed: 25/25  regressions failed: 27/2434  canaries failed as required: 7/7
 reward: 0.0
 final reward: 0.0

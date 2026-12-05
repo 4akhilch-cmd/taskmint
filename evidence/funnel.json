@@ -134,14 +134,15 @@
    "seed": "h3",
    "funnel": {
     "candidates": 10,
+    "novel": 10,
     "attempted": 1,
     "accepted": 0
    },
    "rejected": [
     {
      "slug": "bad-parameter-contextual-did-you-mean",
-     "reason": "infrastructure: model API unavailable (quota/connection), not a quality rejection",
-     "infra": true
+     "reason": "too small for the requested difficulty: 1 files, 48 added lines (hard mode needs >= 60 lines, or >= 2 files and >= 40 lines)",
+     "infra": false
     }
    ]
   },
@@ -859,8 +860,8 @@
   },
   {
    "slug": "bad-parameter-contextual-did-you-mean",
-   "reason": "infrastructure: model API unavailable (quota/connection), not a quality rejection",
-   "infra": true
+   "reason": "too small for the requested difficulty: 1 files, 48 added lines (hard mode needs >= 60 lines, or >= 2 files and >= 40 lines)",
+   "infra": false
   },
   {
    "slug": "context-get-all-parameter-sources",
@@ -909,17 +910,17 @@
   }
  ],
  "usage": {
-  "calls": 140,
-  "prompt_tokens": 1460949,
-  "output_tokens": 785977,
-  "seconds": 11060.1,
+  "calls": 149,
+  "prompt_tokens": 1640434,
+  "output_tokens": 864021,
+  "seconds": 12645.1,
   "by_model": {
    "gemini2:gemini-3.5-flash": 43,
    "gemini:gemini-3.6-flash": 18,
    "gemini:gemini-3.5-flash": 24,
    "deepseek:deepseek-v4-pro": 30,
    "deepseek:deepseek-flash": 17,
-   "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": 8
+   "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": 17
   }
  }
 }

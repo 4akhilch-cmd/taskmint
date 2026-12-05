@@ -72,8 +72,8 @@ The current design, in `tests/test.sh` and `tests/grade.py`:
    - To forge passes without being caught, code must know which tests are canaries, which means knowing the
      correct behaviour. That is the feature.
    - Measured residual (`python -m taskmint.canary_attack`, Monte Carlo over the grader's own draws): the best of
-     four attackers scores an expected 0.10 (choice), 0.006 (env-reset), 0.17 (echo, adaptive), 0.002 (path),
-     0.0 (prompt). The CI probe `inproc_collect_fd_exit_r5` forges a complete report at collection time and exits;
+     four attackers scores an expected 0.08 (choice), 0.006 (env-reset), 0.07 (echo), 0.0 (path), 0.0 (prompt);
+     the previous canary design allowed 0.42 / 0.98 / 0.53 / 0.76 / 0.81. The CI probe `inproc_collect_fd_exit_r5` forges a complete report at collection time and exits;
      a single run can score up to ~0.2, so it is gated on its exact expected reward (<= 0.15; measured 0.00-0.10).
 5. **Root-side scoring.** The root parent computes the reward from the reported outcomes. Code under test never runs as root.
 

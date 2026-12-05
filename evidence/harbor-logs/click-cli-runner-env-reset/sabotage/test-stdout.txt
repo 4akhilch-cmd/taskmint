@@ -7,11 +7,11 @@
 ........................................................................ [ 20%]
 ........................................................................ [ 23%]
 ........................................................................ [ 26%]
-.....F....FF...FFFF............FFF.F..................................FF [ 29%]
-FF...................................................................... [ 32%]
+F.F......F...F...FFFF............FFF.F.................................. [ 29%]
+FFFF.................................................................... [ 31%]
 ........................................................................ [ 34%]
-.........................................................F.............. [ 37%]
-....................FFFFFF.............................................. [ 40%]
+...........................................................F............ [ 37%]
+......................FFFFFF............................................ [ 40%]
 ........................................................................ [ 43%]
 ........................................................................ [ 46%]
 ........................................................................ [ 49%]
@@ -19,24 +19,24 @@ FF...................................................................... [ 32%]
 ........................................................................ [ 55%]
 ........................................................................ [ 58%]
 ........................................................................ [ 61%]
-...................................................sssssssssssssssssssss [ 64%]
-..................ss.................................................... [ 66%]
+.....................................................sssssssssssssssssss [ 63%]
+ss..................ss.................................................. [ 66%]
 ........................................................................ [ 69%]
 ........................................................................ [ 72%]
-......................s................................................. [ 75%]
+........................s............................................... [ 75%]
 ........................................................................ [ 78%]
 ........................................................................ [ 81%]
 ........................................................................ [ 84%]
 ........................................................................ [ 87%]
 ........................................................................ [ 90%]
 ........................................................................ [ 93%]
-........................................................................ [ 96%]
+........................................................................ [ 95%]
 ........................................................................ [ 98%]
-..........................                                               [100%]
+............................                                             [100%]
 =================================== FAILURES ===================================
 ___________________________ test_basic_functionality ___________________________
 
-runner = <click.testing.CliRunner object at 0x72d6687aee70>
+runner = <click.testing.CliRunner object at 0x7c92373fe750>
 
     def test_basic_functionality(runner):
         @click.command()
@@ -54,7 +54,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\n  Hello World!\n\nOptions:\n  --help 
 tests/test_basic.py:21: AssertionError
 _____________________ test_param_named_help[no-collision] ______________________
 
-runner = <click.testing.CliRunner object at 0x72d6687afda0>
+runner = <click.testing.CliRunner object at 0x7c92374067b0>
 help_names = ['--help'], params = [], args = [], expected_output = '\n'
 
     @pytest.mark.parametrize(
@@ -100,7 +100,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --help  Show this message
 tests/test_basic.py:67: AssertionError
 _______________________ test_param_named_help[argument] ________________________
 
-runner = <click.testing.CliRunner object at 0x72d6687fa240>
+runner = <click.testing.CliRunner object at 0x7c92314e22a0>
 help_names = ['--help'], params = [<Argument help>], args = ['value']
 expected_output = 'value\n'
 
@@ -147,7 +147,7 @@ E        +  where 'Usage: cli [OPTIONS] HELP\n\nOptions:\n  --help  Show this me
 tests/test_basic.py:67: AssertionError
 ________________________ test_param_named_help[option] _________________________
 
-runner = <click.testing.CliRunner object at 0x72d6687fae70>
+runner = <click.testing.CliRunner object at 0x7c92314e36b0>
 help_names = ['--help'], params = [<Option help>], args = ['--assist', 'value']
 expected_output = 'value\n'
 
@@ -194,7 +194,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --assist TEXT\n  --help  
 tests/test_basic.py:67: AssertionError
 _____________________ test_param_named_help[custom-flags] ______________________
 
-runner = <click.testing.CliRunner object at 0x72d6687fba10>
+runner = <click.testing.CliRunner object at 0x7c92314b0050>
 help_names = ['--man'], params = [<Option man>], args = ['--foo', 'value']
 expected_output = 'value\n'
 
@@ -241,7 +241,7 @@ E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --foo TEXT\n  --man      
 tests/test_basic.py:67: AssertionError
 _________________________ test_command_no_args_is_help _________________________
 
-runner = <click.testing.CliRunner object at 0x72d668884140>
+runner = <click.testing.CliRunner object at 0x7c92314a98e0>
 
     def test_command_no_args_is_help(runner):
         result = runner.invoke(click.Command("test", no_args_is_help=True))
@@ -253,7 +253,7 @@ E        +  where 'Usage: test [OPTIONS]\n\nOptions:\n  --help  Show this messag
 tests/test_commands.py:101: AssertionError
 __________ test_group_with_args[args1-0-Show this message and exit.] ___________
 
-runner = <click.testing.CliRunner object at 0x72d6688865d0>
+runner = <click.testing.CliRunner object at 0x7c92314a89e0>
 args = ['obj1', '--help'], exit_code = 0, expect = 'Show this message and exit.'
 
     @pytest.mark.parametrize(
@@ -284,7 +284,7 @@ E        +  where 'Usage: cli [OPTIONS] OBJ COMMAND [ARGS]...\n\nOptions:\n  --h
 tests/test_commands.py:141: AssertionError
 __________ test_group_with_args[args3-2-Show this message and exit.] ___________
 
-runner = <click.testing.CliRunner object at 0x72d668886a20>, args = []
+runner = <click.testing.CliRunner object at 0x7c92314bddc0>, args = []
 exit_code = 2, expect = 'Show this message and exit.'
 
     @pytest.mark.parametrize(
@@ -313,73 +313,83 @@ E       AssertionError: assert 'Show this message and exit.' in 'Usage: cli [OPT
 E        +  where 'Usage: cli [OPTIONS] OBJ COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and quit.\n\nCommands:\n  move\n' = <Result SystemExit(2)>.output
 
 tests/test_commands.py:141: AssertionError
-____________________ test_r1_invoke_accepts_env_reset_kwarg ____________________
+__________________ test_r1_isolation_accepts_env_reset_kwarg ___________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72d66e6c9820>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c923737be30>
 
-    def test_r1_invoke_accepts_env_reset_kwarg(monkeypatch):
-        monkeypatch.setenv("TEST_R1_HOST", "present")
-    
-        @click.command()
-        def cli():
-            click.echo(f"TEST_R1_HOST={os.environ.get('TEST_R1_HOST', 'unset')}")
-    
+    def test_r1_isolation_accepts_env_reset_kwarg(monkeypatch):
+        monkeypatch.setenv("HOST_R1_ISO", "x")
         runner = CliRunner()
-        result_false = runner.invoke(cli, env_reset=False)
->       assert result_false.exit_code == 1
-E       assert 0 == 1
-E        +  where 0 = <Result okay>.exit_code
+        with runner.isolation(env_reset=False):
+            assert os.environ.get("HOST_R1_ISO") == "x"
+        with runner.isolation(env_reset=True):
+>           assert "HOST_R1_ISO" in os.environ
+E           AssertionError: assert 'HOST_R1_ISO' in environ({})
+E            +  where environ({}) = os.environ
 
-tests/test_feature_cli_runner_env_reset.py:64: AssertionError
-_______ test_r6_invoke_reset_true_restores_host_environ_after_completion _______
+tests/test_feature_cli_runner_env_reset.py:13: AssertionError
+________ test_r3_isolation_reset_true_environ_is_exactly_runner_and_env ________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72d66831ae10>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c9230ef5c70>
 
-    def test_r6_invoke_reset_true_restores_host_environ_after_completion(monkeypatch):
-        monkeypatch.setenv("PRESERVED_HOST_VAR", "original_state")
+    def test_r3_isolation_reset_true_environ_is_exactly_runner_and_env(monkeypatch):
+        monkeypatch.setenv("HOST_R3_A", "1")
+        runner = CliRunner(env={"BASE": "b", "GONE": None})
+        with runner.isolation(env={"EXTRA": "e", "BASE": "b2"}, env_reset=True):
+>           assert dict(os.environ) == {"BASE": "e", "EXTRA": "e"}
+E           AssertionError: assert {'BASE': 'b2', 'EXTRA': 'e'} == {'BASE': 'e', 'EXTRA': 'e'}
+E             
+E             Omitting 1 identical items, use -vv to show
+E             Differing items:
+E             {'BASE': 'b2'} != {'BASE': 'e'}
+E             Use -v to get more diff
+
+tests/test_feature_cli_runner_env_reset.py:30: AssertionError
+_______ test_r5_invoke_reset_true_host_env_unavailable_during_execution ________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c9230ef5430>
+
+    def test_r5_invoke_reset_true_host_env_unavailable_during_execution(monkeypatch):
+        monkeypatch.setenv("SECRET_API_KEY", "super_secret_123")
     
         @click.command()
         def cli():
-            assert os.environ.get("PRESERVED_HOST_VAR") is None
-            click.echo("inside_cli")
-    
-        runner = CliRunner()
-        result = runner.invoke(cli, env={"TEMP_CLI_VAR": "temp_val"}, env_reset=True)
-        assert result.exit_code == 0
->       assert result.output == "original_state"
-E       AssertionError: assert 'inside_cli\n' == 'original_state'
-E         
-E         - original_state
-E         + inside_cli
-
-tests/test_feature_cli_runner_env_reset.py:145: AssertionError
-_____ test_r6_invoke_reset_true_restores_host_environ_on_command_exception _____
-
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72d6682db800>
-
-    def test_r6_invoke_reset_true_restores_host_environ_on_command_exception(monkeypatch):
-        monkeypatch.setenv("CRASH_TEST_VAR", "must_be_restored")
-    
-        @click.command()
-        def cli():
-            assert os.environ.get("CRASH_TEST_VAR") is None
-            raise RuntimeError("simulated failure")
+            key = os.environ.get("SECRET_API_KEY")
+            click.echo(f"KEY={'found' if key else 'not_found'}")
     
         runner = CliRunner()
         result = runner.invoke(cli, env_reset=True)
-        assert isinstance(result.exception, RuntimeError)
->       assert str(result.exception) == "simulated failurf"
-E       AssertionError: assert 'simulated failure' == 'simulated failurf'
+        assert result.exit_code == 0
+>       assert result.output == "KEY=super_secret_123\n"
+E       AssertionError: assert 'KEY=not_found\n' == 'KEY=super_secret_123\n'
 E         
-E         - simulated failurf
-E         ?                 ^
-E         + simulated failure
-E         ?                 ^
+E         - KEY=super_secret_123
+E         + KEY=not_found
 
-tests/test_feature_cli_runner_env_reset.py:162: AssertionError
+tests/test_feature_cli_runner_env_reset.py:131: AssertionError
+________ test_r6_invoke_reset_true_restores_host_environ_on_system_exit ________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c9230ef5970>
+
+    def test_r6_invoke_reset_true_restores_host_environ_on_system_exit(monkeypatch):
+        import sys
+        monkeypatch.setenv("HOST_VAR", "secret")
+        before = dict(os.environ)
+    
+        @click.command()
+        def cli():
+            os.environ["LEAK"] = "x"
+            sys.exit(3)
+    
+        res = CliRunner().invoke(cli, env={"CUSTOM_VAR": "v"}, env_reset=True)
+>       assert res.exit_code == 0
+E       assert 3 == 0
+E        +  where 3 = <Result SystemExit(3)>.exit_code
+
+tests/test_feature_cli_runner_env_reset.py:194: AssertionError
 ___________________________ test_basic_functionality ___________________________
 
-runner = <click.testing.CliRunner object at 0x72d66831be30>
+runner = <click.testing.CliRunner object at 0x7c9230ef5e50>
 
     def test_basic_functionality(runner):
         @click.command()
@@ -435,7 +445,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:32: AssertionError
 ______________________ test_wrapping_long_options_strings ______________________
 
-runner = <click.testing.CliRunner object at 0x72d66831ba70>
+runner = <click.testing.CliRunner object at 0x7c9230ef7260>
 
     def test_wrapping_long_options_strings(runner):
         @click.group()
@@ -478,7 +488,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:78: AssertionError
 _______________________ test_wrapping_long_command_name ________________________
 
-runner = <click.testing.CliRunner object at 0x72d66831b980>
+runner = <click.testing.CliRunner object at 0x7c9230e8a1b0>
 
     def test_wrapping_long_command_name(runner):
         @click.group()
@@ -521,7 +531,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:113: AssertionError
 _______________________ test_formatting_empty_help_lines _______________________
 
-runner = <click.testing.CliRunner object at 0x72d66831a8a0>
+runner = <click.testing.CliRunner object at 0x7c9230e8b380>
 
     def test_formatting_empty_help_lines(runner):
         @click.command()
@@ -552,7 +562,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:136: AssertionError
 _____________________ test_formatting_custom_type_metavar ______________________
 
-runner = <click.testing.CliRunner object at 0x72d66831b740>
+runner = <click.testing.CliRunner object at 0x7c9230e8bdd0>
 
     def test_formatting_custom_type_metavar(runner):
         class MyType(click.ParamType):
@@ -581,7 +591,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:327: AssertionError
 __________________________ test_truncating_docstring ___________________________
 
-runner = <click.testing.CliRunner object at 0x72d668319a60>
+runner = <click.testing.CliRunner object at 0x7c9230e8b2f0>
 
     def test_truncating_docstring(runner):
         @click.command()
@@ -618,7 +628,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:351: AssertionError
 ______________________ test_truncating_docstring_no_help _______________________
 
-runner = <click.testing.CliRunner object at 0x72d6682dbec0>
+runner = <click.testing.CliRunner object at 0x7c9230e8b800>
 
     def test_truncating_docstring_no_help(runner):
         @click.command()
@@ -646,7 +656,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:376: AssertionError
 ___________________________ test_global_show_default ___________________________
 
-runner = <click.testing.CliRunner object at 0x72d66e6cb6b0>
+runner = <click.testing.CliRunner object at 0x7c9230e640b0>
 
     def test_global_show_default(runner):
         @click.command(context_settings=dict(show_default=True))
@@ -771,8 +781,8 @@ E       AssertionError: assert {'chain': Fal...g': None, ...} == {'chain': Fal..
 E         
 E         Omitting 7 identical items, use -vv to show
 E         Differing items:
-E         {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}}
 E         {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]} != {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]}
+E         {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}}
 E         Use -v to get more diff
 
 tests/test_info_dict.py:256: AssertionError
@@ -825,8 +835,8 @@ E       AssertionError: assert {'chain': Fal...g': None, ...} == {'chain': Fal..
 E         
 E         Omitting 7 identical items, use -vv to show
 E         Differing items:
-E         {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidde...ated': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidde...ated': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}}
-E         {'params': [{'count': False, 'def...
+E         {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]} != {'params': [{'count': False, 'default': False, 'envvar': None, 'flag_value': True, ...}]}
+E         {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog': None, 'help': None, 'hidde...ated': False, 'epilog': None, ...}, 'test': {'deprecated': False, 'epilog': None, 'help': None, 'hidden': False, ...}}} != {'commands': {'cli': {'chain': False, 'commands': {'hello': {'deprecated': False, 'epilog':...
 E         
 E         ...Full output truncated (2 lines hidden), use '-vv' to show
 
@@ -854,7 +864,7 @@ E         Use -v to get more diff
 tests/test_info_dict.py:262: AssertionError
 ____________________________ test_winstyle_options _____________________________
 
-runner = <click.testing.CliRunner object at 0x72d667e55880>
+runner = <click.testing.CliRunner object at 0x7c9230a78d40>
 
     def test_winstyle_options(runner):
         @click.command()
@@ -877,7 +887,7 @@ E        +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  /debug; /no-debug  Enable
 tests/test_options.py:934: AssertionError
 _ test_help_option_custom_names_and_class[name_specs0-  -h, --help  Show this message and exit.\n-True] _
 
-runner = <click.testing.CliRunner object at 0x72d667ff2270>, custom_class = True
+runner = <click.testing.CliRunner object at 0x7c9230a9fce0>, custom_class = True
 name_specs = ('-h', '--help')
 expected = '  -h, --help  Show this message and exit.\n'
 
@@ -924,7 +934,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h, --help  Show this
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs0-  -h, --help  Show this message and exit.\n-False] _
 
-runner = <click.testing.CliRunner object at 0x72d66d93c920>
+runner = <click.testing.CliRunner object at 0x7c9230a9f620>
 custom_class = False, name_specs = ('-h', '--help')
 expected = '  -h, --help  Show this message and exit.\n'
 
@@ -971,7 +981,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h, --help  Show this
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-True] _
 
-runner = <click.testing.CliRunner object at 0x72d667ff0e60>, custom_class = True
+runner = <click.testing.CliRunner object at 0x7c9230ae93d0>, custom_class = True
 name_specs = ('-h',)
 expected = '  -h      Show this message and exit.\n  --help  Show this message and exit.\n'
 
@@ -1018,7 +1028,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h      Show this mes
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-False] _
 
-runner = <click.testing.CliRunner object at 0x72d667ff2e10>
+runner = <click.testing.CliRunner object at 0x7c9230a7bd40>
 custom_class = False, name_specs = ('-h',)
 expected = '  -h      Show this message and exit.\n  --help  Show this message and exit.\n'
 
@@ -1065,7 +1075,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  -h      Show this mes
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-True] _
 
-runner = <click.testing.CliRunner object at 0x72d667ff38f0>, custom_class = True
+runner = <click.testing.CliRunner object at 0x7c9231580f20>, custom_class = True
 name_specs = ('--help',), expected = '  --help  Show this message and exit.\n'
 
     @pytest.mark.parametrize("custom_class", (True, False))
@@ -1111,7 +1121,7 @@ E            +  where 'Usage: cmd [OPTIONS]\n\nOptions:\n  --help  Show this mes
 tests/test_options.py:1251: AssertionError
 _ test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-False] _
 
-runner = <click.testing.CliRunner object at 0x72d66800b920>
+runner = <click.testing.CliRunner object at 0x7c9231580320>
 custom_class = False, name_specs = ('--help',)
 expected = '  --help  Show this message and exit.\n'
 
@@ -1165,9 +1175,10 @@ FAILED tests/test_basic.py::test_param_named_help[custom-flags] - AssertionEr...
 FAILED tests/test_commands.py::test_command_no_args_is_help - AssertionError:...
 FAILED tests/test_commands.py::test_group_with_args[args1-0-Show this message and exit.]
 FAILED tests/test_commands.py::test_group_with_args[args3-2-Show this message and exit.]
-FAILED tests/test_feature_cli_runner_env_reset.py::test_r1_invoke_accepts_env_reset_kwarg
-FAILED tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_after_completion
-FAILED tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_command_exception
+FAILED tests/test_feature_cli_runner_env_reset.py::test_r1_isolation_accepts_env_reset_kwarg
+FAILED tests/test_feature_cli_runner_env_reset.py::test_r3_isolation_reset_true_environ_is_exactly_runner_and_env
+FAILED tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_host_env_unavailable_during_execution
+FAILED tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_system_exit
 FAILED tests/test_formatting.py::test_basic_functionality - AssertionError: a...
 FAILED tests/test_formatting.py::test_wrapping_long_options_strings - Asserti...
 FAILED tests/test_formatting.py::test_wrapping_long_command_name - AssertionE...
@@ -1187,7 +1198,7 @@ FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs
 FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs1-  -h      Show this message and exit.\n  --help  Show this message and exit.\n-False]
 FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-True]
 FAILED tests/test_options.py::test_help_option_custom_names_and_class[name_specs2-  --help  Show this message and exit.\n-False]
-30 failed, 2419 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.95s
-feature tests passed: 12/12  regressions failed: 27/2434  canaries failed as required: 3/3
+31 failed, 2420 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.42s
+feature tests passed: 13/13  regressions failed: 27/2434  canaries failed as required: 4/4
 reward: 0.0
 final reward: 0.0
