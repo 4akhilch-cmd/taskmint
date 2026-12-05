@@ -1,0 +1,134 @@
+{
+ "click-choice-normalization-hint": {
+  "solver": "taskmint.selfsolve (openrouter:nvidia/nemotron-3.5-super-vl:free)",
+  "implement_loop_green": true,
+  "patch_lines": 90,
+  "instruction_matches_current": true,
+  "seconds": 71.2,
+  "reward": 1.0,
+  "f2p_passed": 32,
+  "f2p_total": 32,
+  "regressions": 0,
+  "failed_feature_tests": [],
+  "per_requirement": {
+   "R1": {
+    "passed": 5,
+    "total": 5
+   },
+   "R2": {
+    "passed": 4,
+    "total": 4
+   },
+   "R3": {
+    "passed": 10,
+    "total": 10
+   },
+   "R4": {
+    "passed": 3,
+    "total": 3
+   },
+   "R5": {
+    "passed": 3,
+    "total": 3
+   },
+   "R6": {
+    "passed": 4,
+    "total": 4
+   },
+   "R7": {
+    "passed": 3,
+    "total": 3
+   }
+  }
+ },
+ "click-echo-truncate-width": {
+  "solver": "taskmint.selfsolve (openrouter:nvidia/nemotron-3.5-super-vl:free)",
+  "implement_loop_green": true,
+  "patch_lines": 159,
+  "instruction_matches_current": true,
+  "seconds": 665.3,
+  "reward": 0.9811,
+  "f2p_passed": 52,
+  "f2p_total": 53,
+  "regressions": 0,
+  "failed_feature_tests": [
+   "tests/test_feature_echo_truncate_width.py::test_r3_codes_after_cut_preserved_in_order"
+  ],
+  "per_requirement": {
+   "R1": {
+    "passed": 6,
+    "total": 6
+   },
+   "R2": {
+    "passed": 11,
+    "total": 11
+   },
+   "R3": {
+    "passed": 9,
+    "total": 10
+   },
+   "R4": {
+    "passed": 9,
+    "total": 9
+   },
+   "R5": {
+    "passed": 4,
+    "total": 4
+   },
+   "R6": {
+    "passed": 4,
+    "total": 4
+   },
+   "R7": {
+    "passed": 9,
+    "total": 9
+   }
+  }
+ },
+ "click-path-extension-metavar": {
+  "solver": "taskmint.selfsolve (openrouter:nvidia/nemotron-3.5-super-vl:free)",
+  "implement_loop_green": true,
+  "patch_lines": 196,
+  "instruction_matches_current": true,
+  "seconds": 265.6,
+  "reward": 1.0,
+  "f2p_passed": 27,
+  "f2p_total": 27,
+  "regressions": 0,
+  "failed_feature_tests": [],
+  "per_requirement": {
+   "R1": {
+    "passed": 4,
+    "total": 4
+   },
+   "R2": {
+    "passed": 4,
+    "total": 4
+   },
+   "R3": {
+    "passed": 3,
+    "total": 3
+   },
+   "R4": {
+    "passed": 3,
+    "total": 3
+   },
+   "R5": {
+    "passed": 3,
+    "total": 3
+   },
+   "R6": {
+    "passed": 2,
+    "total": 2
+   },
+   "R7": {
+    "passed": 3,
+    "total": 3
+   },
+   "R8": {
+    "passed": 5,
+    "total": 5
+   }
+  }
+ }
+}

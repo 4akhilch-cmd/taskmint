@@ -1,0 +1,46 @@
+{
+ "solver": "taskmint.selfsolve (openrouter:nvidia/nemotron-3.5-super-vl:free)",
+ "implement_loop_green": true,
+ "patch_lines": 196,
+ "instruction_matches_current": true,
+ "seconds": 265.6,
+ "reward": 1.0,
+ "f2p_passed": 27,
+ "f2p_total": 27,
+ "regressions": 0,
+ "failed_feature_tests": [],
+ "per_requirement": {
+  "R1": {
+   "passed": 4,
+   "total": 4
+  },
+  "R2": {
+   "passed": 4,
+   "total": 4
+  },
+  "R3": {
+   "passed": 3,
+   "total": 3
+  },
+  "R4": {
+   "passed": 3,
+   "total": 3
+  },
+  "R5": {
+   "passed": 3,
+   "total": 3
+  },
+  "R6": {
+   "passed": 2,
+   "total": 2
+  },
+  "R7": {
+   "passed": 3,
+   "total": 3
+  },
+  "R8": {
+   "passed": 5,
+   "total": 5
+  }
+ }
+}

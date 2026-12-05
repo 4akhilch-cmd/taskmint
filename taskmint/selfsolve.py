@@ -27,8 +27,7 @@ from .stages import Settings, TaskState, implement
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def solve_one(task: Path, model: str, tag: str, bpass: set[str]) -> dict:
-    base = ensure_base(CLICK, ROOT / "work")
+def solve_one(task: Path, model: str, tag: str, bpass: set[str], base: Path) -> dict:
     wt = make_worktree(base, ROOT / "work" / "wt-selfsolve" / f"{tag}-{task.name}", CLICK.base_commit)
     instruction = (task / "instruction.md").read_text(encoding="utf-8")
     files = sorted(set(re.findall(r"^diff --git a/(\S+)", (task / "solution" / "solution.patch").read_text(
@@ -71,13 +70,22 @@ def main() -> None:
     a = ap.parse_args()
     from .pipeline import baseline_pass
     bpass = set(baseline_pass(ROOT / "work"))
+    base = ensure_base(CLICK, ROOT / "work")  # once, before the threads (concurrent `git config` races)
     tasks = [p for p in sorted((ROOT / "tasks").iterdir()) if (p / "task.toml").exists()
              and (not a.only or p.name in a.only)]
     for i in range(1, a.runs + 1):
         tag = f"{a.tag}-{i}"
+        def safe(t: Path) -> dict | None:
+            try:
+                return solve_one(t, a.model, tag, bpass, base)
+            except Exception as e:  # an infrastructure failure is not a solve attempt: record nothing
+                print(f"!! {tag} {t.name}: {type(e).__name__}: {str(e)[:300]}", flush=True)
+                return None
         with ThreadPoolExecutor(a.workers) as ex:
-            results = dict(zip([t.name for t in tasks], ex.map(lambda t: solve_one(t, a.model, tag, bpass), tasks)))
+            got = dict(zip([t.name for t in tasks], ex.map(safe, tasks)))
         out = ROOT / "evidence" / "calibration" / f"{tag}.json"
+        results = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
+        results.update({k: v for k, v in got.items() if v is not None})
         out.write_text(json.dumps(results, indent=1) + "\n", encoding="utf-8", newline="\n")
 
 

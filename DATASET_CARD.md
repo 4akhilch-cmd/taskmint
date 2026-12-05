@@ -15,7 +15,7 @@ fail-to-pass test file, the full click suite as pass-to-pass, a reference patch 
 | `click-prompt-auto-strip-whitespace` | termui-testing | behaviour_change | easy | 26 | 1.0 | 0.0/1.0 | 1.0 (earlier spec) |
 
 ## Reward
-`reward = 0` if any of the 2434 pass-to-pass tests fails; otherwise `passed F2P / total F2P`.
+`reward = 0` if any of the 2434 pass-to-pass tests fails or fewer than half of the graded F2P tests pass; otherwise `passed F2P / total F2P`.
 Written to `/logs/verifier/reward.txt`. Grading runs in a separate verifier container (Harbor
 `environment_mode = "separate"`): only the agent's `src/click` Python files are copied into a fresh checkout, the
 hidden tests are installed read-only, pytest runs as an unprivileged user with a clean environment and reports over

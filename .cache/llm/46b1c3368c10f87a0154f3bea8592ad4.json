@@ -1,0 +1,9 @@
+{
+ "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+ "role": "implement",
+ "text": "{\"edits\": [{\"file\": \"src/click/types.py\", \"search\": \"    def to_info_dict(self) -> PathInfoDict:\\n        return {\\n            \\\"exists\\\": self.exists,\\n            \\\"file_okay\\\": self.file_okay,\\n            \\\"dir_okay\\\": self.dir_okay,\\n            \\\"writable\\\": self.writable,\\n            \\\"readable\\\": self.readable,\\n            \\\"allow_dash\\\": self.allow_dash,\\n            \\\"extensions\\\": self.extensions,\\n            **super().to_info_dict(),\\n        }\\n\\n    def coerce_path_result(self, value: str | os.PathLike[str]) -> _PathT_co:\", \"replace\": \"    def to_info_dict(self) -> PathInfoDict:\\n        return {\\n            \\\"exists\\\": self.exists,\\n            \\\"file_okay\\\": self.file_okay,\\n            \\\"dir_okay\\\": self.dir_okay,\\n            \\\"writable\\\": self.writable,\\n            \\\"readable\\\": self.readable,\\n            \\\"allow_dash\\\": self.allow_dash,\\n            \\\"extensions\\\": self.extensions,\\n            **super().to_info_dict(),\\n        }\\n\\n    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:\\n        if self.file_okay and not self.dir_okay:\\n            base = \\\"FILE\\\"\\n        elif self.dir_okay and not self.file_okay:\\n            base = \\\"DIR\\\"\\n        else:\\n            base = \\\"PATH\\\"\\n\\n        if self.extensions is not None:\\n            ext_part = \\\"|\\\".join(self.extensions)\\n            return f\\\"{base}[{ext_part}]\\\"\\n        return base\\n\\n    def coerce_path_result(self, value: str | os.PathLike[str]) -> _PathT_co:\"}], \"notes\": \"Add get_metavar method to Path class to display extension constraints in help output (e.g., FILE[.json|.yaml]).\"}",
+ "prompt_tokens": 13166,
+ "output_tokens": 1872,
+ "seconds": 42.94,
+ "ts": 1796467815.5482752
+}

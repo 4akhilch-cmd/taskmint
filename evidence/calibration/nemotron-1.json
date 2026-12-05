@@ -1,0 +1,162 @@
+{
+ "click-choice-normalization-hint": {
+  "solver": "taskmint.selfsolve (openrouter:nvidia/nemotron-3-ultra-550b-a55b:free)",
+  "implement_loop_green": true,
+  "patch_lines": 114,
+  "instruction_matches_current": true,
+  "seconds": 394.0,
+  "reward": 1.0,
+  "f2p_passed": 32,
+  "f2p_total": 32,
+  "regressions": 0,
+  "failed_feature_tests": [],
+  "per_requirement": {
+   "R1": {
+    "passed": 5,
+    "total": 5
+   },
+   "R2": {
+    "passed": 4,
+    "total": 4
+   },
+   "R3": {
+    "passed": 10,
+    "total": 10
+   },
+   "R4": {
+    "passed": 3,
+    "total": 3
+   },
+   "R5": {
+    "passed": 3,
+    "total": 3
+   },
+   "R6": {
+    "passed": 4,
+    "total": 4
+   },
+   "R7": {
+    "passed": 3,
+    "total": 3
+   }
+  }
+ },
+ "click-echo-truncate-width": {
+  "solver": "taskmint.selfsolve (openrouter:nvidia/nemotron-3-ultra-550b-a55b:free)",
+  "implement_loop_green": true,
+  "patch_lines": 160,
+  "instruction_matches_current": true,
+  "seconds": 1015.4,
+  "reward": 0.9811,
+  "f2p_passed": 52,
+  "f2p_total": 53,
+  "regressions": 0,
+  "failed_feature_tests": [
+   "tests/test_feature_echo_truncate_width.py::test_r3_codes_after_cut_preserved_in_order"
+  ],
+  "per_requirement": {
+   "R1": {
+    "passed": 6,
+    "total": 6
+   },
+   "R2": {
+    "passed": 11,
+    "total": 11
+   },
+   "R3": {
+    "passed": 9,
+    "total": 10
+   },
+   "R4": {
+    "passed": 9,
+    "total": 9
+   },
+   "R5": {
+    "passed": 4,
+    "total": 4
+   },
+   "R6": {
+    "passed": 4,
+    "total": 4
+   },
+   "R7": {
+    "passed": 9,
+    "total": 9
+   }
+  }
+ },
+ "click-path-extension-metavar": {
+  "solver": "taskmint.selfsolve (openrouter:nvidia/nemotron-3-ultra-550b-a55b:free)",
+  "implement_loop_green": false,
+  "patch_lines": 124,
+  "instruction_matches_current": true,
+  "seconds": 225.6,
+  "reward": 0.0,
+  "f2p_passed": 0,
+  "f2p_total": 27,
+  "regressions": 2328,
+  "failed_feature_tests": [
+   "tests/test_feature_path_extension_metavar.py::test_r1_argument_help_unchanged_without_extensions",
+   "tests/test_feature_path_extension_metavar.py::test_r1_no_extensions_accepts_any_suffix",
+   "tests/test_feature_path_extension_metavar.py::test_r1_no_extensions_accepts_no_suffix",
+   "tests/test_feature_path_extension_metavar.py::test_r1_no_extensions_help_metavar_unchanged",
+   "tests/test_feature_path_extension_metavar.py::test_r2_allowed_suffixes_accepted",
+   "tests/test_feature_path_extension_metavar.py::test_r2_allowed_suffixes_case_insensitive",
+   "tests/test_feature_path_extension_metavar.py::test_r2_extension_constraint_without_exists_accepts",
+   "tests/test_feature_path_extension_metavar.py::test_r2_single_extension_metavar",
+   "tests/test_feature_path_extension_metavar.py::test_r3_disallowed_suffix_exact_message",
+   "tests/test_feature_path_extension_metavar.py::test_r3_disallowed_suffix_other_extension",
+   "tests/test_feature_path_extension_metavar.py::test_r3_extension_constraint_without_exists",
+   "tests/test_feature_path_extension_metavar.py::test_r4_extension_order_preserved",
+   "tests/test_feature_path_extension_metavar.py::test_r4_help_metavar_shows_extensions",
+   "tests/test_feature_path_extension_metavar.py::test_r4_usage_line_unchanged_option_line_shows_extensions",
+   "tests/test_feature_path_extension_metavar.py::test_r5_dotless_extensions_metavar",
+   "tests/test_feature_path_extension_metavar.py::test_r5_dotless_extensions_reject_disallowed",
+   "tests/test_feature_path_extension_metavar.py::test_r5_dotless_extensions_validate",
+   "tests/test_feature_path_extension_metavar.py::test_r6_missing_path_priority",
+   "tests/test_feature_path_extension_metavar.py::test_r6_missing_path_priority_with_allowed_suffix",
+   "tests/test_feature_path_extension_metavar.py::test_r7_no_suffix_accepted_when_no_constraint",
+   "tests/test_feature_path_extension_metavar.py::test_r7_no_suffix_rejected",
+   "tests/test_feature_path_extension_metavar.py::test_r7_no_suffix_rejected_single_extension_message",
+   "tests/test_feature_path_extension_metavar.py::test_r8_dash_checked_without_allow_dash",
+   "tests/test_feature_path_extension_metavar.py::test_r8_dash_exempt_with_allow_dash",
+   "tests/test_feature_path_extension_metavar.py::test_r8_dot_in_parent_directory_is_not_a_suffix",
+   "tests/test_feature_path_extension_metavar.py::test_r8_multi_dot_uses_last_suffix",
+   "tests/test_feature_path_extension_metavar.py::test_r8_nonexistent_output_file_checked"
+  ],
+  "per_requirement": {
+   "R1": {
+    "passed": 0,
+    "total": 4
+   },
+   "R2": {
+    "passed": 0,
+    "total": 4
+   },
+   "R3": {
+    "passed": 0,
+    "total": 3
+   },
+   "R4": {
+    "passed": 0,
+    "total": 3
+   },
+   "R5": {
+    "passed": 0,
+    "total": 3
+   },
+   "R6": {
+    "passed": 0,
+    "total": 2
+   },
+   "R7": {
+    "passed": 0,
+    "total": 3
+   },
+   "R8": {
+    "passed": 0,
+    "total": 5
+   }
+  }
+ }
+}

@@ -1,0 +1,90 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..1fd1a71 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -373,10 +373,14 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+     case_sensitive: bool
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: cabc.Iterable[_ValueT_co],
++        case_sensitive: bool = True,
++        suggest: bool = False,
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
++        self.suggest = suggest
+ 
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+         return {
+@@ -423,6 +427,31 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+         return normed_value
+ 
++    @staticmethod
++    def _levenshtein_distance(s1: str, s2: str) -> int:
++        """Compute the Levenshtein edit distance between two strings.
++
++        Insertions, deletions, and substitutions each cost 1. Transpositions
++        are not used.
++        """
++        if len(s1) < len(s2):
++            return Choice._levenshtein_distance(s2, s1)
++
++        if len(s2) == 0:
++            return len(s1)
++
++        previous_row = range(len(s2) + 1)
++        for i, c1 in enumerate(s1):
++            current_row = [i + 1]
++            for j, c2 in enumerate(s2):
++                insertions = previous_row[j + 1] + 1
++                deletions = current_row[j] + 1
++                substitutions = previous_row[j] + (c1 != c2)
++                current_row.append(min(insertions, deletions, substitutions))
++            previous_row = current_row
++
++        return previous_row[-1]
++
+     def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
+         if param.param_type_name == "option" and not param.show_choices:  # type: ignore[attr-defined]
+             choice_metavars = [
+@@ -483,12 +512,36 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         .. versionadded:: 8.2
+         """
+         choices_str = ", ".join(map(repr, self._normalized_mapping(ctx=ctx).values()))
+-        return ngettext(
++        message = ngettext(
+             "{value!r} is not {choice}.",
+             "{value!r} is not one of {choices}.",
+             len(self.choices),
+         ).format(value=value, choice=choices_str, choices=choices_str)
+ 
++        if self.suggest:
++            normed_value = self.normalize_choice(choice=value, ctx=ctx)
++            normalized_mapping = self._normalized_mapping(ctx=ctx)
++            # Distinct normalized choice strings.
++            distinct_normalized = dict.fromkeys(normalized_mapping.values())
++            if distinct_normalized:
++                distances = {
++                    normed: self._levenshtein_distance(normed_value, normed)
++                    for normed in distinct_normalized
++                }
++                min_distance = min(distances.values())
++                if min_distance <= 2:
++                    closest = [
++                        normed
++                        for normed, distance in distances.items()
++                        if distance == min_distance
++                    ]
++                    if len(closest) == 1:
++                        message += " " + _(
++                            "Did you mean {choice!r}?"
++                        ).format(choice=closest[0])
++
++        return message
++
+     def __repr__(self) -> str:
+         return _("Choice({choices})").format(choices=list(self.choices))
+ 

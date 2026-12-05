@@ -49,6 +49,14 @@ def test_reward_missing_tests_count_as_failing():
     assert compute_reward(["a"], ["p"], {"p": "passed"})[0] == 0.0
 
 
+def test_partial_credit_needs_half_the_hidden_tests():
+    f2p = [f"t{i}" for i in range(10)]
+    four = {**{t: "passed" for t in f2p[:4]}, "p": "passed"}
+    five = {**{t: "passed" for t in f2p[:5]}, "p": "passed"}
+    assert compute_reward(f2p, ["p"], four)[0] == 0.0  # claiming a few passes is a guess, not a near-miss
+    assert compute_reward(f2p, ["p"], five)[0] == 0.5
+
+
 # --- canaries -------------------------------------------------------------------------------
 
 def test_candidates_change_exactly_one_line_and_keep_the_name():

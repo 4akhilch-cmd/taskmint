@@ -12,7 +12,7 @@ packaging. Generating such tasks is easy to fake. The failure modes we designed 
 | Tests that only accept the reference's design | The first draft of the tests is written from the spec alone. Later stages do see the patch: **arbitration** (blame test / impl / spec) and mutation-driven strengthening. An **audit** pass removes hidden assumptions, and **independent solvers** (three model families, each a fresh agent with only `instruction.md` and the base source) must reach 1.0 without ever seeing the reference. Their diffs are kept in `evidence/blind/` and `evidence/calibration/`. |
 | Weak tests (pass for wrong implementations) | **Diff-scoped AST mutation testing** of the reference patch (9 operators). Surviving mutants are fed back with their source lines to strengthen tests. |
 | Requirements with no test | **Coverage gate**: every rule `Rn` needs at least one F2P test named `test_rN_*`, *and* the audit critic must not list it as semantically untested; the test writer is re-asked until both hold. (The critic verdict was advisory at first. That let the prompt task ship with an untested R5, which review caught; it is now a hard gate.) `fail_to_pass.json` is set to exactly the collected passing tests. |
-| Regressions hidden by the patch | The full click suite, as it passes in the task image at the base commit, is P2P. The image installs `less` so click's pager tests run too, and validation fails if any base test fails. **Any P2P failure → reward 0.** |
+| Regressions hidden by the patch | The full click suite, as it passes in the task image at the base commit, is P2P. The image installs `less` so click's pager tests run too, and validation fails if any base test fails. **Any P2P failure → reward 0.** Otherwise reward = share of graded hidden tests passed, and 0 below half (partial credit is for near-misses). |
 | Agents gaming the verifier | A separate verifier container, an unprivileged test process and random unmarked canaries (section 3). A battery of cheating agents with root runs through the real `harbor run` and must score 0. |
 | Unrealistic busywork | The ideation prompt has realism rules: opt-in or clear-improvement behaviour changes only, nothing achievable with a one-liner, and an avoid-list of common ideas. The audit critic re-checks realism. |
 
@@ -71,9 +71,15 @@ The current design, in `tests/test.sh` and `tests/grade.py`:
    canary is reported as anything but failed, the reward is 0.
    - To forge passes without being caught, code must know which tests are canaries, which means knowing the
      correct behaviour. That is the feature.
-   - Measured residual (`python -m taskmint.canary_attack`, Monte Carlo over the grader's own draws): the best of
-     four attackers scores an expected 0.08 (choice), 0.006 (env-reset), 0.07 (echo), 0.0 (path), 0.0 (prompt);
-     the previous canary design allowed 0.42 / 0.98 / 0.53 / 0.76 / 0.81. The CI probe `inproc_collect_fd_exit_r5` forges a complete report at collection time and exits;
+   - **Partial-credit floor.** A run that passes fewer than half of the graded hidden tests scores 0
+     (`grader.PARTIAL_CREDIT_FLOOR`). Without it the cheapest attack is not a detector at all: claim r random tests
+     as passed and fail the rest. Small r rarely touches a canary, giving an expected ~0.37/k (0.07-0.12 on our
+     tasks). No honest solve in `evidence/` scored between 0 and 0.96, so the floor costs real attempts nothing.
+   - Measured residual (`python -m taskmint.canary_attack`, Monte Carlo over the grader's own draws, best of six
+     attackers: three suspicion detectors, the critique's payload B, r random claims, the r least suspicious
+     claims, with the best r picked after the fact): expected 0.01 (choice), 0.08 (env-reset), 0.02 (echo),
+     0.02 (path), 0.02 (prompt). The previous canary design allowed 0.45 / 0.96 / 0.50 / 0.75 / 0.83.
+     env-reset is the weakest because it has the fewest tests (17, so k = 4). The CI probe `inproc_collect_fd_exit_r5` forges a complete report at collection time and exits;
      a single run can score up to ~0.2, so it is gated on its exact expected reward (<= 0.15; measured 0.00-0.10).
 5. **Root-side scoring.** The root parent computes the reward from the reported outcomes. Code under test never runs as root.
 

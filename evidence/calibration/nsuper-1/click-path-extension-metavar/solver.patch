@@ -1,0 +1,196 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..8714f01 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1102,6 +1102,7 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+     executable: bool
+     resolve_path: bool
+     allow_dash: bool
++    extensions: cabc.Sequence[str] | None
+     name: str
+ 
+     def __init__(
+@@ -1115,6 +1116,7 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+         allow_dash: bool = False,
+         path_type: type[_PathT_co] | None = None,
+         executable: bool = False,
++        extensions: cabc.Sequence[str] | None = None,
+     ) -> None:
+         self.exists = exists
+         self.file_okay = file_okay
+@@ -1126,6 +1128,13 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+         self.allow_dash = allow_dash
+         self.type: type[_PathT_co] | None = path_type
+ 
++        if extensions is not None:
++            extensions = tuple(
++                ext if ext.startswith(".") else f".{ext}" for ext in extensions
++            )
++
++        self.extensions = extensions
++
+         if self.file_okay and not self.dir_okay:
+             self.name = _("file")
+         elif self.dir_okay and not self.file_okay:
+@@ -1144,6 +1153,12 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+             **super().to_info_dict(),
+         }
+ 
++    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
++        if self.extensions is not None and self.file_okay and not self.dir_okay:
++            return f"{self.name.upper()}[{'|'.join(self.extensions)}]"
++
++        return None
++
+     def coerce_path_result(self, value: str | os.PathLike[str]) -> _PathT_co:
+         path_type: type[t.Any] | None = self.type
+         rv: t.Any = value
+@@ -1176,59 +1191,78 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+             try:
+                 st = os.stat(rv)
+             except OSError:
+-                if not self.exists:
+-                    return self.coerce_path_result(rv)
+-                self.fail(
+-                    _("{name} {filename!r} does not exist.").format(
+-                        name=self.name.title(), filename=format_filename(value)
+-                    ),
+-                    param,
+-                    ctx,
+-                )
+-
+-            if not self.file_okay and stat.S_ISREG(st.st_mode):
+-                self.fail(
+-                    _("{name} {filename!r} is a file.").format(
+-                        name=self.name.title(), filename=format_filename(value)
+-                    ),
+-                    param,
+-                    ctx,
+-                )
+-            if not self.dir_okay and stat.S_ISDIR(st.st_mode):
+-                self.fail(
+-                    _("{name} {filename!r} is a directory.").format(
+-                        name=self.name.title(), filename=format_filename(value)
+-                    ),
+-                    param,
+-                    ctx,
+-                )
+-
+-            if self.readable and not os.access(rv, os.R_OK):
+-                self.fail(
+-                    _("{name} {filename!r} is not readable.").format(
+-                        name=self.name.title(), filename=format_filename(value)
+-                    ),
+-                    param,
+-                    ctx,
+-                )
+-
+-            if self.writable and not os.access(rv, os.W_OK):
+-                self.fail(
+-                    _("{name} {filename!r} is not writable.").format(
+-                        name=self.name.title(), filename=format_filename(value)
+-                    ),
+-                    param,
+-                    ctx,
+-                )
+-
+-            if self.executable and not os.access(value, os.X_OK):
+-                self.fail(
+-                    _("{name} {filename!r} is not executable.").format(
+-                        name=self.name.title(), filename=format_filename(value)
+-                    ),
+-                    param,
+-                    ctx,
+-                )
++                st = None
++
++                if self.exists:
++                    self.fail(
++                        _("{name} {filename!r} does not exist.").format(
++                            name=self.name.title(), filename=format_filename(value)
++                        ),
++                        param,
++                        ctx,
++                    )
++
++            if st is not None:
++                if not self.file_okay and stat.S_ISREG(st.st_mode):
++                    self.fail(
++                        _("{name} {filename!r} is a file.").format(
++                            name=self.name.title(), filename=format_filename(value)
++                        ),
++                        param,
++                        ctx,
++                    )
++                if not self.dir_okay and stat.S_ISDIR(st.st_mode):
++                    self.fail(
++                        _("{name} {filename!r} is a directory.").format(
++                            name=self.name.title(), filename=format_filename(value)
++                        ),
++                        param,
++                        ctx,
++                    )
++
++                if self.readable and not os.access(rv, os.R_OK):
++                    self.fail(
++                        _("{name} {filename!r} is not readable.").format(
++                            name=self.name.title(), filename=format_filename(value)
++                        ),
++                        param,
++                        ctx,
++                    )
++
++                if self.writable and not os.access(rv, os.W_OK):
++                    self.fail(
++                        _("{name} {filename!r} is not writable.").format(
++                            name=self.name.title(), filename=format_filename(value)
++                        ),
++                        param,
++                        ctx,
++                    )
++
++                if self.executable and not os.access(value, os.X_OK):
++                    self.fail(
++                        _("{name} {filename!r} is not executable.").format(
++                            name=self.name.title(), filename=format_filename(value)
++                        ),
++                        param,
++                        ctx,
++                    )
++
++            if self.extensions is not None:
++                ext = os.path.splitext(rv)[1]
++
++                if isinstance(ext, bytes):
++                    ext = os.fsdecode(ext)
++
++                if ext.lower() not in {e.lower() for e in self.extensions}:
++                    self.fail(
++                        _("{name} {filename!r} does not have an allowed extension ({extensions}).").format(
++                            name=self.name.title(),
++                            filename=format_filename(value),
++                            extensions=", ".join(self.extensions),
++                        ),
++                        param,
++                        ctx,
++                    )
+ 
+         return self.coerce_path_result(rv)
+ 
+@@ -1239,7 +1273,7 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+         system to use the shell to provide path completions for only
+         directories or any paths.
+ 
+-        :param ctx: Invocation context for this command.
++        :param ctx: Invocation context for this parameter.
+         :param param: The parameter that is requesting completion.
+         :param incomplete: Value being completed. May be empty.
+ 
+@@ -1250,7 +1284,6 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+         type = "dir" if self.dir_okay and not self.file_okay else "file"
+         return [CompletionItem(incomplete, type=type)]
+ 
+-
+ class TupleInfoDict(ParamTypeInfoDict):
+     types: cabc.Sequence[ParamTypeInfoDict]
+ 

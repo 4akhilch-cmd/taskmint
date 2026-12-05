@@ -44,6 +44,12 @@ class OutcomeCollector:
             self.outcomes[f"<collect>::{report.nodeid}"] = "error"
 
 
+# Partial credit is for near-misses, not guesses: a run that passes fewer than half of the graded hidden tests
+# scores 0. Without it, claiming a few random tests as passed dodges the k canaries often enough to earn an
+# expected ~0.1 (EV ~ 0.37/k); with it every measured attack is <= 0.05 (evidence/canary_resistance.json).
+PARTIAL_CREDIT_FLOOR = 0.5
+
+
 def compute_reward(f2p: list[str], p2p: list[str], outcomes: dict[str, str]):
     p2p_failed = [t for t in p2p if outcomes.get(t) != "passed"]
     f2p_passed = [t for t in f2p if outcomes.get(t) == "passed"]
@@ -51,6 +57,8 @@ def compute_reward(f2p: list[str], p2p: list[str], outcomes: dict[str, str]):
         reward = 0.0
     elif not f2p:
         reward = 1.0
+    elif len(f2p_passed) < PARTIAL_CREDIT_FLOOR * len(f2p):
+        reward = 0.0
     else:
         reward = len(f2p_passed) / len(f2p)
     return round(reward, 4), f2p_passed, p2p_failed
