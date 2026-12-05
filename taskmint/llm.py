@@ -222,6 +222,34 @@ def _call_geminicli(spec: ModelSpec, system: str, prompt: str, temperature: floa
     return text, pt, ot
 
 
+def _call_fileq(spec: ModelSpec, system: str, prompt: str, temperature: float, json_mode: bool) -> tuple[str, int, int]:
+    """File-queue backend: `fileq:<name>` hands the call to an external agent (e.g. an IDE coding agent working
+    under its own subscription) through a folder. The request is written to $TASKMINT_FILEQ/<name>/req-<id>.json;
+    the agent writes resp-<id>.txt (atomically: resp-<id>.tmp, then rename). Same prompts, same parsing, same
+    gates and the same replay cache as every other backend; only the transport differs."""
+    import hashlib
+    import time as _t
+    root = Path(os.environ.get("TASKMINT_FILEQ", Path(__file__).resolve().parent.parent / "work" / "fileq")) / spec.model
+    root.mkdir(parents=True, exist_ok=True)
+    rid = hashlib.sha256((system + "\x00" + prompt).encode()).hexdigest()[:16]
+    req, resp = root / f"req-{rid}.json", root / f"resp-{rid}.txt"
+    if not resp.exists():
+        tmp = root / f"req-{rid}.tmp"
+        tmp.write_text(json.dumps({"id": rid, "system": system, "prompt": prompt, "json_mode": json_mode,
+                                   "instructions": "Answer the prompt exactly as a model would. "
+                                   + ("Return ONLY the JSON object the prompt asks for." if json_mode else "")},
+                                  indent=1), encoding="utf-8")
+        tmp.replace(req)
+    deadline = _t.time() + float(os.environ.get("TASKMINT_FILEQ_TIMEOUT", "3600"))
+    while not resp.exists():
+        if _t.time() > deadline:
+            raise urllib.error.URLError(f"fileq {spec.model}: no answer for {rid} within the timeout")
+        _t.sleep(5)
+    text = resp.read_text(encoding="utf-8")
+    req.unlink(missing_ok=True)
+    return text, len(prompt) // 4, len(text) // 4
+
+
 # OpenAI-compatible providers: backend name -> (API key variable, base URL).
 OPENAI_COMPATIBLE = {
     "deepseek": ("DEEPSEEK_API_KEY", "https://api.deepseek.com"),
@@ -229,7 +257,7 @@ OPENAI_COMPATIBLE = {
     "cerebras": ("CEREBRAS_API_KEY", "https://api.cerebras.ai/v1"),
     "openrouter": ("OPENROUTER_API_KEY", "https://openrouter.ai/api/v1"),
 }
-BACKENDS = {"gemini": _call_gemini, "gemini2": _call_gemini, "openai": _call_openai, "geminicli": _call_geminicli,
+BACKENDS = {"gemini": _call_gemini, "gemini2": _call_gemini, "openai": _call_openai, "geminicli": _call_geminicli, "fileq": _call_fileq,
             **{b: _call_openai for b in OPENAI_COMPATIBLE}}
 
 

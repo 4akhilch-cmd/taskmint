@@ -260,3 +260,25 @@ def test_symbol_edits_replace_and_insert_whole_methods(tmp_path):
     ns: dict = {}
     exec(f.read_text(encoding="utf-8"), ns)
     assert ns["A"].f(1, 2) == 3 and ns["A"]().g() == 7
+
+
+def test_fileq_backend_hands_the_call_to_an_external_agent(tmp_path, monkeypatch):
+    import threading
+    import time
+    from taskmint import llm
+    monkeypatch.setenv("TASKMINT_FILEQ", str(tmp_path))
+    q = tmp_path / "agent"
+
+    def agent():
+        for _ in range(200):
+            reqs = list(q.glob("req-*.json")) if q.exists() else []
+            if reqs:
+                rid = json.loads(reqs[0].read_text(encoding="utf-8"))["id"]
+                (q / f"resp-{rid}.txt").write_text('{"answer": 42}', encoding="utf-8")
+                return
+            time.sleep(0.05)
+    th = threading.Thread(target=agent)
+    th.start()
+    text, _, _ = llm._call_fileq(llm.ModelSpec("fileq", "agent"), "sys", "what is the answer?", 0.0, True)
+    th.join()
+    assert json.loads(text) == {"answer": 42} and not list(q.glob("req-*.json"))

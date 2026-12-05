@@ -448,8 +448,23 @@ def implement(cfg: RepoConfig, base: Path, wt: Path, t: TaskState, st: Settings,
         except Exception as e:  # noqa: BLE001
             feedback = f"Your previous answer was not valid JSON ({e}). Return only the JSON object."
             continue
-        edits = data.get("edits", [])
-        errs = _apply_edits(wt, edits)
+        if data.get("patch"):  # a coding agent may answer with a whole unified diff of src/ (see llm fileq)
+            from .repo import apply_patch
+            bad = [ln for ln in data["patch"].splitlines() if ln.startswith(("+++ b/", "--- a/"))
+                   and not ln[6:].startswith("src/")]
+            try:
+                if bad:
+                    raise ValueError(f"the patch touches files outside src/: {bad[:3]}")
+                reset_clean(wt)
+                apply_patch(wt, data["patch"])
+            except Exception as e:  # noqa: BLE001
+                feedback = f"Your patch could not be applied: {str(e)[:1500]}"
+                t.log("implement", f"round {rnd}: patch did not apply")
+                continue
+            edits, errs = [], []
+        else:
+            edits = data.get("edits", [])
+            errs = _apply_edits(wt, edits)
         if errs:
             applied = len(edits) - len(errs)
             if applied > 0 and rnd < st.impl_rounds - 1:

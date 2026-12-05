@@ -30,3 +30,5 @@ Two kinds of edit are accepted:
   definition, decorators included: give the complete new definition), `insert_after` or `insert_before` (add new
   definitions next to it). Indentation is fixed for you. Use a symbol edit whenever you change a signature or more
   than a few lines of one function, and to add new methods or helper functions.
+- Instead of "edits" you may return {{"patch": "<unified diff of src/click/ against the base commit, as from git diff>",
+  "notes": "..."}}; use this if you implemented the change in a checkout of the repository.
