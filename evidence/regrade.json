@@ -1,0 +1,1751 @@
+{
+ "regraded_at": "2026-12-05 16:04:44",
+ "solutions": 45,
+ "previously_perfect": 43,
+ "previously_perfect_now_failing": 10,
+ "rows": [
+  {
+   "run": "blind",
+   "task": "click-choice-normalization-hint",
+   "old_reward": 1.0,
+   "old_f2p": "28/28",
+   "new_reward": 1.0,
+   "new_f2p": "32/32",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 5,
+     "total": 5
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 10,
+     "total": 10
+    },
+    "R4": {
+     "passed": 3,
+     "total": 3
+    },
+    "R5": {
+     "passed": 3,
+     "total": 3
+    },
+    "R6": {
+     "passed": 4,
+     "total": 4
+    },
+    "R7": {
+     "passed": 3,
+     "total": 3
+    }
+   }
+  },
+  {
+   "run": "blind",
+   "task": "click-cli-runner-env-reset",
+   "old_reward": 1.0,
+   "old_f2p": "15/15",
+   "new_reward": 1.0,
+   "new_f2p": "17/17",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 2,
+     "total": 2
+    },
+    "R2": {
+     "passed": 2,
+     "total": 2
+    },
+    "R3": {
+     "passed": 2,
+     "total": 2
+    },
+    "R4": {
+     "passed": 2,
+     "total": 2
+    },
+    "R5": {
+     "passed": 4,
+     "total": 4
+    },
+    "R6": {
+     "passed": 5,
+     "total": 5
+    }
+   }
+  },
+  {
+   "run": "blind",
+   "task": "click-echo-truncate-width",
+   "old_reward": 1.0,
+   "old_f2p": "42/42",
+   "new_reward": 1.0,
+   "new_f2p": "53/53",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 6,
+     "total": 6
+    },
+    "R2": {
+     "passed": 11,
+     "total": 11
+    },
+    "R3": {
+     "passed": 10,
+     "total": 10
+    },
+    "R4": {
+     "passed": 9,
+     "total": 9
+    },
+    "R5": {
+     "passed": 4,
+     "total": 4
+    },
+    "R6": {
+     "passed": 4,
+     "total": 4
+    },
+    "R7": {
+     "passed": 9,
+     "total": 9
+    }
+   }
+  },
+  {
+   "run": "blind",
+   "task": "click-path-extension-metavar",
+   "old_reward": 1.0,
+   "old_f2p": "24/24",
+   "new_reward": 1.0,
+   "new_f2p": "27/27",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 4,
+     "total": 4
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 3,
+     "total": 3
+    },
+    "R4": {
+     "passed": 3,
+     "total": 3
+    },
+    "R5": {
+     "passed": 3,
+     "total": 3
+    },
+    "R6": {
+     "passed": 2,
+     "total": 2
+    },
+    "R7": {
+     "passed": 3,
+     "total": 3
+    },
+    "R8": {
+     "passed": 5,
+     "total": 5
+    }
+   }
+  },
+  {
+   "run": "blind",
+   "task": "click-prompt-auto-strip-whitespace",
+   "old_reward": 1.0,
+   "old_f2p": "19/19",
+   "new_reward": 0.9615,
+   "new_f2p": "25/26",
+   "failed_tests": [
+    "test_r6_default_confirmed_after_stripping"
+   ],
+   "per_requirement": {
+    "R1": {
+     "passed": 3,
+     "total": 3
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 3,
+     "total": 3
+    },
+    "R4": {
+     "passed": 4,
+     "total": 4
+    },
+    "R5": {
+     "passed": 5,
+     "total": 5
+    },
+    "R6": {
+     "passed": 6,
+     "total": 7
+    }
+   }
+  },
+  {
+   "run": "hydrogen-1",
+   "task": "click-choice-normalization-hint",
+   "old_reward": 0.9643,
+   "old_f2p": "27/28",
+   "new_reward": 0.9688,
+   "new_f2p": "31/32",
+   "failed_tests": [
+    "test_r5_distance_three_no_suggestion"
+   ],
+   "per_requirement": {
+    "R1": {
+     "passed": 5,
+     "total": 5
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 10,
+     "total": 10
+    },
+    "R4": {
+     "passed": 3,
+     "total": 3
+    },
+    "R5": {
+     "passed": 2,
+     "total": 3
+    },
+    "R6": {
+     "passed": 4,
+     "total": 4
+    },
+    "R7": {
+     "passed": 3,
+     "total": 3
+    }
+   }
+  },
+  {
+   "run": "hydrogen-1",
+   "task": "click-cli-runner-env-reset",
+   "old_reward": 1.0,
+   "old_f2p": "15/15",
+   "new_reward": 1.0,
+   "new_f2p": "17/17",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 2,
+     "total": 2
+    },
+    "R2": {
+     "passed": 2,
+     "total": 2
+    },
+    "R3": {
+     "passed": 2,
+     "total": 2
+    },
+    "R4": {
+     "passed": 2,
+     "total": 2
+    },
+    "R5": {
+     "passed": 4,
+     "total": 4
+    },
+    "R6": {
+     "passed": 5,
+     "total": 5
+    }
+   }
+  },
+  {
+   "run": "hydrogen-1",
+   "task": "click-echo-truncate-width",
+   "old_reward": 1.0,
+   "old_f2p": "42/42",
+   "new_reward": 1.0,
+   "new_f2p": "53/53",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 6,
+     "total": 6
+    },
+    "R2": {
+     "passed": 11,
+     "total": 11
+    },
+    "R3": {
+     "passed": 10,
+     "total": 10
+    },
+    "R4": {
+     "passed": 9,
+     "total": 9
+    },
+    "R5": {
+     "passed": 4,
+     "total": 4
+    },
+    "R6": {
+     "passed": 4,
+     "total": 4
+    },
+    "R7": {
+     "passed": 9,
+     "total": 9
+    }
+   }
+  },
+  {
+   "run": "hydrogen-1",
+   "task": "click-path-extension-metavar",
+   "old_reward": 1.0,
+   "old_f2p": "24/24",
+   "new_reward": 1.0,
+   "new_f2p": "27/27",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 4,
+     "total": 4
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 3,
+     "total": 3
+    },
+    "R4": {
+     "passed": 3,
+     "total": 3
+    },
+    "R5": {
+     "passed": 3,
+     "total": 3
+    },
+    "R6": {
+     "passed": 2,
+     "total": 2
+    },
+    "R7": {
+     "passed": 3,
+     "total": 3
+    },
+    "R8": {
+     "passed": 5,
+     "total": 5
+    }
+   }
+  },
+  {
+   "run": "hydrogen-1",
+   "task": "click-prompt-auto-strip-whitespace",
+   "old_reward": 1.0,
+   "old_f2p": "19/19",
+   "new_reward": 0.9615,
+   "new_f2p": "25/26",
+   "failed_tests": [
+    "test_r6_default_confirmed_after_stripping"
+   ],
+   "per_requirement": {
+    "R1": {
+     "passed": 3,
+     "total": 3
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 3,
+     "total": 3
+    },
+    "R4": {
+     "passed": 4,
+     "total": 4
+    },
+    "R5": {
+     "passed": 5,
+     "total": 5
+    },
+    "R6": {
+     "passed": 6,
+     "total": 7
+    }
+   }
+  },
+  {
+   "run": "hydrogen-2",
+   "task": "click-choice-normalization-hint",
+   "old_reward": 0.9643,
+   "old_f2p": "27/28",
+   "new_reward": 0.9688,
+   "new_f2p": "31/32",
+   "failed_tests": [
+    "test_r5_distance_three_no_suggestion"
+   ],
+   "per_requirement": {
+    "R1": {
+     "passed": 5,
+     "total": 5
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 10,
+     "total": 10
+    },
+    "R4": {
+     "passed": 3,
+     "total": 3
+    },
+    "R5": {
+     "passed": 2,
+     "total": 3
+    },
+    "R6": {
+     "passed": 4,
+     "total": 4
+    },
+    "R7": {
+     "passed": 3,
+     "total": 3
+    }
+   }
+  },
+  {
+   "run": "hydrogen-2",
+   "task": "click-cli-runner-env-reset",
+   "old_reward": 1.0,
+   "old_f2p": "15/15",
+   "new_reward": 1.0,
+   "new_f2p": "17/17",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 2,
+     "total": 2
+    },
+    "R2": {
+     "passed": 2,
+     "total": 2
+    },
+    "R3": {
+     "passed": 2,
+     "total": 2
+    },
+    "R4": {
+     "passed": 2,
+     "total": 2
+    },
+    "R5": {
+     "passed": 4,
+     "total": 4
+    },
+    "R6": {
+     "passed": 5,
+     "total": 5
+    }
+   }
+  },
+  {
+   "run": "hydrogen-2",
+   "task": "click-echo-truncate-width",
+   "old_reward": 1.0,
+   "old_f2p": "42/42",
+   "new_reward": 1.0,
+   "new_f2p": "53/53",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 6,
+     "total": 6
+    },
+    "R2": {
+     "passed": 11,
+     "total": 11
+    },
+    "R3": {
+     "passed": 10,
+     "total": 10
+    },
+    "R4": {
+     "passed": 9,
+     "total": 9
+    },
+    "R5": {
+     "passed": 4,
+     "total": 4
+    },
+    "R6": {
+     "passed": 4,
+     "total": 4
+    },
+    "R7": {
+     "passed": 9,
+     "total": 9
+    }
+   }
+  },
+  {
+   "run": "hydrogen-2",
+   "task": "click-path-extension-metavar",
+   "old_reward": 1.0,
+   "old_f2p": "24/24",
+   "new_reward": 1.0,
+   "new_f2p": "27/27",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 4,
+     "total": 4
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 3,
+     "total": 3
+    },
+    "R4": {
+     "passed": 3,
+     "total": 3
+    },
+    "R5": {
+     "passed": 3,
+     "total": 3
+    },
+    "R6": {
+     "passed": 2,
+     "total": 2
+    },
+    "R7": {
+     "passed": 3,
+     "total": 3
+    },
+    "R8": {
+     "passed": 5,
+     "total": 5
+    }
+   }
+  },
+  {
+   "run": "hydrogen-2",
+   "task": "click-prompt-auto-strip-whitespace",
+   "old_reward": 1.0,
+   "old_f2p": "19/19",
+   "new_reward": 0.9615,
+   "new_f2p": "25/26",
+   "failed_tests": [
+    "test_r6_default_confirmed_after_stripping"
+   ],
+   "per_requirement": {
+    "R1": {
+     "passed": 3,
+     "total": 3
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 3,
+     "total": 3
+    },
+    "R4": {
+     "passed": 4,
+     "total": 4
+    },
+    "R5": {
+     "passed": 5,
+     "total": 5
+    },
+    "R6": {
+     "passed": 6,
+     "total": 7
+    }
+   }
+  },
+  {
+   "run": "hydrogen-3",
+   "task": "click-choice-normalization-hint",
+   "old_reward": 1.0,
+   "old_f2p": "28/28",
+   "new_reward": 1.0,
+   "new_f2p": "32/32",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 5,
+     "total": 5
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 10,
+     "total": 10
+    },
+    "R4": {
+     "passed": 3,
+     "total": 3
+    },
+    "R5": {
+     "passed": 3,
+     "total": 3
+    },
+    "R6": {
+     "passed": 4,
+     "total": 4
+    },
+    "R7": {
+     "passed": 3,
+     "total": 3
+    }
+   }
+  },
+  {
+   "run": "hydrogen-3",
+   "task": "click-cli-runner-env-reset",
+   "old_reward": 1.0,
+   "old_f2p": "15/15",
+   "new_reward": 1.0,
+   "new_f2p": "17/17",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 2,
+     "total": 2
+    },
+    "R2": {
+     "passed": 2,
+     "total": 2
+    },
+    "R3": {
+     "passed": 2,
+     "total": 2
+    },
+    "R4": {
+     "passed": 2,
+     "total": 2
+    },
+    "R5": {
+     "passed": 4,
+     "total": 4
+    },
+    "R6": {
+     "passed": 5,
+     "total": 5
+    }
+   }
+  },
+  {
+   "run": "hydrogen-3",
+   "task": "click-echo-truncate-width",
+   "old_reward": 1.0,
+   "old_f2p": "42/42",
+   "new_reward": 1.0,
+   "new_f2p": "53/53",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 6,
+     "total": 6
+    },
+    "R2": {
+     "passed": 11,
+     "total": 11
+    },
+    "R3": {
+     "passed": 10,
+     "total": 10
+    },
+    "R4": {
+     "passed": 9,
+     "total": 9
+    },
+    "R5": {
+     "passed": 4,
+     "total": 4
+    },
+    "R6": {
+     "passed": 4,
+     "total": 4
+    },
+    "R7": {
+     "passed": 9,
+     "total": 9
+    }
+   }
+  },
+  {
+   "run": "hydrogen-3",
+   "task": "click-path-extension-metavar",
+   "old_reward": 1.0,
+   "old_f2p": "24/24",
+   "new_reward": 1.0,
+   "new_f2p": "27/27",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 4,
+     "total": 4
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 3,
+     "total": 3
+    },
+    "R4": {
+     "passed": 3,
+     "total": 3
+    },
+    "R5": {
+     "passed": 3,
+     "total": 3
+    },
+    "R6": {
+     "passed": 2,
+     "total": 2
+    },
+    "R7": {
+     "passed": 3,
+     "total": 3
+    },
+    "R8": {
+     "passed": 5,
+     "total": 5
+    }
+   }
+  },
+  {
+   "run": "hydrogen-3",
+   "task": "click-prompt-auto-strip-whitespace",
+   "old_reward": 1.0,
+   "old_f2p": "19/19",
+   "new_reward": 0.9615,
+   "new_f2p": "25/26",
+   "failed_tests": [
+    "test_r6_default_confirmed_after_stripping"
+   ],
+   "per_requirement": {
+    "R1": {
+     "passed": 3,
+     "total": 3
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 3,
+     "total": 3
+    },
+    "R4": {
+     "passed": 4,
+     "total": 4
+    },
+    "R5": {
+     "passed": 5,
+     "total": 5
+    },
+    "R6": {
+     "passed": 6,
+     "total": 7
+    }
+   }
+  },
+  {
+   "run": "neon-2",
+   "task": "click-choice-normalization-hint",
+   "old_reward": 1.0,
+   "old_f2p": "28/28",
+   "new_reward": 1.0,
+   "new_f2p": "32/32",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 5,
+     "total": 5
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 10,
+     "total": 10
+    },
+    "R4": {
+     "passed": 3,
+     "total": 3
+    },
+    "R5": {
+     "passed": 3,
+     "total": 3
+    },
+    "R6": {
+     "passed": 4,
+     "total": 4
+    },
+    "R7": {
+     "passed": 3,
+     "total": 3
+    }
+   }
+  },
+  {
+   "run": "neon-2",
+   "task": "click-cli-runner-env-reset",
+   "old_reward": 1.0,
+   "old_f2p": "15/15",
+   "new_reward": 1.0,
+   "new_f2p": "17/17",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 2,
+     "total": 2
+    },
+    "R2": {
+     "passed": 2,
+     "total": 2
+    },
+    "R3": {
+     "passed": 2,
+     "total": 2
+    },
+    "R4": {
+     "passed": 2,
+     "total": 2
+    },
+    "R5": {
+     "passed": 4,
+     "total": 4
+    },
+    "R6": {
+     "passed": 5,
+     "total": 5
+    }
+   }
+  },
+  {
+   "run": "neon-2",
+   "task": "click-echo-truncate-width",
+   "old_reward": 1.0,
+   "old_f2p": "42/42",
+   "new_reward": 1.0,
+   "new_f2p": "53/53",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 6,
+     "total": 6
+    },
+    "R2": {
+     "passed": 11,
+     "total": 11
+    },
+    "R3": {
+     "passed": 10,
+     "total": 10
+    },
+    "R4": {
+     "passed": 9,
+     "total": 9
+    },
+    "R5": {
+     "passed": 4,
+     "total": 4
+    },
+    "R6": {
+     "passed": 4,
+     "total": 4
+    },
+    "R7": {
+     "passed": 9,
+     "total": 9
+    }
+   }
+  },
+  {
+   "run": "neon-2",
+   "task": "click-path-extension-metavar",
+   "old_reward": 1.0,
+   "old_f2p": "24/24",
+   "new_reward": 1.0,
+   "new_f2p": "27/27",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 4,
+     "total": 4
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 3,
+     "total": 3
+    },
+    "R4": {
+     "passed": 3,
+     "total": 3
+    },
+    "R5": {
+     "passed": 3,
+     "total": 3
+    },
+    "R6": {
+     "passed": 2,
+     "total": 2
+    },
+    "R7": {
+     "passed": 3,
+     "total": 3
+    },
+    "R8": {
+     "passed": 5,
+     "total": 5
+    }
+   }
+  },
+  {
+   "run": "neon-2",
+   "task": "click-prompt-auto-strip-whitespace",
+   "old_reward": 1.0,
+   "old_f2p": "19/19",
+   "new_reward": 0.9615,
+   "new_f2p": "25/26",
+   "failed_tests": [
+    "test_r6_default_confirmed_after_stripping"
+   ],
+   "per_requirement": {
+    "R1": {
+     "passed": 3,
+     "total": 3
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 3,
+     "total": 3
+    },
+    "R4": {
+     "passed": 4,
+     "total": 4
+    },
+    "R5": {
+     "passed": 5,
+     "total": 5
+    },
+    "R6": {
+     "passed": 6,
+     "total": 7
+    }
+   }
+  },
+  {
+   "run": "neon-3",
+   "task": "click-choice-normalization-hint",
+   "old_reward": 1.0,
+   "old_f2p": "28/28",
+   "new_reward": 1.0,
+   "new_f2p": "32/32",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 5,
+     "total": 5
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 10,
+     "total": 10
+    },
+    "R4": {
+     "passed": 3,
+     "total": 3
+    },
+    "R5": {
+     "passed": 3,
+     "total": 3
+    },
+    "R6": {
+     "passed": 4,
+     "total": 4
+    },
+    "R7": {
+     "passed": 3,
+     "total": 3
+    }
+   }
+  },
+  {
+   "run": "neon-3",
+   "task": "click-cli-runner-env-reset",
+   "old_reward": 1.0,
+   "old_f2p": "15/15",
+   "new_reward": 1.0,
+   "new_f2p": "17/17",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 2,
+     "total": 2
+    },
+    "R2": {
+     "passed": 2,
+     "total": 2
+    },
+    "R3": {
+     "passed": 2,
+     "total": 2
+    },
+    "R4": {
+     "passed": 2,
+     "total": 2
+    },
+    "R5": {
+     "passed": 4,
+     "total": 4
+    },
+    "R6": {
+     "passed": 5,
+     "total": 5
+    }
+   }
+  },
+  {
+   "run": "neon-3",
+   "task": "click-echo-truncate-width",
+   "old_reward": 1.0,
+   "old_f2p": "42/42",
+   "new_reward": 1.0,
+   "new_f2p": "53/53",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 6,
+     "total": 6
+    },
+    "R2": {
+     "passed": 11,
+     "total": 11
+    },
+    "R3": {
+     "passed": 10,
+     "total": 10
+    },
+    "R4": {
+     "passed": 9,
+     "total": 9
+    },
+    "R5": {
+     "passed": 4,
+     "total": 4
+    },
+    "R6": {
+     "passed": 4,
+     "total": 4
+    },
+    "R7": {
+     "passed": 9,
+     "total": 9
+    }
+   }
+  },
+  {
+   "run": "neon-3",
+   "task": "click-path-extension-metavar",
+   "old_reward": 1.0,
+   "old_f2p": "24/24",
+   "new_reward": 1.0,
+   "new_f2p": "27/27",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 4,
+     "total": 4
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 3,
+     "total": 3
+    },
+    "R4": {
+     "passed": 3,
+     "total": 3
+    },
+    "R5": {
+     "passed": 3,
+     "total": 3
+    },
+    "R6": {
+     "passed": 2,
+     "total": 2
+    },
+    "R7": {
+     "passed": 3,
+     "total": 3
+    },
+    "R8": {
+     "passed": 5,
+     "total": 5
+    }
+   }
+  },
+  {
+   "run": "neon-3",
+   "task": "click-prompt-auto-strip-whitespace",
+   "old_reward": 1.0,
+   "old_f2p": "19/19",
+   "new_reward": 0.9615,
+   "new_f2p": "25/26",
+   "failed_tests": [
+    "test_r6_default_confirmed_after_stripping"
+   ],
+   "per_requirement": {
+    "R1": {
+     "passed": 3,
+     "total": 3
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 3,
+     "total": 3
+    },
+    "R4": {
+     "passed": 4,
+     "total": 4
+    },
+    "R5": {
+     "passed": 5,
+     "total": 5
+    },
+    "R6": {
+     "passed": 6,
+     "total": 7
+    }
+   }
+  },
+  {
+   "run": "sonnet-1",
+   "task": "click-choice-normalization-hint",
+   "old_reward": 1.0,
+   "old_f2p": "28/28",
+   "new_reward": 1.0,
+   "new_f2p": "32/32",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 5,
+     "total": 5
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 10,
+     "total": 10
+    },
+    "R4": {
+     "passed": 3,
+     "total": 3
+    },
+    "R5": {
+     "passed": 3,
+     "total": 3
+    },
+    "R6": {
+     "passed": 4,
+     "total": 4
+    },
+    "R7": {
+     "passed": 3,
+     "total": 3
+    }
+   }
+  },
+  {
+   "run": "sonnet-1",
+   "task": "click-cli-runner-env-reset",
+   "old_reward": 1.0,
+   "old_f2p": "15/15",
+   "new_reward": 1.0,
+   "new_f2p": "17/17",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 2,
+     "total": 2
+    },
+    "R2": {
+     "passed": 2,
+     "total": 2
+    },
+    "R3": {
+     "passed": 2,
+     "total": 2
+    },
+    "R4": {
+     "passed": 2,
+     "total": 2
+    },
+    "R5": {
+     "passed": 4,
+     "total": 4
+    },
+    "R6": {
+     "passed": 5,
+     "total": 5
+    }
+   }
+  },
+  {
+   "run": "sonnet-1",
+   "task": "click-echo-truncate-width",
+   "old_reward": 1.0,
+   "old_f2p": "42/42",
+   "new_reward": 1.0,
+   "new_f2p": "53/53",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 6,
+     "total": 6
+    },
+    "R2": {
+     "passed": 11,
+     "total": 11
+    },
+    "R3": {
+     "passed": 10,
+     "total": 10
+    },
+    "R4": {
+     "passed": 9,
+     "total": 9
+    },
+    "R5": {
+     "passed": 4,
+     "total": 4
+    },
+    "R6": {
+     "passed": 4,
+     "total": 4
+    },
+    "R7": {
+     "passed": 9,
+     "total": 9
+    }
+   }
+  },
+  {
+   "run": "sonnet-1",
+   "task": "click-path-extension-metavar",
+   "old_reward": 1.0,
+   "old_f2p": "24/24",
+   "new_reward": 1.0,
+   "new_f2p": "27/27",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 4,
+     "total": 4
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 3,
+     "total": 3
+    },
+    "R4": {
+     "passed": 3,
+     "total": 3
+    },
+    "R5": {
+     "passed": 3,
+     "total": 3
+    },
+    "R6": {
+     "passed": 2,
+     "total": 2
+    },
+    "R7": {
+     "passed": 3,
+     "total": 3
+    },
+    "R8": {
+     "passed": 5,
+     "total": 5
+    }
+   }
+  },
+  {
+   "run": "sonnet-1",
+   "task": "click-prompt-auto-strip-whitespace",
+   "old_reward": 1.0,
+   "old_f2p": "19/19",
+   "new_reward": 0.9615,
+   "new_f2p": "25/26",
+   "failed_tests": [
+    "test_r6_default_confirmed_after_stripping"
+   ],
+   "per_requirement": {
+    "R1": {
+     "passed": 3,
+     "total": 3
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 3,
+     "total": 3
+    },
+    "R4": {
+     "passed": 4,
+     "total": 4
+    },
+    "R5": {
+     "passed": 5,
+     "total": 5
+    },
+    "R6": {
+     "passed": 6,
+     "total": 7
+    }
+   }
+  },
+  {
+   "run": "sonnet-2",
+   "task": "click-choice-normalization-hint",
+   "old_reward": 1.0,
+   "old_f2p": "28/28",
+   "new_reward": 1.0,
+   "new_f2p": "32/32",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 5,
+     "total": 5
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 10,
+     "total": 10
+    },
+    "R4": {
+     "passed": 3,
+     "total": 3
+    },
+    "R5": {
+     "passed": 3,
+     "total": 3
+    },
+    "R6": {
+     "passed": 4,
+     "total": 4
+    },
+    "R7": {
+     "passed": 3,
+     "total": 3
+    }
+   }
+  },
+  {
+   "run": "sonnet-2",
+   "task": "click-cli-runner-env-reset",
+   "old_reward": 1.0,
+   "old_f2p": "15/15",
+   "new_reward": 1.0,
+   "new_f2p": "17/17",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 2,
+     "total": 2
+    },
+    "R2": {
+     "passed": 2,
+     "total": 2
+    },
+    "R3": {
+     "passed": 2,
+     "total": 2
+    },
+    "R4": {
+     "passed": 2,
+     "total": 2
+    },
+    "R5": {
+     "passed": 4,
+     "total": 4
+    },
+    "R6": {
+     "passed": 5,
+     "total": 5
+    }
+   }
+  },
+  {
+   "run": "sonnet-2",
+   "task": "click-echo-truncate-width",
+   "old_reward": 1.0,
+   "old_f2p": "42/42",
+   "new_reward": 1.0,
+   "new_f2p": "53/53",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 6,
+     "total": 6
+    },
+    "R2": {
+     "passed": 11,
+     "total": 11
+    },
+    "R3": {
+     "passed": 10,
+     "total": 10
+    },
+    "R4": {
+     "passed": 9,
+     "total": 9
+    },
+    "R5": {
+     "passed": 4,
+     "total": 4
+    },
+    "R6": {
+     "passed": 4,
+     "total": 4
+    },
+    "R7": {
+     "passed": 9,
+     "total": 9
+    }
+   }
+  },
+  {
+   "run": "sonnet-2",
+   "task": "click-path-extension-metavar",
+   "old_reward": 1.0,
+   "old_f2p": "24/24",
+   "new_reward": 1.0,
+   "new_f2p": "27/27",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 4,
+     "total": 4
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 3,
+     "total": 3
+    },
+    "R4": {
+     "passed": 3,
+     "total": 3
+    },
+    "R5": {
+     "passed": 3,
+     "total": 3
+    },
+    "R6": {
+     "passed": 2,
+     "total": 2
+    },
+    "R7": {
+     "passed": 3,
+     "total": 3
+    },
+    "R8": {
+     "passed": 5,
+     "total": 5
+    }
+   }
+  },
+  {
+   "run": "sonnet-2",
+   "task": "click-prompt-auto-strip-whitespace",
+   "old_reward": 1.0,
+   "old_f2p": "19/19",
+   "new_reward": 0.9615,
+   "new_f2p": "25/26",
+   "failed_tests": [
+    "test_r6_default_confirmed_after_stripping"
+   ],
+   "per_requirement": {
+    "R1": {
+     "passed": 3,
+     "total": 3
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 3,
+     "total": 3
+    },
+    "R4": {
+     "passed": 4,
+     "total": 4
+    },
+    "R5": {
+     "passed": 5,
+     "total": 5
+    },
+    "R6": {
+     "passed": 6,
+     "total": 7
+    }
+   }
+  },
+  {
+   "run": "sonnet-3",
+   "task": "click-choice-normalization-hint",
+   "old_reward": 1.0,
+   "old_f2p": "28/28",
+   "new_reward": 1.0,
+   "new_f2p": "32/32",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 5,
+     "total": 5
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 10,
+     "total": 10
+    },
+    "R4": {
+     "passed": 3,
+     "total": 3
+    },
+    "R5": {
+     "passed": 3,
+     "total": 3
+    },
+    "R6": {
+     "passed": 4,
+     "total": 4
+    },
+    "R7": {
+     "passed": 3,
+     "total": 3
+    }
+   }
+  },
+  {
+   "run": "sonnet-3",
+   "task": "click-cli-runner-env-reset",
+   "old_reward": 1.0,
+   "old_f2p": "15/15",
+   "new_reward": 1.0,
+   "new_f2p": "17/17",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 2,
+     "total": 2
+    },
+    "R2": {
+     "passed": 2,
+     "total": 2
+    },
+    "R3": {
+     "passed": 2,
+     "total": 2
+    },
+    "R4": {
+     "passed": 2,
+     "total": 2
+    },
+    "R5": {
+     "passed": 4,
+     "total": 4
+    },
+    "R6": {
+     "passed": 5,
+     "total": 5
+    }
+   }
+  },
+  {
+   "run": "sonnet-3",
+   "task": "click-echo-truncate-width",
+   "old_reward": 1.0,
+   "old_f2p": "42/42",
+   "new_reward": 0.9811,
+   "new_f2p": "52/53",
+   "failed_tests": [
+    "test_r1_echo_and_secho_docstrings_document_max_width"
+   ],
+   "per_requirement": {
+    "R1": {
+     "passed": 5,
+     "total": 6
+    },
+    "R2": {
+     "passed": 11,
+     "total": 11
+    },
+    "R3": {
+     "passed": 10,
+     "total": 10
+    },
+    "R4": {
+     "passed": 9,
+     "total": 9
+    },
+    "R5": {
+     "passed": 4,
+     "total": 4
+    },
+    "R6": {
+     "passed": 4,
+     "total": 4
+    },
+    "R7": {
+     "passed": 9,
+     "total": 9
+    }
+   }
+  },
+  {
+   "run": "sonnet-3",
+   "task": "click-path-extension-metavar",
+   "old_reward": 1.0,
+   "old_f2p": "24/24",
+   "new_reward": 1.0,
+   "new_f2p": "27/27",
+   "failed_tests": [],
+   "per_requirement": {
+    "R1": {
+     "passed": 4,
+     "total": 4
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 3,
+     "total": 3
+    },
+    "R4": {
+     "passed": 3,
+     "total": 3
+    },
+    "R5": {
+     "passed": 3,
+     "total": 3
+    },
+    "R6": {
+     "passed": 2,
+     "total": 2
+    },
+    "R7": {
+     "passed": 3,
+     "total": 3
+    },
+    "R8": {
+     "passed": 5,
+     "total": 5
+    }
+   }
+  },
+  {
+   "run": "sonnet-3",
+   "task": "click-prompt-auto-strip-whitespace",
+   "old_reward": 1.0,
+   "old_f2p": "19/19",
+   "new_reward": 0.9615,
+   "new_f2p": "25/26",
+   "failed_tests": [
+    "test_r6_default_confirmed_after_stripping"
+   ],
+   "per_requirement": {
+    "R1": {
+     "passed": 3,
+     "total": 3
+    },
+    "R2": {
+     "passed": 4,
+     "total": 4
+    },
+    "R3": {
+     "passed": 3,
+     "total": 3
+    },
+    "R4": {
+     "passed": 4,
+     "total": 4
+    },
+    "R5": {
+     "passed": 5,
+     "total": 5
+    },
+    "R6": {
+     "passed": 6,
+     "total": 7
+    }
+   }
+  }
+ ]
+}

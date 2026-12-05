@@ -27,3 +27,16 @@ Feature tests: choice 30 -> 32, path 24 -> 27, prompt 22 -> 26, echo 43 -> 47 fu
 From the market sweep we adopted: the verifier phase now runs with `network_mode = "no-network"`, the base image
 is pinned by digest, and `harbor lint --extend-select ALL` is clean except `root-agent`, which is deliberate: the
 cheat battery runs the agent as root to show the verifier holds even then.
+
+## Are the new tests fair? Re-grading 45 earlier solutions (`python -m taskmint.regrade`, evidence/regrade.json)
+
+All 45 saved solver patches (1 blind solve + 8 calibration runs x 5 tasks, three model families) were re-run
+against the strengthened hidden tests:
+- Every new test for choice, path and echo (9 tests) is passed by all 9 independent earlier solutions, so the
+  new tests do not demand anything a correct implementation would not already do (no overspecification).
+- The only new failures are on clauses those solvers never saw: all 9 prompt solutions fail
+  `test_r6_default_confirmed_after_stripping` (the clarification added in this round; every one of them had
+  reproduced the same unconfirmable-default behaviour as our old reference, which confirms the spec gap was
+  real), and one echo solution fails the docstring test added in an earlier round.
+- Calibration numbers in the README therefore describe the instruction version each solver saw
+  (`instruction_matches_current` in each grading.json); a fresh calibration on the current text is pending.
