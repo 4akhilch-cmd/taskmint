@@ -138,3 +138,22 @@ def test_difficulty_thresholds(solved, total, label):
 def test_readme_numbers_match_evidence():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert claims.render(readme, claims.build()) == readme, "run `python -m taskmint.claims`"
+
+
+# --- provider failover ----------------------------------------------------------------------
+
+def test_failover_chain_uses_next_provider_and_caches(tmp_path, monkeypatch):
+    from taskmint import llm
+    monkeypatch.setattr(llm, "CACHE_DIR", tmp_path)
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    monkeypatch.delenv("TASKMINT_REPLAY", raising=False)
+    calls = []
+
+    def fake(spec, system, prompt, temperature, json_mode):
+        calls.append(str(spec))
+        return "ok", 1, 1
+
+    monkeypatch.setitem(llm.BACKENDS, "openrouter", fake)
+    assert llm.complete("groq:a|openrouter:b", "s", "p", retries=1) == "ok"
+    assert llm.complete("groq:a|openrouter:b", "s", "p", retries=1) == "ok"
+    assert calls == ["openrouter:b"]  # groq had no key -> failed over once; second call served from cache

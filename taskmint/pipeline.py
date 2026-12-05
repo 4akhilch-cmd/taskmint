@@ -45,6 +45,11 @@ def run_task(cfg: RepoConfig, base: Path, work: Path, run_dir: Path, cand: dict,
             t.status, t.reject_reason = "rejected", "reference implementation never passed the regression suite"
             return t
         t.timings["implement"] = round(time.time() - s, 1)
+        ok, why = stages.complexity_gate(t.patch, st)
+        t.log("complexity", why)
+        if not ok:
+            t.status, t.reject_reason = "rejected", "too small for the requested difficulty: " + why
+            return t
         s = time.time(); stages.write_tests(cfg, t, st)
         if not stages.reconcile(cfg, base, wt_base, wt_gold, t, st, baseline_pass):
             t.status, t.reject_reason = "rejected", "tests and implementation could not be reconciled (or <6 F2P tests)"

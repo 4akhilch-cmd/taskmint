@@ -14,13 +14,13 @@ Produce {n_candidates} candidate features. Hard requirements for EVERY candidate
 2. It does NOT already exist in click (not in this release and not in later click releases you know of). Do not propose: command/group aliases, duration or timedelta types, mutually exclusive / dependent / constrained options, default subcommands, help sections or option groups, key=value / dict / delimited list types, datetime bounds, prompt retry limits, config-file defaults, regex types, middleware, JSON/schema export, table formatting, dry-run flags, env-var list delimiters.
 3. It is something real click users would plausibly ask for: describe the user need in one sentence.
 4. Its behaviour is fully observable through click's public API (decorators, classes, CliRunner output, exit codes, exceptions, return values). Deterministic: no network, no time, no randomness, no real terminal.
-5. Implementable as a focused patch of roughly 25-150 lines in 1-3 files under src/click/, keeping every existing test passing (unless the candidate is a behaviour change, in which case list exactly which observable behaviour changes; it must not require editing existing tests).
+{scope_rule}
 6. Realistic for maintainers: a `behaviour_change` must be either opt-in (a new parameter that enables the new behaviour) or an unambiguous improvement of user-facing output (e.g. a better error message, a more informative help line); never silently flip a default that changes existing behaviour for every user. An additive feature must not be something already achievable with a one-line use of existing public API.
 7. Specifiable with 4-8 numbered, independently testable rules, including edge cases and error behaviour (exact error message text where relevant).
 
 Diversity: candidates must be spread across these axes (use the axis ids):
 {axes}
-At least {n_behaviour_change} candidates must be `behaviour_change` kind. Two candidates must not share the same core mechanism (e.g. two new ParamTypes are too similar), the same primary file, and the same axis.
+{extra_rules}At least {n_behaviour_change} candidates must be `behaviour_change` kind. Two candidates must not share the same core mechanism (e.g. two new ParamTypes are too similar), the same primary file, and the same axis.
 
 `api_changes` lists every new parameter (module, the qualified function it is added to, the parameter name) and every new function/class/method (module, qualified name). Use [] for a pure behaviour change.
 

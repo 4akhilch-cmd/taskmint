@@ -37,6 +37,33 @@ AXES = {
     "errors-exit": "error reporting, exceptions, exit codes and messages",
 }
 
+STD_SCOPE = "5. Implementable as a focused patch of roughly 25-150 lines in 1-3 files under src/click/, keeping every existing test passing (unless the candidate is a behaviour change, in which case list exactly which observable behaviour changes; it must not require editing existing tests)."
+HARD_SCOPE = ("5. HARD task: needs a coordinated patch of roughly 80-300 lines across 2-4 files under src/click/ "
+              "(for example a core.py change plus types.py/parser.py/formatting.py/testing.py support), with "
+              "interacting rules where a naive single-function change fails several tests. Every existing test keeps "
+              "passing (a behaviour change lists exactly which observable behaviour changes and must not require "
+              "editing existing tests).")
+HARD_EXTRA = ("Difficulty: these tasks are used to separate strong coding agents from weak ones. Prefer features "
+              "whose correct implementation requires understanding how click's pieces interact (Context lifecycle, "
+              "parameter processing order, command resolution, chained groups, help rendering, error propagation), "
+              "with edge cases that a quick implementation gets wrong. Still realistic, still fully specifiable.\n")
+
+# Hard mode also gates the reference implementation itself: a "hard" task that turns out tiny is rejected.
+HARD_MIN_FILES = 2
+HARD_MIN_ADDED_LINES = 60
+
+
+def complexity_gate(patch: str, st: "Settings") -> tuple[bool, str]:
+    files = {l[6:] for l in patch.splitlines() if l.startswith("+++ b/src/")}
+    added = sum(1 for l in patch.splitlines() if l.startswith("+") and not l.startswith("+++")
+                and l[1:].strip() and not l[1:].strip().startswith("#"))
+    if st.difficulty != "hard":
+        return True, f"{len(files)} files, {added} added lines"
+    ok = len(files) >= HARD_MIN_FILES and added >= HARD_MIN_ADDED_LINES
+    return ok, (f"{len(files)} files, {added} added lines "
+                f"(hard mode needs >= {HARD_MIN_FILES} files and >= {HARD_MIN_ADDED_LINES} lines)")
+
+
 SYSTEM = ("You are an expert Python engineer and a meticulous benchmark designer. "
           "You follow output format instructions exactly.")
 
@@ -60,6 +87,9 @@ class Settings:
     reconcile_rounds: int = 3
     mutation_rounds: int = 2
     mutation_threshold: float = 0.8
+    difficulty: str = "standard"        # "standard" | "hard"
+    axes: list = field(default_factory=list)   # restrict ideation to these axis ids (empty = all)
+    avoid: list = field(default_factory=list)  # titles of already-shipped tasks, never re-proposed
 
 
 @dataclass
@@ -92,8 +122,11 @@ def ideate(cfg: RepoConfig, base: Path, st: Settings) -> list[dict]:
         base_commit=cfg.base_commit,
         repo_map=repo_map(base, cfg),
         n_candidates=st.n_candidates,
-        axes="\n".join(f"- {k}: {v}" for k, v in AXES.items()),
+        axes="\n".join(f"- {k}: {v}" for k, v in AXES.items() if not st.axes or k in st.axes),
         n_behaviour_change=st.n_behaviour_change,
+        scope_rule=HARD_SCOPE if st.difficulty == "hard" else STD_SCOPE,
+        extra_rules=(HARD_EXTRA if st.difficulty == "hard" else "")
+        + ("Already shipped, do not propose anything similar: " + "; ".join(st.avoid) + "\n" if st.avoid else ""),
     )
     data = llm.extract_json(llm.complete(st.ideate_model or st.gen_model, SYSTEM, p, role="ideate", temperature=0.9,
                                          json_mode=True, salt=st.seed))

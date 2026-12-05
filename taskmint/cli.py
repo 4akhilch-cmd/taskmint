@@ -28,6 +28,11 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--gen-model", default=None)
     g.add_argument("--test-model", default=None)
     g.add_argument("--ideate-model", default=None)
+    g.add_argument("--judge-model", default=None)
+    g.add_argument("--difficulty", choices=["standard", "hard"], default="standard",
+                   help="hard: multi-file features, gated on patch size (see stages.complexity_gate)")
+    g.add_argument("--axes", nargs="*", default=[], help="restrict ideation to these axis ids")
+    g.add_argument("--avoid-shipped", action="store_true", help="tell ideation which tasks already exist in --out")
     g.add_argument("--work", default=str(ROOT / "work"))
     g.add_argument("--out", default=str(ROOT / "tasks"))
     g.add_argument("--only", nargs="*", help="restrict to these candidate slugs")
@@ -67,6 +72,15 @@ def main(argv: list[str] | None = None) -> int:
             st.ideate_model = a.ideate_model
         if a.test_model:
             st.test_model = a.test_model
+        if a.judge_model:
+            st.judge_model = a.judge_model
+        st.difficulty, st.axes = a.difficulty, a.axes
+        if a.avoid_shipped:
+            import re as _re
+            for toml in sorted(Path(a.out).glob("*/task.toml")) + sorted(ROOT.glob("tasks/*/task.toml")):
+                m = _re.search(r'^description = "(.*)"', toml.read_text(encoding="utf-8"), _re.M)
+                if m and m.group(1) not in st.avoid:
+                    st.avoid.append(m.group(1))
         summary = run(REPOS[a.repo], Path(a.work), Path(a.out), st, workers=a.workers, only=a.only)
         print(json.dumps(summary["funnel"], indent=1))
         return 0 if len(summary["accepted"]) >= a.n else 1

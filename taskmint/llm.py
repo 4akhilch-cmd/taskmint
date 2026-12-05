@@ -98,13 +98,14 @@ def _key(spec: ModelSpec, system: str, prompt: str, temperature: float, salt: st
 
 def _http_json(url: str, payload: dict, headers: dict, timeout: int = 600) -> dict:
     data = json.dumps(payload).encode("utf-8")
-    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", **headers})
+    req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json", "User-Agent": "taskmint/1.0", **headers})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
 
 def _call_gemini(spec: ModelSpec, system: str, prompt: str, temperature: float, json_mode: bool) -> tuple[str, int, int]:
-    key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+    key = (os.environ.get("GEMINI_API_KEY_2") if spec.backend == "gemini2"
+           else os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY"))
     if not key:
         raise RuntimeError("GEMINI_API_KEY is not set (put it in .env)")
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{spec.model}:generateContent"
@@ -128,13 +129,15 @@ def _call_gemini(spec: ModelSpec, system: str, prompt: str, temperature: float, 
 
 def _call_openai(spec: ModelSpec, system: str, prompt: str, temperature: float, json_mode: bool) -> tuple[str, int, int]:
     # Key and endpoint follow the model's backend, never whichever variable happens to be set.
-    if spec.backend == "deepseek":
-        key, base = os.environ.get("DEEPSEEK_API_KEY"), "https://api.deepseek.com"
+    if spec.backend in OPENAI_COMPATIBLE:
+        env, base = OPENAI_COMPATIBLE[spec.backend]
+        key = os.environ.get(env)
     else:
-        key = os.environ.get("OPENAI_API_KEY")
+        env = "OPENAI_API_KEY"
+        key = os.environ.get(env)
         base = os.environ.get("OPENAI_BASE_URL") or "https://api.openai.com/v1"
     if not key:
-        raise RuntimeError("OPENAI_API_KEY / DEEPSEEK_API_KEY is not set")
+        raise RuntimeError(f"{env} is not set (needed for {spec})")
     payload = {
         "model": spec.model,
         "temperature": temperature,
@@ -152,7 +155,8 @@ def _call_openai(spec: ModelSpec, system: str, prompt: str, temperature: float, 
     import urllib.request
     req = urllib.request.Request(
         base.rstrip("/") + "/chat/completions", data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}"}, method="POST")
+        headers={"Content-Type": "application/json", "Authorization": f"Bearer {key}",
+                 "User-Agent": "taskmint/1.0"}, method="POST")
     parts: list[str] = []
     finish = None
     u: dict = {}
@@ -216,7 +220,25 @@ def _call_geminicli(spec: ModelSpec, system: str, prompt: str, temperature: floa
     return text, pt, ot
 
 
-BACKENDS = {"gemini": _call_gemini, "openai": _call_openai, "deepseek": _call_openai, "geminicli": _call_geminicli}
+# OpenAI-compatible providers: backend name -> (API key variable, base URL).
+OPENAI_COMPATIBLE = {
+    "deepseek": ("DEEPSEEK_API_KEY", "https://api.deepseek.com"),
+    "groq": ("GROQ_API_KEY", "https://api.groq.com/openai/v1"),
+    "cerebras": ("CEREBRAS_API_KEY", "https://api.cerebras.ai/v1"),
+    "openrouter": ("OPENROUTER_API_KEY", "https://openrouter.ai/api/v1"),
+}
+BACKENDS = {"gemini": _call_gemini, "gemini2": _call_gemini, "openai": _call_openai, "geminicli": _call_geminicli,
+            **{b: _call_openai for b in OPENAI_COMPATIBLE}}
+
+
+def parse_chain(spec) -> list[ModelSpec]:
+    """'gemini:x|groq:y|deepseek:z' -> failover chain, tried in order."""
+    if isinstance(spec, ModelSpec):
+        return [spec]
+    return [ModelSpec.parse(x.strip()) for x in str(spec).split("|") if x.strip()]
+
+
+FAILOVER_LOG: list[dict] = []
 
 
 def complete(
@@ -230,9 +252,34 @@ def complete(
     salt: str = "",
     retries: int = 4,
 ) -> str:
-    """Return model text for the request, using/filling the replay cache."""
-    if isinstance(spec, str):
-        spec = ModelSpec.parse(spec)
+    """Return model text for the request, using/filling the replay cache.
+
+    `spec` may be a failover chain ("gemini:a|groq:b|deepseek:c"): a cached answer from any link is
+    reused; otherwise each provider is tried in order (with its own retries) until one answers.
+    Every switch is recorded in FAILOVER_LOG and the cache record names the model that answered.
+    """
+    chain = parse_chain(spec)
+    if len(chain) > 1:
+        for s_ in chain:  # cache hit on any link
+            if (CACHE_DIR / f"{_key(s_, system, prompt, temperature, salt)}.json").exists():
+                return complete(s_, system, prompt, role=role, temperature=temperature, json_mode=json_mode,
+                                salt=salt, retries=retries)
+        errors = []
+        for i, s_ in enumerate(chain):
+            try:
+                return complete(s_, system, prompt, role=role, temperature=temperature, json_mode=json_mode,
+                                salt=salt, retries=retries)
+            except ReplayMiss:
+                raise
+            except Exception as e:  # noqa: BLE001 - provider down / over quota: fail over
+                errors.append(f"{s_}: {str(e)[:200]}")
+                if i + 1 < len(chain):
+                    import sys
+                    FAILOVER_LOG.append({"role": role, "from": str(s_), "to": str(chain[i + 1]), "error": str(e)[:300],
+                                         "ts": time.time()})
+                    print(f"   [llm failover role={role}] {s_} -> {chain[i + 1]}", file=sys.stderr, flush=True)
+        raise RuntimeError(f"every provider failed for role={role}: " + " || ".join(errors))
+    spec = chain[0]
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     k = _key(spec, system, prompt, temperature, salt)
     cpath = CACHE_DIR / f"{k}.json"
