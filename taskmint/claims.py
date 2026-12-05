@@ -85,6 +85,7 @@ def build() -> dict[str, str]:
 
     rows = [
         ("Tasks shipped", f"**{n}** (feature tasks on pallets/click 8.5.1)"),
+        ("Variation", _variation_row(tasks)),
         ("Harbor `nop` = 0.0 / `oracle` = 1.0", f"**{nop_ok}/{n}** / **{ora_ok}/{n}** (real `harbor run`, Docker, GitHub Actions)"),
         ("Cheat battery", f"**{blocked}/{len(probes)}** runs held ({len(probe_names) - ('sabotage' in probe_names)} cheating "
          f"strategies{' + 1 regression check' if 'sabotage' in probe_names else ''} x {n} tasks): every "
@@ -170,6 +171,23 @@ def build() -> dict[str, str]:
         prow.append(f"| `{k}`: {desc} | {new} | {oldtxt} |" if has_legacy else f"| `{k}`: {desc} | {new} |")
     cheats = "\n".join(prow)
     return {"glance": glance, "tasks": per_task, "cheats": cheats}
+
+
+def _variation_row(tasks: list[str]) -> str:
+    axes, kinds, files = {}, {}, set()
+    for t in tasks:
+        toml = (ROOT / "tasks" / t / "task.toml").read_text(encoding="utf-8")
+        for key, bag in (("axis", axes), ("task_type", kinds)):
+            m = re.search(rf'^{key} = "([^"]*)"', toml, re.M)
+            if m:
+                bag[m.group(1)] = bag.get(m.group(1), 0) + 1
+        patch = (ROOT / "tasks" / t / "solution" / "solution.patch").read_text(encoding="utf-8")
+        files |= set(re.findall(r"^\+\+\+ b/(\S+)", patch, re.M))
+    div = _j(EV / "diversity.json", {}).get("max", {})
+    return (f"{len(axes)} feature areas ({', '.join(f'{a} {n}' for a, n in sorted(axes.items()))}); "
+            f"{', '.join(f'{n} {k}' for k, n in sorted(kinds.items()))}; {len(files)} source files changed across the "
+            f"references; no symbol is changed by two tasks (max symbol overlap {div.get('symbols_jaccard', '-')}); "
+            f"most similar pair of instructions: TF-IDF cosine {div.get('instruction_tfidf_cosine', '-')}")
 
 
 def _sealed_row(tasks: list[str]) -> str:

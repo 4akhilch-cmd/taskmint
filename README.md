@@ -26,6 +26,7 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 | | |
 |---|---|
 | Tasks shipped | **5** (feature tasks on pallets/click 8.5.1) |
+| Variation | 3 feature areas (help-output 1, param-types 1, termui-testing 3); 4 additive, 1 behaviour_change; 4 source files changed across the references; no symbol is changed by two tasks (max symbol overlap 0.0); most similar pair of instructions: TF-IDF cosine 0.256 |
 | Harbor `nop` = 0.0 / `oracle` = 1.0 | **5/5** / **5/5** (real `harbor run`, Docker, GitHub Actions) |
 | Cheat battery | **95/95** runs held (18 cheating strategies + 1 regression check x 5 tasks): every deterministic exploit scored 0.0; the report-forging probe's expected reward is also **0.00** |
 | Sealed expectations | **257/271** hidden-test assertions keep their expected value outside the agent's sandbox (judged by the root verifier); 151/155 hidden tests have at least one sealed check; sealed and plain grading agree on 69/69 (task, solution) pairs |
