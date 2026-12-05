@@ -1,0 +1,396 @@
+{
+ "file": "tests/test_feature_help_theme_sgr_wrapping.py",
+ "sites": {
+  "0": "__v[0] is None",
+  "1": "__v[0] == {}",
+  "2": "('\\x1b[' not in __v[0]) and (True)",
+  "3": "__raised(__v[0], ('TypeError',), None)",
+  "4": "__raised(__v[0], ('ValueError',), None)",
+  "5": "__raised(__v[0], ('TypeError',), None)",
+  "6": "__raised(__v[0], ('TypeError',), None)",
+  "7": "True",
+  "8": "(((__v[0] == '> \\x1b[31mhello\\x1b[0m\\n  \\x1b[31mworld\\x1b[0m\\n  \\x1b[31magain\\x1b[0m') and (__v[1] == '> hello\\n  world\\n  again')) and (__v[2] == '\\x1b[31mshort')) and (True)",
+  "9": "(__v[0] == '\\x1b[31mhello\\x1b[0m\\n  \\x1b[32mworld\\x1b[0m\\n  \\x1b[32magain\\x1b[0m') and (True)",
+  "10": "__v[0] == ['  \\x1b[36mfirst para\\x1b[0m', '', '  \\x1b[36msecond para\\x1b[0m']",
+  "11": "(__v[0] == '  \\x1b[32mline one\\x1b[0m\\n  \\x1b[32mline two\\x1b[0m') and (True)",
+  "12": "__v[0].endswith('\\n  \\x1b[4;38;5;208mnext\\x1b[0m')",
+  "13": "__v[0] == '\\x1b[1;31mhello \\x1b[mworld\\n  again'",
+  "14": "(__v[0] == '\\x1b[4;33mhello \\x1b[24mworld\\x1b[0m\\n  \\x1b[33magain\\x1b[0m') and (True)",
+  "15": "__v[0] == '\\x1b[31m\\x1b[2Khello \\x1b[?25lworld\\x1b[0m\\n  \\x1b[31magain\\x1b[0m'",
+  "16": "(('\\x1b[2K' not in __v[0]) and ('\\x1b[?25l' not in __v[0])) and (True)",
+  "17": "((f\"{'\\x1b[33mUsage:\\x1b[0m'} mycli [OPTIONS]\\n\" in __v[0]) and (f\"{'\\x1b[33mRun:\\x1b[0m'} mycli\\n\" in __v[0])) and (f\"{'\\x1b[36m\\x1b[1mOptions:\\x1b[0m'}\\n\" in __v[0])",
+  "18": "(__v[0] is True) and (True)",
+  "19": "True",
+  "20": "('\\x1b[33mUsage:\\x1b[0m' in __v[0]) and ('\\x1b[36mOptions:\\x1b[0m' in __v[0])",
+  "21": "(('\\x1b[32mUsage:\\x1b[0m' in __v[0]) and ('\\x1b[35mOptions:\\x1b[0m' in __v[0])) and (True)",
+  "22": "'\\x1b[' not in __v[0]",
+  "23": "('\\x1b[' not in __v[0]) and ('\\x1b[' not in __v[1])",
+  "24": "(('\\x1b[' not in __v[0]) and ('\\x1b[' not in __v[1])) and (True)",
+  "25": "(('\\x1b[' in __v[0]) and ('\\x1b[' not in __v[1])) and ('\\x1b[' in __v[2])",
+  "26": "'\\x1b[' not in __v[0]",
+  "27": "True",
+  "28": "((f\"{'\\x1b[32m-n, --num\\x1b[0m'} {'\\x1b[35mINTEGER\\x1b[0m'}\" in __v[0]) and (f\"{'\\x1b[32m--yes\\x1b[0m'} / {'\\x1b[32m--no\\x1b[0m'}\" in __v[0])) and (f\"  {'\\x1b[2m[default: 5]\\x1b[0m'}\" in __v[0])",
+  "29": "True",
+  "30": "((('\\x1b[31m(DEPRECATED: use v2)\\x1b[0m' in __v[0]) and ('\\x1b[31m(DEPRECATED: use --new)\\x1b[0m' in __v[0])) and ('\\x1b[35m[SRC!]\\x1b[0m' in __v[0])) and ('\\x1b[31m(DEPRECATED)\\x1b[0m' in __v[0])",
+  "31": "(('\\x1b[' not in __v[0]) and ('\\x1b[' not in __v[1])) and (True)",
+  "32": "((('\\x1b[36m\\x1b[1mCommands:\\x1b[0m' in __v[0]) and ('\\x1b[34mdeploy\\x1b[0m' in __v[0])) and ('\\x1b[34mstatus\\x1b[0m' in __v[0])) and ('\\x1b[31m(DEPRECATED: old sub)\\x1b[0m' in __v[0])",
+  "33": "True",
+  "34": "(((__v[0] == '-n, --num INTEGER') and (__v[1] == '--enable / --disable')) and ('\\x1b[' not in __v[2])) and ('\\x1b[' not in __v[3])",
+  "35": "'\\x1b[' in __v[0]",
+  "36": "True",
+  "37": "((__v[0] is None) and (__v[1] == '--secret TEXT')) and ('\\x1b[' not in __v[2])",
+  "38": "True",
+  "39": "(__v[0] == 1) and (f\"{'\\x1b[31m\\x1b[1mError:\\x1b[0m'} boom\" in __v[1])",
+  "40": "(__v[0] == 1) and (__v[1] == 'Error: boom\\n')",
+  "41": "__raised(__v[0], ('ClickException',), 'boom')",
+  "42": "True",
+  "43": "(((__v[0] == 2) and ('\\x1b[33mUsage:\\x1b[0m' in __v[1])) and (f\"Try '{'\\x1b[36mapp --help\\x1b[0m'}' for help.\" in __v[1])) and ('\\x1b[31m\\x1b[1mError:\\x1b[0m' in __v[1])",
+  "44": "((((__v[0] == 2) and ('\\x1b[33mUsage:\\x1b[0m' in __v[1])) and (f\"Try '{'\\x1b[36mapp --help\\x1b[0m'}' for help.\" in __v[1])) and (f\"{'\\x1b[31m\\x1b[1mError:\\x1b[0m'} Invalid value for '--port':\" in __v[1])) and (True)",
+  "45": "(__v[0] == f\"{'\\x1b[31m\\x1b[1mError:\\x1b[0m'} detached error\\n\") and (True)",
+  "46": "(((__v[0] == '\\x1b[1;31;44mhello \\x1b[39mworld\\x1b[0m\\n  \\x1b[1;44magain\\x1b[0m') and (__v[1] == '\\x1b[1;44mhello \\x1b[;32mworld\\x1b[0m\\n  \\x1b[32magain\\x1b[0m')) and (__v[2] == '\\x1b[44m\\x1b[31m\\x1b[4m\\x1b[1mhello world\\x1b[0m\\n  \\x1b[1;4;31;44magain\\x1b[0m')) and (True)",
+  "47": "((__v[0] == '\\x1b[38;2;255;1;5;48;2;2;4;9mhello world\\x1b[0m\\n  \\x1b[38;2;255;1;5;48;2;2;4;9magain\\x1b[0m') and (__v[1] == '\\x1b[38;5;2;48;5;5mhello \\x1b[39mworld\\x1b[0m\\n  \\x1b[48;5;5magain\\x1b[0m')) and (True)",
+  "48": "((__v[0] == '\\x1b[38;2;255;1;5mabcd\\x1b[0m\\n \\x1b[38;2;255;1;5mefg\\x1b[0m\\n \\x1b[38;2;255;1;5mh\\x1b[0m') and (__v[1] == 'abcd\\n efg\\n h')) and (True)",
+  "49": "__v[0] == '\\x1b[31mab\\x1b[0m\\ncd'",
+  "50": "((__v[0] == '\\x1b[31mab\\x1b[1mc\\x1b[0m\\n \\x1b[1;31mde\\x1b[0m\\n \\x1b[1;31mf\\x1b[0m') and (__v[1] == 'abc\\n de\\n f')) and (True)"
+ },
+ "sequences": {
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r10_long_word_breaking_closes_and_reopens_sgr": [
+   48
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r10_long_word_breaking_with_mid_word_style_changes": [
+   49,
+   50
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r1_helptheme_and_constructor_validation": [
+   3,
+   3,
+   3,
+   3,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   5,
+   6,
+   7
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r1_helptheme_defaults_empty_mappings_and_exports": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   2
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r2_wrap_closes_and_reopens_after_subsequent_indent": [
+   8
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r2_wrap_empty_lines_and_raw_blocks_stay_unstyled": [
+   10,
+   11
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r2_wrap_unstyled_break_adds_no_spurious_sgr": [
+   9
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r3_cumulative_attributes_and_partial_resets": [
+   12,
+   13,
+   14
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r3_non_sgr_csi_preserved_inline_without_reemission": [
+   15,
+   16
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r4_formatter_preserves_visible_width_alignment_in_usage_and_dl": [
+   19
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r4_formatter_styles_headings_and_usage_prefix": [
+   17,
+   18
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r5_color_false_emits_zero_ansi_everywhere": [
+   22,
+   23,
+   24
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r5_color_none_gating_color_true_and_to_info_dict": [
+   25,
+   26,
+   27
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r5_context_inheritance_override_and_chain": [
+   20,
+   21
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r6_themed_arguments_and_deprecated_labels": [
+   30,
+   31
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r6_themed_group_subcommands_and_deprecated_short_help": [
+   32,
+   33
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r6_themed_options_metavars_and_extra_brackets": [
+   28,
+   29
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r7_hidden_option_get_help_spec_stays_plain_when_themed": [
+   37,
+   38
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r7_option_get_help_spec_stays_plain_when_themed": [
+   34,
+   35,
+   36
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r8_click_exception_snapshots_theme_across_context_pop": [
+   39,
+   40,
+   41,
+   42
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r8_usage_error_styles_usage_try_hint_and_error": [
+   43,
+   44
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r8_usage_error_without_ctx_snapshots_active_context_theme": [
+   45
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r9_compound_sgr_partial_reset_and_canonical_order": [
+   46
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r9_extended_256_and_rgb_not_misparsed_as_attributes": [
+   47
+  ]
+ },
+ "sizes": {
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r10_long_word_breaking_closes_and_reopens_sgr": [
+   null
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r10_long_word_breaking_with_mid_word_style_changes": [
+   null,
+   null
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r1_helptheme_and_constructor_validation": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r1_helptheme_defaults_empty_mappings_and_exports": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r2_wrap_closes_and_reopens_after_subsequent_indent": [
+   null
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r2_wrap_empty_lines_and_raw_blocks_stay_unstyled": [
+   null,
+   null
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r2_wrap_unstyled_break_adds_no_spurious_sgr": [
+   null
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r3_cumulative_attributes_and_partial_resets": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r3_non_sgr_csi_preserved_inline_without_reemission": [
+   null,
+   null
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r4_formatter_preserves_visible_width_alignment_in_usage_and_dl": [
+   null
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r4_formatter_styles_headings_and_usage_prefix": [
+   [
+    [
+     124,
+     5
+    ]
+   ],
+   null
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r5_color_false_emits_zero_ansi_everywhere": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r5_color_none_gating_color_true_and_to_info_dict": [
+   [
+    [
+     166,
+     5
+    ],
+    [
+     109,
+     5
+    ],
+    [
+     165,
+     5
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r5_context_inheritance_override_and_chain": [
+   [
+    [
+     123,
+     4
+    ]
+   ],
+   [
+    [
+     124,
+     4
+    ]
+   ]
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r6_themed_arguments_and_deprecated_labels": [
+   [
+    [
+     334,
+     10
+    ]
+   ],
+   null
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r6_themed_group_subcommands_and_deprecated_short_help": [
+   [
+    [
+     296,
+     8
+    ]
+   ],
+   null
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r6_themed_options_metavars_and_extra_brackets": [
+   [
+    [
+     272,
+     6
+    ]
+   ],
+   null
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r7_hidden_option_get_help_spec_stays_plain_when_themed": [
+   null,
+   null
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r7_option_get_help_spec_stays_plain_when_themed": [
+   null,
+   [
+    [
+     57,
+     0
+    ]
+   ],
+   null
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r8_click_exception_snapshots_theme_across_context_pop": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     43,
+     1
+    ]
+   ],
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r8_usage_error_styles_usage_try_hint_and_error": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     156,
+     4
+    ]
+   ],
+   [
+    [
+     1,
+     0
+    ],
+    [
+     186,
+     4
+    ]
+   ]
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r8_usage_error_without_ctx_snapshots_active_context_theme": [
+   null
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r9_compound_sgr_partial_reset_and_canonical_order": [
+   null
+  ],
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r9_extended_256_and_rgb_not_misparsed_as_attributes": [
+   null
+  ]
+ },
+ "params": {},
+ "names": {
+  "test_c001": "test_r1_helptheme_defaults_empty_mappings_and_exports",
+  "test_c002": "test_r1_helptheme_and_constructor_validation",
+  "test_c003": "test_r2_wrap_closes_and_reopens_after_subsequent_indent",
+  "test_c004": "test_r2_wrap_unstyled_break_adds_no_spurious_sgr",
+  "test_c005": "test_r2_wrap_empty_lines_and_raw_blocks_stay_unstyled",
+  "test_c006": "test_r3_cumulative_attributes_and_partial_resets",
+  "test_c007": "test_r3_non_sgr_csi_preserved_inline_without_reemission",
+  "test_c008": "test_r4_formatter_styles_headings_and_usage_prefix",
+  "test_c009": "test_r4_formatter_preserves_visible_width_alignment_in_usage_and_dl",
+  "test_c010": "test_r5_context_inheritance_override_and_chain",
+  "test_c011": "test_r5_color_false_emits_zero_ansi_everywhere",
+  "test_c012": "test_r5_color_none_gating_color_true_and_to_info_dict",
+  "test_c013": "test_r6_themed_options_metavars_and_extra_brackets",
+  "test_c014": "test_r6_themed_arguments_and_deprecated_labels",
+  "test_c015": "test_r6_themed_group_subcommands_and_deprecated_short_help",
+  "test_c016": "test_r7_option_get_help_spec_stays_plain_when_themed",
+  "test_c017": "test_r7_hidden_option_get_help_spec_stays_plain_when_themed",
+  "test_c018": "test_r8_click_exception_snapshots_theme_across_context_pop",
+  "test_c019": "test_r8_usage_error_styles_usage_try_hint_and_error",
+  "test_c020": "test_r8_usage_error_without_ctx_snapshots_active_context_theme",
+  "test_c021": "test_r9_compound_sgr_partial_reset_and_canonical_order",
+  "test_c022": "test_r9_extended_256_and_rgb_not_misparsed_as_attributes",
+  "test_c023": "test_r10_long_word_breaking_closes_and_reopens_sgr",
+  "test_c024": "test_r10_long_word_breaking_with_mid_word_style_changes"
+ },
+ "asserts_total": 90,
+ "asserts_sealed": 76,
+ "raises_total": 5,
+ "raises_sealed": 5,
+ "asserts_open_with_literals": 0,
+ "tests_without_sealed_check": []
+}

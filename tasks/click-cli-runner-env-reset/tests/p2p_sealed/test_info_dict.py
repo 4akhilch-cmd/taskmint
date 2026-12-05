@@ -60,4 +60,4 @@ def test_command_to_info_dict_multiple_arguments():
     ctx = click.Context(cli)
     params = cli.to_info_dict(ctx)['params']
     args = [p for p in params if p['param_type_name'] == 'argument']
-    _tm.obs(240007, (args,))
+    _tm.obs(240006, (args,))

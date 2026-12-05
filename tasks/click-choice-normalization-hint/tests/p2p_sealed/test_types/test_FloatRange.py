@@ -19,3 +19,4 @@ def test_float_range_no_clamp_open():
     sneaky.clamp = True
     with _tm.raises(340004):
         sneaky.convert('1.5', None, None)
+    _tm.obs(340005, ())

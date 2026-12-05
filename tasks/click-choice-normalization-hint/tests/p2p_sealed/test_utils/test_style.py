@@ -12,8 +12,9 @@ def test_styling(styles, codes, text):
 @pytest.mark.parametrize('param', ['fg', 'bg'])
 @pytest.mark.parametrize('value', ['', 'banana', 'BLACK', b'red', True, False, -1, 256, 0.0, (), [], (0, 0), (0, 0, 0, 0), ('0', '0', '0'), (True, False, True), (-1, 0, 0), (0, 256, 0), (0.0, 0.0, 0.0)])
 def test_styling_invalid_color(param, value):
-    with _tm.raises(520002):
+    with _tm.raises(520001):
         click.style('x y', **{param: value})
+    _tm.obs(520002, ())
 
 def test_unstyle_exception_message():
     exception = click.ClickException(click.style('red', fg='red') + ' text')

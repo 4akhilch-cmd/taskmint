@@ -43,6 +43,7 @@ def test_path_resolve_symlink(tmp_path, runner):
     rel_link.symlink_to(pathlib.Path('..') / 'file')
     rel_rv = path_type.convert(os.fspath(rel_link), param, ctx)
     assert rel_rv == test_file_str
+    _tm.obs(380001, ())
 
 def _non_utf8_filenames_supported():
     with tempfile.TemporaryDirectory(prefix='click-pytest-') as tempdir:
@@ -95,6 +96,7 @@ def test_path_surrogates(tmp_path, monkeypatch):
             m.setattr(os, 'access', no_access)
             type.convert(path, None, None)
     path.unlink()
+    _tm.obs(380008, ())
 
 def _non_utf8_filenames_supported():
     with tempfile.TemporaryDirectory(prefix='click-pytest-') as tempdir:
@@ -107,10 +109,10 @@ def _non_utf8_filenames_supported():
 
 @pytest.mark.skipif(platform.system() == 'Windows', reason='Filepath syntax differences.')
 def test_invalid_path_with_esc_sequence():
-    with _tm.raises(380008) as exc_info:
+    with _tm.raises(380009) as exc_info:
         with tempfile.TemporaryDirectory(prefix='my\ndir') as tempdir:
             click.Path(dir_okay=False).convert(tempdir, None, None)
-    _tm.obs(380009, (exc_info.value.message,))
+    _tm.obs(380010, (exc_info.value.message,))
 
 @pytest.mark.parametrize(('cls', 'expect'), [(None, 'a/b/c.txt'), (str, 'a/b/c.txt'), (bytes, b'a/b/c.txt'), (pathlib.Path, pathlib.Path('a', 'b', 'c.txt'))])
 def test_path_type(runner, cls, expect):
@@ -121,3 +123,4 @@ def test_path_type(runner, cls, expect):
 
 def test_path_converted_type_parameter_at_runtime():
     assert t.get_args(click.Path[pathlib.Path]) == (pathlib.Path,)
+    _tm.obs(380011, ())

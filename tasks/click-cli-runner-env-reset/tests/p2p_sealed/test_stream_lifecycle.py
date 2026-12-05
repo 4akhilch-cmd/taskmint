@@ -63,7 +63,7 @@ def test_mixer_buffers_survive_wrapper_gc():
     assert not mixer.stdout.closed
     assert not mixer.stderr.closed
     assert not mixer.output.closed
-    _tm.obs(290005, (mixer.stdout.getvalue(), mixer.stderr.getvalue(), mixer.output.getvalue()))
+    _tm.obs(290004, (mixer.stdout.getvalue(), mixer.stderr.getvalue(), mixer.output.getvalue()))
 
 def test_getvalue_after_isolation_exit():
     runner = CliRunner()
@@ -73,26 +73,27 @@ def test_getvalue_after_isolation_exit():
         click.echo('stdout-msg')
         click.echo('stderr-msg', err=True)
     result = runner.invoke(cli)
-    _tm.obs(290008, (result.exit_code, result.stdout, result.stderr, result.output))
+    _tm.obs(290005, (result.exit_code, result.stdout, result.stderr, result.output))
 
 def test_no_streammixer_del():
     has_del = hasattr(StreamMixer, '__del__')
     if has_del:
         assert StreamMixer.__del__ is object.__del__
+    _tm.obs(290006, ())
 
 def test_bytesiocopy_writes_to_both():
     target = io.BytesIO()
     copier = BytesIOCopy(copy_to=target)
     copier.write(b'data')
     copier.flush()
-    _tm.obs(290013, (copier.getvalue(), target.getvalue()))
+    _tm.obs(290007, (copier.getvalue(), target.getvalue()))
 
 def test_bytesiocopy_flush_propagates():
     target = io.BytesIO()
     copier = BytesIOCopy(copy_to=target)
     copier.write(b'abc')
     copier.flush()
-    _tm.obs(290015, (target.getvalue(),))
+    _tm.obs(290008, (target.getvalue(),))
 
 def test_invoke_with_logger_warning():
     logger = logging.getLogger('test_invoke_with_logger_warning')
@@ -103,7 +104,7 @@ def test_invoke_with_logger_warning():
         click.echo('done')
     runner = CliRunner()
     result = runner.invoke(cli)
-    _tm.obs(290016, (result.exit_code, result.output))
+    _tm.obs(290009, (result.exit_code, result.output))
 
 def test_invoke_with_logger_and_prompt():
     logger = logging.getLogger('test_invoke_with_logger_and_prompt')
@@ -115,7 +116,7 @@ def test_invoke_with_logger_and_prompt():
         click.echo(f'Hello, {name}!')
     runner = CliRunner()
     result = runner.invoke(hello, input='Peter')
-    _tm.obs(290018, (result.exit_code, result.output))
+    _tm.obs(290010, (result.exit_code, result.output))
 
 def test_sequential_invokes_with_logging():
     logger = logging.getLogger('test_sequential_invokes_with_logging')
@@ -128,7 +129,8 @@ def test_sequential_invokes_with_logging():
     runner = CliRunner()
     for i in range(5):
         result = runner.invoke(cli, [f'msg-{i}'])
-        _tm.obs(290020, (result.exit_code, i, result.output))
+        _tm.obs(290011, (result.exit_code, i, result.output))
+    _tm.obs(290012, ())
 
 def test_invoke_with_stream_handler_on_stderr():
     logger = logging.getLogger('test_stream_handler_stderr')
@@ -143,9 +145,10 @@ def test_invoke_with_stream_handler_on_stderr():
             click.echo('ok')
         runner = CliRunner()
         result = runner.invoke(cli)
-        _tm.obs(290022, (result.exit_code, result.output))
+        _tm.obs(290013, (result.exit_code, result.output))
     finally:
         logger.removeHandler(handler)
+    _tm.obs(290014, ())
 
 def test_logging_with_cli_log_level():
     root_logger = logging.getLogger()
@@ -162,10 +165,11 @@ def test_logging_with_cli_log_level():
             click.echo('output')
         runner = CliRunner()
         result = runner.invoke(cli)
-        _tm.obs(290024, (result.exit_code, result.output))
+        _tm.obs(290015, (result.exit_code, result.output))
     finally:
         root_logger.removeHandler(handler)
         root_logger.setLevel(original_level)
+    _tm.obs(290016, ())
 
 def test_invoke_with_thread_pool():
 
@@ -177,7 +181,7 @@ def test_invoke_with_thread_pool():
         click.echo(f'results={results}')
     runner = CliRunner()
     result = runner.invoke(cli)
-    _tm.obs(290026, (result.exit_code, result.output))
+    _tm.obs(290017, (result.exit_code, result.output))
 
 def test_invoke_with_threads_writing_to_streams():
 
@@ -196,7 +200,7 @@ def test_invoke_with_threads_writing_to_streams():
         click.echo('main-done')
     runner = CliRunner()
     result = runner.invoke(cli)
-    _tm.obs(290028, (result.exit_code, result.output))
+    _tm.obs(290018, (result.exit_code, result.output))
 
 def test_invoke_with_thread_pool_and_exit():
 
@@ -208,7 +212,7 @@ def test_invoke_with_thread_pool_and_exit():
         raise SystemExit(1)
     runner = CliRunner()
     result = runner.invoke(cli, ['test'])
-    _tm.obs(290030, (result.exit_code,))
+    _tm.obs(290019, (result.exit_code,))
 
 def test_sequential_threaded_invokes():
 
@@ -221,7 +225,8 @@ def test_sequential_threaded_invokes():
     runner = CliRunner()
     for i in range(10):
         result = runner.invoke(cli, [str(i)])
-        _tm.obs(290031, (result.exit_code, result.output.strip(), i))
+        _tm.obs(290020, (result.exit_code, result.output.strip(), i))
+    _tm.obs(290021, ())
 
 def test_output_isolation_across_invokes():
 
@@ -232,8 +237,9 @@ def test_output_isolation_across_invokes():
     runner = CliRunner()
     for word in ('alpha', 'beta', 'gamma'):
         result = runner.invoke(cli, [word])
-        _tm.obs(290033, (result.exit_code,))
+        _tm.obs(290022, (result.exit_code,))
         assert result.output.strip() == word
+    _tm.obs(290023, ())
 
 def test_stderr_isolation_across_invokes():
 
@@ -244,9 +250,10 @@ def test_stderr_isolation_across_invokes():
     runner = CliRunner()
     for word in ('err1', 'err2', 'err3'):
         result = runner.invoke(cli, [word])
-        _tm.obs(290034, (result.exit_code,))
+        _tm.obs(290024, (result.exit_code,))
         assert result.stderr.strip() == word
-        _tm.obs(290035, (result.stdout.strip(),))
+        _tm.obs(290025, (result.stdout.strip(),))
+    _tm.obs(290026, ())
 
 def test_mixed_output_order_preserved():
 
@@ -258,7 +265,7 @@ def test_mixed_output_order_preserved():
         click.echo('err2', err=True)
     runner = CliRunner()
     result = runner.invoke(cli)
-    _tm.obs(290036, (result.output, result.stdout, result.stderr))
+    _tm.obs(290027, (result.output, result.stdout, result.stderr))
 
 def test_exception_does_not_corrupt_next_invoke():
     call_count = 0
@@ -272,12 +279,12 @@ def test_exception_does_not_corrupt_next_invoke():
         click.echo(f'call-{call_count}')
     runner = CliRunner()
     r1 = runner.invoke(cli)
-    _tm.obs(290039, (r1.exit_code, r1.output))
+    _tm.obs(290028, (r1.exit_code, r1.output))
     r2 = runner.invoke(cli)
-    _tm.obs(290041, (r2.exit_code,))
+    _tm.obs(290029, (r2.exit_code,))
     assert isinstance(r2.exception, RuntimeError)
     r3 = runner.invoke(cli)
-    _tm.obs(290042, (r3.exit_code, r3.output))
+    _tm.obs(290030, (r3.exit_code, r3.output))
 
 def test_sys_streams_restored_after_invoke():
     original_stdout = sys.stdout
@@ -292,6 +299,7 @@ def test_sys_streams_restored_after_invoke():
     assert sys.stdout is original_stdout
     assert sys.stderr is original_stderr
     assert sys.stdin is original_stdin
+    _tm.obs(290031, ())
 
 def test_sys_streams_restored_after_exception():
     original_stdout = sys.stdout
@@ -304,6 +312,7 @@ def test_sys_streams_restored_after_exception():
     runner.invoke(cli)
     assert sys.stdout is original_stdout
     assert sys.stderr is original_stderr
+    _tm.obs(290032, ())
 
 @pytest.mark.stress
 @pytest.mark.parametrize('_', range(10000))
@@ -317,7 +326,7 @@ def test_stress_thread_pool_with_exit(_):
         raise SystemExit(1)
     runner = CliRunner()
     result = runner.invoke(cli, ['test'])
-    _tm.obs(290044, (result.exit_code,))
+    _tm.obs(290033, (result.exit_code,))
 
 @pytest.mark.stress
 @pytest.mark.parametrize('_', range(10000))
@@ -330,7 +339,7 @@ def test_stress_logging_sequential_invocations(_):
         click.echo('ok')
     runner = CliRunner()
     result = runner.invoke(cli)
-    _tm.obs(290045, (result.exit_code,))
+    _tm.obs(290034, (result.exit_code,))
 
 @pytest.mark.stress
 @pytest.mark.parametrize('_', range(10000))
@@ -342,5 +351,6 @@ def test_stress_gc_between_invocations(_):
         click.echo('error', err=True)
     runner = CliRunner()
     result = runner.invoke(cli)
-    _tm.obs(290046, (result.exit_code, result.output))
+    _tm.obs(290035, (result.exit_code, result.output))
     gc.collect()
+    _tm.obs(290036, ())

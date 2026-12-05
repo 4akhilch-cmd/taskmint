@@ -168,7 +168,7 @@ def test_c032(runner):
     def cli():
         click.secho('abcdefghijklmnopqrst', fg='green', max_width=10)
     result = runner.invoke(cli, [])
-    _tm.obs(32, (result.exit_code, result.output))
+    _tm.obs(31, (result.exit_code, result.output))
 
 def test_c033(runner):
 
@@ -176,89 +176,89 @@ def test_c033(runner):
     def cli():
         click.echo('abcdefghijklmnopqrst', max_width=None)
     result = runner.invoke(cli, [])
-    _tm.obs(34, (result.exit_code, result.output))
+    _tm.obs(32, (result.exit_code, result.output))
 
 def test_c034():
     s = click.style('abc', fg='red') + click.style('defghijklmnop', fg='blue')
     buf = io.StringIO()
     click.echo(s, file=buf, max_width=8, color=True)
-    _tm.obs(36, (buf.getvalue(),))
+    _tm.obs(33, (buf.getvalue(),))
 
 def test_c035():
     s = click.style('abc', fg='red') + click.style('defghijklmnop', fg='blue')
     buf = io.StringIO()
     click.echo(s, file=buf, max_width=6, color=True)
-    _tm.obs(37, (buf.getvalue(),))
+    _tm.obs(34, (buf.getvalue(),))
 
 def test_c036():
     s = click.style('abc', fg='red') + click.style('defghijklmnop', fg='blue')
     buf = io.StringIO()
     click.echo(s, file=buf, max_width=8, color=False)
-    _tm.obs(38, (buf.getvalue(),))
+    _tm.obs(35, (buf.getvalue(),))
 
 @pytest.mark.parametrize('width', [2, 1, 0, -5])
 def test_c037(width):
     buf = io.StringIO()
-    with _tm.raises(39):
+    with _tm.raises(36):
         click.echo('abcdef', file=buf, max_width=width)
-    _tm.obs(40, (buf.getvalue(),))
+    _tm.obs(37, (buf.getvalue(),))
 
 def test_c038():
     buf = io.StringIO()
     click.echo('abcdefghijklm\r\nxy', file=buf, max_width=10)
-    _tm.obs(41, (buf.getvalue(),))
+    _tm.obs(38, (buf.getvalue(),))
 
 def test_c039():
     buf = io.StringIO()
     click.echo('abcdefghij\r\nx', file=buf, max_width=10)
-    _tm.obs(42, (buf.getvalue(),))
+    _tm.obs(39, (buf.getvalue(),))
 
 @pytest.mark.parametrize('width', [2, 1, 0, -5])
 def test_c040(width):
     buf = io.StringIO()
-    with _tm.raises(43):
+    with _tm.raises(40):
         click.secho('abcdef', fg='green', file=buf, max_width=width, color=True)
-    _tm.obs(44, (buf.getvalue(),))
+    _tm.obs(41, (buf.getvalue(),))
 
 def test_c041():
     buf = io.StringIO()
     click.echo(click.style('abcdef', fg='green'), file=buf, max_width=3, color=True)
-    _tm.obs(45, (buf.getvalue(),))
+    _tm.obs(42, (buf.getvalue(),))
     buf_plain = io.StringIO()
     click.echo(click.style('abcdef', fg='green'), file=buf_plain, max_width=3, color=False)
-    _tm.obs(46, (buf_plain.getvalue(),))
+    _tm.obs(43, (buf_plain.getvalue(),))
     buf_exact = io.StringIO()
     click.echo(click.style('abc', fg='green'), file=buf_exact, max_width=3, color=True)
-    _tm.obs(47, (buf_exact.getvalue(),))
+    _tm.obs(44, (buf_exact.getvalue(),))
 
 def test_c042():
     s = click.style('abc', fg='red') + 'defghijklmnop'
     buf = io.StringIO()
     click.echo(s, file=buf, max_width=8, color=True)
-    _tm.obs(48, (buf.getvalue(),))
+    _tm.obs(45, (buf.getvalue(),))
 
 def test_c043():
-    _tm.obs(49, (click.echo.__doc__, click.secho.__doc__))
+    _tm.obs(46, (click.echo.__doc__, click.secho.__doc__))
 
 def test_c044():
     buf = io.StringIO()
     click.echo('abcdefghijklm\r', file=buf, max_width=8)
-    _tm.obs(53, (buf.getvalue(),))
+    _tm.obs(47, (buf.getvalue(),))
 
 def test_c045():
     buf = io.StringIO()
     click.echo('abcdefgh\rij', file=buf, max_width=8)
-    _tm.obs(54, (buf.getvalue(),))
+    _tm.obs(48, (buf.getvalue(),))
 
 def test_c046():
     buf = io.StringIO()
     click.echo('\x1b[2Kabcdefghij', file=buf, max_width=6, color=True)
-    _tm.obs(55, (buf.getvalue(),))
+    _tm.obs(49, (buf.getvalue(),))
 
 def test_c047():
     buf = io.StringIO()
     click.echo('héllo wörld', file=buf, max_width=8)
-    _tm.obs(56, (buf.getvalue(),))
+    _tm.obs(50, (buf.getvalue(),))
     buf = io.StringIO()
     click.echo('ééééé', file=buf, max_width=5)
-    _tm.obs(57, (buf.getvalue(),))
+    _tm.obs(51, (buf.getvalue(),))

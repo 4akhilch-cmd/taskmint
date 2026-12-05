@@ -1,0 +1,199 @@
+{
+ "file": "tests/test_feature_compact_intword_suffixes.py",
+ "sites": {
+  "0": "True",
+  "1": "__v[0] == '1.5K'",
+  "2": "__raised(__v[0], ('TypeError',), None)",
+  "3": "__raised(__v[0], ('TypeError',), None)",
+  "4": "True",
+  "5": "(__v[0] == f'1.0{__v[1]}') and (__v[2] == f'2.5{__v[1]}')",
+  "6": "((((__v[0] == '1.5K') and (__v[1] == '1.5K')) and (__v[2] == '1.50K')) and (__v[3] == '12.346M')) and (True)",
+  "7": "((((((((__v[0] == '0') and (__v[1] == '1')) and (__v[2] == '42')) and (__v[3] == '999')) and (__v[4] == '999')) and (__v[5] == '500')) and (__v[6] == '-1')) and (__v[7] == '-500')) and (__v[8] == '-999')",
+  "8": "((__v[0] == '1.0K') and (' ' not in __v[0])) and (True)",
+  "9": "(((__v[0] == '1,5M') and (__v[1] == '-2,3K')) and (__v[2] == '1,25K')) and (True)",
+  "10": "((((((__v[0] == '-1.0K') and (__v[1] == '-1.5K')) and (__v[2] == '-2.3M')) and (__v[3] == '-1.0B')) and (__v[4] == '-1.0Dc')) and (__v[5] == '-4.5K')) and (True)",
+  "11": "(__v[0] == '0') and (__v[1] == '0')",
+  "12": "True",
+  "13": "(((((((((__v[0] == '1.0M') and (__v[1] == '1M')) and (__v[2] == '-1.0M')) and (__v[3] == '-1M')) and (__v[4] == '1.0B')) and (__v[5] == '1.00M')) and (__v[6] == '1M')) and (__v[7] == '1.0Sp')) and (__v[8] == '1.0Dc')) and (True)",
+  "14": "(((__v[0] == '999.9K') and (__v[1] == '1000.0Dc')) and (__v[2] == '1000Dc')) and (True)",
+  "15": "(((((((__v[0] == '2 million') and (__v[1] == '1 million')) and (__v[2] == '1.5 million')) and (__v[3] == '1.5K')) and (__v[4] == '2K')) and (__v[5] == '1.25K')) and (__v[6] == '-2M')) and (True)",
+  "16": "((((((__v[0] == '10K') and (__v[1] == '10K')) and (__v[2] == '100K')) and (__v[3] == '10 million')) and (__v[4] == '100 million')) and (__v[5] == '1000Dc')) and (True)",
+  "17": "(((((__v[0] == '2M') and (__v[1] == '1,5M')) and (__v[2] == '10K')) and (__v[3] == '2 million')) and (__v[4] == '1,5 million')) and (True)",
+  "18": "(((((__v[0] == '1000.0Dc') and (__v[1] == '1000Dc')) and (__v[2] == '-1000.0Dc')) and (__v[3] == '5000000.0Dc')) and (__v[4] == '5000000Dc')) and (True)",
+  "19": "(((__v[0].endswith('Dc')) and ('googol' not in __v[0])) and (__v[1] == '1 googol')) and (True)",
+  "20": "(((((__v[0] == 'NaN') and (__v[1] == '+Inf')) and (__v[2] == '-Inf')) and (__v[3] == 'NaN')) and (__v[4] == '+Inf')) and (__v[5] == '-Inf')",
+  "21": "True",
+  "22": "True"
+ },
+ "sequences": {
+  "tests/test_feature_compact_intword_suffixes.py::test_r1_explicit_defaults_match_standard_output": [
+   0
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r1_keyword_only_signature_and_reexport": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r2_compact_all_eleven_suffixes": [
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   5,
+   6
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r2_compact_below_thousand_and_no_space": [
+   7,
+   8
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r2_compact_locale_decimal_separator": [
+   9
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r3_compact_negative_values": [
+   10
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r3_compact_zero_and_negative_zero": [
+   11,
+   11,
+   11,
+   11,
+   12
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r4_compact_non_rollover_and_dc_ceiling": [
+   14
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r4_compact_rounding_rollover_promotes_unit": [
+   13
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r5_strip_zeros_locale_decimal_separator": [
+   17
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r5_strip_zeros_preserves_integer_zeros": [
+   16
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r5_strip_zeros_standard_and_compact": [
+   15
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r6_compact_googol_uses_dc_not_googol": [
+   19
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r6_compact_very_large_scales_against_dc": [
+   18
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r7_non_finite_floats_across_flags": [
+   20,
+   20,
+   20,
+   20,
+   21
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r7_non_numeric_and_none_return_str": [
+   22
+  ]
+ },
+ "sizes": {
+  "tests/test_feature_compact_intword_suffixes.py::test_r1_explicit_defaults_match_standard_output": [
+   null
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r1_keyword_only_signature_and_reexport": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r2_compact_all_eleven_suffixes": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r2_compact_below_thousand_and_no_space": [
+   null,
+   null
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r2_compact_locale_decimal_separator": [
+   null
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r3_compact_negative_values": [
+   null
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r3_compact_zero_and_negative_zero": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r4_compact_non_rollover_and_dc_ceiling": [
+   null
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r4_compact_rounding_rollover_promotes_unit": [
+   null
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r5_strip_zeros_locale_decimal_separator": [
+   null
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r5_strip_zeros_preserves_integer_zeros": [
+   null
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r5_strip_zeros_standard_and_compact": [
+   null
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r6_compact_googol_uses_dc_not_googol": [
+   null
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r6_compact_very_large_scales_against_dc": [
+   null
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r7_non_finite_floats_across_flags": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_compact_intword_suffixes.py::test_r7_non_numeric_and_none_return_str": [
+   null
+  ]
+ },
+ "params": {},
+ "names": {
+  "test_c001": "test_r1_explicit_defaults_match_standard_output",
+  "test_c002": "test_r1_keyword_only_signature_and_reexport",
+  "test_c003": "test_r2_compact_all_eleven_suffixes",
+  "test_c004": "test_r2_compact_below_thousand_and_no_space",
+  "test_c005": "test_r2_compact_locale_decimal_separator",
+  "test_c006": "test_r3_compact_negative_values",
+  "test_c007": "test_r3_compact_zero_and_negative_zero",
+  "test_c008": "test_r4_compact_rounding_rollover_promotes_unit",
+  "test_c009": "test_r4_compact_non_rollover_and_dc_ceiling",
+  "test_c010": "test_r5_strip_zeros_standard_and_compact",
+  "test_c011": "test_r5_strip_zeros_preserves_integer_zeros",
+  "test_c012": "test_r5_strip_zeros_locale_decimal_separator",
+  "test_c013": "test_r6_compact_very_large_scales_against_dc",
+  "test_c014": "test_r6_compact_googol_uses_dc_not_googol",
+  "test_c015": "test_r7_non_finite_floats_across_flags",
+  "test_c016": "test_r7_non_numeric_and_none_return_str"
+ },
+ "asserts_total": 79,
+ "asserts_sealed": 73,
+ "raises_total": 2,
+ "raises_sealed": 2,
+ "asserts_open_with_literals": 5,
+ "tests_without_sealed_check": []
+}

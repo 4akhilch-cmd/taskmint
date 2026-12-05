@@ -1,0 +1,370 @@
+{
+ "file": "tests/test_feature_natural_list_formatting_options.py",
+ "sites": {
+  "0": "True",
+  "1": "__raised(__v[0], ('TypeError',), None)",
+  "2": "True",
+  "3": "(__v[0] == '1, 2, and three') and (__v[1] == 1)",
+  "4": "((__v[0] == 'alpha, beta or gamma') and (__v[1] == 'only')) and (True)",
+  "5": "__v[0] == ''",
+  "6": "__v[0] == '42'",
+  "7": "True",
+  "8": "(((((__v[0] == 'a or b') and (__v[1] == 'a, b or c')) and (__v[2] == 'a, b, c nor d')) and (__v[3] == 'a, b & c')) and (__v[4] == 'a, b and c')) and (True)",
+  "9": "__raised(__v[0], ('ValueError',), '^conjunction must be a non-empty string$')",
+  "10": "__raised(__v[0], ('ValueError',), '^conjunction must be a non-empty string$')",
+  "11": "True",
+  "12": "((((__v[0] == 'a, b, and c') and (__v[1] == 'a, b, c, and d')) and (__v[2] == 'a, b, or c')) and (__v[3] == 'a, b and c')) and (True)",
+  "13": "((__v[0] == 'a and b') and (__v[1] == 'a or b')) and (True)",
+  "14": "(((((__v[0] == 'a, b and 3 more') and (__v[1] == 'a, b, c and 2 more')) and (__v[2] == 'a and 1 more')) and (__v[3] == 'a, b and 3 others')) and (__v[4] == 'a, b and others')) and (True)",
+  "15": "(__v[0] == 'a, b, and 3 more') and (__v[1] == 'a and 2 more')",
+  "16": "True",
+  "17": "((((__v[0] == 'a, b and c') and (__v[1] == 'a, b and c')) and (__v[2] == 'a, b, and c')) and (__v[3] == 'a and b')) and (True)",
+  "18": "__raised(__v[0], ('ValueError',), '^max_items must be a positive integer$')",
+  "19": "__raised(__v[0], ('ValueError',), '^max_items must be a positive integer$')",
+  "20": "True",
+  "21": "__raised(__v[0], ('ValueError',), '^overflow_format must be a valid format string$')",
+  "22": "__raised(__v[0], ('ValueError',), '^overflow_format must be a valid format string$')",
+  "23": "True",
+  "24": "__raised(__v[0], ('ValueError',), '^conjunction must be a non-empty string$')",
+  "25": "__raised(__v[0], ('ValueError',), '^max_items must be a positive integer$')",
+  "26": "__raised(__v[0], ('ValueError',), '^overflow_format must be a valid format string$')",
+  "27": "True"
+ },
+ "sequences": {
+  "tests/test_feature_natural_list_formatting_options.py::test_r1_explicit_defaults_match_existing_output": [
+   0
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r1_new_parameters_are_keyword_only_with_expected_defaults": [
+   1,
+   2
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r2_empty_and_single_item_ignore_formatting_options": [
+   5,
+   5,
+   5,
+   6,
+   6,
+   6,
+   7
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r2_iterable_types_single_pass_and_str_conversion": [
+   3,
+   4
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_custom_conjunction_two_and_more_items": [
+   8
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_invalid_conjunction_raises_value_error[   ]": [
+   9,
+   10,
+   11
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_invalid_conjunction_raises_value_error[ ]": [
+   9,
+   10,
+   11
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_invalid_conjunction_raises_value_error[123]": [
+   9,
+   10,
+   11
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_invalid_conjunction_raises_value_error[True]": [
+   9,
+   10,
+   11
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_invalid_conjunction_raises_value_error[\\t\\n]": [
+   9,
+   10,
+   11
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_invalid_conjunction_raises_value_error[]": [
+   9,
+   10,
+   11
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_invalid_conjunction_raises_value_error[bad_conj6]": [
+   9,
+   10,
+   11
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r4_oxford_comma_three_or_more_tokens": [
+   12
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r4_oxford_comma_two_tokens_has_no_comma": [
+   13
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r5_max_items_combined_with_oxford_comma_and_conjunction": [
+   15,
+   16
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r5_max_items_equal_or_larger_than_length_no_overflow": [
+   17
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r5_max_items_truncates_with_default_and_custom_overflow_format": [
+   14
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[-1]": [
+   18,
+   19,
+   20
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[-50]": [
+   18,
+   19,
+   20
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[0]": [
+   18,
+   19,
+   20
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[1.5]": [
+   18,
+   19,
+   20
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[2.0]": [
+   18,
+   19,
+   20
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[2]": [
+   18,
+   19,
+   20
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[False]": [
+   18,
+   19,
+   20
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[True]": [
+   18,
+   19,
+   20
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[bad_max8]": [
+   18,
+   19,
+   20
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_overflow_format_raises_value_error[123]": [
+   21,
+   22,
+   23
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_overflow_format_raises_value_error[None]": [
+   21,
+   22,
+   23
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_overflow_format_raises_value_error[{count]": [
+   21,
+   22,
+   23
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_overflow_format_raises_value_error[{count} {extra}]": [
+   21,
+   22,
+   23
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_overflow_format_raises_value_error[{other}]": [
+   21,
+   22,
+   23
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_overflow_format_raises_value_error[{}]": [
+   21,
+   22,
+   23
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_validation_runs_before_iterating_items": [
+   24,
+   25,
+   26,
+   27
+  ]
+ },
+ "sizes": {
+  "tests/test_feature_natural_list_formatting_options.py::test_r1_explicit_defaults_match_existing_output": [
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r1_new_parameters_are_keyword_only_with_expected_defaults": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r2_empty_and_single_item_ignore_formatting_options": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r2_iterable_types_single_pass_and_str_conversion": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_custom_conjunction_two_and_more_items": [
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_invalid_conjunction_raises_value_error[   ]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_invalid_conjunction_raises_value_error[ ]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_invalid_conjunction_raises_value_error[123]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_invalid_conjunction_raises_value_error[True]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_invalid_conjunction_raises_value_error[\\t\\n]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_invalid_conjunction_raises_value_error[]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_invalid_conjunction_raises_value_error[bad_conj6]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r4_oxford_comma_three_or_more_tokens": [
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r4_oxford_comma_two_tokens_has_no_comma": [
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r5_max_items_combined_with_oxford_comma_and_conjunction": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r5_max_items_equal_or_larger_than_length_no_overflow": [
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r5_max_items_truncates_with_default_and_custom_overflow_format": [
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[-1]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[-50]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[0]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[1.5]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[2.0]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[2]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[False]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[True]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[bad_max8]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_overflow_format_raises_value_error[123]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_overflow_format_raises_value_error[None]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_overflow_format_raises_value_error[{count]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_overflow_format_raises_value_error[{count} {extra}]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_overflow_format_raises_value_error[{other}]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_overflow_format_raises_value_error[{}]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_validation_runs_before_iterating_items": [
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "params": {},
+ "names": {
+  "test_c001": "test_r1_explicit_defaults_match_existing_output",
+  "test_c002": "test_r1_new_parameters_are_keyword_only_with_expected_defaults",
+  "test_c003": "test_r2_iterable_types_single_pass_and_str_conversion",
+  "test_c004": "test_r2_empty_and_single_item_ignore_formatting_options",
+  "test_c005": "test_r3_custom_conjunction_two_and_more_items",
+  "test_c006": "test_r3_invalid_conjunction_raises_value_error",
+  "test_c007": "test_r4_oxford_comma_three_or_more_tokens",
+  "test_c008": "test_r4_oxford_comma_two_tokens_has_no_comma",
+  "test_c009": "test_r5_max_items_truncates_with_default_and_custom_overflow_format",
+  "test_c010": "test_r5_max_items_combined_with_oxford_comma_and_conjunction",
+  "test_c011": "test_r5_max_items_equal_or_larger_than_length_no_overflow",
+  "test_c012": "test_r6_invalid_max_items_raises_value_error",
+  "test_c013": "test_r6_invalid_overflow_format_raises_value_error",
+  "test_c014": "test_r6_validation_runs_before_iterating_items"
+ },
+ "asserts_total": 35,
+ "asserts_sealed": 28,
+ "raises_total": 10,
+ "raises_sealed": 10,
+ "asserts_open_with_literals": 3,
+ "tests_without_sealed_check": []
+}

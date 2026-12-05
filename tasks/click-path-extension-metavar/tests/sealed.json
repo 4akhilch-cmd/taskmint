@@ -2,124 +2,134 @@
  "file": "tests/test_feature_path_extension_metavar.py",
  "sites": {
   "0": "__v[0] == 0",
-  "1": "__v[0] == 0",
-  "2": "((__v[0] == 0) and ('--cfg FILE' in __v[1])) and ('FILE[' not in __v[1])",
+  "1": "True",
+  "2": "__v[0] == 0",
+  "3": "True",
+  "4": "(((__v[0] == 0) and ('--cfg FILE' in __v[1])) and ('FILE[' not in __v[1])) and (True)",
   "5": "__v[0] == 0",
-  "6": "__v[0] == 0",
-  "7": "(__v[0] == 2) and (\"Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).\" in __v[1])",
-  "9": "(__v[0] == 2) and (\"Invalid value for '--cfg': File 'a.md' does not have an allowed extension (.json, .yaml).\" in __v[1])",
-  "11": "(__v[0] == 0) and ('--cfg FILE[.json|.yaml]' in __v[1])",
-  "13": "((__v[0] == 0) and ('Usage: cli [OPTIONS]' in __v[1])) and ('--cfg FILE[.json|.yaml]' in __v[1])",
-  "16": "((__v[0] == 0) and ('--cfg FILE[.yaml|.json]' in __v[1])) and ('Usage: cli [OPTIONS]' in __v[1])",
-  "19": "__v[0] == 0",
-  "20": "(__v[0] == 2) and (\"Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).\" in __v[1])",
-  "22": "((__v[0] == 0) and ('--cfg FILE[.json|.yaml]' in __v[1])) and ('Usage: cli [OPTIONS]' in __v[1])",
-  "25": "(__v[0] == 2) and (\"Invalid value for '--cfg': File 'missing.txt' does not exist.\" in __v[1])",
-  "27": "(__v[0] == 2) and (\"Invalid value for '--cfg': File 'missing.json' does not exist.\" in __v[1])",
-  "29": "(__v[0] == 2) and (\"Invalid value for '--cfg': File 'a' does not have an allowed extension (.json).\" in __v[1])",
-  "31": "(__v[0] == 2) and (\"Invalid value for '--cfg': File 'data' does not have an allowed extension (.yaml).\" in __v[1])",
-  "33": "__v[0] == 0",
-  "34": "((__v[0] == 0) and ('--cfg FILE[.json]' in __v[1])) and ('Usage: cli [OPTIONS]' in __v[1])",
-  "37": "(__v[0] == 2) and (\"Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).\" in __v[1])",
-  "39": "(__v[0] == 0) and (__v[1] == 'a.json')",
-  "41": "__v[0] == 0",
-  "42": "(__v[0] == 2) and (\"File 'a.tar.gz' does not have an allowed extension (.tar).\" in __v[1])",
-  "44": "(__v[0] == 2) and (\"Invalid value for '--cfg': File 'out.txt' does not have an allowed extension (.json).\" in __v[1])",
-  "46": "(__v[0] == 0) and (__v[1] == 'out.json')",
-  "48": "(__v[0] == 0) and (__v[1] == '-')",
-  "50": "(__v[0] == 2) and (\"File '-' does not have an allowed extension (.json).\" in __v[1])",
-  "52": "(__v[0] == 2) and ('does not have an allowed extension (.json).' in __v[1])",
-  "54": "((__v[0] == 0) and ('Usage: cli [OPTIONS] SRC' in __v[1])) and ('--cfg FILE[.json]' in __v[1])"
+  "6": "True",
+  "7": "__v[0] == 0",
+  "8": "True",
+  "9": "((__v[0] == 2) and (\"Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).\" in __v[1])) and (True)",
+  "10": "((__v[0] == 2) and (\"Invalid value for '--cfg': File 'a.md' does not have an allowed extension (.json, .yaml).\" in __v[1])) and (True)",
+  "11": "((__v[0] == 0) and ('--cfg FILE[.json|.yaml]' in __v[1])) and (True)",
+  "12": "(((__v[0] == 0) and ('Usage: cli [OPTIONS]' in __v[1])) and ('--cfg FILE[.json|.yaml]' in __v[1])) and (True)",
+  "13": "(((__v[0] == 0) and ('--cfg FILE[.yaml|.json]' in __v[1])) and ('Usage: cli [OPTIONS]' in __v[1])) and (True)",
+  "14": "__v[0] == 0",
+  "15": "True",
+  "16": "((__v[0] == 2) and (\"Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).\" in __v[1])) and (True)",
+  "17": "(((__v[0] == 0) and ('--cfg FILE[.json|.yaml]' in __v[1])) and ('Usage: cli [OPTIONS]' in __v[1])) and (True)",
+  "18": "((__v[0] == 2) and (\"Invalid value for '--cfg': File 'missing.txt' does not exist.\" in __v[1])) and (True)",
+  "19": "((__v[0] == 2) and (\"Invalid value for '--cfg': File 'missing.json' does not exist.\" in __v[1])) and (True)",
+  "20": "((__v[0] == 2) and (\"Invalid value for '--cfg': File 'a' does not have an allowed extension (.json).\" in __v[1])) and (True)",
+  "21": "((__v[0] == 2) and (\"Invalid value for '--cfg': File 'data' does not have an allowed extension (.yaml).\" in __v[1])) and (True)",
+  "22": "(__v[0] == 0) and (True)",
+  "23": "(((__v[0] == 0) and ('--cfg FILE[.json]' in __v[1])) and ('Usage: cli [OPTIONS]' in __v[1])) and (True)",
+  "24": "((__v[0] == 2) and (\"Invalid value for '--cfg': File 'a.txt' does not have an allowed extension (.json, .yaml).\" in __v[1])) and (True)",
+  "25": "((__v[0] == 0) and (__v[1] == 'a.json')) and (True)",
+  "26": "__v[0] == 0",
+  "27": "((__v[0] == 2) and (\"File 'a.tar.gz' does not have an allowed extension (.tar).\" in __v[1])) and (True)",
+  "28": "(__v[0] == 2) and (\"Invalid value for '--cfg': File 'out.txt' does not have an allowed extension (.json).\" in __v[1])",
+  "29": "((__v[0] == 0) and (__v[1] == 'out.json')) and (True)",
+  "30": "((__v[0] == 0) and (__v[1] == '-')) and (True)",
+  "31": "((__v[0] == 2) and (\"File '-' does not have an allowed extension (.json).\" in __v[1])) and (True)",
+  "32": "((__v[0] == 2) and ('does not have an allowed extension (.json).' in __v[1])) and (True)",
+  "33": "(((__v[0] == 0) and ('Usage: cli [OPTIONS] SRC' in __v[1])) and ('--cfg FILE[.json]' in __v[1])) and (True)"
  },
  "sequences": {
   "tests/test_feature_path_extension_metavar.py::test_r1_argument_help_unchanged_without_extensions": [
-   54
+   33
   ],
   "tests/test_feature_path_extension_metavar.py::test_r1_no_extensions_accepts_any_suffix": [
-   0
-  ],
-  "tests/test_feature_path_extension_metavar.py::test_r1_no_extensions_accepts_no_suffix": [
+   0,
    1
   ],
+  "tests/test_feature_path_extension_metavar.py::test_r1_no_extensions_accepts_no_suffix": [
+   2,
+   3
+  ],
   "tests/test_feature_path_extension_metavar.py::test_r1_no_extensions_help_metavar_unchanged": [
-   2
+   4
   ],
   "tests/test_feature_path_extension_metavar.py::test_r2_allowed_suffixes_accepted": [
    5,
-   5
-  ],
-  "tests/test_feature_path_extension_metavar.py::test_r2_allowed_suffixes_case_insensitive": [
-   6,
-   6,
-   6,
+   5,
    6
   ],
+  "tests/test_feature_path_extension_metavar.py::test_r2_allowed_suffixes_case_insensitive": [
+   7,
+   7,
+   7,
+   7,
+   8
+  ],
   "tests/test_feature_path_extension_metavar.py::test_r2_extension_constraint_without_exists_accepts": [
-   39
+   25
   ],
   "tests/test_feature_path_extension_metavar.py::test_r2_single_extension_metavar": [
-   34
+   23
   ],
   "tests/test_feature_path_extension_metavar.py::test_r3_disallowed_suffix_exact_message": [
-   7
-  ],
-  "tests/test_feature_path_extension_metavar.py::test_r3_disallowed_suffix_other_extension": [
    9
   ],
+  "tests/test_feature_path_extension_metavar.py::test_r3_disallowed_suffix_other_extension": [
+   10
+  ],
   "tests/test_feature_path_extension_metavar.py::test_r3_extension_constraint_without_exists": [
-   37
+   24
   ],
   "tests/test_feature_path_extension_metavar.py::test_r4_extension_order_preserved": [
-   16
+   13
   ],
   "tests/test_feature_path_extension_metavar.py::test_r4_help_metavar_shows_extensions": [
    11
   ],
   "tests/test_feature_path_extension_metavar.py::test_r4_usage_line_unchanged_option_line_shows_extensions": [
-   13
+   12
   ],
   "tests/test_feature_path_extension_metavar.py::test_r5_dotless_extensions_metavar": [
-   22
+   17
   ],
   "tests/test_feature_path_extension_metavar.py::test_r5_dotless_extensions_reject_disallowed": [
-   20
+   16
   ],
   "tests/test_feature_path_extension_metavar.py::test_r5_dotless_extensions_validate": [
-   19,
-   19,
-   19
+   14,
+   14,
+   14,
+   15
   ],
   "tests/test_feature_path_extension_metavar.py::test_r6_missing_path_priority": [
-   25
+   18
   ],
   "tests/test_feature_path_extension_metavar.py::test_r6_missing_path_priority_with_allowed_suffix": [
-   27
+   19
   ],
   "tests/test_feature_path_extension_metavar.py::test_r7_no_suffix_accepted_when_no_constraint": [
-   33
+   22
   ],
   "tests/test_feature_path_extension_metavar.py::test_r7_no_suffix_rejected": [
-   29
+   20
   ],
   "tests/test_feature_path_extension_metavar.py::test_r7_no_suffix_rejected_single_extension_message": [
-   31
+   21
   ],
   "tests/test_feature_path_extension_metavar.py::test_r8_dash_checked_without_allow_dash": [
-   50
+   31
   ],
   "tests/test_feature_path_extension_metavar.py::test_r8_dash_exempt_with_allow_dash": [
-   48
+   30
   ],
   "tests/test_feature_path_extension_metavar.py::test_r8_dot_in_parent_directory_is_not_a_suffix": [
-   52
+   32
   ],
   "tests/test_feature_path_extension_metavar.py::test_r8_multi_dot_uses_last_suffix": [
-   41,
-   42
+   26,
+   27
   ],
   "tests/test_feature_path_extension_metavar.py::test_r8_nonexistent_output_file_checked": [
-   44,
-   46
+   28,
+   29
   ]
  },
  "sizes": {
@@ -136,9 +146,11 @@
    ]
   ],
   "tests/test_feature_path_extension_metavar.py::test_r1_no_extensions_accepts_any_suffix": [
+   null,
    null
   ],
   "tests/test_feature_path_extension_metavar.py::test_r1_no_extensions_accepts_no_suffix": [
+   null,
    null
   ],
   "tests/test_feature_path_extension_metavar.py::test_r1_no_extensions_help_metavar_unchanged": [
@@ -155,9 +167,11 @@
   ],
   "tests/test_feature_path_extension_metavar.py::test_r2_allowed_suffixes_accepted": [
    null,
+   null,
    null
   ],
   "tests/test_feature_path_extension_metavar.py::test_r2_allowed_suffixes_case_insensitive": [
+   null,
    null,
    null,
    null,
@@ -277,6 +291,7 @@
   "tests/test_feature_path_extension_metavar.py::test_r5_dotless_extensions_validate": [
    null,
    null,
+   null,
    null
   ],
   "tests/test_feature_path_extension_metavar.py::test_r6_missing_path_priority": [
@@ -352,7 +367,7 @@
      0
     ],
     [
-     262,
+     146,
      4
     ]
    ]

@@ -1,0 +1,305 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..0b38770 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -65,6 +65,7 @@ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
+ from .types import Tuple as Tuple
++from .types import UnionType as UnionType
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+ from .utils import echo as echo
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..39c28cf 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -715,6 +715,21 @@ class Context:
+ 
+         return exit_result
+ 
++    def _checkpoint_resources(self) -> ExitStack:
++        prev = self._exit_stack
++        self._exit_stack = ExitStack()
++        return prev
++
++    def _rollback_resources(self, prev: ExitStack) -> None:
++        branch_stack = self._exit_stack
++        self._exit_stack = prev
++        branch_stack.close()
++
++    def _commit_resources(self, prev: ExitStack) -> None:
++        branch_stack = self._exit_stack
++        self._exit_stack = prev
++        self._exit_stack.push(branch_stack)
++
+     @property
+     def command_path(self) -> str:
+         """The computed command path.  This is used for the ``usage``
+@@ -3497,6 +3512,16 @@ class Option(Parameter):
+ 
+             if range_str:
+                 extra["range"] = range_str
++        elif isinstance(self.type, types.UnionType):
++            ranges = [
++                r
++                for ty in self.type.types
++                if isinstance(ty, types._NumberRangeBase)
++                and (r := ty._describe_range())
++            ]
++            ranges = list(dict.fromkeys(ranges))
++            if ranges:
++                extra["range"] = " | ".join(ranges)
+ 
+         if self.required:
+             extra["required"] = "required"
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..2dbd1a4 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -18,9 +18,11 @@ from ._compat import strip_ansi
+ from .exceptions import Abort
+ from .exceptions import UsageError
+ from .globals import resolve_color_default
++from .types import _is_python_union
+ from .types import Choice
+ from .types import convert_type
+ from .types import ParamType
++from .types import UnionType
+ from .utils import _LazyFile
+ from .utils import echo
+ 
+@@ -114,8 +116,20 @@ def _build_prompt(
+     type: object | None = None,
+ ) -> str:
+     prompt = text
+-    if type is not None and show_choices and isinstance(type, Choice):
+-        prompt += f" ({', '.join(map(str, type.choices))})"
++    if type is not None and show_choices:
++        if isinstance(type, Choice):
++            prompt += f" ({', '.join(map(str, type.choices))})"
++        elif isinstance(type, UnionType):
++            choices = list(
++                dict.fromkeys(
++                    str(c)
++                    for member in type.types
++                    if isinstance(member, Choice)
++                    for c in member.choices
++                )
++            )
++            if choices:
++                prompt += f" ({', '.join(choices)})"
+     default_preview = ""
+     if show_default:
+         if isinstance(show_default, str):
+@@ -244,11 +258,15 @@ def prompt(
+                 echo(None, err=err)
+             raise Abort() from None
+ 
++    prompt_type: object | None = type
+     if value_proc is None:
+         value_proc = convert_type(type, default)
++        prompt_type = value_proc
++    elif _is_python_union(type):
++        prompt_type = convert_type(type, default)
+ 
+     prompt = _build_prompt(
+-        text, prompt_suffix, show_default, default, show_choices, type
++        text, prompt_suffix, show_default, default, show_choices, prompt_type
+     )
+ 
+     if confirmation_prompt:
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..7486095 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -6,6 +6,7 @@ import enum
+ import os
+ import stat
+ import sys
++import types as _pytypes
+ import typing as t
+ import uuid
+ from datetime import datetime
+@@ -238,6 +239,16 @@ class ParamType(t.Generic[_ValueT_co, _InputT_contra], abc.ABC):
+         """
+         return []
+ 
++    def __or__(self, other: t.Any) -> UnionType:
++        if not _is_valid_union_operand(other):
++            return NotImplemented
++        return UnionType([self, other])
++
++    def __ror__(self, other: t.Any) -> UnionType:
++        if not _is_valid_union_operand(other):
++            return NotImplemented
++        return UnionType([other, self])
++
+ 
+ class CompositeParamType(ParamType[_ValueT_co]):
+     is_composite: t.ClassVar[bool] = True
+@@ -1308,6 +1319,154 @@ class Tuple(CompositeParamType[tuple[t.Any, ...]]):
+         )
+ 
+ 
++def _is_python_union(ty: t.Any) -> bool:
++    return isinstance(ty, _pytypes.UnionType) or t.get_origin(ty) is t.Union
++
++
++def _is_valid_union_operand(other: t.Any) -> bool:
++    if other is None or other is type(None):
++        return True
++    if isinstance(other, (ParamType, type, tuple)):
++        return True
++    if _is_python_union(other):
++        return True
++    return callable(other)
++
++
++class UnionTypeInfoDict(ParamTypeInfoDict):
++    types: cabc.Sequence[ParamTypeInfoDict]
++
++
++class UnionType(ParamType[t.Any]):
++    """A disjunctive parameter type that accepts values matching any of
++    several member :class:`ParamType` instances, tried in declaration
++    order.
++
++    :param types: Sequence of member types, :class:`ParamType`
++        instances, tuples of types, or union expressions.
++    :param name: Optional explicit name for the union type.
++    """
++
++    def __init__(
++        self,
++        types: cabc.Sequence[t.Any],
++        name: str | None = None,
++    ) -> None:
++        flat: list[ParamType[t.Any]] = []
++
++        def _collect(item: t.Any) -> None:
++            if item is None or item is type(None):
++                raise TypeError(
++                    "UnionType does not accept None or NoneType;"
++                    " use required=False or default=None instead."
++                )
++            if isinstance(item, UnionType):
++                flat.extend(item.types)
++                return
++            if _is_python_union(item):
++                for arg in t.get_args(item):
++                    _collect(arg)
++                return
++            flat.append(convert_type(item))
++
++        for item in types:
++            _collect(item)
++
++        if len(flat) < 2:
++            raise TypeError("UnionType requires at least two types.")
++
++        arities = {ty.arity for ty in flat}
++        if len(arities) != 1:
++            raise TypeError("All UnionType members must have the same arity.")
++
++        self.types: tuple[ParamType[t.Any], ...] = tuple(flat)
++        self._arity: int = flat[0].arity
++        self._name: str | None = name
++
++    @property
++    def name(self) -> str:  # type: ignore[override]
++        if self._name is not None:
++            return self._name
++        return "|".join(dict.fromkeys(ty.name for ty in self.types))
++
++    @property
++    def arity(self) -> int:  # type: ignore[override]
++        return self._arity
++
++    @property
++    def is_composite(self) -> bool:  # type: ignore[override]
++        return self._arity > 1
++
++    @property
++    def envvar_list_splitter(self) -> str | None:  # type: ignore[override]
++        for ty in self.types:
++            if ty.envvar_list_splitter is not None:
++                return ty.envvar_list_splitter
++        return None
++
++    def to_info_dict(self) -> UnionTypeInfoDict:
++        return {
++            "types": [ty.to_info_dict() for ty in self.types],
++            **super().to_info_dict(),
++        }
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str:
++        parts: list[str] = []
++        for ty in self.types:
++            mv = ty.get_metavar(param=param, ctx=ctx)
++            if mv is None:
++                mv = ty.name.upper()
++            parts.append(mv)
++        return "|".join(dict.fromkeys(parts))
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.Any:
++        errors: list[str] = []
++
++        for ty in self.types:
++            checkpoint = ctx._checkpoint_resources() if ctx is not None else None
++            try:
++                result = ty.convert(value, param, ctx)
++            except BadParameter as e:
++                if ctx is not None and checkpoint is not None:
++                    ctx._rollback_resources(checkpoint)
++                errors.append(e.message)
++            except BaseException:
++                if ctx is not None and checkpoint is not None:
++                    ctx._rollback_resources(checkpoint)
++                raise
++            else:
++                if ctx is not None and checkpoint is not None:
++                    ctx._commit_resources(checkpoint)
++                return result
++
++        self.fail("; ".join(errors), param=param, ctx=ctx)
++
++    def shell_complete(
++        self, ctx: Context, param: Parameter, incomplete: str
++    ) -> list[CompletionItem]:
++        plain: list[CompletionItem] = []
++        other: list[CompletionItem] = []
++        seen: set[tuple[str, t.Any]] = set()
++
++        for ty in self.types:
++            for item in ty.shell_complete(ctx, param, incomplete):
++                key = (item.type, item.value)
++                if key in seen:
++                    continue
++                seen.add(key)
++                if item.type == "plain":
++                    plain.append(item)
++                else:
++                    other.append(item)
++
++        return plain + other
++
++    def __repr__(self) -> str:
++        return f"UnionType({list(self.types)!r})"
++
++
+ def _guess_type(
+     ty: type[t.Any] | ParamType[t.Any] | None,
+     default: t.Any | None,
+@@ -1363,6 +1522,9 @@ def convert_type(
+     guessed = _guess_type(ty, default)
+     is_guessed = guessed is not ty
+ 
++    if _is_python_union(guessed):
++        return UnionType(t.get_args(guessed))
++
+     if isinstance(guessed, tuple):
+         return Tuple(guessed)
+ 

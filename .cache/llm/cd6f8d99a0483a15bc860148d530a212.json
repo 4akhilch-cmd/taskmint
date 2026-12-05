@@ -1,0 +1,9 @@
+{
+ "model": "groq:openai/gpt-oss-120b",
+ "role": "fairness",
+ "text": "{\n  \"verdict\": \"solver_bug\",\n  \"rule\": \"R3\",\n  \"quote\": \"All escape sequences of a truncated line are kept, in their original order; the marker `...` is inserted immediately after the last retained visible character, before any escape sequences that follow it.\",\n  \"explanation\": \"In _truncate_to_width the code appends ANSI segments as they are encountered before inserting the truncation marker. When a line exceeds max_width, the marker is added after the blue style start (an ANSI sequence) instead of before it, violating R3. The logic that adds \\\"...\\\" should insert it before any subsequent ANSI sequences, but the current implementation adds it after them.\"\n}",
+ "prompt_tokens": 3046,
+ "output_tokens": 1172,
+ "seconds": 3.02,
+ "ts": 1796479383.1359503
+}

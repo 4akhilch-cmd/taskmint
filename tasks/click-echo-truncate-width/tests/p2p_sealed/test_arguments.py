@@ -42,12 +42,13 @@ def test_nargs_tup_composite(runner, opts):
     _tm.obs(110002, (result.exception, result.output.splitlines()))
 
 def test_nargs_mismatch_with_tuple_type():
-    with _tm.raises(110004):
+    with _tm.raises(110003):
 
         @click.command()
         @click.argument('test', type=(str, int), nargs=3)
         def cli(_):
             pass
+    _tm.obs(110004, ())
 
 def test_nargs_err(runner):
 
@@ -73,6 +74,7 @@ def test_bytes_args(runner, monkeypatch):
     stdin.encoding = 'utf-8'
     monkeypatch.setattr(sys, 'stdin', stdin)
     runner.invoke(from_bytes, ['Something outside of ASCII range: 林'.encode()], catch_exceptions=False)
+    _tm.obs(110007, ())
 
 def test_file_args(runner, tmp_path):
 
@@ -89,7 +91,7 @@ def test_file_args(runner, tmp_path):
     result = runner.invoke(inout, ['-', str(hello)], input='Hey!')
     _tm.obs(110008, (result.output, result.exit_code, hello.read_bytes()))
     result = runner.invoke(inout, [str(hello), '-'])
-    _tm.obs(110011, (result.output, result.exit_code))
+    _tm.obs(110009, (result.output, result.exit_code))
 
 def test_path_allow_dash(runner):
 
@@ -98,7 +100,7 @@ def test_path_allow_dash(runner):
     def foo(input):
         click.echo(input)
     result = runner.invoke(foo, ['-'])
-    _tm.obs(110013, (result.output, result.exit_code))
+    _tm.obs(110010, (result.output, result.exit_code))
 
 def test_file_atomics(runner, tmp_path):
 
@@ -109,11 +111,11 @@ def test_file_atomics(runner, tmp_path):
         output.flush()
         with open(output.name, 'rb') as f:
             old_content = f.read()
-            _tm.obs(110015, (old_content,))
+            _tm.obs(110011, (old_content,))
     foo = tmp_path / 'foo.txt'
     foo.write_bytes(b'OLD\n')
     result = runner.invoke(inout, [str(foo)], input='Hey!', catch_exceptions=False)
-    _tm.obs(110016, (result.output, result.exit_code, foo.read_bytes()))
+    _tm.obs(110012, (result.output, result.exit_code, foo.read_bytes()))
 
 def test_stdout_default(runner):
 
@@ -124,8 +126,9 @@ def test_stdout_default(runner):
         output.flush()
     result = runner.invoke(inout, [])
     assert not result.exception
-    _tm.obs(110019, (result.output, result.stdout))
+    _tm.obs(110013, (result.output, result.stdout))
     assert not result.stderr
+    _tm.obs(110014, ())
 
 @pytest.mark.parametrize(('nargs', 'value', 'expect'), [(2, '', None), (2, 'a', 'Takes 2 values but 1 was given.'), (2, 'a b', ('a', 'b')), (2, 'a b c', 'Takes 2 values but 3 were given.'), (-1, 'a b c', ('a', 'b', 'c')), (-1, '', ())])
 def test_nargs_envvar(runner, nargs, value, expect):
@@ -141,9 +144,10 @@ def test_nargs_envvar(runner, nargs, value, expect):
     result = runner.invoke(cmd, env={'X': value}, standalone_mode=False)
     if isinstance(expect, str):
         assert isinstance(result.exception, click.BadParameter)
-        _tm.obs(110021, (result.exception.format_message(),))
+        _tm.obs(110015, (result.exception.format_message(),))
     else:
-        _tm.obs(110022, (result.return_value,))
+        _tm.obs(110016, (result.return_value,))
+    _tm.obs(110017, ())
 
 def test_nargs_envvar_only_if_values_empty(runner):
 
@@ -152,9 +156,9 @@ def test_nargs_envvar_only_if_values_empty(runner):
     def cli(arg):
         return arg
     result = runner.invoke(cli, ['a', 'b'], standalone_mode=False)
-    _tm.obs(110023, (result.return_value,))
+    _tm.obs(110018, (result.return_value,))
     result = runner.invoke(cli, env={'X': 'a'}, standalone_mode=False)
-    _tm.obs(110024, (result.return_value,))
+    _tm.obs(110019, (result.return_value,))
 
 def test_empty_nargs(runner):
 
@@ -163,14 +167,14 @@ def test_empty_nargs(runner):
     def cmd(arg):
         click.echo(f"arg:{'|'.join(arg)}")
     result = runner.invoke(cmd, [])
-    _tm.obs(110025, (result.exit_code, result.output))
+    _tm.obs(110020, (result.exit_code, result.output))
 
     @click.command()
     @click.argument('arg', nargs=-1, required=True)
     def cmd2(arg):
         click.echo(f"arg:{'|'.join(arg)}")
     result = runner.invoke(cmd2, [])
-    _tm.obs(110027, (result.exit_code, result.output))
+    _tm.obs(110021, (result.exit_code, result.output))
 
 def test_missing_arg(runner):
 
@@ -179,19 +183,20 @@ def test_missing_arg(runner):
     def cmd(arg):
         click.echo(f'arg:{arg}')
     result = runner.invoke(cmd, [])
-    _tm.obs(110029, (result.exit_code, result.output))
+    _tm.obs(110022, (result.exit_code, result.output))
 
 @pytest.mark.parametrize(('value', 'expect_missing', 'processed_value'), [('', False, ''), ('  ', False, '  '), ('foo', False, 'foo'), ('12', False, '12'), (12, False, '12'), (12.1, False, '12.1'), (list(), False, '[]'), (tuple(), False, '()'), (set(), False, 'set()'), (frozenset(), False, 'frozenset()'), (dict(), False, '{}'), (None, False, None), (UNSET, True, None)])
 def test_required_argument(value, expect_missing, processed_value):
     ctx = click.Context(click.Command(''))
     argument = click.Argument(['a'], required=True)
     if expect_missing:
-        with _tm.raises(110031) as excinfo:
+        with _tm.raises(110023) as excinfo:
             argument.process_value(ctx, value)
-        _tm.obs(110032, (str(excinfo.value),))
+        _tm.obs(110024, (str(excinfo.value),))
     else:
         value = argument.process_value(ctx, value)
         assert value == processed_value
+    _tm.obs(110025, ())
 
 def test_implicit_non_required(runner):
 
@@ -200,7 +205,7 @@ def test_implicit_non_required(runner):
     def cli(f):
         click.echo(f)
     result = runner.invoke(cli, [])
-    _tm.obs(110033, (result.exit_code, result.output))
+    _tm.obs(110026, (result.exit_code, result.output))
 
 def test_argument_help(runner):
 
@@ -210,7 +215,7 @@ def test_argument_help(runner):
     def cli(name, count):
         pass
     result = runner.invoke(cli, ['--help'])
-    _tm.obs(110035, (result.exit_code, result.output))
+    _tm.obs(110027, (result.exit_code, result.output))
 
 def test_argument_help_options_only_no_arguments_section(runner):
 
@@ -219,7 +224,7 @@ def test_argument_help_options_only_no_arguments_section(runner):
     def cli(count):
         pass
     result = runner.invoke(cli, ['--help'])
-    _tm.obs(110042, (result.exit_code, result.output))
+    _tm.obs(110028, (result.exit_code, result.output))
 
 def test_argument_help_lists_undocumented_arguments(runner):
 
@@ -230,10 +235,10 @@ def test_argument_help_lists_undocumented_arguments(runner):
     def cli(src, dst, extra):
         pass
     result = runner.invoke(cli, ['--help'])
-    _tm.obs(110046, (result.exit_code,))
+    _tm.obs(110029, (result.exit_code,))
     lines = result.output.splitlines()
     start = lines.index('Positional arguments:')
-    _tm.obs(110047, (lines, start))
+    _tm.obs(110030, (lines, start))
 
 def test_argument_help_undocumented_arguments_only_no_section(runner):
 
@@ -243,7 +248,7 @@ def test_argument_help_undocumented_arguments_only_no_section(runner):
     def cli(src, dst):
         pass
     result = runner.invoke(cli, ['--help'])
-    _tm.obs(110048, (result.exit_code, result.output))
+    _tm.obs(110031, (result.exit_code, result.output))
 
 def test_argument_help_deprecated_without_help_lists_all(runner):
 
@@ -253,10 +258,10 @@ def test_argument_help_deprecated_without_help_lists_all(runner):
     def cli(src, dst):
         pass
     result = runner.invoke(cli, ['--help'])
-    _tm.obs(110050, (result.exit_code,))
+    _tm.obs(110032, (result.exit_code,))
     lines = result.output.splitlines()
     start = lines.index('Positional arguments:')
-    _tm.obs(110051, (lines, start))
+    _tm.obs(110033, (lines, start))
 
 def test_argument_help_empty_string_lists_all(runner):
 
@@ -266,16 +271,16 @@ def test_argument_help_empty_string_lists_all(runner):
     def cli(src, dst):
         pass
     result = runner.invoke(cli, ['--help'])
-    _tm.obs(110052, (result.exit_code,))
+    _tm.obs(110034, (result.exit_code,))
     lines = result.output.splitlines()
     start = lines.index('Positional arguments:')
-    _tm.obs(110053, (lines, start))
+    _tm.obs(110035, (lines, start))
 
 @pytest.mark.parametrize(('help_text', 'expected'), [pytest.param(None, ('SRC', ''), id='None'), pytest.param('', ('SRC', ''), id='empty'), pytest.param('Source path', ('SRC', 'Source path'), id='documented')])
 def test_argument_get_help_record_never_none(help_text, expected):
     arg = click.Argument(['src'], help=help_text)
     ctx = click.Context(click.Command('cli'))
-    _tm.obs(110054, (arg.get_help_record(ctx),))
+    _tm.obs(110036, (arg.get_help_record(ctx),))
 
 def test_argument_help_optional_metavar(runner):
 
@@ -284,7 +289,7 @@ def test_argument_help_optional_metavar(runner):
     def cli(name):
         pass
     result = runner.invoke(cli, ['--help'])
-    _tm.obs(110055, (result.exit_code, result.output))
+    _tm.obs(110037, (result.exit_code, result.output))
 
 def test_deprecated_usage(runner):
 
@@ -293,7 +298,7 @@ def test_deprecated_usage(runner):
     def cli(f):
         click.echo(f)
     result = runner.invoke(cli, ['--help'])
-    _tm.obs(110058, (result.exit_code, result.output))
+    _tm.obs(110038, (result.exit_code, result.output))
 
 @pytest.mark.parametrize(('kwargs', 'expected'), [({}, 'FOO'), ({'required': True}, 'FOO'), ({'required': False}, '[FOO]'), ({'default': 'x'}, '[FOO]'), ({'nargs': -1}, '[FOO]...'), ({'nargs': -1, 'required': True}, 'FOO...'), ({'nargs': 2}, 'FOO...'), ({'nargs': 2, 'required': False}, '[FOO]...')])
 def test_argument_metavar_marks_optional(runner, kwargs, expected):
@@ -303,7 +308,7 @@ def test_argument_metavar_marks_optional(runner, kwargs, expected):
     def cli(foo):
         pass
     result = runner.invoke(cli, ['--help'])
-    _tm.obs(110060, (result.exit_code, result.output.splitlines()[0]))
+    _tm.obs(110039, (result.exit_code, result.output.splitlines()[0]))
 
 @pytest.mark.parametrize(('deprecated', 'expected_label'), [(True, '(DEPRECATED)'), ('use g instead', '(DEPRECATED: use g instead)')])
 def test_deprecated_usage_help_record(runner, deprecated, expected_label):
@@ -313,7 +318,7 @@ def test_deprecated_usage_help_record(runner, deprecated, expected_label):
     def cli(f):
         click.echo(f)
     result = runner.invoke(cli, ['--help'])
-    _tm.obs(110062, (result.exit_code, result.output))
+    _tm.obs(110040, (result.exit_code, result.output))
 
 def test_deprecated_usage_help_record_without_help(runner):
 
@@ -322,14 +327,14 @@ def test_deprecated_usage_help_record_without_help(runner):
     def cli(f):
         click.echo(f)
     result = runner.invoke(cli, ['--help'])
-    _tm.obs(110066, (result.exit_code, result.output))
+    _tm.obs(110041, (result.exit_code, result.output))
 
 @pytest.mark.parametrize(('deprecated', 'expected'), [(True, '(DEPRECATED)'), ('USE B INSTEAD', '(DEPRECATED: USE B INSTEAD)')])
 @pytest.mark.parametrize('help_text', ['', None])
 def test_deprecated_empty_help_no_leading_space(help_text, deprecated, expected):
     arg = click.Argument(['foo'], required=False, help=help_text, deprecated=deprecated)
     ctx = click.Context(click.Command('cli'))
-    _tm.obs(110069, (arg.get_help_record(ctx)[1],))
+    _tm.obs(110042, (arg.get_help_record(ctx)[1],))
 
 @pytest.mark.parametrize('deprecated', [True, 'USE B INSTEAD'])
 def test_deprecated_warning(runner, deprecated):
@@ -339,15 +344,17 @@ def test_deprecated_warning(runner, deprecated):
     def cli(my_argument: str):
         click.echo(f'{my_argument}')
     result = runner.invoke(cli, [])
-    _tm.obs(110070, (result.exit_code, result.output))
+    _tm.obs(110043, (result.exit_code, result.output))
     result = runner.invoke(cli, ['hello'])
-    _tm.obs(110072, (result.exit_code, result.output))
+    _tm.obs(110044, (result.exit_code, result.output))
     if isinstance(deprecated, str):
-        _tm.obs(110074, (result.output,))
+        _tm.obs(110045, (result.output,))
+    _tm.obs(110046, ())
 
 def test_deprecated_required(runner):
-    with _tm.raises(110075):
+    with _tm.raises(110047):
         click.Argument(['a'], required=True, deprecated=True)
+    _tm.obs(110048, ())
 
 def test_eat_options(runner):
 
@@ -359,9 +366,9 @@ def test_eat_options(runner):
             click.echo(filename)
         click.echo(f)
     result = runner.invoke(cmd, ['--', '-foo', 'bar'])
-    _tm.obs(110076, (result.output.splitlines(),))
+    _tm.obs(110049, (result.output.splitlines(),))
     result = runner.invoke(cmd, ['-f', '-x', '--', '-foo', 'bar'])
-    _tm.obs(110077, (result.output.splitlines(),))
+    _tm.obs(110050, (result.output.splitlines(),))
 
 def test_nargs_star_ordering(runner):
 
@@ -373,7 +380,7 @@ def test_nargs_star_ordering(runner):
         for arg in (a, b, c):
             click.echo(arg)
     result = runner.invoke(cmd, ['a', 'b', 'c'])
-    _tm.obs(110078, (result.output.splitlines(),))
+    _tm.obs(110051, (result.output.splitlines(),))
 
 def test_nargs_specified_plus_star_ordering(runner):
 
@@ -385,7 +392,7 @@ def test_nargs_specified_plus_star_ordering(runner):
         for arg in (a, b, c):
             click.echo(arg)
     result = runner.invoke(cmd, ['a', 'b', 'c', 'd', 'e', 'f'])
-    _tm.obs(110079, (result.output.splitlines(),))
+    _tm.obs(110052, (result.output.splitlines(),))
 
 @pytest.mark.parametrize(('argument_params', 'args', 'expected'), [[{'nargs': 2, 'default': (1, 2)}, [], (1, 2)], [{'nargs': 2, 'default': (1.1, 2.2)}, [], (1, 2)], [{'nargs': 2, 'default': ('1', '2')}, [], (1, 2)], [{'nargs': 2, 'default': (None, None)}, [], (None, None)], [{'nargs': 2, 'default': [1, 2]}, [], (1, 2)], [{'nargs': 2, 'default': {1, 2}}, [], (1, 2)], [{'nargs': 2, 'default': frozenset([1, 2])}, [], (1, 2)], [{'nargs': 2, 'default': {1: 'a', 2: 'b'}}, [], (1, 2)], [{'nargs': 2, 'default': None}, [], None], [{'nargs': 2, 'default': (1, 2)}, ['3', '4'], (3, 4)], [{'nargs': -1, 'default': [42]}, [], (42,)], [{'nargs': -1, 'default': None}, [], ()], [{'nargs': -1, 'default': {1, 2, 3, 4, 5}}, [], (1, 2, 3, 4, 5)]])
 def test_good_defaults_for_nargs(runner, argument_params, args, expected):
@@ -396,6 +403,7 @@ def test_good_defaults_for_nargs(runner, argument_params, args, expected):
         click.echo(repr(a), nl=False)
     result = runner.invoke(cmd, args)
     assert result.output == repr(expected)
+    _tm.obs(110053, ())
 
 @pytest.mark.parametrize(('default', 'message'), [['Yo', "Error: Invalid value for '[A]...': Value must be an iterable."], ['', "Error: Invalid value for '[A]...': Value must be an iterable."], [True, "Error: Invalid value for '[A]...': Value must be an iterable."], [False, "Error: Invalid value for '[A]...': Value must be an iterable."], [12, "Error: Invalid value for '[A]...': Value must be an iterable."], [7.9, "Error: Invalid value for '[A]...': Value must be an iterable."], [(), "Error: Invalid value for '[A]...': Takes 2 values but 0 were given."], [UNSET, "Error: Missing argument 'A...'."], [tuple(), "Error: Invalid value for '[A]...': Takes 2 values but 0 were given."], [(1,), "Error: Invalid value for '[A]...': Takes 2 values but 1 was given."], [(1, 2, 3), "Error: Invalid value for '[A]...': Takes 2 values but 3 were given."], [list(), "Error: Invalid value for '[A]...': Takes 2 values but 0 were given."], [[1], "Error: Invalid value for '[A]...': Takes 2 values but 1 was given."], [[1, 2, 3], "Error: Invalid value for '[A]...': Takes 2 values but 3 were given."], [set(), "Error: Invalid value for '[A]...': Takes 2 values but 0 were given."], [set([1]), "Error: Invalid value for '[A]...': Takes 2 values but 1 was given."], [set([1, 2, 3]), "Error: Invalid value for '[A]...': Takes 2 values but 3 were given."], [frozenset(), "Error: Invalid value for '[A]...': Takes 2 values but 0 were given."], [frozenset([1]), "Error: Invalid value for '[A]...': Takes 2 values but 1 was given."], [frozenset([1, 2, 3]), "Error: Invalid value for '[A]...': Takes 2 values but 3 were given."], [dict(), "Error: Invalid value for '[A]...': Takes 2 values but 0 were given."], [{1: 'a'}, "Error: Invalid value for '[A]...': Takes 2 values but 1 was given."], [{1: 'a', 2: 'b', 3: 'c'}, "Error: Invalid value for '[A]...': Takes 2 values but 3 were given."]])
 def test_bad_defaults_for_nargs(runner, default, message):
@@ -405,19 +413,21 @@ def test_bad_defaults_for_nargs(runner, default, message):
     def cmd(a):
         click.echo(repr(a))
     result = runner.invoke(cmd, [])
-    _tm.obs(110080, (result.stderr,))
+    _tm.obs(110054, (result.stderr,))
 
 def test_multiple_param_decls_not_allowed(runner):
-    with _tm.raises(110081):
+    with _tm.raises(110055):
 
         @click.command()
         @click.argument('x', click.Choice(['a', 'b']))
         def copy(x):
             click.echo(x)
+    _tm.obs(110056, ())
 
 def test_multiple_not_allowed():
-    with _tm.raises(110082):
+    with _tm.raises(110057):
         click.Argument(['a'], multiple=True)
+    _tm.obs(110058, ())
 
 def test_subcommand_help(runner):
 
@@ -435,7 +445,7 @@ def test_subcommand_help(runner):
         click.echo(f"CMD for {obj['name']} with value {obj['val']}")
     result = runner.invoke(cli, ['foo', 'bar', 'cmd', '--help'])
     assert not result.exception
-    _tm.obs(110083, (result.output,))
+    _tm.obs(110059, (result.output,))
 
 def test_nested_subcommand_help(runner):
 
@@ -456,7 +466,7 @@ def test_nested_subcommand_help(runner):
         click.echo('subcommand')
     result = runner.invoke(cli, ['arg1', 'cmd', 'arg2', 'subcmd', '--help'])
     assert not result.exception
-    _tm.obs(110084, (result.output,))
+    _tm.obs(110060, (result.output,))
 
 def test_when_argument_decorator_is_used_multiple_times_cls_is_preserved():
 
@@ -475,6 +485,7 @@ def test_when_argument_decorator_is_used_multiple_times_cls_is_preserved():
         pass
     assert isinstance(foo.params[0], CustomArgument)
     assert isinstance(bar.params[0], CustomArgument)
+    _tm.obs(110061, ())
 
 @pytest.mark.parametrize('args_one,args_two', [(('aardvark',), ('aardvark',))])
 def test_duplicate_names_warning(runner, args_one, args_two):
@@ -486,6 +497,7 @@ def test_duplicate_names_warning(runner, args_one, args_two):
         pass
     with pytest.warns(UserWarning):
         runner.invoke(cli, [])
+    _tm.obs(110062, ())
 
 @pytest.mark.parametrize(('argument_kwargs', 'pass_argv'), (({}, ['myvalue']), ({'nargs': -1}, []), ({'nargs': -1}, ['myvalue']), ({'default': None}, ['myvalue']), ({'required': False}, []), ({'required': False}, ['myvalue'])))
 def test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset(runner, argument_kwargs, pass_argv):
@@ -502,4 +514,4 @@ def test_argument_custom_class_can_override_type_cast_value_and_never_sees_unset
         click.echo('ok')
     result = runner.invoke(cmd, pass_argv)
     assert not result.exception
-    _tm.obs(110085, (result.exit_code,))
+    _tm.obs(110063, (result.exit_code,))

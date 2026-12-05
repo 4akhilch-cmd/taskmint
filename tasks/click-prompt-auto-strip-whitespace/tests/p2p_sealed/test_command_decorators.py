@@ -26,7 +26,7 @@ def test_custom_command_no_parens(runner):
     def cli():
         click.echo('hello custom command class')
     result = runner.invoke(cli)
-    _tm.obs(140002, (result.exception, result.output))
+    _tm.obs(140001, (result.exception, result.output))
 
 def test_group_no_parens(runner):
 
@@ -46,9 +46,9 @@ def test_group_no_parens(runner):
     def cmd2():
         click.echo('cmd2')
     result = runner.invoke(grp, ['cmd1'])
-    _tm.obs(140004, (result.exception, result.output))
+    _tm.obs(140002, (result.exception, result.output))
     result = runner.invoke(grp, ['grp2', 'cmd2'])
-    _tm.obs(140006, (result.exception, result.output))
+    _tm.obs(140003, (result.exception, result.output))
 
 def test_params_argument(runner):
     opt = click.Argument(['a'])
@@ -57,9 +57,9 @@ def test_params_argument(runner):
     @click.argument('b')
     def cli(a, b):
         click.echo(f'{a} {b}')
-    _tm.obs(140008, (cli.params[0].name, cli.params[1].name))
+    _tm.obs(140004, (cli.params[0].name, cli.params[1].name))
     result = runner.invoke(cli, ['1', '2'])
-    _tm.obs(140010, (result.output,))
+    _tm.obs(140005, (result.output,))
 
 @pytest.mark.parametrize('name', ['init_data', 'init_data_command', 'init_data_cmd', 'init_data_group', 'init_data_grp'])
 def test_generate_name(name: str) -> None:
@@ -68,4 +68,4 @@ def test_generate_name(name: str) -> None:
         pass
     f.__name__ = name
     f = click.command(f)
-    _tm.obs(140011, (f.name,))
+    _tm.obs(140006, (f.name,))

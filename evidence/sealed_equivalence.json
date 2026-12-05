@@ -171,6 +171,34 @@
    "mismatches": []
   }
  ],
+ "click-collect-errors-multi-usage": [
+  {
+   "patch": "reference",
+   "plain_passed": 28,
+   "sealed_passed": 28,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  }
+ ],
+ "click-composite-shell-completion-runner": [
+  {
+   "patch": "reference",
+   "plain_passed": 30,
+   "sealed_passed": 30,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  }
+ ],
  "click-echo-truncate-width": [
   {
    "patch": "reference",
@@ -248,6 +276,20 @@
    "patch": "calibration\\sonnet-3",
    "plain_passed": 52,
    "sealed_passed": 52,
+   "mismatches": []
+  }
+ ],
+ "click-help-theme-sgr-wrapping": [
+  {
+   "patch": "reference",
+   "plain_passed": 24,
+   "sealed_passed": 24,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
    "mismatches": []
   }
  ],
@@ -420,6 +462,76 @@
    "patch": "calibration\\sonnet-3",
    "plain_passed": 25,
    "sealed_passed": 25,
+   "mismatches": []
+  }
+ ],
+ "click-union-param-type": [
+  {
+   "patch": "reference",
+   "plain_passed": 24,
+   "sealed_passed": 24,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  }
+ ],
+ "humanize-compact-intword-suffixes": [
+  {
+   "patch": "reference",
+   "plain_passed": 16,
+   "sealed_passed": 16,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  }
+ ],
+ "humanize-natural-list-formatting-options": [
+  {
+   "patch": "reference",
+   "plain_passed": 33,
+   "sealed_passed": 33,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  }
+ ],
+ "humanize-precisedelta-max-units": [
+  {
+   "patch": "reference",
+   "plain_passed": 41,
+   "sealed_passed": 41,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  }
+ ],
+ "humanize-scoped-locale-context-manager": [
+  {
+   "patch": "reference",
+   "plain_passed": 14,
+   "sealed_passed": 14,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
    "mismatches": []
   }
  ]

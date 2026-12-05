@@ -9,3 +9,4 @@ def test_iter_lazyfile(tmpdir):
         with click.utils._LazyFile(f.name) as lf:
             for e_line, a_line in zip(expected, lf, strict=False):
                 assert e_line == a_line.strip()
+    _tm.obs(410000, ())

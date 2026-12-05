@@ -118,7 +118,9 @@ class _Split(ast.NodeTransformer):
     def visit(self, node):
         if isinstance(getattr(node, "ctx", None), ast.Store):
             return node
-        if isinstance(node, ast.Attribute) and isinstance(node.ctx, ast.Load) and not node.attr.startswith("_")                 and not _uses(node, self.bound) and not _uses(node, self.pnames):
+        if ((isinstance(node, ast.Attribute) and not node.attr.startswith("_"))
+                or (isinstance(node, ast.Subscript) and isinstance(node.slice, ast.Constant)
+                    and isinstance(node.slice.value, str)))                 and isinstance(node.ctx, ast.Load) and not _uses(node, self.bound) and not _uses(node, self.pnames):
             base = node.value
             while isinstance(base, (ast.Attribute, ast.Subscript)):
                 if isinstance(base, ast.Subscript) and not isinstance(base.slice, (ast.Constant, ast.UnaryOp)):
@@ -129,7 +131,7 @@ class _Split(ast.NodeTransformer):
                 plain = (isinstance(f, ast.Name) and f.id in SAFE_BUILTINS)                     or (isinstance(f, ast.Attribute) and f.attr in PLAIN_METHODS and not _has_const(f.value))
             else:
                 plain = not isinstance(base, ast.Name) or base.id in SAFE_BUILTINS
-            if not plain and (base is not node.value or isinstance(base, ast.Call)):
+            if not plain and (base is not node.value or isinstance(base, ast.Call) or isinstance(node, ast.Subscript)):
                 # `runner.invoke(app, ['--help']).output`, `errs[2].option_name`: record the attribute's value,
                 # not the (opaque) object it is read from
                 return self._part(node)
@@ -448,7 +450,13 @@ def seal_source(src: str, start_site: int = 0, skip: set[int] | None = None,
 
         def visit_Assert(self, node: ast.Assert):
             nonlocal open_count
-            test = _Bake().visit(_Subst(self.consts).visit(copy.deepcopy(node.test)))
+            test = _Subst(self.consts).visit(copy.deepcopy(node.test))
+            if baked:
+                b = _Bake().visit(copy.deepcopy(test))
+                probe = _Split(_bound(b), set())
+                probe.visit(ast.parse(ast.unparse(b), mode="eval").body)
+                if probe.parts:  # bake an expected value only if the code under test is still observed
+                    test = b
             pn = {n.id for n in ast.walk(test) if isinstance(n, ast.Name)} & self.pnames
             if not _has_const(test) and not pn:
                 return node

@@ -8,3 +8,4 @@ def test_file_surrogates(type, tmp_path):
     match = "(�': No such file or directory|Illegal byte sequence|Invalid or incomplete multibyte or wide character)"
     with pytest.raises(click.BadParameter, match=match):
         type.convert(path, None, None)
+    _tm.obs(330000, ())

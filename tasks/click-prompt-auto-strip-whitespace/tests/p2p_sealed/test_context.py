@@ -29,9 +29,10 @@ def test_ensure_context_objects(runner):
     @pass_foo
     def test(foo):
         click.echo(foo.title)
+        _tm.obs(170000, ())
     result = runner.invoke(cli, ['test'])
     assert not result.exception
-    _tm.obs(170000, (result.output,))
+    _tm.obs(170001, (result.output,))
 
 def test_get_context_objects(runner):
 
@@ -51,9 +52,10 @@ def test_get_context_objects(runner):
     @pass_foo
     def test(foo):
         click.echo(foo.title)
+        _tm.obs(170002, ())
     result = runner.invoke(cli, ['test'])
     assert not result.exception
-    _tm.obs(170001, (result.output,))
+    _tm.obs(170003, (result.output,))
 
 def test_get_context_objects_no_ensuring(runner):
 
@@ -73,9 +75,10 @@ def test_get_context_objects_no_ensuring(runner):
     @pass_foo
     def test(foo):
         click.echo(foo.title)
+        _tm.obs(170004, ())
     result = runner.invoke(cli, ['test'])
     assert not result.exception
-    _tm.obs(170002, (result.output,))
+    _tm.obs(170005, (result.output,))
 
 def test_get_context_objects_missing(runner):
 
@@ -92,10 +95,11 @@ def test_get_context_objects_missing(runner):
     @pass_foo
     def test(foo):
         click.echo(foo.title)
+        _tm.obs(170006, ())
     result = runner.invoke(cli, ['test'])
-    _tm.obs(170003, (result.exception,))
+    _tm.obs(170007, (result.exception,))
     assert isinstance(result.exception, RuntimeError)
-    _tm.obs(170004, (str(result.exception),))
+    _tm.obs(170008, (str(result.exception),))
 
 def test_multi_enter(runner):
     called = []
@@ -111,7 +115,9 @@ def test_multi_enter(runner):
             pass
         assert not called
     result = runner.invoke(cli, [])
-    _tm.obs(170005, (result.exception, called))
+    _tm.obs(170009, (result.exception,))
+    assert called == [True]
+    _tm.obs(170010, ())
 
 def test_global_context_object(runner):
 
@@ -120,10 +126,10 @@ def test_global_context_object(runner):
     def cli(ctx):
         assert click.get_current_context() is ctx
         ctx.obj = 'FOOBAR'
-        _tm.obs(170007, (click.get_current_context().obj,))
-    _tm.obs(170008, (click.get_current_context(silent=True),))
+        _tm.obs(170011, (click.get_current_context().obj,))
+    _tm.obs(170012, (click.get_current_context(silent=True),))
     runner.invoke(cli, [], catch_exceptions=False)
-    _tm.obs(170009, (click.get_current_context(silent=True),))
+    _tm.obs(170013, (click.get_current_context(silent=True),))
 
 def test_context_meta(runner):
     LANG_KEY = f'{__name__}.lang'
@@ -137,10 +143,11 @@ def test_context_meta(runner):
     @click.command()
     @click.pass_context
     def cli(ctx):
-        _tm.obs(170010, (get_language(),))
+        _tm.obs(170014, (get_language(),))
         set_language('de_DE')
-        _tm.obs(170011, (get_language(),))
+        _tm.obs(170015, (get_language(),))
     runner.invoke(cli, [], catch_exceptions=False)
+    _tm.obs(170016, ())
 
 def test_make_pass_meta_decorator(runner):
 
@@ -154,13 +161,13 @@ def test_make_pass_meta_decorator(runner):
     def show(value):
         return value
     result = runner.invoke(cli, ['show'], standalone_mode=False)
-    _tm.obs(170012, (result.return_value,))
+    _tm.obs(170017, (result.return_value,))
 
 def test_make_pass_meta_decorator_doc():
     pass_value = pass_meta_key('value')
-    _tm.obs(170013, (pass_value.__doc__,))
+    _tm.obs(170018, (pass_value.__doc__,))
     pass_value = pass_meta_key('value', doc_description='the test value')
-    _tm.obs(170014, (pass_value.__doc__,))
+    _tm.obs(170019, (pass_value.__doc__,))
 
 def test_hiding_of_unset_sentinel_in_callbacks():
 
@@ -219,10 +226,10 @@ def test_hiding_of_unset_sentinel_in_callbacks():
         click.echo(f'cli.modifying_callback: {modifying_callback!r}')
     runner = click.testing.CliRunner()
     result = runner.invoke(cli)
-    _tm.obs(170015, (result.stdout.splitlines(),))
+    _tm.obs(170020, (result.stdout.splitlines(),))
     assert not result.stderr
     assert not result.exception
-    _tm.obs(170016, (result.exit_code,))
+    _tm.obs(170021, (result.exit_code,))
 
 def test_context_pushing():
     rv = []
@@ -235,12 +242,14 @@ def test_context_pushing():
     @ctx.call_on_close
     def test_callback():
         rv.append(42)
+        _tm.obs(170022, ())
     with ctx.scope(cleanup=False):
-        _tm.obs(170017, (ctx._depth,))
+        _tm.obs(170023, (ctx._depth,))
     assert rv == []
     with ctx.scope():
-        _tm.obs(170018, (ctx._depth,))
-    _tm.obs(170019, (rv,))
+        _tm.obs(170024, (ctx._depth,))
+    assert rv == [42]
+    _tm.obs(170025, ())
 
 def test_pass_obj(runner):
 
@@ -253,9 +262,10 @@ def test_pass_obj(runner):
     @click.pass_obj
     def test(obj):
         click.echo(obj)
+        _tm.obs(170026, ())
     result = runner.invoke(cli, ['test'])
     assert not result.exception
-    _tm.obs(170020, (result.output,))
+    _tm.obs(170027, (result.output,))
 
 def test_close_before_pop(runner):
     called = []
@@ -267,12 +277,14 @@ def test_close_before_pop(runner):
 
         @ctx.call_on_close
         def foo():
-            _tm.obs(170021, (click.get_current_context().obj,))
+            _tm.obs(170028, (click.get_current_context().obj,))
             called.append(True)
         click.echo('aha!')
     result = runner.invoke(cli, [])
     assert not result.exception
-    _tm.obs(170022, (result.output, called))
+    _tm.obs(170029, (result.output,))
+    assert called == [True]
+    _tm.obs(170030, ())
 
 def test_close_before_exit(runner):
     called = []
@@ -284,14 +296,15 @@ def test_close_before_exit(runner):
 
         @ctx.call_on_close
         def foo():
-            _tm.obs(170024, (click.get_current_context().obj,))
+            _tm.obs(170031, (click.get_current_context().obj,))
             called.append(True)
         ctx.exit()
         click.echo('aha!')
     result = runner.invoke(cli, [])
     assert not result.exception
     assert not result.output
-    _tm.obs(170025, (called,))
+    assert called == [True]
+    _tm.obs(170032, ())
 
 @pytest.mark.parametrize(('cli_args', 'expect'), [pytest.param(('--option-with-callback', '--force-exit'), ['ExitingOption', 'NonExitingOption'], id='natural_order'), pytest.param(('--force-exit', '--option-with-callback'), ['ExitingOption'], id='eagerness_precedence')])
 def test_multiple_eager_callbacks(runner, cli_args, expect):
@@ -326,7 +339,8 @@ def test_multiple_eager_callbacks(runner, cli_args, expect):
     result = runner.invoke(cli, cli_args)
     assert not result.exception
     assert not result.output
-    _tm.obs(170026, (called,))
+    assert called == expect
+    _tm.obs(170033, ())
 
 def test_no_state_leaks(runner):
     called = []
@@ -371,12 +385,12 @@ def test_no_state_leaks(runner):
         ctx.exit()
         click.echo('This will never be printed as we exited early')
     result = runner.invoke(messing_with_logger, ['--debug-logger-name', 'my_logger', '--help'])
-    _tm.obs(170027, (called,))
+    assert called == [True]
     logger = logging.getLogger('my_logger')
     assert logger.level == logging.NOTSET
     assert logger.getEffectiveLevel() == logging.WARNING
     assert not result.exception
-    _tm.obs(170028, (result.output,))
+    _tm.obs(170034, (result.output,))
 
 def test_with_resource():
 
@@ -388,8 +402,8 @@ def test_with_resource():
     ctx = click.Context(click.Command('test'))
     with ctx.scope():
         rv = ctx.with_resource(manager())
-        _tm.obs(170029, (rv[0],))
-    _tm.obs(170030, (rv,))
+        _tm.obs(170035, (rv[0],))
+    _tm.obs(170036, (rv,))
 
 def test_with_resource_exception() -> None:
 
@@ -419,16 +433,17 @@ def test_with_resource_exception() -> None:
     base_val = 1
     with ctx.scope():
         rv = ctx.with_resource(TestContext(base_val=base_val))
-        _tm.obs(170031, (rv[0],))
-    _tm.obs(170032, (rv,))
+        _tm.obs(170037, (rv[0],))
+    _tm.obs(170038, (rv,))
     with ctx.scope():
         rv = ctx.with_resource(TestContext(base_val=base_val))
         raise TestException()
-    _tm.obs(170033, (rv,))
-    with _tm.raises(170034):
+    _tm.obs(170039, (rv,))
+    with _tm.raises(170040):
         with ctx.scope():
             rv = ctx.with_resource(TestContext(base_val=base_val, handle_exception=False))
             raise TestException()
+    _tm.obs(170041, ())
 
 def test_with_resource_nested_exception() -> None:
 
@@ -460,22 +475,23 @@ def test_with_resource_nested_exception() -> None:
     with ctx.scope():
         rv = ctx.with_resource(TestContext(base_val=base_val))
         rv_nested = ctx.with_resource(TestContext(base_val=base_val_nested))
-        _tm.obs(170035, (rv[0], rv_nested[0]))
-    _tm.obs(170037, (rv, rv_nested))
+        _tm.obs(170042, (rv[0], rv_nested[0]))
+    _tm.obs(170043, (rv, rv_nested))
     with ctx.scope():
         rv = ctx.with_resource(TestContext(base_val=base_val))
         rv_nested = ctx.with_resource(TestContext(base_val=base_val_nested))
         raise TestException()
-    _tm.obs(170039, (rv_nested, rv))
+    _tm.obs(170044, (rv_nested, rv))
     with ctx.scope():
         rv = ctx.with_resource(TestContext(base_val=base_val))
         rv_nested = ctx.with_resource(TestContext(base_val=base_val_nested, handle_exception=False))
         raise TestException()
-    _tm.obs(170041, (rv_nested, rv))
-    with _tm.raises(170043):
+    _tm.obs(170045, (rv_nested, rv))
+    with _tm.raises(170046):
         rv = ctx.with_resource(TestContext(base_val=base_val, handle_exception=False))
         rv_nested = ctx.with_resource(TestContext(base_val=base_val_nested, handle_exception=False))
         raise TestException()
+    _tm.obs(170047, ())
 
 def test_make_pass_decorator_args(runner):
 
@@ -493,23 +509,25 @@ def test_make_pass_decorator_args(runner):
     @pass_foo
     def test1(foo, ctx):
         click.echo(foo.title)
+        _tm.obs(170048, ())
 
     @cli.command()
     @pass_foo
     @click.pass_context
     def test2(ctx, foo):
         click.echo(foo.title)
+        _tm.obs(170049, ())
     result = runner.invoke(cli, ['test1'])
     assert not result.exception
-    _tm.obs(170044, (result.output,))
+    _tm.obs(170050, (result.output,))
     result = runner.invoke(cli, ['test2'])
     assert not result.exception
-    _tm.obs(170045, (result.output,))
+    _tm.obs(170051, (result.output,))
 
 def test_propagate_show_default_setting(runner):
     group = click.Group(commands={'sub': click.Command('sub', params=[click.Option(['-a'], default='a')])}, context_settings={'show_default': True})
     result = runner.invoke(group, ['sub', '--help'])
-    _tm.obs(170046, (result.output,))
+    _tm.obs(170052, (result.output,))
 
 def test_exit_not_standalone():
 
@@ -517,13 +535,13 @@ def test_exit_not_standalone():
     @click.pass_context
     def cli(ctx):
         ctx.exit(1)
-    _tm.obs(170047, (cli.main([], 'test_exit_not_standalone', standalone_mode=False),))
+    _tm.obs(170053, (cli.main([], 'test_exit_not_standalone', standalone_mode=False),))
 
     @click.command()
     @click.pass_context
     def cli(ctx):
         ctx.exit(0)
-    _tm.obs(170048, (cli.main([], 'test_exit_not_standalone', standalone_mode=False),))
+    _tm.obs(170054, (cli.main([], 'test_exit_not_standalone', standalone_mode=False),))
 
 @pytest.mark.parametrize(('option_args', 'invoke_args', 'expect'), [pytest.param({}, {}, ParameterSource.DEFAULT, id='default'), pytest.param({}, {'default_map': {'option': 1}}, ParameterSource.DEFAULT_MAP, id='default_map'), pytest.param({}, {'args': ['-o', '1']}, ParameterSource.COMMANDLINE, id='commandline short'), pytest.param({}, {'args': ['--option', '1']}, ParameterSource.COMMANDLINE, id='commandline long'), pytest.param({}, {'auto_envvar_prefix': 'TEST', 'env': {'TEST_OPTION': '1'}}, ParameterSource.ENVIRONMENT, id='environment auto'), pytest.param({'envvar': 'NAME'}, {'env': {'NAME': '1'}}, ParameterSource.ENVIRONMENT, id='environment manual')])
 def test_parameter_source(runner, option_args, invoke_args, expect):
@@ -534,10 +552,10 @@ def test_parameter_source(runner, option_args, invoke_args, expect):
     def cli(ctx, option):
         return ctx.get_parameter_source('option')
     rv = runner.invoke(cli, standalone_mode=False, **invoke_args)
-    _tm.obs(170049, (rv.return_value,))
+    _tm.obs(170055, (rv.return_value,))
 
 def test_propagate_opt_prefixes():
     parent = click.Context(click.Command('test'))
     parent._opt_prefixes = {'-', '--', '!'}
     ctx = click.Context(click.Command('test2'), parent=parent)
-    _tm.obs(170050, (ctx._opt_prefixes,))
+    _tm.obs(170056, (ctx._opt_prefixes,))

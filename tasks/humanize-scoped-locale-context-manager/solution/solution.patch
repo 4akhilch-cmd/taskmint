@@ -1,0 +1,72 @@
+diff --git a/src/humanize/i18n.py b/src/humanize/i18n.py
+index 8422e9d..6aa3183 100644
+--- a/src/humanize/i18n.py
++++ b/src/humanize/i18n.py
+@@ -2,15 +2,24 @@
+ 
+ from __future__ import annotations
+ 
++from contextlib import contextmanager
+ import gettext as gettext_module
+ from threading import local
+ 
+ TYPE_CHECKING = False
+ if TYPE_CHECKING:
++    from collections.abc import Iterator
+     import os
+     import pathlib
+ 
+-__all__ = ["activate", "deactivate", "decimal_separator", "thousands_separator"]
++__all__ = [
++    "activate",
++    "deactivate",
++    "decimal_separator",
++    "get_locale",
++    "override",
++    "thousands_separator",
++]
+ 
+ _TRANSLATIONS: dict[str | None, gettext_module.NullTranslations] = {
+     None: gettext_module.NullTranslations()
+@@ -100,6 +109,41 @@ def deactivate() -> None:
+     _CURRENT.locale = None
+ 
+ 
++def get_locale() -> str | None:
++    """Return the active locale name for the calling thread, or ``None``.
++
++    Returns:
++        str | None: Active locale name, or ``None`` if no non-English locale is active.
++    """
++    locale: str | None = getattr(_CURRENT, "locale", None)
++    return locale
++
++
++@contextmanager
++def override(
++    locale: str | None, path: str | os.PathLike[str] | None = None
++) -> Iterator[gettext_module.NullTranslations]:
++    """Temporarily activate ``locale`` for the calling thread within a ``with`` block.
++
++    Restores the previously active locale on exit, even if an exception is raised or
++    ``activate``/``deactivate`` is called manually inside the block.
++
++    Args:
++        locale (str | None): Language name, e.g. ``fr_FR``. If ``None`` or starting
++            with ``"en"``, temporarily deactivates translations.
++        path (str | os.PathLike[str] | None): Path to search for locales.
++
++    Yields:
++        gettext.NullTranslations: Translation object for the overridden locale.
++    """
++    previous_locale = get_locale()
++    translation = activate(locale, path=path)
++    try:
++        yield translation
++    finally:
++        _CURRENT.locale = previous_locale
++
++
+ def _gettext(message: str) -> str:
+     """Get translation.
+ 

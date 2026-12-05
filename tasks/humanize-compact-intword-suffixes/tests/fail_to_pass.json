@@ -1,0 +1,18 @@
+[
+ "tests/test_feature_compact_intword_suffixes.py::test_r1_explicit_defaults_match_standard_output",
+ "tests/test_feature_compact_intword_suffixes.py::test_r1_keyword_only_signature_and_reexport",
+ "tests/test_feature_compact_intword_suffixes.py::test_r2_compact_all_eleven_suffixes",
+ "tests/test_feature_compact_intword_suffixes.py::test_r2_compact_below_thousand_and_no_space",
+ "tests/test_feature_compact_intword_suffixes.py::test_r2_compact_locale_decimal_separator",
+ "tests/test_feature_compact_intword_suffixes.py::test_r3_compact_negative_values",
+ "tests/test_feature_compact_intword_suffixes.py::test_r3_compact_zero_and_negative_zero",
+ "tests/test_feature_compact_intword_suffixes.py::test_r4_compact_non_rollover_and_dc_ceiling",
+ "tests/test_feature_compact_intword_suffixes.py::test_r4_compact_rounding_rollover_promotes_unit",
+ "tests/test_feature_compact_intword_suffixes.py::test_r5_strip_zeros_locale_decimal_separator",
+ "tests/test_feature_compact_intword_suffixes.py::test_r5_strip_zeros_preserves_integer_zeros",
+ "tests/test_feature_compact_intword_suffixes.py::test_r5_strip_zeros_standard_and_compact",
+ "tests/test_feature_compact_intword_suffixes.py::test_r6_compact_googol_uses_dc_not_googol",
+ "tests/test_feature_compact_intword_suffixes.py::test_r6_compact_very_large_scales_against_dc",
+ "tests/test_feature_compact_intword_suffixes.py::test_r7_non_finite_floats_across_flags",
+ "tests/test_feature_compact_intword_suffixes.py::test_r7_non_numeric_and_none_return_str"
+]

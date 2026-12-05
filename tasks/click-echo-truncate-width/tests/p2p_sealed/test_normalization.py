@@ -28,7 +28,7 @@ def test_choice_normalization(runner):
     result = runner.invoke(cli, ['--method=meh'])
     _tm.obs(250003, (result.exit_code, result.output))
     result = runner.invoke(cli, ['--help'])
-    _tm.obs(250005, (result.output,))
+    _tm.obs(250004, (result.output,))
 
 def test_command_normalization(runner):
 
@@ -40,4 +40,4 @@ def test_command_normalization(runner):
     def foo():
         click.echo('here!')
     result = runner.invoke(cli, ['FOO'])
-    _tm.obs(250006, (result.output,))
+    _tm.obs(250005, (result.output,))

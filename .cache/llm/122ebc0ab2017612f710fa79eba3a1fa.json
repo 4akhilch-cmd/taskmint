@@ -1,0 +1,9 @@
+{
+ "model": "groq:openai/gpt-oss-120b",
+ "role": "fairness",
+ "text": "{\n  \"verdict\": \"solver_bug\",\n  \"rule\": \"R5\",\n  \"quote\": \"If the minimal distance is `> 2`, no suggestion is appended.\",\n  \"explanation\": \"The implementation initializes `best_dist = 3` and only adds a suggestion when a distance `< 3` is found. However, it never checks that the final minimal distance is `<= 2`; if a distance of exactly 3 were mistakenly considered (e.g., due to an off\u2011by\u2011one error in the Levenshtein function), the code could still append a suggestion, violating R5. The hidden test expects no suggestion for a distance of 3, but the current logic does not enforce the `> 2` cutoff robustly.\"\n}",
+ "prompt_tokens": 2290,
+ "output_tokens": 3879,
+ "seconds": 8.71,
+ "ts": 1796476717.6484365
+}

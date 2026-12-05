@@ -11,19 +11,22 @@ import click.utils
 def test_attr_deprecated(module, name, target):
     with pytest.warns(DeprecationWarning, match=name):
         value = getattr(module, name)
-    _tm.obs(200000, (value,))
+    assert value == target
 
 @pytest.mark.parametrize('module', [click, click.core, click.parser, click.utils], ids=lambda m: m.__name__)
 def test_unknown_attribute_raises(module):
-    with _tm.raises(200001):
+    with _tm.raises(200000):
         _ = module.no_such_attribute
+    _tm.obs(200001, ())
 
 def test_context_protected_args_deprecated():
     ctx = click.Context(click.Command('cli'))
     with pytest.warns(DeprecationWarning, match='protected_args'):
-        assert ctx.protected_args == []
+        _tm.obs(200002, (ctx.protected_args,))
+    _tm.obs(200003, ())
 
 def test_isolated_filesystem_deprecated(runner):
     with pytest.warns(DeprecationWarning, match='isolated_filesystem'):
         with runner.isolated_filesystem():
             pass
+    _tm.obs(200004, ())

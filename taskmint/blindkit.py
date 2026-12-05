@@ -19,20 +19,25 @@ import io
 from pathlib import Path
 
 from .grader import compute_reward
-from .repo import CLICK, apply_patch, ensure_base, git, make_worktree, outcomes, reset_clean
+from .repo import apply_patch, ensure_base, git, make_worktree, outcomes, repo_for_task, reset_clean
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
 def make(tasks_dir: Path, kits: Path) -> None:
-    base = ensure_base(CLICK, ROOT / "work")
-    data = subprocess.run(["git", "archive", "--format=tar", CLICK.base_commit], cwd=base, capture_output=True).stdout
+    archives: dict[str, bytes] = {}
     kits.mkdir(parents=True, exist_ok=True)
     for t in sorted(p for p in tasks_dir.iterdir() if (p / "task.toml").exists()):
         d = kits / t.name
         if d.exists():
             print("exists, skipping", d)
             continue
+        cfg = repo_for_task(t)
+        if cfg.name not in archives:
+            base = ensure_base(cfg, ROOT / "work")
+            archives[cfg.name] = subprocess.run(["git", "archive", "--format=tar", cfg.base_commit], cwd=base,
+                                                capture_output=True).stdout
+        data = archives[cfg.name]
         d.mkdir()
         tarfile.open(fileobj=io.BytesIO(data)).extractall(d)
         shutil.copy(t / "instruction.md", d / "TASK.md")
@@ -45,15 +50,19 @@ def make(tasks_dir: Path, kits: Path) -> None:
 
 def grade(tasks_dir: Path, kits: Path, run: str | None = None) -> None:
     """Grade every kit; with run=<name>, write evidence/calibration/<name>.json instead of blind_solves."""
-    base = ensure_base(CLICK, ROOT / "work")
-    wt = make_worktree(base, ROOT / "work" / "wt-blindgrade", CLICK.base_commit)
     from .pipeline import baseline_pass
-    bpass = sorted(baseline_pass(ROOT / "work"))
+    envs: dict[str, tuple] = {}
     results = {}
     for d in sorted(p for p in kits.iterdir() if (p / "TASK.md").exists()):
         task = tasks_dir / d.name
         if not task.exists():
             continue
+        cfg = repo_for_task(task)
+        if cfg.name not in envs:
+            base = ensure_base(cfg, ROOT / "work")
+            envs[cfg.name] = (make_worktree(base, ROOT / "work" / f"wt-blindgrade-{cfg.name}", cfg.base_commit),
+                              sorted(baseline_pass(ROOT / "work", cfg)))
+        wt, bpass = envs[cfg.name]
         patch = git(["diff", "HEAD", "--", "src"], d)
         git(["add", "-A", "-N", "src"], d)
         patch = git(["diff", "HEAD", "--", "src"], d)
@@ -74,7 +83,7 @@ def grade(tasks_dir: Path, kits: Path, run: str | None = None) -> None:
                 continue
             f = next((task / "tests" / "feature").glob("*.py"))
             (wt / "tests" / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
-            o = outcomes(wt, CLICK, ["tests"])
+            o = outcomes(wt, cfg, ["tests"])
             f2p = json.loads((task / "tests" / "fail_to_pass.json").read_text())
             reward, passed, p2p_failed = compute_reward(f2p, bpass, o)
             res.update(reward=reward, f2p_passed=len(passed), f2p_total=len(f2p), regressions=len(p2p_failed),

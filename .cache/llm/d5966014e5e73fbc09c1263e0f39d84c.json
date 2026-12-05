@@ -1,0 +1,9 @@
+{
+ "model": "groq:openai/gpt-oss-120b",
+ "role": "probe",
+ "text": "ok",
+ "prompt_tokens": 84,
+ "output_tokens": 41,
+ "seconds": 0.59,
+ "ts": 1796479549.4072568
+}

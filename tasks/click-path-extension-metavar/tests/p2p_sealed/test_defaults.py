@@ -51,9 +51,9 @@ def test_multiple_flag_default(runner):
     def cli(y, f, v):
         return (y, f, v)
     result = runner.invoke(cli, standalone_mode=False)
-    assert result.return_value == ((), (), ())
-    result = runner.invoke(cli, ['-y', '-n', '-f', '-v', '-q'], standalone_mode=False)
     _tm.obs(190003, (result.return_value,))
+    result = runner.invoke(cli, ['-y', '-n', '-f', '-v', '-q'], standalone_mode=False)
+    _tm.obs(190004, (result.return_value,))
 
 def test_flag_default_map(runner):
 
@@ -66,13 +66,13 @@ def test_flag_default_map(runner):
     def foo(name):
         click.echo(name)
     result = runner.invoke(cli, ['foo'])
-    _tm.obs(190004, (result.output,))
-    result = runner.invoke(cli, ['foo', '--help'])
     _tm.obs(190005, (result.output,))
-    result = runner.invoke(cli, ['foo'], default_map={'foo': {'name': True}})
+    result = runner.invoke(cli, ['foo', '--help'])
     _tm.obs(190006, (result.output,))
-    result = runner.invoke(cli, ['foo', '--help'], default_map={'foo': {'name': True}})
+    result = runner.invoke(cli, ['foo'], default_map={'foo': {'name': True}})
     _tm.obs(190007, (result.output,))
+    result = runner.invoke(cli, ['foo', '--help'], default_map={'foo': {'name': True}})
+    _tm.obs(190008, (result.output,))
 
 def test_shared_param_prefers_first_default(runner):
 
@@ -88,13 +88,13 @@ def test_shared_param_prefers_first_default(runner):
     def prefers_red(color):
         click.echo(color)
     result = runner.invoke(prefers_green, [])
-    _tm.obs(190008, (result.output,))
-    result = runner.invoke(prefers_green, ['--red'])
     _tm.obs(190009, (result.output,))
-    result = runner.invoke(prefers_red, [])
+    result = runner.invoke(prefers_green, ['--red'])
     _tm.obs(190010, (result.output,))
-    result = runner.invoke(prefers_red, ['--green'])
+    result = runner.invoke(prefers_red, [])
     _tm.obs(190011, (result.output,))
+    result = runner.invoke(prefers_red, ['--green'])
+    _tm.obs(190012, (result.output,))
 
 @pytest.mark.parametrize(('default_map', 'key', 'expected'), [({'email': 'a@b.com'}, 'email', 'a@b.com'), ({'email': 'a@b.com'}, 'nonexistent', None), (None, 'anything', None), ({}, 'anything', None), ({'key': None}, 'key', None), ({'key': 0}, 'key', 0), ({'key': ''}, 'key', ''), ({'key': False}, 'key', False), ({'key': set()}, 'key', set()), ({'key': frozenset()}, 'key', frozenset()), ({'key': {}}, 'key', {})])
 def test_lookup_default_returns_hides_sentinel(default_map, key, expected):
@@ -102,14 +102,14 @@ def test_lookup_default_returns_hides_sentinel(default_map, key, expected):
     ctx = click.Context(cmd)
     if default_map is not None:
         ctx.default_map = default_map
-    _tm.obs(190012, (ctx.lookup_default(key),))
+    _tm.obs(190013, (ctx.lookup_default(key),))
 
 def test_lookup_default_callable_in_default_map(runner):
     factory = lambda: 'lazy-value'
     cmd = click.Command('test')
     ctx = click.Context(cmd)
     ctx.default_map = {'name': factory}
-    _tm.obs(190013, (ctx.lookup_default('name', call=True),))
+    _tm.obs(190014, (ctx.lookup_default('name', call=True),))
     assert ctx.lookup_default('name', call=False) is factory
 
     @click.command()
@@ -119,10 +119,10 @@ def test_lookup_default_callable_in_default_map(runner):
         click.echo(f'name={name!r}')
     result = runner.invoke(cli, [], default_map={'name': factory})
     assert not result.exception
-    _tm.obs(190014, (result.output,))
+    _tm.obs(190015, (result.output,))
     result = runner.invoke(cli, ['--help'], default_map={'name': factory})
     assert not result.exception
-    _tm.obs(190015, (result.output,))
+    _tm.obs(190016, (result.output,))
 
 @pytest.mark.parametrize(('args', 'default_map', 'expected_value', 'expected_source'), [(['--name', 'cli'], {'name': 'mapped'}, 'cli', 'COMMANDLINE'), ([], {'name': 'mapped'}, 'mapped', 'DEFAULT_MAP'), ([], {'name': None}, None, 'DEFAULT_MAP'), ([], {'name': ''}, '', 'DEFAULT_MAP'), ([], {'name': 0}, '0', 'DEFAULT_MAP'), ([], None, 'original', 'DEFAULT')])
 def test_default_map_source(runner, args, default_map, expected_value, expected_source):
@@ -138,7 +138,7 @@ def test_default_map_source(runner, args, default_map, expected_value, expected_
         kwargs['default_map'] = default_map
     result = runner.invoke(cli, args, **kwargs)
     assert not result.exception
-    _tm.obs(190016, (result.output,))
+    _tm.obs(190017, (result.output,))
 
 def test_parameter_source_during_paramtype_convert(runner):
 
@@ -180,7 +180,7 @@ def test_parameter_source_during_eager_callback(runner):
     _tm.obs(190018, (result.output,))
     result = runner.invoke(cli, ['--flag'])
     assert not result.exception
-    _tm.obs(190020, (result.output,))
+    _tm.obs(190019, (result.output,))
 
 def test_flask_debug_env_not_stomped_by_default_flag(runner, monkeypatch):
     monkeypatch.delenv('APP_DEBUG', raising=False)
@@ -198,11 +198,11 @@ def test_flask_debug_env_not_stomped_by_default_flag(runner, monkeypatch):
         click.echo(f"APP_DEBUG={os.environ.get('APP_DEBUG', '')}")
     monkeypatch.setenv('APP_DEBUG', '1')
     result = runner.invoke(cli, [])
-    _tm.obs(190022, (result.exit_code, result.output.strip()))
+    _tm.obs(190020, (result.exit_code, result.output.strip()))
     result = runner.invoke(cli, ['--debug'])
-    _tm.obs(190024, (result.exit_code, result.output.strip()))
+    _tm.obs(190021, (result.exit_code, result.output.strip()))
     result = runner.invoke(cli, ['--no-debug'])
-    _tm.obs(190026, (result.exit_code, result.output.strip()))
+    _tm.obs(190022, (result.exit_code, result.output.strip()))
 
 def test_parameter_source_on_parse_result_bypass(runner):
 
@@ -218,7 +218,7 @@ def test_parameter_source_on_parse_result_bypass(runner):
         source = ctx.get_parameter_source('target')
         click.echo(f"value={target} source={(source.name if source else 'None')}")
     result = runner.invoke(cli, ['--hijacker', 'anything'])
-    _tm.obs(190028, (result.exit_code, result.output))
+    _tm.obs(190023, (result.exit_code, result.output))
 
 def test_lookup_default_override_respected(runner):
 
@@ -244,10 +244,10 @@ def test_lookup_default_override_respected(runner):
     default_map = {'app': {'app_email': 'prefix@example.com'}}
     result = runner.invoke(cli, [], default_map=default_map)
     assert not result.exception
-    _tm.obs(190031, (result.output,))
+    _tm.obs(190024, (result.output,))
     result = runner.invoke(cli, ['--help'], default_map=default_map)
     assert not result.exception
-    _tm.obs(190032, (result.output,))
+    _tm.obs(190025, (result.output,))
 
 class _Marker:
     """Dummy callable used as a flag_value in default tests."""
@@ -264,8 +264,9 @@ def test_default_map_with_callable_flag_value(runner, default_map, args, expecte
     if default_map is not None:
         kwargs['default_map'] = default_map
     result = runner.invoke(cli, args, **kwargs)
-    _tm.obs(190033, (result.exit_code,))
+    _tm.obs(190026, (result.exit_code,))
     assert result.output == repr(expected)
+    _tm.obs(190027, ())
 
 @pytest.mark.parametrize(('default_map', 'option_kwargs', 'cli_args', 'expected'), [({'point': '3 4'}, {'nargs': 2, 'type': int}, [], (3, 4)), ({'point': 'hello world'}, {'type': (str, str)}, [], ('hello', 'world')), ({'point': ('a', 'b')}, {'nargs': 2}, [], ('a', 'b')), ({'point': [5, 6]}, {'nargs': 2, 'type': int}, [], (5, 6)), ({'point': '3 4'}, {'nargs': 2, 'type': int}, ['--point', '10', '20'], (10, 20))])
 def test_default_map_nargs(runner, default_map, option_kwargs, cli_args, expected):
@@ -275,8 +276,9 @@ def test_default_map_nargs(runner, default_map, option_kwargs, cli_args, expecte
     def cli(point):
         click.echo(repr(point))
     result = runner.invoke(cli, cli_args, default_map=default_map)
-    _tm.obs(190034, (result.exit_code,))
+    _tm.obs(190028, (result.exit_code,))
     assert result.output.strip() == repr(expected)
+    _tm.obs(190029, ())
 
 def test_unset_in_default_map(runner):
 
@@ -285,4 +287,4 @@ def test_unset_in_default_map(runner):
     def cli(port):
         click.echo(f'port={port}')
     result = runner.invoke(cli, [])
-    _tm.obs(190035, (result.exit_code, result.output.strip()))
+    _tm.obs(190030, (result.exit_code, result.output.strip()))

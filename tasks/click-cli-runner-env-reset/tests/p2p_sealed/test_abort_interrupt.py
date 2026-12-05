@@ -70,6 +70,7 @@ def test_interrupt_while_reporting_abort(monkeypatch, source, interrupt_at):
     _tm.obs(100000, (_exit_code(cli, stderr, monkeypatch),))
     if interrupt_at is None:
         _tm.obs(100001, (stderr.text,))
+    _tm.obs(100002, ())
 
 def test_interrupt_while_reporting_error(monkeypatch):
 
@@ -82,7 +83,7 @@ def test_interrupt_while_reporting_error(monkeypatch):
     @click.command()
     def cli():
         raise InterruptedReport('boom')
-    _tm.obs(100002, (_exit_code(cli, RecordingStderr(), monkeypatch),))
+    _tm.obs(100003, (_exit_code(cli, RecordingStderr(), monkeypatch),))
 
 def test_late_interrupt_with_disabled_standalone_mode(monkeypatch):
 
@@ -93,8 +94,9 @@ def test_late_interrupt_with_disabled_standalone_mode(monkeypatch):
     monkeypatch.setattr(click.core, 'Abort', InterruptedAbort)
     cli = _interrupting_command()
     monkeypatch.setattr(sys, 'stderr', RecordingStderr())
-    with _tm.raises(100003):
+    with _tm.raises(100004):
         cli.main([], 'cli', standalone_mode=False)
+    _tm.obs(100005, ())
 
 def test_interrupt_while_exiting_after_success(monkeypatch):
 
@@ -110,4 +112,6 @@ def test_interrupt_while_exiting_after_success(monkeypatch):
             raise KeyboardInterrupt
         real_exit(code)
     monkeypatch.setattr(sys, 'exit', interrupted_exit)
-    _tm.obs(100004, (_exit_code(cli, RecordingStderr(), monkeypatch), codes))
+    _tm.obs(100006, (_exit_code(cli, RecordingStderr(), monkeypatch),))
+    assert codes == [0, 0]
+    _tm.obs(100007, ())

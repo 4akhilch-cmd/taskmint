@@ -17,3 +17,4 @@ def test_light_imports():
         if module == 'click' or module.startswith('click.'):
             continue
         assert module in ALLOWED_IMPORTS
+    _tm.obs(230000, ())

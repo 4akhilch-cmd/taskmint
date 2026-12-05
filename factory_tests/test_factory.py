@@ -10,7 +10,8 @@ import pytest
 
 from taskmint import canary, claims
 from taskmint.grader import compute_reward, install_canaries
-from taskmint.package import DOCKERFILE, TASK_TOML, TEST_SH
+from taskmint.package import DOCKERFILE, TASK_TOML, TEST_SH, test_sh as _test_sh
+from taskmint.repo import repo_for_task
 
 ROOT = Path(__file__).resolve().parent.parent
 TASKS = sorted(p for p in (ROOT / "tasks").iterdir() if (p / "task.toml").exists())
@@ -143,7 +144,7 @@ def test_package_is_hardened_and_complete(task):
     assert 'environment_mode = "separate"' in toml and "[[verifier.collect]]" in toml
     df = (task / "environment" / "Dockerfile").read_text(encoding="utf-8")
     assert "ca-certificates less" in df and "useradd" in df
-    assert (task / "tests" / "test.sh").read_text(encoding="utf-8") == TEST_SH
+    assert (task / "tests" / "test.sh").read_text(encoding="utf-8") == _test_sh(repo_for_task(task))
     assert (task / "tests" / "grade.py").read_text(encoding="utf-8") == (ROOT / "taskmint" / "grader.py").read_text(encoding="utf-8")
     pool = json.loads((task / "tests" / "canary.json").read_text(encoding="utf-8"))
     feature = next((task / "tests" / "feature").glob("*.py")).read_text(encoding="utf-8")

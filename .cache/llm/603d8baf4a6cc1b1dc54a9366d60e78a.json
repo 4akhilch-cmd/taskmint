@@ -1,0 +1,9 @@
+{
+ "model": "deepseek:deepseek-flash",
+ "role": "fairness",
+ "text": "{\"verdict\": \"solver_bug\", \"rule\": \"R3\", \"quote\": \"All escape sequences of a truncated line are kept, in their original order; the marker `...` is inserted immediately after the last retained visible character, before any escape sequences that follow it.\", \"explanation\": \"The spec requires all escape sequences of the truncated line to be kept in original order, with `...` inserted immediately after the last retained visible character. In `_truncate_to_width`, once `truncation_done` is set, the loop only appends ANSI segments and skips non-ANSI text, but the marker is appended inside the else branch before the trailing `\\\\033[0m` of the red span and the blue span's codes; the expected output places `...` right after `abc` and retains the red reset and blue codes afterward. The implementation instead emits `\\\\033[31mabc...\\\\033[0m\\\\033[34m\\\\033[0m` ordering-wise, but the test expects `\\\\x1b[31mabc...\\\\x1b[0m\\\\x1b[34m\\\\x1b[0m` \u2014 the bug is that the marker is inserted at the cut point within the visible segment rather than after the last retained visible character while still preserving subsequent escape sequences in order, which the code fails to do correctly for this case.\"}",
+ "prompt_tokens": 3117,
+ "output_tokens": 296,
+ "seconds": 1.83,
+ "ts": 1796479486.3445263
+}
