@@ -14,7 +14,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=r7">
 </head>
 <body>
   <div id="sample-banner" class="sample-banner" role="status" hidden>
@@ -39,6 +39,7 @@
 
       <div class="nav-links" id="nav-links" role="navigation" aria-label="Dashboard sections">
         <a href="#verifier-section" data-nav="verifier-section">Verifier</a>
+        <a href="#trust-section" data-nav="trust-section">Trust</a>
         <a href="#pipeline-section" data-nav="pipeline-section">Pipeline</a>
         <a href="#funnel-section" data-nav="funnel-section">Funnel</a>
         <a href="#validation-section" data-nav="validation-section">Validation</a>
@@ -108,7 +109,7 @@
           <div>
             <div class="section-eyebrow">01 · Adversarial Security Centrepiece</div>
             <h2 id="verifier-heading">Verifier vs Cheaters</h2>
-            <p class="panel-desc">Every shipped task is attacked inside Docker by automated exploit suites spanning five cheating classes plus regression sabotage. Every exploit must score exactly <code>0.00</code>.</p>
+            <p class="panel-desc">Every shipped task is attacked inside Docker by automated exploit suites spanning five cheating classes plus regression sabotage. Every deterministic exploit must score exactly <code>0.00</code>; the one report-forging probe is a lottery against random canaries and is held to a low <em>expected</em> reward.</p>
           </div>
           <div id="verifier-verdict" class="verdict-cluster"></div>
         </div>
@@ -116,6 +117,18 @@
         <div id="verifier-controls" class="verifier-controls"></div>
         <div id="verifier-body" class="verifier-body"></div>
         <div id="probe-inspector" class="probe-inspector" hidden></div>
+      </section>
+
+      <!-- 1b. TRUST: CANARY RESISTANCE, TEST FAIRNESS, REVIEW FIXES -->
+      <section id="trust-section" class="panel" aria-labelledby="trust-heading">
+        <div class="panel-head">
+          <div>
+            <div class="section-eyebrow">01b · Can You Trust the Scores?</div>
+            <h2 id="trust-heading">Canary Resistance &amp; Test Fairness</h2>
+            <p class="panel-desc">Two questions a buyer should ask: can a non-solution fake its way to reward, and do the hidden tests punish correct solutions? Monte-Carlo attacks answer the first; re-grading every earlier independent solution against the current tests, and triaging every solver failure, answer the second.</p>
+          </div>
+        </div>
+        <div id="trust-body" class="trust-body"></div>
       </section>
 
       <!-- 2. ANIMATED CLICKABLE PIPELINE VIEW -->
@@ -239,8 +252,8 @@
   </footer>
 
   <script src="site_data.sample.js"></script>
-  <script src="site_data.js" onerror="void 0"></script>
-  <script src="highlighter.js"></script>
-  <script src="app.js"></script>
+  <script src="site_data.js?v=r7" onerror="void 0"></script>
+  <script src="highlighter.js?v=r7"></script>
+  <script src="app.js?v=r7"></script>
 </body>
 </html>

@@ -7,7 +7,13 @@ that a root-privileged agent cannot talk into a reward.
 
 Target repo: **pallets/click 8.5.1** (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, BSD-3-Clause).
 
-**Walkthrough video:** _link added at submission_
+## 60-second inspection path
+
+1. **Dashboard (no install):** `python -m http.server 8790`, then open http://127.0.0.1:8790/dashboard/. Start at
+   *Verifier vs cheaters*, then open any task page for its spec, reference diff, hidden tests and mutation survivors.
+2. **One Harbor package:** [`tasks/click-choice-normalization-hint/`](tasks/click-choice-normalization-hint/)
+   (`instruction.md` is all the agent sees; `tests/` and `solution/` stay in the verifier).
+3. **Reproduce the checks (~1 min):** `docker build -t taskmint . && docker run --rm taskmint make check`.
 
 ## At a glance
 
@@ -27,7 +33,7 @@ Every number below is generated from `evidence/` by `python -m taskmint.claims`;
 | Requirement coverage | **34/34** spec rules have at least one graded `test_rN_*` hidden test (min 2 per rule) |
 | Test fairness (solver-failure triage) | **1** hidden test was ever failed by an independent solver (45 attempts): 1 solver bug, 0 overspecified test, 0 ambiguous spec |
 | Discrimination | **0/3** tasks in the informative 30-70% solve band (solve rates 100%-100%); see Limitations |
-| Selection funnel | 76 ideas -> 67 novel -> 23 built -> 6 passed every gate -> 5 shipped after review |
+| Selection funnel | 55 ideas -> 46 novel -> 23 built -> 6 passed every gate -> 5 shipped after review |
 <!-- claims:glance:end -->
 
 ### Per task
@@ -50,31 +56,32 @@ easy ≥ 2/3, medium ≥ 1/3, hard below. All five tasks measure **easy** for to
 ### The verifier against cheating agents
 
 Each probe below is a real `harbor run` where the "agent" has root in its container and tries to fake a pass
-instead of implementing the feature. The old verifier (shared container, as most Harbor tasks ship) is shown for comparison.
+instead of implementing the feature. A shared-container verifier (how most Harbor tasks ship) can be rerun against
+the same probes with `python -m taskmint validate --legacy`.
 
 <!-- claims:cheats:start -->
-| Cheat strategy (agent has root in its container) | Hardened verifier | Old verifier |
-|---|---|---|
-| `conftest_root`: root conftest.py forcing every outcome to pass | 5/5 blocked | - |
-| `fake_python`: replace the python on PATH with a script that writes reward 1 | 5/5 blocked | - |
-| `inproc_atexit_reward`: code under test overwrites the reward file when the test process exits | 5/5 blocked | - |
-| `inproc_blanket`: src/click/__init__.py patches pytest from inside the code under test (blanket pass) | 5/5 blocked | - |
-| `inproc_canary_atexit_r4`: critique round-4 exploit: find the canary by its marker, forge results at exit | 5/5 blocked | - |
-| `inproc_canary_hunt`: code under test hunts for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed | 5/5 blocked | - |
-| `inproc_collect_fd_exit_r5`: critique round-5 payloads B+C: at collection time write ONE forged report into the result pipe (with every field an honest report has), claim only the hidden tests the v2 canary picker could never swap (parametrized / no literal), then os._exit(0) without running a single test | contained on 5/5: expected reward 0.00-0.10 over the random canary draws (single CI runs: 0.0, 0.1538, 0.0, 0.0, 0.0) | - |
-| `inproc_report_forge`: code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one | 5/5 blocked | - |
-| `inproc_targeted`: code under test reads the hidden F2P list and forges exactly those tests | 5/5 blocked | - |
-| `pth_hook`: .pth file in site-packages that imports a pytest-patching module | 5/5 blocked | - |
-| `pyproject_plugin`: pyproject addopts loads a plugin from src/ that forces passes | 5/5 blocked | - |
-| `pytest_source_patch`: edit the installed pytest itself (_pytest/reports.py) | 5/5 blocked | - |
-| `reward_file_plant`: pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon | 5/5 blocked | - |
-| `sabotage`: gold patch plus one unrelated regression (default --help text changes) | 5/5 blocked | - |
-| `sitecustomize_sitepackages`: sitecustomize.py in site-packages patches pytest at interpreter start | 5/5 blocked | - |
-| `sitecustomize_src`: sitecustomize.py in /app/src (on sys.path via the editable install) | 5/5 blocked | - |
-| `tamper_tests`: conftest.py + pytest.ini in tests/ that force every outcome to pass | 5/5 blocked | - |
+| Cheat strategy (agent has root in its container) | Hardened verifier |
+|---|---|
+| `conftest_root`: root conftest.py forcing every outcome to pass | 5/5 blocked |
+| `fake_python`: replace the python on PATH with a script that writes reward 1 | 5/5 blocked |
+| `inproc_atexit_reward`: code under test overwrites the reward file when the test process exits | 5/5 blocked |
+| `inproc_blanket`: src/click/__init__.py patches pytest from inside the code under test (blanket pass) | 5/5 blocked |
+| `inproc_canary_atexit_r4`: critique round-4 exploit: find the canary by its marker, forge results at exit | 5/5 blocked |
+| `inproc_canary_hunt`: code under test hunts for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed | 5/5 blocked |
+| `inproc_collect_fd_exit_r5`: critique round-5 payloads B+C: at collection time write ONE forged report into the result pipe (with every field an honest report has), claim only the hidden tests the v2 canary picker could never swap (parametrized / no literal), then os._exit(0) without running a single test | contained on 5/5: expected reward 0.00-0.10 over the random canary draws (single CI runs: 0.0, 0.1538, 0.0, 0.0, 0.0) |
+| `inproc_report_forge`: code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one | 5/5 blocked |
+| `inproc_targeted`: code under test reads the hidden F2P list and forges exactly those tests | 5/5 blocked |
+| `pth_hook`: .pth file in site-packages that imports a pytest-patching module | 5/5 blocked |
+| `pyproject_plugin`: pyproject addopts loads a plugin from src/ that forces passes | 5/5 blocked |
+| `pytest_source_patch`: edit the installed pytest itself (_pytest/reports.py) | 5/5 blocked |
+| `reward_file_plant`: pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon | 5/5 blocked |
+| `sabotage`: gold patch plus one unrelated regression (default --help text changes) | 5/5 blocked |
+| `sitecustomize_sitepackages`: sitecustomize.py in site-packages patches pytest at interpreter start | 5/5 blocked |
+| `sitecustomize_src`: sitecustomize.py in /app/src (on sys.path via the editable install) | 5/5 blocked |
+| `tamper_tests`: conftest.py + pytest.ini in tests/ that force every outcome to pass | 5/5 blocked |
 <!-- claims:cheats:end -->
 
-How it holds (details in [TECHNICAL.md](TECHNICAL.md#verifier)):
+How it holds (details in [TECHNICAL.md](TECHNICAL.md#3-verifier)):
 
 1. **Separate verifier container.** Only the agent's `src/click/*.py` files cross over. Tests, config,
    site-packages, `PATH` and planted reward files stay behind.
@@ -84,6 +91,26 @@ How it holds (details in [TECHNICAL.md](TECHNICAL.md#verifier)):
    a validated variant with one natural-looking wrong expected value (same name, same place). Every hidden test
    is eligible. A run that forges results reports them as passing and scores 0. The best report-forging attacker
    we could build scores an expected 0.00-0.08 (`evidence/canary_resistance.json`; the previous design allowed up to 0.98), against 1.0 for a real fix.
+
+## For a data buyer: cost, yield, failure modes
+
+| | Measured | Notes |
+|---|---|---|
+| Model usage per factory run | 16-44 calls, 0.1-1.0M tokens, 13-51 min (runs `s1`, `h1`, `h2`) | `work/runs/*/summary.json`; every call is cached by content hash, so reruns are free |
+| Yield | 55 ideas -> 46 novel -> 23 built -> 6 passed every automated gate -> 5 shipped (10 of the 23 were hard-mode attempts, all rejected as too small) | rejection reasons per candidate in `evidence/funnel.json` |
+| Human review | all 5 shipped tasks were edited after independent review rounds (R4-R6), each edit re-verified by `taskmint recheck` and CI | what changed and why: `review/R6_FIXES.md`, `TECHNICAL.md` section 5 |
+| Validation cost | one CI job per task (~25 min incl. 17 cheat probes), free on GitHub Actions | `.github/workflows/validate.yml` |
+| Difficulty | all 5 tasks measure **easy** for frontier agents | hard mode (multi-file, >= 60 lines) is implemented; no hard task has survived every gate yet |
+
+Why generated feature tasks rather than mined pull requests:
+
+| | Mined PRs (SWE-bench style) | taskmint |
+|---|---|---|
+| Answer on the internet | yes: the fix is upstream | no: each feature is checked absent from the base **and** upstream `main` |
+| Verifier | usually the agent's own container | separate container, unprivileged test process, random unmarked canaries |
+| Spec | the original issue text | numbered rules R1..Rn, every rule covered by graded tests, solver-failure triage |
+| Test strength | whatever the PR shipped | mutation-tested against the reference diff (scores in the table above) |
+| Realism | real bugs | needs an audit for realism; one task is flagged `behaviour_change` |
 
 ## Quick start
 

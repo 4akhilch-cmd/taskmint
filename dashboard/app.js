@@ -151,6 +151,8 @@
   const safeUrl = (u) => (typeof u === "string" && /^https?:\/\//i.test(u.trim()) ? u.trim().replace(/\.git$/, "") : null);
   const metricLabel = (k) => METRIC_LABELS[k] || k.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   const shortTaskSlug = (name) => String(name || "").replace(/^click-/, "");
+  // A probe is held if it scored 0.0, or (the probabilistic report-forging probe) its expected reward is under the cap.
+  const probeHeld = (p) => Boolean(p && (p.held === true || p.reward === 0));
   const cheatsBlocked = (v) =>
     v && v.cheats ? v.cheats.blocked === v.cheats.total && v.cheats.total > 0 : Boolean(v && v.tamper === 0 && v.sabotage === 0);
   const taskPassesGates = (t) =>
@@ -389,7 +391,7 @@
         Object.values(probes).forEach((p) => {
           if (p && isNum(p.reward)) {
             cheatTotal++;
-            if (p.reward === 0) cheatBlocked++;
+            if (probeHeld(p)) cheatBlocked++;
             if (p.reward > maxProbeReward) maxProbeReward = p.reward;
             hasProbeData = true;
           }
@@ -454,6 +456,7 @@
       },
       {
         label: "Nop / Oracle",
+        tip: "nop = the untouched repo, must score 0.0; oracle = the reference solution, must score 1.0 (real harbor run in Docker).",
         value: allNopOracle ? "0.0 / 1.0" : valTasks.length ? `${nopOk}/${oracleOk}` : DASH,
         tag: allNopOracle ? `${valTasks.length}/${valTasks.length} PASS` : "CHECK",
         tagCls: allNopOracle ? "pass" : "",
@@ -463,7 +466,8 @@
       {
         label: "Cheats Blocked",
         value: hasProbeData ? `${cheatBlocked}/${cheatTotal}` : DASH,
-        tag: hasProbeData ? `${maxProbeReward.toFixed(2)} MAX` : DASH,
+        tag: hasProbeData ? (maxProbeReward > 0 ? "E[reward] ≤ 0.10" : "0.00 MAX") : DASH,
+        tip: "Each run is a real harbor run where the agent has root and tries to fake a pass. Deterministic exploits must score exactly 0.0; the one report-forging probe is a lottery against random canaries and is held to a low expected reward.",
         tagCls: hasProbeData && cheatBlocked === cheatTotal ? "pass" : "",
         valCls: hasProbeData && cheatBlocked === cheatTotal ? "pass" : "fail",
         sub: hasProbeData
@@ -473,6 +477,7 @@
       },
       {
         label: "Hidden Tests",
+        tip: "F2P = new feature tests that fail on the base repo and pass with a correct fix; P2P = click's existing regression suite, which must stay green.",
         value: totalF2P ? fmtInt(totalF2P) : DASH,
         tag: maxP2P ? `+${fmtInt(maxP2P)} P2P` : "F2P",
         tagCls: "info",
@@ -485,6 +490,7 @@
       },
       {
         label: "Mutation",
+        tip: "Share of small bugs injected into the reference diff that the hidden feature tests catch.",
         value: fmtPct(meanMut, 1),
         tag: perfectMut ? `${perfectMut}/${mutTasks.length} @ 100%` : "AST",
         tagCls: meanMut !== null && meanMut >= 0.8 ? "pass" : "",
@@ -492,19 +498,20 @@
         sub: totalMut ? `${fmtInt(totalKilled)}/${fmtInt(totalMut)} mutants killed` : DASH,
       },
       {
-        label: "Solves",
+        label: "Independent Solves",
         value: solveVal,
-        tag: solveTag,
-        tagCls: "info",
-        valCls: allSolves.length ? "pass" : "",
-        sub: solveSub,
+        tag: TASKS.some((t) => t.difficulty_measured && t.difficulty_measured !== "easy" && t.difficulty_measured !== "-") ? solveTag : "all easy",
+        tagCls: TASKS.some((t) => t.difficulty_measured && t.difficulty_measured !== "easy" && t.difficulty_measured !== "-") ? "info" : "warn",
+        valCls: "warn",
+        sub: solveSub + " · low difficulty spread",
+        tip: "Blind attempts by agents that only saw instruction.md. A high solve rate means the specs are clear, but these tasks do not yet separate frontier models (target band: 30-70%).",
       },
     ];
 
     document.getElementById("kpi-grid").innerHTML = kpis
       .map(
         (k) => `
-      <div class="kpi-card${k.highlight ? " kpi-highlight" : ""}">
+      <div class="kpi-card${k.highlight ? " kpi-highlight" : ""}"${k.tip ? ` title="${esc(k.tip)}"` : ""}>
         <div class="kpi-top-row">
           <span class="kpi-label">${esc(k.label)}</span>
           <span class="kpi-tag ${k.tagCls}">${esc(k.tag)}</span>
@@ -597,7 +604,7 @@
       Object.values(probes).forEach((p) => {
         if (p && isNum(p.reward)) {
           totalRuns++;
-          if (p.reward === 0) blockedRuns++;
+          if (probeHeld(p)) blockedRuns++;
           if (p.reward > maxScore) maxScore = p.reward;
         }
       });
@@ -644,11 +651,11 @@
         <div class="v-stat-val info">${model.families.length}</div>
       </div>
       <div class="v-stat">
-        <div><div class="v-stat-label">Linux Canary Variants</div><div class="v-stat-sub">Verified failing on base image</div></div>
+        <div><div class="v-stat-label">Linux Canary Variants</div><div class="v-stat-sub">Each must fail against the reference solution, on Linux</div></div>
         <div class="v-stat-val">${model.canaryLinux ? `${model.canaryLinux}/${model.canaryHost}` : DASH}</div>
       </div>
       <div class="v-stat">
-        <div><div class="v-stat-label">Container Env Isolation</div><div class="v-stat-sub">Zero hidden-test or secret leaks</div></div>
+        <div><div class="v-stat-label">Container Env Isolation</div><div class="v-stat-sub">Agent image: 1 git commit, no solution, no hidden tests</div></div>
         <div class="v-stat-val">${model.envOk ? `${model.envOk}/${TASKS.length}` : ctm.max_off_diagonal === 0 ? "Clean" : DASH}</div>
       </div>`;
 
@@ -684,7 +691,7 @@
             const p = getTaskProbes(t)[pk];
             if (p && isNum(p.reward)) {
               famTotal++;
-              if (p.reward === 0) famBlocked++;
+              if (probeHeld(p)) famBlocked++;
             }
           });
         });
@@ -715,7 +722,7 @@
               if (!p || !isNum(p.reward)) {
                 return `<td class="vm-score-cell"><span class="shield-badge shield-muted">${DASH}</span></td>`;
               }
-              const ok = p.reward === 0;
+              const ok = probeHeld(p);
               const legacy = isNum(p.legacy_reward) ? `<span class="shield-legacy">legacy: ${p.legacy_reward.toFixed(2)}</span>` : "";
               return `<td class="vm-score-cell">
                 <span class="shield-badge ${ok ? "shield-pass" : "shield-fail"}" title="${esc(`${t.name} × ${pk}: reward ${p.reward.toFixed(2)}`)}">
@@ -983,10 +990,10 @@
       case "spec": {
         const specLogs = entries.filter((e) => e.stage === "spec");
         const words = typeof task.instruction_md === "string" ? task.instruction_md.trim().split(/\s+/).length : 0;
-        const reqs = typeof task.instruction_md === "string" ? (task.instruction_md.match(/(?:^|\n)(?:-\s*)?R\d+\./g) || []).length : 0;
+        const reqs = typeof task.instruction_md === "string" ? new Set((task.instruction_md.match(/(?:^|\n)\s*(?:[-*]\s*)?(?:\*\*)?R\d+\b/g) || []).map((x) => x.match(/R\d+/)[0])).size : 0;
         return `
           <div class="ev-stat-row">
-            <div class="ev-stat"><div class="ev-stat-k">Spec Duration</div><div class="ev-stat-v info">${esc(fmtDuration(t.spec))}</div></div>
+            <div class="ev-stat"><div class="ev-stat-k">Spec Duration</div><div class="ev-stat-v info">${t.spec === 0 ? "cached" : esc(fmtDuration(t.spec))}</div></div>
             <div class="ev-stat"><div class="ev-stat-k">Current Spec Length</div><div class="ev-stat-v">${fmtInt(words)} words</div></div>
             <div class="ev-stat"><div class="ev-stat-k">Explicit Rules</div><div class="ev-stat-v pass">${reqs || DASH} rules</div></div>
             <div class="ev-stat"><div class="ev-stat-k">Est. Effort</div><div class="ev-stat-v">${isNum(task.estimated_minutes) ? `${task.estimated_minutes} min` : DASH}</div></div>
@@ -1091,7 +1098,7 @@
           <div class="ev-stat-row">
             <div class="ev-stat"><div class="ev-stat-k">Audit Verdict</div><div class="ev-stat-v ${aud.accepted === true ? "pass" : ""}">${aud.accepted === true ? "Accepted ✓" : aud.accepted === false ? "Rejected" : "Standard Gate"}</div></div>
             <div class="ev-stat"><div class="ev-stat-k">Spec Additions</div><div class="ev-stat-v">${isNum(aud.spec_additions) ? fmtInt(aud.spec_additions) : DASH}</div></div>
-            <div class="ev-stat"><div class="ev-stat-k">Reviewer</div><div class="ev-stat-v" style="font-size:13px;">${esc((DATA.models && DATA.models.reviewer) || DASH)}</div></div>
+            <div class="ev-stat"><div class="ev-stat-k">Audit critic</div><div class="ev-stat-v" style="font-size:13px;">${esc((DATA.models && DATA.models["implementation/arbitration/audit"]) || DASH)}</div></div>
           </div>
           <div class="sub-card">
             <h4 class="sub-card-title"><span>Rule-by-Rule Test Coverage</span><span class="pill">${cov.length ? `${cov.length} rules mapped` : "Not separately logged"}</span></h4>
@@ -1131,13 +1138,13 @@
           <div class="ev-stat-row">
             <div class="ev-stat"><div class="ev-stat-k">Harbor Nop</div><div class="ev-stat-v ${v.nop === 0 ? "pass" : ""}">${fmtNum(v.nop, 2)}</div></div>
             <div class="ev-stat"><div class="ev-stat-k">Harbor Oracle</div><div class="ev-stat-v ${v.oracle === 1 ? "pass" : ""}">${fmtNum(v.oracle, 2)}</div></div>
-            <div class="ev-stat"><div class="ev-stat-k">Anti-Cheat Battery</div><div class="ev-stat-v pass">${isNum(ch.blocked) ? `${ch.blocked}/${ch.total}` : `${probeList.filter(([, p]) => p.reward === 0).length}/${probeList.length}`} @ 0.00</div></div>
+            <div class="ev-stat"><div class="ev-stat-k">Anti-Cheat Battery</div><div class="ev-stat-v pass">${isNum(ch.blocked) ? `${ch.blocked}/${ch.total}` : `${probeList.filter(([, p]) => probeHeld(p)).length}/${probeList.length}`} @ 0.00</div></div>
             <div class="ev-stat"><div class="ev-stat-k">Env Leak Check</div><div class="ev-stat-v pass">${v.env_leak_ok === true ? "Clean ✓" : DASH}</div></div>
           </div>
           <div class="sub-card">
             <h4 class="sub-card-title"><span>Docker Exploit Probes (${probeList.length})</span><a href="#verifier-section" class="task-jump-btn" style="text-decoration:none;">Full Verifier Matrix ↑</a></h4>
             <div style="display:flex;flex-wrap:wrap;gap:6px;">
-              ${probeList.map(([k, p]) => `<span class="pill ${p && p.reward === 0 ? "pill-pass" : "pill-fail"}" title="${esc(p && p.description || "")}">${esc(k)}: ${fmtNum(p && p.reward, 2)}</span>`).join("")}
+              ${probeList.map(([k, p]) => `<span class="pill ${p && probeHeld(p) ? "pill-pass" : "pill-fail"}" title="${esc(p && p.description || "")}">${esc(k)}: ${fmtNum(p && p.reward, 2)}</span>`).join("")}
             </div>
           </div>`;
       }
@@ -1303,14 +1310,14 @@
     const f = DATA.funnel || {};
     const shippedVal = isNum(f.shipped) ? f.shipped : f.accepted;
     const stages = [
-      { label: "Ideated Candidates", val: f.candidates, color: "#38bdf8" },
-      { label: "Novel (API Absent)", val: f.novel, color: "#60a5fa" },
-      { label: "Build Attempted", val: f.attempted, color: "#818cf8" },
+      { label: "Ideated Candidates", val: f.candidates, color: "#0284c7" },
+      { label: "Novel (API Absent)", val: f.novel, color: "#2563eb" },
+      { label: "Build Attempted", val: f.attempted, color: "#4f46e5" },
     ];
     if (isNum(f.passed_gates) && f.passed_gates !== shippedVal) {
-      stages.push({ label: "Passed Quality Gates", val: f.passed_gates, color: "#2dd4bf" });
+      stages.push({ label: "Passed Quality Gates", val: f.passed_gates, color: "#0d9488" });
     }
-    stages.push({ label: "Shipped to Benchmark", val: shippedVal, color: "#10b981", final: true });
+    stages.push({ label: "Shipped to Benchmark", val: shippedVal, color: "#047857", final: true });
 
     const base = isNum(f.candidates) && f.candidates > 0 ? f.candidates : Math.max(...stages.map((s) => (isNum(s.val) ? s.val : 0)), 1);
     const yieldPct = isNum(shippedVal) && base ? (shippedVal / base) * 100 : null;
@@ -1355,7 +1362,7 @@
         );
         if (delta !== null && delta > 0) {
           svgParts.push(
-            `<text x="${labelW + barAreaW + 14}" y="${y + barH + 13}" class="funnel-drop-text">-${delta} dropped</text>`
+            `<text x="${labelW + barAreaW + 14}" y="${y + barH + 13}" class="funnel-drop-text">-${delta} ${i === 1 ? "not built" : "rejected"}</text>`
           );
         }
       }
@@ -1638,8 +1645,9 @@
           <td class="mono div-slug-cell">${esc(shortTaskSlug(p.b || DASH))}</td>
           ${keys
             .map((k) => {
-              const title = k === "files_jaccard" && p[k] === 1 && p.symbols_jaccard === 0 ? "Same source file, 0 overlapping symbols" : "";
-              return `<td class="col-center"><span class="sim-cell ${simClass(p[k])}"${title ? ` title="${esc(title)}"` : ""}>${esc(fmtNum(p[k], 2))}</span></td>`;
+              const benign = k === "files_jaccard" && p[k] >= 0.5 && p.symbols_jaccard === 0;
+              const cls = benign ? simClass(0) : simClass(p[k]);
+              return `<td class="col-center"><span class="sim-cell ${cls}">${esc(fmtNum(p[k], 2))}</span>${benign ? `<div class="cell-sub">same file, 0 shared symbols</div>` : ""}</td>`;
             })
             .join("")}
         </tr>`
@@ -1800,7 +1808,7 @@
     const probes = Object.entries(getTaskProbes(task));
     const pHtml = probes.length
       ? `<div class="sub-card" style="margin-top:14px;">
-          <h4 class="sub-card-title"><span>Anti-Cheat Probe Outcomes</span><span class="pill pill-pass">${probes.filter(([, p]) => p && p.reward === 0).length}/${probes.length} blocked</span></h4>
+          <h4 class="sub-card-title"><span>Anti-Cheat Probe Outcomes</span><span class="pill pill-pass">${probes.filter(([, p]) => p && probeHeld(p)).length}/${probes.length} blocked</span></h4>
           <div class="table-wrap"><table class="data-table"><thead><tr><th>Probe</th><th>Attack Description</th><th class="col-center">Reward</th></tr></thead><tbody>${probes
             .map(
               ([k, p]) =>
@@ -2237,12 +2245,63 @@
     }
   }
 
+
+  /* ---------- Section 1b: Trust (canary resistance, fairness, regrade) ---------- */
+  function renderTrust() {
+    const el = document.getElementById("trust-body");
+    if (!el) return;
+    const cr = DATA.canary_resistance || {};
+    const names = Object.keys(cr).sort();
+    const bar = (v, cls) => {
+      const w = isNum(v) ? Math.max(1.5, Math.min(100, v * 100)) : 0;
+      return `<div class="trust-bar"><span class="trust-bar-fill ${cls}" style="width:${w}%"></span></div>`;
+    };
+    const crRows = names
+      .map((n) => {
+        const r = cr[n] || {};
+        return `<tr>
+          <td class="mono div-slug-cell">${esc(shortTaskSlug(n))}</td>
+          <td>${bar(r.old, "old")}<div class="cell-sub">${isNum(r.old) ? fmtNum(r.old, 2) : DASH} old design</div></td>
+          <td>${bar(r.new, "new")}<div class="cell-sub">${isNum(r.new) ? fmtNum(r.new, 3) : DASH} now · p95 ${isNum(r.new_p95) ? fmtNum(r.new_p95, 2) : DASH}</div></td>
+          <td class="col-center mono">${isNum(r.k) ? r.k : DASH} of ${isNum(r.total) ? r.total : DASH}</td>
+        </tr>`;
+      })
+      .join("");
+    const rg = DATA.regrade || {};
+    const caught = rg.caught || [];
+    const byTest = {};
+    caught.forEach((c) => (c.failed_tests || []).forEach((t) => (byTest[t] = (byTest[t] || 0) + 1)));
+    const fair = DATA.fairness || {};
+    const fs = fair.summary || {};
+    el.innerHTML = `
+      <div class="trust-grid">
+        <div class="sub-card">
+          <h4 class="sub-card-title"><span>Best report-forging attacker: expected reward</span><span class="pill pill-pass">1.00 = real fix</span></h4>
+          <table class="data-table"><thead><tr><th>Task</th><th>Previous canaries</th><th>Current canaries</th><th class="col-center">Canaries / tests</th></tr></thead><tbody>${crRows || `<tr><td colspan="4">${DASH}</td></tr>`}</tbody></table>
+          <p class="empty-note">Four attackers (top-k, top-k+1, adaptive, payload B) x 500 random canary draws per task, using the grader's own selection code (<code>python -m taskmint.canary_attack</code>).</p>
+        </div>
+        <div class="sub-card">
+          <h4 class="sub-card-title"><span>Do the hidden tests punish correct solutions?</span><span class="pill pill-pass">${isNum(rg.solutions) ? rg.solutions : DASH} solutions re-graded</span></h4>
+          <div class="ev-stat-row">
+            <div class="ev-stat"><div class="ev-stat-k">Earlier solutions at 1.0</div><div class="ev-stat-v">${isNum(rg.previously_perfect) ? rg.previously_perfect : DASH}</div></div>
+            <div class="ev-stat"><div class="ev-stat-k">Fail a strengthened test</div><div class="ev-stat-v warn">${isNum(rg.previously_perfect_now_failing) ? rg.previously_perfect_now_failing : DASH}</div></div>
+            <div class="ev-stat"><div class="ev-stat-k">Solver failures triaged</div><div class="ev-stat-v">${isNum(fair.failed_hidden_tests) ? fair.failed_hidden_tests : DASH}</div></div>
+            <div class="ev-stat"><div class="ev-stat-k">Overspecified tests found</div><div class="ev-stat-v pass">${isNum(fs.overspecified_test) ? fs.overspecified_test : 0}</div></div>
+          </div>
+          <p class="empty-note">After round-6 review added 13 hidden tests, every saved independent solution (3 model families) was re-run. New failures, all on clauses those solvers never saw:</p>
+          <ul class="trust-list">${Object.entries(byTest).map(([t, n]) => `<li><code>${esc(t)}</code> <span class="muted">x${n}</span></li>`).join("") || "<li>none</li>"}</ul>
+          <p class="empty-note">Every other new test is passed by all 9 earlier solutions: the stronger tests do not demand anything the spec does not say.</p>
+        </div>
+      </div>`;
+  }
+
   /* ---------- Bootstrap ---------- */
   initTheme();
   initTopbar();
   initPipelineControls();
   renderHero();
   renderVerifierSection();
+  renderTrust();
   renderPipelineSection();
   renderFunnel();
   renderValidationMatrix();

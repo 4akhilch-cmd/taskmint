@@ -8,7 +8,7 @@ Static, zero-dependency engineering dashboard for inspecting TaskMint's generate
 Double-click `dashboard/index.html` or open its file path directly in Chrome / Edge / Firefox:
 
 ```
-file:///c:/dev/innodata/taskmint/dashboard/index.html
+<repo-root>/dashboard/index.html (or serve the repo with `python -m http.server` and open /dashboard/)
 ```
 
 ### Option 2: Serve locally via Python

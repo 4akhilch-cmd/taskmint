@@ -139,7 +139,9 @@ def build() -> dict[str, str]:
                      f"{sum(_held(v) for v in pr.values())}/{len(pr)} | {s}/{len(a)} | {difficulty(s, len(a))} |")
     per_task = "\n".join(trows)
 
-    prow = ["| Cheat strategy (agent has root in its container) | Hardened verifier | Old verifier |", "|---|---|---|"]
+    has_legacy = bool(legacy)
+    prow = (["| Cheat strategy (agent has root in its container) | Hardened verifier | Old verifier |", "|---|---|---|"]
+            if has_legacy else ["| Cheat strategy (agent has root in its container) | Hardened verifier |", "|---|---|"])
     for k in probe_names:
         vals = [v for _, kk, v in probes if kk == k]
         desc = next((v.get("description") for v in vals if v.get("description")), k)
@@ -150,7 +152,7 @@ def build() -> dict[str, str]:
                    f"over the random canary draws (single CI runs: {', '.join(str(v.get('reward')) for v in vals)})")
         old = [v["legacy_reward"] for v in vals if v.get("legacy_reward") is not None]
         oldtxt = ("-" if not old else ("**rewarded " + str(max(old)) + "**" if max(old) > 0 else "blocked"))
-        prow.append(f"| `{k}`: {desc} | {new} | {oldtxt} |")
+        prow.append(f"| `{k}`: {desc} | {new} | {oldtxt} |" if has_legacy else f"| `{k}`: {desc} | {new} |")
     cheats = "\n".join(prow)
     return {"glance": glance, "tasks": per_task, "cheats": cheats}
 

@@ -401,7 +401,7 @@
       if (ul) {
         flushPara();
         const isNested = ul[1].length >= 2;
-        const isReqItem = !isNested && /^R\d+\.\s+/.test(ul[2]);
+        const isReqItem = !isNested && /^(?:\*\*)?R\d+[.:]/.test(ul[2]);
         if (listType !== "ul") {
           flushList();
           listType = "ul";

@@ -197,9 +197,12 @@ def site_data(tasks: list[Path], work: Path, div: dict, ctm: dict) -> dict:
             "validation": {k: (v[k]["reward"] if isinstance(v.get(k), dict) else v.get(k))
                            for k in ("nop", "oracle", "tamper", "sabotage") if k in v}
                           | ({"calibration": v["calibration"]} if "calibration" in v else {})
-                          | ({"cheats": {"blocked": sum(p.get("reward") == 0.0 for p in v["probes"].values()),
+                          | ({"cheats": {"blocked": sum(p.get("reward") == 0.0 or bool(p.get("contained"))
+                                                     for p in v["probes"].values()),
                                          "total": len(v["probes"])},
                               "probes": {k: {"reward": p.get("reward"), "legacy_reward": p.get("legacy_reward"),
+                                             "held": p.get("reward") == 0.0 or bool(p.get("contained")),
+                                             "expected_reward": (p.get("expectation") or {}).get("expected_reward"),
                                              "description": p.get("description")} for k, p in v["probes"].items()}}
                              if v.get("probes") else {})
                           | ({"env_leak_ok": v["env_leak"].get("ok")} if isinstance(v.get("env_leak"), dict) else {}),
@@ -214,11 +217,18 @@ def site_data(tasks: list[Path], work: Path, div: dict, ctm: dict) -> dict:
         })
     from .repo import ensure_base, upstream_head
     # funnel over all runs: ideas -> novel -> attempted (excluding API-quota crashes) -> passed all gates -> shipped
-    novelty, ideas = [], 0
+    # runs started with --candidates-from reuse an earlier run's ideas: count each idea (slug) once
+    novelty, seen_ideas, seen_nov = [], set(), set()
     for cp in sorted((work / "runs").glob("*/candidates.json")):
         c = _load_json(cp, {})
-        ideas += len(c.get("candidates", []))
-        novelty += c.get("novelty", [])
+        for i, cand in enumerate(c.get("candidates", [])):
+            seen_ideas.add(cand.get("slug") or f"{cp.parent.name}:{i}") if isinstance(cand, dict) else seen_ideas.add(f"{cp.parent.name}:{i}")
+        for n in c.get("novelty", []):
+            key = n.get("slug") or n.get("title") or json.dumps(n, sort_keys=True)
+            if key not in seen_nov:
+                seen_nov.add(key)
+                novelty.append(n)
+    ideas = len(seen_ideas)
     attempted = [s for s in states.values() if not _is_infra(s.get("reject_reason") or "")]
     tot = {"candidates": ideas, "novel": sum(1 for n in novelty if n.get("novel")),
            "attempted": len(attempted), "passed_gates": sum(s.get("status") == "ok" for s in attempted),
@@ -232,7 +242,8 @@ def site_data(tasks: list[Path], work: Path, div: dict, ctm: dict) -> dict:
                    "independent solvers": "Gemini 4 Neon, Gemini 4 Hydrogen, Claude Sonnet 5.5 (Antigravity)",
                    "reviewer": "Claude Opus 5.5 (Antigravity)", "red-team critique": "Gemini 4 Neon (Antigravity)"},
         "funnel": tot | {"shipped": len(tasks)}, "runs": runs, "usage": usage, "novelty": novelty,
-        "rejected": [x for r in runs for x in r["rejected"]],
+        # a slug retried in a later run (e.g. hard-mode reruns) is listed once, with its latest outcome
+        "rejected": list({x["slug"]: x for r in runs for x in r["rejected"]}.values()),
         "tasks": out_tasks, "diversity": div, "cross_task_matrix": ctm,
         # verifier robustness + test fairness evidence (dashboard "Trust" panels)
         "canary_resistance": {t: {"old": v.get("old", {}).get("best_attacker_expected_reward"),

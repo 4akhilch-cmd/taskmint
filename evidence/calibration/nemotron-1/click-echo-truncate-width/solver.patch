@@ -1,0 +1,160 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..7209e33 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -783,6 +783,7 @@ def secho(
+     nl: bool = True,
+     err: bool = False,
+     color: bool | None = None,
++    max_width: int | None = None,
+     **styles: t.Any,
+ ) -> None:
+     """This function combines :func:`echo` and :func:`style` into one
+@@ -799,6 +800,12 @@ def secho(
+     style. If you want to style bytes that represent text, call
+     :meth:`bytes.decode` first.
+ 
++    :param max_width: Maximum visible width of each line. If set, lines
++        longer than this width are truncated to ``max_width - 3`` visible
++        characters followed by ``"..."``. ANSI escape sequences are not
++        counted toward the width but are preserved. Must be at least 3.
++        Defaults to ``None`` (no truncation).
++
+     .. versionchanged:: 8.0
+         A non-string ``message`` is converted to a string. Bytes are
+         passed through without style applied.
+@@ -808,7 +815,7 @@ def secho(
+     if message is not None and not isinstance(message, (bytes, bytearray)):
+         message = style(message, **styles)
+ 
+-    return echo(message, file=file, nl=nl, err=err, color=color)
++    return echo(message, file=file, nl=nl, err=err, color=color, max_width=max_width)
+ 
+ 
+ @t.overload
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..6aa151d 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -237,12 +237,87 @@ class _KeepOpenFile:
+         return iter(self._file)
+ 
+ 
++_ANSI_CSI_RE = re.compile(r'\033\[[0-9;]*[a-zA-Z]')
++
++
++def _parse_ansi_segments(text: str) -> list[tuple[bool, str]]:
++    """Parse text into segments of (is_ansi, text).
++    ANSI segments are CSI escape sequences (ESC [ ... letter).
++    """
++    segments = []
++    last_end = 0
++    for match in _ANSI_CSI_RE.finditer(text):
++        start, end = match.span()
++        if start > last_end:
++            segments.append((False, text[last_end:start]))
++        segments.append((True, match.group()))
++        last_end = end
++    if last_end < len(text):
++        segments.append((False, text[last_end:]))
++    return segments
++
++
++def _truncate_to_width(text: str, max_width: int) -> str:
++    """Truncate text to max_width visible characters, preserving ANSI escape sequences.
++    Each line is truncated independently. Lines are split on \n; \r before \n
++    is preserved as part of the line ending and not counted toward width.
++    """
++    if max_width < 3:
++        raise ValueError("max_width must be at least 3.")
++
++    lines = text.split('\n')
++    result_lines = []
++
++    for line in lines:
++        has_cr = line.endswith('\r')
++        line_content = line[:-1] if has_cr else line
++
++        segments = _parse_ansi_segments(line_content)
++        visible_width = sum(len(seg[1]) for seg in segments if not seg[0])
++
++        if visible_width <= max_width:
++            result_lines.append(line)
++            continue
++
++        target_visible = max_width - 3
++        truncated_segments = []
++        current_visible = 0
++        truncation_done = False
++
++        for is_ansi, seg_text in segments:
++            if truncation_done:
++                if is_ansi:
++                    truncated_segments.append((is_ansi, seg_text))
++                continue
++
++            if is_ansi:
++                truncated_segments.append((is_ansi, seg_text))
++            else:
++                if current_visible + len(seg_text) <= target_visible:
++                    truncated_segments.append((is_ansi, seg_text))
++                    current_visible += len(seg_text)
++                else:
++                    remaining = target_visible - current_visible
++                    if remaining > 0:
++                        truncated_segments.append((is_ansi, seg_text[:remaining]))
++                    truncated_segments.append((False, "..."))
++                    truncation_done = True
++
++        truncated_line = ''.join(seg[1] for seg in truncated_segments)
++        if has_cr:
++            truncated_line += '\r'
++        result_lines.append(truncated_line)
++
++    return '\n'.join(result_lines)
++
++
+ def echo(
+     message: object = None,
+     file: t.IO[t.Any] | None = None,
+     nl: bool = True,
+     err: bool = False,
+     color: bool | None = None,
++    max_width: int | None = None,
+ ) -> None:
+     """Print a message and newline to stdout or a file. This should be
+     used instead of :func:`print` because it provides better support
+@@ -266,6 +341,11 @@ def echo(
+     :param color: Force showing or hiding colors and other styles. By
+         default Click will remove color if the output does not look like
+         an interactive terminal.
++    :param max_width: Maximum visible width of each line. If set, lines
++        longer than this width are truncated to ``max_width - 3`` visible
++        characters followed by ``"..."``. ANSI escape sequences are not
++        counted toward the width but are preserved. Must be at least 3.
++        Defaults to ``None`` (no truncation).
+ 
+     .. versionchanged:: 8.5.0
+         Colorama is no longer used for color on Windows.
+@@ -284,6 +364,10 @@ def echo(
+     .. versionchanged:: 2.0
+         Support colors on Windows if colorama is installed.
+     """
++    if max_width is not None:
++        if max_width < 3:
++            raise ValueError("max_width must be at least 3.")
++
+     if file is None:
+         if err:
+             file = _default_text_stderr()
+@@ -303,6 +387,10 @@ def echo(
+         case _:
+             out = str(message)
+ 
++    # Truncate string output if max_width is set
++    if isinstance(out, str) and max_width is not None:
++        out = _truncate_to_width(out, max_width)
++
+     if nl:
+         if isinstance(out, str):
+             out += "\n"

@@ -1,0 +1,44 @@
+{
+ "solver": "taskmint.selfsolve (openrouter:nvidia/nemotron-3-ultra-550b-a55b:free)",
+ "implement_loop_green": true,
+ "patch_lines": 160,
+ "instruction_matches_current": true,
+ "seconds": 1015.4,
+ "reward": 0.9811,
+ "f2p_passed": 52,
+ "f2p_total": 53,
+ "regressions": 0,
+ "failed_feature_tests": [
+  "tests/test_feature_echo_truncate_width.py::test_r3_codes_after_cut_preserved_in_order"
+ ],
+ "per_requirement": {
+  "R1": {
+   "passed": 6,
+   "total": 6
+  },
+  "R2": {
+   "passed": 11,
+   "total": 11
+  },
+  "R3": {
+   "passed": 9,
+   "total": 10
+  },
+  "R4": {
+   "passed": 9,
+   "total": 9
+  },
+  "R5": {
+   "passed": 4,
+   "total": 4
+  },
+  "R6": {
+   "passed": 4,
+   "total": 4
+  },
+  "R7": {
+   "passed": 9,
+   "total": 9
+  }
+ }
+}
