@@ -379,12 +379,12 @@ def _collect_params(wt: Path, files: list[str]) -> dict:
     import shutil
     import subprocess
     import tempfile
-    from .repo import CLICK, test_env
+    from .repo import test_env
     d = Path(tempfile.mkdtemp(prefix="tm-params-"))
     shutil.copy(Path(__file__).with_name("grader.py"), d / "grade.py")
     (d / "collect.py").write_text(_PARAMS_SCRIPT, encoding="utf-8")
     subprocess.run([sys.executable, str(d / "collect.py"), str(d), str(d / "out.json"), *files], cwd=wt,
-                   env=test_env(wt, CLICK), capture_output=True, timeout=600)
+                   env=test_env(wt, _cfg()), capture_output=True, timeout=600)
     out = json.loads((d / "out.json").read_text(encoding="utf-8"))
     shutil.rmtree(d, ignore_errors=True)
     return out
@@ -400,21 +400,35 @@ def _params_for(seqs: dict, sites: dict, allp: dict) -> dict:
     return out
 
 
+_CFG = None  # the target repository of the task being sealed (set by build/check/build_p2p)
+
+
+def _cfg():
+    from .repo import CLICK
+    return _CFG or CLICK
+
+
+def _use(cfg) -> None:
+    global _CFG
+    _CFG = cfg
+
+
 def _feature(task: Path) -> Path:
     return next((task / "tests" / "feature").glob("test_*.py"))
 
 
 def _run(wt: Path, rel: str, text: str, sealed: bool):
-    from .repo import CLICK, outcomes, outcomes_obs
+    from .repo import outcomes, outcomes_obs
     (wt / rel).write_text(text, encoding="utf-8", newline="\n")
-    return outcomes_obs(wt, CLICK, [rel]) if sealed else (outcomes(wt, CLICK, [rel]), {})
+    return outcomes_obs(wt, _cfg(), [rel]) if sealed else (outcomes(wt, _cfg(), [rel]), {})
 
 
 def _worktree(name: str, patch: str) -> Path:
-    from .repo import CLICK, apply_patch, ensure_base, make_worktree
+    from .repo import apply_patch, ensure_base, make_worktree
     root = Path(__file__).resolve().parent.parent
-    base = ensure_base(CLICK, root / "work")
-    wt = make_worktree(base, root / "work" / "wt-seal" / name, CLICK.base_commit)
+    base = ensure_base(_cfg(), root / "work")
+    wt = make_worktree(base, root / "work" / "wt-seal" / (name if _cfg().name == "click" else f"{_cfg().name}-{name}"),
+                       _cfg().base_commit)
     if patch.strip():
         apply_patch(wt, patch)
     return wt
@@ -435,6 +449,8 @@ def _sizes(obs: list, sites: dict) -> list:
 
 def build(task: Path) -> dict:
     """Seal the task's feature tests; drop (re-open) any site the reference cannot pass when sealed."""
+    from .repo import repo_for_task
+    _use(repo_for_task(task))
     feat = _feature(task)
     src = feat.read_text(encoding="utf-8")
     rel = f"tests/{feat.name}"
@@ -491,7 +507,7 @@ def build(task: Path) -> dict:
     return meta
 
 
-def build_p2p(out: Path, p2p: list[str]) -> dict:
+def build_p2p(out: Path, p2p: list[str], cfg=None) -> dict:
     """Seal the repository's own regression tests (PASS_TO_PASS) the same way.
 
     Without this, a regression test's outcome is whatever the test process reports, and code under test can
@@ -500,11 +516,13 @@ def build_p2p(out: Path, p2p: list[str]) -> dict:
     tests), so this raises the cost of forging rather than hiding the answer: a forger must rebuild the
     sealing and produce, per check, a value that satisfies it. Built on the verifier's platform (Linux, CI).
     """
-    from .repo import CLICK, outcomes, outcomes_obs
+    from .repo import outcomes, outcomes_obs
+    if cfg is not None:
+        _use(cfg)
     wt = _worktree("p2p-base", "")
     files = sorted({t.split("::", 1)[0] for t in p2p})
     plain = {rel: (wt / rel).read_text(encoding="utf-8") for rel in files}
-    ok = outcomes(wt, CLICK, files)
+    ok = outcomes(wt, _cfg(), files)
     allp = _collect_params(wt, files)
     p2p = [t for t in p2p if ok.get(t) == "passed"]  # on this platform
     skip: dict[str, set[int]] = {rel: set() for rel in files}
@@ -523,7 +541,7 @@ def build_p2p(out: Path, p2p: list[str]) -> dict:
             sites.update(st)
             lines.update(ln)
             site_file.update({k: rel for k in st})
-        outs, obs = outcomes_obs(wt, CLICK, files)
+        outs, obs = outcomes_obs(wt, _cfg(), files)
         bad = 0
         for nid in p2p:
             for site, vals in obs.get(nid, []):
@@ -563,6 +581,8 @@ def build_p2p(out: Path, p2p: list[str]) -> dict:
 
 def check(task: Path, patches: list[tuple[str, str]]) -> list[dict]:
     """Plain pytest vs sealed+judge, per hidden test, for each (name, patch). Must be identical."""
+    from .repo import repo_for_task
+    _use(repo_for_task(task))
     feat = _feature(task)
     rel = f"tests/{feat.name}"
     plain_src = feat.read_text(encoding="utf-8")
@@ -600,9 +620,13 @@ def main(argv: list[str]) -> int:
     tasks = [root / "tasks" / n for n in names] or sorted(p for p in (root / "tasks").iterdir()
                                                            if (p / "task.toml").exists())
     report = {}
-    if cmd == "build-p2p":  # python -m taskmint.seal build-p2p <out_dir>
-        p2p = json.loads(next((root / "tasks").glob("*/tests/pass_to_pass.json")).read_text(encoding="utf-8"))
-        build_p2p(Path(names[0]), p2p)
+    if cmd == "build-p2p":  # python -m taskmint.seal build-p2p <out_dir> [repo]
+        from .repo import REPOS, repo_for_task
+        cfg = REPOS[names[1] if len(names) > 1 else "click"]
+        task = next(t for t in sorted((root / "tasks").iterdir())
+                    if (t / "task.toml").exists() and repo_for_task(t).name == cfg.name)
+        p2p = json.loads((task / "tests" / "pass_to_pass.json").read_text(encoding="utf-8"))
+        build_p2p(Path(names[0]), p2p, cfg)
         return 0
     for t in tasks:
         if cmd == "build":

@@ -329,3 +329,21 @@ def test_fileq_backend_hands_the_call_to_an_external_agent(tmp_path, monkeypatch
     text, _, _ = llm._call_fileq(llm.ModelSpec("fileq", "agent"), "sys", "what is the answer?", 0.0, True)
     th.join()
     assert json.loads(text) == {"answer": 42} and not list(q.glob("req-*.json"))
+
+
+def test_second_repository_config(tmp_path):
+    """humanize is packaged with its own paths, dependencies and prompts; click's outputs stay byte-identical."""
+    from taskmint.package import TEST_SH, dockerfile, test_sh
+    from taskmint.repo import CLICK, HUMANIZE, repo_for_task
+    assert test_sh(CLICK) == TEST_SH
+    hs = test_sh(HUMANIZE)
+    assert "click" not in hs and "src/humanize" in hs and "submission/humanize" in hs
+    d = dockerfile(HUMANIZE)
+    assert '"freezegun==1.5.1"' in d and "ENV SETUPTOOLS_SCM_PRETEND_VERSION=4.17.0" in d and "click" not in d
+    assert "ENV " not in dockerfile(CLICK)
+    (tmp_path / "task.toml").write_text(f'[metadata]\nrepo_url = "{HUMANIZE.url}"\n', encoding="utf-8")
+    assert repo_for_task(tmp_path) is HUMANIZE
+    (tmp_path / "task.toml").write_text("[metadata]\n", encoding="utf-8")
+    assert repo_for_task(tmp_path) is CLICK
+    for p in (ROOT / "prompts" / "humanize").glob("*.md"):
+        assert "click" not in p.read_text(encoding="utf-8").lower(), p.name

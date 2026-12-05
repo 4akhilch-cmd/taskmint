@@ -40,6 +40,7 @@ def main(argv: list[str] | None = None) -> int:
 
     k = sub.add_parser("package", help="package accepted tasks of a (possibly interrupted) run from saved state")
     k.add_argument("--seed", required=True)
+    k.add_argument("--repo", default="click")
     k.add_argument("--models", nargs="+", default=["deepseek:deepseek-flash", "deepseek:deepseek-v4-pro"])
     k.add_argument("--work", default=str(ROOT / "work"))
     k.add_argument("--out", default=str(ROOT / "tasks"))
@@ -91,8 +92,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if all(r["ok"] for r in rs) else 1
     if a.cmd == "package":
         from .pipeline import package_run
-        from .repo import CLICK
-        package_run(CLICK, Path(a.work), Path(a.out), a.seed, a.models)
+        from .repo import REPOS
+        package_run(REPOS[a.repo], Path(a.work), Path(a.out), a.seed, a.models)
         return 0
     if a.cmd == "validate":
         from .validate import merge_results, validate_all

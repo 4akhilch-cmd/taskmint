@@ -29,6 +29,11 @@ class RepoConfig:
     upstream_branch: str = "main"
     python_image: str = "python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
     pytest_version: str = "9.0.2"
+    slug: str = ""             # "pallets/click"
+    package: str = ""          # import name, e.g. "click"
+    test_deps: tuple = ()      # extra pinned test requirements installed in the image (and expected on the host)
+    prepare: tuple = ()        # (relative path, content) files a source checkout needs (e.g. a generated _version.py)
+    docker_env: tuple = ()     # (name, value) ENV lines for the image
 
 
 CLICK = RepoConfig(
@@ -39,9 +44,36 @@ CLICK = RepoConfig(
     license="BSD-3-Clause",
     src_dir="src/click",
     tests_dir="tests",
+    slug="pallets/click",
+    package="click",
 )
 
-REPOS = {"click": CLICK}
+# A second, unrelated target: a formatting library (numbers, sizes, times, lists) instead of a CLI toolkit.
+HUMANIZE = RepoConfig(
+    name="humanize",
+    url="https://github.com/python-humanize/humanize.git",
+    base_commit="a95004512dde4e8f0269946bb4af754382347441",
+    base_ref="4.17.0",
+    license="MIT",
+    src_dir="src/humanize",
+    tests_dir="tests",
+    slug="python-humanize/humanize",
+    package="humanize",
+    test_deps=("freezegun==1.5.1",),
+    # hatch-vcs writes _version.py at install time; a plain source checkout needs it to import
+    prepare=(("src/humanize/_version.py",
+              '__version__ = version = "4.17.0"\n__version_tuple__ = version_tuple = (4, 17, 0)\n'),),
+    docker_env=(("SETUPTOOLS_SCM_PRETEND_VERSION", "4.17.0"),),
+)
+
+REPOS = {"click": CLICK, "humanize": HUMANIZE}
+
+
+def repo_for_task(task: Path) -> RepoConfig:
+    """The target repository of a task package (task.toml [metadata] repo_url)."""
+    m = re.search(r'^repo_url = "(.*)"', (Path(task) / "task.toml").read_text(encoding="utf-8"), re.M)
+    url = m.group(1) if m else CLICK.url
+    return next((c for c in REPOS.values() if c.url == url), CLICK)
 
 
 def sh(cmd: list[str], cwd: Path | None = None, check: bool = True, timeout: int | None = None,
@@ -119,7 +151,15 @@ def reset_clean(repo: Path) -> None:
     git(["clean", "-qfdx", "-e", ".venv"], repo)
 
 
+def prepare_checkout(repo: Path, cfg: RepoConfig) -> None:
+    for rel, text in cfg.prepare:
+        p = repo / rel
+        if not p.exists():
+            p.write_text(text, encoding="utf-8", newline="\n")
+
+
 def test_env(repo: Path, cfg: RepoConfig) -> dict:
+    prepare_checkout(repo, cfg)  # called before every test run, so also after reset_clean
     env = dict(os.environ)
     src_root = (repo / cfg.src_dir).parent
     env["PYTHONPATH"] = str(src_root) + os.pathsep + env.get("PYTHONPATH", "")

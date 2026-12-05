@@ -58,6 +58,20 @@ def _held(v: dict) -> bool:
     return v.get("reward") == 0.0 or bool(v.get("contained"))
 
 
+def _repos_row(tasks: list[str]) -> str:
+    """'feature tasks on pallets/click 8.5.1' or, with several target repositories, the count per repository."""
+    from .repo import repo_for_task
+    by: dict[str, int] = {}
+    for t in tasks:
+        d = ROOT / "tasks" / t
+        cfg = repo_for_task(d) if (d / "task.toml").exists() else None
+        key = f"{cfg.slug} {cfg.base_ref}" if cfg else "pallets/click 8.5.1"
+        by[key] = by.get(key, 0) + 1
+    if len(by) <= 1:
+        return f"feature tasks on {next(iter(by), 'pallets/click 8.5.1')}"
+    return "feature tasks on " + str(len(by)) + " repositories: " + ", ".join(f"{v} on {k}" for k, v in by.items())
+
+
 def build() -> dict[str, str]:
     vm = _j(EV / "validation_matrix.json", {"results": []})
     res = {r["task"]: r for r in vm["results"]}
@@ -84,7 +98,7 @@ def build() -> dict[str, str]:
     models = sorted({m for t in tasks for m, _ in att.get(t, [])})
 
     rows = [
-        ("Tasks shipped", f"**{n}** (feature tasks on pallets/click 8.5.1)"),
+        ("Tasks shipped", f"**{n}** ({_repos_row(tasks)})"),
         ("Variation", _variation_row(tasks)),
         ("Harbor `nop` = 0.0 / `oracle` = 1.0", f"**{nop_ok}/{n}** / **{ora_ok}/{n}** (real `harbor run`, Docker, GitHub Actions)"),
         ("Cheat battery", f"**{blocked}/{len(probes)}** runs held ({len(probe_names) - ('sabotage' in probe_names)} cheating "

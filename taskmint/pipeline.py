@@ -15,10 +15,11 @@ from .repo import RepoConfig, ensure_base, make_worktree, outcomes, upstream_hea
 from .stages import Settings, TaskState
 
 
-def baseline_pass(work: Path) -> set[str]:
+def baseline_pass(work: Path, cfg: RepoConfig | None = None) -> set[str]:
     """Base-commit passing tests, computed on first use (fresh clones have no work/ cache)."""
     from .repo import CLICK, ensure_base
-    return baseline(CLICK, ensure_base(CLICK, work), work)
+    cfg = cfg or CLICK
+    return baseline(cfg, ensure_base(cfg, work), work)
 
 
 def baseline(cfg: RepoConfig, base: Path, work: Path) -> set[str]:
@@ -26,7 +27,7 @@ def baseline(cfg: RepoConfig, base: Path, work: Path) -> set[str]:
     cache = work / f"baseline-{cfg.base_commit[:12]}-pytest{pytest.__version__}.json"
     if cache.exists():
         return set(json.loads(cache.read_text()))
-    wt = make_worktree(base, work / "wt-baseline", cfg.base_commit)
+    wt = make_worktree(base, work / ("wt-baseline" if cfg.name == "click" else f"wt-baseline-{cfg.name}"), cfg.base_commit)
     res = outcomes(wt, cfg, [cfg.tests_dir])
     passed = sorted(k for k, v in res.items() if v == "passed")
     cache.write_text(json.dumps(passed, indent=0))
@@ -165,8 +166,8 @@ def package_run(cfg: RepoConfig, work: Path, out: Path, seed: str, models: list[
     for sp in sorted(run_dir.glob("tasks/*/state.json")):
         t = stages.load(run_dir, sp.parent.name)
         if t.status == "ok":
-            if (out / f"click-{t.slug}" / "task.toml").exists():
-                print(f"== skip click-{t.slug}: already packaged (may contain reviewed edits)")
+            if (out / f"{cfg.name}-{t.slug}" / "task.toml").exists():
+                print(f"== skip {cfg.name}-{t.slug}: already packaged (may contain reviewed edits)")
                 continue
             done.append(write_task(out, cfg, t, p2p, up, models))
             print(f"== packaged {done[-1]}")
