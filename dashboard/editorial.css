@@ -1216,3 +1216,8 @@ main *:not(h1):not(h2):not(h3):not(h4):not(strong):not(b):not(th):not(.section-e
 footer *:not(.footer-brand) {
   font-weight: 400 !important;
 }
+
+/* difficulty ladder */
+.sub-heading { margin: 28px 0 6px; font-size: 1.05rem; font-weight: 700; }
+.data-table tr.row-highlight td { background: rgba(31, 185, 120, 0.10); }
+.data-table .muted { opacity: 0.6; }

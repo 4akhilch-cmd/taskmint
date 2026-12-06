@@ -116,6 +116,35 @@ solver bug, an overspecified test or an ambiguous spec (`python -m taskmint.fair
 round by a separate Gemini 4 Neon agent, checked by hand). A spec gap is fixed in `instruction.md`, never by weakening the
 test, and attempts made against the old instruction stop counting (`evidence/test_fairness.json`, `spec_fixes`).
 
+### Difficulty ladder: IDE agents vs single-shot models
+
+Frontier agents in an IDE solve almost everything; single-shot API models (`python -m taskmint.selfsolve`: the
+instruction plus the files to edit, at most 4 rounds against the visible tests) do not. Same grading as Harbor,
+attempts on since-fixed instructions excluded; regenerate with `python -m taskmint.ladder`
+(`evidence/difficulty_ladder.json`).
+
+<!-- ladder:start -->
+| Task | Agents: solved (mean reward) | Single-shot models: solved (mean reward) | Separates |
+|---|---|---|---|
+| `click-choice-normalization-hint` | 2/2 (mean 1.00) | 2/2 (mean 1.00) |  |
+| `click-cli-runner-env-reset` | 9/9 (mean 1.00) | 2/2 (mean 1.00) |  |
+| `click-collect-errors-multi-usage` | 2/2 (mean 1.00) | - |  |
+| `click-combo-choice-normalization-hint-and-echo-truncate-width` | 3/3 (mean 1.00) | - |  |
+| `click-combo-cli-runner-env-reset-and-echo-truncate-width` | 2/2 (mean 1.00) | - |  |
+| `click-composite-shell-completion-runner` | - | - |  |
+| `click-echo-truncate-width` | 9/9 (mean 1.00) | 0/2 (mean 0.98) | yes |
+| `click-echo-truncate-width-minimal-spec` | 3/3 (mean 1.00) | - |  |
+| `click-help-theme-sgr-wrapping` | 1/1 (mean 1.00) | - |  |
+| `click-inherited-group-options` | 2/3 (mean 0.67) | - |  |
+| `click-path-extension-metavar` | 9/9 (mean 1.00) | 1/2 (mean 0.50) |  |
+| `click-prompt-auto-strip-whitespace` | 2/2 (mean 1.00) | 1/2 (mean 0.50) |  |
+| `click-response-file-expansion` | 2/2 (mean 1.00) | - |  |
+| `click-transactional-chain-rollback` | 3/3 (mean 1.00) | - |  |
+| `click-union-param-type` | 4/4 (mean 1.00) | - |  |
+
+Agents solved 53/54 attempts; single-shot models solved 6/10 on the 5 tasks they attempted; 1 tasks separate the two tiers (agents >= 50%, single-shot < 50%).
+<!-- ladder:end -->
+
 ### Why the verifier is hard to cheat
 
 - **Separate verifier container:** only the agent's `src/click/` is copied across; the tests, the reward file and the

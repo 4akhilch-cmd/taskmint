@@ -1845,7 +1845,21 @@
         <div>${table("Solver", agg("model"))}</div>
       </div>
       ${near.length ? `<p class="panel-note">Partial solves: ${near.map((r) => `${shortTaskSlug(r.task)} ${r.reward.toFixed(2)} (${r.model})`).map(esc).join("; ")}. Each failed hidden test was triaged by a separate model judge as a solver bug or an unfair test; see Trust above.</p>` : ""}
-      <p class="panel-note">Solvers saw only instruction.md and the repository, never the hidden tests. ${unsolved.length ? `${unsolved.length} of ${TASKS.length} tasks have no blind attempt yet.` : ""}</p>`;
+      <p class="panel-note">Solvers saw only instruction.md and the repository, never the hidden tests. ${unsolved.length ? `${unsolved.length} of ${TASKS.length} tasks have no blind attempt yet.` : ""}</p>
+      ${renderLadder()}`;
+  }
+
+  /* ---------- Difficulty ladder: IDE agents vs single-shot API models ---------- */
+  function renderLadder() {
+    const L = DATA.ladder || null;
+    if (!L || !L.tasks) return "";
+    const cell = (x) => (x && x.attempts ? `${x.solved}/${x.attempts} <span class="muted">(mean ${fmtNum(x.mean_reward, 2)})</span>` : `<span class="muted">-</span>`);
+    const rows = Object.entries(L.tasks).map(([t, r]) => `<tr${r.separates ? ' class="row-highlight"' : ""}><td class="mono">${esc(shortTaskSlug(t))}</td><td class="col-center mono">${cell(r.agent)}</td><td class="col-center mono">${cell(r["single-shot"])}</td><td class="col-center">${r.separates ? "separates" : ""}</td></tr>`).join("");
+    const s = L.summary || {};
+    return `<h3 class="sub-heading">Difficulty ladder: IDE agents vs single-shot models</h3>
+      <p class="panel-desc">Agents (Gemini 4, Claude 5.5 in an IDE, many turns) against single-shot API models (Gemini 3.5 Flash, Nemotron; at most 4 rounds against the visible tests). Same grading as Harbor; attempts on since-fixed instructions excluded. Source: <code>evidence/difficulty_ladder.json</code>.</p>
+      <table class="data-table compact-table"><thead><tr><th>Task</th><th class="col-center">agents solved</th><th class="col-center">single-shot solved</th><th class="col-center"></th></tr></thead><tbody>${rows}</tbody></table>
+      <p class="panel-note">Agents ${s.agent_solved}/${s.agent_attempts}; single-shot ${s.single_shot_solved}/${s.single_shot_attempts} on ${s.with_single_shot_attempts} tasks; ${s.separating} tasks separate the tiers (agents at least 50%, single-shot under 50%).</p>`;
   }
 
   /* ---------- Shared Task Detail Renderers ---------- */
