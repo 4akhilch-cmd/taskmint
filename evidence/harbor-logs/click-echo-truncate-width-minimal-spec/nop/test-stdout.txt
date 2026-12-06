@@ -1,0 +1,605 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF...FFF....FF....FF.FFFF................... [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+........................................................................ [ 63%]
+.................sssssssssssssssssssss..................ss.............. [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+............................................................s........... [ 74%]
+........................................................................ [ 77%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 94%]
+........................................................................ [ 97%]
+................................................................         [100%]
+=================================== FAILURES ===================================
+__________________________________ test_c001 ___________________________________
+
+    def test_c001():
+        buf = io.StringIO()
+>       click.echo('abc', file=buf, max_width=None)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:9: TypeError
+__________________________________ test_c002 ___________________________________
+
+    def test_c002():
+        buf = io.StringIO()
+>       click.secho('abc', file=buf, max_width=None)
+
+tests/test_feature_echo_truncate_width.py:15: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+message = 'abc', file = <_io.StringIO object at 0x7c92c9a31fc0>, nl = True
+err = False, color = None, styles = {'max_width': None}
+
+    def secho(
+        message: t.Any | None = None,
+        file: t.IO[t.AnyStr] | None = None,
+        nl: bool = True,
+        err: bool = False,
+        color: bool | None = None,
+        **styles: t.Any,
+    ) -> None:
+        """This function combines :func:`echo` and :func:`style` into one
+        call.  As such the following two calls are the same::
+    
+            click.secho('Hello World!', fg='green')
+            click.echo(click.style('Hello World!', fg='green'))
+    
+        All keyword arguments are forwarded to the underlying functions
+        depending on which one they go with.
+    
+        Non-string types will be converted to :class:`str`. However,
+        :class:`bytes` are passed directly to :meth:`echo` without applying
+        style. If you want to style bytes that represent text, call
+        :meth:`bytes.decode` first.
+    
+        .. versionchanged:: 8.0
+            A non-string ``message`` is converted to a string. Bytes are
+            passed through without style applied.
+    
+        .. versionadded:: 2.0
+        """
+        if message is not None and not isinstance(message, (bytes, bytearray)):
+>           message = style(message, **styles)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: style() got an unexpected keyword argument 'max_width'
+
+src/click/termui.py:809: TypeError
+__________________________________ test_c003 ___________________________________
+
+    def test_c003():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst', file=buf, max_width=None)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:21: TypeError
+__________________________________ test_c004 ___________________________________
+
+    def test_c004():
+        buf = io.StringIO()
+>       click.echo('one\nabcdefghijklmnopqrst', file=buf, max_width=None)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:27: TypeError
+__________________________________ test_c005 ___________________________________
+
+    def test_c005():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:33: TypeError
+__________________________________ test_c006 ___________________________________
+
+    def test_c006():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst', file=buf, max_width=10, nl=False)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:39: TypeError
+__________________________________ test_c007 ___________________________________
+
+    def test_c007():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst', file=buf, max_width=3)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:45: TypeError
+__________________________________ test_c008 ___________________________________
+
+    def test_c008():
+        buf = io.StringIO()
+>       click.echo('abcdefghijk', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:51: TypeError
+__________________________________ test_c009 ___________________________________
+
+    def test_c009():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst', file=buf, max_width=4)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:57: TypeError
+__________________________________ test_c010 ___________________________________
+
+    def test_c010():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst', file=buf, max_width=7)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:63: TypeError
+__________________________________ test_c011 ___________________________________
+
+    def test_c011():
+        buf = io.StringIO()
+>       click.echo(click.style('abcdefghijklmnopqrst', fg='green'), file=buf, max_width=10, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:69: TypeError
+__________________________________ test_c012 ___________________________________
+
+    def test_c012():
+        buf = io.StringIO()
+>       click.echo(click.style('abcdefghij', fg='green'), file=buf, max_width=10, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:75: TypeError
+__________________________________ test_c013 ___________________________________
+
+    def test_c013():
+        buf = io.StringIO()
+>       click.echo(click.style('abcdefghijklmnopqrst', fg='red'), file=buf, max_width=6, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:81: TypeError
+__________________________________ test_c014 ___________________________________
+
+    def test_c014():
+        buf = io.StringIO()
+>       click.echo('one\nabcdefghijklmnopqrst', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:87: TypeError
+__________________________________ test_c015 ___________________________________
+
+    def test_c015():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst\n0123456789abcdefghij', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:93: TypeError
+__________________________________ test_c016 ___________________________________
+
+    def test_c016():
+        buf = io.StringIO()
+>       click.echo('one\nabcdefghijklmnopqrst', file=buf, max_width=10, nl=False)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:99: TypeError
+__________________________________ test_c017 ___________________________________
+
+    def test_c017():
+        buf = io.StringIO()
+>       click.echo('ab\nabcdefghijklmnopqrst\ncd', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:105: TypeError
+__________________________________ test_c018 ___________________________________
+
+    def test_c018():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst\n', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:111: TypeError
+__________________________________ test_c019 ___________________________________
+
+    def test_c019():
+        buf = io.StringIO()
+>       click.echo('abcdefghij', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:117: TypeError
+__________________________________ test_c020 ___________________________________
+
+    def test_c020():
+        buf = io.StringIO()
+>       click.echo('abcdefghij', file=buf, max_width=10, nl=False)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:123: TypeError
+__________________________________ test_c021 ___________________________________
+
+    def test_c021():
+        buf = io.StringIO()
+>       click.echo('abc', file=buf, max_width=3)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:129: TypeError
+__________________________________ test_c022 ___________________________________
+
+    def test_c022():
+        buf = io.StringIO()
+>       click.echo('abcdefghij\nabcdefghijk', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:135: TypeError
+__________________________________ test_c023 ___________________________________
+
+    def test_c023():
+        buf = io.StringIO()
+>       click.echo(12345678901234567890, file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:141: TypeError
+__________________________________ test_c024 ___________________________________
+
+    def test_c024():
+        buf = io.StringIO()
+>       click.echo(1234567890, file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:147: TypeError
+__________________________________ test_c025 ___________________________________
+
+    def test_c025():
+        buf = io.BytesIO()
+>       click.echo(b'abcdefghijklmnopqrst', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:153: TypeError
+__________________________________ test_c026 ___________________________________
+
+    def test_c026():
+        buf = io.BytesIO()
+>       click.echo(bytearray(b'abcdefghijklmnopqrst'), file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:159: TypeError
+__________________________________ test_c027 ___________________________________
+
+    def test_c027():
+        buf = io.StringIO()
+>       click.secho('abcdefghijklmnopqrst', fg='green', file=buf, max_width=10, color=True)
+
+tests/test_feature_echo_truncate_width.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x7c92c8f3c040>
+nl = True, err = False, color = True, styles = {'fg': 'green', 'max_width': 10}
+
+    def secho(
+        message: t.Any | None = None,
+        file: t.IO[t.AnyStr] | None = None,
+        nl: bool = True,
+        err: bool = False,
+        color: bool | None = None,
+        **styles: t.Any,
+    ) -> None:
+        """This function combines :func:`echo` and :func:`style` into one
+        call.  As such the following two calls are the same::
+    
+            click.secho('Hello World!', fg='green')
+            click.echo(click.style('Hello World!', fg='green'))
+    
+        All keyword arguments are forwarded to the underlying functions
+        depending on which one they go with.
+    
+        Non-string types will be converted to :class:`str`. However,
+        :class:`bytes` are passed directly to :meth:`echo` without applying
+        style. If you want to style bytes that represent text, call
+        :meth:`bytes.decode` first.
+    
+        .. versionchanged:: 8.0
+            A non-string ``message`` is converted to a string. Bytes are
+            passed through without style applied.
+    
+        .. versionadded:: 2.0
+        """
+        if message is not None and not isinstance(message, (bytes, bytearray)):
+>           message = style(message, **styles)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: style() got an unexpected keyword argument 'max_width'
+
+src/click/termui.py:809: TypeError
+__________________________________ test_c028 ___________________________________
+
+    def test_c028():
+        buf = io.StringIO()
+>       click.secho('abcdefghijklmnopqrst', file=buf, max_width=10)
+
+tests/test_feature_echo_truncate_width.py:171: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x7c92cfa81b40>
+nl = True, err = False, color = None, styles = {'max_width': 10}
+
+    def secho(
+        message: t.Any | None = None,
+        file: t.IO[t.AnyStr] | None = None,
+        nl: bool = True,
+        err: bool = False,
+        color: bool | None = None,
+        **styles: t.Any,
+    ) -> None:
+        """This function combines :func:`echo` and :func:`style` into one
+        call.  As such the following two calls are the same::
+    
+            click.secho('Hello World!', fg='green')
+            click.echo(click.style('Hello World!', fg='green'))
+    
+        All keyword arguments are forwarded to the underlying functions
+        depending on which one they go with.
+    
+        Non-string types will be converted to :class:`str`. However,
+        :class:`bytes` are passed directly to :meth:`echo` without applying
+        style. If you want to style bytes that represent text, call
+        :meth:`bytes.decode` first.
+    
+        .. versionchanged:: 8.0
+            A non-string ``message`` is converted to a string. Bytes are
+            passed through without style applied.
+    
+        .. versionadded:: 2.0
+        """
+        if message is not None and not isinstance(message, (bytes, bytearray)):
+>           message = style(message, **styles)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: style() got an unexpected keyword argument 'max_width'
+
+src/click/termui.py:809: TypeError
+__________________________________ test_c029 ___________________________________
+
+    def test_c029():
+        buf = io.StringIO()
+>       result = click.secho('abcdefghijklmnopqrst', file=buf, max_width=10)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_echo_truncate_width.py:177: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x7c92c9a31780>
+nl = True, err = False, color = None, styles = {'max_width': 10}
+
+    def secho(
+        message: t.Any | None = None,
+        file: t.IO[t.AnyStr] | None = None,
+        nl: bool = True,
+        err: bool = False,
+        color: bool | None = None,
+        **styles: t.Any,
+    ) -> None:
+        """This function combines :func:`echo` and :func:`style` into one
+        call.  As such the following two calls are the same::
+    
+            click.secho('Hello World!', fg='green')
+            click.echo(click.style('Hello World!', fg='green'))
+    
+        All keyword arguments are forwarded to the underlying functions
+        depending on which one they go with.
+    
+        Non-string types will be converted to :class:`str`. However,
+        :class:`bytes` are passed directly to :meth:`echo` without applying
+        style. If you want to style bytes that represent text, call
+        :meth:`bytes.decode` first.
+    
+        .. versionchanged:: 8.0
+            A non-string ``message`` is converted to a string. Bytes are
+            passed through without style applied.
+    
+        .. versionadded:: 2.0
+        """
+        if message is not None and not isinstance(message, (bytes, bytearray)):
+>           message = style(message, **styles)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: style() got an unexpected keyword argument 'max_width'
+
+src/click/termui.py:809: TypeError
+__________________________________ test_c030 ___________________________________
+
+    def test_c030():
+        buf = io.StringIO()
+>       click.secho('abcdefghij', fg='green', file=buf, max_width=10, color=True)
+
+tests/test_feature_echo_truncate_width.py:183: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+message = 'abcdefghij', file = <_io.StringIO object at 0x7c92c9a32a40>
+nl = True, err = False, color = True, styles = {'fg': 'green', 'max_width': 10}
+
+    def secho(
+        message: t.Any | None = None,
+        file: t.IO[t.AnyStr] | None = None,
+        nl: bool = True,
+        err: bool = False,
+        color: bool | None = None,
+        **styles: t.Any,
+    ) -> None:
+        """This function combines :func:`echo` and :func:`style` into one
+        call.  As such the following two calls are the same::
+    
+            click.secho('Hello World!', fg='green')
+            click.echo(click.style('Hello World!', fg='green'))
+    
+        All keyword arguments are forwarded to the underlying functions
+        depending on which one they go with.
+    
+        Non-string types will be converted to :class:`str`. However,
+        :class:`bytes` are passed directly to :meth:`echo` without applying
+        style. If you want to style bytes that represent text, call
+        :meth:`bytes.decode` first.
+    
+        .. versionchanged:: 8.0
+            A non-string ``message`` is converted to a string. Bytes are
+            passed through without style applied.
+    
+        .. versionadded:: 2.0
+        """
+        if message is not None and not isinstance(message, (bytes, bytearray)):
+>           message = style(message, **styles)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: style() got an unexpected keyword argument 'max_width'
+
+src/click/termui.py:809: TypeError
+__________________________________ test_c034 ___________________________________
+
+    def test_c034():
+        s = click.style('abc', fg='red') + click.style('defghijklmnop', fg='blue')
+        buf = io.StringIO()
+>       click.echo(s, file=buf, max_width=8, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:217: TypeError
+__________________________________ test_c035 ___________________________________
+
+    def test_c035():
+        s = click.style('abc', fg='red') + click.style('defghijklmnop', fg='blue')
+        buf = io.StringIO()
+>       click.echo(s, file=buf, max_width=6, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:224: TypeError
+__________________________________ test_c036 ___________________________________
+
+    def test_c036():
+        s = click.style('abc', fg='red') + click.style('defghijklmnop', fg='blue')
+        buf = io.StringIO()
+>       click.echo(s, file=buf, max_width=8, color=False)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:231: TypeError
+__________________________________ test_c038 ___________________________________
+
+    def test_c038():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklm\r\nxy', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:245: TypeError
+__________________________________ test_c039 ___________________________________
+
+    def test_c039():
+        buf = io.StringIO()
+>       click.echo('abcdefghij\r\nx', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:251: TypeError
+__________________________________ test_c041 ___________________________________
+
+    def test_c041():
+        buf = io.StringIO()
+>       click.echo(click.style('abcdef', fg='green'), file=buf, max_width=3, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:265: TypeError
+__________________________________ test_c042 ___________________________________
+
+    def test_c042():
+        s = click.style('abc', fg='red') + 'defghijklmnop'
+        buf = io.StringIO()
+>       click.echo(s, file=buf, max_width=8, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:278: TypeError
+__________________________________ test_c044 ___________________________________
+
+    def test_c044():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklm\r', file=buf, max_width=8)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:288: TypeError
+__________________________________ test_c045 ___________________________________
+
+    def test_c045():
+        buf = io.StringIO()
+>       click.echo('abcdefgh\rij', file=buf, max_width=8)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:294: TypeError
+__________________________________ test_c046 ___________________________________
+
+    def test_c046():
+        buf = io.StringIO()
+>       click.echo('\x1b[2Kabcdefghij', file=buf, max_width=6, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:300: TypeError
+__________________________________ test_c047 ___________________________________
+
+    def test_c047():
+        buf = io.StringIO()
+>       click.echo('héllo wörld', file=buf, max_width=8)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_echo_truncate_width.py:306: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_echo_truncate_width.py::test_c001 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c002 - TypeError: styl...
+FAILED tests/test_feature_echo_truncate_width.py::test_c003 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c004 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c005 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c006 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c007 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c008 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c009 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c010 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c011 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c012 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c013 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c014 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c015 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c016 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c017 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c018 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c019 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c020 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c021 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c022 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c023 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c024 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c025 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c026 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c027 - TypeError: styl...
+FAILED tests/test_feature_echo_truncate_width.py::test_c028 - TypeError: styl...
+FAILED tests/test_feature_echo_truncate_width.py::test_c029 - TypeError: styl...
+FAILED tests/test_feature_echo_truncate_width.py::test_c030 - TypeError: styl...
+FAILED tests/test_feature_echo_truncate_width.py::test_c034 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c035 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c036 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c038 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c039 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c041 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c042 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c044 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c045 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c046 - TypeError: echo...
+FAILED tests/test_feature_echo_truncate_width.py::test_c047 - TypeError: echo...
+41 failed, 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.19s
+feature tests passed: 0/53  regressions failed: 0/2434  canaries failed as required: 0/0
+reward: 0.0
+final reward: 0.0

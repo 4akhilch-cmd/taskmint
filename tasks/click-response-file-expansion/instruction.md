@@ -12,7 +12,7 @@ Large CLI invocations often exceed shell line-length limits or reuse shared flag
    Both are exposed as public attributes on `Context`:
    - `ctx.response_file_prefix: str | None`
    - `ctx.max_response_file_depth: int` (defaults to `8` when `None` and no parent context is provided).
-   `Context.to_info_dict()` includes `"response_file_prefix": self.response_file_prefix` and `"max_response_file_depth": self.max_response_file_depth`.
+   When response files are configured on the context (`response_file_prefix` is not `None`, or `max_response_file_depth` is not `8`), `Context.to_info_dict()` also includes `"response_file_prefix": self.response_file_prefix` and `"max_response_file_depth": self.max_response_file_depth`; otherwise its output is unchanged, so existing `to_info_dict()` results stay exactly as they are.
 
 2. **`click.ParameterSource.RESPONSE_FILE`** (and `click.core.ParameterSource.RESPONSE_FILE`):
    - New member of the `ParameterSource` `IntEnum`, ordered strictly between `COMMANDLINE` and `ENVIRONMENT`:
@@ -43,7 +43,7 @@ Large CLI invocations often exceed shell line-length limits or reuse shared flag
 When `response_file_prefix` is `None` (the default), Click performs no response-file expansion or unescaping and all existing parsing behavior is preserved unchanged. If `response_file_prefix` is not `None`, it must be a non-empty `str` containing no whitespace characters; otherwise `Context.__init__` raises `ValueError("response_file_prefix must be a non-empty string without whitespace.")`. If `max_response_file_depth` is not `None`, it must be an `int` (not a `bool`) `>= 1`; otherwise `Context.__init__` raises `ValueError("max_response_file_depth must be an integer >= 1.")`.
 
 **R2. Context inheritance and metadata.**
-A child `Context` created with a `parent` inherits `parent.response_file_prefix` when `response_file_prefix` is `None`, and inherits `parent.max_response_file_depth` when `max_response_file_depth` is `None`. Passing an explicit non-`None` value (including via a subcommand's `context_settings`) overrides the inherited setting for that context and its descendants. `Context.to_info_dict()` returns a dictionary containing `"response_file_prefix"` and `"max_response_file_depth"` with the context's effective values.
+A child `Context` created with a `parent` inherits `parent.response_file_prefix` when `response_file_prefix` is `None`, and inherits `parent.max_response_file_depth` when `max_response_file_depth` is `None`. Passing an explicit non-`None` value (including via a subcommand's `context_settings`) overrides the inherited setting for that context and its descendants. When response files are configured (as defined in Public Interface item 1), `Context.to_info_dict()` reports the context's effective `"response_file_prefix"` and `"max_response_file_depth"`.
 
 **R3. Prefix matching, escaping, and `--` boundary.**
 Let `P = ctx.response_file_prefix` (when not `None`). For each token before a `--` end-of-options sentinel is encountered:

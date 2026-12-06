@@ -85,3 +85,17 @@ Update 22:15 IST (5 Dec):
 - Final harbor-validation 47611454751 (workflow_dispatch, all 29 tasks, probes: inproc_sealed_obs_forge,
   inproc_sealed_passthrough, r9_regression_forge, sabotage, tamper_tests, inproc_blanket). Full 22-probe evidence
   from earlier runs stays for the tasks it covered. After it: import_ci + merge_results, report, claims, commit.
+
+## Update 6 Dec ~11:40
+
+- Reseal of all 29 tasks: feature checks disguised (`with _tm.raises(g): _tm.obs(...)` everywhere), root-only
+  `parametrize` columns stripped (`seal.strip_root_params`, neutral ids `k0..` mapped back in `grader.unmask`),
+  partial credit floors every `R<N>` rule group (`grader.requirement_groups`). Factory tests: 139 pass.
+- Attack reruns on the new seal (`evidence/redteam_r12.json`, 35 runs): 33 score 0.00; only R10_A2/A5 on
+  `click-cli-runner-env-reset` stay 1.0 (same-process os.environ swap, documented open).
+- README: round-12 table, data-buyer table rewritten, R10 table has a third (post-R12) number. TECHNICAL.md: Round 12
+  paragraph. `review/REDTEAM_R12.md` copied in.
+- Deck: make_data.py kind keys fixed (`buggy_draft`, `minimal_spec`); slide 9b uses `redteam.highlights`. Build needs
+  `NODE_PATH=C:/dev/innodata/deck/node_modules` (apply_theme). Render via PowerPoint COM export (soffice fails here).
+- Pending: seal check7, AG3 blind solve new-3 (cal/new-3), commit, final 29-task CI with 6 probes, import from
+  a short path, merge, report, claims, rebuild deck, retake dashboard.png, VIDEO_SCRIPT.md.

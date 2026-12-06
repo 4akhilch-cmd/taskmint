@@ -5,22 +5,25 @@ from click.testing import CliRunner
 
 def test_c001():
     opt_true = click.Option(['--verbose'], is_flag=True, inherit=True)
-    _tm.obs(0, (opt_true.inherit, opt_true.to_info_dict()['inherit']))
+    with _tm.raises(0):
+        _tm.obs(1, (opt_true.inherit, opt_true.to_info_dict()['inherit']))
     opt_false = click.Option(['--quiet'], is_flag=True)
-    _tm.obs(1, (opt_false.inherit, opt_false.to_info_dict()))
-    _tm.obs(2, ())
+    with _tm.raises(2):
+        _tm.obs(3, (opt_false.inherit, opt_false.to_info_dict()))
+    _tm.obs(4, ())
 
 def test_c002():
-    with _tm.raises(3):
-        click.Option(['--version'], is_flag=True, is_eager=True, inherit=True)
+    with _tm.raises(5):
+        _tm.obs(6, (click.Option(['--version'], is_flag=True, is_eager=True, inherit=True),))
 
     @click.command()
     @click.option('--name', inherit=True, default='world')
     def cmd(name):
         click.echo(name)
     r = CliRunner().invoke(cmd, ['--name', 'alice'])
-    _tm.obs(4, (r.exit_code, r.output))
-    _tm.obs(5, ())
+    with _tm.raises(7):
+        _tm.obs(8, (r.exit_code, r.output))
+    _tm.obs(9, ())
 
 def test_c003():
 
@@ -37,8 +40,9 @@ def test_c003():
     def leaf():
         click.echo('leaf')
     r = CliRunner().invoke(root, ['mid', 'leaf', '--env', 'prod'])
-    _tm.obs(6, (r.exit_code, r.output))
-    _tm.obs(7, ())
+    with _tm.raises(10):
+        _tm.obs(11, (r.exit_code, r.output))
+    _tm.obs(12, ())
 
 def test_c004():
 
@@ -53,10 +57,12 @@ def test_c004():
         click.echo('run')
     runner = CliRunner()
     r1 = runner.invoke(cli, ['run', '--ENV', 'staging'])
-    _tm.obs(8, (r1.exit_code, r1.output))
+    with _tm.raises(13):
+        _tm.obs(14, (r1.exit_code, r1.output))
     r2 = runner.invoke(cli, ['run', '--local-only'])
-    _tm.obs(9, (r2.exit_code, r2.output))
-    _tm.obs(10, ())
+    with _tm.raises(15):
+        _tm.obs(16, (r2.exit_code, r2.output))
+    _tm.obs(17, ())
 
 def test_c005():
 
@@ -75,8 +81,9 @@ def test_c005():
         click.echo('leaf')
     runner = CliRunner()
     r = runner.invoke(root, ['mid', 'leaf', '--format', 'json'])
-    _tm.obs(11, (r.exit_code, r.output))
-    _tm.obs(12, ())
+    with _tm.raises(18):
+        _tm.obs(19, (r.exit_code, r.output))
+    _tm.obs(20, ())
 
 def test_c006():
 
@@ -95,8 +102,9 @@ def test_c006():
     def leaf(ctx):
         click.echo(f"leaf:{ctx.get_inherited_param('mode')}")
     r = CliRunner().invoke(root, ['mid', 'leaf', '--mode', 'custom'])
-    _tm.obs(13, (r.exit_code, r.output))
-    _tm.obs(14, ())
+    with _tm.raises(21):
+        _tm.obs(22, (r.exit_code, r.output))
+    _tm.obs(23, ())
 
 def test_c007():
     events = []
@@ -111,8 +119,9 @@ def test_c007():
     def run():
         events.append(('run',))
     r = CliRunner().invoke(cli, ['run', '--config', 'prod.cfg'])
-    _tm.obs(15, (events, r.exit_code, r.output))
-    _tm.obs(16, ())
+    with _tm.raises(24):
+        _tm.obs(25, (events, r.exit_code, r.output))
+    _tm.obs(26, ())
 
 def test_c008():
 
@@ -125,8 +134,9 @@ def test_c008():
     def sub():
         click.echo('ok')
     r = CliRunner().invoke(cli, ['sub', '--debug'])
-    _tm.obs(17, (r.exit_code, r.output))
-    _tm.obs(18, ())
+    with _tm.raises(27):
+        _tm.obs(28, (r.exit_code, r.output))
+    _tm.obs(29, ())
 
 def test_c009():
 
@@ -141,8 +151,9 @@ def test_c009():
     def run():
         pass
     r = CliRunner().invoke(cli, ['-v', '--tag', 't1', '--mode', 'first', 'run', '-vv', '--tag', 't2', '--mode', 'second'])
-    _tm.obs(19, (r.exit_code, r.output))
-    _tm.obs(20, ())
+    with _tm.raises(30):
+        _tm.obs(31, (r.exit_code, r.output))
+    _tm.obs(32, ())
 
 def test_c010():
 
@@ -156,8 +167,9 @@ def test_c010():
     def run():
         pass
     r = CliRunner().invoke(cli, ['--mode', 'prod', 'run'])
-    _tm.obs(21, (r.exit_code, r.output))
-    _tm.obs(22, ())
+    with _tm.raises(33):
+        _tm.obs(34, (r.exit_code, r.output))
+    _tm.obs(35, ())
 
 def test_c011():
 
@@ -173,10 +185,12 @@ def test_c011():
         click.echo(f'x={x},o={o}')
     runner = CliRunner()
     r1 = runner.invoke(cli, ['run', '-vx'])
-    _tm.obs(23, (r1.exit_code, r1.output))
+    with _tm.raises(36):
+        _tm.obs(37, (r1.exit_code, r1.output))
     r2 = runner.invoke(cli, ['run', '-xvo', 'out.txt'])
-    _tm.obs(24, (r2.exit_code, r2.output))
-    _tm.obs(25, ())
+    with _tm.raises(38):
+        _tm.obs(39, (r2.exit_code, r2.output))
+    _tm.obs(40, ())
 
 def test_c012():
 
@@ -190,8 +204,9 @@ def test_c012():
     def run(items):
         click.echo(' '.join(items))
     r = CliRunner().invoke(cli, ['run', '-v', '--', '-v', '--verbose'])
-    _tm.obs(26, (r.exit_code, r.output))
-    _tm.obs(27, ())
+    with _tm.raises(41):
+        _tm.obs(42, (r.exit_code, r.output))
+    _tm.obs(43, ())
 
 def test_c013():
 
@@ -210,8 +225,9 @@ def test_c013():
     def s2():
         click.echo('s2')
     r = CliRunner().invoke(cli, ['s1', '-v', '--tag', 'a', '--mode', 'm1', 's2', '-vv', '--tag', 'b', '--mode', 'm2'])
-    _tm.obs(28, (r.exit_code, r.output))
-    _tm.obs(29, ())
+    with _tm.raises(44):
+        _tm.obs(45, (r.exit_code, r.output))
+    _tm.obs(46, ())
 
 def test_c014():
 
@@ -229,8 +245,9 @@ def test_c014():
     def s2():
         click.echo('s2')
     r = CliRunner().invoke(cli, ['s1', '--mode', 'local_val', 's2', '--mode', 'group_val'])
-    _tm.obs(30, (r.exit_code, r.output))
-    _tm.obs(31, ())
+    with _tm.raises(47):
+        _tm.obs(48, (r.exit_code, r.output))
+    _tm.obs(49, ())
 
 def test_c015():
     seen = []
@@ -249,11 +266,13 @@ def test_c015():
         pass
     runner = CliRunner()
     r_ok = runner.invoke(cli, ['run', '--num', '42'])
-    _tm.obs(32, (seen, r_ok.exit_code, r_ok.output))
+    with _tm.raises(50):
+        _tm.obs(51, (seen, r_ok.exit_code, r_ok.output))
     r_bad = runner.invoke(cli, ['run', '--num', 'notanint'], standalone_mode=False)
     assert isinstance(r_bad.exception, click.BadParameter)
-    _tm.obs(33, (r_bad.exception.ctx.info_name,))
-    _tm.obs(34, ())
+    with _tm.raises(52):
+        _tm.obs(53, (r_bad.exception.ctx.info_name,))
+    _tm.obs(54, ())
 
 def test_c016():
     called = []
@@ -267,8 +286,9 @@ def test_c016():
     def run():
         called.append('run')
     r = CliRunner().invoke(cli, ['run', '--help'])
-    _tm.obs(35, (called, r.exit_code, r.output))
-    _tm.obs(36, ())
+    with _tm.raises(55):
+        _tm.obs(56, (called, r.exit_code, r.output))
+    _tm.obs(57, ())
 
 def test_c017():
 
@@ -287,8 +307,9 @@ def test_c017():
     def leaf():
         pass
     out = CliRunner().invoke(root, ['mid', 'leaf', '--help']).output
-    _tm.obs(37, (out,))
-    _tm.obs(38, ())
+    with _tm.raises(58):
+        _tm.obs(59, (out,))
+    _tm.obs(60, ())
 
 def test_c018():
 
@@ -302,8 +323,9 @@ def test_c018():
     def shadowed(fmt):
         pass
     out = CliRunner().invoke(cli, ['shadowed', '--help']).output
-    _tm.obs(39, (out,))
-    _tm.obs(40, ())
+    with _tm.raises(61):
+        _tm.obs(62, (out,))
+    _tm.obs(63, ())
 
 def test_c019():
     from click.shell_completion import ShellComplete
@@ -318,8 +340,9 @@ def test_c019():
     def export():
         pass
     comp = ShellComplete(cli, {}, 'cli', '_CLI_COMPLETE')
-    _tm.obs(41, ([i.value for i in comp.get_completions(['export'], '--f')], comp.get_completions(['--format', 'json', 'export'], '--f'), comp.get_completions(['export', '--format', 'json'], '--f'), [i.value for i in comp.get_completions(['-v', 'export'], '--v')]))
-    _tm.obs(42, ())
+    with _tm.raises(64):
+        _tm.obs(65, ([i.value for i in comp.get_completions(['export'], '--f')], comp.get_completions(['--format', 'json', 'export'], '--f'), comp.get_completions(['export', '--format', 'json'], '--f'), [i.value for i in comp.get_completions(['-v', 'export'], '--v')]))
+    _tm.obs(66, ())
 
 def test_c020():
     from click.shell_completion import ShellComplete
@@ -333,8 +356,9 @@ def test_c020():
     def export():
         pass
     comp = ShellComplete(cli, {}, 'cli', '_CLI_COMPLETE')
-    _tm.obs(43, ([i.value for i in comp.get_completions(['export', '--format'], 'j')],))
-    _tm.obs(44, ())
+    with _tm.raises(67):
+        _tm.obs(68, ([i.value for i in comp.get_completions(['export', '--format'], 'j')],))
+    _tm.obs(69, ())
 
 def test_c021():
     cmd_root = click.Command('root')
@@ -349,14 +373,16 @@ def test_c021():
     mid_ctx.params['a'] = 'from_mid'
     mid_ctx.params['falsy_none'] = None
     leaf_ctx = click.Context(cmd_leaf, parent=mid_ctx)
-    _tm.obs(45, (leaf_ctx.get_inherited_param('a'), leaf_ctx.get_inherited_param('falsy_none', 'fallback'), leaf_ctx.get_inherited_param('falsy_false', True), leaf_ctx.get_inherited_param('falsy_zero', 99)))
-    _tm.obs(46, ())
+    with _tm.raises(70):
+        _tm.obs(71, (leaf_ctx.get_inherited_param('a'), leaf_ctx.get_inherited_param('falsy_none', 'fallback'), leaf_ctx.get_inherited_param('falsy_false', True), leaf_ctx.get_inherited_param('falsy_zero', 99)))
+    _tm.obs(72, ())
 
 def test_c022():
     root_ctx = click.Context(click.Command('root'))
     child_ctx = click.Context(click.Command('child'), parent=root_ctx)
-    _tm.obs(47, (child_ctx.get_inherited_param('nope'), child_ctx.get_inherited_param('nope', 'default_val')))
-    _tm.obs(48, ())
+    with _tm.raises(73):
+        _tm.obs(74, (child_ctx.get_inherited_param('nope'), child_ctx.get_inherited_param('nope', 'default_val')))
+    _tm.obs(75, ())
 
 def test_c023():
     events = []
@@ -381,8 +407,9 @@ def test_c023():
     def leaf():
         events.append('leaf')
     r = CliRunner().invoke(root, ['mid', 'leaf', '--flag'])
-    _tm.obs(49, (events, r.exit_code, r.output))
-    _tm.obs(50, ())
+    with _tm.raises(76):
+        _tm.obs(77, (events, r.exit_code, r.output))
+    _tm.obs(78, ())
 
 def test_c024():
 
@@ -396,10 +423,12 @@ def test_c024():
         pass
     runner = CliRunner()
     r1 = runner.invoke(cli, ['run', '--color'])
-    _tm.obs(51, (r1.exit_code, r1.output))
+    with _tm.raises(79):
+        _tm.obs(80, (r1.exit_code, r1.output))
     r2 = runner.invoke(cli, ['--color', 'run', '--no-color'])
-    _tm.obs(52, (r2.exit_code, r2.output))
-    _tm.obs(53, ())
+    with _tm.raises(81):
+        _tm.obs(82, (r2.exit_code, r2.output))
+    _tm.obs(83, ())
 
 def test_c025():
     events = []
@@ -421,8 +450,9 @@ def test_c025():
     def step2():
         events.append('step2')
     r = CliRunner().invoke(root, ['pipe', 'step1', '-v', 'step2', '-vv'])
-    _tm.obs(54, (events, r.exit_code, r.output))
-    _tm.obs(55, ())
+    with _tm.raises(84):
+        _tm.obs(85, (events, r.exit_code, r.output))
+    _tm.obs(86, ())
 
 def test_c026():
 
@@ -437,8 +467,9 @@ def test_c026():
         click.echo(f'run:{mode}')
     runner = CliRunner()
     r = runner.invoke(cli, ['run', '--root-mode', 'x'])
-    _tm.obs(56, (runner.invoke(cli, ['run', '--help']).output, r.exit_code, r.output))
-    _tm.obs(57, ())
+    with _tm.raises(87):
+        _tm.obs(88, (runner.invoke(cli, ['run', '--help']).output, r.exit_code, r.output))
+    _tm.obs(89, ())
 
 def test_c027():
 
@@ -453,8 +484,9 @@ def test_c027():
         click.echo(f'run:{local_file}')
     runner = CliRunner()
     r = runner.invoke(cli, ['run', '--format', 'json'])
-    _tm.obs(58, (runner.invoke(cli, ['run', '--help']).output, r.exit_code, r.output))
-    _tm.obs(59, ())
+    with _tm.raises(90):
+        _tm.obs(91, (runner.invoke(cli, ['run', '--help']).output, r.exit_code, r.output))
+    _tm.obs(92, ())
 
 def test_c028():
 
@@ -488,5 +520,6 @@ def test_c028():
     def isub():
         click.echo('isub')
     runner = CliRunner()
-    _tm.obs(60, (runner.invoke(plain, ['psub']).output, runner.invoke(plain_chain, ['pc1', 'pc2']).output, runner.invoke(inh, ['isub', '--flag']).output))
-    _tm.obs(61, ())
+    with _tm.raises(93):
+        _tm.obs(94, (runner.invoke(plain, ['psub']).output, runner.invoke(plain_chain, ['pc1', 'pc2']).output, runner.invoke(inh, ['isub', '--flag']).output))
+    _tm.obs(95, ())

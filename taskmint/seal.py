@@ -27,6 +27,7 @@ import ast
 import base64
 import copy
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -313,6 +314,71 @@ def _pad_key(part: ast.AST):
     return None
 
 
+def _is_tm(node: ast.AST, attr: str) -> bool:
+    return (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == attr
+            and isinstance(node.func.value, ast.Name) and node.func.value.id == "_tm")
+
+
+def _disguise_raises(tree: ast.AST, sites: dict[int, str], lines: dict[int, list[int]]) -> None:
+    """Make a check that must raise look like one that must not (review/REDTEAM_R11.md H1, R12).
+
+    A sealed `with pytest.raises(E):` became `with _tm.raises(site): f(x)`, so code under test could walk the
+    stack, see that its caller is inside such a block and raise on cue. Now every sealed check has the same shape,
+    `with _tm.raises(a): _tm.obs(b, (value,))`:
+      * a check that must not raise: its root expression for `a` is `__v[0] is None` (the block raised nothing);
+      * a call that must raise: its value goes through `_tm.obs(b, ...)`, a site whose root expression is
+        `False` - it is reached only if the call returned, which fails the test (as `pytest.raises` would).
+    Only sealed.json says which is which. End-of-test markers (`_tm.obs(n, ())`) are left as they are."""
+    nxt = [max(sites, default=0) + 1]
+
+    def new(expr: str, ln: list[int]) -> int:
+        s = nxt[0]
+        nxt[0] += 1
+        sites[s] = expr
+        lines[s] = list(ln)
+        return s
+
+    def wrap_obs(st: ast.Expr) -> ast.With:
+        site = st.value.args[0].value
+        guard = new("__v[0] is None", lines.get(site, []))
+        return ast.With(items=[ast.withitem(context_expr=ast.Call(
+            func=ast.Attribute(value=ast.Name(id="_tm", ctx=ast.Load()), attr="raises", ctx=ast.Load()),
+            args=[ast.Constant(guard)], keywords=[]))], body=[st])
+
+    def visit(stmts: list[ast.stmt]) -> list[ast.stmt]:
+        out = []
+        for st in stmts:
+            if isinstance(st, ast.With) and len(st.items) == 1 and _is_tm(st.items[0].context_expr, "raises"):
+                b = st.body
+                if len(b) == 1 and isinstance(b[0], ast.Expr) and isinstance(b[0].value, ast.Call) \
+                        and not _is_tm(b[0].value, "obs"):
+                    site = st.items[0].context_expr.args[0].value
+                    probe = new("False", lines.get(site, []))
+                    b[0] = ast.Expr(ast.Call(
+                        func=ast.Attribute(value=ast.Name(id="_tm", ctx=ast.Load()), attr="obs", ctx=ast.Load()),
+                        args=[ast.Constant(probe), ast.Tuple(elts=[b[0].value], ctx=ast.Load())], keywords=[]))
+                out.append(st)
+                continue
+            if isinstance(st, ast.Expr) and _is_tm(st.value, "obs") and len(st.value.args) == 2 \
+                    and isinstance(st.value.args[1], ast.Tuple) and st.value.args[1].elts:
+                out.append(wrap_obs(st))
+                continue
+            for field in ("body", "orelse", "finalbody"):
+                if isinstance(getattr(st, field, None), list) and field != "body" or (
+                        field == "body" and isinstance(st, (ast.For, ast.AsyncFor, ast.While, ast.If, ast.With,
+                                                            ast.AsyncWith, ast.Try))):
+                    setattr(st, field, visit(getattr(st, field)))
+            if isinstance(st, ast.Try):
+                for h in st.handlers:
+                    h.body = visit(h.body)
+            out.append(st)
+        return out
+
+    for fn in [f for f in ast.walk(tree) if isinstance(f, (ast.FunctionDef, ast.AsyncFunctionDef))
+               and f.name.startswith("test")]:
+        fn.body = visit(fn.body)
+
+
 def _pad_shapes(tree: ast.AST, sites: dict[int, str]) -> None:
     """Observe the same reads at every check on a runner result: which values a sealed check observes would
     otherwise tell code under test what the check is about ((exit_code,) = must succeed; (exit_code, output) =
@@ -457,7 +523,7 @@ def _bake(wt: Path, src: str) -> dict[str, str]:
 def seal_source(src: str, start_site: int = 0, skip: set[int] | None = None,
                 lines: dict[int, list[int]] | None = None, mask: bool = False, params: bool = True,
                 baked: dict[str, str] | None = None, end_marks: bool = True,
-                pad: bool = True):
+                pad: bool = True, disguise: bool = False):
     """Return (sandbox source, {site: root expression}, number of asserts left open[, {masked: real name}])."""
     tree = ast.parse(src)
     baked = baked or {}
@@ -591,6 +657,9 @@ def seal_source(src: str, start_site: int = 0, skip: set[int] | None = None,
     _renumber(tree, sites, lines, start_site)
     if pad:
         _pad_shapes(tree, sites)
+    if disguise:
+        _disguise_raises(tree, sites, lines)
+        _renumber(tree, sites, lines, start_site)
     _strip_docstrings(tree)
     names = _mask_names(tree) if mask else {}
     at = next((i for i, st in enumerate(tree.body)
@@ -599,6 +668,140 @@ def seal_source(src: str, start_site: int = 0, skip: set[int] | None = None,
     ast.fix_missing_locations(tree)
     out = ast.unparse(tree) + "\n"
     return (out, sites, open_count, names) if mask else (out, sites, open_count)
+
+
+# ---------------------------------------------------------------- root-only parametrize arguments
+
+def _is_parametrize(d: ast.AST) -> bool:
+    return (isinstance(d, ast.Call) and ast.unparse(d.func).endswith("mark.parametrize") and len(d.args) >= 2
+            and not any(k.arg == "indirect" for k in d.keywords))
+
+
+def _argnames(node: ast.AST) -> list[str] | None:
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        return [x.strip() for x in node.value.split(",") if x.strip()]
+    if isinstance(node, (ast.Tuple, ast.List)) and all(isinstance(e, ast.Constant) and isinstance(e.value, str)
+                                                       for e in node.elts):
+        return [e.value for e in node.elts]
+    return None
+
+
+def strip_root_params(src: str, cases: dict[str, list[dict[str, str]]]) -> tuple[str, set[str], int]:
+    """Drop parametrize arguments the sealed test body never reads.
+
+    Sealing moves an expected value such as `suffix` in `f(x) == f"1.0 {suffix}"` to the root (`__p['suffix']`),
+    but pytest would still bind it in the test frame, where code under test can read it (R12 ParamLeak), and the
+    decorator would still spell it out in the source. For every test that has such an argument, all its parametrize
+    decorators are replaced by one whose rows are the collected cases (`cases`: masked function -> per case, in
+    collection order, {argument: repr(value)}) restricted to the arguments the body reads, written as literals, with
+    opaque ids (`k0`, `k1`, ...: pytest's own ids are built from the values). Tests whose kept values have no
+    literal form are left as they are. Returns (source, functions changed, arguments dropped); the root maps the
+    opaque ids back with `case_ids`."""
+    tree = ast.parse(src)
+    changed: set[str] = set()
+    dropped = 0
+    for fn in [n for n in tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+               and n.name.startswith("test")]:
+        decs = [d for d in fn.decorator_list if _is_parametrize(d)]
+        if not decs or fn.name not in cases or any(
+                isinstance(d, ast.Call) and ast.unparse(d.func).endswith("parametrize") and d not in decs
+                for d in fn.decorator_list):
+            continue
+        names = [n for d in decs for n in (_argnames(d.args[0]) or [None])]
+        if None in names:
+            continue
+        loaded = {n.id for st in fn.body for n in ast.walk(st) if isinstance(n, ast.Name)}
+        loaded |= {n.id for d in fn.decorator_list if d not in decs for n in ast.walk(d) if isinstance(n, ast.Name)}
+        unused = [n for n in names if n not in loaded]
+        if not unused:
+            continue
+        keep = [n for n in names if n in loaded]
+        rows = []
+        try:
+            for case in cases[fn.name]:
+                vals = [ast.parse(case[n], mode="eval").body for n in keep]
+                for v, n in zip(vals, keep):
+                    if ast.literal_eval(v) != ast.literal_eval(case[n]):
+                        raise ValueError(n)
+                rows.append(vals[0] if len(vals) == 1 else ast.Tuple(elts=vals, ctx=ast.Load()) if vals
+                            else ast.Constant(len(rows)))
+        except (ValueError, SyntaxError, KeyError, TypeError):
+            continue  # a kept value without a literal form: leave this test unchanged
+        dec = ast.Call(
+            func=ast.Attribute(value=ast.Attribute(value=ast.Name(id="pytest", ctx=ast.Load()), attr="mark",
+                                                   ctx=ast.Load()), attr="parametrize", ctx=ast.Load()),
+            args=[ast.Constant(",".join(keep) or "_tm_case"), ast.List(elts=rows, ctx=ast.Load())],
+            keywords=[ast.keyword(arg="ids", value=ast.List(elts=[ast.Constant(f"k{i}") for i in range(len(rows))],
+                                                            ctx=ast.Load()))])
+        fn.decorator_list = [d for d in fn.decorator_list if d not in decs] + [dec]
+        fn.args.args = [a for a in fn.args.args if a.arg not in unused] + ([] if keep else [ast.arg(arg="_tm_case")])
+        changed.add(fn.name)
+        dropped += len(unused)
+    return (ast.unparse(tree) + "\n" if changed else src), changed, dropped
+
+
+_COLLECT_SCRIPT = r"""
+import json, sys
+import pytest
+out = []
+class P:
+    def pytest_collection_modifyitems(self, items):
+        for it in items:
+            cs = getattr(it, "callspec", None)
+            out.append([it.nodeid, {k: repr(v) for k, v in cs.params.items()} if cs is not None else {}])
+pytest.main(["--collect-only", "-q", "-p", "no:cacheprovider", *sys.argv[2:]], plugins=[P()])
+open(sys.argv[1], "w", encoding="utf-8").write(json.dumps(out))
+"""
+
+
+def _collect_ids(wt: Path, rel: str, text: str) -> list[list]:
+    """[[node id, {argument: repr(value)}], ...] in collection order."""
+    import shutil
+    import subprocess
+    import tempfile
+    from .repo import test_env
+    (wt / rel).write_text(text, encoding="utf-8", newline="\n")
+    d = Path(tempfile.mkdtemp(prefix="tm-ids-"))
+    (d / "c.py").write_text(_COLLECT_SCRIPT, encoding="utf-8")
+    (d / "_taskmint_obs.py").write_text("", encoding="utf-8")  # sealed files import it; collection needs no body
+    env = test_env(wt, _cfg())
+    env["PYTHONPATH"] = str(d) + os.pathsep + env.get("PYTHONPATH", "")
+    subprocess.run([sys.executable, str(d / "c.py"), str(d / "out.json"), rel], cwd=wt, env=env,
+                   capture_output=True, timeout=600)
+    out = json.loads((d / "out.json").read_text(encoding="utf-8"))
+    shutil.rmtree(d, ignore_errors=True)
+    return out
+
+
+def _fn_of(nodeid: str) -> str:
+    return nodeid.split("::", 1)[1].split("[", 1)[0]
+
+
+def plain_cases(wt: Path, rel: str, src: str, names: dict[str, str]) -> dict[str, list[dict[str, str]]]:
+    """Masked function -> collected cases of the plain (real) test file, in order."""
+    real_to_masked = {v: k for k, v in names.items() if "[" not in k}
+    out: dict[str, list[dict[str, str]]] = {}
+    for nid, params in _collect_ids(wt, rel, src):
+        if params:
+            out.setdefault(real_to_masked.get(_fn_of(nid), _fn_of(nid)), []).append(params)
+    return out
+
+
+def case_ids(wt: Path, rel: str, plain_src: str, sealed_src: str, names: dict[str, str],
+             changed: set[str]) -> dict[str, str]:
+    """{masked opaque case `test_c002[k3]`: `test_c002[<real pytest id>]`} for the functions strip_root_params changed,
+    matched by collection order (the cases keep their order)."""
+    real = [n for n, _ in _collect_ids(wt, rel, plain_src)]
+    masked = [n for n, _ in _collect_ids(wt, rel, sealed_src)]
+    out: dict[str, str] = {}
+    for fn in changed:
+        r = [n for n in real if _fn_of(n) == names.get(fn, fn)]
+        m = [n for n in masked if _fn_of(n) == fn]
+        if len(r) != len(m) or not r:
+            raise RuntimeError(f"{fn}: {len(m)} sealed cases vs {len(r)} real ones")
+        for a, b in zip(m, r):
+            out[a.split("::", 1)[1]] = fn + "[" + b.split("[", 1)[1]
+    return out
 
 
 # ---------------------------------------------------------------- build + equivalence check
@@ -709,7 +912,11 @@ def build(task: Path) -> dict:
     baked = _bake(wt, src)  # expected values computed by literal-only calls into the package
     for _ in range(6):
         lines: dict[int, list[int]] = {}
-        sealed_src, sites, n_open, names = seal_source(src, skip=skip, lines=lines, mask=True, baked=baked)
+        sealed_src, sites, n_open, names = seal_source(src, skip=skip, lines=lines, mask=True, baked=baked,
+                                                       disguise=True)
+        sealed_src, changed, n_dropped = strip_root_params(sealed_src, plain_cases(wt, rel, src, names))
+        if changed:
+            names = {**names, **case_ids(wt, rel, src, sealed_src, names, changed)}
         outs, obs = _run(wt, rel, sealed_src, sealed=True)
         outs, obs = unmask(outs, names), unmask(obs, names)
         bad = set()
@@ -750,7 +957,7 @@ def build(task: Path) -> dict:
             "params": _params_for(seqs, sites, allp),
             "names": names, "asserts_total": asserts, "asserts_sealed": sealed_asserts,
             "raises_total": raises, "raises_sealed": len(sites) - len([k for k in sites if not sites[k].startswith("__raised(")]),
-            "asserts_open_with_literals": n_open,
+            "asserts_open_with_literals": n_open, "parametrize_columns_moved_to_root": n_dropped,
             "tests_without_sealed_check": sorted(t for t, q in seqs.items() if not q)}
     out_dir = task / "tests" / "feature_sealed"
     out_dir.mkdir(exist_ok=True)
@@ -758,7 +965,7 @@ def build(task: Path) -> dict:
     (task / "tests" / "sealed.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"{task.name}: {sealed_asserts}/{asserts} asserts sealed ({len(sites)} sites), "
           f"{meta['raises_sealed']}/{raises} pytest.raises sealed, {n_open} literal expectations left open, "
-          f"{len(meta['tests_without_sealed_check'])}/{len(f2p)} tests have no sealed check")
+          f"{n_dropped} parametrize columns moved to the root, {len(meta['tests_without_sealed_check'])}/{len(f2p)} tests have no sealed check")
     return meta
 
 

@@ -36,7 +36,7 @@ sssssssssss..................ss......................................... [ 66%]
 =================================== FAILURES ===================================
 __________________________________ test_c020 ___________________________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x761428cadd60>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7be46e586f60>
 
     def test_c020(monkeypatch):
         import click.termui
@@ -47,16 +47,16 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x761428cadd60>
             val = click.prompt('Text', auto_strip=True)
             click.echo(f'VAL:{val}:END')
         result = runner.invoke(cli, input='\xa0\x0calice\x0c\xa0\n')
-        _tm.obs(40, (result.exit_code, result.output))
+        _tm.obs(38, (result.exit_code, result.output))
         monkeypatch.setattr(click.termui, 'visible_prompt_func', lambda _prompt: '\n\xa0\x0calice\x0c\xa0\n')
->       _tm.obs(42, (click.prompt('Text', auto_strip=True),))
+>       _tm.obs(39, (click.prompt('Text', auto_strip=True),))
                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: prompt() got an unexpected keyword argument 'auto_strip'
 
-tests/test_feature_prompt_auto_strip_whitespace.py:208: TypeError
+tests/test_feature_prompt_auto_strip_whitespace.py:227: TypeError
 =========================== short test summary info ============================
 FAILED tests/test_feature_prompt_auto_strip_whitespace.py::test_c020 - TypeEr...
-1 failed, 2459 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.05s
+1 failed, 2459 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.33s
 feature tests passed: 0/26  regressions failed: 0/2434  canaries failed as required: 0/0
 reward: 0.0
 final reward: 0.0

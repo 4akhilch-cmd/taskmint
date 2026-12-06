@@ -2,7 +2,7 @@
  "reward": 0.0,
  "note": "",
  "mode": "sealed",
- "sealed_checks": 805,
+ "sealed_checks": 1447,
  "canaries": {},
  "test_process_exit_code": 0,
  "test_process_user": "grader",
@@ -266,7 +266,7 @@
   "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-True]",
   "tests/test_commands.py::test_deprecated_empty_help_no_leading_space[-USE OTHER COMMAND INSTEAD]"
  ],
- "pass_to_pass_failed_count": 1733,
+ "pass_to_pass_failed_count": 1761,
  "per_requirement": {
   "R1": {
    "passed": 0,

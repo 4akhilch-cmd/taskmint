@@ -4,8 +4,8 @@
   "novel": 54,
   "attempted": 31,
   "passed_gates": 13,
-  "accepted": 22,
-  "shipped": 22
+  "accepted": 29,
+  "shipped": 29
  },
  "runs": [
   {
@@ -72,8 +72,9 @@
    "seed": "ag8r",
    "funnel": {
     "candidates": 8,
-    "attempted": 4,
-    "accepted": 3
+    "novel": 8,
+    "attempted": 2,
+    "accepted": 1
    },
    "rejected": [
     {
@@ -897,15 +898,15 @@
   }
  ],
  "usage": {
-  "calls": 250,
-  "prompt_tokens": 3579005,
-  "output_tokens": 1298921,
-  "seconds": 46018.5,
+  "calls": 251,
+  "prompt_tokens": 3582328,
+  "output_tokens": 1300295,
+  "seconds": 46123.6,
   "by_model": {
    "fileq:neon3": 20,
    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": 33,
    "gemini2:gemini-3.5-flash": 43,
-   "fileq:neon": 51,
+   "fileq:neon": 52,
    "gemini:gemini-3.6-flash": 18,
    "gemini:gemini-3.5-flash": 24,
    "deepseek:deepseek-v4-pro": 31,

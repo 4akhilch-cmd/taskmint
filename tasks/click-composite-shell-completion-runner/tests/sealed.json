@@ -1,249 +1,370 @@
 {
  "file": "tests/test_feature_composite_shell_completion_runner.py",
  "sites": {
-  "0": "((__v[0] == 0) and (__v[1] == ['alpha', 'beta'])) and (__v[2] == ['alpha'])",
-  "1": "(__v[0] == ['10', '20']) and (__v[1] == ['20'])",
-  "2": "True",
-  "3": "(__v[0] == 0) and (__v[1] == ['a'])",
-  "4": "__v[0] == []",
-  "5": "__v[0] == []",
-  "6": "__v[0] == []",
-  "7": "True",
-  "8": "(((__v[0] == ['r', 'w']) and (__v[1] == ['json', 'yaml'])) and (__v[2] == ['fast', 'slow'])) and (__v[3] == ['dev', 'prod'])",
-  "9": "True",
-  "10": "((((__v[0] == ['read']) and (__v[1] == ['json', 'yaml'])) and (__v[2] == ['d1', 'd2'])) and (__v[3] == ['d1', 'd2'])) and (__v[4] == ['s1', 's2'])",
-  "11": "True",
-  "12": "(((__v[0] == ['read', 'write']) and (__v[1] == ['json', 'yaml'])) and (__v[2] == ['json', 'yaml'])) and (__v[3] == ['dev', 'prod'])",
+  "0": "__v[0] is None",
+  "1": "((__v[0] == 0) and (__v[1] == ['alpha', 'beta'])) and (__v[2] == ['alpha'])",
+  "2": "__v[0] is None",
+  "3": "(__v[0] == ['10', '20']) and (__v[1] == ['20'])",
+  "4": "True",
+  "5": "__v[0] is None",
+  "6": "(__v[0] == 0) and (__v[1] == ['a'])",
+  "7": "__v[0] is None",
+  "8": "__v[0] == []",
+  "9": "__v[0] is None",
+  "10": "__v[0] == []",
+  "11": "__v[0] is None",
+  "12": "__v[0] == []",
   "13": "True",
-  "14": "((((__v[0] == ['dev', 'prod']) and (__v[1] == ['us', 'eu'])) and (__v[2] == ['us', 'eu'])) and (__v[3] == ['east', 'west'])) and (__v[4] == [])",
-  "15": "True",
-  "16": "(((__v[0] == ['idx0']) and (__v[1] == ['idx1'])) and (__v[2] == ['idx2'])) and (__v[3] == [0, 1, 2])",
-  "17": "True",
-  "18": "((((__v[0] == ['v1']) and (__v[1] == ['v1'])) and (__v[2] == ['v1'])) and (__v[3] == [0, 0, 0])) and (__v[4] == [])",
+  "14": "__v[0] is None",
+  "15": "(((__v[0] == ['r', 'w']) and (__v[1] == ['json', 'yaml'])) and (__v[2] == ['fast', 'slow'])) and (__v[3] == ['dev', 'prod'])",
+  "16": "True",
+  "17": "__v[0] is None",
+  "18": "((((__v[0] == ['read']) and (__v[1] == ['json', 'yaml'])) and (__v[2] == ['d1', 'd2'])) and (__v[3] == ['d1', 'd2'])) and (__v[4] == ['s1', 's2'])",
   "19": "True",
-  "20": "((__v[0] == ['--verbose']) and (__v[1] == ['--no-flag'])) and (__v[2] == ['1', '2'])",
-  "21": "True",
-  "22": "((((((__v[0] == []) and (__v[1] == [])) and (__v[2] == [])) and (__v[3] == [])) and (__v[4] == [])) and (__v[5] == [])) and (__v[6] == ['--tag'])",
-  "23": "True",
-  "24": "((__v[0] == ['-first']) and (__v[1] == ['-second'])) and (__v[2] == ['-first'])",
+  "20": "__v[0] is None",
+  "21": "(((__v[0] == ['read', 'write']) and (__v[1] == ['json', 'yaml'])) and (__v[2] == ['json', 'yaml'])) and (__v[3] == ['dev', 'prod'])",
+  "22": "True",
+  "23": "__v[0] is None",
+  "24": "((((__v[0] == ['dev', 'prod']) and (__v[1] == ['us', 'eu'])) and (__v[2] == ['us', 'eu'])) and (__v[3] == ['east', 'west'])) and (__v[4] == [])",
   "25": "True",
-  "26": "(((__v[0] == ['a', 'b']) and (__v[1] == ['1', '2'])) and (__v[2] == ['second'])) and (__v[3] == ['us', 'eu'])",
-  "27": "True",
-  "28": "((((__v[0] is None) and (__v[1] is None)) and (__v[5] == 0)) and (__v[2] == ['dev'])) and (__v[3] == 1 and __v[4] == 'dev')",
-  "29": "True",
-  "30": "((__v[2] == 0) and (__v[0] is None)) and (__v[1] == ['CTX:xy'])",
+  "26": "__v[0] is None",
+  "27": "(((__v[0] == ['idx0']) and (__v[1] == ['idx1'])) and (__v[2] == ['idx2'])) and (__v[3] == [0, 1, 2])",
+  "28": "True",
+  "29": "__v[0] is None",
+  "30": "((((__v[0] == ['v1']) and (__v[1] == ['v1'])) and (__v[2] == ['v1'])) and (__v[3] == [0, 0, 0])) and (__v[4] == [])",
   "31": "True",
-  "32": "__v[0] == 0",
-  "33": "(__v[0] and __v[1] > 0) and (__v[2] == ['json'])",
+  "32": "__v[0] is None",
+  "33": "((__v[0] == ['--verbose']) and (__v[1] == ['--no-flag'])) and (__v[2] == ['1', '2'])",
   "34": "True",
-  "35": "(__v[1] == 0) and (__v[0] == ['same|same'])",
-  "36": "True",
-  "37": "(__v[1] == 0) and (__v[0] == [('host:80', 'with help'), ('raw\\\\:val', None), ('plain:nohelp', None)])",
-  "38": "True",
-  "39": "__v[0] == [('plain', 'alpha', 'line1\\nline2'), ('plain', 'beta', None)]",
-  "40": "__v[0] == [('plain', 'alpha', None), ('plain', 'beta', None)]",
-  "41": "__v[0] == [('plain', 'alpha', 'line1 line2'), ('plain', 'beta', None)]",
-  "42": "True",
-  "43": "__v[2] == 0 and __v[0] == [] and (__v[1] == [])",
-  "44": "(__v[1] == 0) and (__v[0] == [('file', '')])",
-  "45": "True",
-  "46": "(__v[1] == 0) and (__v[0] == ['my file|hello world'])",
-  "47": "True",
-  "48": "(__v[1] == 0) and (__v[0] == ['s1:part two'])",
+  "35": "__v[0] is None",
+  "36": "((((((__v[0] == []) and (__v[1] == [])) and (__v[2] == [])) and (__v[3] == [])) and (__v[4] == [])) and (__v[5] == [])) and (__v[6] == ['--tag'])",
+  "37": "True",
+  "38": "__v[0] is None",
+  "39": "((__v[0] == ['-first']) and (__v[1] == ['-second'])) and (__v[2] == ['-first'])",
+  "40": "True",
+  "41": "__v[0] is None",
+  "42": "(((__v[0] == ['a', 'b']) and (__v[1] == ['1', '2'])) and (__v[2] == ['second'])) and (__v[3] == ['us', 'eu'])",
+  "43": "True",
+  "44": "__v[0] is None",
+  "45": "((((__v[0] is None) and (__v[1] is None)) and (__v[5] == 0)) and (__v[2] == ['dev'])) and (__v[3] == 1 and __v[4] == 'dev')",
+  "46": "True",
+  "47": "__v[0] is None",
+  "48": "((__v[2] == 0) and (__v[0] is None)) and (__v[1] == ['CTX:xy'])",
   "49": "True",
-  "50": "__v[0] == ['k|new|None|yes']",
-  "51": "True",
-  "52": "(((__v[0].get('COMP_WORDS') == 'pre_words') and ('COMP_CWORD' not in __v[0])) and ('_LEAK_CLI_COMPLETE' not in __v[0])) and ('RUNNER_ONLY' not in __v[0])",
-  "53": "__raised(__v[0], ('RuntimeError',), 'boom')",
-  "54": "(((__v[0].get('COMP_WORDS') == 'pre_words') and ('COMP_CWORD' not in __v[0])) and ('_LEAK_CLI_COMPLETE' not in __v[0])) and ('RUNNER_ONLY' not in __v[0])",
-  "55": "True",
-  "56": "__v[0] == ['1', '2']",
+  "50": "__v[0] is None",
+  "51": "__v[0] == 0",
+  "52": "__v[0] is None",
+  "53": "(__v[0] and __v[1] > 0) and (__v[2] == ['json'])",
+  "54": "True",
+  "55": "__v[0] is None",
+  "56": "(__v[1] == 0) and (__v[0] == ['same|same'])",
   "57": "True",
-  "58": "__v[0] == 'plain,alpha\\n'",
-  "59": "__v[0] == 'plain\\nalpha\\n_\\n'",
-  "60": "__v[0] == 'plain\\nalpha\\n_\\n'",
-  "61": "True",
-  "62": "(((__v[0] == ['slot0']) and (__v[1] == ['slot1'])) and (__v[2] == ['slot2'])) and (__v[3] == [0, 1, 2])",
-  "63": "(((__v[0] == ['x1']) and (__v[1] == ['x2'])) and (__v[2] == ['x3'])) and (__v[3] == ['done'])",
-  "64": "True",
-  "65": "(((__v[0] == ['x']) and (__v[1] == ['y'])) and (__v[2] == ['z'])) and (__v[3] == ['finish'])",
-  "66": "True",
-  "67": "(__v[0] == ['--verbose']) and (__v[1] == [])",
-  "68": "('--pair' not in __v[0]) and ('--verbose' in __v[0])",
-  "69": "((('-p' not in __v[0]) and ('--pair' not in __v[0])) and ('--verbose' in __v[0])) and (__v[1] == ['--tag'])",
-  "70": "True",
-  "71": "((((__v[0] == ['a']) and (__v[1] == ['b'])) and (__v[2] == ['c'])) and (__v[3] == ['second'])) and (__v[4] == ['done'])",
+  "58": "__v[0] is None",
+  "59": "(__v[1] == 0) and (__v[0] == [('host:80', 'with help'), ('raw\\\\:val', None), ('plain:nohelp', None)])",
+  "60": "True",
+  "61": "__v[0] is None",
+  "62": "__v[0] == [('plain', 'alpha', 'line1\\nline2'), ('plain', 'beta', None)]",
+  "63": "__v[0] is None",
+  "64": "__v[0] == [('plain', 'alpha', None), ('plain', 'beta', None)]",
+  "65": "__v[0] is None",
+  "66": "__v[0] == [('plain', 'alpha', 'line1 line2'), ('plain', 'beta', None)]",
+  "67": "True",
+  "68": "__v[0] is None",
+  "69": "__v[2] == 0 and __v[0] == [] and (__v[1] == [])",
+  "70": "__v[0] is None",
+  "71": "(__v[1] == 0) and (__v[0] == [('file', '')])",
   "72": "True",
-  "73": "((((__v[0] == ['sub', 'alt']) and (__v[1] == ['m1', 'm2'])) and (__v[2] == ['e1'])) and (__v[3] == ['sub'])) and (__v[4] == ['leaf_val'])",
-  "74": "(__v[0] == ['f1', 'f2']) and (__v[1] == ['s1', 's2'])",
-  "75": "__v[0] == ['p2']",
-  "76": "True"
+  "73": "__v[0] is None",
+  "74": "(__v[1] == 0) and (__v[0] == ['my file|hello world'])",
+  "75": "True",
+  "76": "__v[0] is None",
+  "77": "(__v[1] == 0) and (__v[0] == ['s1:part two'])",
+  "78": "True",
+  "79": "__v[0] is None",
+  "80": "__v[0] == ['k|new|None|yes']",
+  "81": "True",
+  "82": "__v[0] is None",
+  "83": "(((__v[0].get('COMP_WORDS') == 'pre_words') and ('COMP_CWORD' not in __v[0])) and ('_LEAK_CLI_COMPLETE' not in __v[0])) and ('RUNNER_ONLY' not in __v[0])",
+  "84": "__raised(__v[0], ('RuntimeError',), 'boom')",
+  "85": "False",
+  "86": "__v[0] is None",
+  "87": "(((__v[0].get('COMP_WORDS') == 'pre_words') and ('COMP_CWORD' not in __v[0])) and ('_LEAK_CLI_COMPLETE' not in __v[0])) and ('RUNNER_ONLY' not in __v[0])",
+  "88": "True",
+  "89": "__v[0] is None",
+  "90": "__v[0] == ['1', '2']",
+  "91": "True",
+  "92": "__v[0] is None",
+  "93": "__v[0] == 'plain,alpha\\n'",
+  "94": "__v[0] is None",
+  "95": "__v[0] == 'plain\\nalpha\\n_\\n'",
+  "96": "__v[0] is None",
+  "97": "__v[0] == 'plain\\nalpha\\n_\\n'",
+  "98": "True",
+  "99": "__v[0] is None",
+  "100": "(((__v[0] == ['slot0']) and (__v[1] == ['slot1'])) and (__v[2] == ['slot2'])) and (__v[3] == [0, 1, 2])",
+  "101": "__v[0] is None",
+  "102": "(((__v[0] == ['x1']) and (__v[1] == ['x2'])) and (__v[2] == ['x3'])) and (__v[3] == ['done'])",
+  "103": "True",
+  "104": "__v[0] is None",
+  "105": "(((__v[0] == ['x']) and (__v[1] == ['y'])) and (__v[2] == ['z'])) and (__v[3] == ['finish'])",
+  "106": "True",
+  "107": "__v[0] is None",
+  "108": "(__v[0] == ['--verbose']) and (__v[1] == [])",
+  "109": "__v[0] is None",
+  "110": "('--pair' not in __v[0]) and ('--verbose' in __v[0])",
+  "111": "__v[0] is None",
+  "112": "((('-p' not in __v[0]) and ('--pair' not in __v[0])) and ('--verbose' in __v[0])) and (__v[1] == ['--tag'])",
+  "113": "True",
+  "114": "__v[0] is None",
+  "115": "((((__v[0] == ['a']) and (__v[1] == ['b'])) and (__v[2] == ['c'])) and (__v[3] == ['second'])) and (__v[4] == ['done'])",
+  "116": "True",
+  "117": "__v[0] is None",
+  "118": "((((__v[0] == ['sub', 'alt']) and (__v[1] == ['m1', 'm2'])) and (__v[2] == ['e1'])) and (__v[3] == ['sub'])) and (__v[4] == ['leaf_val'])",
+  "119": "__v[0] is None",
+  "120": "(__v[0] == ['f1', 'f2']) and (__v[1] == ['s1', 's2'])",
+  "121": "__v[0] is None",
+  "122": "__v[0] == ['p2']",
+  "123": "True"
  },
  "sequences": {
   "tests/test_feature_composite_shell_completion_runner.py::test_r10_env_merging_override_and_unset_none": [
-   50,
-   50,
-   50,
-   50,
-   50,
-   51
+   80,
+   79,
+   80,
+   79,
+   80,
+   79,
+   80,
+   79,
+   80,
+   79,
+   81
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r10_env_restoration_no_leak_and_exception_cleanup": [
-   52,
-   52,
-   52,
-   52,
-   53,
-   54,
-   55
+   83,
+   82,
+   83,
+   82,
+   83,
+   82,
+   83,
+   82,
+   84,
+   87,
+   86,
+   88
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r11_existing_shell_classes_and_wire_formats_remain_consistent": [
-   58,
-   59,
-   60,
-   61
+   93,
+   92,
+   95,
+   94,
+   97,
+   96,
+   98
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r11_existing_shell_complete_matches_runner_complete_direct": [
-   56,
-   57
+   90,
+   89,
+   91
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r1_context_completion_index_and_tuple_delegation": [
-   0,
    1,
-   2
+   0,
+   3,
+   2,
+   4
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r1_tuple_shell_complete_out_of_range_and_empty": [
-   3,
-   4,
-   5,
    6,
-   7
-  ],
-  "tests/test_feature_composite_shell_completion_runner.py::test_r2_multi_value_option_inline_equals_and_single_value": [
+   5,
+   8,
+   7,
    10,
-   11
-  ],
-  "tests/test_feature_composite_shell_completion_runner.py::test_r2_multi_value_option_multiple_repetitions": [
+   9,
    12,
+   11,
    13
   ],
-  "tests/test_feature_composite_shell_completion_runner.py::test_r2_multi_value_option_slot_progression_and_advance": [
-   8,
-   9
-  ],
-  "tests/test_feature_composite_shell_completion_runner.py::test_r3_default_and_envvar_argument_stays_completable_at_zero": [
+  "tests/test_feature_composite_shell_completion_runner.py::test_r2_multi_value_option_inline_equals_and_single_value": [
    18,
+   17,
    19
   ],
-  "tests/test_feature_composite_shell_completion_runner.py::test_r3_group_nargs3_partial_and_unknown_option_fallback": [
-   73,
-   74,
-   75,
-   76
-  ],
-  "tests/test_feature_composite_shell_completion_runner.py::test_r3_multi_value_argument_partial_resilient_and_advance": [
-   14,
-   15
-  ],
-  "tests/test_feature_composite_shell_completion_runner.py::test_r3_two_arguments_first_nargs1_invalid_and_second_nargs3_partial": [
-   65,
-   66
-  ],
-  "tests/test_feature_composite_shell_completion_runner.py::test_r3_variadic_and_nargs3_count_invalid_tokens_under_resilient_parsing": [
-   62,
-   63,
-   64
-  ],
-  "tests/test_feature_composite_shell_completion_runner.py::test_r3_variadic_argument_tracks_consumed_slot_index": [
-   16,
-   17
-  ],
-  "tests/test_feature_composite_shell_completion_runner.py::test_r4_non_multiple_option_suppression_across_spellings": [
-   22,
-   23
-  ],
-  "tests/test_feature_composite_shell_completion_runner.py::test_r4_normalized_option_prefix_matching": [
+  "tests/test_feature_composite_shell_completion_runner.py::test_r2_multi_value_option_multiple_repetitions": [
+   21,
    20,
-   21
+   22
   ],
-  "tests/test_feature_composite_shell_completion_runner.py::test_r4_option_completion_without_normalize_func_and_partial_suppression": [
-   67,
-   68,
-   69,
-   70
+  "tests/test_feature_composite_shell_completion_runner.py::test_r2_multi_value_option_slot_progression_and_advance": [
+   15,
+   14,
+   16
   ],
-  "tests/test_feature_composite_shell_completion_runner.py::test_r5_chained_group_nargs3_partial_and_transition": [
-   71,
-   72
-  ],
-  "tests/test_feature_composite_shell_completion_runner.py::test_r5_chained_group_transitions_after_fixed_nargs_argument": [
-   26,
-   27
-  ],
-  "tests/test_feature_composite_shell_completion_runner.py::test_r5_double_dash_stops_option_completion_and_advances_positionals": [
-   24,
-   25
-  ],
-  "tests/test_feature_composite_shell_completion_runner.py::test_r6_clirunner_complete_direct_mode_result_fields": [
-   28,
-   29
-  ],
-  "tests/test_feature_composite_shell_completion_runner.py::test_r6_clirunner_complete_direct_mode_string_args_and_ctx_extra": [
+  "tests/test_feature_composite_shell_completion_runner.py::test_r3_default_and_envvar_argument_stays_completable_at_zero": [
    30,
+   29,
    31
   ],
-  "tests/test_feature_composite_shell_completion_runner.py::test_r7_clirunner_complete_fish_vs_indexed_shells_duplicate_last_token": [
-   35,
-   35,
-   35,
-   35,
-   36
+  "tests/test_feature_composite_shell_completion_runner.py::test_r3_group_nargs3_partial_and_unknown_option_fallback": [
+   118,
+   117,
+   120,
+   119,
+   122,
+   121,
+   123
   ],
-  "tests/test_feature_composite_shell_completion_runner.py::test_r7_clirunner_complete_wire_validation_and_four_shells": [
-   32,
+  "tests/test_feature_composite_shell_completion_runner.py::test_r3_multi_value_argument_partial_resilient_and_advance": [
+   24,
+   23,
+   25
+  ],
+  "tests/test_feature_composite_shell_completion_runner.py::test_r3_two_arguments_first_nargs1_invalid_and_second_nargs3_partial": [
+   105,
+   104,
+   106
+  ],
+  "tests/test_feature_composite_shell_completion_runner.py::test_r3_variadic_and_nargs3_count_invalid_tokens_under_resilient_parsing": [
+   100,
+   99,
+   102,
+   101,
+   103
+  ],
+  "tests/test_feature_composite_shell_completion_runner.py::test_r3_variadic_argument_tracks_consumed_slot_index": [
+   27,
+   26,
+   28
+  ],
+  "tests/test_feature_composite_shell_completion_runner.py::test_r4_non_multiple_option_suppression_across_spellings": [
+   36,
+   35,
+   37
+  ],
+  "tests/test_feature_composite_shell_completion_runner.py::test_r4_normalized_option_prefix_matching": [
    33,
    32,
-   33,
-   32,
-   33,
-   32,
-   33,
    34
   ],
-  "tests/test_feature_composite_shell_completion_runner.py::test_r8_fish_newline_help_and_bash_powershell_wire_parsing": [
-   39,
-   40,
+  "tests/test_feature_composite_shell_completion_runner.py::test_r4_option_completion_without_normalize_func_and_partial_suppression": [
+   108,
+   107,
+   110,
+   109,
+   112,
+   111,
+   113
+  ],
+  "tests/test_feature_composite_shell_completion_runner.py::test_r5_chained_group_nargs3_partial_and_transition": [
+   115,
+   114,
+   116
+  ],
+  "tests/test_feature_composite_shell_completion_runner.py::test_r5_chained_group_transitions_after_fixed_nargs_argument": [
+   42,
    41,
-   42
+   43
+  ],
+  "tests/test_feature_composite_shell_completion_runner.py::test_r5_double_dash_stops_option_completion_and_advances_positionals": [
+   39,
+   38,
+   40
+  ],
+  "tests/test_feature_composite_shell_completion_runner.py::test_r6_clirunner_complete_direct_mode_result_fields": [
+   45,
+   44,
+   46
+  ],
+  "tests/test_feature_composite_shell_completion_runner.py::test_r6_clirunner_complete_direct_mode_string_args_and_ctx_extra": [
+   48,
+   47,
+   49
+  ],
+  "tests/test_feature_composite_shell_completion_runner.py::test_r7_clirunner_complete_fish_vs_indexed_shells_duplicate_last_token": [
+   56,
+   55,
+   56,
+   55,
+   56,
+   55,
+   56,
+   55,
+   57
+  ],
+  "tests/test_feature_composite_shell_completion_runner.py::test_r7_clirunner_complete_wire_validation_and_four_shells": [
+   51,
+   50,
+   53,
+   52,
+   51,
+   50,
+   53,
+   52,
+   51,
+   50,
+   53,
+   52,
+   51,
+   50,
+   53,
+   52,
+   54
+  ],
+  "tests/test_feature_composite_shell_completion_runner.py::test_r8_fish_newline_help_and_bash_powershell_wire_parsing": [
+   62,
+   61,
+   64,
+   63,
+   66,
+   65,
+   67
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r8_wire_parsing_empty_completions_and_file_type": [
-   43,
-   44,
-   43,
-   44,
-   43,
-   44,
-   43,
-   44,
-   45
+   69,
+   68,
+   71,
+   70,
+   69,
+   68,
+   71,
+   70,
+   69,
+   68,
+   71,
+   70,
+   69,
+   68,
+   71,
+   70,
+   72
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r8_zsh_conditional_colon_unescaping": [
-   37,
-   38
+   59,
+   58,
+   60
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r9_space_containing_args_and_incomplete_across_all_shells": [
-   46,
-   46,
-   46,
-   46,
-   47
+   74,
+   73,
+   74,
+   73,
+   74,
+   73,
+   74,
+   73,
+   75
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r9_space_containing_option_values_across_all_shells": [
-   48,
-   48,
-   48,
-   48,
-   49
+   77,
+   76,
+   77,
+   76,
+   77,
+   76,
+   77,
+   76,
+   78
   ]
  },
  "sizes": {
@@ -253,9 +374,19 @@
    null,
    null,
    null,
+   null,
+   null,
+   null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r10_env_restoration_no_leak_and_exception_cleanup": [
+   null,
+   null,
+   null,
+   null,
+   null,
    null,
    null,
    null,
@@ -268,13 +399,19 @@
    null,
    null,
    null,
+   null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r11_existing_shell_complete_matches_runner_complete_direct": [
    null,
+   null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r1_context_completion_index_and_tuple_delegation": [
+   null,
+   null,
    null,
    null,
    null
@@ -284,21 +421,29 @@
    null,
    null,
    null,
+   null,
+   null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r2_multi_value_option_inline_equals_and_single_value": [
+   null,
    null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r2_multi_value_option_multiple_repetitions": [
    null,
+   null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r2_multi_value_option_slot_progression_and_advance": [
    null,
+   null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r3_default_and_envvar_argument_stays_completable_at_zero": [
+   null,
    null,
    null
   ],
@@ -306,34 +451,45 @@
    null,
    null,
    null,
+   null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r3_multi_value_argument_partial_resilient_and_advance": [
    null,
+   null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r3_two_arguments_first_nargs1_invalid_and_second_nargs3_partial": [
+   null,
    null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r3_variadic_and_nargs3_count_invalid_tokens_under_resilient_parsing": [
    null,
    null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r3_variadic_argument_tracks_consumed_slot_index": [
+   null,
    null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r4_non_multiple_option_suppression_across_spellings": [
    null,
+   null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r4_normalized_option_prefix_matching": [
    null,
+   null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r4_option_completion_without_normalize_func_and_partial_suppression": [
+   null,
    null,
    [
     [
@@ -341,6 +497,7 @@
      0
     ]
    ],
+   null,
    [
     [
      32,
@@ -351,29 +508,39 @@
      0
     ]
    ],
+   null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r5_chained_group_nargs3_partial_and_transition": [
+   null,
    null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r5_chained_group_transitions_after_fixed_nargs_argument": [
    null,
+   null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r5_double_dash_stops_option_completion_and_advances_positionals": [
+   null,
    null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r6_clirunner_complete_direct_mode_result_fields": [
    null,
+   null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r6_clirunner_complete_direct_mode_string_args_and_ctx_extra": [
    null,
+   null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r7_clirunner_complete_fish_vs_indexed_shells_duplicate_last_token": [
+   null,
+   null,
+   null,
+   null,
    null,
    null,
    null,
@@ -389,9 +556,20 @@
    null,
    null,
    null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r8_fish_newline_help_and_bash_powershell_wire_parsing": [
+   null,
+   null,
+   null,
    null,
    null,
    null,
@@ -406,9 +584,18 @@
    null,
    null,
    null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r8_zsh_conditional_colon_unescaping": [
+   null,
    null,
    null
   ],
@@ -417,9 +604,17 @@
    null,
    null,
    null,
+   null,
+   null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_composite_shell_completion_runner.py::test_r9_space_containing_option_values_across_all_shells": [
+   null,
+   null,
+   null,
+   null,
    null,
    null,
    null,
@@ -465,5 +660,6 @@
  "raises_total": 2,
  "raises_sealed": 1,
  "asserts_open_with_literals": 0,
+ "parametrize_columns_moved_to_root": 0,
  "tests_without_sealed_check": []
 }

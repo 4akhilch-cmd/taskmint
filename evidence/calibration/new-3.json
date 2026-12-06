@@ -1,0 +1,34 @@
+{
+ "click-response-file-expansion": {
+  "patch_lines": 737,
+  "instruction_matches_current": false,
+  "graded_at_tasks_commit": "1a341c1",
+  "reward": 0.0,
+  "f2p_passed": 22,
+  "f2p_total": 22,
+  "regressions": 1,
+  "failed_feature_tests": [],
+  "note": "spec bug: to_info_dict keys stated as unconditional; instruction fixed after this run (see new-3/NOTE.md)"
+ },
+ "click-transactional-chain-rollback": {
+  "patch_lines": 396,
+  "instruction_matches_current": false,
+  "graded_at_tasks_commit": "1a341c1",
+  "reward": 0.0,
+  "f2p_passed": 24,
+  "f2p_total": 24,
+  "regressions": 2,
+  "failed_feature_tests": [],
+  "note": "spec bug: to_info_dict keys stated as unconditional; instruction fixed after this run (see new-3/NOTE.md)"
+ },
+ "humanize-scoped-locale-context-manager": {
+  "patch_lines": 63,
+  "instruction_matches_current": true,
+  "graded_at_tasks_commit": "1a341c1",
+  "reward": 1.0,
+  "f2p_passed": 14,
+  "f2p_total": 14,
+  "regressions": 0,
+  "failed_feature_tests": []
+ }
+}

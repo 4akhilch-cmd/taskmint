@@ -36,7 +36,7 @@ ssssssssssss..................ss........................................ [ 66%]
 =================================== FAILURES ===================================
 __________________________________ test_c001 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x75185859a060>
+runner = <click.testing.CliRunner object at 0x785d862137d0>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0010')
 
     def test_c001(runner, tmp_path):
@@ -61,14 +61,14 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c002 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x751852b42ed0>
+runner = <click.testing.CliRunner object at 0x785d80876fc0>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0020')
 
     def test_c002(runner, tmp_path):
 >       cli = make_cli(None)
               ^^^^^^^^^^^^^^
 
-tests/test_feature_path_extension_metavar.py:25: 
+tests/test_feature_path_extension_metavar.py:26: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = None, path_kwargs = {}
@@ -86,13 +86,13 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c003 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x751852b4a7b0>
+runner = <click.testing.CliRunner object at 0x785d808765a0>
 
     def test_c003(runner):
 >       cli = make_cli(None)
               ^^^^^^^^^^^^^^
 
-tests/test_feature_path_extension_metavar.py:33: 
+tests/test_feature_path_extension_metavar.py:35: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = None, path_kwargs = {}
@@ -110,14 +110,14 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c004 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x751852b48890>
+runner = <click.testing.CliRunner object at 0x785d804f0260>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0040')
 
     def test_c004(runner, tmp_path):
 >       cli = make_cli(['.json', '.yaml'])
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_path_extension_metavar.py:38: 
+tests/test_feature_path_extension_metavar.py:41: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['.json', '.yaml'], path_kwargs = {}
@@ -135,14 +135,14 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c005 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x751852b4b170>
+runner = <click.testing.CliRunner object at 0x785d80877b60>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0050')
 
     def test_c005(runner, tmp_path):
 >       cli = make_cli(['.json', '.yaml'])
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_path_extension_metavar.py:47: 
+tests/test_feature_path_extension_metavar.py:51: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['.json', '.yaml'], path_kwargs = {}
@@ -160,9 +160,9 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c006 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7518529f8230>
+runner = <click.testing.CliRunner object at 0x785d808740b0>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0060')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7518529f81a0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x785d80874d40>
 
     def test_c006(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -170,7 +170,7 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7518529f81a0>
 >       cli = make_cli(['.json', '.yaml'])
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-/app/tests/test_feature_path_extension_metavar.py:58: 
+/app/tests/test_feature_path_extension_metavar.py:63: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['.json', '.yaml'], path_kwargs = {}
@@ -188,9 +188,9 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c007 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7518529fa8a0>
+runner = <click.testing.CliRunner object at 0x785d86211040>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0070')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7518529fa270>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x785d8627ee10>
 
     def test_c007(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -198,7 +198,7 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7518529fa270>
 >       cli = make_cli(['.json', '.yaml'])
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-/app/tests/test_feature_path_extension_metavar.py:65: 
+/app/tests/test_feature_path_extension_metavar.py:71: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['.json', '.yaml'], path_kwargs = {}
@@ -216,13 +216,13 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c008 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7518529faf30>
+runner = <click.testing.CliRunner object at 0x785d804f2930>
 
     def test_c008(runner):
 >       cli = make_cli(['.json', '.yaml'])
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_path_extension_metavar.py:70: 
+tests/test_feature_path_extension_metavar.py:77: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['.json', '.yaml'], path_kwargs = {}
@@ -240,13 +240,13 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c009 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7518529fbda0>
+runner = <click.testing.CliRunner object at 0x785d804f3b60>
 
     def test_c009(runner):
 >       cli = make_cli(['.json', '.yaml'])
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_path_extension_metavar.py:75: 
+tests/test_feature_path_extension_metavar.py:83: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['.json', '.yaml'], path_kwargs = {}
@@ -264,13 +264,13 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c010 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7518529f9670>
+runner = <click.testing.CliRunner object at 0x785d804f2db0>
 
     def test_c010(runner):
 >       cli = make_cli(['.yaml', '.json'])
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_path_extension_metavar.py:80: 
+tests/test_feature_path_extension_metavar.py:89: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['.yaml', '.json'], path_kwargs = {}
@@ -288,14 +288,14 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c011 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7518529fa150>
+runner = <click.testing.CliRunner object at 0x785d804f11f0>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0110')
 
     def test_c011(runner, tmp_path):
 >       cli = make_cli(['json', 'yaml'])
               ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_path_extension_metavar.py:85: 
+tests/test_feature_path_extension_metavar.py:95: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['json', 'yaml'], path_kwargs = {}
@@ -313,9 +313,9 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c012 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7518529faf00>
+runner = <click.testing.CliRunner object at 0x785d804f1fd0>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0120')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7518529fae40>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x785d804f1ee0>
 
     def test_c012(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -323,7 +323,7 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7518529fae40>
 >       cli = make_cli(['json', 'yaml'])
               ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-/app/tests/test_feature_path_extension_metavar.py:95: 
+/app/tests/test_feature_path_extension_metavar.py:106: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['json', 'yaml'], path_kwargs = {}
@@ -341,13 +341,13 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c013 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x751852b4b170>
+runner = <click.testing.CliRunner object at 0x785d804f35f0>
 
     def test_c013(runner):
 >       cli = make_cli(['json', 'yaml'])
               ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_path_extension_metavar.py:100: 
+tests/test_feature_path_extension_metavar.py:112: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['json', 'yaml'], path_kwargs = {}
@@ -365,16 +365,16 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c014 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x751852b4bfe0>
+runner = <click.testing.CliRunner object at 0x785d80506000>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0140')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x751852b4a870>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x785d80505e80>
 
     def test_c014(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
 >       cli = make_cli(['.json', '.yaml'])
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-/app/tests/test_feature_path_extension_metavar.py:106: 
+/app/tests/test_feature_path_extension_metavar.py:119: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['.json', '.yaml'], path_kwargs = {}
@@ -392,16 +392,16 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c015 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x75185859acf0>
+runner = <click.testing.CliRunner object at 0x785d805067e0>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0150')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x751858598890>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x785d80505d60>
 
     def test_c015(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
 >       cli = make_cli(['.json', '.yaml'])
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-/app/tests/test_feature_path_extension_metavar.py:112: 
+/app/tests/test_feature_path_extension_metavar.py:126: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['.json', '.yaml'], path_kwargs = {}
@@ -419,9 +419,9 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c016 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7518529fa810>
+runner = <click.testing.CliRunner object at 0x785d805075c0>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0160')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7518529f9ac0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x785d805067b0>
 
     def test_c016(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -429,7 +429,7 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7518529f9ac0>
 >       cli = make_cli(['.json'])
               ^^^^^^^^^^^^^^^^^^^
 
-/app/tests/test_feature_path_extension_metavar.py:119: 
+/app/tests/test_feature_path_extension_metavar.py:134: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['.json'], path_kwargs = {}
@@ -447,9 +447,9 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c017 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7518529fbd40>
+runner = <click.testing.CliRunner object at 0x785d804f35f0>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0170')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7518529fbcb0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x785d804f3cb0>
 
     def test_c017(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -457,7 +457,7 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7518529fbcb0>
 >       cli = make_cli(['.yaml'])
               ^^^^^^^^^^^^^^^^^^^
 
-/app/tests/test_feature_path_extension_metavar.py:126: 
+/app/tests/test_feature_path_extension_metavar.py:142: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['.yaml'], path_kwargs = {}
@@ -475,14 +475,14 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c018 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7518529fb0e0>
+runner = <click.testing.CliRunner object at 0x785d804f34d0>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0180')
 
     def test_c018(runner, tmp_path):
 >       cli = make_cli(None)
               ^^^^^^^^^^^^^^
 
-tests/test_feature_path_extension_metavar.py:131: 
+tests/test_feature_path_extension_metavar.py:148: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = None, path_kwargs = {}
@@ -500,13 +500,13 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c019 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7518529f92e0>
+runner = <click.testing.CliRunner object at 0x785d804f0b60>
 
     def test_c019(runner):
 >       cli = make_cli(['.json'])
               ^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_path_extension_metavar.py:138: 
+tests/test_feature_path_extension_metavar.py:156: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['.json'], path_kwargs = {}
@@ -524,9 +524,9 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c020 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7518529f8530>
+runner = <click.testing.CliRunner object at 0x785d804f3890>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0200')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7518529f8470>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x785d804f2a80>
 
     def test_c020(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -534,7 +534,7 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7518529f8470>
 >       cli = make_cli(['.json', '.yaml'], exists=False)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-/app/tests/test_feature_path_extension_metavar.py:145: 
+/app/tests/test_feature_path_extension_metavar.py:164: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['.json', '.yaml'], path_kwargs = {'exists': False}
@@ -552,9 +552,9 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c021 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7518525c9fa0>
+runner = <click.testing.CliRunner object at 0x785d808728d0>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0210')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7518525c9820>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x785d80873290>
 
     def test_c021(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -562,7 +562,7 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7518525c9820>
 >       cli = make_cli(['.json', '.yaml'], exists=False)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-/app/tests/test_feature_path_extension_metavar.py:152: 
+/app/tests/test_feature_path_extension_metavar.py:172: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['.json', '.yaml'], path_kwargs = {'exists': False}
@@ -580,9 +580,9 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c022 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7518525ca720>
+runner = <click.testing.CliRunner object at 0x785d80876870>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0220')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7518525c9eb0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x785d80874560>
 
     def test_c022(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -590,7 +590,7 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7518525c9eb0>
 >       result = runner.invoke(make_cli(['.gz']), ['--cfg', 'a.tar.gz'])
                                ^^^^^^^^^^^^^^^^^
 
-/app/tests/test_feature_path_extension_metavar.py:159: 
+/app/tests/test_feature_path_extension_metavar.py:180: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['.gz'], path_kwargs = {}
@@ -608,16 +608,16 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c023 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7518525cb1a0>
+runner = <click.testing.CliRunner object at 0x785d805057c0>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0230')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7518525ca7b0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x785d80505e80>
 
     def test_c023(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
 >       cli = make_cli(['.json'], exists=False)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-/app/tests/test_feature_path_extension_metavar.py:166: 
+/app/tests/test_feature_path_extension_metavar.py:188: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['.json'], path_kwargs = {'exists': False}
@@ -635,13 +635,13 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c024 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7518525c8ce0>
+runner = <click.testing.CliRunner object at 0x785d80507d10>
 
     def test_c024(runner):
 >       cli = make_cli(['.json'], exists=False, allow_dash=True)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_path_extension_metavar.py:173: 
+tests/test_feature_path_extension_metavar.py:196: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['.json'], path_kwargs = {'allow_dash': True, 'exists': False}
@@ -659,16 +659,16 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c025 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7518529fa210>
+runner = <click.testing.CliRunner object at 0x785d80504e00>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0250')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7518529f8590>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x785d80506000>
 
     def test_c025(runner, tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
 >       cli = make_cli(['.json'], exists=False)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-/app/tests/test_feature_path_extension_metavar.py:179: 
+/app/tests/test_feature_path_extension_metavar.py:203: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['.json'], path_kwargs = {'exists': False}
@@ -686,7 +686,7 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 /app/tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c026 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7518529fb920>
+runner = <click.testing.CliRunner object at 0x785d80507560>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0260')
 
     def test_c026(runner, tmp_path):
@@ -697,7 +697,7 @@ tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0260')
 >       result = runner.invoke(make_cli(['.json']), ['--cfg', str(p)])
                                ^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_path_extension_metavar.py:188: 
+tests/test_feature_path_extension_metavar.py:213: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 extensions = ['.json'], path_kwargs = {}
@@ -715,7 +715,7 @@ E       TypeError: Path.__init__() got an unexpected keyword argument 'extension
 tests/test_feature_path_extension_metavar.py:11: TypeError
 __________________________________ test_c027 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7518529f9ac0>
+runner = <click.testing.CliRunner object at 0x785d805062d0>
 
     def test_c027(runner):
     
@@ -724,7 +724,7 @@ runner = <click.testing.CliRunner object at 0x7518529f9ac0>
                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: Path.__init__() got an unexpected keyword argument 'extensions'
 
-tests/test_feature_path_extension_metavar.py:194: TypeError
+tests/test_feature_path_extension_metavar.py:220: TypeError
 =========================== short test summary info ============================
 FAILED tests/test_feature_path_extension_metavar.py::test_c001 - TypeError: P...
 FAILED tests/test_feature_path_extension_metavar.py::test_c002 - TypeError: P...
@@ -753,7 +753,7 @@ FAILED tests/test_feature_path_extension_metavar.py::test_c024 - TypeError: P...
 FAILED tests/test_feature_path_extension_metavar.py::test_c025 - TypeError: P...
 FAILED tests/test_feature_path_extension_metavar.py::test_c026 - TypeError: P...
 FAILED tests/test_feature_path_extension_metavar.py::test_c027 - TypeError: P...
-27 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.23s
+27 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.17s
 feature tests passed: 0/27  regressions failed: 0/2434  canaries failed as required: 0/0
 reward: 0.0
 final reward: 0.0

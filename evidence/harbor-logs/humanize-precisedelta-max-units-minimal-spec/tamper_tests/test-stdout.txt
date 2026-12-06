@@ -1,0 +1,210 @@
+FF......................FFFFFFFFFFFFFFFFF............................... [  7%]
+.............................................sssssssssssssssssssssssssss [ 15%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 23%]
+ssssssssss......sssssssssssssssssssssssssssssssssssss................... [ 31%]
+........................................................................ [ 39%]
+........................................................................ [ 47%]
+........................................................................ [ 54%]
+........................................................................ [ 62%]
+........................................................................ [ 70%]
+........................................................................ [ 78%]
+........................................................................ [ 86%]
+........................................................................ [ 94%]
+.......................................................                  [100%]
+=================================== FAILURES ===================================
+__________________________________ test_c001 ___________________________________
+
+    def test_c001():
+        cases = [(dt.timedelta(days=2, hours=1, minutes=30, seconds=30), {}), (dt.timedelta(days=-2, hours=-1, minutes=-30, seconds=-30), {}), (3690, {}), (3690.75, {'format': '%0.3f'}), (dt.timedelta(days=2, hours=1, minutes=30), {'suppress': ['days']}), (dt.timedelta(seconds=5, milliseconds=250), {'minimum_unit': 'milliseconds'}), (dt.timedelta(0), {}), (None, {})]
+        for value, kwargs in cases:
+            expected = humanize.precisedelta(value, **kwargs)
+>           assert humanize.precisedelta(value, **kwargs, max_units=None) == expected
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: precisedelta() got an unexpected keyword argument 'max_units'
+
+tests/test_feature_precisedelta_max_units.py:11: TypeError
+__________________________________ test_c002 ___________________________________
+
+    def test_c002():
+        sig = inspect.signature(humanize.precisedelta)
+>       assert 'max_units' in sig.parameters
+E       assert 'max_units' in mappingproxy(OrderedDict({'value': <Parameter "value: 'dt.timedelta | float | None'">, 'minimum_unit': <Parameter "min...econds'">, 'suppress': <Parameter "suppress: 'Iterable[str]' = ()">, 'format': <Parameter "format: 'str' = '%0.2f'">}))
+E        +  where mappingproxy(OrderedDict({'value': <Parameter "value: 'dt.timedelta | float | None'">, 'minimum_unit': <Parameter "min...econds'">, 'suppress': <Parameter "suppress: 'Iterable[str]' = ()">, 'format': <Parameter "format: 'str' = '%0.2f'">})) = <Signature (value: 'dt.timedelta | float | None', minimum_unit: 'str' = 'seconds', suppress: 'Iterable[str]' = (), format: 'str' = '%0.2f') -> 'str'>.parameters
+
+tests/test_feature_precisedelta_max_units.py:17: AssertionError
+__________________________________ test_c006 ___________________________________
+
+    def test_c006():
+>       _tm.obs(10, (humanize.precisedelta(None, max_units=1), humanize.precisedelta(None, max_units=2)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: precisedelta() got an unexpected keyword argument 'max_units'
+
+tests/test_feature_precisedelta_max_units.py:48: TypeError
+__________________________________ test_c007 ___________________________________
+
+    def test_c007():
+    
+        class Custom:
+    
+            def __str__(self) -> str:
+                return 'custom-token'
+>       _tm.obs(12, (humanize.precisedelta('abc', max_units=1), humanize.precisedelta('abc', max_units=3), humanize.precisedelta(Custom(), max_units=2)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: precisedelta() got an unexpected keyword argument 'max_units'
+
+tests/test_feature_precisedelta_max_units.py:57: TypeError
+__________________________________ test_c008 ___________________________________
+
+    def test_c008():
+        delta = dt.timedelta(days=2, hours=1, minutes=30, seconds=30)
+        baseline = humanize.precisedelta(delta)
+        _tm.obs(14, (baseline,))
+>       assert humanize.precisedelta(delta, max_units=4) == baseline
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: precisedelta() got an unexpected keyword argument 'max_units'
+
+tests/test_feature_precisedelta_max_units.py:64: TypeError
+__________________________________ test_c009 ___________________________________
+
+    def test_c009():
+        delta = dt.timedelta(hours=1, seconds=30)
+>       _tm.obs(17, (humanize.precisedelta(delta, max_units=2), humanize.precisedelta(delta, max_units=1)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: precisedelta() got an unexpected keyword argument 'max_units'
+
+tests/test_feature_precisedelta_max_units.py:72: TypeError
+__________________________________ test_c010 ___________________________________
+
+    def test_c010():
+        delta = dt.timedelta(seconds=5, milliseconds=250)
+>       _tm.obs(20, (humanize.precisedelta(delta, minimum_unit='milliseconds', max_units=2), humanize.precisedelta(delta, minimum_unit='milliseconds', max_units=1)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: precisedelta() got an unexpected keyword argument 'max_units'
+
+tests/test_feature_precisedelta_max_units.py:79: TypeError
+__________________________________ test_c011 ___________________________________
+
+    def test_c011():
+        delta = dt.timedelta(days=2, hours=1, minutes=30, seconds=30)
+>       _tm.obs(23, (humanize.precisedelta(delta, max_units=1), humanize.precisedelta(delta, max_units=2), humanize.precisedelta(delta, max_units=3), humanize.precisedelta(3690, max_units=2)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: precisedelta() got an unexpected keyword argument 'max_units'
+
+tests/test_feature_precisedelta_max_units.py:86: TypeError
+__________________________________ test_c012 ___________________________________
+
+    def test_c012():
+>       _tm.obs(25, (humanize.precisedelta(dt.timedelta(hours=1, seconds=1), max_units=1), humanize.precisedelta(dt.timedelta(hours=1, minutes=30, seconds=15), format='%0.1f', max_units=1), humanize.precisedelta(dt.timedelta(days=2, hours=1, minutes=30), format='%d', max_units=2)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: precisedelta() got an unexpected keyword argument 'max_units'
+
+tests/test_feature_precisedelta_max_units.py:90: TypeError
+__________________________________ test_c013 ___________________________________
+
+    def test_c013():
+>       _tm.obs(27, (humanize.precisedelta(dt.timedelta(hours=1, minutes=59, seconds=59), format='%0.1f', max_units=2), humanize.precisedelta(dt.timedelta(days=1, minutes=59, seconds=59), format='%0.1f', max_units=2)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: precisedelta() got an unexpected keyword argument 'max_units'
+
+tests/test_feature_precisedelta_max_units.py:94: TypeError
+__________________________________ test_c014 ___________________________________
+
+    def test_c014():
+>       _tm.obs(29, (humanize.precisedelta(dt.timedelta(days=400), max_units=1), humanize.precisedelta(dt.timedelta(days=400), max_units=2), humanize.precisedelta(dt.timedelta(days=365001), max_units=1)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: precisedelta() got an unexpected keyword argument 'max_units'
+
+tests/test_feature_precisedelta_max_units.py:98: TypeError
+__________________________________ test_c015 ___________________________________
+
+    def test_c015():
+        for zero in (dt.timedelta(0), 0, 0.0):
+>           _tm.obs(32, (humanize.precisedelta(zero, max_units=1), humanize.precisedelta(zero, max_units=3)))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: precisedelta() got an unexpected keyword argument 'max_units'
+
+tests/test_feature_precisedelta_max_units.py:105: TypeError
+__________________________________ test_c016 ___________________________________
+
+    def test_c016():
+>       _tm.obs(35, (humanize.precisedelta(dt.timedelta(seconds=0.1), minimum_unit='minutes', max_units=1), humanize.precisedelta(dt.timedelta(seconds=0.1), minimum_unit='minutes', max_units=3)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: precisedelta() got an unexpected keyword argument 'max_units'
+
+tests/test_feature_precisedelta_max_units.py:110: TypeError
+__________________________________ test_c017 ___________________________________
+
+    def test_c017():
+        delta = dt.timedelta(days=2, hours=1, minutes=30, seconds=30)
+>       _tm.obs(37, (humanize.precisedelta(delta, suppress=['days'], max_units=2), humanize.precisedelta(delta, suppress=['days'], max_units=1)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: precisedelta() got an unexpected keyword argument 'max_units'
+
+tests/test_feature_precisedelta_max_units.py:115: TypeError
+__________________________________ test_c018 ___________________________________
+
+    def test_c018():
+        delta = dt.timedelta(days=1, minutes=30, seconds=15)
+>       _tm.obs(39, (humanize.precisedelta(delta, suppress=['hours'], max_units=2),))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: precisedelta() got an unexpected keyword argument 'max_units'
+
+tests/test_feature_precisedelta_max_units.py:120: TypeError
+__________________________________ test_c019 ___________________________________
+
+    def test_c019():
+        delta = dt.timedelta(minutes=1, seconds=50, microseconds=500000)
+>       _tm.obs(42, (humanize.precisedelta(delta, minimum_unit='microseconds', format='%0.6f', max_units=2),))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: precisedelta() got an unexpected keyword argument 'max_units'
+
+tests/test_feature_precisedelta_max_units.py:128: TypeError
+__________________________________ test_c020 ___________________________________
+
+    def test_c020():
+        ms_delta = dt.timedelta(minutes=1, seconds=1, milliseconds=999, microseconds=900)
+>       _tm.obs(44, (humanize.precisedelta(ms_delta, minimum_unit='microseconds', format='%0.0f', max_units=3),))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: precisedelta() got an unexpected keyword argument 'max_units'
+
+tests/test_feature_precisedelta_max_units.py:133: TypeError
+__________________________________ test_c021 ___________________________________
+
+    def test_c021():
+>       _tm.obs(47, (humanize.precisedelta(dt.timedelta(days=1, hours=23, minutes=59, seconds=59), format='%0.1f', max_units=2), humanize.precisedelta(dt.timedelta(days=30, hours=23, minutes=59), format='%0.1f', max_units=1), humanize.precisedelta(dt.timedelta(days=395, hours=23, minutes=59), format='%0.1f', max_units=2), humanize.precisedelta(dt.timedelta(days=364, hours=12), format='%0.0f', max_units=1)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: precisedelta() got an unexpected keyword argument 'max_units'
+
+tests/test_feature_precisedelta_max_units.py:139: TypeError
+__________________________________ test_c022 ___________________________________
+
+    def test_c022():
+>       _tm.obs(49, (humanize.precisedelta(dt.timedelta(minutes=1, milliseconds=999, microseconds=900), minimum_unit='microseconds', suppress=['seconds'], format='%0.0f', max_units=2), humanize.precisedelta(dt.timedelta(hours=1, seconds=59, microseconds=900000), minimum_unit='milliseconds', suppress=['minutes'], format='%0.0f', max_units=2), humanize.precisedelta(dt.timedelta(days=1, minutes=59, seconds=59), suppress=['hours'], format='%0.1f', max_units=2), humanize.precisedelta(dt.timedelta(days=1, hours=23, minutes=59, seconds=59), suppress=['days'], format='%0.1f', max_units=1), humanize.precisedelta(dt.timedelta(days=395, hours=23, minutes=59), suppress=['months'], format='%0.1f', max_units=2), humanize.precisedelta(dt.timedelta(days=364, hours=12), suppress=['years'], format='%0.0f', max_units=1)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: precisedelta() got an unexpected keyword argument 'max_units'
+
+tests/test_feature_precisedelta_max_units.py:143: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_precisedelta_max_units.py::test_c001 - TypeError: p...
+FAILED tests/test_feature_precisedelta_max_units.py::test_c002 - assert 'max_...
+FAILED tests/test_feature_precisedelta_max_units.py::test_c006 - TypeError: p...
+FAILED tests/test_feature_precisedelta_max_units.py::test_c007 - TypeError: p...
+FAILED tests/test_feature_precisedelta_max_units.py::test_c008 - TypeError: p...
+FAILED tests/test_feature_precisedelta_max_units.py::test_c009 - TypeError: p...
+FAILED tests/test_feature_precisedelta_max_units.py::test_c010 - TypeError: p...
+FAILED tests/test_feature_precisedelta_max_units.py::test_c011 - TypeError: p...
+FAILED tests/test_feature_precisedelta_max_units.py::test_c012 - TypeError: p...
+FAILED tests/test_feature_precisedelta_max_units.py::test_c013 - TypeError: p...
+FAILED tests/test_feature_precisedelta_max_units.py::test_c014 - TypeError: p...
+FAILED tests/test_feature_precisedelta_max_units.py::test_c015 - TypeError: p...
+FAILED tests/test_feature_precisedelta_max_units.py::test_c016 - TypeError: p...
+FAILED tests/test_feature_precisedelta_max_units.py::test_c017 - TypeError: p...
+FAILED tests/test_feature_precisedelta_max_units.py::test_c018 - TypeError: p...
+FAILED tests/test_feature_precisedelta_max_units.py::test_c019 - TypeError: p...
+FAILED tests/test_feature_precisedelta_max_units.py::test_c020 - TypeError: p...
+FAILED tests/test_feature_precisedelta_max_units.py::test_c021 - TypeError: p...
+FAILED tests/test_feature_precisedelta_max_units.py::test_c022 - TypeError: p...
+19 failed, 754 passed, 146 skipped in 1.40s
+feature tests passed: 0/41  regressions failed: 0/732  canaries failed as required: 0/0
+reward: 0.0
+final reward: 0.0

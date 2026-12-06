@@ -1,199 +1,283 @@
 {
  "file": "tests/test_feature_union_param_type.py",
  "sites": {
-  "0": "((__v[0] == 'integer|text') and (__v[1] == 1)) and (__v[2] is False)",
-  "1": "__v[0] == 'id_or_label'",
-  "2": "__v[0] == 'integer range'",
-  "3": "True",
-  "4": "True",
-  "5": "__raised(__v[0], ('TypeError',), '^UnionType requires at least two types\\\\.$')",
-  "6": "__raised(__v[0], ('TypeError',), '^All UnionType members must have the same arity\\\\.$')",
-  "7": "__raised(__v[0], ('AssertionError',), None)",
-  "8": "True",
-  "9": "(__v[0] == 'fn:hi') and (__v[1] == 'fn:hi')",
-  "10": "__v[0] == 2 and __v[1] == 2",
-  "11": "True",
-  "12": "(__v[0] == 0) and (__v[1] == 'float:3.5|str:auto\\n')",
-  "13": "True",
-  "14": "__raised(__v[0], ('TypeError',), None)",
-  "15": "True",
-  "16": "__v[0] == 1 and __v[1] is False",
-  "17": "(__v[0] == 0) and (__v[1] == \"(7, 'none')|(-5, '-auto', 42)\\n\")",
-  "18": "(__v[0] == 0) and (__v[1] == 'None|()\\n')",
+  "0": "__v[0] is None",
+  "1": "((__v[0] == 'integer|text') and (__v[1] == 1)) and (__v[2] is False)",
+  "2": "__v[0] is None",
+  "3": "__v[0] == 'id_or_label'",
+  "4": "__v[0] is None",
+  "5": "__v[0] == 'integer range'",
+  "6": "True",
+  "7": "True",
+  "8": "__raised(__v[0], ('TypeError',), '^UnionType requires at least two types\\\\.$')",
+  "9": "False",
+  "10": "__raised(__v[0], ('TypeError',), '^All UnionType members must have the same arity\\\\.$')",
+  "11": "False",
+  "12": "__raised(__v[0], ('AssertionError',), None)",
+  "13": "False",
+  "14": "True",
+  "15": "__v[0] is None",
+  "16": "(__v[0] == 'fn:hi') and (__v[1] == 'fn:hi')",
+  "17": "__v[0] is None",
+  "18": "__v[0] == 2 and __v[1] == 2",
   "19": "True",
-  "20": "__v[0] == 2 and __v[1] is True",
-  "21": "__v[0] == 2",
-  "22": "__v[0] == 2",
-  "23": "(__v[0] == 0) and (__v[1] == \"((1, 2), ('label', 3.5))\\n\")",
-  "24": "True",
+  "20": "__v[0] is None",
+  "21": "(__v[0] == 0) and (__v[1] == 'float:3.5|str:auto\\n')",
+  "22": "True",
+  "23": "__raised(__v[0], ('TypeError',), None)",
+  "24": "False",
   "25": "True",
-  "26": "__v[0] == 42",
-  "27": "__v[0] == 3.14",
-  "28": "__raised(__v[0], ('RuntimeError',), 'unexpected')",
-  "29": "True",
-  "30": "(__v[0] == 2) and (f\"\"\"Invalid value for '--port': {\"0 is not in the range 1<=x<=65535.; '0' is not one of 'auto', 'none'.\"}\"\"\" in __v[1])",
-  "31": "__raised(__v[0], ('BadParameter',), None)",
-  "32": "__v[0] == \"0 is not in the range 1<=x<=65535.; '0' is not one of 'auto', 'none'.\"",
-  "33": "True",
-  "34": "__v[0] == 0 and __v[1] == \"'auto':COMMANDLINE\\n\"",
-  "35": "__v[0] == 0 and __v[1] == \"'none':DEFAULT_MAP\\n\"",
-  "36": "__v[0] == 0 and __v[1] == \"'auto':DEFAULT\\n\"",
-  "37": "True",
-  "38": "((__v[2] == 0) and (__v[0] == [True])) and (__v[3] == f\"({__v[1]!r}, 'not-an-int') closed=True\\n\")",
-  "39": "True",
-  "40": "(__v[1] == 0) and (__v[0] == ['enter:b1', 'exit:b1', 'cb:b1', 'enter:b2', 'body:ok:b2:x', 'exit:b2', 'cb:b2', 'parent_close'])",
-  "41": "(__v[0] == 'ok:s2:y') and (__v[1] == ['enter:f1', 'exit:f1', 'cb:f1', 'enter:s2'])",
-  "42": "__v[0] == ['enter:f1', 'exit:f1', 'cb:f1', 'enter:s2', 'exit:s2', 'cb:s2', 'pre_existing']",
-  "43": "True",
-  "44": "(((__v[0] == 'INTEGER RANGE|[auto|none]') and (__v[1] == 'INTEGER RANGE|[TEXT]')) and (__v[2] == 'INTEGER RANGE')) and (__v[3] == 'CUSTOM')",
-  "45": "(('--a INTEGER RANGE|[auto|none]' in __v[0]) and ('--b INTEGER RANGE|[TEXT]' in __v[0])) and ('--d CUSTOM' in __v[0])",
-  "46": "True",
-  "47": "(((__v[0] == '1<=x<=65535') and (__v[1] == '1<=x<=10 | 0.0<x<=1.0')) and (__v[2] == '0<=x<=10')) and ('range' not in __v[3])",
-  "48": "('[1<=x<=65535]' in __v[0]) and ('[1<=x<=10 | 0.0<x<=1.0]' in __v[0])",
+  "26": "__v[0] is None",
+  "27": "__v[0] == 1 and __v[1] is False",
+  "28": "__v[0] is None",
+  "29": "(__v[0] == 0) and (__v[1] == \"(7, 'none')|(-5, '-auto', 42)\\n\")",
+  "30": "__v[0] is None",
+  "31": "(__v[0] == 0) and (__v[1] == 'None|()\\n')",
+  "32": "True",
+  "33": "__v[0] is None",
+  "34": "__v[0] == 2 and __v[1] is True",
+  "35": "__v[0] is None",
+  "36": "__v[0] == 2",
+  "37": "__v[0] is None",
+  "38": "__v[0] == 2",
+  "39": "__v[0] is None",
+  "40": "(__v[0] == 0) and (__v[1] == \"((1, 2), ('label', 3.5))\\n\")",
+  "41": "True",
+  "42": "True",
+  "43": "__v[0] is None",
+  "44": "__v[0] == 42",
+  "45": "__v[0] is None",
+  "46": "__v[0] == 3.14",
+  "47": "__raised(__v[0], ('RuntimeError',), 'unexpected')",
+  "48": "False",
   "49": "True",
-  "50": "__v[0] == ['1', '/tmp']",
-  "51": "(__v[0] == ',') and (__v[1] == ['a', 'b', 'c'])",
-  "52": "((__v[0] is None) and (__v[1] == ['10', 'auto'])) and (__v[2] == [])",
-  "53": "True",
-  "54": "(__v[0] == 0) and (__v[1] == \"(42, '/tmp/file')|(7, 'auto')|ENVIRONMENT\\n\")",
-  "55": "True",
-  "56": "((((__v[0] == 0) and ('Port (auto, none): ' in __v[1])) and (\"Error: 0 is not in the range 1<=x<=65535.; '0' is not one of 'auto', 'none'.\" in __v[1])) and ('Mode (a, b, c): ' in __v[1])) and ('auto|c\\n' in __v[1])",
-  "57": "True",
-  "58": "((((__v[0] == 0) and ('Hidden: ' in __v[1] and 'Hidden (' not in __v[1])) and ('Nums: ' in __v[1] and 'Nums (' not in __v[1])) and ('Empty: ' in __v[1] and 'Empty (' not in __v[1])) and ('x|2.5|9\\n' in __v[1])",
-  "59": "True",
-  "60": "__v[0] == [('plain', 'stdin'), ('plain', 'stderr'), ('file', 'st')]",
-  "61": "__v[0] == [('plain', 'alpha', 'first'), ('plain', 'beta', None), ('plain', 'gamma', None), ('dir', 'a', None), ('file', 'a', None)]",
-  "62": "True",
-  "63": "__v[0] == [('plain', 'override')]",
-  "64": "True",
-  "65": "__v[0] == {'param_type': 'UnionType', 'name': 'integer|choice', 'types': [__v[1], __v[2]]}",
-  "66": "__v[0] == {'param_type': 'UnionType', 'name': 'number', 'types': __v[1]}",
-  "67": "True",
-  "68": "True"
+  "50": "__v[0] is None",
+  "51": "(__v[0] == 2) and (f\"\"\"Invalid value for '--port': {\"0 is not in the range 1<=x<=65535.; '0' is not one of 'auto', 'none'.\"}\"\"\" in __v[1])",
+  "52": "__raised(__v[0], ('BadParameter',), None)",
+  "53": "False",
+  "54": "__v[0] is None",
+  "55": "__v[0] == \"0 is not in the range 1<=x<=65535.; '0' is not one of 'auto', 'none'.\"",
+  "56": "True",
+  "57": "__v[0] is None",
+  "58": "__v[0] == 0 and __v[1] == \"'auto':COMMANDLINE\\n\"",
+  "59": "__v[0] is None",
+  "60": "__v[0] == 0 and __v[1] == \"'none':DEFAULT_MAP\\n\"",
+  "61": "__v[0] is None",
+  "62": "__v[0] == 0 and __v[1] == \"'auto':DEFAULT\\n\"",
+  "63": "True",
+  "64": "__v[0] is None",
+  "65": "((__v[2] == 0) and (__v[0] == [True])) and (__v[3] == f\"({__v[1]!r}, 'not-an-int') closed=True\\n\")",
+  "66": "True",
+  "67": "__v[0] is None",
+  "68": "(__v[1] == 0) and (__v[0] == ['enter:b1', 'exit:b1', 'cb:b1', 'enter:b2', 'body:ok:b2:x', 'exit:b2', 'cb:b2', 'parent_close'])",
+  "69": "__v[0] is None",
+  "70": "(__v[0] == 'ok:s2:y') and (__v[1] == ['enter:f1', 'exit:f1', 'cb:f1', 'enter:s2'])",
+  "71": "__v[0] is None",
+  "72": "__v[0] == ['enter:f1', 'exit:f1', 'cb:f1', 'enter:s2', 'exit:s2', 'cb:s2', 'pre_existing']",
+  "73": "True",
+  "74": "__v[0] is None",
+  "75": "(((__v[0] == 'INTEGER RANGE|[auto|none]') and (__v[1] == 'INTEGER RANGE|[TEXT]')) and (__v[2] == 'INTEGER RANGE')) and (__v[3] == 'CUSTOM')",
+  "76": "__v[0] is None",
+  "77": "(('--a INTEGER RANGE|[auto|none]' in __v[0]) and ('--b INTEGER RANGE|[TEXT]' in __v[0])) and ('--d CUSTOM' in __v[0])",
+  "78": "True",
+  "79": "__v[0] is None",
+  "80": "(((__v[0] == '1<=x<=65535') and (__v[1] == '1<=x<=10 | 0.0<x<=1.0')) and (__v[2] == '0<=x<=10')) and ('range' not in __v[3])",
+  "81": "__v[0] is None",
+  "82": "('[1<=x<=65535]' in __v[0]) and ('[1<=x<=10 | 0.0<x<=1.0]' in __v[0])",
+  "83": "True",
+  "84": "__v[0] is None",
+  "85": "__v[0] == ['1', '/tmp']",
+  "86": "__v[0] is None",
+  "87": "(__v[0] == ',') and (__v[1] == ['a', 'b', 'c'])",
+  "88": "__v[0] is None",
+  "89": "((__v[0] is None) and (__v[1] == ['10', 'auto'])) and (__v[2] == [])",
+  "90": "True",
+  "91": "__v[0] is None",
+  "92": "(__v[0] == 0) and (__v[1] == \"(42, '/tmp/file')|(7, 'auto')|ENVIRONMENT\\n\")",
+  "93": "True",
+  "94": "__v[0] is None",
+  "95": "((((__v[0] == 0) and ('Port (auto, none): ' in __v[1])) and (\"Error: 0 is not in the range 1<=x<=65535.; '0' is not one of 'auto', 'none'.\" in __v[1])) and ('Mode (a, b, c): ' in __v[1])) and ('auto|c\\n' in __v[1])",
+  "96": "True",
+  "97": "__v[0] is None",
+  "98": "((((__v[0] == 0) and ('Hidden: ' in __v[1] and 'Hidden (' not in __v[1])) and ('Nums: ' in __v[1] and 'Nums (' not in __v[1])) and ('Empty: ' in __v[1] and 'Empty (' not in __v[1])) and ('x|2.5|9\\n' in __v[1])",
+  "99": "True",
+  "100": "__v[0] is None",
+  "101": "__v[0] == [('plain', 'stdin'), ('plain', 'stderr'), ('file', 'st')]",
+  "102": "__v[0] is None",
+  "103": "__v[0] == [('plain', 'alpha', 'first'), ('plain', 'beta', None), ('plain', 'gamma', None), ('dir', 'a', None), ('file', 'a', None)]",
+  "104": "True",
+  "105": "__v[0] is None",
+  "106": "__v[0] == [('plain', 'override')]",
+  "107": "True",
+  "108": "__v[0] is None",
+  "109": "__v[0] == {'param_type': 'UnionType', 'name': 'integer|choice', 'types': [__v[1], __v[2]]}",
+  "110": "__v[0] is None",
+  "111": "__v[0] == {'param_type': 'UnionType', 'name': 'number', 'types': __v[1]}",
+  "112": "True",
+  "113": "True"
  },
  "sequences": {
   "tests/test_feature_union_param_type.py::test_r10_to_info_dict_propagates_through_param_command_context": [
-   68
+   113
   ],
   "tests/test_feature_union_param_type.py::test_r10_union_to_info_dict_structure": [
-   65,
-   66,
-   67
+   109,
+   108,
+   111,
+   110,
+   112
   ],
   "tests/test_feature_union_param_type.py::test_r1_construction_flattening_and_defaults": [
-   0,
    1,
+   0,
+   3,
    2,
-   3
+   5,
+   4,
+   6
   ],
   "tests/test_feature_union_param_type.py::test_r1_rejects_none_and_nonetype_at_any_depth": [
-   4
+   7
   ],
   "tests/test_feature_union_param_type.py::test_r1_rejects_too_few_types_mixed_arity_and_uninstantiated": [
-   5,
-   5,
-   6,
-   6,
-   6,
-   7,
-   8
+   8,
+   8,
+   10,
+   10,
+   10,
+   12,
+   14
   ],
   "tests/test_feature_union_param_type.py::test_r2_convert_type_and_cli_type_resolution": [
-   12,
-   13
+   21,
+   20,
+   22
   ],
   "tests/test_feature_union_param_type.py::test_r2_pipe_and_convert_type_invalid_operands": [
-   14,
-   14,
-   14,
-   14,
-   15
-  ],
-  "tests/test_feature_union_param_type.py::test_r2_pipe_operator_and_chaining": [
-   9,
-   10,
-   11
-  ],
-  "tests/test_feature_union_param_type.py::test_r3_composite_arity_infers_nargs_and_supports_multiple": [
-   20,
-   21,
-   22,
    23,
-   24
-  ],
-  "tests/test_feature_union_param_type.py::test_r3_composite_arity_rejects_mismatched_nargs": [
+   23,
+   23,
+   23,
    25
   ],
-  "tests/test_feature_union_param_type.py::test_r3_scalar_arity_allows_variadic_argument_nargs_and_sentinel": [
+  "tests/test_feature_union_param_type.py::test_r2_pipe_operator_and_chaining": [
    16,
-   17,
+   15,
    18,
+   17,
    19
   ],
-  "tests/test_feature_union_param_type.py::test_r4_combined_bad_parameter_cli_and_standalone_mode": [
-   30,
+  "tests/test_feature_union_param_type.py::test_r3_composite_arity_infers_nargs_and_supports_multiple": [
+   34,
+   33,
+   36,
+   35,
+   38,
+   37,
+   40,
+   39,
+   41
+  ],
+  "tests/test_feature_union_param_type.py::test_r3_composite_arity_rejects_mismatched_nargs": [
+   42
+  ],
+  "tests/test_feature_union_param_type.py::test_r3_scalar_arity_allows_variadic_argument_nargs_and_sentinel": [
+   27,
+   26,
+   29,
+   28,
    31,
-   32,
-   33
+   30,
+   32
+  ],
+  "tests/test_feature_union_param_type.py::test_r4_combined_bad_parameter_cli_and_standalone_mode": [
+   51,
+   50,
+   52,
+   55,
+   54,
+   56
   ],
   "tests/test_feature_union_param_type.py::test_r4_context_forwarding_normalize_default_map_and_source": [
-   34,
-   35,
-   36,
-   37
+   58,
+   57,
+   60,
+   59,
+   62,
+   61,
+   63
   ],
   "tests/test_feature_union_param_type.py::test_r4_ordered_conversion_short_circuit_and_none": [
-   26,
-   27,
-   28,
-   29
-  ],
-  "tests/test_feature_union_param_type.py::test_r5_call_on_close_and_with_resource_lifo_rollback_and_parent": [
-   40,
-   41,
-   42,
-   43
-  ],
-  "tests/test_feature_union_param_type.py::test_r5_file_rollback_in_failed_tuple_branch": [
-   38,
-   39
-  ],
-  "tests/test_feature_union_param_type.py::test_r6_metavar_synthesis_dedup_show_choices_and_override": [
    44,
+   43,
+   46,
    45,
-   46
-  ],
-  "tests/test_feature_union_param_type.py::test_r6_option_help_extra_range_single_multiple_and_none": [
    47,
-   48,
    49
   ],
+  "tests/test_feature_union_param_type.py::test_r5_call_on_close_and_with_resource_lifo_rollback_and_parent": [
+   68,
+   67,
+   70,
+   69,
+   72,
+   71,
+   73
+  ],
+  "tests/test_feature_union_param_type.py::test_r5_file_rollback_in_failed_tuple_branch": [
+   65,
+   64,
+   66
+  ],
+  "tests/test_feature_union_param_type.py::test_r6_metavar_synthesis_dedup_show_choices_and_override": [
+   75,
+   74,
+   77,
+   76,
+   78
+  ],
+  "tests/test_feature_union_param_type.py::test_r6_option_help_extra_range_single_multiple_and_none": [
+   80,
+   79,
+   82,
+   81,
+   83
+  ],
   "tests/test_feature_union_param_type.py::test_r7_envvar_and_default_map_cli_integration": [
-   54,
-   55
+   92,
+   91,
+   93
   ],
   "tests/test_feature_union_param_type.py::test_r7_envvar_list_splitter_selection_and_splitting": [
-   50,
-   51,
-   52,
-   53
+   85,
+   84,
+   87,
+   86,
+   89,
+   88,
+   90
   ],
   "tests/test_feature_union_param_type.py::test_r8_prompt_displays_flattened_dedup_choices_and_reprompts": [
-   56,
-   57
+   95,
+   94,
+   96
   ],
   "tests/test_feature_union_param_type.py::test_r8_prompt_hides_choices_when_disabled_or_absent": [
-   58,
-   59
+   98,
+   97,
+   99
   ],
   "tests/test_feature_union_param_type.py::test_r9_shell_complete_custom_param_callback_precedence": [
-   63,
-   64
+   106,
+   105,
+   107
   ],
   "tests/test_feature_union_param_type.py::test_r9_shell_complete_plain_before_file_and_dedup": [
-   60,
-   61,
-   62
+   101,
+   100,
+   103,
+   102,
+   104
   ]
  },
  "sizes": {
@@ -203,9 +287,14 @@
   "tests/test_feature_union_param_type.py::test_r10_union_to_info_dict_structure": [
    null,
    null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_union_param_type.py::test_r1_construction_flattening_and_defaults": [
+   null,
+   null,
+   null,
    null,
    null,
    null,
@@ -225,6 +314,7 @@
   ],
   "tests/test_feature_union_param_type.py::test_r2_convert_type_and_cli_type_resolution": [
    null,
+   null,
    null
   ],
   "tests/test_feature_union_param_type.py::test_r2_pipe_and_convert_type_invalid_operands": [
@@ -237,9 +327,15 @@
   "tests/test_feature_union_param_type.py::test_r2_pipe_operator_and_chaining": [
    null,
    null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_union_param_type.py::test_r3_composite_arity_infers_nargs_and_supports_multiple": [
+   null,
+   null,
+   null,
+   null,
    null,
    null,
    null,
@@ -250,6 +346,9 @@
    null
   ],
   "tests/test_feature_union_param_type.py::test_r3_scalar_arity_allows_variadic_argument_nargs_and_sentinel": [
+   null,
+   null,
+   null,
    null,
    null,
    null,
@@ -268,9 +367,14 @@
    ],
    null,
    null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_union_param_type.py::test_r4_context_forwarding_normalize_default_map_and_source": [
+   null,
+   null,
+   null,
    null,
    null,
    null,
@@ -280,9 +384,14 @@
    null,
    null,
    null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_union_param_type.py::test_r5_call_on_close_and_with_resource_lifo_rollback_and_parent": [
+   null,
+   null,
+   null,
    null,
    null,
    null,
@@ -290,9 +399,11 @@
   ],
   "tests/test_feature_union_param_type.py::test_r5_file_rollback_in_failed_tuple_branch": [
    null,
+   null,
    null
   ],
   "tests/test_feature_union_param_type.py::test_r6_metavar_synthesis_dedup_show_choices_and_override": [
+   null,
    null,
    [
     [
@@ -300,9 +411,11 @@
      8
     ]
    ],
+   null,
    null
   ],
   "tests/test_feature_union_param_type.py::test_r6_option_help_extra_range_single_multiple_and_none": [
+   null,
    null,
    [
     [
@@ -310,13 +423,18 @@
      10
     ]
    ],
+   null,
    null
   ],
   "tests/test_feature_union_param_type.py::test_r7_envvar_and_default_map_cli_integration": [
    null,
+   null,
    null
   ],
   "tests/test_feature_union_param_type.py::test_r7_envvar_list_splitter_selection_and_splitting": [
+   null,
+   null,
+   null,
    null,
    null,
    null,
@@ -333,6 +451,7 @@
      7
     ]
    ],
+   null,
    null
   ],
   "tests/test_feature_union_param_type.py::test_r8_prompt_hides_choices_when_disabled_or_absent": [
@@ -346,13 +465,17 @@
      4
     ]
    ],
+   null,
    null
   ],
   "tests/test_feature_union_param_type.py::test_r9_shell_complete_custom_param_callback_precedence": [
    null,
+   null,
    null
   ],
   "tests/test_feature_union_param_type.py::test_r9_shell_complete_plain_before_file_and_dedup": [
+   null,
+   null,
    null,
    null,
    null
@@ -390,5 +513,6 @@
  "raises_total": 9,
  "raises_sealed": 6,
  "asserts_open_with_literals": 4,
+ "parametrize_columns_moved_to_root": 0,
  "tests_without_sealed_check": []
 }

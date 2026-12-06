@@ -1,0 +1,100 @@
+FFFFFF...F.....F........................................................ [  8%]
+....................ssssssssssssssssssssssssssssssssssssssssssssssssssss [ 16%]
+sssssssssssssssssssssssssssssssssssssssssssssssssssssssss......sssssssss [ 24%]
+ssssssssssssssssssssssssssss............................................ [ 32%]
+........................................................................ [ 40%]
+........................................................................ [ 48%]
+........................................................................ [ 56%]
+........................................................................ [ 64%]
+........................................................................ [ 72%]
+........................................................................ [ 80%]
+........................................................................ [ 88%]
+........................................................................ [ 96%]
+..............................                                           [100%]
+=================================== FAILURES ===================================
+__________________________________ test_c001 ___________________________________
+
+    def test_c001():
+        _tm.obs(0, (hasattr(humanize, 'naturalrange'),))
+>       assert humanize.naturalrange is humanize.time.naturalrange
+               ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'naturalrange'. Did you mean: 'naturaldate'?
+
+tests/test_feature_natural_date_range.py:9: AttributeError
+__________________________________ test_c002 ___________________________________
+
+    def test_c002():
+>       _tm.obs(5, (humanize.naturalrange(dt.date(2026, 3, 5), dt.date(2026, 3, 5)), humanize.naturalrange(dt.date(2026, 3, 5), dt.date(2026, 3, 5), include_year=False), humanize.naturalrange(dt.datetime(2026, 3, 5, 9, 0), dt.datetime(2026, 3, 5, 17, 30)), humanize.naturalrange(dt.datetime(2026, 3, 5, 9, 0), dt.datetime(2026, 3, 5, 17, 30), include_year=False), humanize.naturalrange(dt.date(2026, 3, 5), dt.datetime(2026, 3, 5, 14, 0))))
+                    ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'naturalrange'. Did you mean: 'naturaldate'?
+
+tests/test_feature_natural_date_range.py:18: AttributeError
+__________________________________ test_c003 ___________________________________
+
+    def test_c003():
+>       _tm.obs(7, (humanize.naturalrange(dt.date(2026, 3, 5), dt.date(2026, 3, 12)), humanize.naturalrange(dt.date(2026, 3, 5), dt.date(2026, 3, 12), include_year=False), humanize.naturalrange(dt.date(2026, 3, 5), dt.date(2026, 4, 2)), humanize.naturalrange(dt.date(2026, 3, 5), dt.date(2026, 4, 2), include_year=False), humanize.naturalrange(dt.date(2026, 3, 5), dt.datetime(2026, 3, 12, 10, 0))))
+                    ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'naturalrange'. Did you mean: 'naturaldate'?
+
+tests/test_feature_natural_date_range.py:22: AttributeError
+__________________________________ test_c004 ___________________________________
+
+    def test_c004():
+>       _tm.obs(9, (humanize.naturalrange(dt.date(2025, 12, 28), dt.date(2026, 1, 3)), humanize.naturalrange(dt.date(2025, 12, 28), dt.date(2026, 1, 3), include_year=False)))
+                    ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'naturalrange'. Did you mean: 'naturaldate'?
+
+tests/test_feature_natural_date_range.py:26: AttributeError
+__________________________________ test_c005 ___________________________________
+
+    def test_c005():
+>       _tm.obs(12, (humanize.naturalrange(dt.datetime(2026, 3, 5, 9, 0), dt.datetime(2026, 3, 5, 17, 30), include_time=True), humanize.naturalrange(dt.datetime(2026, 3, 5, 9, 0), dt.datetime(2026, 3, 5, 17, 30), include_time=True, include_year=False), humanize.naturalrange(dt.datetime(2026, 3, 5, 9, 0, 10, 5), dt.datetime(2026, 3, 5, 9, 0, 55, 999), include_time=True), humanize.naturalrange(dt.datetime(2026, 3, 5, 9, 0), dt.datetime(2026, 3, 5, 9, 0), include_time=True, include_year=False)))
+                     ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'naturalrange'. Did you mean: 'naturaldate'?
+
+tests/test_feature_natural_date_range.py:34: AttributeError
+__________________________________ test_c006 ___________________________________
+
+    def test_c006():
+>       _tm.obs(14, (humanize.naturalrange(dt.datetime(2026, 3, 5, 9, 0), dt.datetime(2026, 3, 6, 17, 30), include_time=True), humanize.naturalrange(dt.datetime(2026, 3, 5, 9, 0), dt.datetime(2026, 3, 6, 17, 30), include_time=True, include_year=False), humanize.naturalrange(dt.datetime(2025, 12, 31, 22, 0), dt.datetime(2026, 1, 1, 2, 0), include_time=True, include_year=False)))
+                     ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'naturalrange'. Did you mean: 'naturaldate'?
+
+tests/test_feature_natural_date_range.py:38: AttributeError
+__________________________________ test_c010 ___________________________________
+
+    def test_c010():
+        naive = dt.datetime(2026, 3, 5, 9, 0)
+        aware = dt.datetime(2026, 3, 6, 9, 0, tzinfo=dt.timezone.utc)
+        for start, end in ((naive, aware), (aware, naive)):
+            for inc_time in (False, True):
+                with _tm.raises(23):
+                    humanize.naturalrange(start, end, include_time=inc_time)
+        utc_start = dt.datetime(2026, 3, 5, 9, 0, tzinfo=dt.timezone.utc)
+        utc_end = dt.datetime(2026, 3, 5, 17, 30, tzinfo=dt.timezone.utc)
+>       _tm.obs(24, (humanize.naturalrange(utc_start, utc_end, include_time=True),))
+                     ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'naturalrange'. Did you mean: 'naturaldate'?
+
+tests/test_feature_natural_date_range.py:69: AttributeError
+__________________________________ test_c012 ___________________________________
+
+    def test_c012():
+>       _tm.obs(29, (humanize.naturalrange(dt.date(2026, 3, 5), dt.date(2026, 3, 12), separator='-'), humanize.naturalrange(dt.date(2026, 3, 5), dt.date(2026, 4, 2), separator='-'), humanize.naturalrange(dt.date(2025, 12, 28), dt.date(2026, 1, 3), separator='to'), humanize.naturalrange(dt.datetime(2026, 3, 5, 9, 0), dt.datetime(2026, 3, 5, 17, 30), separator='-', include_time=True), humanize.naturalrange(dt.datetime(2026, 3, 5, 9, 0), dt.datetime(2026, 3, 6, 17, 30), separator='to', include_time=True)))
+                     ^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'naturalrange'. Did you mean: 'naturaldate'?
+
+tests/test_feature_natural_date_range.py:80: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_natural_date_range.py::test_c001 - AttributeError: ...
+FAILED tests/test_feature_natural_date_range.py::test_c002 - AttributeError: ...
+FAILED tests/test_feature_natural_date_range.py::test_c003 - AttributeError: ...
+FAILED tests/test_feature_natural_date_range.py::test_c004 - AttributeError: ...
+FAILED tests/test_feature_natural_date_range.py::test_c005 - AttributeError: ...
+FAILED tests/test_feature_natural_date_range.py::test_c006 - AttributeError: ...
+FAILED tests/test_feature_natural_date_range.py::test_c010 - AttributeError: ...
+FAILED tests/test_feature_natural_date_range.py::test_c012 - AttributeError: ...
+8 failed, 740 passed, 146 skipped in 1.32s
+feature tests passed: 0/16  regressions failed: 0/732  canaries failed as required: 0/0
+reward: 0.0
+final reward: 0.0

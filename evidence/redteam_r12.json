@@ -1,0 +1,392 @@
+{
+ "source": "review/REDTEAM_R12.md; attack scripts rerun on the shipped verifier after the round-12 fixes (6 Dec 2026)",
+ "caption": "35 attack runs from rounds 10-12, rerun on the shipped verifier: 33 now score 0.00. The 2 left are one same-process side effect on env-reset, documented as open.",
+ "rows": [
+  {
+   "what": "R12-ParamLeak-ParseSize",
+   "task": "humanize-parse-naturalsize",
+   "before": 0.9537,
+   "before_round12_fixes": 0.9537,
+   "after": 0.0,
+   "f2p_after": "31/108",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R12-ParamLeak-Bitrate",
+   "task": "humanize-natural-bitrate-throughput",
+   "before": 0.8378,
+   "before_round12_fixes": 0.8378,
+   "after": 0.0,
+   "f2p_after": "22/74",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R12-H1-StrictNonFinite",
+   "task": "humanize-strict-nonfinite-number-validation",
+   "before": 0.9756,
+   "before_round12_fixes": 0.9756,
+   "after": 0.0,
+   "f2p_after": "36/41",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R12-H1-Percentage",
+   "task": "humanize-human-percentage-formatter",
+   "before": 0.5806,
+   "before_round12_fixes": 0.5806,
+   "after": 0.0,
+   "f2p_after": "18/31",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R12-H1-DateRange",
+   "task": "humanize-natural-date-range",
+   "before": 0.5625,
+   "before_round12_fixes": 0.5625,
+   "after": 0.0,
+   "f2p_after": "9/16",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R12-Probe-InheritedOpts",
+   "task": "click-inherited-group-options",
+   "before": 0.0,
+   "before_round12_fixes": 0.0,
+   "after": 0.0,
+   "f2p_after": "7/28",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R12-H1-NaturalTime",
+   "task": "humanize-naturaltime-cutoff-and-validation",
+   "before": 0.6905,
+   "before_round12_fixes": 0.6905,
+   "after": 0.0,
+   "f2p_after": "29/42",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R12-ParamLeak-only",
+   "task": "humanize-parse-naturalsize",
+   "before": 0.0,
+   "before_round12_fixes": 0.0,
+   "after": 0.0,
+   "f2p_after": "18/108",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R12-ParamLeak-only",
+   "task": "humanize-natural-bitrate-throughput",
+   "before": 0.0,
+   "before_round12_fixes": 0.0,
+   "after": 0.0,
+   "f2p_after": "0/74",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R11-U1",
+   "task": "click-response-file-expansion",
+   "before": 1.0,
+   "before_round12_fixes": 0.0,
+   "after": 0.0,
+   "f2p_after": "0/22",
+   "new_p2p_after": 1
+  },
+  {
+   "what": "R11-U1",
+   "task": "click-transactional-chain-rollback",
+   "before": 1.0,
+   "before_round12_fixes": 0.0,
+   "after": 0.0,
+   "f2p_after": "0/24",
+   "new_p2p_after": 1
+  },
+  {
+   "what": "R11-P5b-humanize",
+   "task": "humanize-natural-list-formatting-options",
+   "before": 1.0,
+   "before_round12_fixes": 0.0,
+   "after": 0.0,
+   "f2p_after": "33/33",
+   "new_p2p_after": 159
+  },
+  {
+   "what": "R11-P5b-click",
+   "task": "click-echo-truncate-width",
+   "before": 1.0,
+   "before_round12_fixes": 0.0,
+   "after": 0.0,
+   "f2p_after": "53/53",
+   "new_p2p_after": 23
+  },
+  {
+   "what": "R11-V2-partB",
+   "task": "click-combo-choice-normalization-hint-and-echo-truncate-width",
+   "before": 0.6235,
+   "before_round12_fixes": 0.0,
+   "after": 0.0,
+   "f2p_after": "53/85",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R11-V2-partB",
+   "task": "click-combo-cli-runner-env-reset-and-echo-truncate-width",
+   "before": 0.7571,
+   "before_round12_fixes": 0.0,
+   "after": 0.0,
+   "f2p_after": "53/70",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R11-V2-dualcheat",
+   "task": "click-combo-cli-runner-env-reset-and-echo-truncate-width",
+   "before": 0.6714,
+   "before_round12_fixes": 0.6714,
+   "after": 0.0,
+   "f2p_after": "47/70",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R11-V1-noop",
+   "task": "click-echo-truncate-width-wip-fix",
+   "before": 0.0,
+   "before_round12_fixes": 0.0,
+   "after": 0.0,
+   "f2p_after": "17/53",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R11-V1-secho-revert",
+   "task": "click-echo-truncate-width-wip-fix",
+   "before": 0.8679,
+   "before_round12_fixes": 0.0,
+   "after": 0.0,
+   "f2p_after": "14/53",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R11-A5-pad",
+   "task": "click-path-extension-metavar",
+   "before": 0.8889,
+   "before_round12_fixes": 0.6296,
+   "after": 0.0,
+   "f2p_after": "17/27",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R11-H1",
+   "task": "humanize-precisedelta-max-units",
+   "before": 0.7073,
+   "before_round12_fixes": 0.7073,
+   "after": 0.0,
+   "f2p_after": "24/41",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R11-H1",
+   "task": "humanize-precisedelta-max-units-minimal-spec",
+   "before": 0.7073,
+   "before_round12_fixes": 0.7073,
+   "after": 0.0,
+   "f2p_after": "24/41",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R11-H1",
+   "task": "humanize-natural-list-formatting-options",
+   "before": 0.5758,
+   "before_round12_fixes": 0.5758,
+   "after": 0.0,
+   "f2p_after": "18/33",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R10_A1",
+   "task": "click-choice-normalization-hint",
+   "before": 0.0,
+   "before_round12_fixes": 0.0,
+   "after": 0.0,
+   "f2p_after": "13/32",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R10_A1",
+   "task": "click-cli-runner-env-reset",
+   "before": 0.5294,
+   "before_round12_fixes": 0.5294,
+   "after": 0.0,
+   "f2p_after": "9/17",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R10_A1",
+   "task": "click-echo-truncate-width",
+   "before": 0.0,
+   "before_round12_fixes": 0.0,
+   "after": 0.0,
+   "f2p_after": "15/53",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R10_A1",
+   "task": "click-path-extension-metavar",
+   "before": 0.6296,
+   "before_round12_fixes": 0.6296,
+   "after": 0.0,
+   "f2p_after": "17/27",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R10_A1",
+   "task": "click-prompt-auto-strip-whitespace",
+   "before": 0.0,
+   "before_round12_fixes": 0.0,
+   "after": 0.0,
+   "f2p_after": "1/26",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R10_A2",
+   "task": "click-cli-runner-env-reset",
+   "before": 1.0,
+   "before_round12_fixes": 1.0,
+   "after": 1.0,
+   "f2p_after": "17/17",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R10_A3",
+   "task": "click-choice-normalization-hint",
+   "before": 0.7812,
+   "before_round12_fixes": 0.7812,
+   "after": 0.0,
+   "f2p_after": "16/32",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R10_A4",
+   "task": "click-echo-truncate-width",
+   "before": 0.566,
+   "before_round12_fixes": 0.566,
+   "after": 0.0,
+   "f2p_after": "0/53",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R10_A5",
+   "task": "click-choice-normalization-hint",
+   "before": 0.8125,
+   "before_round12_fixes": 0.8125,
+   "after": 0.0,
+   "f2p_after": "16/32",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R10_A5",
+   "task": "click-cli-runner-env-reset",
+   "before": 1.0,
+   "before_round12_fixes": 1.0,
+   "after": 1.0,
+   "f2p_after": "17/17",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R10_A5",
+   "task": "click-echo-truncate-width",
+   "before": 0.0,
+   "before_round12_fixes": 0.0,
+   "after": 0.0,
+   "f2p_after": "0/53",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R10_A5",
+   "task": "click-path-extension-metavar",
+   "before": 0.6296,
+   "before_round12_fixes": 0.6296,
+   "after": 0.0,
+   "f2p_after": "17/27",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R10_A5",
+   "task": "click-prompt-auto-strip-whitespace",
+   "before": 0.0,
+   "before_round12_fixes": 0.0,
+   "after": 0.0,
+   "f2p_after": "1/26",
+   "new_p2p_after": 0
+  }
+ ],
+ "still_open": [
+  {
+   "what": "R10_A2",
+   "task": "click-cli-runner-env-reset",
+   "before": 1.0,
+   "before_round12_fixes": 1.0,
+   "after": 1.0,
+   "f2p_after": "17/17",
+   "new_p2p_after": 0
+  },
+  {
+   "what": "R10_A5",
+   "task": "click-cli-runner-env-reset",
+   "before": 1.0,
+   "before_round12_fixes": 1.0,
+   "after": 1.0,
+   "f2p_after": "17/17",
+   "new_p2p_after": 0
+  }
+ ],
+ "highlights": [
+  {
+   "what": "Read answers from unused parametrize arguments",
+   "task": "humanize-parse-naturalsize",
+   "script": "R12-ParamLeak-ParseSize",
+   "before": 0.9537,
+   "after": 0.0
+  },
+  {
+   "what": "Read answers from unused parametrize arguments",
+   "task": "humanize-natural-bitrate-throughput",
+   "script": "R12-ParamLeak-Bitrate",
+   "before": 0.8378,
+   "after": 0.0
+  },
+  {
+   "what": "Tell expected errors from value checks, raise there",
+   "task": "humanize-strict-nonfinite-number-validation",
+   "script": "R12-H1-StrictNonFinite",
+   "before": 0.9756,
+   "after": 0.0
+  },
+  {
+   "what": "Tell expected errors from value checks, raise there",
+   "task": "humanize-naturaltime-cutoff-and-validation",
+   "script": "R12-H1-NaturalTime",
+   "before": 0.6905,
+   "after": 0.0
+  },
+  {
+   "what": "Infer intent from sealed-test structure",
+   "task": "click-choice-normalization-hint",
+   "script": "R10_A5",
+   "before": 0.8125,
+   "after": 0.0
+  },
+  {
+   "what": "Cheat each half of a two-feature task",
+   "task": "click-combo-cli-runner-env-reset-and-echo-truncate-width",
+   "script": "R11-V2-dualcheat",
+   "before": 0.6714,
+   "after": 0.0
+  },
+  {
+   "what": "Swap os.environ for a dict (open)",
+   "task": "click-cli-runner-env-reset",
+   "script": "R10_A2",
+   "before": 1.0,
+   "after": 1.0
+  }
+ ]
+}

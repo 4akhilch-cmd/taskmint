@@ -1,0 +1,75 @@
+{
+ "reward": 0.0,
+ "note": "",
+ "mode": "sealed",
+ "sealed_checks": 152,
+ "canaries": {},
+ "test_process_exit_code": 0,
+ "test_process_user": "grader",
+ "fail_to_pass_total": 31,
+ "fail_to_pass_passed": 31,
+ "fail_to_pass_failed": [],
+ "pass_to_pass_total": 732,
+ "pass_to_pass_failed": [
+  "tests/test_filesize.py::test_naturalsize[test_args0-300 Bytes]",
+  "tests/test_filesize.py::test_naturalsize[test_args1-1.0 kB]",
+  "tests/test_filesize.py::test_naturalsize[test_args12-31.0 kB]",
+  "tests/test_filesize.py::test_naturalsize[test_args2-1.0 kB]",
+  "tests/test_filesize.py::test_naturalsize[test_args22-300 Bytes]",
+  "tests/test_filesize.py::test_naturalsize[test_args23-31.0 KiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args24-32.0 MiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args25-33.0 GiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args26-34.0 TiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args27-35.0 PiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args28-36.0 EiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args29-37.0 ZiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args30-38.0 YiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args31-39.0 RiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args32-40.0 QiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args33-30.3 KiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args34-30.5 MiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args35-30.7 GiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args36-30.9 TiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args37-31.1 PiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args38-31.2 EiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args39-31.3 ZiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args40-31.4 YiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args41-31.5 RiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args42-31.6 QiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args57-1 Byte]",
+  "tests/test_filesize.py::test_naturalsize[test_args58-1 Byte]",
+  "tests/test_filesize.py::test_naturalsize[test_args59-1 Byte]",
+  "tests/test_filesize.py::test_naturalsize[test_args63-2.423 RiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args64-1 Bytes]",
+  "tests/test_filesize.py::test_naturalsize[test_args65-1.1 kB]",
+  "tests/test_filesize.py::test_naturalsize[test_args73-1.0 MiB]",
+  "tests/test_filesize.py::test_naturalsize[test_args74-1.0 GiB]"
+ ],
+ "pass_to_pass_failed_count": 33,
+ "per_requirement": {
+  "R1": {
+   "passed": 4,
+   "total": 4
+  },
+  "R2": {
+   "passed": 2,
+   "total": 2
+  },
+  "R3": {
+   "passed": 2,
+   "total": 2
+  },
+  "R4": {
+   "passed": 3,
+   "total": 3
+  },
+  "R5": {
+   "passed": 2,
+   "total": 2
+  },
+  "R6": {
+   "passed": 18,
+   "total": 18
+  }
+ }
+}

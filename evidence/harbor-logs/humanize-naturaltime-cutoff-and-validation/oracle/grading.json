@@ -1,0 +1,41 @@
+{
+ "reward": 1.0,
+ "note": "",
+ "mode": "sealed",
+ "sealed_checks": 152,
+ "canaries": {},
+ "test_process_exit_code": 0,
+ "test_process_user": "grader",
+ "fail_to_pass_total": 42,
+ "fail_to_pass_passed": 42,
+ "fail_to_pass_failed": [],
+ "pass_to_pass_total": 732,
+ "pass_to_pass_failed": [],
+ "pass_to_pass_failed_count": 0,
+ "per_requirement": {
+  "R1": {
+   "passed": 2,
+   "total": 2
+  },
+  "R2": {
+   "passed": 17,
+   "total": 17
+  },
+  "R3": {
+   "passed": 4,
+   "total": 4
+  },
+  "R4": {
+   "passed": 2,
+   "total": 2
+  },
+  "R5": {
+   "passed": 9,
+   "total": 9
+  },
+  "R6": {
+   "passed": 8,
+   "total": 8
+  }
+ }
+}

@@ -1,0 +1,947 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.FFFFFFFFFFFFFFFFFFFFFF [  7%]
+FFFFFF.................................................................. [ 14%]
+........................................ssssssssssssssssssssssssssssssss [ 21%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 29%]
+sssss......sssssssssssssssssssssssssssssssssssss........................ [ 36%]
+........................................................................ [ 43%]
+........................................................................ [ 51%]
+........................................................................ [ 58%]
+........................................................................ [ 65%]
+........................................................................ [ 73%]
+........................................................................ [ 80%]
+........................................................................ [ 87%]
+........................................................................ [ 94%]
+..................................................                       [100%]
+=================================== FAILURES ===================================
+__________________________________ test_c001 ___________________________________
+
+    def test_c001() -> None:
+>       assert humanize.parse_size is filesize.parse_size
+               ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:8: AttributeError
+__________________________________ test_c002 ___________________________________
+
+    def test_c002() -> None:
+>       _tm.obs(2, (humanize.parse_size('.5 kB'), humanize.parse_size('5. kB'), humanize.parse_size('512'), humanize.parse_size('-10'), humanize.parse_size('0'), humanize.parse_size('512', binary=True), humanize.parse_size('512', binary=False)))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:13: AttributeError
+_____________________________ test_c003[None-1 B] ______________________________
+
+text = '1 B', binary = None
+
+    @pytest.mark.parametrize('text', ['1 B', '1 b', '1 Byte', '1 byte', '1 Bytes', '1 BYTES'])
+    @pytest.mark.parametrize('binary', [None, True, False])
+    def test_c003(text: str, binary: bool | None) -> None:
+>       _tm.obs(4, (humanize.parse_size(text, binary=binary),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:19: AttributeError
+_____________________________ test_c003[None-1 b] ______________________________
+
+text = '1 b', binary = None
+
+    @pytest.mark.parametrize('text', ['1 B', '1 b', '1 Byte', '1 byte', '1 Bytes', '1 BYTES'])
+    @pytest.mark.parametrize('binary', [None, True, False])
+    def test_c003(text: str, binary: bool | None) -> None:
+>       _tm.obs(4, (humanize.parse_size(text, binary=binary),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:19: AttributeError
+____________________________ test_c003[None-1 Byte] ____________________________
+
+text = '1 Byte', binary = None
+
+    @pytest.mark.parametrize('text', ['1 B', '1 b', '1 Byte', '1 byte', '1 Bytes', '1 BYTES'])
+    @pytest.mark.parametrize('binary', [None, True, False])
+    def test_c003(text: str, binary: bool | None) -> None:
+>       _tm.obs(4, (humanize.parse_size(text, binary=binary),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:19: AttributeError
+____________________________ test_c003[None-1 byte] ____________________________
+
+text = '1 byte', binary = None
+
+    @pytest.mark.parametrize('text', ['1 B', '1 b', '1 Byte', '1 byte', '1 Bytes', '1 BYTES'])
+    @pytest.mark.parametrize('binary', [None, True, False])
+    def test_c003(text: str, binary: bool | None) -> None:
+>       _tm.obs(4, (humanize.parse_size(text, binary=binary),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:19: AttributeError
+___________________________ test_c003[None-1 Bytes] ____________________________
+
+text = '1 Bytes', binary = None
+
+    @pytest.mark.parametrize('text', ['1 B', '1 b', '1 Byte', '1 byte', '1 Bytes', '1 BYTES'])
+    @pytest.mark.parametrize('binary', [None, True, False])
+    def test_c003(text: str, binary: bool | None) -> None:
+>       _tm.obs(4, (humanize.parse_size(text, binary=binary),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:19: AttributeError
+___________________________ test_c003[None-1 BYTES] ____________________________
+
+text = '1 BYTES', binary = None
+
+    @pytest.mark.parametrize('text', ['1 B', '1 b', '1 Byte', '1 byte', '1 Bytes', '1 BYTES'])
+    @pytest.mark.parametrize('binary', [None, True, False])
+    def test_c003(text: str, binary: bool | None) -> None:
+>       _tm.obs(4, (humanize.parse_size(text, binary=binary),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:19: AttributeError
+_____________________________ test_c003[True-1 B] ______________________________
+
+text = '1 B', binary = True
+
+    @pytest.mark.parametrize('text', ['1 B', '1 b', '1 Byte', '1 byte', '1 Bytes', '1 BYTES'])
+    @pytest.mark.parametrize('binary', [None, True, False])
+    def test_c003(text: str, binary: bool | None) -> None:
+>       _tm.obs(4, (humanize.parse_size(text, binary=binary),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:19: AttributeError
+_____________________________ test_c003[True-1 b] ______________________________
+
+text = '1 b', binary = True
+
+    @pytest.mark.parametrize('text', ['1 B', '1 b', '1 Byte', '1 byte', '1 Bytes', '1 BYTES'])
+    @pytest.mark.parametrize('binary', [None, True, False])
+    def test_c003(text: str, binary: bool | None) -> None:
+>       _tm.obs(4, (humanize.parse_size(text, binary=binary),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:19: AttributeError
+____________________________ test_c003[True-1 Byte] ____________________________
+
+text = '1 Byte', binary = True
+
+    @pytest.mark.parametrize('text', ['1 B', '1 b', '1 Byte', '1 byte', '1 Bytes', '1 BYTES'])
+    @pytest.mark.parametrize('binary', [None, True, False])
+    def test_c003(text: str, binary: bool | None) -> None:
+>       _tm.obs(4, (humanize.parse_size(text, binary=binary),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:19: AttributeError
+____________________________ test_c003[True-1 byte] ____________________________
+
+text = '1 byte', binary = True
+
+    @pytest.mark.parametrize('text', ['1 B', '1 b', '1 Byte', '1 byte', '1 Bytes', '1 BYTES'])
+    @pytest.mark.parametrize('binary', [None, True, False])
+    def test_c003(text: str, binary: bool | None) -> None:
+>       _tm.obs(4, (humanize.parse_size(text, binary=binary),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:19: AttributeError
+___________________________ test_c003[True-1 Bytes] ____________________________
+
+text = '1 Bytes', binary = True
+
+    @pytest.mark.parametrize('text', ['1 B', '1 b', '1 Byte', '1 byte', '1 Bytes', '1 BYTES'])
+    @pytest.mark.parametrize('binary', [None, True, False])
+    def test_c003(text: str, binary: bool | None) -> None:
+>       _tm.obs(4, (humanize.parse_size(text, binary=binary),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:19: AttributeError
+___________________________ test_c003[True-1 BYTES] ____________________________
+
+text = '1 BYTES', binary = True
+
+    @pytest.mark.parametrize('text', ['1 B', '1 b', '1 Byte', '1 byte', '1 Bytes', '1 BYTES'])
+    @pytest.mark.parametrize('binary', [None, True, False])
+    def test_c003(text: str, binary: bool | None) -> None:
+>       _tm.obs(4, (humanize.parse_size(text, binary=binary),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:19: AttributeError
+_____________________________ test_c003[False-1 B] _____________________________
+
+text = '1 B', binary = False
+
+    @pytest.mark.parametrize('text', ['1 B', '1 b', '1 Byte', '1 byte', '1 Bytes', '1 BYTES'])
+    @pytest.mark.parametrize('binary', [None, True, False])
+    def test_c003(text: str, binary: bool | None) -> None:
+>       _tm.obs(4, (humanize.parse_size(text, binary=binary),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:19: AttributeError
+_____________________________ test_c003[False-1 b] _____________________________
+
+text = '1 b', binary = False
+
+    @pytest.mark.parametrize('text', ['1 B', '1 b', '1 Byte', '1 byte', '1 Bytes', '1 BYTES'])
+    @pytest.mark.parametrize('binary', [None, True, False])
+    def test_c003(text: str, binary: bool | None) -> None:
+>       _tm.obs(4, (humanize.parse_size(text, binary=binary),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:19: AttributeError
+___________________________ test_c003[False-1 Byte] ____________________________
+
+text = '1 Byte', binary = False
+
+    @pytest.mark.parametrize('text', ['1 B', '1 b', '1 Byte', '1 byte', '1 Bytes', '1 BYTES'])
+    @pytest.mark.parametrize('binary', [None, True, False])
+    def test_c003(text: str, binary: bool | None) -> None:
+>       _tm.obs(4, (humanize.parse_size(text, binary=binary),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:19: AttributeError
+___________________________ test_c003[False-1 byte] ____________________________
+
+text = '1 byte', binary = False
+
+    @pytest.mark.parametrize('text', ['1 B', '1 b', '1 Byte', '1 byte', '1 Bytes', '1 BYTES'])
+    @pytest.mark.parametrize('binary', [None, True, False])
+    def test_c003(text: str, binary: bool | None) -> None:
+>       _tm.obs(4, (humanize.parse_size(text, binary=binary),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:19: AttributeError
+___________________________ test_c003[False-1 Bytes] ___________________________
+
+text = '1 Bytes', binary = False
+
+    @pytest.mark.parametrize('text', ['1 B', '1 b', '1 Byte', '1 byte', '1 Bytes', '1 BYTES'])
+    @pytest.mark.parametrize('binary', [None, True, False])
+    def test_c003(text: str, binary: bool | None) -> None:
+>       _tm.obs(4, (humanize.parse_size(text, binary=binary),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:19: AttributeError
+___________________________ test_c003[False-1 BYTES] ___________________________
+
+text = '1 BYTES', binary = False
+
+    @pytest.mark.parametrize('text', ['1 B', '1 b', '1 Byte', '1 byte', '1 Bytes', '1 BYTES'])
+    @pytest.mark.parametrize('binary', [None, True, False])
+    def test_c003(text: str, binary: bool | None) -> None:
+>       _tm.obs(4, (humanize.parse_size(text, binary=binary),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:19: AttributeError
+_______________________________ test_c004[kB-1] ________________________________
+
+unit = 'kB', exp = 1
+
+    @pytest.mark.parametrize('unit, exp', [('kB', 1), ('KB', 1), ('kb', 1), ('MB', 2), ('mb', 2), ('GB', 3), ('TB', 4), ('PB', 5), ('EB', 6), ('ZB', 7), ('YB', 8), ('RB', 9), ('QB', 10), ('qb', 10)])
+    def test_c004(unit: str, exp: int) -> None:
+>       _tm.obs(6, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:24: AttributeError
+_______________________________ test_c004[KB-1] ________________________________
+
+unit = 'KB', exp = 1
+
+    @pytest.mark.parametrize('unit, exp', [('kB', 1), ('KB', 1), ('kb', 1), ('MB', 2), ('mb', 2), ('GB', 3), ('TB', 4), ('PB', 5), ('EB', 6), ('ZB', 7), ('YB', 8), ('RB', 9), ('QB', 10), ('qb', 10)])
+    def test_c004(unit: str, exp: int) -> None:
+>       _tm.obs(6, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:24: AttributeError
+_______________________________ test_c004[kb-1] ________________________________
+
+unit = 'kb', exp = 1
+
+    @pytest.mark.parametrize('unit, exp', [('kB', 1), ('KB', 1), ('kb', 1), ('MB', 2), ('mb', 2), ('GB', 3), ('TB', 4), ('PB', 5), ('EB', 6), ('ZB', 7), ('YB', 8), ('RB', 9), ('QB', 10), ('qb', 10)])
+    def test_c004(unit: str, exp: int) -> None:
+>       _tm.obs(6, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:24: AttributeError
+_______________________________ test_c004[MB-2] ________________________________
+
+unit = 'MB', exp = 2
+
+    @pytest.mark.parametrize('unit, exp', [('kB', 1), ('KB', 1), ('kb', 1), ('MB', 2), ('mb', 2), ('GB', 3), ('TB', 4), ('PB', 5), ('EB', 6), ('ZB', 7), ('YB', 8), ('RB', 9), ('QB', 10), ('qb', 10)])
+    def test_c004(unit: str, exp: int) -> None:
+>       _tm.obs(6, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:24: AttributeError
+_______________________________ test_c004[mb-2] ________________________________
+
+unit = 'mb', exp = 2
+
+    @pytest.mark.parametrize('unit, exp', [('kB', 1), ('KB', 1), ('kb', 1), ('MB', 2), ('mb', 2), ('GB', 3), ('TB', 4), ('PB', 5), ('EB', 6), ('ZB', 7), ('YB', 8), ('RB', 9), ('QB', 10), ('qb', 10)])
+    def test_c004(unit: str, exp: int) -> None:
+>       _tm.obs(6, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:24: AttributeError
+_______________________________ test_c004[GB-3] ________________________________
+
+unit = 'GB', exp = 3
+
+    @pytest.mark.parametrize('unit, exp', [('kB', 1), ('KB', 1), ('kb', 1), ('MB', 2), ('mb', 2), ('GB', 3), ('TB', 4), ('PB', 5), ('EB', 6), ('ZB', 7), ('YB', 8), ('RB', 9), ('QB', 10), ('qb', 10)])
+    def test_c004(unit: str, exp: int) -> None:
+>       _tm.obs(6, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:24: AttributeError
+_______________________________ test_c004[TB-4] ________________________________
+
+unit = 'TB', exp = 4
+
+    @pytest.mark.parametrize('unit, exp', [('kB', 1), ('KB', 1), ('kb', 1), ('MB', 2), ('mb', 2), ('GB', 3), ('TB', 4), ('PB', 5), ('EB', 6), ('ZB', 7), ('YB', 8), ('RB', 9), ('QB', 10), ('qb', 10)])
+    def test_c004(unit: str, exp: int) -> None:
+>       _tm.obs(6, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:24: AttributeError
+_______________________________ test_c004[PB-5] ________________________________
+
+unit = 'PB', exp = 5
+
+    @pytest.mark.parametrize('unit, exp', [('kB', 1), ('KB', 1), ('kb', 1), ('MB', 2), ('mb', 2), ('GB', 3), ('TB', 4), ('PB', 5), ('EB', 6), ('ZB', 7), ('YB', 8), ('RB', 9), ('QB', 10), ('qb', 10)])
+    def test_c004(unit: str, exp: int) -> None:
+>       _tm.obs(6, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:24: AttributeError
+_______________________________ test_c004[EB-6] ________________________________
+
+unit = 'EB', exp = 6
+
+    @pytest.mark.parametrize('unit, exp', [('kB', 1), ('KB', 1), ('kb', 1), ('MB', 2), ('mb', 2), ('GB', 3), ('TB', 4), ('PB', 5), ('EB', 6), ('ZB', 7), ('YB', 8), ('RB', 9), ('QB', 10), ('qb', 10)])
+    def test_c004(unit: str, exp: int) -> None:
+>       _tm.obs(6, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:24: AttributeError
+_______________________________ test_c004[ZB-7] ________________________________
+
+unit = 'ZB', exp = 7
+
+    @pytest.mark.parametrize('unit, exp', [('kB', 1), ('KB', 1), ('kb', 1), ('MB', 2), ('mb', 2), ('GB', 3), ('TB', 4), ('PB', 5), ('EB', 6), ('ZB', 7), ('YB', 8), ('RB', 9), ('QB', 10), ('qb', 10)])
+    def test_c004(unit: str, exp: int) -> None:
+>       _tm.obs(6, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:24: AttributeError
+_______________________________ test_c004[YB-8] ________________________________
+
+unit = 'YB', exp = 8
+
+    @pytest.mark.parametrize('unit, exp', [('kB', 1), ('KB', 1), ('kb', 1), ('MB', 2), ('mb', 2), ('GB', 3), ('TB', 4), ('PB', 5), ('EB', 6), ('ZB', 7), ('YB', 8), ('RB', 9), ('QB', 10), ('qb', 10)])
+    def test_c004(unit: str, exp: int) -> None:
+>       _tm.obs(6, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:24: AttributeError
+_______________________________ test_c004[RB-9] ________________________________
+
+unit = 'RB', exp = 9
+
+    @pytest.mark.parametrize('unit, exp', [('kB', 1), ('KB', 1), ('kb', 1), ('MB', 2), ('mb', 2), ('GB', 3), ('TB', 4), ('PB', 5), ('EB', 6), ('ZB', 7), ('YB', 8), ('RB', 9), ('QB', 10), ('qb', 10)])
+    def test_c004(unit: str, exp: int) -> None:
+>       _tm.obs(6, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:24: AttributeError
+_______________________________ test_c004[QB-10] _______________________________
+
+unit = 'QB', exp = 10
+
+    @pytest.mark.parametrize('unit, exp', [('kB', 1), ('KB', 1), ('kb', 1), ('MB', 2), ('mb', 2), ('GB', 3), ('TB', 4), ('PB', 5), ('EB', 6), ('ZB', 7), ('YB', 8), ('RB', 9), ('QB', 10), ('qb', 10)])
+    def test_c004(unit: str, exp: int) -> None:
+>       _tm.obs(6, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:24: AttributeError
+_______________________________ test_c004[qb-10] _______________________________
+
+unit = 'qb', exp = 10
+
+    @pytest.mark.parametrize('unit, exp', [('kB', 1), ('KB', 1), ('kb', 1), ('MB', 2), ('mb', 2), ('GB', 3), ('TB', 4), ('PB', 5), ('EB', 6), ('ZB', 7), ('YB', 8), ('RB', 9), ('QB', 10), ('qb', 10)])
+    def test_c004(unit: str, exp: int) -> None:
+>       _tm.obs(6, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:24: AttributeError
+_______________________________ test_c005[KiB-1] _______________________________
+
+unit = 'KiB', exp = 1
+
+    @pytest.mark.parametrize('unit, exp', [('KiB', 1), ('kib', 1), ('KIB', 1), ('MiB', 2), ('mib', 2), ('GiB', 3), ('TiB', 4), ('PiB', 5), ('EiB', 6), ('ZiB', 7), ('YiB', 8), ('RiB', 9), ('QiB', 10), ('qib', 10)])
+    def test_c005(unit: str, exp: int) -> None:
+>       _tm.obs(8, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:29: AttributeError
+_______________________________ test_c005[kib-1] _______________________________
+
+unit = 'kib', exp = 1
+
+    @pytest.mark.parametrize('unit, exp', [('KiB', 1), ('kib', 1), ('KIB', 1), ('MiB', 2), ('mib', 2), ('GiB', 3), ('TiB', 4), ('PiB', 5), ('EiB', 6), ('ZiB', 7), ('YiB', 8), ('RiB', 9), ('QiB', 10), ('qib', 10)])
+    def test_c005(unit: str, exp: int) -> None:
+>       _tm.obs(8, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:29: AttributeError
+_______________________________ test_c005[KIB-1] _______________________________
+
+unit = 'KIB', exp = 1
+
+    @pytest.mark.parametrize('unit, exp', [('KiB', 1), ('kib', 1), ('KIB', 1), ('MiB', 2), ('mib', 2), ('GiB', 3), ('TiB', 4), ('PiB', 5), ('EiB', 6), ('ZiB', 7), ('YiB', 8), ('RiB', 9), ('QiB', 10), ('qib', 10)])
+    def test_c005(unit: str, exp: int) -> None:
+>       _tm.obs(8, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:29: AttributeError
+_______________________________ test_c005[MiB-2] _______________________________
+
+unit = 'MiB', exp = 2
+
+    @pytest.mark.parametrize('unit, exp', [('KiB', 1), ('kib', 1), ('KIB', 1), ('MiB', 2), ('mib', 2), ('GiB', 3), ('TiB', 4), ('PiB', 5), ('EiB', 6), ('ZiB', 7), ('YiB', 8), ('RiB', 9), ('QiB', 10), ('qib', 10)])
+    def test_c005(unit: str, exp: int) -> None:
+>       _tm.obs(8, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:29: AttributeError
+_______________________________ test_c005[mib-2] _______________________________
+
+unit = 'mib', exp = 2
+
+    @pytest.mark.parametrize('unit, exp', [('KiB', 1), ('kib', 1), ('KIB', 1), ('MiB', 2), ('mib', 2), ('GiB', 3), ('TiB', 4), ('PiB', 5), ('EiB', 6), ('ZiB', 7), ('YiB', 8), ('RiB', 9), ('QiB', 10), ('qib', 10)])
+    def test_c005(unit: str, exp: int) -> None:
+>       _tm.obs(8, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:29: AttributeError
+_______________________________ test_c005[GiB-3] _______________________________
+
+unit = 'GiB', exp = 3
+
+    @pytest.mark.parametrize('unit, exp', [('KiB', 1), ('kib', 1), ('KIB', 1), ('MiB', 2), ('mib', 2), ('GiB', 3), ('TiB', 4), ('PiB', 5), ('EiB', 6), ('ZiB', 7), ('YiB', 8), ('RiB', 9), ('QiB', 10), ('qib', 10)])
+    def test_c005(unit: str, exp: int) -> None:
+>       _tm.obs(8, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:29: AttributeError
+_______________________________ test_c005[TiB-4] _______________________________
+
+unit = 'TiB', exp = 4
+
+    @pytest.mark.parametrize('unit, exp', [('KiB', 1), ('kib', 1), ('KIB', 1), ('MiB', 2), ('mib', 2), ('GiB', 3), ('TiB', 4), ('PiB', 5), ('EiB', 6), ('ZiB', 7), ('YiB', 8), ('RiB', 9), ('QiB', 10), ('qib', 10)])
+    def test_c005(unit: str, exp: int) -> None:
+>       _tm.obs(8, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:29: AttributeError
+_______________________________ test_c005[PiB-5] _______________________________
+
+unit = 'PiB', exp = 5
+
+    @pytest.mark.parametrize('unit, exp', [('KiB', 1), ('kib', 1), ('KIB', 1), ('MiB', 2), ('mib', 2), ('GiB', 3), ('TiB', 4), ('PiB', 5), ('EiB', 6), ('ZiB', 7), ('YiB', 8), ('RiB', 9), ('QiB', 10), ('qib', 10)])
+    def test_c005(unit: str, exp: int) -> None:
+>       _tm.obs(8, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:29: AttributeError
+_______________________________ test_c005[EiB-6] _______________________________
+
+unit = 'EiB', exp = 6
+
+    @pytest.mark.parametrize('unit, exp', [('KiB', 1), ('kib', 1), ('KIB', 1), ('MiB', 2), ('mib', 2), ('GiB', 3), ('TiB', 4), ('PiB', 5), ('EiB', 6), ('ZiB', 7), ('YiB', 8), ('RiB', 9), ('QiB', 10), ('qib', 10)])
+    def test_c005(unit: str, exp: int) -> None:
+>       _tm.obs(8, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:29: AttributeError
+_______________________________ test_c005[ZiB-7] _______________________________
+
+unit = 'ZiB', exp = 7
+
+    @pytest.mark.parametrize('unit, exp', [('KiB', 1), ('kib', 1), ('KIB', 1), ('MiB', 2), ('mib', 2), ('GiB', 3), ('TiB', 4), ('PiB', 5), ('EiB', 6), ('ZiB', 7), ('YiB', 8), ('RiB', 9), ('QiB', 10), ('qib', 10)])
+    def test_c005(unit: str, exp: int) -> None:
+>       _tm.obs(8, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:29: AttributeError
+_______________________________ test_c005[YiB-8] _______________________________
+
+unit = 'YiB', exp = 8
+
+    @pytest.mark.parametrize('unit, exp', [('KiB', 1), ('kib', 1), ('KIB', 1), ('MiB', 2), ('mib', 2), ('GiB', 3), ('TiB', 4), ('PiB', 5), ('EiB', 6), ('ZiB', 7), ('YiB', 8), ('RiB', 9), ('QiB', 10), ('qib', 10)])
+    def test_c005(unit: str, exp: int) -> None:
+>       _tm.obs(8, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:29: AttributeError
+_______________________________ test_c005[RiB-9] _______________________________
+
+unit = 'RiB', exp = 9
+
+    @pytest.mark.parametrize('unit, exp', [('KiB', 1), ('kib', 1), ('KIB', 1), ('MiB', 2), ('mib', 2), ('GiB', 3), ('TiB', 4), ('PiB', 5), ('EiB', 6), ('ZiB', 7), ('YiB', 8), ('RiB', 9), ('QiB', 10), ('qib', 10)])
+    def test_c005(unit: str, exp: int) -> None:
+>       _tm.obs(8, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:29: AttributeError
+______________________________ test_c005[QiB-10] _______________________________
+
+unit = 'QiB', exp = 10
+
+    @pytest.mark.parametrize('unit, exp', [('KiB', 1), ('kib', 1), ('KIB', 1), ('MiB', 2), ('mib', 2), ('GiB', 3), ('TiB', 4), ('PiB', 5), ('EiB', 6), ('ZiB', 7), ('YiB', 8), ('RiB', 9), ('QiB', 10), ('qib', 10)])
+    def test_c005(unit: str, exp: int) -> None:
+>       _tm.obs(8, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:29: AttributeError
+______________________________ test_c005[qib-10] _______________________________
+
+unit = 'qib', exp = 10
+
+    @pytest.mark.parametrize('unit, exp', [('KiB', 1), ('kib', 1), ('KIB', 1), ('MiB', 2), ('mib', 2), ('GiB', 3), ('TiB', 4), ('PiB', 5), ('EiB', 6), ('ZiB', 7), ('YiB', 8), ('RiB', 9), ('QiB', 10), ('qib', 10)])
+    def test_c005(unit: str, exp: int) -> None:
+>       _tm.obs(8, (humanize.parse_size(f'1 {unit}'),))
+                    ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:29: AttributeError
+__________________________________ test_c006 ___________________________________
+
+    def test_c006() -> None:
+>       _tm.obs(10, (humanize.parse_size('2 KiB', binary=None), humanize.parse_size('2 KiB', binary=True), humanize.parse_size('2 kB', binary=None), humanize.parse_size('2 kB', binary=False)))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:33: AttributeError
+________________________________ test_c008[K-1] ________________________________
+
+unit = 'K', exp = 1
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c008(unit: str, exp: int) -> None:
+>       _tm.obs(17, (humanize.parse_size(f'2{unit}'), humanize.parse_size(f'2{unit}', binary=False)))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:49: AttributeError
+________________________________ test_c008[M-2] ________________________________
+
+unit = 'M', exp = 2
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c008(unit: str, exp: int) -> None:
+>       _tm.obs(17, (humanize.parse_size(f'2{unit}'), humanize.parse_size(f'2{unit}', binary=False)))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:49: AttributeError
+________________________________ test_c008[G-3] ________________________________
+
+unit = 'G', exp = 3
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c008(unit: str, exp: int) -> None:
+>       _tm.obs(17, (humanize.parse_size(f'2{unit}'), humanize.parse_size(f'2{unit}', binary=False)))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:49: AttributeError
+________________________________ test_c008[T-4] ________________________________
+
+unit = 'T', exp = 4
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c008(unit: str, exp: int) -> None:
+>       _tm.obs(17, (humanize.parse_size(f'2{unit}'), humanize.parse_size(f'2{unit}', binary=False)))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:49: AttributeError
+________________________________ test_c008[P-5] ________________________________
+
+unit = 'P', exp = 5
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c008(unit: str, exp: int) -> None:
+>       _tm.obs(17, (humanize.parse_size(f'2{unit}'), humanize.parse_size(f'2{unit}', binary=False)))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:49: AttributeError
+________________________________ test_c008[E-6] ________________________________
+
+unit = 'E', exp = 6
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c008(unit: str, exp: int) -> None:
+>       _tm.obs(17, (humanize.parse_size(f'2{unit}'), humanize.parse_size(f'2{unit}', binary=False)))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:49: AttributeError
+________________________________ test_c008[Z-7] ________________________________
+
+unit = 'Z', exp = 7
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c008(unit: str, exp: int) -> None:
+>       _tm.obs(17, (humanize.parse_size(f'2{unit}'), humanize.parse_size(f'2{unit}', binary=False)))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:49: AttributeError
+________________________________ test_c008[Y-8] ________________________________
+
+unit = 'Y', exp = 8
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c008(unit: str, exp: int) -> None:
+>       _tm.obs(17, (humanize.parse_size(f'2{unit}'), humanize.parse_size(f'2{unit}', binary=False)))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:49: AttributeError
+________________________________ test_c008[R-9] ________________________________
+
+unit = 'R', exp = 9
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c008(unit: str, exp: int) -> None:
+>       _tm.obs(17, (humanize.parse_size(f'2{unit}'), humanize.parse_size(f'2{unit}', binary=False)))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:49: AttributeError
+_______________________________ test_c008[Q-10] ________________________________
+
+unit = 'Q', exp = 10
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c008(unit: str, exp: int) -> None:
+>       _tm.obs(17, (humanize.parse_size(f'2{unit}'), humanize.parse_size(f'2{unit}', binary=False)))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:49: AttributeError
+________________________________ test_c008[k-1] ________________________________
+
+unit = 'k', exp = 1
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c008(unit: str, exp: int) -> None:
+>       _tm.obs(17, (humanize.parse_size(f'2{unit}'), humanize.parse_size(f'2{unit}', binary=False)))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:49: AttributeError
+________________________________ test_c008[m-2] ________________________________
+
+unit = 'm', exp = 2
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c008(unit: str, exp: int) -> None:
+>       _tm.obs(17, (humanize.parse_size(f'2{unit}'), humanize.parse_size(f'2{unit}', binary=False)))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:49: AttributeError
+_______________________________ test_c008[q-10] ________________________________
+
+unit = 'q', exp = 10
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c008(unit: str, exp: int) -> None:
+>       _tm.obs(17, (humanize.parse_size(f'2{unit}'), humanize.parse_size(f'2{unit}', binary=False)))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:49: AttributeError
+________________________________ test_c009[K-1] ________________________________
+
+unit = 'K', exp = 1
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c009(unit: str, exp: int) -> None:
+>       _tm.obs(19, (humanize.parse_size(f'2{unit}', binary=True),))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:54: AttributeError
+________________________________ test_c009[M-2] ________________________________
+
+unit = 'M', exp = 2
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c009(unit: str, exp: int) -> None:
+>       _tm.obs(19, (humanize.parse_size(f'2{unit}', binary=True),))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:54: AttributeError
+________________________________ test_c009[G-3] ________________________________
+
+unit = 'G', exp = 3
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c009(unit: str, exp: int) -> None:
+>       _tm.obs(19, (humanize.parse_size(f'2{unit}', binary=True),))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:54: AttributeError
+________________________________ test_c009[T-4] ________________________________
+
+unit = 'T', exp = 4
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c009(unit: str, exp: int) -> None:
+>       _tm.obs(19, (humanize.parse_size(f'2{unit}', binary=True),))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:54: AttributeError
+________________________________ test_c009[P-5] ________________________________
+
+unit = 'P', exp = 5
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c009(unit: str, exp: int) -> None:
+>       _tm.obs(19, (humanize.parse_size(f'2{unit}', binary=True),))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:54: AttributeError
+________________________________ test_c009[E-6] ________________________________
+
+unit = 'E', exp = 6
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c009(unit: str, exp: int) -> None:
+>       _tm.obs(19, (humanize.parse_size(f'2{unit}', binary=True),))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:54: AttributeError
+________________________________ test_c009[Z-7] ________________________________
+
+unit = 'Z', exp = 7
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c009(unit: str, exp: int) -> None:
+>       _tm.obs(19, (humanize.parse_size(f'2{unit}', binary=True),))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:54: AttributeError
+________________________________ test_c009[Y-8] ________________________________
+
+unit = 'Y', exp = 8
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c009(unit: str, exp: int) -> None:
+>       _tm.obs(19, (humanize.parse_size(f'2{unit}', binary=True),))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:54: AttributeError
+________________________________ test_c009[R-9] ________________________________
+
+unit = 'R', exp = 9
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c009(unit: str, exp: int) -> None:
+>       _tm.obs(19, (humanize.parse_size(f'2{unit}', binary=True),))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:54: AttributeError
+_______________________________ test_c009[Q-10] ________________________________
+
+unit = 'Q', exp = 10
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c009(unit: str, exp: int) -> None:
+>       _tm.obs(19, (humanize.parse_size(f'2{unit}', binary=True),))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:54: AttributeError
+________________________________ test_c009[k-1] ________________________________
+
+unit = 'k', exp = 1
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c009(unit: str, exp: int) -> None:
+>       _tm.obs(19, (humanize.parse_size(f'2{unit}', binary=True),))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:54: AttributeError
+________________________________ test_c009[m-2] ________________________________
+
+unit = 'm', exp = 2
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c009(unit: str, exp: int) -> None:
+>       _tm.obs(19, (humanize.parse_size(f'2{unit}', binary=True),))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:54: AttributeError
+_______________________________ test_c009[q-10] ________________________________
+
+unit = 'q', exp = 10
+
+    @pytest.mark.parametrize('unit, exp', list(zip('KMGTPEZYRQ', range(1, 11))) + [('k', 1), ('m', 2), ('q', 10)])
+    def test_c009(unit: str, exp: int) -> None:
+>       _tm.obs(19, (humanize.parse_size(f'2{unit}', binary=True),))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:54: AttributeError
+__________________________________ test_c010 ___________________________________
+
+    def test_c010() -> None:
+>       qb = humanize.parse_size('1 QB')
+             ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:58: AttributeError
+__________________________________ test_c011 ___________________________________
+
+    def test_c011() -> None:
+>       _tm.obs(23, (humanize.parse_size('2.5 B'), humanize.parse_size('3.5 B'), humanize.parse_size('-2.5 B'), humanize.parse_size('-3.5 B'), humanize.parse_size('0.5'), humanize.parse_size('1.5'), humanize.parse_size('1.49 B'), humanize.parse_size('1.51 B')))
+                     ^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'humanize' has no attribute 'parse_size'
+
+tests/test_feature_parse_naturalsize.py:66: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_parse_naturalsize.py::test_c001 - AttributeError: m...
+FAILED tests/test_feature_parse_naturalsize.py::test_c002 - AttributeError: m...
+FAILED tests/test_feature_parse_naturalsize.py::test_c003[None-1 B] - Attribu...
+FAILED tests/test_feature_parse_naturalsize.py::test_c003[None-1 b] - Attribu...
+FAILED tests/test_feature_parse_naturalsize.py::test_c003[None-1 Byte] - Attr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c003[None-1 byte] - Attr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c003[None-1 Bytes] - Att...
+FAILED tests/test_feature_parse_naturalsize.py::test_c003[None-1 BYTES] - Att...
+FAILED tests/test_feature_parse_naturalsize.py::test_c003[True-1 B] - Attribu...
+FAILED tests/test_feature_parse_naturalsize.py::test_c003[True-1 b] - Attribu...
+FAILED tests/test_feature_parse_naturalsize.py::test_c003[True-1 Byte] - Attr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c003[True-1 byte] - Attr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c003[True-1 Bytes] - Att...
+FAILED tests/test_feature_parse_naturalsize.py::test_c003[True-1 BYTES] - Att...
+FAILED tests/test_feature_parse_naturalsize.py::test_c003[False-1 B] - Attrib...
+FAILED tests/test_feature_parse_naturalsize.py::test_c003[False-1 b] - Attrib...
+FAILED tests/test_feature_parse_naturalsize.py::test_c003[False-1 Byte] - Att...
+FAILED tests/test_feature_parse_naturalsize.py::test_c003[False-1 byte] - Att...
+FAILED tests/test_feature_parse_naturalsize.py::test_c003[False-1 Bytes] - At...
+FAILED tests/test_feature_parse_naturalsize.py::test_c003[False-1 BYTES] - At...
+FAILED tests/test_feature_parse_naturalsize.py::test_c004[kB-1] - AttributeEr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c004[KB-1] - AttributeEr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c004[kb-1] - AttributeEr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c004[MB-2] - AttributeEr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c004[mb-2] - AttributeEr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c004[GB-3] - AttributeEr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c004[TB-4] - AttributeEr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c004[PB-5] - AttributeEr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c004[EB-6] - AttributeEr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c004[ZB-7] - AttributeEr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c004[YB-8] - AttributeEr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c004[RB-9] - AttributeEr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c004[QB-10] - AttributeE...
+FAILED tests/test_feature_parse_naturalsize.py::test_c004[qb-10] - AttributeE...
+FAILED tests/test_feature_parse_naturalsize.py::test_c005[KiB-1] - AttributeE...
+FAILED tests/test_feature_parse_naturalsize.py::test_c005[kib-1] - AttributeE...
+FAILED tests/test_feature_parse_naturalsize.py::test_c005[KIB-1] - AttributeE...
+FAILED tests/test_feature_parse_naturalsize.py::test_c005[MiB-2] - AttributeE...
+FAILED tests/test_feature_parse_naturalsize.py::test_c005[mib-2] - AttributeE...
+FAILED tests/test_feature_parse_naturalsize.py::test_c005[GiB-3] - AttributeE...
+FAILED tests/test_feature_parse_naturalsize.py::test_c005[TiB-4] - AttributeE...
+FAILED tests/test_feature_parse_naturalsize.py::test_c005[PiB-5] - AttributeE...
+FAILED tests/test_feature_parse_naturalsize.py::test_c005[EiB-6] - AttributeE...
+FAILED tests/test_feature_parse_naturalsize.py::test_c005[ZiB-7] - AttributeE...
+FAILED tests/test_feature_parse_naturalsize.py::test_c005[YiB-8] - AttributeE...
+FAILED tests/test_feature_parse_naturalsize.py::test_c005[RiB-9] - AttributeE...
+FAILED tests/test_feature_parse_naturalsize.py::test_c005[QiB-10] - Attribute...
+FAILED tests/test_feature_parse_naturalsize.py::test_c005[qib-10] - Attribute...
+FAILED tests/test_feature_parse_naturalsize.py::test_c006 - AttributeError: m...
+FAILED tests/test_feature_parse_naturalsize.py::test_c008[K-1] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c008[M-2] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c008[G-3] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c008[T-4] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c008[P-5] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c008[E-6] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c008[Z-7] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c008[Y-8] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c008[R-9] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c008[Q-10] - AttributeEr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c008[k-1] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c008[m-2] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c008[q-10] - AttributeEr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c009[K-1] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c009[M-2] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c009[G-3] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c009[T-4] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c009[P-5] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c009[E-6] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c009[Z-7] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c009[Y-8] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c009[R-9] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c009[Q-10] - AttributeEr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c009[k-1] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c009[m-2] - AttributeErr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c009[q-10] - AttributeEr...
+FAILED tests/test_feature_parse_naturalsize.py::test_c010 - AttributeError: m...
+FAILED tests/test_feature_parse_naturalsize.py::test_c011 - AttributeError: m...
+77 failed, 763 passed, 146 skipped in 2.16s
+feature tests passed: 0/108  regressions failed: 0/732  canaries failed as required: 0/0
+reward: 0.0
+final reward: 0.0

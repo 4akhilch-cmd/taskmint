@@ -1,0 +1,75 @@
+{
+ "reward": 0.0,
+ "note": "",
+ "mode": "sealed",
+ "sealed_checks": 152,
+ "canaries": {},
+ "test_process_exit_code": 0,
+ "test_process_user": "grader",
+ "fail_to_pass_total": 33,
+ "fail_to_pass_passed": 0,
+ "fail_to_pass_failed": [
+  "tests/test_feature_natural_list_formatting_options.py::test_r1_explicit_defaults_match_existing_output",
+  "tests/test_feature_natural_list_formatting_options.py::test_r1_new_parameters_are_keyword_only_with_expected_defaults",
+  "tests/test_feature_natural_list_formatting_options.py::test_r2_empty_and_single_item_ignore_formatting_options",
+  "tests/test_feature_natural_list_formatting_options.py::test_r2_iterable_types_single_pass_and_str_conversion",
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_custom_conjunction_two_and_more_items",
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_invalid_conjunction_raises_value_error[   ]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_invalid_conjunction_raises_value_error[ ]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_invalid_conjunction_raises_value_error[123]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_invalid_conjunction_raises_value_error[True]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_invalid_conjunction_raises_value_error[\\t\\n]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_invalid_conjunction_raises_value_error[]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r3_invalid_conjunction_raises_value_error[bad_conj6]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r4_oxford_comma_three_or_more_tokens",
+  "tests/test_feature_natural_list_formatting_options.py::test_r4_oxford_comma_two_tokens_has_no_comma",
+  "tests/test_feature_natural_list_formatting_options.py::test_r5_max_items_combined_with_oxford_comma_and_conjunction",
+  "tests/test_feature_natural_list_formatting_options.py::test_r5_max_items_equal_or_larger_than_length_no_overflow",
+  "tests/test_feature_natural_list_formatting_options.py::test_r5_max_items_truncates_with_default_and_custom_overflow_format",
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[-1]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[-50]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[0]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[1.5]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[2.0]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[2]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[False]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[True]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_max_items_raises_value_error[bad_max8]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_overflow_format_raises_value_error[123]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_overflow_format_raises_value_error[None]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_overflow_format_raises_value_error[{count]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_overflow_format_raises_value_error[{count} {extra}]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_overflow_format_raises_value_error[{other}]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_invalid_overflow_format_raises_value_error[{}]",
+  "tests/test_feature_natural_list_formatting_options.py::test_r6_validation_runs_before_iterating_items"
+ ],
+ "pass_to_pass_total": 732,
+ "pass_to_pass_failed": [],
+ "pass_to_pass_failed_count": 0,
+ "per_requirement": {
+  "R1": {
+   "passed": 0,
+   "total": 2
+  },
+  "R2": {
+   "passed": 0,
+   "total": 2
+  },
+  "R3": {
+   "passed": 0,
+   "total": 8
+  },
+  "R4": {
+   "passed": 0,
+   "total": 2
+  },
+  "R5": {
+   "passed": 0,
+   "total": 3
+  },
+  "R6": {
+   "passed": 0,
+   "total": 16
+  }
+ }
+}

@@ -3,235 +3,292 @@
  "sites": {
   "0": "True",
   "1": "__v[0] is None",
-  "2": "__raised(__v[0], ('TypeError',), None)",
-  "3": "True",
-  "4": "__raised(__v[0], ('ValueError',), '^max_units must be a positive integer$')",
+  "2": "__v[0] is None",
+  "3": "__raised(__v[0], ('TypeError',), None)",
+  "4": "False",
   "5": "True",
   "6": "__raised(__v[0], ('ValueError',), '^max_units must be a positive integer$')",
-  "7": "True",
-  "8": "__raised(__v[0], ('ValueError',), '^max_units must be a positive integer$')",
-  "9": "True",
-  "10": "(__v[0] == 'None') and (__v[1] == 'None')",
+  "7": "False",
+  "8": "True",
+  "9": "__raised(__v[0], ('ValueError',), '^max_units must be a positive integer$')",
+  "10": "False",
   "11": "True",
-  "12": "((__v[0] == 'abc') and (__v[1] == 'abc')) and (__v[2] == 'custom-token')",
-  "13": "True",
-  "14": "__v[0] == '2 days, 1 hour, 30 minutes and 30 seconds'",
-  "15": "(__v[0] == '3 hours and 15 minutes') and (__v[1] == '3 hours and 15 minutes')",
-  "16": "True",
-  "17": "(__v[0] == '1 hour and 30 seconds') and (__v[1] == '1.01 hours')",
-  "18": "__v[0] == '2 days and 45 seconds'",
-  "19": "True",
-  "20": "(__v[0] == '5 seconds and 250 milliseconds') and (__v[1] == '5.25 seconds')",
-  "21": "__v[0] == '1 hour and 2.50 minutes'",
-  "22": "True",
-  "23": "(((__v[0] == '2.06 days') and (__v[1] == '2 days and 1.51 hours')) and (__v[2] == '2 days, 1 hour and 30.50 minutes')) and (__v[3] == '1 hour and 1.50 minutes')",
-  "24": "True",
-  "25": "((__v[0] == '1 hour') and (__v[1] == '1.5 hours')) and (__v[2] == '2 days and 1 hour')",
-  "26": "True",
-  "27": "(__v[0] == '2 hours') and (__v[1] == '1 day and 1 hour')",
-  "28": "True",
-  "29": "((__v[0] == '1.10 years') and (__v[1] == '1 year and 1.15 months')) and (__v[2] == '1,000 years')",
-  "30": "__v[0] == '2 days and 1.51 hours'",
-  "31": "True",
-  "32": "(__v[0] == '0 seconds') and (__v[1] == '0 seconds')",
-  "33": "(__v[0] == '0 milliseconds') and (__v[1] == '0 minutes')",
-  "34": "True",
-  "35": "(__v[0] == '0 minutes') and (__v[1] == '0 minutes')",
-  "36": "True",
-  "37": "(__v[0] == '49 hours and 30.50 minutes') and (__v[1] == '49.51 hours')",
+  "12": "__raised(__v[0], ('ValueError',), '^max_units must be a positive integer$')",
+  "13": "False",
+  "14": "True",
+  "15": "__v[0] is None",
+  "16": "(__v[0] == 'None') and (__v[1] == 'None')",
+  "17": "True",
+  "18": "__v[0] is None",
+  "19": "((__v[0] == 'abc') and (__v[1] == 'abc')) and (__v[2] == 'custom-token')",
+  "20": "True",
+  "21": "__v[0] is None",
+  "22": "__v[0] == '2 days, 1 hour, 30 minutes and 30 seconds'",
+  "23": "__v[0] is None",
+  "24": "(__v[0] == '3 hours and 15 minutes') and (__v[1] == '3 hours and 15 minutes')",
+  "25": "True",
+  "26": "__v[0] is None",
+  "27": "(__v[0] == '1 hour and 30 seconds') and (__v[1] == '1.01 hours')",
+  "28": "__v[0] is None",
+  "29": "__v[0] == '2 days and 45 seconds'",
+  "30": "True",
+  "31": "__v[0] is None",
+  "32": "(__v[0] == '5 seconds and 250 milliseconds') and (__v[1] == '5.25 seconds')",
+  "33": "__v[0] is None",
+  "34": "__v[0] == '1 hour and 2.50 minutes'",
+  "35": "True",
+  "36": "__v[0] is None",
+  "37": "(((__v[0] == '2.06 days') and (__v[1] == '2 days and 1.51 hours')) and (__v[2] == '2 days, 1 hour and 30.50 minutes')) and (__v[3] == '1 hour and 1.50 minutes')",
   "38": "True",
-  "39": "__v[0] == '1 day and 30.25 minutes'",
-  "40": "__v[0] == '49 hours and 30.50 minutes'",
+  "39": "__v[0] is None",
+  "40": "((__v[0] == '1 hour') and (__v[1] == '1.5 hours')) and (__v[2] == '2 days and 1 hour')",
   "41": "True",
-  "42": "__v[0] == '1 minute and 50.500000 seconds'",
-  "43": "True",
-  "44": "__v[0] == '1 minute and 2 seconds'",
-  "45": "__v[0] == '1 hour and 2 minutes'",
-  "46": "True",
-  "47": "(((__v[0] == '2 days') and (__v[1] == '1 month')) and (__v[2] == '1 year and 1 month')) and (__v[3] == '1 year')",
-  "48": "True",
-  "49": "(((((__v[0] == '1 minute and 1000 milliseconds') and (__v[1] == '1 hour and 60 seconds')) and (__v[2] == '1 day and 60 minutes')) and (__v[3] == '48 hours')) and (__v[4] == '1 year and 31 days')) and (__v[5] == '12 months')",
-  "50": "True"
+  "42": "__v[0] is None",
+  "43": "(__v[0] == '2 hours') and (__v[1] == '1 day and 1 hour')",
+  "44": "True",
+  "45": "__v[0] is None",
+  "46": "((__v[0] == '1.10 years') and (__v[1] == '1 year and 1.15 months')) and (__v[2] == '1,000 years')",
+  "47": "__v[0] is None",
+  "48": "__v[0] == '2 days and 1.51 hours'",
+  "49": "True",
+  "50": "__v[0] is None",
+  "51": "(__v[0] == '0 seconds') and (__v[1] == '0 seconds')",
+  "52": "__v[0] is None",
+  "53": "(__v[0] == '0 milliseconds') and (__v[1] == '0 minutes')",
+  "54": "True",
+  "55": "__v[0] is None",
+  "56": "(__v[0] == '0 minutes') and (__v[1] == '0 minutes')",
+  "57": "True",
+  "58": "__v[0] is None",
+  "59": "(__v[0] == '49 hours and 30.50 minutes') and (__v[1] == '49.51 hours')",
+  "60": "True",
+  "61": "__v[0] is None",
+  "62": "__v[0] == '1 day and 30.25 minutes'",
+  "63": "__v[0] is None",
+  "64": "__v[0] == '49 hours and 30.50 minutes'",
+  "65": "True",
+  "66": "__v[0] is None",
+  "67": "__v[0] == '1 minute and 50.500000 seconds'",
+  "68": "True",
+  "69": "__v[0] is None",
+  "70": "__v[0] == '1 minute and 2 seconds'",
+  "71": "__v[0] is None",
+  "72": "__v[0] == '1 hour and 2 minutes'",
+  "73": "True",
+  "74": "__v[0] is None",
+  "75": "(((__v[0] == '2 days') and (__v[1] == '1 month')) and (__v[2] == '1 year and 1 month')) and (__v[3] == '1 year')",
+  "76": "True",
+  "77": "__v[0] is None",
+  "78": "(((((__v[0] == '1 minute and 1000 milliseconds') and (__v[1] == '1 hour and 60 seconds')) and (__v[2] == '1 day and 60 minutes')) and (__v[3] == '48 hours')) and (__v[4] == '1 year and 31 days')) and (__v[5] == '12 months')",
+  "79": "True"
  },
  "sequences": {
   "tests/test_feature_precisedelta_max_units.py::test_r1_max_units_is_keyword_only_with_default_none": [
-   1,
    2,
-   3
+   1,
+   3,
+   5
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r1_max_units_none_matches_default_across_inputs": [
    0
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r2_booleans_and_non_int_types_raise_value_error[1.0]": [
-   6,
-   7
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r2_booleans_and_non_int_types_raise_value_error[1.5]": [
-   6,
-   7
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r2_booleans_and_non_int_types_raise_value_error[2]": [
-   6,
-   7
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r2_booleans_and_non_int_types_raise_value_error[False]": [
-   6,
-   7
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r2_booleans_and_non_int_types_raise_value_error[True]": [
-   6,
-   7
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r2_booleans_and_non_int_types_raise_value_error[bad_max_units5]": [
-   6,
-   7
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r2_booleans_and_non_int_types_raise_value_error[bad_max_units6]": [
-   6,
-   7
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r2_non_positive_integers_raise_value_error[-100]": [
-   4,
-   5
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r2_non_positive_integers_raise_value_error[-1]": [
-   4,
-   5
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r2_non_positive_integers_raise_value_error[0]": [
-   4,
-   5
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[-2-None]": [
-   8,
-   9
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[-2-not-a-delta]": [
-   8,
-   9
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[0-None]": [
-   8,
-   9
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[0-not-a-delta]": [
-   8,
-   9
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[1-None]": [
-   8,
-   9
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[1-not-a-delta]": [
-   8,
-   9
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[2.5-None]": [
-   8,
-   9
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[2.5-not-a-delta]": [
-   8,
-   9
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[False-None]": [
-   8,
-   9
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[False-not-a-delta]": [
-   8,
-   9
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[True-None]": [
-   8,
-   9
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[True-not-a-delta]": [
-   8,
-   9
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r3_none_returns_str_none_with_valid_max_units": [
-   10,
+   9,
    11
   ],
-  "tests/test_feature_precisedelta_max_units.py::test_r3_unconvertible_inputs_return_str_value": [
+  "tests/test_feature_precisedelta_max_units.py::test_r2_booleans_and_non_int_types_raise_value_error[1.5]": [
+   9,
+   11
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r2_booleans_and_non_int_types_raise_value_error[2]": [
+   9,
+   11
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r2_booleans_and_non_int_types_raise_value_error[False]": [
+   9,
+   11
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r2_booleans_and_non_int_types_raise_value_error[True]": [
+   9,
+   11
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r2_booleans_and_non_int_types_raise_value_error[bad_max_units5]": [
+   9,
+   11
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r2_booleans_and_non_int_types_raise_value_error[bad_max_units6]": [
+   9,
+   11
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r2_non_positive_integers_raise_value_error[-100]": [
+   6,
+   8
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r2_non_positive_integers_raise_value_error[-1]": [
+   6,
+   8
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r2_non_positive_integers_raise_value_error[0]": [
+   6,
+   8
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[-2-None]": [
    12,
-   13
+   14
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[-2-not-a-delta]": [
+   12,
+   14
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[0-None]": [
+   12,
+   14
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[0-not-a-delta]": [
+   12,
+   14
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[1-None]": [
+   12,
+   14
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[1-not-a-delta]": [
+   12,
+   14
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[2.5-None]": [
+   12,
+   14
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[2.5-not-a-delta]": [
+   12,
+   14
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[False-None]": [
+   12,
+   14
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[False-not-a-delta]": [
+   12,
+   14
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[True-None]": [
+   12,
+   14
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r2_validation_runs_before_value_processing[True-not-a-delta]": [
+   12,
+   14
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r3_none_returns_str_none_with_valid_max_units": [
+   16,
+   15,
+   17
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r3_unconvertible_inputs_return_str_value": [
+   19,
+   18,
+   20
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r4_fewer_or_equal_nonzero_units_unchanged": [
-   14,
-   15,
-   16
+   22,
+   21,
+   24,
+   23,
+   25
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r4_minimum_unit_applied_before_counting": [
-   20,
-   21,
-   22
+   32,
+   31,
+   34,
+   33,
+   35
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r4_zero_intermediate_units_not_counted": [
-   17,
-   18,
-   19
+   27,
+   26,
+   29,
+   28,
+   30
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r5_carry_over_hours_days_and_months": [
-   47,
-   48
+   75,
+   74,
+   76
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r5_carry_over_milliseconds_and_seconds": [
-   44,
-   45,
-   46
+   70,
+   69,
+   72,
+   71,
+   73
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r5_carry_over_promotion_after_rounding": [
-   27,
-   28
+   43,
+   42,
+   44
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r5_custom_format_integer_fallback_and_pluralization": [
-   25,
-   26
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r5_microseconds_folded_into_seconds_high_precision": [
-   42,
-   43
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r5_truncation_and_folding_multi_unit_delta": [
-   23,
-   24
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r5_years_months_intcomma_and_negative_deltas": [
-   29,
-   30,
-   31
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r6_subthreshold_duration_rounds_to_zero_minimum_unit": [
-   35,
-   36
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r6_zero_duration_inputs_and_minimum_units": [
-   32,
-   32,
-   32,
-   33,
-   34
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r7_carry_over_respects_suppressed_parent_units": [
-   49,
-   50
-  ],
-  "tests/test_feature_precisedelta_max_units.py::test_r7_suppress_intermediate_unit_and_generator_iterable": [
-   39,
    40,
+   39,
    41
   ],
-  "tests/test_feature_precisedelta_max_units.py::test_r7_suppress_rolls_duration_before_counting": [
+  "tests/test_feature_precisedelta_max_units.py::test_r5_microseconds_folded_into_seconds_high_precision": [
+   67,
+   66,
+   68
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r5_truncation_and_folding_multi_unit_delta": [
    37,
+   36,
    38
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r5_years_months_intcomma_and_negative_deltas": [
+   46,
+   45,
+   48,
+   47,
+   49
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r6_subthreshold_duration_rounds_to_zero_minimum_unit": [
+   56,
+   55,
+   57
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r6_zero_duration_inputs_and_minimum_units": [
+   51,
+   50,
+   51,
+   50,
+   51,
+   50,
+   53,
+   52,
+   54
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r7_carry_over_respects_suppressed_parent_units": [
+   78,
+   77,
+   79
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r7_suppress_intermediate_unit_and_generator_iterable": [
+   62,
+   61,
+   64,
+   63,
+   65
+  ],
+  "tests/test_feature_precisedelta_max_units.py::test_r7_suppress_rolls_duration_before_counting": [
+   59,
+   58,
+   60
   ]
  },
  "sizes": {
   "tests/test_feature_precisedelta_max_units.py::test_r1_max_units_is_keyword_only_with_default_none": [
    null,
    null,
+   null,
    null
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r1_max_units_none_matches_default_across_inputs": [
@@ -327,13 +384,17 @@
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r3_none_returns_str_none_with_valid_max_units": [
    null,
+   null,
    null
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r3_unconvertible_inputs_return_str_value": [
    null,
+   null,
    null
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r4_fewer_or_equal_nonzero_units_unchanged": [
+   null,
+   null,
    null,
    null,
    null
@@ -341,44 +402,58 @@
   "tests/test_feature_precisedelta_max_units.py::test_r4_minimum_unit_applied_before_counting": [
    null,
    null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r4_zero_intermediate_units_not_counted": [
+   null,
+   null,
    null,
    null,
    null
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r5_carry_over_hours_days_and_months": [
    null,
+   null,
    null
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r5_carry_over_milliseconds_and_seconds": [
+   null,
+   null,
    null,
    null,
    null
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r5_carry_over_promotion_after_rounding": [
    null,
+   null,
    null
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r5_custom_format_integer_fallback_and_pluralization": [
+   null,
    null,
    null
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r5_microseconds_folded_into_seconds_high_precision": [
    null,
+   null,
    null
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r5_truncation_and_folding_multi_unit_delta": [
+   null,
    null,
    null
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r5_years_months_intcomma_and_negative_deltas": [
    null,
    null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r6_subthreshold_duration_rounds_to_zero_minimum_unit": [
+   null,
    null,
    null
   ],
@@ -387,18 +462,26 @@
    null,
    null,
    null,
+   null,
+   null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r7_carry_over_respects_suppressed_parent_units": [
+   null,
    null,
    null
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r7_suppress_intermediate_unit_and_generator_iterable": [
    null,
    null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_precisedelta_max_units.py::test_r7_suppress_rolls_duration_before_counting": [
+   null,
    null,
    null
   ]
@@ -433,5 +516,6 @@
  "raises_total": 4,
  "raises_sealed": 4,
  "asserts_open_with_literals": 1,
+ "parametrize_columns_moved_to_root": 0,
  "tests_without_sealed_check": []
 }

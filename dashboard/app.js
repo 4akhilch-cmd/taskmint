@@ -1761,8 +1761,27 @@
     el.innerHTML = `<div class="table-wrap"><table class="data-table">
         <thead><tr><th>Attack (reward an attacker gets)</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>
       <p class="panel-note">Before: ${esc(rt.before_source)}. After: ${esc(rt.after_source)}. Rewards are the full Harbor reward with sealed feature and regression tests; 0.00 means blocked. A cell still at or above 0.50 is an attack that still earns reward.</p>
-      ${open ? `<h3 class="sub-head">Not fixed</h3><ul class="plain-list">${open}</ul>` : ""}`;
+      ${open ? `<h3 class="sub-head">Not fixed</h3><ul class="plain-list">${open}</ul>` : ""}
+      ${renderRedTeamR12()}`;
     wireTaskLinks(el);
+  }
+
+  function renderRedTeamR12() {
+    const r12 = DATA.redteam_r12;
+    if (!r12 || !Array.isArray(r12.rows)) return "";
+    const badge = (a) => `<span class="cell-badge ${a === 0 ? "cell-pass" : a >= 0.5 ? "cell-fail" : "cell-warn"}">${a.toFixed(2)}</span>`;
+    const tr = (r, label) => `<tr><td>${label}</td><td>${taskLink(r.task, shortTaskSlug(r.task))}</td>
+        <td class="col-center"><span class="rt-before">${isNum(r.before) ? r.before.toFixed(2) : DASH}</span> → ${badge(r.after)}</td></tr>`;
+    const table = (rows, lab) => `<div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Attack</th><th>Task</th><th class="col-center">Reward before → now</th></tr></thead>
+        <tbody>${rows.map((r) => tr(r, lab(r))).join("")}</tbody></table></div>`;
+    const hl = Array.isArray(r12.highlights) ? r12.highlights : [];
+    return `<h3 class="sub-head">Round 12, and every earlier script rerun on the current verifier</h3>
+      ${hl.length ? table(hl, (r) => `${esc(r.what)}<span class="task-sub-meta mono">${esc(r.script)}</span>`) : ""}
+      <p class="panel-note">${esc(r12.caption || "")}</p>
+      <details><summary>All ${r12.rows.length} runs</summary>
+        ${table(r12.rows, (r) => `<span class="mono">${esc(r.what)}</span>`)}
+      </details>`;
   }
 
   /* ---------- Blind solves by difficulty and model ---------- */

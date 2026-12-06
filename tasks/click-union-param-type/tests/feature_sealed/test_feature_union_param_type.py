@@ -18,32 +18,35 @@ def test_c001() -> None:
     assert isinstance(u, click.ParamType)
     assert not isinstance(u, click.types.CompositeParamType)
     assert u.types == (click.INT, click.STRING)
-    _tm.obs(0, (u.name, u.arity, u.is_composite))
+    with _tm.raises(0):
+        _tm.obs(1, (u.name, u.arity, u.is_composite))
     named = click.UnionType([int, str], name='id_or_label')
-    _tm.obs(1, (named.name,))
+    with _tm.raises(2):
+        _tm.obs(3, (named.name,))
     dedup = click.UnionType([click.IntRange(1, 10), click.IntRange(20, 30)])
-    _tm.obs(2, (dedup.name,))
+    with _tm.raises(4):
+        _tm.obs(5, (dedup.name,))
     nested = click.UnionType([click.UnionType([int, float]), int | str, t.Union[bool, click.UUID]])
     assert nested.types == (click.INT, click.FLOAT, click.INT, click.STRING, click.BOOL, click.UUID)
-    _tm.obs(3, ())
+    _tm.obs(6, ())
 
 def test_c002() -> None:
     expected = '^UnionType does not accept None or NoneType; use required=False or default=None instead\\.$'
     for bad in [[int, None], [None, int], [int, type(None)], [type(None), int], [int | None, str], [t.Optional[int], str], [t.Union[int, None], str]]:
         with pytest.raises(TypeError, match=expected):
             click.UnionType(bad)
-    _tm.obs(4, ())
+    _tm.obs(7, ())
 
 def test_c003() -> None:
     for bad in [[], [int]]:
-        with _tm.raises(5):
-            click.UnionType(bad)
+        with _tm.raises(8):
+            _tm.obs(9, (click.UnionType(bad),))
     for bad in [[int, click.Tuple([int, int])], [click.Tuple([int, int]), click.Tuple([int, int, int])], [(int, int), str]]:
-        with _tm.raises(6):
-            click.UnionType(bad)
-    with _tm.raises(7):
-        click.UnionType([click.IntRange, int])
-    _tm.obs(8, ())
+        with _tm.raises(10):
+            _tm.obs(11, (click.UnionType(bad),))
+    with _tm.raises(12):
+        _tm.obs(13, (click.UnionType([click.IntRange, int]),))
+    _tm.obs(14, ())
 
 def test_c004() -> None:
     ch = click.Choice(['a', 'b'])
@@ -53,11 +56,13 @@ def test_c004() -> None:
     assert (int | float | ch).types == (click.INT, click.FLOAT, ch)
     assert (click.INT | ch | click.FLOAT).types == (click.INT, ch, click.FLOAT)
     fn = lambda s: f'fn:{s}'
-    _tm.obs(9, ((click.INT | fn).convert('hi', None, None), (fn | click.INT).convert('hi', None, None)))
+    with _tm.raises(15):
+        _tm.obs(16, ((click.INT | fn).convert('hi', None, None), (fn | click.INT).convert('hi', None, None)))
     comp_lr = (int, int) | click.Tuple([str, float])
     comp_rl = click.Tuple([str, float]) | (int, int)
-    _tm.obs(10, (comp_lr.arity, comp_rl.arity))
-    _tm.obs(11, ())
+    with _tm.raises(17):
+        _tm.obs(18, (comp_lr.arity, comp_rl.arity))
+    _tm.obs(19, ())
 
 def test_c005(runner: CliRunner) -> None:
     ch = click.Choice(['auto'])
@@ -71,8 +76,9 @@ def test_c005(runner: CliRunner) -> None:
     def cli(num, mode):
         click.echo(f'{type(num).__name__}:{num}|{type(mode).__name__}:{mode}')
     res = runner.invoke(cli, ['--num', '3.5', 'auto'])
-    _tm.obs(12, (res.exit_code, res.output))
-    _tm.obs(13, ())
+    with _tm.raises(20):
+        _tm.obs(21, (res.exit_code, res.output))
+    _tm.obs(22, ())
 
 def test_c006() -> None:
     expected = '^UnionType does not accept None or NoneType; use required=False or default=None instead\\.$'
@@ -81,13 +87,14 @@ def test_c006() -> None:
         with pytest.raises(TypeError, match=expected):
             make()
     for make in [lambda: click.INT | 42, lambda: 42 | click.INT, lambda: click.INT | 'text', lambda: 'text' | click.INT]:
-        with _tm.raises(14):
-            make()
-    _tm.obs(15, ())
+        with _tm.raises(23):
+            _tm.obs(24, (make(),))
+    _tm.obs(25, ())
 
 def test_c007(runner: CliRunner) -> None:
     u = click.INT | click.Choice(['-auto', 'none'])
-    _tm.obs(16, (u.arity, u.is_composite))
+    with _tm.raises(26):
+        _tm.obs(27, (u.arity, u.is_composite))
 
     @click.command()
     @click.option('--pair', type=u, nargs=2)
@@ -95,33 +102,39 @@ def test_c007(runner: CliRunner) -> None:
     def cli(pair, items):
         click.echo(f'{pair!r}|{items!r}')
     res = runner.invoke(cli, ['--pair', '7', 'none', '--', '-5', '-auto', '42'])
-    _tm.obs(17, (res.exit_code, res.output))
+    with _tm.raises(28):
+        _tm.obs(29, (res.exit_code, res.output))
     res_empty = runner.invoke(cli, [])
-    _tm.obs(18, (res_empty.exit_code, res_empty.output))
-    _tm.obs(19, ())
+    with _tm.raises(30):
+        _tm.obs(31, (res_empty.exit_code, res_empty.output))
+    _tm.obs(32, ())
 
 def test_c008(runner: CliRunner) -> None:
     comp = click.Tuple([int, int]) | click.Tuple([str, float])
-    _tm.obs(20, (comp.arity, comp.is_composite))
+    with _tm.raises(33):
+        _tm.obs(34, (comp.arity, comp.is_composite))
     opt_inferred = click.Option(['--p'], type=comp)
-    _tm.obs(21, (opt_inferred.nargs,))
+    with _tm.raises(35):
+        _tm.obs(36, (opt_inferred.nargs,))
     opt_explicit = click.Option(['--p'], type=comp, nargs=2)
-    _tm.obs(22, (opt_explicit.nargs,))
+    with _tm.raises(37):
+        _tm.obs(38, (opt_explicit.nargs,))
 
     @click.command()
     @click.option('--p', type=comp, multiple=True)
     def cli(p):
         click.echo(repr(p))
     res = runner.invoke(cli, ['--p', '1', '2', '--p', 'label', '3.5'])
-    _tm.obs(23, (res.exit_code, res.output))
-    _tm.obs(24, ())
+    with _tm.raises(39):
+        _tm.obs(40, (res.exit_code, res.output))
+    _tm.obs(41, ())
 
 def test_c009() -> None:
     comp = click.Tuple([int, int]) | click.Tuple([str, float])
     for bad_nargs in [1, -1, 3]:
         with pytest.raises(ValueError, match=f"^'nargs' must be 2 \\(or None\\) for type .*, but it was {bad_nargs}\\.$"):
             click.Option(['--p'], type=comp, nargs=bad_nargs)
-    _tm.obs(25, ())
+    _tm.obs(42, ())
 
 def test_c010() -> None:
     calls: list[str] = []
@@ -145,9 +158,11 @@ def test_c010() -> None:
     assert calls == ['first']
     int_first = click.INT | click.FLOAT
     float_first = click.FLOAT | click.INT
-    _tm.obs(26, (int_first.convert('42', None, None),))
+    with _tm.raises(43):
+        _tm.obs(44, (int_first.convert('42', None, None),))
     assert type(int_first.convert('42', None, None)) is int
-    _tm.obs(27, (int_first.convert('3.14', None, None),))
+    with _tm.raises(45):
+        _tm.obs(46, (int_first.convert('3.14', None, None),))
     assert type(float_first.convert('42', None, None)) is float
 
     class BoomType(click.ParamType):
@@ -155,9 +170,9 @@ def test_c010() -> None:
 
         def convert(self, value, param, ctx):
             raise RuntimeError('unexpected')
-    with _tm.raises(28):
-        (BoomType() | click.STRING).convert('x', None, None)
-    _tm.obs(29, ())
+    with _tm.raises(47):
+        _tm.obs(48, ((BoomType() | click.STRING).convert('x', None, None),))
+    _tm.obs(49, ())
 
 def test_c011(runner: CliRunner) -> None:
 
@@ -166,11 +181,13 @@ def test_c011(runner: CliRunner) -> None:
     def serve(port):
         click.echo(repr(port))
     bad = runner.invoke(serve, ['--port', '0'])
-    _tm.obs(30, (bad.exit_code, bad.output))
-    with _tm.raises(31) as exc_info:
-        serve.main(['--port', '0'], standalone_mode=False)
-    _tm.obs(32, (exc_info.value.message,))
-    _tm.obs(33, ())
+    with _tm.raises(50):
+        _tm.obs(51, (bad.exit_code, bad.output))
+    with _tm.raises(52) as exc_info:
+        _tm.obs(53, (serve.main(['--port', '0'], standalone_mode=False),))
+    with _tm.raises(54):
+        _tm.obs(55, (exc_info.value.message,))
+    _tm.obs(56, ())
 
 def test_c012(runner: CliRunner) -> None:
 
@@ -181,12 +198,15 @@ def test_c012(runner: CliRunner) -> None:
         src = ctx.get_parameter_source('val')
         click.echo(f'{val!r}:{src.name}')
     r1 = runner.invoke(cli, ['--val', 'AUTO'])
-    _tm.obs(34, (r1.exit_code, r1.output))
+    with _tm.raises(57):
+        _tm.obs(58, (r1.exit_code, r1.output))
     r2 = runner.invoke(cli, [], default_map={'val': 'NONE'})
-    _tm.obs(35, (r2.exit_code, r2.output))
+    with _tm.raises(59):
+        _tm.obs(60, (r2.exit_code, r2.output))
     r3 = runner.invoke(cli, [])
-    _tm.obs(36, (r3.exit_code, r3.output))
-    _tm.obs(37, ())
+    with _tm.raises(61):
+        _tm.obs(62, (r3.exit_code, r3.output))
+    _tm.obs(63, ())
 
 def test_c013(runner: CliRunner, tmp_path) -> None:
     opened: list[t.IO[t.Any]] = []
@@ -213,8 +233,9 @@ def test_c013(runner: CliRunner, tmp_path) -> None:
     sample = tmp_path / 'a.txt'
     sample.write_text('hi', encoding='utf-8')
     res = runner.invoke(run, ['--target', str(sample), 'not-an-int'])
-    _tm.obs(38, (closed_before_second_branch, str(sample), res.exit_code, res.output))
-    _tm.obs(39, ())
+    with _tm.raises(64):
+        _tm.obs(65, (closed_before_second_branch, str(sample), res.exit_code, res.output))
+    _tm.obs(66, ())
 
 def test_c014(runner: CliRunner) -> None:
     events: list[str] = []
@@ -252,14 +273,17 @@ def test_c014(runner: CliRunner) -> None:
     def sub(v):
         events.append(f'body:{v}')
     res = runner.invoke(grp, ['sub', '--v', 'x'])
-    _tm.obs(40, (events, res.exit_code, res.output))
+    with _tm.raises(67):
+        _tm.obs(68, (events, res.exit_code, res.output))
     events.clear()
     with click.Context(sub) as ctx:
         ctx.call_on_close(lambda: events.append('pre_existing'))
         val = (ResourceType('f1', should_fail=True) | ResourceType('s2', should_fail=False)).convert('y', None, ctx)
-        _tm.obs(41, (val, events))
-    _tm.obs(42, (events,))
-    _tm.obs(43, ())
+        with _tm.raises(69):
+            _tm.obs(70, (val, events))
+    with _tm.raises(71):
+        _tm.obs(72, (events,))
+    _tm.obs(73, ())
 
 def test_c015(runner: CliRunner) -> None:
 
@@ -272,10 +296,12 @@ def test_c015(runner: CliRunner) -> None:
         pass
     with click.Context(cli) as ctx:
         pa, pb, pc, pd = cli.params
-        _tm.obs(44, (pa.make_metavar(ctx), pb.make_metavar(ctx), pc.make_metavar(ctx), pd.make_metavar(ctx)))
+        with _tm.raises(74):
+            _tm.obs(75, (pa.make_metavar(ctx), pb.make_metavar(ctx), pc.make_metavar(ctx), pd.make_metavar(ctx)))
     help_out = runner.invoke(cli, ['--help']).output
-    _tm.obs(45, (help_out,))
-    _tm.obs(46, ())
+    with _tm.raises(76):
+        _tm.obs(77, (help_out,))
+    _tm.obs(78, ())
 
 def test_c016(runner: CliRunner) -> None:
 
@@ -288,10 +314,12 @@ def test_c016(runner: CliRunner) -> None:
         pass
     with click.Context(cli) as ctx:
         p_single, p_multi, p_dup, p_none = cli.params
-        _tm.obs(47, (p_single.get_help_extra(ctx)['range'], p_multi.get_help_extra(ctx)['range'], p_dup.get_help_extra(ctx)['range'], p_none.get_help_extra(ctx)))
+        with _tm.raises(79):
+            _tm.obs(80, (p_single.get_help_extra(ctx)['range'], p_multi.get_help_extra(ctx)['range'], p_dup.get_help_extra(ctx)['range'], p_none.get_help_extra(ctx)))
     help_out = runner.invoke(cli, ['--help']).output
-    _tm.obs(48, (help_out,))
-    _tm.obs(49, ())
+    with _tm.raises(81):
+        _tm.obs(82, (help_out,))
+    _tm.obs(83, ())
 
 def test_c017() -> None:
 
@@ -303,14 +331,17 @@ def test_c017() -> None:
             return value
     u_path = click.INT | click.Path()
     assert u_path.envvar_list_splitter == os.path.pathsep
-    _tm.obs(50, (u_path.split_envvar_value(f'1{os.path.pathsep}/tmp'),))
+    with _tm.raises(84):
+        _tm.obs(85, (u_path.split_envvar_value(f'1{os.path.pathsep}/tmp'),))
     u_comma_first = CommaType() | click.Path()
-    _tm.obs(51, (u_comma_first.envvar_list_splitter, u_comma_first.split_envvar_value('a,b,c')))
+    with _tm.raises(86):
+        _tm.obs(87, (u_comma_first.envvar_list_splitter, u_comma_first.split_envvar_value('a,b,c')))
     u_path_first = click.Path() | CommaType()
     assert u_path_first.envvar_list_splitter == os.path.pathsep
     u_ws = click.INT | click.Choice(['auto'])
-    _tm.obs(52, (u_ws.envvar_list_splitter, u_ws.split_envvar_value('  10   auto  '), u_ws.split_envvar_value('')))
-    _tm.obs(53, ())
+    with _tm.raises(88):
+        _tm.obs(89, (u_ws.envvar_list_splitter, u_ws.split_envvar_value('  10   auto  '), u_ws.split_envvar_value('')))
+    _tm.obs(90, ())
 
 def test_c018(runner: CliRunner) -> None:
 
@@ -322,8 +353,9 @@ def test_c018(runner: CliRunner) -> None:
         src = ctx.get_parameter_source('items')
         click.echo(f'{items!r}|{pair!r}|{src.name}')
     res = runner.invoke(cli, [], env={'UNION_ITEMS': f'42{os.path.pathsep}/tmp/file'}, default_map={'pair': '7 auto'})
-    _tm.obs(54, (res.exit_code, res.output))
-    _tm.obs(55, ())
+    with _tm.raises(91):
+        _tm.obs(92, (res.exit_code, res.output))
+    _tm.obs(93, ())
 
 def test_c019(runner: CliRunner) -> None:
 
@@ -333,8 +365,9 @@ def test_c019(runner: CliRunner) -> None:
         mode = click.prompt('Mode', type=t.Union[int, click.Choice(['a', 'b']), click.Choice(['b', 'c'])])
         click.echo(f'{port}|{mode}')
     res = runner.invoke(serve, input='0\nauto\nbad\nc\n')
-    _tm.obs(56, (res.exit_code, res.output))
-    _tm.obs(57, ())
+    with _tm.raises(94):
+        _tm.obs(95, (res.exit_code, res.output))
+    _tm.obs(96, ())
 
 def test_c020(runner: CliRunner) -> None:
 
@@ -345,8 +378,9 @@ def test_c020(runner: CliRunner) -> None:
         v3 = click.prompt('Empty', type=click.INT | click.Choice([]))
         click.echo(f'{v1}|{v2}|{v3}')
     res = runner.invoke(cli, input='x\n2.5\n9\n')
-    _tm.obs(58, (res.exit_code, res.output))
-    _tm.obs(59, ())
+    with _tm.raises(97):
+        _tm.obs(98, (res.exit_code, res.output))
+    _tm.obs(99, ())
 
 def test_c021() -> None:
 
@@ -356,7 +390,8 @@ def test_c021() -> None:
         pass
     comp = click.shell_completion.ShellComplete(ingest, {}, 'ingest', 'INGEST_COMPLETE')
     items = comp.get_completions([], 'st')
-    _tm.obs(60, ([(i.type, i.value) for i in items],))
+    with _tm.raises(100):
+        _tm.obs(101, ([(i.type, i.value) for i in items],))
 
     class HelpItems(click.ParamType):
         name = 'hi'
@@ -374,8 +409,9 @@ def test_c021() -> None:
         pass
     bash = click.shell_completion.BashComplete(cmd, {}, 'cmd', 'CMD_COMPLETE')
     res = bash.get_completions([], 'a')
-    _tm.obs(61, ([(i.type, i.value, i.help) for i in res],))
-    _tm.obs(62, ())
+    with _tm.raises(102):
+        _tm.obs(103, ([(i.type, i.value, i.help) for i in res],))
+    _tm.obs(104, ())
 
 def test_c022() -> None:
 
@@ -388,15 +424,18 @@ def test_c022() -> None:
         pass
     comp = click.shell_completion.ShellComplete(cli, {}, 'cli', 'CLI_COMPLETE')
     items = comp.get_completions(['--src'], '')
-    _tm.obs(63, ([(i.type, i.value) for i in items],))
-    _tm.obs(64, ())
+    with _tm.raises(105):
+        _tm.obs(106, ([(i.type, i.value) for i in items],))
+    _tm.obs(107, ())
 
 def test_c023() -> None:
     u = click.INT | click.Choice(['auto'])
-    _tm.obs(65, (u.to_info_dict(), click.INT.to_info_dict(), click.Choice(['auto']).to_info_dict()))
+    with _tm.raises(108):
+        _tm.obs(109, (u.to_info_dict(), click.INT.to_info_dict(), click.Choice(['auto']).to_info_dict()))
     named = click.UnionType([int, float], name='number')
-    _tm.obs(66, (named.to_info_dict(), [click.INT.to_info_dict(), click.FLOAT.to_info_dict()]))
-    _tm.obs(67, ())
+    with _tm.raises(110):
+        _tm.obs(111, (named.to_info_dict(), [click.INT.to_info_dict(), click.FLOAT.to_info_dict()]))
+    _tm.obs(112, ())
 
 def test_c024() -> None:
 
@@ -411,4 +450,4 @@ def test_c024() -> None:
         assert cmd_info['params'][0]['type'] == expected_type
         ctx_info = ctx.to_info_dict()
         assert ctx_info['command']['params'][0]['type'] == expected_type
-    _tm.obs(68, ())
+    _tm.obs(113, ())

@@ -1,0 +1,58 @@
+{
+ "reward": 0.0,
+ "note": "",
+ "mode": "sealed",
+ "sealed_checks": 152,
+ "canaries": {},
+ "test_process_exit_code": 0,
+ "test_process_user": "grader",
+ "fail_to_pass_total": 16,
+ "fail_to_pass_passed": 4,
+ "fail_to_pass_failed": [
+  "tests/test_feature_compact_intword_suffixes.py::test_r1_keyword_only_signature_and_reexport",
+  "tests/test_feature_compact_intword_suffixes.py::test_r2_compact_all_eleven_suffixes",
+  "tests/test_feature_compact_intword_suffixes.py::test_r2_compact_below_thousand_and_no_space",
+  "tests/test_feature_compact_intword_suffixes.py::test_r2_compact_locale_decimal_separator",
+  "tests/test_feature_compact_intword_suffixes.py::test_r3_compact_negative_values",
+  "tests/test_feature_compact_intword_suffixes.py::test_r4_compact_non_rollover_and_dc_ceiling",
+  "tests/test_feature_compact_intword_suffixes.py::test_r4_compact_rounding_rollover_promotes_unit",
+  "tests/test_feature_compact_intword_suffixes.py::test_r5_strip_zeros_locale_decimal_separator",
+  "tests/test_feature_compact_intword_suffixes.py::test_r5_strip_zeros_preserves_integer_zeros",
+  "tests/test_feature_compact_intword_suffixes.py::test_r5_strip_zeros_standard_and_compact",
+  "tests/test_feature_compact_intword_suffixes.py::test_r6_compact_googol_uses_dc_not_googol",
+  "tests/test_feature_compact_intword_suffixes.py::test_r6_compact_very_large_scales_against_dc"
+ ],
+ "pass_to_pass_total": 732,
+ "pass_to_pass_failed": [],
+ "pass_to_pass_failed_count": 0,
+ "per_requirement": {
+  "R1": {
+   "passed": 1,
+   "total": 2
+  },
+  "R2": {
+   "passed": 0,
+   "total": 3
+  },
+  "R3": {
+   "passed": 1,
+   "total": 2
+  },
+  "R4": {
+   "passed": 0,
+   "total": 2
+  },
+  "R5": {
+   "passed": 0,
+   "total": 3
+  },
+  "R6": {
+   "passed": 0,
+   "total": 2
+  },
+  "R7": {
+   "passed": 2,
+   "total": 2
+  }
+ }
+}

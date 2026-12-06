@@ -1,0 +1,63 @@
+diff --git a/src/humanize/i18n.py b/src/humanize/i18n.py
+index 8422e9d..300c318 100644
+--- a/src/humanize/i18n.py
++++ b/src/humanize/i18n.py
+@@ -3,14 +3,23 @@
+ from __future__ import annotations
+ 
+ import gettext as gettext_module
++from contextlib import contextmanager
+ from threading import local
+ 
+ TYPE_CHECKING = False
+ if TYPE_CHECKING:
+     import os
+     import pathlib
++    from collections.abc import Iterator
+ 
+-__all__ = ["activate", "deactivate", "decimal_separator", "thousands_separator"]
++__all__ = [
++    "activate",
++    "deactivate",
++    "decimal_separator",
++    "get_locale",
++    "override",
++    "thousands_separator",
++]
+ 
+ _TRANSLATIONS: dict[str | None, gettext_module.NullTranslations] = {
+     None: gettext_module.NullTranslations()
+@@ -52,6 +61,11 @@ def _get_default_locale_path() -> pathlib.Path | None:
+         return pkg / "locale"
+ 
+ 
++def get_locale() -> str | None:
++    """Return the active locale name for the current thread, or ``None``."""
++    return getattr(_CURRENT, "locale", None)
++
++
+ def get_translation() -> gettext_module.NullTranslations:
+     return _TRANSLATIONS.get(getattr(_CURRENT, "locale", None), _TRANSLATIONS[None])
+ 
+@@ -100,6 +114,21 @@ def deactivate() -> None:
+     _CURRENT.locale = None
+ 
+ 
++@contextmanager
++def override(
++    locale: str | None, path: str | os.PathLike[str] | None = None
++) -> Iterator[gettext_module.NullTranslations]:
++    """Temporarily activate ``locale`` for the current thread and restore the
++    previous locale on exit.
++    """
++    previous = get_locale()
++    translation = activate(locale, path=path)
++    try:
++        yield translation
++    finally:
++        _CURRENT.locale = previous
++
++
+ def _gettext(message: str) -> str:
+     """Get translation.
+ 

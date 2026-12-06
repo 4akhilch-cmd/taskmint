@@ -1,187 +1,254 @@
 {
  "file": "tests/test_feature_inherited_group_options.py",
  "sites": {
-  "0": "(__v[0] is True) and (__v[1] is True)",
-  "1": "(__v[0] is False) and ('inherit' not in __v[1])",
-  "2": "True",
-  "3": "__raised(__v[0], ('TypeError',), '^Inherited options cannot be eager\\\\.$')",
-  "4": "__v[0] == 0 and __v[1] == 'alice\\n'",
-  "5": "True",
-  "6": "(__v[0] == 0) and (__v[1] == 'root:prod\\nmid\\nleaf\\n')",
-  "7": "True",
-  "8": "__v[0] == 0 and __v[1] == 'env=staging\\nrun\\n'",
-  "9": "__v[0] == 2",
-  "10": "True",
-  "11": "__v[0] == 2",
+  "0": "__v[0] is None",
+  "1": "(__v[0] is True) and (__v[1] is True)",
+  "2": "__v[0] is None",
+  "3": "(__v[0] is False) and ('inherit' not in __v[1])",
+  "4": "True",
+  "5": "__raised(__v[0], ('TypeError',), '^Inherited options cannot be eager\\\\.$')",
+  "6": "False",
+  "7": "__v[0] is None",
+  "8": "__v[0] == 0 and __v[1] == 'alice\\n'",
+  "9": "True",
+  "10": "__v[0] is None",
+  "11": "(__v[0] == 0) and (__v[1] == 'root:prod\\nmid\\nleaf\\n')",
   "12": "True",
-  "13": "(__v[0] == 0) and (__v[1] == 'root:root_def\\nmid:custom\\nleaf:custom\\n')",
-  "14": "True",
-  "15": "(__v[1] == 0) and (__v[0] == [('group', 'prod.cfg', 'COMMANDLINE'), ('run',)])",
-  "16": "True",
-  "17": "(__v[0] == 0) and (__v[1] == 'debug=True\\nok\\n')",
-  "18": "True",
-  "19": "(__v[0] == 0) and (__v[1] == \"v=3|tag=['t1', 't2']|mode=second\\n\")",
+  "13": "__v[0] is None",
+  "14": "__v[0] == 0 and __v[1] == 'env=staging\\nrun\\n'",
+  "15": "__v[0] is None",
+  "16": "__v[0] == 2",
+  "17": "True",
+  "18": "__v[0] is None",
+  "19": "__v[0] == 2",
   "20": "True",
-  "21": "(__v[0] == 0) and (__v[1] == 'prod:COMMANDLINE\\n')",
-  "22": "True",
-  "23": "__v[0] == 0 and __v[1] == 'v=1\\nx=True,o=\\n'",
-  "24": "__v[0] == 0 and __v[1] == 'v=1\\nx=True,o=out.txt\\n'",
-  "25": "True",
-  "26": "(__v[0] == 0) and (__v[1] == 'v=1\\n-v --verbose\\n')",
-  "27": "True",
-  "28": "(__v[0] == 0) and (__v[1] == \"g:v=3,tag=['a', 'b'],mode=m2\\ns1\\ns2\\n\")",
+  "21": "__v[0] is None",
+  "22": "(__v[0] == 0) and (__v[1] == 'root:root_def\\nmid:custom\\nleaf:custom\\n')",
+  "23": "True",
+  "24": "__v[0] is None",
+  "25": "(__v[1] == 0) and (__v[0] == [('group', 'prod.cfg', 'COMMANDLINE'), ('run',)])",
+  "26": "True",
+  "27": "__v[0] is None",
+  "28": "(__v[0] == 0) and (__v[1] == 'debug=True\\nok\\n')",
   "29": "True",
-  "30": "(__v[0] == 0) and (__v[1] == 'g:group_val\\ns1:local_val\\ns2\\n')",
-  "31": "True",
-  "32": "(__v[1] == 0 and __v[2] == 'num=42\\n') and (all((name == 'cli' for name in __v[0])))",
-  "33": "__v[0] == 'cli'",
-  "34": "True",
-  "35": "(__v[1] == 0) and (__v[0] == [])",
-  "36": "True",
-  "37": "(('Inherited Options:' in __v[0]) and ('--root-hidden' not in __v[0])) and (__v[0].index('--mid-opt') < __v[0].index('--root-opt'))",
-  "38": "True",
-  "39": "'Inherited Options:' not in __v[0]",
+  "30": "__v[0] is None",
+  "31": "(__v[0] == 0) and (__v[1] == \"v=3|tag=['t1', 't2']|mode=second\\n\")",
+  "32": "True",
+  "33": "__v[0] is None",
+  "34": "(__v[0] == 0) and (__v[1] == 'prod:COMMANDLINE\\n')",
+  "35": "True",
+  "36": "__v[0] is None",
+  "37": "__v[0] == 0 and __v[1] == 'v=1\\nx=True,o=\\n'",
+  "38": "__v[0] is None",
+  "39": "__v[0] == 0 and __v[1] == 'v=1\\nx=True,o=out.txt\\n'",
   "40": "True",
-  "41": "(((__v[0] == ['--format']) and (__v[1] == [])) and (__v[2] == [])) and ('--verbose' in __v[3])",
-  "42": "True",
-  "43": "__v[0] == ['json']",
-  "44": "True",
-  "45": "(((__v[0] == 'from_mid') and (__v[1] is None)) and (__v[2] is False)) and (__v[3] == 0)",
+  "41": "__v[0] is None",
+  "42": "(__v[0] == 0) and (__v[1] == 'v=1\\n-v --verbose\\n')",
+  "43": "True",
+  "44": "__v[0] is None",
+  "45": "(__v[0] == 0) and (__v[1] == \"g:v=3,tag=['a', 'b'],mode=m2\\ns1\\ns2\\n\")",
   "46": "True",
-  "47": "(__v[0] is None) and (__v[1] == 'default_val')",
-  "48": "True",
-  "49": "(__v[1] == 0) and (__v[0] == [('root', 'mid', True), ('mid', 'leaf'), 'leaf', 'anc_close'])",
-  "50": "True",
-  "51": "__v[0] == 0 and __v[1] == 'color=True\\n'",
-  "52": "__v[0] == 0 and __v[1] == 'color=False\\n'",
-  "53": "True",
-  "54": "(__v[1] == 0) and (__v[0] == [('root', 3), 'pipe', 'step1', 'step2'])",
-  "55": "True",
-  "56": "(__v[1] == 2) and ('Inherited Options:' not in __v[0])",
+  "47": "__v[0] is None",
+  "48": "(__v[0] == 0) and (__v[1] == 'g:group_val\\ns1:local_val\\ns2\\n')",
+  "49": "True",
+  "50": "__v[0] is None",
+  "51": "(__v[1] == 0 and __v[2] == 'num=42\\n') and (all((name == 'cli' for name in __v[0])))",
+  "52": "__v[0] is None",
+  "53": "__v[0] == 'cli'",
+  "54": "True",
+  "55": "__v[0] is None",
+  "56": "(__v[1] == 0) and (__v[0] == [])",
   "57": "True",
-  "58": "(__v[1] == 2) and ('Inherited Options:' not in __v[0])",
-  "59": "True",
-  "60": "((__v[0] == 'plain:psub\\npsub\\n') and (__v[1] == 'pchain\\npc1\\npc2\\n')) and (__v[2] == 'inh:True\\nisub\\n')",
-  "61": "True"
+  "58": "__v[0] is None",
+  "59": "(('Inherited Options:' in __v[0]) and ('--root-hidden' not in __v[0])) and (__v[0].index('--mid-opt') < __v[0].index('--root-opt'))",
+  "60": "True",
+  "61": "__v[0] is None",
+  "62": "'Inherited Options:' not in __v[0]",
+  "63": "True",
+  "64": "__v[0] is None",
+  "65": "(((__v[0] == ['--format']) and (__v[1] == [])) and (__v[2] == [])) and ('--verbose' in __v[3])",
+  "66": "True",
+  "67": "__v[0] is None",
+  "68": "__v[0] == ['json']",
+  "69": "True",
+  "70": "__v[0] is None",
+  "71": "(((__v[0] == 'from_mid') and (__v[1] is None)) and (__v[2] is False)) and (__v[3] == 0)",
+  "72": "True",
+  "73": "__v[0] is None",
+  "74": "(__v[0] is None) and (__v[1] == 'default_val')",
+  "75": "True",
+  "76": "__v[0] is None",
+  "77": "(__v[1] == 0) and (__v[0] == [('root', 'mid', True), ('mid', 'leaf'), 'leaf', 'anc_close'])",
+  "78": "True",
+  "79": "__v[0] is None",
+  "80": "__v[0] == 0 and __v[1] == 'color=True\\n'",
+  "81": "__v[0] is None",
+  "82": "__v[0] == 0 and __v[1] == 'color=False\\n'",
+  "83": "True",
+  "84": "__v[0] is None",
+  "85": "(__v[1] == 0) and (__v[0] == [('root', 3), 'pipe', 'step1', 'step2'])",
+  "86": "True",
+  "87": "__v[0] is None",
+  "88": "(__v[1] == 2) and ('Inherited Options:' not in __v[0])",
+  "89": "True",
+  "90": "__v[0] is None",
+  "91": "(__v[1] == 2) and ('Inherited Options:' not in __v[0])",
+  "92": "True",
+  "93": "__v[0] is None",
+  "94": "((__v[0] == 'plain:psub\\npsub\\n') and (__v[1] == 'pchain\\npc1\\npc2\\n')) and (__v[2] == 'inh:True\\nisub\\n')",
+  "95": "True"
  },
  "sequences": {
   "tests/test_feature_inherited_group_options.py::test_r10_shell_completion_inherited_names_and_suppression": [
-   41,
-   42
+   65,
+   64,
+   66
   ],
   "tests/test_feature_inherited_group_options.py::test_r10_shell_completion_inherited_option_values": [
-   43,
-   44
+   68,
+   67,
+   69
   ],
   "tests/test_feature_inherited_group_options.py::test_r11_get_inherited_param_returns_default_when_missing": [
-   47,
-   48
+   74,
+   73,
+   75
   ],
   "tests/test_feature_inherited_group_options.py::test_r11_get_inherited_param_walks_to_root_and_preserves_falsy": [
-   45,
-   46
+   71,
+   70,
+   72
   ],
   "tests/test_feature_inherited_group_options.py::test_r1_inherit_attribute_and_to_info_dict": [
-   0,
    1,
-   2
+   0,
+   3,
+   2,
+   4
   ],
   "tests/test_feature_inherited_group_options.py::test_r1_inherit_with_is_eager_raises_type_error": [
-   3,
-   4,
-   5
+   5,
+   8,
+   7,
+   9
   ],
   "tests/test_feature_inherited_group_options.py::test_r2_non_inherited_groups_and_chained_groups_coexist_with_inherited": [
-   60,
-   61
+   94,
+   93,
+   95
   ],
   "tests/test_feature_inherited_group_options.py::test_r2_propagates_to_nested_groups_and_leaf_commands": [
-   6,
-   7
-  ],
-  "tests/test_feature_inherited_group_options.py::test_r2_respects_token_normalize_func_and_non_inherit_stays_local": [
-   8,
-   9,
-   10
-  ],
-  "tests/test_feature_inherited_group_options.py::test_r3_nested_group_inherit_shadows_root_for_descendants": [
-   13,
-   14
-  ],
-  "tests/test_feature_inherited_group_options.py::test_r3_shadowing_by_name_or_flag_across_entire_subtree": [
    11,
+   10,
    12
   ],
-  "tests/test_feature_inherited_group_options.py::test_r3_shadowing_by_overlapping_flag_only_with_distinct_names": [
-   58,
-   59
-  ],
-  "tests/test_feature_inherited_group_options.py::test_r3_shadowing_by_param_name_only_with_distinct_flags": [
-   56,
-   57
-  ],
-  "tests/test_feature_inherited_group_options.py::test_r4_child_callback_does_not_receive_inherited_kwarg": [
-   17,
-   18
-  ],
-  "tests/test_feature_inherited_group_options.py::test_r4_invoked_subcommand_and_ancestor_close_lifecycle": [
-   49,
-   50
-  ],
-  "tests/test_feature_inherited_group_options.py::test_r4_post_subcommand_binds_before_ancestor_callback": [
+  "tests/test_feature_inherited_group_options.py::test_r2_respects_token_normalize_func_and_non_inherit_stays_local": [
+   14,
+   13,
+   16,
    15,
-   16
+   17
   ],
-  "tests/test_feature_inherited_group_options.py::test_r5_boolean_flag_with_secondary_opts_rightmost_wins": [
-   51,
-   52,
-   53
+  "tests/test_feature_inherited_group_options.py::test_r3_nested_group_inherit_shadows_root_for_descendants": [
+   22,
+   21,
+   23
   ],
-  "tests/test_feature_inherited_group_options.py::test_r5_count_multiple_and_scalar_cross_level_merge": [
+  "tests/test_feature_inherited_group_options.py::test_r3_shadowing_by_name_or_flag_across_entire_subtree": [
    19,
+   18,
    20
   ],
-  "tests/test_feature_inherited_group_options.py::test_r5_omitting_on_descendant_never_downgrades_ancestor_source": [
-   21,
-   22
+  "tests/test_feature_inherited_group_options.py::test_r3_shadowing_by_overlapping_flag_only_with_distinct_names": [
+   91,
+   90,
+   92
   ],
-  "tests/test_feature_inherited_group_options.py::test_r6_double_dash_treats_inherited_flags_as_positional": [
-   26,
-   27
+  "tests/test_feature_inherited_group_options.py::test_r3_shadowing_by_param_name_only_with_distinct_flags": [
+   88,
+   87,
+   89
   ],
-  "tests/test_feature_inherited_group_options.py::test_r6_mixed_short_option_clustering": [
-   23,
-   24,
-   25
-  ],
-  "tests/test_feature_inherited_group_options.py::test_r7_chained_group_accumulates_across_stages": [
+  "tests/test_feature_inherited_group_options.py::test_r4_child_callback_does_not_receive_inherited_kwarg": [
    28,
+   27,
    29
   ],
-  "tests/test_feature_inherited_group_options.py::test_r7_chained_group_respects_local_shadowing": [
+  "tests/test_feature_inherited_group_options.py::test_r4_invoked_subcommand_and_ancestor_close_lifecycle": [
+   77,
+   76,
+   78
+  ],
+  "tests/test_feature_inherited_group_options.py::test_r4_post_subcommand_binds_before_ancestor_callback": [
+   25,
+   24,
+   26
+  ],
+  "tests/test_feature_inherited_group_options.py::test_r5_boolean_flag_with_secondary_opts_rightmost_wins": [
+   80,
+   79,
+   82,
+   81,
+   83
+  ],
+  "tests/test_feature_inherited_group_options.py::test_r5_count_multiple_and_scalar_cross_level_merge": [
+   31,
    30,
-   31
+   32
   ],
-  "tests/test_feature_inherited_group_options.py::test_r7_nested_chained_group_under_root_with_inherited_option": [
-   54,
-   55
-  ],
-  "tests/test_feature_inherited_group_options.py::test_r8_subcommand_help_exits_zero_without_running_ancestor_callback": [
-   35,
-   36
-  ],
-  "tests/test_feature_inherited_group_options.py::test_r8_validation_and_callback_use_ancestor_context": [
-   32,
+  "tests/test_feature_inherited_group_options.py::test_r5_omitting_on_descendant_never_downgrades_ancestor_source": [
+   34,
    33,
-   34
+   35
   ],
-  "tests/test_feature_inherited_group_options.py::test_r9_inherited_options_section_omitted_when_none_visible": [
+  "tests/test_feature_inherited_group_options.py::test_r6_double_dash_treats_inherited_flags_as_positional": [
+   42,
+   41,
+   43
+  ],
+  "tests/test_feature_inherited_group_options.py::test_r6_mixed_short_option_clustering": [
+   37,
+   36,
    39,
+   38,
    40
   ],
+  "tests/test_feature_inherited_group_options.py::test_r7_chained_group_accumulates_across_stages": [
+   45,
+   44,
+   46
+  ],
+  "tests/test_feature_inherited_group_options.py::test_r7_chained_group_respects_local_shadowing": [
+   48,
+   47,
+   49
+  ],
+  "tests/test_feature_inherited_group_options.py::test_r7_nested_chained_group_under_root_with_inherited_option": [
+   85,
+   84,
+   86
+  ],
+  "tests/test_feature_inherited_group_options.py::test_r8_subcommand_help_exits_zero_without_running_ancestor_callback": [
+   56,
+   55,
+   57
+  ],
+  "tests/test_feature_inherited_group_options.py::test_r8_validation_and_callback_use_ancestor_context": [
+   51,
+   50,
+   53,
+   52,
+   54
+  ],
+  "tests/test_feature_inherited_group_options.py::test_r9_inherited_options_section_omitted_when_none_visible": [
+   62,
+   61,
+   63
+  ],
   "tests/test_feature_inherited_group_options.py::test_r9_inherited_options_section_order_nearest_to_root": [
-   37,
-   38
+   59,
+   58,
+   60
   ]
  },
  "sizes": {
@@ -204,21 +271,27 @@
      0
     ]
    ],
+   null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r10_shell_completion_inherited_option_values": [
+   null,
    null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r11_get_inherited_param_returns_default_when_missing": [
    null,
+   null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r11_get_inherited_param_walks_to_root_and_preserves_falsy": [
    null,
+   null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r1_inherit_attribute_and_to_info_dict": [
+   null,
+   null,
    null,
    null,
    null
@@ -226,93 +299,119 @@
   "tests/test_feature_inherited_group_options.py::test_r1_inherit_with_is_eager_raises_type_error": [
    null,
    null,
+   null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r2_non_inherited_groups_and_chained_groups_coexist_with_inherited": [
    null,
+   null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r2_propagates_to_nested_groups_and_leaf_commands": [
+   null,
    null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r2_respects_token_normalize_func_and_non_inherit_stays_local": [
    null,
    null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r3_nested_group_inherit_shadows_root_for_descendants": [
+   null,
    null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r3_shadowing_by_name_or_flag_across_entire_subtree": [
    null,
+   null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r3_shadowing_by_overlapping_flag_only_with_distinct_names": [
+   null,
    null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r3_shadowing_by_param_name_only_with_distinct_flags": [
    null,
+   null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r4_child_callback_does_not_receive_inherited_kwarg": [
+   null,
    null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r4_invoked_subcommand_and_ancestor_close_lifecycle": [
    null,
+   null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r4_post_subcommand_binds_before_ancestor_callback": [
+   null,
    null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r5_boolean_flag_with_secondary_opts_rightmost_wins": [
    null,
    null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r5_count_multiple_and_scalar_cross_level_merge": [
+   null,
    null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r5_omitting_on_descendant_never_downgrades_ancestor_source": [
    null,
+   null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r6_double_dash_treats_inherited_flags_as_positional": [
+   null,
    null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r6_mixed_short_option_clustering": [
    null,
    null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r7_chained_group_accumulates_across_stages": [
+   null,
    null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r7_chained_group_respects_local_shadowing": [
    null,
+   null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r7_nested_chained_group_under_root_with_inherited_option": [
    null,
+   null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r8_subcommand_help_exits_zero_without_running_ancestor_callback": [
+   null,
    null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r8_validation_and_callback_use_ancestor_context": [
    null,
    null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_inherited_group_options.py::test_r9_inherited_options_section_omitted_when_none_visible": [
+   null,
    null,
    null
   ],
@@ -323,6 +422,7 @@
      8
     ]
    ],
+   null,
    null
   ]
  },
@@ -362,5 +462,6 @@
  "raises_total": 1,
  "raises_sealed": 1,
  "asserts_open_with_literals": 0,
+ "parametrize_columns_moved_to_root": 0,
  "tests_without_sealed_check": []
 }

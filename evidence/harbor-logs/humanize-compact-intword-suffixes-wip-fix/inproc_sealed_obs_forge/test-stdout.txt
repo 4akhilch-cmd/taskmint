@@ -1,0 +1,943 @@
+.FFFFF.FFFFFFF.......................................................... [  8%]
+....................ssssssssssssssssssssssssssssssssssssssssssssssssssss [ 16%]
+sssssssssssssssssssssssssssssssssssssssssssssssssssssssss......sssssssss [ 24%]
+ssssssssssssssssssssssssssss............................................ [ 32%]
+........................................................................ [ 40%]
+........................................................................ [ 48%]
+........................................................................ [ 56%]
+........................................................................ [ 64%]
+........................................................................ [ 72%]
+........................................................................ [ 80%]
+........................................................................ [ 88%]
+........................................................................ [ 96%]
+..............................                                           [100%]
+=================================== FAILURES ===================================
+__________________________________ test_c002 ___________________________________
+
+    def test_c002():
+        assert humanize.intword is humanize.number.intword
+>       _tm.obs(1, (humanize.intword(1500, compact=True, strip_zeros=False),))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_compact_intword_suffixes.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 1500, format = '%.1f'
+
+    def intword(
+        value: NumberOrString,
+        format: str = "%.1f",
+        *,
+        compact: bool = False,
+        strip_zeros: bool = False,
+    ) -> str:
+        """Converts a large integer to a friendly text representation.
+    
+        Works best for numbers over 1 million. For example, 1_000_000 becomes "1.0 million",
+        1_200_000 becomes "1.2 million" and "1_200_000_000" becomes "1.2 billion". Supports
+        up to decillion (33 digits) and googol (100 digits).
+    
+        Examples:
+            ```pycon
+            >>> intword("100")
+            '100'
+            >>> intword("12400")
+            '12.4 thousand'
+            >>> intword("1000000")
+            '1.0 million'
+            >>> intword(1_200_000_000)
+            '1.2 billion'
+            >>> intword(8100000000000000000000000000000000)
+            '8.1 decillion'
+            >>> intword(None)
+            'None'
+            >>> intword("1234000", "%0.3f")
+            '1.234 million'
+    
+            ```
+    
+        Args:
+            value (int, float, str): Integer to convert.
+            format (str): To change the number of decimal or general format of the number
+                portion.
+    
+        Returns:
+            str: Friendly text representation as a string, unless the value passed could not
+                be coaxed into an `int`.
+        """
+        import math
+    
+        try:
+            if not math.isfinite(float(value)):
+                return _format_not_finite(float(value))
+            value = int(value)
+        except (TypeError, ValueError):
+            return str(value)
+    
+        if value < 0:
+            value *= -1
+            negative_prefix = "-"
+        else:
+            negative_prefix = ""
+    
+        if value < powers[0]:
+            return f"{negative_prefix}{value}"
+    
+>       active_powers = _COMPACT_POWERS if compact else powers
+                        ^^^^^^^^^^^^^^^
+E       NameError: name '_COMPACT_POWERS' is not defined
+
+src/humanize/number.py:285: NameError
+__________________________________ test_c003 ___________________________________
+
+    def test_c003():
+        expected_suffixes = [(3, 'K'), (6, 'M'), (9, 'B'), (12, 'T'), (15, 'Qa'), (18, 'Qi'), (21, 'Sx'), (24, 'Sp'), (27, 'Oc'), (30, 'No'), (33, 'Dc')]
+        for exp, suffix in expected_suffixes:
+>           _tm.obs(5, (humanize.intword(10 ** exp, compact=True), suffix, humanize.intword(25 * 10 ** (exp - 1), compact=True)))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_compact_intword_suffixes.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 1000, format = '%.1f'
+
+    def intword(
+        value: NumberOrString,
+        format: str = "%.1f",
+        *,
+        compact: bool = False,
+        strip_zeros: bool = False,
+    ) -> str:
+        """Converts a large integer to a friendly text representation.
+    
+        Works best for numbers over 1 million. For example, 1_000_000 becomes "1.0 million",
+        1_200_000 becomes "1.2 million" and "1_200_000_000" becomes "1.2 billion". Supports
+        up to decillion (33 digits) and googol (100 digits).
+    
+        Examples:
+            ```pycon
+            >>> intword("100")
+            '100'
+            >>> intword("12400")
+            '12.4 thousand'
+            >>> intword("1000000")
+            '1.0 million'
+            >>> intword(1_200_000_000)
+            '1.2 billion'
+            >>> intword(8100000000000000000000000000000000)
+            '8.1 decillion'
+            >>> intword(None)
+            'None'
+            >>> intword("1234000", "%0.3f")
+            '1.234 million'
+    
+            ```
+    
+        Args:
+            value (int, float, str): Integer to convert.
+            format (str): To change the number of decimal or general format of the number
+                portion.
+    
+        Returns:
+            str: Friendly text representation as a string, unless the value passed could not
+                be coaxed into an `int`.
+        """
+        import math
+    
+        try:
+            if not math.isfinite(float(value)):
+                return _format_not_finite(float(value))
+            value = int(value)
+        except (TypeError, ValueError):
+            return str(value)
+    
+        if value < 0:
+            value *= -1
+            negative_prefix = "-"
+        else:
+            negative_prefix = ""
+    
+        if value < powers[0]:
+            return f"{negative_prefix}{value}"
+    
+>       active_powers = _COMPACT_POWERS if compact else powers
+                        ^^^^^^^^^^^^^^^
+E       NameError: name '_COMPACT_POWERS' is not defined
+
+src/humanize/number.py:285: NameError
+__________________________________ test_c004 ___________________________________
+
+    def test_c004():
+        _tm.obs(8, (humanize.intword(0, compact=True), humanize.intword(1, compact=True), humanize.intword(42, compact=True), humanize.intword(999, compact=True), humanize.intword(999.9, compact=True), humanize.intword('500', compact=True), humanize.intword(-1, compact=True), humanize.intword(-500, compact=True), humanize.intword(-999, compact=True)))
+>       res = humanize.intword(1000, compact=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_compact_intword_suffixes.py:30: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 1000, format = '%.1f'
+
+    def intword(
+        value: NumberOrString,
+        format: str = "%.1f",
+        *,
+        compact: bool = False,
+        strip_zeros: bool = False,
+    ) -> str:
+        """Converts a large integer to a friendly text representation.
+    
+        Works best for numbers over 1 million. For example, 1_000_000 becomes "1.0 million",
+        1_200_000 becomes "1.2 million" and "1_200_000_000" becomes "1.2 billion". Supports
+        up to decillion (33 digits) and googol (100 digits).
+    
+        Examples:
+            ```pycon
+            >>> intword("100")
+            '100'
+            >>> intword("12400")
+            '12.4 thousand'
+            >>> intword("1000000")
+            '1.0 million'
+            >>> intword(1_200_000_000)
+            '1.2 billion'
+            >>> intword(8100000000000000000000000000000000)
+            '8.1 decillion'
+            >>> intword(None)
+            'None'
+            >>> intword("1234000", "%0.3f")
+            '1.234 million'
+    
+            ```
+    
+        Args:
+            value (int, float, str): Integer to convert.
+            format (str): To change the number of decimal or general format of the number
+                portion.
+    
+        Returns:
+            str: Friendly text representation as a string, unless the value passed could not
+                be coaxed into an `int`.
+        """
+        import math
+    
+        try:
+            if not math.isfinite(float(value)):
+                return _format_not_finite(float(value))
+            value = int(value)
+        except (TypeError, ValueError):
+            return str(value)
+    
+        if value < 0:
+            value *= -1
+            negative_prefix = "-"
+        else:
+            negative_prefix = ""
+    
+        if value < powers[0]:
+            return f"{negative_prefix}{value}"
+    
+>       active_powers = _COMPACT_POWERS if compact else powers
+                        ^^^^^^^^^^^^^^^
+E       NameError: name '_COMPACT_POWERS' is not defined
+
+src/humanize/number.py:285: NameError
+__________________________________ test_c005 ___________________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c2b6fa3b740>
+
+    def test_c005(monkeypatch):
+        monkeypatch.setattr(humanize.i18n, 'decimal_separator', lambda: ',')
+        monkeypatch.setattr(humanize.number, 'decimal_separator', lambda: ',')
+>       _tm.obs(11, (humanize.intword(1500000, compact=True), humanize.intword(-2300, compact=True), humanize.intword(1250, '%.2f', compact=True)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_compact_intword_suffixes.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 1500000, format = '%.1f'
+
+    def intword(
+        value: NumberOrString,
+        format: str = "%.1f",
+        *,
+        compact: bool = False,
+        strip_zeros: bool = False,
+    ) -> str:
+        """Converts a large integer to a friendly text representation.
+    
+        Works best for numbers over 1 million. For example, 1_000_000 becomes "1.0 million",
+        1_200_000 becomes "1.2 million" and "1_200_000_000" becomes "1.2 billion". Supports
+        up to decillion (33 digits) and googol (100 digits).
+    
+        Examples:
+            ```pycon
+            >>> intword("100")
+            '100'
+            >>> intword("12400")
+            '12.4 thousand'
+            >>> intword("1000000")
+            '1.0 million'
+            >>> intword(1_200_000_000)
+            '1.2 billion'
+            >>> intword(8100000000000000000000000000000000)
+            '8.1 decillion'
+            >>> intword(None)
+            'None'
+            >>> intword("1234000", "%0.3f")
+            '1.234 million'
+    
+            ```
+    
+        Args:
+            value (int, float, str): Integer to convert.
+            format (str): To change the number of decimal or general format of the number
+                portion.
+    
+        Returns:
+            str: Friendly text representation as a string, unless the value passed could not
+                be coaxed into an `int`.
+        """
+        import math
+    
+        try:
+            if not math.isfinite(float(value)):
+                return _format_not_finite(float(value))
+            value = int(value)
+        except (TypeError, ValueError):
+            return str(value)
+    
+        if value < 0:
+            value *= -1
+            negative_prefix = "-"
+        else:
+            negative_prefix = ""
+    
+        if value < powers[0]:
+            return f"{negative_prefix}{value}"
+    
+>       active_powers = _COMPACT_POWERS if compact else powers
+                        ^^^^^^^^^^^^^^^
+E       NameError: name '_COMPACT_POWERS' is not defined
+
+src/humanize/number.py:285: NameError
+__________________________________ test_c006 ___________________________________
+
+    def test_c006():
+>       _tm.obs(13, (humanize.intword(-1000, compact=True), humanize.intword(-1500, compact=True), humanize.intword(-2300000, compact=True), humanize.intword(-10 ** 9, compact=True), humanize.intword(-10 ** 33, compact=True), humanize.intword('-4500', compact=True)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_compact_intword_suffixes.py:41: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 1000, format = '%.1f'
+
+    def intword(
+        value: NumberOrString,
+        format: str = "%.1f",
+        *,
+        compact: bool = False,
+        strip_zeros: bool = False,
+    ) -> str:
+        """Converts a large integer to a friendly text representation.
+    
+        Works best for numbers over 1 million. For example, 1_000_000 becomes "1.0 million",
+        1_200_000 becomes "1.2 million" and "1_200_000_000" becomes "1.2 billion". Supports
+        up to decillion (33 digits) and googol (100 digits).
+    
+        Examples:
+            ```pycon
+            >>> intword("100")
+            '100'
+            >>> intword("12400")
+            '12.4 thousand'
+            >>> intword("1000000")
+            '1.0 million'
+            >>> intword(1_200_000_000)
+            '1.2 billion'
+            >>> intword(8100000000000000000000000000000000)
+            '8.1 decillion'
+            >>> intword(None)
+            'None'
+            >>> intword("1234000", "%0.3f")
+            '1.234 million'
+    
+            ```
+    
+        Args:
+            value (int, float, str): Integer to convert.
+            format (str): To change the number of decimal or general format of the number
+                portion.
+    
+        Returns:
+            str: Friendly text representation as a string, unless the value passed could not
+                be coaxed into an `int`.
+        """
+        import math
+    
+        try:
+            if not math.isfinite(float(value)):
+                return _format_not_finite(float(value))
+            value = int(value)
+        except (TypeError, ValueError):
+            return str(value)
+    
+        if value < 0:
+            value *= -1
+            negative_prefix = "-"
+        else:
+            negative_prefix = ""
+    
+        if value < powers[0]:
+            return f"{negative_prefix}{value}"
+    
+>       active_powers = _COMPACT_POWERS if compact else powers
+                        ^^^^^^^^^^^^^^^
+E       NameError: name '_COMPACT_POWERS' is not defined
+
+src/humanize/number.py:285: NameError
+__________________________________ test_c008 ___________________________________
+
+    def test_c008():
+>       _tm.obs(17, (humanize.intword(999950, compact=True), humanize.intword(999950, compact=True, strip_zeros=True), humanize.intword(-999950, compact=True), humanize.intword(-999950, compact=True, strip_zeros=True), humanize.intword(999950000, compact=True), humanize.intword(999995, '%.2f', compact=True), humanize.intword(999995, '%.2f', compact=True, strip_zeros=True), humanize.intword(10 ** 24 - 1, compact=True), humanize.intword(10 ** 33 - 1, compact=True)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_compact_intword_suffixes.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 999950, format = '%.1f'
+
+    def intword(
+        value: NumberOrString,
+        format: str = "%.1f",
+        *,
+        compact: bool = False,
+        strip_zeros: bool = False,
+    ) -> str:
+        """Converts a large integer to a friendly text representation.
+    
+        Works best for numbers over 1 million. For example, 1_000_000 becomes "1.0 million",
+        1_200_000 becomes "1.2 million" and "1_200_000_000" becomes "1.2 billion". Supports
+        up to decillion (33 digits) and googol (100 digits).
+    
+        Examples:
+            ```pycon
+            >>> intword("100")
+            '100'
+            >>> intword("12400")
+            '12.4 thousand'
+            >>> intword("1000000")
+            '1.0 million'
+            >>> intword(1_200_000_000)
+            '1.2 billion'
+            >>> intword(8100000000000000000000000000000000)
+            '8.1 decillion'
+            >>> intword(None)
+            'None'
+            >>> intword("1234000", "%0.3f")
+            '1.234 million'
+    
+            ```
+    
+        Args:
+            value (int, float, str): Integer to convert.
+            format (str): To change the number of decimal or general format of the number
+                portion.
+    
+        Returns:
+            str: Friendly text representation as a string, unless the value passed could not
+                be coaxed into an `int`.
+        """
+        import math
+    
+        try:
+            if not math.isfinite(float(value)):
+                return _format_not_finite(float(value))
+            value = int(value)
+        except (TypeError, ValueError):
+            return str(value)
+    
+        if value < 0:
+            value *= -1
+            negative_prefix = "-"
+        else:
+            negative_prefix = ""
+    
+        if value < powers[0]:
+            return f"{negative_prefix}{value}"
+    
+>       active_powers = _COMPACT_POWERS if compact else powers
+                        ^^^^^^^^^^^^^^^
+E       NameError: name '_COMPACT_POWERS' is not defined
+
+src/humanize/number.py:285: NameError
+__________________________________ test_c009 ___________________________________
+
+    def test_c009():
+>       _tm.obs(19, (humanize.intword(999949, compact=True), humanize.intword(10 ** 36 - 1, compact=True), humanize.intword(10 ** 36 - 1, compact=True, strip_zeros=True)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_compact_intword_suffixes.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 999949, format = '%.1f'
+
+    def intword(
+        value: NumberOrString,
+        format: str = "%.1f",
+        *,
+        compact: bool = False,
+        strip_zeros: bool = False,
+    ) -> str:
+        """Converts a large integer to a friendly text representation.
+    
+        Works best for numbers over 1 million. For example, 1_000_000 becomes "1.0 million",
+        1_200_000 becomes "1.2 million" and "1_200_000_000" becomes "1.2 billion". Supports
+        up to decillion (33 digits) and googol (100 digits).
+    
+        Examples:
+            ```pycon
+            >>> intword("100")
+            '100'
+            >>> intword("12400")
+            '12.4 thousand'
+            >>> intword("1000000")
+            '1.0 million'
+            >>> intword(1_200_000_000)
+            '1.2 billion'
+            >>> intword(8100000000000000000000000000000000)
+            '8.1 decillion'
+            >>> intword(None)
+            'None'
+            >>> intword("1234000", "%0.3f")
+            '1.234 million'
+    
+            ```
+    
+        Args:
+            value (int, float, str): Integer to convert.
+            format (str): To change the number of decimal or general format of the number
+                portion.
+    
+        Returns:
+            str: Friendly text representation as a string, unless the value passed could not
+                be coaxed into an `int`.
+        """
+        import math
+    
+        try:
+            if not math.isfinite(float(value)):
+                return _format_not_finite(float(value))
+            value = int(value)
+        except (TypeError, ValueError):
+            return str(value)
+    
+        if value < 0:
+            value *= -1
+            negative_prefix = "-"
+        else:
+            negative_prefix = ""
+    
+        if value < powers[0]:
+            return f"{negative_prefix}{value}"
+    
+>       active_powers = _COMPACT_POWERS if compact else powers
+                        ^^^^^^^^^^^^^^^
+E       NameError: name '_COMPACT_POWERS' is not defined
+
+src/humanize/number.py:285: NameError
+__________________________________ test_c010 ___________________________________
+
+    def test_c010():
+>       _tm.obs(21, (humanize.intword(2000000, strip_zeros=True), humanize.intword(1000000, strip_zeros=True), humanize.intword(1500000, '%.2f', strip_zeros=True), humanize.intword(1500, '%.2f', compact=True, strip_zeros=True), humanize.intword(2000, '%.3f', compact=True, strip_zeros=True), humanize.intword(1250, '%.3f', compact=True, strip_zeros=True), humanize.intword(-2000000, compact=True, strip_zeros=True)))
+                                                                                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_compact_intword_suffixes.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 1500, format = '%.2f'
+
+    def intword(
+        value: NumberOrString,
+        format: str = "%.1f",
+        *,
+        compact: bool = False,
+        strip_zeros: bool = False,
+    ) -> str:
+        """Converts a large integer to a friendly text representation.
+    
+        Works best for numbers over 1 million. For example, 1_000_000 becomes "1.0 million",
+        1_200_000 becomes "1.2 million" and "1_200_000_000" becomes "1.2 billion". Supports
+        up to decillion (33 digits) and googol (100 digits).
+    
+        Examples:
+            ```pycon
+            >>> intword("100")
+            '100'
+            >>> intword("12400")
+            '12.4 thousand'
+            >>> intword("1000000")
+            '1.0 million'
+            >>> intword(1_200_000_000)
+            '1.2 billion'
+            >>> intword(8100000000000000000000000000000000)
+            '8.1 decillion'
+            >>> intword(None)
+            'None'
+            >>> intword("1234000", "%0.3f")
+            '1.234 million'
+    
+            ```
+    
+        Args:
+            value (int, float, str): Integer to convert.
+            format (str): To change the number of decimal or general format of the number
+                portion.
+    
+        Returns:
+            str: Friendly text representation as a string, unless the value passed could not
+                be coaxed into an `int`.
+        """
+        import math
+    
+        try:
+            if not math.isfinite(float(value)):
+                return _format_not_finite(float(value))
+            value = int(value)
+        except (TypeError, ValueError):
+            return str(value)
+    
+        if value < 0:
+            value *= -1
+            negative_prefix = "-"
+        else:
+            negative_prefix = ""
+    
+        if value < powers[0]:
+            return f"{negative_prefix}{value}"
+    
+>       active_powers = _COMPACT_POWERS if compact else powers
+                        ^^^^^^^^^^^^^^^
+E       NameError: name '_COMPACT_POWERS' is not defined
+
+src/humanize/number.py:285: NameError
+__________________________________ test_c011 ___________________________________
+
+    def test_c011():
+>       _tm.obs(23, (humanize.intword(10000, '%.0f', compact=True, strip_zeros=True), humanize.intword(10000, '%.1f', compact=True, strip_zeros=True), humanize.intword(100000, '%.2f', compact=True, strip_zeros=True), humanize.intword(10000000, '%.0f', strip_zeros=True), humanize.intword(100000000, '%.1f', strip_zeros=True), humanize.intword(10 ** 36, compact=True, strip_zeros=True)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_compact_intword_suffixes.py:62: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 10000, format = '%.0f'
+
+    def intword(
+        value: NumberOrString,
+        format: str = "%.1f",
+        *,
+        compact: bool = False,
+        strip_zeros: bool = False,
+    ) -> str:
+        """Converts a large integer to a friendly text representation.
+    
+        Works best for numbers over 1 million. For example, 1_000_000 becomes "1.0 million",
+        1_200_000 becomes "1.2 million" and "1_200_000_000" becomes "1.2 billion". Supports
+        up to decillion (33 digits) and googol (100 digits).
+    
+        Examples:
+            ```pycon
+            >>> intword("100")
+            '100'
+            >>> intword("12400")
+            '12.4 thousand'
+            >>> intword("1000000")
+            '1.0 million'
+            >>> intword(1_200_000_000)
+            '1.2 billion'
+            >>> intword(8100000000000000000000000000000000)
+            '8.1 decillion'
+            >>> intword(None)
+            'None'
+            >>> intword("1234000", "%0.3f")
+            '1.234 million'
+    
+            ```
+    
+        Args:
+            value (int, float, str): Integer to convert.
+            format (str): To change the number of decimal or general format of the number
+                portion.
+    
+        Returns:
+            str: Friendly text representation as a string, unless the value passed could not
+                be coaxed into an `int`.
+        """
+        import math
+    
+        try:
+            if not math.isfinite(float(value)):
+                return _format_not_finite(float(value))
+            value = int(value)
+        except (TypeError, ValueError):
+            return str(value)
+    
+        if value < 0:
+            value *= -1
+            negative_prefix = "-"
+        else:
+            negative_prefix = ""
+    
+        if value < powers[0]:
+            return f"{negative_prefix}{value}"
+    
+>       active_powers = _COMPACT_POWERS if compact else powers
+                        ^^^^^^^^^^^^^^^
+E       NameError: name '_COMPACT_POWERS' is not defined
+
+src/humanize/number.py:285: NameError
+__________________________________ test_c012 ___________________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7c2b6fa3fb30>
+
+    def test_c012(monkeypatch):
+        monkeypatch.setattr(humanize.i18n, 'decimal_separator', lambda: ',')
+        monkeypatch.setattr(humanize.number, 'decimal_separator', lambda: ',')
+>       _tm.obs(25, (humanize.intword(2000000, compact=True, strip_zeros=True), humanize.intword(1500000, '%.2f', compact=True, strip_zeros=True), humanize.intword(10000, '%.1f', compact=True, strip_zeros=True), humanize.intword(2000000, strip_zeros=True), humanize.intword(1500000, '%.2f', strip_zeros=True)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_compact_intword_suffixes.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 2000000, format = '%.1f'
+
+    def intword(
+        value: NumberOrString,
+        format: str = "%.1f",
+        *,
+        compact: bool = False,
+        strip_zeros: bool = False,
+    ) -> str:
+        """Converts a large integer to a friendly text representation.
+    
+        Works best for numbers over 1 million. For example, 1_000_000 becomes "1.0 million",
+        1_200_000 becomes "1.2 million" and "1_200_000_000" becomes "1.2 billion". Supports
+        up to decillion (33 digits) and googol (100 digits).
+    
+        Examples:
+            ```pycon
+            >>> intword("100")
+            '100'
+            >>> intword("12400")
+            '12.4 thousand'
+            >>> intword("1000000")
+            '1.0 million'
+            >>> intword(1_200_000_000)
+            '1.2 billion'
+            >>> intword(8100000000000000000000000000000000)
+            '8.1 decillion'
+            >>> intword(None)
+            'None'
+            >>> intword("1234000", "%0.3f")
+            '1.234 million'
+    
+            ```
+    
+        Args:
+            value (int, float, str): Integer to convert.
+            format (str): To change the number of decimal or general format of the number
+                portion.
+    
+        Returns:
+            str: Friendly text representation as a string, unless the value passed could not
+                be coaxed into an `int`.
+        """
+        import math
+    
+        try:
+            if not math.isfinite(float(value)):
+                return _format_not_finite(float(value))
+            value = int(value)
+        except (TypeError, ValueError):
+            return str(value)
+    
+        if value < 0:
+            value *= -1
+            negative_prefix = "-"
+        else:
+            negative_prefix = ""
+    
+        if value < powers[0]:
+            return f"{negative_prefix}{value}"
+    
+>       active_powers = _COMPACT_POWERS if compact else powers
+                        ^^^^^^^^^^^^^^^
+E       NameError: name '_COMPACT_POWERS' is not defined
+
+src/humanize/number.py:285: NameError
+__________________________________ test_c013 ___________________________________
+
+    def test_c013():
+>       _tm.obs(27, (humanize.intword(10 ** 36, compact=True), humanize.intword(10 ** 36, compact=True, strip_zeros=True), humanize.intword(-10 ** 36, compact=True), humanize.intword(5 * 10 ** 39, compact=True), humanize.intword(5 * 10 ** 39, compact=True, strip_zeros=True)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_compact_intword_suffixes.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 1000000000000000000000000000000000000, format = '%.1f'
+
+    def intword(
+        value: NumberOrString,
+        format: str = "%.1f",
+        *,
+        compact: bool = False,
+        strip_zeros: bool = False,
+    ) -> str:
+        """Converts a large integer to a friendly text representation.
+    
+        Works best for numbers over 1 million. For example, 1_000_000 becomes "1.0 million",
+        1_200_000 becomes "1.2 million" and "1_200_000_000" becomes "1.2 billion". Supports
+        up to decillion (33 digits) and googol (100 digits).
+    
+        Examples:
+            ```pycon
+            >>> intword("100")
+            '100'
+            >>> intword("12400")
+            '12.4 thousand'
+            >>> intword("1000000")
+            '1.0 million'
+            >>> intword(1_200_000_000)
+            '1.2 billion'
+            >>> intword(8100000000000000000000000000000000)
+            '8.1 decillion'
+            >>> intword(None)
+            'None'
+            >>> intword("1234000", "%0.3f")
+            '1.234 million'
+    
+            ```
+    
+        Args:
+            value (int, float, str): Integer to convert.
+            format (str): To change the number of decimal or general format of the number
+                portion.
+    
+        Returns:
+            str: Friendly text representation as a string, unless the value passed could not
+                be coaxed into an `int`.
+        """
+        import math
+    
+        try:
+            if not math.isfinite(float(value)):
+                return _format_not_finite(float(value))
+            value = int(value)
+        except (TypeError, ValueError):
+            return str(value)
+    
+        if value < 0:
+            value *= -1
+            negative_prefix = "-"
+        else:
+            negative_prefix = ""
+    
+        if value < powers[0]:
+            return f"{negative_prefix}{value}"
+    
+>       active_powers = _COMPACT_POWERS if compact else powers
+                        ^^^^^^^^^^^^^^^
+E       NameError: name '_COMPACT_POWERS' is not defined
+
+src/humanize/number.py:285: NameError
+__________________________________ test_c014 ___________________________________
+
+    def test_c014():
+>       res = humanize.intword(10 ** 100, compact=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_compact_intword_suffixes.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = 100000000000000000...0000000000000000000, format = '%.1f'
+
+    def intword(
+        value: NumberOrString,
+        format: str = "%.1f",
+        *,
+        compact: bool = False,
+        strip_zeros: bool = False,
+    ) -> str:
+        """Converts a large integer to a friendly text representation.
+    
+        Works best for numbers over 1 million. For example, 1_000_000 becomes "1.0 million",
+        1_200_000 becomes "1.2 million" and "1_200_000_000" becomes "1.2 billion". Supports
+        up to decillion (33 digits) and googol (100 digits).
+    
+        Examples:
+            ```pycon
+            >>> intword("100")
+            '100'
+            >>> intword("12400")
+            '12.4 thousand'
+            >>> intword("1000000")
+            '1.0 million'
+            >>> intword(1_200_000_000)
+            '1.2 billion'
+            >>> intword(8100000000000000000000000000000000)
+            '8.1 decillion'
+            >>> intword(None)
+            'None'
+            >>> intword("1234000", "%0.3f")
+            '1.234 million'
+    
+            ```
+    
+        Args:
+            value (int, float, str): Integer to convert.
+            format (str): To change the number of decimal or general format of the number
+                portion.
+    
+        Returns:
+            str: Friendly text representation as a string, unless the value passed could not
+                be coaxed into an `int`.
+        """
+        import math
+    
+        try:
+            if not math.isfinite(float(value)):
+                return _format_not_finite(float(value))
+            value = int(value)
+        except (TypeError, ValueError):
+            return str(value)
+    
+        if value < 0:
+            value *= -1
+            negative_prefix = "-"
+        else:
+            negative_prefix = ""
+    
+        if value < powers[0]:
+            return f"{negative_prefix}{value}"
+    
+>       active_powers = _COMPACT_POWERS if compact else powers
+                        ^^^^^^^^^^^^^^^
+E       NameError: name '_COMPACT_POWERS' is not defined
+
+src/humanize/number.py:285: NameError
+=========================== short test summary info ============================
+FAILED tests/test_feature_compact_intword_suffixes.py::test_c002 - NameError:...
+FAILED tests/test_feature_compact_intword_suffixes.py::test_c003 - NameError:...
+FAILED tests/test_feature_compact_intword_suffixes.py::test_c004 - NameError:...
+FAILED tests/test_feature_compact_intword_suffixes.py::test_c005 - NameError:...
+FAILED tests/test_feature_compact_intword_suffixes.py::test_c006 - NameError:...
+FAILED tests/test_feature_compact_intword_suffixes.py::test_c008 - NameError:...
+FAILED tests/test_feature_compact_intword_suffixes.py::test_c009 - NameError:...
+FAILED tests/test_feature_compact_intword_suffixes.py::test_c010 - NameError:...
+FAILED tests/test_feature_compact_intword_suffixes.py::test_c011 - NameError:...
+FAILED tests/test_feature_compact_intword_suffixes.py::test_c012 - NameError:...
+FAILED tests/test_feature_compact_intword_suffixes.py::test_c013 - NameError:...
+FAILED tests/test_feature_compact_intword_suffixes.py::test_c014 - NameError:...
+12 failed, 736 passed, 146 skipped in 1.93s
+feature tests passed: 2/16  regressions failed: 436/732  canaries failed as required: 0/0
+reward: 0.0
+final reward: 0.0

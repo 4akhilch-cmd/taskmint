@@ -512,3 +512,45 @@ def test_gate_ignores_ungraded_base_failures_but_not_graded_ones():
     assert not task_passes(res)  # a graded regression test that fails on Linux is
     res["calibration"] = {k: v for k, v in cal.items() if k not in ("lists", "p2p_failing_on_linux_base")}
     assert not task_passes(res)  # old-format results: every base failure still counts
+
+
+def test_raising_and_returning_checks_look_the_same_in_the_sandbox():
+    import ast
+    from taskmint.seal import seal_source
+    src = (
+        "import pytest\nimport click\n\n"
+        "def test_a():\n"
+        "    assert click.style('x', bold=True) == '\x1b[1mx\x1b[0m'\n"
+        "    with pytest.raises(TypeError, match='bad'):\n"
+        "        click.style(1, fg=object())\n")
+    out, sites, _ = seal_source(src, disguise=True)
+    tree = ast.parse(out)
+    withs = [w for w in ast.walk(tree) if isinstance(w, ast.With)]
+    assert len(withs) == 2
+    for w in withs:  # same shape: with _tm.raises(a): _tm.obs(b, (value,))
+        assert ast.unparse(w.items[0].context_expr).startswith("_tm.raises(")
+        assert len(w.body) == 1 and ast.unparse(w.body[0]).startswith("_tm.obs(")
+    exprs = sorted(sites.values())
+    assert "False" in exprs and "__v[0] is None" in exprs  # which is which lives only on the root side
+    assert any(e.startswith("__raised(") for e in exprs)
+
+
+def test_root_only_parametrize_values_leave_the_sandbox():
+    from taskmint.seal import strip_root_params
+    src = ("import pytest\n\n@pytest.mark.parametrize('exp, suffix', [(1, 'kB'), (2, 'MB')])\n"
+           "def test_c001(exp, suffix):\n    _tm.obs(1, (f(1000 ** exp),))\n")
+    out, changed, dropped = strip_root_params(src, {"test_c001": [{"exp": "1", "suffix": "'kB'"},
+                                                                 {"exp": "2", "suffix": "'MB'"}]})
+    assert changed == {"test_c001"} and dropped == 1
+    assert "kB" not in out and "MB" not in out and "suffix" not in out
+    assert "ids=['k0', 'k1']" in out  # pytest's own ids would spell the values out
+
+
+def test_partial_credit_needs_half_of_every_rule():
+    from taskmint.grader import compute_reward
+    f2p = [f"tests/t.py::test_r1_errors[{i}]" for i in range(8)] + ["tests/t.py::test_r2_value_a",
+                                                                   "tests/t.py::test_r2_value_b"]
+    only_errors = {t: "passed" for t in f2p[:8]}  # 8/10 overall, but nothing of rule 2
+    assert compute_reward(f2p, [], only_errors)[0] == 0.0
+    most = {**only_errors, f2p[8]: "passed"}
+    assert compute_reward(f2p, [], most)[0] == 0.9

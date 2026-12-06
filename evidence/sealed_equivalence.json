@@ -103,6 +103,12 @@
    "plain_passed": 7,
    "sealed_passed": 7,
    "mismatches": []
+  },
+  {
+   "patch": "calibration\\var-1",
+   "plain_passed": 32,
+   "sealed_passed": 32,
+   "mismatches": []
   }
  ],
  "click-cli-runner-env-reset": [
@@ -217,6 +223,12 @@
    "plain_passed": 0,
    "sealed_passed": 0,
    "mismatches": []
+  },
+  {
+   "patch": "calibration\\var-1",
+   "plain_passed": 85,
+   "sealed_passed": 85,
+   "mismatches": []
   }
  ],
  "click-combo-cli-runner-env-reset-and-echo-truncate-width": [
@@ -230,6 +242,12 @@
    "patch": "base",
    "plain_passed": 0,
    "sealed_passed": 0,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\var-1",
+   "plain_passed": 70,
+   "sealed_passed": 70,
    "mismatches": []
   }
  ],
@@ -404,6 +422,12 @@
    "patch": "base",
    "plain_passed": 0,
    "sealed_passed": 0,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\new-1",
+   "plain_passed": 28,
+   "sealed_passed": 28,
    "mismatches": []
   }
  ],
@@ -591,6 +615,12 @@
    "plain_passed": 0,
    "sealed_passed": 0,
    "mismatches": []
+  },
+  {
+   "patch": "calibration\\new-3",
+   "plain_passed": 22,
+   "sealed_passed": 22,
+   "mismatches": []
   }
  ],
  "click-transactional-chain-rollback": [
@@ -604,6 +634,12 @@
    "patch": "base",
    "plain_passed": 0,
    "sealed_passed": 0,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\new-3",
+   "plain_passed": 24,
+   "sealed_passed": 24,
    "mismatches": []
   }
  ],
@@ -679,6 +715,12 @@
    "plain_passed": 0,
    "sealed_passed": 0,
    "mismatches": []
+  },
+  {
+   "patch": "calibration\\new-1",
+   "plain_passed": 31,
+   "sealed_passed": 31,
+   "mismatches": []
   }
  ],
  "humanize-natural-bitrate-throughput": [
@@ -693,6 +735,12 @@
    "plain_passed": 0,
    "sealed_passed": 0,
    "mismatches": []
+  },
+  {
+   "patch": "calibration\\new-1",
+   "plain_passed": 74,
+   "sealed_passed": 74,
+   "mismatches": []
   }
  ],
  "humanize-natural-date-range": [
@@ -706,6 +754,12 @@
    "patch": "base",
    "plain_passed": 0,
    "sealed_passed": 0,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\new-1",
+   "plain_passed": 16,
+   "sealed_passed": 16,
    "mismatches": []
   }
  ],
@@ -741,6 +795,12 @@
    "plain_passed": 0,
    "sealed_passed": 0,
    "mismatches": []
+  },
+  {
+   "patch": "calibration\\new-1",
+   "plain_passed": 42,
+   "sealed_passed": 42,
+   "mismatches": []
   }
  ],
  "humanize-parse-naturalsize": [
@@ -754,6 +814,12 @@
    "patch": "base",
    "plain_passed": 0,
    "sealed_passed": 0,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\new-1",
+   "plain_passed": 108,
+   "sealed_passed": 108,
    "mismatches": []
   }
  ],
@@ -809,6 +875,12 @@
    "plain_passed": 0,
    "sealed_passed": 0,
    "mismatches": []
+  },
+  {
+   "patch": "calibration\\new-3",
+   "plain_passed": 14,
+   "sealed_passed": 14,
+   "mismatches": []
   }
  ],
  "humanize-strict-nonfinite-number-validation": [
@@ -822,6 +894,18 @@
    "patch": "base",
    "plain_passed": 0,
    "sealed_passed": 0,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\new-1",
+   "plain_passed": 37,
+   "sealed_passed": 37,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\new-2",
+   "plain_passed": 41,
+   "sealed_passed": 41,
    "mismatches": []
   }
  ]

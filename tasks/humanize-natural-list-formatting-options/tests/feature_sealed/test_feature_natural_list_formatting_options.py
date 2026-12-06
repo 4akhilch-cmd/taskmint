@@ -20,8 +20,8 @@ def test_c002():
         assert param.kind is inspect.Parameter.KEYWORD_ONLY
         assert param.default == default
     with _tm.raises(1):
-        humanize.natural_list(['a', 'b'], 'or')
-    _tm.obs(2, ())
+        _tm.obs(2, (humanize.natural_list(['a', 'b'], 'or'),))
+    _tm.obs(3, ())
 
 def test_c003():
 
@@ -43,76 +43,86 @@ def test_c003():
         def __str__(self):
             return self._text
     single = SinglePassIterable([1, 2, Label('three')])
-    _tm.obs(3, (humanize.natural_list(single, oxford_comma=True), single.iter_calls))
+    with _tm.raises(4):
+        _tm.obs(5, (humanize.natural_list(single, oxford_comma=True), single.iter_calls))
     gen = (x for x in ('alpha', 'beta', 'gamma'))
-    _tm.obs(4, (humanize.natural_list(gen, conjunction='or'), humanize.natural_list({'only'}, oxford_comma=True)))
-    _tm.obs(5, ())
+    with _tm.raises(6):
+        _tm.obs(7, (humanize.natural_list(gen, conjunction='or'), humanize.natural_list({'only'}, oxford_comma=True)))
+    _tm.obs(8, ())
 
 def test_c004():
     for empty in ([], (), (x for x in ())):
-        _tm.obs(6, (humanize.natural_list(empty, conjunction='or', oxford_comma=True, max_items=1, overflow_format='{count} others'),))
+        with _tm.raises(9):
+            _tm.obs(10, (humanize.natural_list(empty, conjunction='or', oxford_comma=True, max_items=1, overflow_format='{count} others'),))
     for single in ([42], (42,), (x for x in [42])):
-        _tm.obs(7, (humanize.natural_list(single, conjunction='or', oxford_comma=True, max_items=1, overflow_format='{count} others'),))
-    _tm.obs(8, ())
+        with _tm.raises(11):
+            _tm.obs(12, (humanize.natural_list(single, conjunction='or', oxford_comma=True, max_items=1, overflow_format='{count} others'),))
+    _tm.obs(13, ())
 
 def test_c005():
-    _tm.obs(9, (humanize.natural_list(['a', 'b'], conjunction='or'), humanize.natural_list(['a', 'b', 'c'], conjunction='or'), humanize.natural_list(['a', 'b', 'c', 'd'], conjunction='nor'), humanize.natural_list(['a', 'b', 'c'], conjunction='&'), humanize.natural_list(['a', 'b', 'c'], conjunction=None)))
-    _tm.obs(10, ())
+    with _tm.raises(14):
+        _tm.obs(15, (humanize.natural_list(['a', 'b'], conjunction='or'), humanize.natural_list(['a', 'b', 'c'], conjunction='or'), humanize.natural_list(['a', 'b', 'c', 'd'], conjunction='nor'), humanize.natural_list(['a', 'b', 'c'], conjunction='&'), humanize.natural_list(['a', 'b', 'c'], conjunction=None)))
+    _tm.obs(16, ())
 
 @pytest.mark.parametrize('bad_conj', ['', ' ', '   ', '\t\n', 123, True, ['or']])
 def test_c006(bad_conj):
-    with _tm.raises(11):
-        humanize.natural_list(['a', 'b'], conjunction=bad_conj)
-    with _tm.raises(12):
-        humanize.natural_list([], conjunction=bad_conj)
-    _tm.obs(13, ())
-
-def test_c007():
-    _tm.obs(14, (humanize.natural_list(['a', 'b', 'c'], oxford_comma=True), humanize.natural_list(['a', 'b', 'c', 'd'], oxford_comma=True), humanize.natural_list(['a', 'b', 'c'], conjunction='or', oxford_comma=True), humanize.natural_list(['a', 'b', 'c'], oxford_comma=False)))
-    _tm.obs(15, ())
-
-def test_c008():
-    _tm.obs(16, (humanize.natural_list(['a', 'b'], oxford_comma=True), humanize.natural_list(['a', 'b'], conjunction='or', oxford_comma=True)))
-    _tm.obs(17, ())
-
-def test_c009():
-    _tm.obs(18, (humanize.natural_list(['a', 'b', 'c', 'd', 'e'], max_items=2), humanize.natural_list(['a', 'b', 'c', 'd', 'e'], max_items=3), humanize.natural_list(['a', 'b'], max_items=1), humanize.natural_list(['a', 'b', 'c', 'd', 'e'], max_items=2, overflow_format='{count} others'), humanize.natural_list(['a', 'b', 'c', 'd', 'e'], max_items=2, overflow_format='others')))
-    _tm.obs(19, ())
-
-def test_c010():
-    _tm.obs(20, (humanize.natural_list(['a', 'b', 'c', 'd', 'e'], max_items=2, oxford_comma=True), humanize.natural_list(['a', 'b', 'c'], max_items=1, oxford_comma=True)))
-    assert humanize.natural_list((x for x in ['Alice', 'Bob', 'Cara', 'Dan']), conjunction='or', oxford_comma=True, max_items=2, overflow_format='{count} others') == 'Alice, Bob, or 2 others'
+    with _tm.raises(17):
+        _tm.obs(18, (humanize.natural_list(['a', 'b'], conjunction=bad_conj),))
+    with _tm.raises(19):
+        _tm.obs(20, (humanize.natural_list([], conjunction=bad_conj),))
     _tm.obs(21, ())
 
+def test_c007():
+    with _tm.raises(22):
+        _tm.obs(23, (humanize.natural_list(['a', 'b', 'c'], oxford_comma=True), humanize.natural_list(['a', 'b', 'c', 'd'], oxford_comma=True), humanize.natural_list(['a', 'b', 'c'], conjunction='or', oxford_comma=True), humanize.natural_list(['a', 'b', 'c'], oxford_comma=False)))
+    _tm.obs(24, ())
+
+def test_c008():
+    with _tm.raises(25):
+        _tm.obs(26, (humanize.natural_list(['a', 'b'], oxford_comma=True), humanize.natural_list(['a', 'b'], conjunction='or', oxford_comma=True)))
+    _tm.obs(27, ())
+
+def test_c009():
+    with _tm.raises(28):
+        _tm.obs(29, (humanize.natural_list(['a', 'b', 'c', 'd', 'e'], max_items=2), humanize.natural_list(['a', 'b', 'c', 'd', 'e'], max_items=3), humanize.natural_list(['a', 'b'], max_items=1), humanize.natural_list(['a', 'b', 'c', 'd', 'e'], max_items=2, overflow_format='{count} others'), humanize.natural_list(['a', 'b', 'c', 'd', 'e'], max_items=2, overflow_format='others')))
+    _tm.obs(30, ())
+
+def test_c010():
+    with _tm.raises(31):
+        _tm.obs(32, (humanize.natural_list(['a', 'b', 'c', 'd', 'e'], max_items=2, oxford_comma=True), humanize.natural_list(['a', 'b', 'c'], max_items=1, oxford_comma=True)))
+    assert humanize.natural_list((x for x in ['Alice', 'Bob', 'Cara', 'Dan']), conjunction='or', oxford_comma=True, max_items=2, overflow_format='{count} others') == 'Alice, Bob, or 2 others'
+    _tm.obs(33, ())
+
 def test_c011():
-    _tm.obs(22, (humanize.natural_list(['a', 'b', 'c'], max_items=3), humanize.natural_list(['a', 'b', 'c'], max_items=5), humanize.natural_list(['a', 'b', 'c'], max_items=3, oxford_comma=True), humanize.natural_list(['a', 'b'], max_items=2)))
-    _tm.obs(23, ())
+    with _tm.raises(34):
+        _tm.obs(35, (humanize.natural_list(['a', 'b', 'c'], max_items=3), humanize.natural_list(['a', 'b', 'c'], max_items=5), humanize.natural_list(['a', 'b', 'c'], max_items=3, oxford_comma=True), humanize.natural_list(['a', 'b'], max_items=2)))
+    _tm.obs(36, ())
 
 @pytest.mark.parametrize('bad_max', [0, -1, -50, True, False, 1.5, 2.0, '2', [1]])
 def test_c012(bad_max):
-    with _tm.raises(24):
-        humanize.natural_list(['a', 'b', 'c'], max_items=bad_max)
-    with _tm.raises(25):
-        humanize.natural_list([], max_items=bad_max)
-    _tm.obs(26, ())
+    with _tm.raises(37):
+        _tm.obs(38, (humanize.natural_list(['a', 'b', 'c'], max_items=bad_max),))
+    with _tm.raises(39):
+        _tm.obs(40, (humanize.natural_list([], max_items=bad_max),))
+    _tm.obs(41, ())
 
 @pytest.mark.parametrize('bad_fmt', [None, 123, '{count', '{}', '{other}', '{count} {extra}'])
 def test_c013(bad_fmt):
-    with _tm.raises(27):
-        humanize.natural_list(['a', 'b'], overflow_format=bad_fmt)
-    with _tm.raises(28):
-        humanize.natural_list(['a', 'b'], max_items=5, overflow_format=bad_fmt)
-    _tm.obs(29, ())
+    with _tm.raises(42):
+        _tm.obs(43, (humanize.natural_list(['a', 'b'], overflow_format=bad_fmt),))
+    with _tm.raises(44):
+        _tm.obs(45, (humanize.natural_list(['a', 'b'], max_items=5, overflow_format=bad_fmt),))
+    _tm.obs(46, ())
 
 def test_c014():
 
     def exploding():
         raise RuntimeError('items should not have been iterated')
         yield 'x'
-    with _tm.raises(30):
-        humanize.natural_list(exploding(), conjunction='')
-    with _tm.raises(31):
-        humanize.natural_list(exploding(), max_items=0)
-    with _tm.raises(32):
-        humanize.natural_list(exploding(), overflow_format='{missing}')
-    _tm.obs(33, ())
+    with _tm.raises(47):
+        _tm.obs(48, (humanize.natural_list(exploding(), conjunction=''),))
+    with _tm.raises(49):
+        _tm.obs(50, (humanize.natural_list(exploding(), max_items=0),))
+    with _tm.raises(51):
+        _tm.obs(52, (humanize.natural_list(exploding(), overflow_format='{missing}'),))
+    _tm.obs(53, ())

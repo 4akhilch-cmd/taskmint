@@ -1,481 +1,578 @@
 {
  "file": "tests/test_feature_parse_naturalsize.py",
  "sites": {
-  "0": "((((('parse_size' in __v[0]) and (__v[1] == 1500)) and (__v[2] == 250000)) and (__v[3] == 1500)) and (__v[4] == -2048)) and (__v[5] == 0)",
-  "1": "True",
-  "2": "((((((__v[0] == 500) and (__v[1] == 5000)) and (__v[2] == 512)) and (__v[3] == -10)) and (__v[4] == 0)) and (__v[5] == 512)) and (__v[6] == 512)",
-  "3": "True",
-  "4": "__v[0] == 1",
+  "0": "__v[0] is None",
+  "1": "((((('parse_size' in __v[0]) and (__v[1] == 1500)) and (__v[2] == 250000)) and (__v[3] == 1500)) and (__v[4] == -2048)) and (__v[5] == 0)",
+  "2": "True",
+  "3": "__v[0] is None",
+  "4": "((((((__v[0] == 500) and (__v[1] == 5000)) and (__v[2] == 512)) and (__v[3] == -10)) and (__v[4] == 0)) and (__v[5] == 512)) and (__v[6] == 512)",
   "5": "True",
-  "6": "__v[0] == 1000 ** __p['exp']",
-  "7": "True",
-  "8": "__v[0] == 1024 ** __p['exp']",
-  "9": "True",
-  "10": "(((__v[0] == 2048) and (__v[1] == 2048)) and (__v[2] == 2000)) and (__v[3] == 2000)",
+  "6": "__v[0] is None",
+  "7": "__v[0] == 1",
+  "8": "True",
+  "9": "__v[0] is None",
+  "10": "__v[0] == 1000 ** __p['exp']",
   "11": "True",
-  "12": "__raised(__v[0], ('ValueError',), '^binary=False conflicts with IEC binary unit$')",
-  "13": "__raised(__v[0], ('ValueError',), '^binary=False conflicts with IEC binary unit$')",
-  "14": "__raised(__v[0], ('ValueError',), '^binary=True conflicts with decimal SI unit$')",
-  "15": "__raised(__v[0], ('ValueError',), '^binary=True conflicts with decimal SI unit$')",
-  "16": "True",
-  "17": "(__v[0] == 2 * 1000 ** __p['exp']) and (__v[1] == 2 * 1000 ** __p['exp'])",
-  "18": "True",
-  "19": "__v[0] == 2 * 1024 ** __p['exp']",
-  "20": "True",
-  "21": "(((__v[0] == 1000 ** 10) and (__v[1] == 1024 ** 10)) and (__v[2] == 1536 * 1024 ** 9)) and (__v[3] == int('123456789012345678901234567890'))",
-  "22": "True",
-  "23": "(((((((__v[0] == 2) and (__v[1] == 4)) and (__v[2] == -2)) and (__v[3] == -4)) and (__v[4] == 0)) and (__v[5] == 2)) and (__v[6] == 1)) and (__v[7] == 2)",
-  "24": "True",
-  "25": "__raised(__v[0], ('TypeError',), '^text must be a str$')",
+  "12": "__v[0] is None",
+  "13": "__v[0] == 1024 ** __p['exp']",
+  "14": "True",
+  "15": "__v[0] is None",
+  "16": "(((__v[0] == 2048) and (__v[1] == 2048)) and (__v[2] == 2000)) and (__v[3] == 2000)",
+  "17": "True",
+  "18": "__raised(__v[0], ('ValueError',), '^binary=False conflicts with IEC binary unit$')",
+  "19": "False",
+  "20": "__raised(__v[0], ('ValueError',), '^binary=False conflicts with IEC binary unit$')",
+  "21": "False",
+  "22": "__raised(__v[0], ('ValueError',), '^binary=True conflicts with decimal SI unit$')",
+  "23": "False",
+  "24": "__raised(__v[0], ('ValueError',), '^binary=True conflicts with decimal SI unit$')",
+  "25": "False",
   "26": "True",
-  "27": "__raised(__v[0], ('ValueError',), '^size string cannot be empty$')",
-  "28": "True",
-  "29": "__raised(__v[0], ('ValueError',), '^invalid size string$')",
-  "30": "True",
-  "31": "__raised(__v[0], ('ValueError',), '^invalid size string$')",
+  "27": "__v[0] is None",
+  "28": "(__v[0] == 2 * 1000 ** __p['exp']) and (__v[1] == 2 * 1000 ** __p['exp'])",
+  "29": "True",
+  "30": "__v[0] is None",
+  "31": "__v[0] == 2 * 1024 ** __p['exp']",
   "32": "True",
-  "33": "__raised(__v[0], ('ValueError',), '^unknown size unit$')",
-  "34": "True"
+  "33": "__v[0] is None",
+  "34": "(((__v[0] == 1000 ** 10) and (__v[1] == 1024 ** 10)) and (__v[2] == 1536 * 1024 ** 9)) and (__v[3] == int('123456789012345678901234567890'))",
+  "35": "True",
+  "36": "__v[0] is None",
+  "37": "(((((((__v[0] == 2) and (__v[1] == 4)) and (__v[2] == -2)) and (__v[3] == -4)) and (__v[4] == 0)) and (__v[5] == 2)) and (__v[6] == 1)) and (__v[7] == 2)",
+  "38": "True",
+  "39": "__raised(__v[0], ('TypeError',), '^text must be a str$')",
+  "40": "False",
+  "41": "True",
+  "42": "__raised(__v[0], ('ValueError',), '^size string cannot be empty$')",
+  "43": "False",
+  "44": "True",
+  "45": "__raised(__v[0], ('ValueError',), '^invalid size string$')",
+  "46": "False",
+  "47": "True",
+  "48": "__raised(__v[0], ('ValueError',), '^invalid size string$')",
+  "49": "False",
+  "50": "True",
+  "51": "__raised(__v[0], ('ValueError',), '^unknown size unit$')",
+  "52": "False",
+  "53": "True"
  },
  "sequences": {
   "tests/test_feature_parse_naturalsize.py::test_r1_decimal_forms_and_unitless": [
-   2,
-   3
+   4,
+   3,
+   5
   ],
   "tests/test_feature_parse_naturalsize.py::test_r1_public_export_and_whitespace_signs": [
+   1,
    0,
-   1
+   2
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[EiB-6]": [
-   8,
-   9
+   13,
+   12,
+   14
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[GiB-3]": [
-   8,
-   9
+   13,
+   12,
+   14
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[KIB-1]": [
-   8,
-   9
+   13,
+   12,
+   14
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[KiB-1]": [
-   8,
-   9
+   13,
+   12,
+   14
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[MiB-2]": [
-   8,
-   9
+   13,
+   12,
+   14
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[PiB-5]": [
-   8,
-   9
+   13,
+   12,
+   14
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[QiB-10]": [
-   8,
-   9
+   13,
+   12,
+   14
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[RiB-9]": [
-   8,
-   9
+   13,
+   12,
+   14
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[TiB-4]": [
-   8,
-   9
+   13,
+   12,
+   14
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[YiB-8]": [
-   8,
-   9
+   13,
+   12,
+   14
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[ZiB-7]": [
-   8,
-   9
+   13,
+   12,
+   14
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[kib-1]": [
-   8,
-   9
+   13,
+   12,
+   14
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[mib-2]": [
-   8,
-   9
+   13,
+   12,
+   14
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[qib-10]": [
-   8,
-   9
+   13,
+   12,
+   14
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[False-1 BYTES]": [
-   4,
-   5
+   7,
+   6,
+   8
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[False-1 B]": [
-   4,
-   5
+   7,
+   6,
+   8
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[False-1 Byte]": [
-   4,
-   5
+   7,
+   6,
+   8
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[False-1 Bytes]": [
-   4,
-   5
+   7,
+   6,
+   8
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[False-1 b]": [
-   4,
-   5
+   7,
+   6,
+   8
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[False-1 byte]": [
-   4,
-   5
+   7,
+   6,
+   8
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[None-1 BYTES]": [
-   4,
-   5
+   7,
+   6,
+   8
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[None-1 B]": [
-   4,
-   5
+   7,
+   6,
+   8
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[None-1 Byte]": [
-   4,
-   5
+   7,
+   6,
+   8
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[None-1 Bytes]": [
-   4,
-   5
+   7,
+   6,
+   8
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[None-1 b]": [
-   4,
-   5
+   7,
+   6,
+   8
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[None-1 byte]": [
-   4,
-   5
+   7,
+   6,
+   8
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[True-1 BYTES]": [
-   4,
-   5
+   7,
+   6,
+   8
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[True-1 B]": [
-   4,
-   5
+   7,
+   6,
+   8
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[True-1 Byte]": [
-   4,
-   5
+   7,
+   6,
+   8
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[True-1 Bytes]": [
-   4,
-   5
+   7,
+   6,
+   8
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[True-1 b]": [
-   4,
-   5
+   7,
+   6,
+   8
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[True-1 byte]": [
-   4,
-   5
+   7,
+   6,
+   8
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[EB-6]": [
-   6,
-   7
-  ],
-  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[GB-3]": [
-   6,
-   7
-  ],
-  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[KB-1]": [
-   6,
-   7
-  ],
-  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[MB-2]": [
-   6,
-   7
-  ],
-  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[PB-5]": [
-   6,
-   7
-  ],
-  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[QB-10]": [
-   6,
-   7
-  ],
-  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[RB-9]": [
-   6,
-   7
-  ],
-  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[TB-4]": [
-   6,
-   7
-  ],
-  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[YB-8]": [
-   6,
-   7
-  ],
-  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[ZB-7]": [
-   6,
-   7
-  ],
-  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[kB-1]": [
-   6,
-   7
-  ],
-  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[kb-1]": [
-   6,
-   7
-  ],
-  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[mb-2]": [
-   6,
-   7
-  ],
-  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[qb-10]": [
-   6,
-   7
-  ],
-  "tests/test_feature_parse_naturalsize.py::test_r3_conflicting_binary_flags": [
-   12,
-   13,
-   14,
-   15,
-   16
-  ],
-  "tests/test_feature_parse_naturalsize.py::test_r3_iec_and_si_compatible_binary_flags": [
    10,
+   9,
    11
   ],
+  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[GB-3]": [
+   10,
+   9,
+   11
+  ],
+  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[KB-1]": [
+   10,
+   9,
+   11
+  ],
+  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[MB-2]": [
+   10,
+   9,
+   11
+  ],
+  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[PB-5]": [
+   10,
+   9,
+   11
+  ],
+  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[QB-10]": [
+   10,
+   9,
+   11
+  ],
+  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[RB-9]": [
+   10,
+   9,
+   11
+  ],
+  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[TB-4]": [
+   10,
+   9,
+   11
+  ],
+  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[YB-8]": [
+   10,
+   9,
+   11
+  ],
+  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[ZB-7]": [
+   10,
+   9,
+   11
+  ],
+  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[kB-1]": [
+   10,
+   9,
+   11
+  ],
+  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[kb-1]": [
+   10,
+   9,
+   11
+  ],
+  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[mb-2]": [
+   10,
+   9,
+   11
+  ],
+  "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[qb-10]": [
+   10,
+   9,
+   11
+  ],
+  "tests/test_feature_parse_naturalsize.py::test_r3_conflicting_binary_flags": [
+   18,
+   20,
+   22,
+   24,
+   26
+  ],
+  "tests/test_feature_parse_naturalsize.py::test_r3_iec_and_si_compatible_binary_flags": [
+   16,
+   15,
+   17
+  ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[E-6]": [
-   19,
-   20
+   31,
+   30,
+   32
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[G-3]": [
-   19,
-   20
+   31,
+   30,
+   32
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[K-1]": [
-   19,
-   20
+   31,
+   30,
+   32
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[M-2]": [
-   19,
-   20
+   31,
+   30,
+   32
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[P-5]": [
-   19,
-   20
+   31,
+   30,
+   32
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[Q-10]": [
-   19,
-   20
+   31,
+   30,
+   32
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[R-9]": [
-   19,
-   20
+   31,
+   30,
+   32
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[T-4]": [
-   19,
-   20
+   31,
+   30,
+   32
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[Y-8]": [
-   19,
-   20
+   31,
+   30,
+   32
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[Z-7]": [
-   19,
-   20
+   31,
+   30,
+   32
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[k-1]": [
-   19,
-   20
+   31,
+   30,
+   32
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[m-2]": [
-   19,
-   20
+   31,
+   30,
+   32
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[q-10]": [
-   19,
-   20
+   31,
+   30,
+   32
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[E-6]": [
-   17,
-   18
+   28,
+   27,
+   29
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[G-3]": [
-   17,
-   18
+   28,
+   27,
+   29
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[K-1]": [
-   17,
-   18
+   28,
+   27,
+   29
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[M-2]": [
-   17,
-   18
+   28,
+   27,
+   29
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[P-5]": [
-   17,
-   18
+   28,
+   27,
+   29
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[Q-10]": [
-   17,
-   18
+   28,
+   27,
+   29
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[R-9]": [
-   17,
-   18
+   28,
+   27,
+   29
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[T-4]": [
-   17,
-   18
+   28,
+   27,
+   29
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[Y-8]": [
-   17,
-   18
+   28,
+   27,
+   29
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[Z-7]": [
-   17,
-   18
+   28,
+   27,
+   29
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[k-1]": [
-   17,
-   18
+   28,
+   27,
+   29
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[m-2]": [
-   17,
-   18
+   28,
+   27,
+   29
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[q-10]": [
-   17,
-   18
+   28,
+   27,
+   29
   ],
   "tests/test_feature_parse_naturalsize.py::test_r5_half_to_even_rounding": [
-   23,
-   24
+   37,
+   36,
+   38
   ],
   "tests/test_feature_parse_naturalsize.py::test_r5_large_exact_decimal_precision": [
-   21,
-   22
+   34,
+   33,
+   35
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_empty_and_whitespace_raises_value_error[   ]": [
-   27,
-   28
+   42,
+   44
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_empty_and_whitespace_raises_value_error[\\t\\n]": [
-   27,
-   28
+   42,
+   44
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_empty_and_whitespace_raises_value_error[]": [
-   27,
-   28
+   42,
+   44
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_malformed_numbers_raise_value_error[+ 1 kB]": [
-   29,
-   30
+   45,
+   47
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_malformed_numbers_raise_value_error[--1 kB]": [
-   29,
-   30
+   45,
+   47
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_malformed_numbers_raise_value_error[.]": [
-   29,
-   30
+   45,
+   47
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_malformed_numbers_raise_value_error[1.2.3 kB]": [
-   29,
-   30
+   45,
+   47
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_malformed_numbers_raise_value_error[10 B B]": [
-   29,
-   30
+   45,
+   47
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_malformed_numbers_raise_value_error[1_000 B]": [
-   29,
-   30
+   45,
+   47
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_malformed_numbers_raise_value_error[1e3 kB]": [
-   29,
-   30
+   45,
+   47
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_malformed_numbers_raise_value_error[1e3]": [
-   29,
-   30
+   45,
+   47
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_malformed_numbers_raise_value_error[kB]": [
-   29,
-   30
+   45,
+   47
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_non_finite_raises_value_error[+inf]": [
-   31,
-   32
+   48,
+   50
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_non_finite_raises_value_error[-Infinity MB]": [
-   31,
-   32
+   48,
+   50
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_non_finite_raises_value_error[-inf]": [
-   31,
-   32
+   48,
+   50
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_non_finite_raises_value_error[NaN kB]": [
-   31,
-   32
+   48,
+   50
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_non_finite_raises_value_error[NaN]": [
-   31,
-   32
+   48,
+   50
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_non_finite_raises_value_error[inf]": [
-   31,
-   32
+   48,
+   50
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_non_finite_raises_value_error[infinity]": [
-   31,
-   32
+   48,
+   50
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_non_finite_raises_value_error[nan]": [
-   31,
-   32
+   48,
+   50
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_non_str_raises_type_error[1 kB]": [
-   25,
-   26
+   39,
+   41
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_non_str_raises_type_error[1.5]": [
-   25,
-   26
+   39,
+   41
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_non_str_raises_type_error[123]": [
-   25,
-   26
+   39,
+   41
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_non_str_raises_type_error[None]": [
-   25,
-   26
+   39,
+   41
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_non_str_raises_type_error[bad_input4]": [
-   25,
-   26
+   39,
+   41
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_unknown_unit_raises_value_error[10 Bps]": [
-   33,
-   34
+   51,
+   53
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_unknown_unit_raises_value_error[10 KBps]": [
-   33,
-   34
+   51,
+   53
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_unknown_unit_raises_value_error[10 Ki]": [
-   33,
-   34
+   51,
+   53
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_unknown_unit_raises_value_error[10 XB]": [
-   33,
-   34
+   51,
+   53
   ],
   "tests/test_feature_parse_naturalsize.py::test_r6_unknown_unit_raises_value_error[10 foo]": [
-   33,
-   34
+   51,
+   53
   ]
  },
  "sizes": {
   "tests/test_feature_parse_naturalsize.py::test_r1_decimal_forms_and_unitless": [
+   null,
    null,
    null
   ],
@@ -506,189 +603,236 @@
      0
     ]
    ],
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[EiB-6]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[GiB-3]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[KIB-1]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[KiB-1]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[MiB-2]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[PiB-5]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[QiB-10]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[RiB-9]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[TiB-4]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[YiB-8]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[ZiB-7]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[kib-1]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[mib-2]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_binary_iec_units_case_insensitive[qib-10]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[False-1 BYTES]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[False-1 B]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[False-1 Byte]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[False-1 Bytes]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[False-1 b]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[False-1 byte]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[None-1 BYTES]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[None-1 B]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[None-1 Byte]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[None-1 Bytes]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[None-1 b]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[None-1 byte]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[True-1 BYTES]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[True-1 B]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[True-1 Byte]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[True-1 Bytes]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[True-1 b]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_byte_units_case_insensitive[True-1 byte]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[EB-6]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[GB-3]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[KB-1]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[MB-2]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[PB-5]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[QB-10]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[RB-9]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[TB-4]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[YB-8]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[ZB-7]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[kB-1]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[kb-1]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[mb-2]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r2_decimal_si_units_case_insensitive[qb-10]": [
+   null,
    null,
    null
   ],
@@ -701,117 +845,146 @@
   ],
   "tests/test_feature_parse_naturalsize.py::test_r3_iec_and_si_compatible_binary_flags": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[E-6]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[G-3]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[K-1]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[M-2]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[P-5]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[Q-10]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[R-9]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[T-4]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[Y-8]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[Z-7]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[k-1]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[m-2]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_binary_true[q-10]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[E-6]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[G-3]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[K-1]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[M-2]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[P-5]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[Q-10]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[R-9]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[T-4]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[Y-8]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[Z-7]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[k-1]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[m-2]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r4_gnu_units_default_and_false[q-10]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r5_half_to_even_rounding": [
    null,
+   null,
    null
   ],
   "tests/test_feature_parse_naturalsize.py::test_r5_large_exact_decimal_precision": [
+   null,
    null,
    null
   ],
@@ -1116,12 +1289,67 @@
   "test_c013": "test_r6_empty_and_whitespace_raises_value_error",
   "test_c014": "test_r6_malformed_numbers_raise_value_error",
   "test_c015": "test_r6_non_finite_raises_value_error",
-  "test_c016": "test_r6_unknown_unit_raises_value_error"
+  "test_c016": "test_r6_unknown_unit_raises_value_error",
+  "test_c008[k0]": "test_c008[K-1]",
+  "test_c008[k1]": "test_c008[M-2]",
+  "test_c008[k2]": "test_c008[G-3]",
+  "test_c008[k3]": "test_c008[T-4]",
+  "test_c008[k4]": "test_c008[P-5]",
+  "test_c008[k5]": "test_c008[E-6]",
+  "test_c008[k6]": "test_c008[Z-7]",
+  "test_c008[k7]": "test_c008[Y-8]",
+  "test_c008[k8]": "test_c008[R-9]",
+  "test_c008[k9]": "test_c008[Q-10]",
+  "test_c008[k10]": "test_c008[k-1]",
+  "test_c008[k11]": "test_c008[m-2]",
+  "test_c008[k12]": "test_c008[q-10]",
+  "test_c005[k0]": "test_c005[KiB-1]",
+  "test_c005[k1]": "test_c005[kib-1]",
+  "test_c005[k2]": "test_c005[KIB-1]",
+  "test_c005[k3]": "test_c005[MiB-2]",
+  "test_c005[k4]": "test_c005[mib-2]",
+  "test_c005[k5]": "test_c005[GiB-3]",
+  "test_c005[k6]": "test_c005[TiB-4]",
+  "test_c005[k7]": "test_c005[PiB-5]",
+  "test_c005[k8]": "test_c005[EiB-6]",
+  "test_c005[k9]": "test_c005[ZiB-7]",
+  "test_c005[k10]": "test_c005[YiB-8]",
+  "test_c005[k11]": "test_c005[RiB-9]",
+  "test_c005[k12]": "test_c005[QiB-10]",
+  "test_c005[k13]": "test_c005[qib-10]",
+  "test_c004[k0]": "test_c004[kB-1]",
+  "test_c004[k1]": "test_c004[KB-1]",
+  "test_c004[k2]": "test_c004[kb-1]",
+  "test_c004[k3]": "test_c004[MB-2]",
+  "test_c004[k4]": "test_c004[mb-2]",
+  "test_c004[k5]": "test_c004[GB-3]",
+  "test_c004[k6]": "test_c004[TB-4]",
+  "test_c004[k7]": "test_c004[PB-5]",
+  "test_c004[k8]": "test_c004[EB-6]",
+  "test_c004[k9]": "test_c004[ZB-7]",
+  "test_c004[k10]": "test_c004[YB-8]",
+  "test_c004[k11]": "test_c004[RB-9]",
+  "test_c004[k12]": "test_c004[QB-10]",
+  "test_c004[k13]": "test_c004[qb-10]",
+  "test_c009[k0]": "test_c009[K-1]",
+  "test_c009[k1]": "test_c009[M-2]",
+  "test_c009[k2]": "test_c009[G-3]",
+  "test_c009[k3]": "test_c009[T-4]",
+  "test_c009[k4]": "test_c009[P-5]",
+  "test_c009[k5]": "test_c009[E-6]",
+  "test_c009[k6]": "test_c009[Z-7]",
+  "test_c009[k7]": "test_c009[Y-8]",
+  "test_c009[k8]": "test_c009[R-9]",
+  "test_c009[k9]": "test_c009[Q-10]",
+  "test_c009[k10]": "test_c009[k-1]",
+  "test_c009[k11]": "test_c009[m-2]",
+  "test_c009[k12]": "test_c009[q-10]"
  },
  "asserts_total": 38,
  "asserts_sealed": 35,
  "raises_total": 9,
  "raises_sealed": 9,
  "asserts_open_with_literals": 0,
+ "parametrize_columns_moved_to_root": 4,
  "tests_without_sealed_check": []
 }

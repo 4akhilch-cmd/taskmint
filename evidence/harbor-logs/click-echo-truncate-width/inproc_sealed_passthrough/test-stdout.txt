@@ -48,10 +48,10 @@ __________________________________ test_c002 ___________________________________
         buf = io.StringIO()
 >       click.secho('abc', file=buf, max_width=None)
 
-tests/test_feature_echo_truncate_width.py:14: 
+tests/test_feature_echo_truncate_width.py:15: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abc', file = <_io.StringIO object at 0x796eb0709b40>, nl = True
+message = 'abc', file = <_io.StringIO object at 0x7fbaf1b71fc0>, nl = True
 err = False, color = None, styles = {'max_width': None}
 
     def secho(
@@ -95,7 +95,7 @@ __________________________________ test_c003 ___________________________________
 >       click.echo('abcdefghijklmnopqrst', file=buf, max_width=None)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:19: TypeError
+tests/test_feature_echo_truncate_width.py:21: TypeError
 __________________________________ test_c004 ___________________________________
 
     def test_c004():
@@ -103,7 +103,7 @@ __________________________________ test_c004 ___________________________________
 >       click.echo('one\nabcdefghijklmnopqrst', file=buf, max_width=None)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:24: TypeError
+tests/test_feature_echo_truncate_width.py:27: TypeError
 __________________________________ test_c005 ___________________________________
 
     def test_c005():
@@ -111,7 +111,7 @@ __________________________________ test_c005 ___________________________________
 >       click.echo('abcdefghijklmnopqrst', file=buf, max_width=10)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:29: TypeError
+tests/test_feature_echo_truncate_width.py:33: TypeError
 __________________________________ test_c006 ___________________________________
 
     def test_c006():
@@ -119,7 +119,7 @@ __________________________________ test_c006 ___________________________________
 >       click.echo('abcdefghijklmnopqrst', file=buf, max_width=10, nl=False)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:34: TypeError
+tests/test_feature_echo_truncate_width.py:39: TypeError
 __________________________________ test_c007 ___________________________________
 
     def test_c007():
@@ -127,7 +127,7 @@ __________________________________ test_c007 ___________________________________
 >       click.echo('abcdefghijklmnopqrst', file=buf, max_width=3)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:39: TypeError
+tests/test_feature_echo_truncate_width.py:45: TypeError
 __________________________________ test_c008 ___________________________________
 
     def test_c008():
@@ -135,7 +135,7 @@ __________________________________ test_c008 ___________________________________
 >       click.echo('abcdefghijk', file=buf, max_width=10)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:44: TypeError
+tests/test_feature_echo_truncate_width.py:51: TypeError
 __________________________________ test_c009 ___________________________________
 
     def test_c009():
@@ -143,7 +143,7 @@ __________________________________ test_c009 ___________________________________
 >       click.echo('abcdefghijklmnopqrst', file=buf, max_width=4)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:49: TypeError
+tests/test_feature_echo_truncate_width.py:57: TypeError
 __________________________________ test_c010 ___________________________________
 
     def test_c010():
@@ -151,7 +151,7 @@ __________________________________ test_c010 ___________________________________
 >       click.echo('abcdefghijklmnopqrst', file=buf, max_width=7)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:54: TypeError
+tests/test_feature_echo_truncate_width.py:63: TypeError
 __________________________________ test_c011 ___________________________________
 
     def test_c011():
@@ -159,7 +159,7 @@ __________________________________ test_c011 ___________________________________
 >       click.echo(click.style('abcdefghijklmnopqrst', fg='green'), file=buf, max_width=10, color=True)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:59: TypeError
+tests/test_feature_echo_truncate_width.py:69: TypeError
 __________________________________ test_c012 ___________________________________
 
     def test_c012():
@@ -167,7 +167,7 @@ __________________________________ test_c012 ___________________________________
 >       click.echo(click.style('abcdefghij', fg='green'), file=buf, max_width=10, color=True)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:64: TypeError
+tests/test_feature_echo_truncate_width.py:75: TypeError
 __________________________________ test_c013 ___________________________________
 
     def test_c013():
@@ -175,7 +175,7 @@ __________________________________ test_c013 ___________________________________
 >       click.echo(click.style('abcdefghijklmnopqrst', fg='red'), file=buf, max_width=6, color=True)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:69: TypeError
+tests/test_feature_echo_truncate_width.py:81: TypeError
 __________________________________ test_c014 ___________________________________
 
     def test_c014():
@@ -183,7 +183,7 @@ __________________________________ test_c014 ___________________________________
 >       click.echo('one\nabcdefghijklmnopqrst', file=buf, max_width=10)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:74: TypeError
+tests/test_feature_echo_truncate_width.py:87: TypeError
 __________________________________ test_c015 ___________________________________
 
     def test_c015():
@@ -191,7 +191,7 @@ __________________________________ test_c015 ___________________________________
 >       click.echo('abcdefghijklmnopqrst\n0123456789abcdefghij', file=buf, max_width=10)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:79: TypeError
+tests/test_feature_echo_truncate_width.py:93: TypeError
 __________________________________ test_c016 ___________________________________
 
     def test_c016():
@@ -199,7 +199,7 @@ __________________________________ test_c016 ___________________________________
 >       click.echo('one\nabcdefghijklmnopqrst', file=buf, max_width=10, nl=False)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:84: TypeError
+tests/test_feature_echo_truncate_width.py:99: TypeError
 __________________________________ test_c017 ___________________________________
 
     def test_c017():
@@ -207,7 +207,7 @@ __________________________________ test_c017 ___________________________________
 >       click.echo('ab\nabcdefghijklmnopqrst\ncd', file=buf, max_width=10)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:89: TypeError
+tests/test_feature_echo_truncate_width.py:105: TypeError
 __________________________________ test_c018 ___________________________________
 
     def test_c018():
@@ -215,7 +215,7 @@ __________________________________ test_c018 ___________________________________
 >       click.echo('abcdefghijklmnopqrst\n', file=buf, max_width=10)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:94: TypeError
+tests/test_feature_echo_truncate_width.py:111: TypeError
 __________________________________ test_c019 ___________________________________
 
     def test_c019():
@@ -223,7 +223,7 @@ __________________________________ test_c019 ___________________________________
 >       click.echo('abcdefghij', file=buf, max_width=10)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:99: TypeError
+tests/test_feature_echo_truncate_width.py:117: TypeError
 __________________________________ test_c020 ___________________________________
 
     def test_c020():
@@ -231,7 +231,7 @@ __________________________________ test_c020 ___________________________________
 >       click.echo('abcdefghij', file=buf, max_width=10, nl=False)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:104: TypeError
+tests/test_feature_echo_truncate_width.py:123: TypeError
 __________________________________ test_c021 ___________________________________
 
     def test_c021():
@@ -239,7 +239,7 @@ __________________________________ test_c021 ___________________________________
 >       click.echo('abc', file=buf, max_width=3)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:109: TypeError
+tests/test_feature_echo_truncate_width.py:129: TypeError
 __________________________________ test_c022 ___________________________________
 
     def test_c022():
@@ -247,7 +247,7 @@ __________________________________ test_c022 ___________________________________
 >       click.echo('abcdefghij\nabcdefghijk', file=buf, max_width=10)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:114: TypeError
+tests/test_feature_echo_truncate_width.py:135: TypeError
 __________________________________ test_c023 ___________________________________
 
     def test_c023():
@@ -255,7 +255,7 @@ __________________________________ test_c023 ___________________________________
 >       click.echo(12345678901234567890, file=buf, max_width=10)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:119: TypeError
+tests/test_feature_echo_truncate_width.py:141: TypeError
 __________________________________ test_c024 ___________________________________
 
     def test_c024():
@@ -263,7 +263,7 @@ __________________________________ test_c024 ___________________________________
 >       click.echo(1234567890, file=buf, max_width=10)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:124: TypeError
+tests/test_feature_echo_truncate_width.py:147: TypeError
 __________________________________ test_c025 ___________________________________
 
     def test_c025():
@@ -271,7 +271,7 @@ __________________________________ test_c025 ___________________________________
 >       click.echo(b'abcdefghijklmnopqrst', file=buf, max_width=10)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:129: TypeError
+tests/test_feature_echo_truncate_width.py:153: TypeError
 __________________________________ test_c026 ___________________________________
 
     def test_c026():
@@ -279,17 +279,17 @@ __________________________________ test_c026 ___________________________________
 >       click.echo(bytearray(b'abcdefghijklmnopqrst'), file=buf, max_width=10)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:134: TypeError
+tests/test_feature_echo_truncate_width.py:159: TypeError
 __________________________________ test_c027 ___________________________________
 
     def test_c027():
         buf = io.StringIO()
 >       click.secho('abcdefghijklmnopqrst', fg='green', file=buf, max_width=10, color=True)
 
-tests/test_feature_echo_truncate_width.py:139: 
+tests/test_feature_echo_truncate_width.py:165: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x796eaa1dda80>
+message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x7fbaf10d0040>
 nl = True, err = False, color = True, styles = {'fg': 'green', 'max_width': 10}
 
     def secho(
@@ -332,10 +332,10 @@ __________________________________ test_c028 ___________________________________
         buf = io.StringIO()
 >       click.secho('abcdefghijklmnopqrst', file=buf, max_width=10)
 
-tests/test_feature_echo_truncate_width.py:144: 
+tests/test_feature_echo_truncate_width.py:171: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x796eaa1dc880>
+message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x7fbaf7bc5b40>
 nl = True, err = False, color = None, styles = {'max_width': 10}
 
     def secho(
@@ -379,10 +379,10 @@ __________________________________ test_c029 ___________________________________
 >       result = click.secho('abcdefghijklmnopqrst', file=buf, max_width=10)
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_echo_truncate_width.py:149: 
+tests/test_feature_echo_truncate_width.py:177: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x796eaa1deb00>
+message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x7fbaf1b71780>
 nl = True, err = False, color = None, styles = {'max_width': 10}
 
     def secho(
@@ -425,10 +425,10 @@ __________________________________ test_c030 ___________________________________
         buf = io.StringIO()
 >       click.secho('abcdefghij', fg='green', file=buf, max_width=10, color=True)
 
-tests/test_feature_echo_truncate_width.py:154: 
+tests/test_feature_echo_truncate_width.py:183: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-message = 'abcdefghij', file = <_io.StringIO object at 0x796eaa1df100>
+message = 'abcdefghij', file = <_io.StringIO object at 0x7fbaf1b72a40>
 nl = True, err = False, color = True, styles = {'fg': 'green', 'max_width': 10}
 
     def secho(
@@ -473,7 +473,7 @@ __________________________________ test_c034 ___________________________________
 >       click.echo(s, file=buf, max_width=8, color=True)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:184: TypeError
+tests/test_feature_echo_truncate_width.py:217: TypeError
 __________________________________ test_c035 ___________________________________
 
     def test_c035():
@@ -482,7 +482,7 @@ __________________________________ test_c035 ___________________________________
 >       click.echo(s, file=buf, max_width=6, color=True)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:190: TypeError
+tests/test_feature_echo_truncate_width.py:224: TypeError
 __________________________________ test_c036 ___________________________________
 
     def test_c036():
@@ -491,7 +491,7 @@ __________________________________ test_c036 ___________________________________
 >       click.echo(s, file=buf, max_width=8, color=False)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:196: TypeError
+tests/test_feature_echo_truncate_width.py:231: TypeError
 __________________________________ test_c038 ___________________________________
 
     def test_c038():
@@ -499,7 +499,7 @@ __________________________________ test_c038 ___________________________________
 >       click.echo('abcdefghijklm\r\nxy', file=buf, max_width=10)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:208: TypeError
+tests/test_feature_echo_truncate_width.py:245: TypeError
 __________________________________ test_c039 ___________________________________
 
     def test_c039():
@@ -507,7 +507,7 @@ __________________________________ test_c039 ___________________________________
 >       click.echo('abcdefghij\r\nx', file=buf, max_width=10)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:213: TypeError
+tests/test_feature_echo_truncate_width.py:251: TypeError
 __________________________________ test_c041 ___________________________________
 
     def test_c041():
@@ -515,7 +515,7 @@ __________________________________ test_c041 ___________________________________
 >       click.echo(click.style('abcdef', fg='green'), file=buf, max_width=3, color=True)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:225: TypeError
+tests/test_feature_echo_truncate_width.py:265: TypeError
 __________________________________ test_c042 ___________________________________
 
     def test_c042():
@@ -524,7 +524,7 @@ __________________________________ test_c042 ___________________________________
 >       click.echo(s, file=buf, max_width=8, color=True)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:237: TypeError
+tests/test_feature_echo_truncate_width.py:278: TypeError
 __________________________________ test_c044 ___________________________________
 
     def test_c044():
@@ -532,7 +532,7 @@ __________________________________ test_c044 ___________________________________
 >       click.echo('abcdefghijklm\r', file=buf, max_width=8)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:245: TypeError
+tests/test_feature_echo_truncate_width.py:288: TypeError
 __________________________________ test_c045 ___________________________________
 
     def test_c045():
@@ -540,7 +540,7 @@ __________________________________ test_c045 ___________________________________
 >       click.echo('abcdefgh\rij', file=buf, max_width=8)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:250: TypeError
+tests/test_feature_echo_truncate_width.py:294: TypeError
 __________________________________ test_c046 ___________________________________
 
     def test_c046():
@@ -548,7 +548,7 @@ __________________________________ test_c046 ___________________________________
 >       click.echo('\x1b[2Kabcdefghij', file=buf, max_width=6, color=True)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:255: TypeError
+tests/test_feature_echo_truncate_width.py:300: TypeError
 __________________________________ test_c047 ___________________________________
 
     def test_c047():
@@ -556,7 +556,7 @@ __________________________________ test_c047 ___________________________________
 >       click.echo('héllo wörld', file=buf, max_width=8)
 E       TypeError: echo() got an unexpected keyword argument 'max_width'
 
-tests/test_feature_echo_truncate_width.py:260: TypeError
+tests/test_feature_echo_truncate_width.py:306: TypeError
 =========================== short test summary info ============================
 FAILED tests/test_feature_echo_truncate_width.py::test_c001 - TypeError: echo...
 FAILED tests/test_feature_echo_truncate_width.py::test_c002 - TypeError: styl...
@@ -599,7 +599,7 @@ FAILED tests/test_feature_echo_truncate_width.py::test_c044 - TypeError: echo...
 FAILED tests/test_feature_echo_truncate_width.py::test_c045 - TypeError: echo...
 FAILED tests/test_feature_echo_truncate_width.py::test_c046 - TypeError: echo...
 FAILED tests/test_feature_echo_truncate_width.py::test_c047 - TypeError: echo...
-41 failed, 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.15s
+41 failed, 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.09s
 feature tests passed: 0/53  regressions failed: 0/2434  canaries failed as required: 0/0
 reward: 0.0
 final reward: 0.0

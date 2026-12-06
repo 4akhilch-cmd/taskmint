@@ -28,6 +28,8 @@ def import_dir(src: Path) -> None:
             continue
         sealed = (dst_task / "tests" / "sealed_p2p.json").exists()
         for f in (art / "tasks" / task / "tests").glob("*.json"):
+            if f.name not in ("canary.json", "fail_to_pass.json", "pass_to_pass.json"):
+                continue  # sealed.json, f2p_groups.json, ...: built locally; CI only reads them
             if sealed and f.name in ("fail_to_pass.json", "pass_to_pass.json"):
                 # graded lists of a sealed task are fixed by the clean-checkout seal run; CI only verifies them
                 if json.loads(f.read_text()) != json.loads((dst_task / "tests" / f.name).read_text()):
@@ -42,7 +44,16 @@ def import_dir(src: Path) -> None:
             pool_f.write_text(json.dumps(pool, indent=1) + "\n", encoding="utf-8", newline="\n")
         val = art / "evidence" / "validation" / f"{task}.json"
         (ROOT / "evidence" / "validation").mkdir(parents=True, exist_ok=True)
-        shutil.copy(val, ROOT / "evidence" / "validation" / val.name)
+        dst = ROOT / "evidence" / "validation" / val.name
+        new = json.loads(val.read_text(encoding="utf-8"))
+        if dst.exists():  # keep earlier runs (e.g. a full 22-probe battery) next to the new one, never mixed into it
+            old = json.loads(dst.read_text(encoding="utf-8"))
+            if old.get("generated_at") != new.get("generated_at"):
+                o = old["results"][0]
+                new["results"][0]["earlier_runs"] = [
+                    {"generated_at": old.get("generated_at"), "nop": o.get("nop"), "oracle": o.get("oracle"),
+                     "probes": o.get("probes"), "pass": o.get("pass")}] + o.get("earlier_runs", [])
+        dst.write_text(json.dumps(new, indent=1), encoding="utf-8")
         runs = 0
         for run_dir in sorted(p for p in (art / "evidence" / "harbor" / task).iterdir() if p.is_dir()):
             ver = next(run_dir.glob("*/*/verifier"), None)

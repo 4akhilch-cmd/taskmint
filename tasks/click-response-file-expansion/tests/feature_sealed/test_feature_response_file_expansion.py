@@ -7,34 +7,38 @@ from click.testing import CliRunner
 def test_c001():
     cmd = click.Command('t')
     ctx = click.Context(cmd)
-    _tm.obs(0, (ctx.response_file_prefix, ctx.max_response_file_depth))
-    _tm.obs(1, ())
+    with _tm.raises(0):
+        _tm.obs(1, (ctx.response_file_prefix, ctx.max_response_file_depth))
+    _tm.obs(2, ())
 
 def test_c002():
     cmd = click.Command('t')
     for bad in ('', ' ', '\t', 'a b', '@\n', 123):
-        with _tm.raises(2):
-            click.Context(cmd, response_file_prefix=bad)
-    for bad_depth in (0, -1, -10, True, False, '8', 2.5):
         with _tm.raises(3):
-            click.Context(cmd, max_response_file_depth=bad_depth)
-    _tm.obs(4, ())
+            _tm.obs(4, (click.Context(cmd, response_file_prefix=bad),))
+    for bad_depth in (0, -1, -10, True, False, '8', 2.5):
+        with _tm.raises(5):
+            _tm.obs(6, (click.Context(cmd, max_response_file_depth=bad_depth),))
+    _tm.obs(7, ())
 
 def test_c003():
     cmd = click.Command('t')
     parent = click.Context(cmd, response_file_prefix='@', max_response_file_depth=3)
     child = click.Context(cmd, parent=parent)
-    _tm.obs(5, (child.response_file_prefix, child.max_response_file_depth))
+    with _tm.raises(8):
+        _tm.obs(9, (child.response_file_prefix, child.max_response_file_depth))
     child_override = click.Context(cmd, parent=parent, response_file_prefix='+', max_response_file_depth=8)
-    _tm.obs(6, (child_override.response_file_prefix, child_override.max_response_file_depth))
-    _tm.obs(7, ())
+    with _tm.raises(10):
+        _tm.obs(11, (child_override.response_file_prefix, child_override.max_response_file_depth))
+    _tm.obs(12, ())
 
 def test_c004():
     cmd = click.Command('t')
     ctx = click.Context(cmd, response_file_prefix='@', max_response_file_depth=4)
     info = ctx.to_info_dict()
-    _tm.obs(8, (info['response_file_prefix'], info['max_response_file_depth']))
-    _tm.obs(9, ())
+    with _tm.raises(13):
+        _tm.obs(14, (info['response_file_prefix'], info['max_response_file_depth']))
+    _tm.obs(15, ())
 
 def test_c005(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
@@ -48,8 +52,9 @@ def test_c005(tmp_path, monkeypatch):
     def cli(name, email, items):
         click.echo(f"{name}|{email}|{' '.join(items)}")
     r = CliRunner().invoke(cli, ['--name', '@val.rsp', '--email=@inline', '@', '@@lit', '@opts.rsp'])
-    _tm.obs(10, (r.exit_code, r.output))
-    _tm.obs(11, ())
+    with _tm.raises(16):
+        _tm.obs(17, (r.exit_code, r.output))
+    _tm.obs(18, ())
 
 def test_c006(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
@@ -60,8 +65,9 @@ def test_c006(tmp_path, monkeypatch):
     def cli(items):
         click.echo(' '.join(items))
     r = CliRunner().invoke(cli, ['@a.rsp', '--', '@a.rsp', '@@lit', '@missing.rsp'])
-    _tm.obs(12, (r.exit_code, r.output))
-    _tm.obs(13, ())
+    with _tm.raises(19):
+        _tm.obs(20, (r.exit_code, r.output))
+    _tm.obs(21, ())
 
 def test_c007(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
@@ -74,8 +80,9 @@ def test_c007(tmp_path, monkeypatch):
     def cli(title, color, note):
         click.echo(f'{title}|{color}|{note}')
     r = CliRunner().invoke(cli, ['@args.rsp'])
-    _tm.obs(14, (r.exit_code, r.output))
-    _tm.obs(15, ())
+    with _tm.raises(22):
+        _tm.obs(23, (r.exit_code, r.output))
+    _tm.obs(24, ())
 
 def test_c008(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
@@ -88,12 +95,15 @@ def test_c008(tmp_path, monkeypatch):
     r = CliRunner().invoke(cli, ['@bad.rsp'], standalone_mode=False)
     assert isinstance(r.exception, click.ResponseFileError)
     assert isinstance(r.exception, click.UsageError)
-    _tm.obs(16, (r.exception.filename,))
+    with _tm.raises(25):
+        _tm.obs(26, (r.exception.filename,))
     assert r.exception.chain == (os.path.realpath('bad.rsp'),)
-    _tm.obs(17, (r.exception.format_message(),))
+    with _tm.raises(27):
+        _tm.obs(28, (r.exception.format_message(),))
     r_sa = CliRunner().invoke(cli, ['@bad.rsp'])
-    _tm.obs(18, (r_sa.exit_code,))
-    _tm.obs(19, ())
+    with _tm.raises(29):
+        _tm.obs(30, (r_sa.exit_code,))
+    _tm.obs(31, ())
 
 def test_c009(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
@@ -108,8 +118,9 @@ def test_c009(tmp_path, monkeypatch):
     def cli(mode):
         click.echo(mode)
     r = CliRunner().invoke(cli, ['@sub/top.rsp'])
-    _tm.obs(20, (r.exit_code, r.output))
-    _tm.obs(21, ())
+    with _tm.raises(32):
+        _tm.obs(33, (r.exit_code, r.output))
+    _tm.obs(34, ())
 
 def test_c010(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
@@ -126,8 +137,9 @@ def test_c010(tmp_path, monkeypatch):
     def cli(val):
         click.echo(val)
     r = CliRunner().invoke(cli, ['@sub/top.rsp'])
-    _tm.obs(22, (r.exit_code, r.output))
-    _tm.obs(23, ())
+    with _tm.raises(35):
+        _tm.obs(36, (r.exit_code, r.output))
+    _tm.obs(37, ())
 
 def test_c011(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
@@ -140,14 +152,16 @@ def test_c011(tmp_path, monkeypatch):
     def cli(tag):
         click.echo(','.join(tag))
     r_sib = CliRunner().invoke(cli, ['@sib.rsp', '@sib.rsp'])
-    _tm.obs(24, (r_sib.exit_code, r_sib.output))
+    with _tm.raises(38):
+        _tm.obs(39, (r_sib.exit_code, r_sib.output))
     (tmp_path / 'self.rsp').write_text('@self.rsp\n', encoding='utf-8')
     r_self = CliRunner().invoke(cli, ['@self.rsp'], standalone_mode=False)
     assert isinstance(r_self.exception, click.ResponseFileError)
     c_self = os.path.realpath('self.rsp')
     assert r_self.exception.chain == (c_self, c_self)
-    _tm.obs(25, (r_self.exception.format_message(), c_self))
-    _tm.obs(26, ())
+    with _tm.raises(40):
+        _tm.obs(41, (r_self.exception.format_message(), c_self))
+    _tm.obs(42, ())
 
 def test_c012(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
@@ -162,14 +176,17 @@ def test_c012(tmp_path, monkeypatch):
         click.echo(x)
     r_dep = CliRunner().invoke(cli, ['@d1.rsp'], standalone_mode=False)
     assert isinstance(r_dep.exception, click.ResponseFileError)
-    _tm.obs(27, (r_dep.exception.format_message(),))
+    with _tm.raises(43):
+        _tm.obs(44, (r_dep.exception.format_message(),))
     r_miss = CliRunner().invoke(cli, ['@missing.rsp'], standalone_mode=False)
     assert isinstance(r_miss.exception, click.ResponseFileError)
-    _tm.obs(28, (r_miss.exception.format_message(),))
+    with _tm.raises(45):
+        _tm.obs(46, (r_miss.exception.format_message(),))
     r_utf = CliRunner().invoke(cli, ['@bad_utf8.rsp'], standalone_mode=False)
     assert isinstance(r_utf.exception, click.ResponseFileError)
-    _tm.obs(29, (r_utf.exception.format_message(),))
-    _tm.obs(30, ())
+    with _tm.raises(47):
+        _tm.obs(48, (r_utf.exception.format_message(),))
+    _tm.obs(49, ())
 
 def test_c013(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
@@ -182,8 +199,9 @@ def test_c013(tmp_path, monkeypatch):
     def cli(opt, items):
         click.echo(f"{opt}|{' '.join(items)}")
     r = CliRunner().invoke(cli, ['@outer.rsp', '@cli_after', '@@cli'])
-    _tm.obs(31, (r.exit_code, r.output))
-    _tm.obs(32, ())
+    with _tm.raises(50):
+        _tm.obs(51, (r.exit_code, r.output))
+    _tm.obs(52, ())
 
 def test_c014(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
@@ -195,8 +213,9 @@ def test_c014(tmp_path, monkeypatch):
     def cli(flag, items):
         click.echo(f"{flag}|{' '.join(items)}")
     r = CliRunner().invoke(cli, ['@stop.rsp', '--flag'])
-    _tm.obs(33, (r.exit_code, r.output))
-    _tm.obs(34, ())
+    with _tm.raises(53):
+        _tm.obs(54, (r.exit_code, r.output))
+    _tm.obs(55, ())
 
 def test_c015(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
@@ -213,8 +232,9 @@ def test_c015(tmp_path, monkeypatch):
     def run(items):
         click.echo(' '.join(items))
     r = CliRunner().invoke(cli, ['@group.rsp'])
-    _tm.obs(35, (r.exit_code, r.output))
-    _tm.obs(36, ())
+    with _tm.raises(56):
+        _tm.obs(57, (r.exit_code, r.output))
+    _tm.obs(58, ())
 
 def test_c016(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
@@ -235,8 +255,9 @@ def test_c016(tmp_path, monkeypatch):
     def second(y):
         click.echo(f'second:{y}')
     r = CliRunner().invoke(cli, ['first', '@s1.rsp', 'second', '@s2.rsp'])
-    _tm.obs(37, (r.exit_code, r.output))
-    _tm.obs(38, ())
+    with _tm.raises(59):
+        _tm.obs(60, (r.exit_code, r.output))
+    _tm.obs(61, ())
 
 def test_c017(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
@@ -250,12 +271,15 @@ def test_c017(tmp_path, monkeypatch):
         click.echo(f"{mode}:{ctx.get_parameter_source('mode').name}")
     runner = CliRunner()
     r1 = runner.invoke(cli, ['@opt.rsp'], env={'APP_MODE': 'env'})
-    _tm.obs(39, (r1.exit_code, r1.output))
+    with _tm.raises(62):
+        _tm.obs(63, (r1.exit_code, r1.output))
     r2 = runner.invoke(cli, ['--mode', 'cli', '@opt.rsp'])
-    _tm.obs(40, (r2.exit_code, r2.output))
+    with _tm.raises(64):
+        _tm.obs(65, (r2.exit_code, r2.output))
     r3 = runner.invoke(cli, ['@opt.rsp', '--mode', 'cli'])
-    _tm.obs(41, (r3.exit_code, r3.output))
-    _tm.obs(42, ())
+    with _tm.raises(66):
+        _tm.obs(67, (r3.exit_code, r3.output))
+    _tm.obs(68, ())
 
 def test_c018(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
@@ -270,10 +294,12 @@ def test_c018(tmp_path, monkeypatch):
         click.echo(f"{list(tag)}:{ctx.get_parameter_source('tag').name}|{v}:{ctx.get_parameter_source('v').name}|{list(items)}:{ctx.get_parameter_source('items').name}")
     runner = CliRunner()
     r1 = runner.invoke(cli, ['@m.rsp'])
-    _tm.obs(43, (r1.exit_code, r1.output))
+    with _tm.raises(69):
+        _tm.obs(70, (r1.exit_code, r1.output))
     r2 = runner.invoke(cli, ['@m.rsp', '--tag', 'b', '-v', 'arg2'])
-    _tm.obs(44, (r2.exit_code, r2.output))
-    _tm.obs(45, ())
+    with _tm.raises(71):
+        _tm.obs(72, (r2.exit_code, r2.output))
+    _tm.obs(73, ())
 
 def test_c019(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
@@ -288,8 +314,9 @@ def test_c019(tmp_path, monkeypatch):
     def cli(a, b, c):
         pass
     ctx = cli.make_context('cli', ['@good1.rsp', '@missing.rsp', '@badq.rsp', '@good2.rsp'], resilient_parsing=True)
-    _tm.obs(46, (ctx.params['a'], ctx.params['b'], ctx.params['c']))
-    _tm.obs(47, ())
+    with _tm.raises(74):
+        _tm.obs(75, (ctx.params['a'], ctx.params['b'], ctx.params['c']))
+    _tm.obs(76, ())
 
 def test_c020(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
@@ -301,8 +328,9 @@ def test_c020(tmp_path, monkeypatch):
     def cli(x):
         pass
     ctx = cli.make_context('cli', ['@cyc.rsp', '@ok.rsp'], resilient_parsing=True)
-    _tm.obs(48, (ctx.params['x'],))
-    _tm.obs(49, ())
+    with _tm.raises(77):
+        _tm.obs(78, (ctx.params['x'],))
+    _tm.obs(79, ())
 
 def test_c021(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
@@ -314,10 +342,12 @@ def test_c021(tmp_path, monkeypatch):
         pass
     comp = ShellComplete(build, {}, 'build', '_BUILD_COMPLETE')
     items = comp.get_completions(['@missing.rsp'], '@sub/b')
-    _tm.obs(50, (len(items), items[0].type, items[0].value))
+    with _tm.raises(80):
+        _tm.obs(81, (len(items), items[0].type, items[0].value))
     items_bare = comp.get_completions([], '@')
-    _tm.obs(51, (len(items_bare), items_bare[0].type, items_bare[0].value))
-    _tm.obs(52, ())
+    with _tm.raises(82):
+        _tm.obs(83, (len(items_bare), items_bare[0].type, items_bare[0].value))
+    _tm.obs(84, ())
 
 def test_c022(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
@@ -335,4 +365,4 @@ def test_c022(tmp_path, monkeypatch):
     assert not (len(dd_items) == 1 and dd_items[0].type == 'file')
     rf_dd_items = comp.get_completions(['@dash.rsp'], '@sub')
     assert not (len(rf_dd_items) == 1 and rf_dd_items[0].type == 'file')
-    _tm.obs(53, ())
+    _tm.obs(85, ())

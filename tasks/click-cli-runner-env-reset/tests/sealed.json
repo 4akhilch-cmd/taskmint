@@ -1,123 +1,164 @@
 {
  "file": "tests/test_feature_cli_runner_env_reset.py",
  "sites": {
-  "0": "__v[0].get('HOST_R1_ISO') == 'x'",
-  "1": "'HOST_R1_ISO' not in __v[0]",
-  "2": "True",
-  "3": "__v[0].get('HOST_R2_ISO') == 'kept'",
-  "4": "(__v[0].get('HOST_R2_ISO') == 'kept') and (__v[0].get('R2_SET') == 's')",
-  "5": "True",
-  "6": "__v[0] == {'BASE': 'b2', 'EXTRA': 'e'}",
-  "7": "True",
-  "8": "True",
-  "9": "(__v[0] == 0) and (__v[1] == 'ONLY\\n')",
-  "10": "True",
-  "11": "(__v[0] == 0) and ('TEST_R1_HOST=present' in __v[1])",
-  "12": "(__v[0] == 0) and ('TEST_R1_HOST=unset' in __v[1])",
+  "0": "__v[0] is None",
+  "1": "__v[0].get('HOST_R1_ISO') == 'x'",
+  "2": "__v[0] is None",
+  "3": "'HOST_R1_ISO' not in __v[0]",
+  "4": "True",
+  "5": "__v[0] is None",
+  "6": "__v[0].get('HOST_R2_ISO') == 'kept'",
+  "7": "__v[0] is None",
+  "8": "(__v[0].get('HOST_R2_ISO') == 'kept') and (__v[0].get('R2_SET') == 's')",
+  "9": "True",
+  "10": "__v[0] is None",
+  "11": "__v[0] == {'BASE': 'b2', 'EXTRA': 'e'}",
+  "12": "True",
   "13": "True",
-  "14": "(__v[0] == 0) and (__v[1] == 'inherited_val\\n')",
-  "15": "(__v[0] == 0) and (__v[1] == 'inherited_val\\n')",
+  "14": "__v[0] is None",
+  "15": "(__v[0] == 0) and (__v[1] == 'ONLY\\n')",
   "16": "True",
-  "17": "(__v[0] == 0) and (__v[1] == 'RUNNER=runner_ok\\nINVOKE=invoke_ok\\nHOST=unset\\n')",
-  "18": "True",
-  "19": "(__v[0] == 0) and (__v[1] == 'VAR_A=custom_a\\nVAR_B=base_b\\nHOST=unset\\n')",
-  "20": "True",
-  "21": "(__v[0] == 0) and (__v[1] == 'KEY=not_found\\n')",
-  "22": "True",
-  "23": "__v[0].get('PRESERVED_HOST_VAR') is None",
-  "24": "(((__v[1] == 0) and (__v[2] == 'inside_cli\\n')) and (__v[0].get('PRESERVED_HOST_VAR') == 'original_state')) and ('TEMP_CLI_VAR' not in __v[0])",
-  "25": "True",
-  "26": "__v[0].get('CRASH_TEST_VAR') is None",
-  "27": "(__v[0] == 'simulated failure') and (__v[1].get('CRASH_TEST_VAR') == 'must_be_restored')",
-  "28": "True",
-  "29": "((__v[1] == 0) and (__v[0].get('HOST_EXISTING') == 'original_value')) and ('NEWLY_ADDED' not in __v[0])",
-  "30": "True",
-  "31": "__v[0] == 3",
+  "17": "__v[0] is None",
+  "18": "(__v[0] == 0) and ('TEST_R1_HOST=present' in __v[1])",
+  "19": "__v[0] is None",
+  "20": "(__v[0] == 0) and ('TEST_R1_HOST=unset' in __v[1])",
+  "21": "True",
+  "22": "__v[0] is None",
+  "23": "(__v[0] == 0) and (__v[1] == 'inherited_val\\n')",
+  "24": "__v[0] is None",
+  "25": "(__v[0] == 0) and (__v[1] == 'inherited_val\\n')",
+  "26": "True",
+  "27": "__v[0] is None",
+  "28": "(__v[0] == 0) and (__v[1] == 'RUNNER=runner_ok\\nINVOKE=invoke_ok\\nHOST=unset\\n')",
+  "29": "True",
+  "30": "__v[0] is None",
+  "31": "(__v[0] == 0) and (__v[1] == 'VAR_A=custom_a\\nVAR_B=base_b\\nHOST=unset\\n')",
   "32": "True",
-  "33": "(__v[0] == 0) and (__v[1] == 'A\\n')",
-  "34": "True",
-  "35": "(__v[0] == 0) and (__v[1] == 'unset yes\\n')",
-  "36": "__v[0] == 'leak unset'",
-  "37": "True",
-  "38": "'HOST_UNCAUGHT_R6' not in __v[0]",
-  "39": "__raised(__v[0], ('RuntimeError',), 'boom')",
-  "40": "True"
+  "33": "__v[0] is None",
+  "34": "(__v[0] == 0) and (__v[1] == 'KEY=not_found\\n')",
+  "35": "True",
+  "36": "__v[0].get('PRESERVED_HOST_VAR') is None",
+  "37": "__v[0] is None",
+  "38": "(((__v[1] == 0) and (__v[2] == 'inside_cli\\n')) and (__v[0].get('PRESERVED_HOST_VAR') == 'original_state')) and ('TEMP_CLI_VAR' not in __v[0])",
+  "39": "True",
+  "40": "__v[0].get('CRASH_TEST_VAR') is None",
+  "41": "__v[0] is None",
+  "42": "(__v[0] == 'simulated failure') and (__v[1].get('CRASH_TEST_VAR') == 'must_be_restored')",
+  "43": "True",
+  "44": "__v[0] is None",
+  "45": "((__v[1] == 0) and (__v[0].get('HOST_EXISTING') == 'original_value')) and ('NEWLY_ADDED' not in __v[0])",
+  "46": "True",
+  "47": "__v[0] is None",
+  "48": "__v[0] == 3",
+  "49": "True",
+  "50": "__v[0] is None",
+  "51": "(__v[0] == 0) and (__v[1] == 'A\\n')",
+  "52": "True",
+  "53": "__v[0] is None",
+  "54": "(__v[0] == 0) and (__v[1] == 'unset yes\\n')",
+  "55": "__v[0] is None",
+  "56": "__v[0] == 'leak unset'",
+  "57": "True",
+  "58": "'HOST_UNCAUGHT_R6' not in __v[0]",
+  "59": "__raised(__v[0], ('RuntimeError',), 'boom')",
+  "60": "False",
+  "61": "True"
  },
  "sequences": {
   "tests/test_feature_cli_runner_env_reset.py::test_r1_invoke_accepts_env_reset_kwarg": [
-   11,
-   12,
-   13
+   18,
+   17,
+   20,
+   19,
+   21
   ],
   "tests/test_feature_cli_runner_env_reset.py::test_r1_isolation_accepts_env_reset_kwarg": [
-   0,
    1,
-   2
+   0,
+   3,
+   2,
+   4
   ],
   "tests/test_feature_cli_runner_env_reset.py::test_r2_invoke_default_false_inherits_host_env": [
-   14,
-   15,
-   16
+   23,
+   22,
+   25,
+   24,
+   26
   ],
   "tests/test_feature_cli_runner_env_reset.py::test_r2_isolation_default_keeps_host_env": [
-   3,
-   4,
-   5
+   6,
+   5,
+   8,
+   7,
+   9
   ],
   "tests/test_feature_cli_runner_env_reset.py::test_r3_isolation_reset_true_environ_is_exactly_runner_and_env": [
-   6,
-   7
+   11,
+   10,
+   12
   ],
   "tests/test_feature_cli_runner_env_reset.py::test_r3_isolation_reset_true_restores_environ_after_block": [
-   8
+   13
   ],
   "tests/test_feature_cli_runner_env_reset.py::test_r4_invoke_reset_true_applies_runner_and_explicit_env": [
-   17,
-   18
+   28,
+   27,
+   29
   ],
   "tests/test_feature_cli_runner_env_reset.py::test_r4_invoke_reset_true_env_param_overrides_runner_env": [
-   19,
-   20
-  ],
-  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_environ_has_no_host_keys": [
-   9,
-   10
-  ],
-  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_host_env_unavailable_during_execution": [
-   21,
-   22
-  ],
-  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_none_value_absent": [
-   33,
-   34
-  ],
-  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_visible_to_subprocess": [
-   35,
-   36,
-   37
-  ],
-  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_environ_on_uncaught_exception": [
-   38,
-   39,
-   40
-  ],
-  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_after_completion": [
-   23,
-   24,
-   25
-  ],
-  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_command_exception": [
-   26,
-   27,
-   28
-  ],
-  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_system_exit": [
    31,
+   30,
    32
   ],
+  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_environ_has_no_host_keys": [
+   15,
+   14,
+   16
+  ],
+  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_host_env_unavailable_during_execution": [
+   34,
+   33,
+   35
+  ],
+  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_none_value_absent": [
+   51,
+   50,
+   52
+  ],
+  "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_visible_to_subprocess": [
+   54,
+   53,
+   56,
+   55,
+   57
+  ],
+  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_environ_on_uncaught_exception": [
+   58,
+   59,
+   61
+  ],
+  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_after_completion": [
+   36,
+   38,
+   37,
+   39
+  ],
+  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_command_exception": [
+   40,
+   42,
+   41,
+   43
+  ],
+  "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_system_exit": [
+   48,
+   47,
+   49
+  ],
   "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ": [
-   29,
-   30
+   45,
+   44,
+   46
   ]
  },
  "sizes": {
@@ -132,6 +173,7 @@
      1
     ]
    ],
+   null,
    [
     [
      1,
@@ -142,9 +184,12 @@
      1
     ]
    ],
+   null,
    null
   ],
   "tests/test_feature_cli_runner_env_reset.py::test_r1_isolation_accepts_env_reset_kwarg": [
+   null,
+   null,
    null,
    null,
    null
@@ -152,14 +197,19 @@
   "tests/test_feature_cli_runner_env_reset.py::test_r2_invoke_default_false_inherits_host_env": [
    null,
    null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_cli_runner_env_reset.py::test_r2_isolation_default_keeps_host_env": [
    null,
    null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_cli_runner_env_reset.py::test_r3_isolation_reset_true_environ_is_exactly_runner_and_env": [
+   null,
    null,
    null
   ],
@@ -168,25 +218,32 @@
   ],
   "tests/test_feature_cli_runner_env_reset.py::test_r4_invoke_reset_true_applies_runner_and_explicit_env": [
    null,
+   null,
    null
   ],
   "tests/test_feature_cli_runner_env_reset.py::test_r4_invoke_reset_true_env_param_overrides_runner_env": [
+   null,
    null,
    null
   ],
   "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_environ_has_no_host_keys": [
    null,
+   null,
    null
   ],
   "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_host_env_unavailable_during_execution": [
+   null,
    null,
    null
   ],
   "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_none_value_absent": [
    null,
+   null,
    null
   ],
   "tests/test_feature_cli_runner_env_reset.py::test_r5_invoke_reset_true_visible_to_subprocess": [
+   null,
+   null,
    null,
    null,
    null
@@ -199,18 +256,22 @@
   "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_after_completion": [
    null,
    null,
+   null,
    null
   ],
   "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_command_exception": [
+   null,
    null,
    null,
    null
   ],
   "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_system_exit": [
    null,
+   null,
    null
   ],
   "tests/test_feature_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ": [
+   null,
    null,
    null
   ]
@@ -240,5 +301,6 @@
  "raises_total": 1,
  "raises_sealed": 1,
  "asserts_open_with_literals": 0,
+ "parametrize_columns_moved_to_root": 0,
  "tests_without_sealed_check": []
 }

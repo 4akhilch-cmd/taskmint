@@ -1,0 +1,58 @@
+{
+ "reward": 0.0,
+ "note": "",
+ "mode": "sealed",
+ "sealed_checks": 150,
+ "canaries": {},
+ "test_process_exit_code": 0,
+ "test_process_user": "grader",
+ "fail_to_pass_total": 16,
+ "fail_to_pass_passed": 0,
+ "fail_to_pass_failed": [
+  "tests/test_feature_natural_date_range.py::test_r1_exports_and_keyword_only_signature",
+  "tests/test_feature_natural_date_range.py::test_r1_same_day_collapse_date_and_datetime",
+  "tests/test_feature_natural_date_range.py::test_r2_cross_year_always_shows_both_years_and_all_months",
+  "tests/test_feature_natural_date_range.py::test_r2_same_month_and_same_year_different_month_elision",
+  "tests/test_feature_natural_date_range.py::test_r3_multi_day_and_cross_year_timestamps",
+  "tests/test_feature_natural_date_range.py::test_r3_same_day_timestamps_and_minute_collapse",
+  "tests/test_feature_natural_date_range.py::test_r4_include_time_with_one_plain_date_and_one_datetime_raises_type_error",
+  "tests/test_feature_natural_date_range.py::test_r4_include_time_with_plain_dates_raises_type_error",
+  "tests/test_feature_natural_date_range.py::test_r5_end_earlier_than_start_raises_value_error",
+  "tests/test_feature_natural_date_range.py::test_r5_mixed_aware_and_naive_datetimes_raise_value_error",
+  "tests/test_feature_natural_date_range.py::test_r6_custom_separator_and_invalid_separator_validation",
+  "tests/test_feature_natural_date_range.py::test_r6_non_date_inputs_raise_type_error[123-456]",
+  "tests/test_feature_natural_date_range.py::test_r6_non_date_inputs_raise_type_error[2026-03-05-end2]",
+  "tests/test_feature_natural_date_range.py::test_r6_non_date_inputs_raise_type_error[None-end0]",
+  "tests/test_feature_natural_date_range.py::test_r6_non_date_inputs_raise_type_error[start1-None]",
+  "tests/test_feature_natural_date_range.py::test_r6_non_date_inputs_raise_type_error[start3-2026-03-06]"
+ ],
+ "pass_to_pass_total": 732,
+ "pass_to_pass_failed": [],
+ "pass_to_pass_failed_count": 0,
+ "per_requirement": {
+  "R1": {
+   "passed": 0,
+   "total": 2
+  },
+  "R2": {
+   "passed": 0,
+   "total": 2
+  },
+  "R3": {
+   "passed": 0,
+   "total": 2
+  },
+  "R4": {
+   "passed": 0,
+   "total": 2
+  },
+  "R5": {
+   "passed": 0,
+   "total": 2
+  },
+  "R6": {
+   "passed": 0,
+   "total": 6
+  }
+ }
+}

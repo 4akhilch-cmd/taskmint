@@ -125,6 +125,28 @@ humanize's verifier deleted the package's `locale/` data; root-held `parametrize
 decoded with the observation rules and failed; and enum members were recorded as integers, so a spec that inserts
 an `IntEnum` member failed a sealed regression check that the plain test passes (members are now compared by name).
 
+**Round 12.** Seven new tasks (five humanize, two click) were attacked with no implementation at all
+(`review/REDTEAM_R12.md`, numbers in `evidence/redteam_r12.json`). Two kinds of attack worked. First, `parametrize`
+columns that only the root-side check reads (the expected values) were still written into the sandbox copy, so
+a forger could look up the answer per case: 0.95 and 0.84 on the two size/bitrate parsers. Those columns are now
+removed from the sandbox file and the decorator is rebuilt from the collected cases, with neutral ids (`k0`,
+`k1`, ...) mapped back to the real ones only at grading time (`seal.strip_root_params`). Second, a sealed
+`pytest.raises` block looked different from a sealed value check, so "raise on everything" passed every
+validation rule while failing the rest, which was enough for 0.56-0.98 on four tasks. In feature tests every check
+now has the same shape in the sandbox (`with _tm.raises(g): _tm.obs(...)`), and partial credit needs half of
+*every* numbered rule of the spec (`R1`, `R2`, ...), not half of all tests, so solving only the error rules no
+longer pays. After the fixes all six scored 0.0. Calibration also changed: for sealed tasks the Linux run now
+verifies the committed graded lists instead of rewriting them, and humanize's ungraded benchmark tests may fail
+at the base without failing the gate. Blind solves exposed three spec bugs, all fixed in the instructions: objects
+with `__float__` in `strict-nonfinite` (R3, R6), and, on two hard click tasks, a rule that a new `to_info_dict()`
+key appears always, which click's existing whole-dictionary tests forbid (the reference adds it only when
+configured). The solver passed every hidden feature test there and still scored 0, because following the spec
+broke a regression test (`evidence/calibration/new-3/NOTE.md`); those attempts are excluded from solve counts as
+graded against an old instruction. All 35 attack runs of rounds 10-12 were then rerun on
+the current verifier: the per-rule floor also closed the older spec-structure attacks on click (A1, A3, A5: up to
+0.81 before) and the two-feature dual cheat (0.67). The only scores above zero are A2/A5 on
+`click-cli-runner-env-reset` (1.0), the same-process side-effect limit described below.
+
 **Remaining risk, stated plainly.**
 - A forger can still record values it can guess without implementing the feature, e.g. `exit_code == 0`. Each
   guess satisfies one check; a test passes only when all of its checks hold, and partial credit needs half the

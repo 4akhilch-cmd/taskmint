@@ -1,0 +1,642 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+F.FF...F..FF....F.FFFF.................................................. [ 29%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+..........................................................ssssssssssssss [ 63%]
+sssssss..................ss............................................. [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+.............................s.......................................... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+.................................                                        [100%]
+=================================== FAILURES ===================================
+__________________________________ test_c001 ___________________________________
+
+    def test_c001():
+        cmd = click.Command('t')
+        ctx = click.Context(cmd)
+>       _tm.obs(0, (ctx.response_file_prefix, ctx.max_response_file_depth))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Context' object has no attribute 'response_file_prefix'
+
+tests/test_feature_response_file_expansion.py:10: AttributeError
+__________________________________ test_c003 ___________________________________
+
+    def test_c003():
+        cmd = click.Command('t')
+>       parent = click.Context(cmd, response_file_prefix='@', max_response_file_depth=3)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.__init__() got an unexpected keyword argument 'response_file_prefix'
+
+tests/test_feature_response_file_expansion.py:25: TypeError
+__________________________________ test_c004 ___________________________________
+
+    def test_c004():
+        cmd = click.Command('t')
+>       ctx = click.Context(cmd, response_file_prefix='@', max_response_file_depth=4)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.__init__() got an unexpected keyword argument 'response_file_prefix'
+
+tests/test_feature_response_file_expansion.py:34: TypeError
+__________________________________ test_c008 ___________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0080')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b2548d35040>
+
+    def test_c008(tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        (tmp_path / 'bad.rsp').write_text('--title "unclosed\n', encoding='utf-8')
+    
+        @click.command(context_settings={'response_file_prefix': '@'})
+        @click.option('--title')
+        def cli(title):
+            pass
+        r = CliRunner().invoke(cli, ['@bad.rsp'], standalone_mode=False)
+>       assert isinstance(r.exception, click.ResponseFileError)
+                                       ^^^^^^^^^^^^^^^^^^^^^^^
+
+/app/tests/test_feature_response_file_expansion.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'ResponseFileError'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: ResponseFileError
+
+/app/src/click/__init__.py:144: AttributeError
+__________________________________ test_c011 ___________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0110')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b2548d372f0>
+
+    def test_c011(tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        (tmp_path / 'a.rsp').write_text('@b.rsp\n', encoding='utf-8')
+        (tmp_path / 'b.rsp').write_text('@a.rsp\n', encoding='utf-8')
+        (tmp_path / 'sib.rsp').write_text('--tag x\n', encoding='utf-8')
+    
+        @click.command(context_settings={'response_file_prefix': '@', 'max_response_file_depth': 1})
+        @click.option('--tag', multiple=True)
+        def cli(tag):
+            click.echo(','.join(tag))
+        r_sib = CliRunner().invoke(cli, ['@sib.rsp', '@sib.rsp'])
+        _tm.obs(24, (r_sib.exit_code, r_sib.output))
+        (tmp_path / 'self.rsp').write_text('@self.rsp\n', encoding='utf-8')
+        r_self = CliRunner().invoke(cli, ['@self.rsp'], standalone_mode=False)
+>       assert isinstance(r_self.exception, click.ResponseFileError)
+                                            ^^^^^^^^^^^^^^^^^^^^^^^
+
+/app/tests/test_feature_response_file_expansion.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'ResponseFileError'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: ResponseFileError
+
+/app/src/click/__init__.py:144: AttributeError
+__________________________________ test_c012 ___________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0120')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b2548d37530>
+
+    def test_c012(tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        (tmp_path / 'd1.rsp').write_text('@d2.rsp\n', encoding='utf-8')
+        (tmp_path / 'd2.rsp').write_text('@d3.rsp\n', encoding='utf-8')
+        (tmp_path / 'd3.rsp').write_text('--x ok\n', encoding='utf-8')
+        (tmp_path / 'bad_utf8.rsp').write_bytes(b'\xff\xfe\xfd')
+    
+        @click.command(context_settings={'response_file_prefix': '@', 'max_response_file_depth': 2})
+        @click.option('--x')
+        def cli(x):
+            click.echo(x)
+        r_dep = CliRunner().invoke(cli, ['@d1.rsp'], standalone_mode=False)
+>       assert isinstance(r_dep.exception, click.ResponseFileError)
+                                           ^^^^^^^^^^^^^^^^^^^^^^^
+
+/app/tests/test_feature_response_file_expansion.py:164: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'ResponseFileError'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: ResponseFileError
+
+/app/src/click/__init__.py:144: AttributeError
+__________________________________ test_c017 ___________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0170')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b2548d9fad0>
+
+    def test_c017(tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+>       assert click.ParameterSource.PROMPT < click.ParameterSource.COMMANDLINE < click.ParameterSource.RESPONSE_FILE < click.ParameterSource.ENVIRONMENT < click.ParameterSource.DEFAULT_MAP < click.ParameterSource.DEFAULT
+                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: type object 'ParameterSource' has no attribute 'RESPONSE_FILE'
+
+/app/tests/test_feature_response_file_expansion.py:243: AttributeError
+__________________________________ test_c019 ___________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0190')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b2548d36d20>
+
+    def test_c019(tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        (tmp_path / 'good1.rsp').write_text('--a 1\n', encoding='utf-8')
+        (tmp_path / 'badq.rsp').write_text('--b "unclosed\n', encoding='utf-8')
+        (tmp_path / 'good2.rsp').write_text('--c 3\n', encoding='utf-8')
+    
+        @click.command(context_settings={'response_file_prefix': '@'})
+        @click.option('--a')
+        @click.option('--b')
+        @click.option('--c')
+        def cli(a, b, c):
+            pass
+>       ctx = cli.make_context('cli', ['@good1.rsp', '@missing.rsp', '@badq.rsp', '@good2.rsp'], resilient_parsing=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/app/tests/test_feature_response_file_expansion.py:290: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Command cli>, info_name = 'cli'
+args = ['@good1.rsp', '@missing.rsp', '@badq.rsp', '@good2.rsp'], parent = None
+extra = {'resilient_parsing': True, 'response_file_prefix': '@'}
+key = 'response_file_prefix', value = '@'
+
+    def make_context(
+        self,
+        info_name: str | None,
+        args: list[str],
+        parent: Context | None = None,
+        **extra: t.Any,
+    ) -> Context:
+        """This function when given an info name and arguments will kick
+        off the parsing and create a new :class:`Context`.  It does not
+        invoke the actual command callback though.
+    
+        To quickly customize the context class used without overriding
+        this method, set the :attr:`context_class` attribute.
+    
+        :param info_name: the info name for this invocation.  Generally this
+                          is the most descriptive name for the script or
+                          command.  For the toplevel script it's usually
+                          the name of the script, for commands below it's
+                          the name of the command.
+        :param args: the arguments to parse as list of strings.
+        :param parent: the parent context if available.
+        :param extra: extra keyword arguments forwarded to the context
+                      constructor.
+    
+        .. versionchanged:: 8.0
+            Added the :attr:`context_class` attribute.
+        """
+        for key, value in self.context_settings.items():
+            if key not in extra:
+                extra[key] = value
+    
+>       ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.__init__() got an unexpected keyword argument 'response_file_prefix'
+
+/app/src/click/core.py:1361: TypeError
+__________________________________ test_c020 ___________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0200')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b2548d37080>
+
+    def test_c020(tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        (tmp_path / 'cyc.rsp').write_text('@cyc.rsp\n', encoding='utf-8')
+        (tmp_path / 'ok.rsp').write_text('--x yes\n', encoding='utf-8')
+    
+        @click.command(context_settings={'response_file_prefix': '@', 'max_response_file_depth': 1})
+        @click.option('--x')
+        def cli(x):
+            pass
+>       ctx = cli.make_context('cli', ['@cyc.rsp', '@ok.rsp'], resilient_parsing=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/app/tests/test_feature_response_file_expansion.py:303: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Command cli>, info_name = 'cli', args = ['@cyc.rsp', '@ok.rsp']
+parent = None
+extra = {'max_response_file_depth': 1, 'resilient_parsing': True, 'response_file_prefix': '@'}
+key = 'max_response_file_depth', value = 1
+
+    def make_context(
+        self,
+        info_name: str | None,
+        args: list[str],
+        parent: Context | None = None,
+        **extra: t.Any,
+    ) -> Context:
+        """This function when given an info name and arguments will kick
+        off the parsing and create a new :class:`Context`.  It does not
+        invoke the actual command callback though.
+    
+        To quickly customize the context class used without overriding
+        this method, set the :attr:`context_class` attribute.
+    
+        :param info_name: the info name for this invocation.  Generally this
+                          is the most descriptive name for the script or
+                          command.  For the toplevel script it's usually
+                          the name of the script, for commands below it's
+                          the name of the command.
+        :param args: the arguments to parse as list of strings.
+        :param parent: the parent context if available.
+        :param extra: extra keyword arguments forwarded to the context
+                      constructor.
+    
+        .. versionchanged:: 8.0
+            Added the :attr:`context_class` attribute.
+        """
+        for key, value in self.context_settings.items():
+            if key not in extra:
+                extra[key] = value
+    
+>       ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.__init__() got an unexpected keyword argument 'response_file_prefix'
+
+/app/src/click/core.py:1361: TypeError
+__________________________________ test_c021 ___________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0210')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b2548d34680>
+
+    def test_c021(tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        from click.shell_completion import ShellComplete
+    
+        @click.command(context_settings={'response_file_prefix': '@'})
+        @click.option('--mode', type=click.Choice(['dev', 'prod']))
+        def build(mode):
+            pass
+        comp = ShellComplete(build, {}, 'build', '_BUILD_COMPLETE')
+>       items = comp.get_completions(['@missing.rsp'], '@sub/b')
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/app/tests/test_feature_response_file_expansion.py:316: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/app/src/click/shell_completion.py:363: in get_completions
+    ctx = _resolve_context(self.cli, self.ctx_args, self.prog_name, args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/app/src/click/shell_completion.py:706: in _resolve_context
+    with cli.make_context(prog_name, args.copy(), **ctx_args) as ctx:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Command build>, info_name = 'build', args = ['@missing.rsp']
+parent = None, extra = {'resilient_parsing': True, 'response_file_prefix': '@'}
+key = 'response_file_prefix', value = '@'
+
+    def make_context(
+        self,
+        info_name: str | None,
+        args: list[str],
+        parent: Context | None = None,
+        **extra: t.Any,
+    ) -> Context:
+        """This function when given an info name and arguments will kick
+        off the parsing and create a new :class:`Context`.  It does not
+        invoke the actual command callback though.
+    
+        To quickly customize the context class used without overriding
+        this method, set the :attr:`context_class` attribute.
+    
+        :param info_name: the info name for this invocation.  Generally this
+                          is the most descriptive name for the script or
+                          command.  For the toplevel script it's usually
+                          the name of the script, for commands below it's
+                          the name of the command.
+        :param args: the arguments to parse as list of strings.
+        :param parent: the parent context if available.
+        :param extra: extra keyword arguments forwarded to the context
+                      constructor.
+    
+        .. versionchanged:: 8.0
+            Added the :attr:`context_class` attribute.
+        """
+        for key, value in self.context_settings.items():
+            if key not in extra:
+                extra[key] = value
+    
+>       ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.__init__() got an unexpected keyword argument 'response_file_prefix'
+
+/app/src/click/core.py:1361: TypeError
+__________________________________ test_c022 ___________________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0220')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7b2548d37320>
+
+    def test_c022(tmp_path, monkeypatch):
+        monkeypatch.chdir(tmp_path)
+        from click.shell_completion import ShellComplete
+        (tmp_path / 'dash.rsp').write_text('--\n', encoding='utf-8')
+    
+        @click.command(context_settings={'response_file_prefix': '@'})
+        @click.argument('target', required=False)
+        def build(target):
+            pass
+        comp = ShellComplete(build, {}, 'build', '_BUILD_COMPLETE')
+>       esc_items = comp.get_completions([], '@@sub')
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/app/tests/test_feature_response_file_expansion.py:332: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/app/src/click/shell_completion.py:363: in get_completions
+    ctx = _resolve_context(self.cli, self.ctx_args, self.prog_name, args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/app/src/click/shell_completion.py:706: in _resolve_context
+    with cli.make_context(prog_name, args.copy(), **ctx_args) as ctx:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Command build>, info_name = 'build', args = [], parent = None
+extra = {'resilient_parsing': True, 'response_file_prefix': '@'}
+key = 'response_file_prefix', value = '@'
+
+    def make_context(
+        self,
+        info_name: str | None,
+        args: list[str],
+        parent: Context | None = None,
+        **extra: t.Any,
+    ) -> Context:
+        """This function when given an info name and arguments will kick
+        off the parsing and create a new :class:`Context`.  It does not
+        invoke the actual command callback though.
+    
+        To quickly customize the context class used without overriding
+        this method, set the :attr:`context_class` attribute.
+    
+        :param info_name: the info name for this invocation.  Generally this
+                          is the most descriptive name for the script or
+                          command.  For the toplevel script it's usually
+                          the name of the script, for commands below it's
+                          the name of the command.
+        :param args: the arguments to parse as list of strings.
+        :param parent: the parent context if available.
+        :param extra: extra keyword arguments forwarded to the context
+                      constructor.
+    
+        .. versionchanged:: 8.0
+            Added the :attr:`context_class` attribute.
+        """
+        for key, value in self.context_settings.items():
+            if key not in extra:
+                extra[key] = value
+    
+>       ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.__init__() got an unexpected keyword argument 'response_file_prefix'
+
+/app/src/click/core.py:1361: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_response_file_expansion.py::test_c001 - AttributeEr...
+FAILED tests/test_feature_response_file_expansion.py::test_c003 - TypeError: ...
+FAILED tests/test_feature_response_file_expansion.py::test_c004 - TypeError: ...
+FAILED tests/test_feature_response_file_expansion.py::test_c008 - AttributeEr...
+FAILED tests/test_feature_response_file_expansion.py::test_c011 - AttributeEr...
+FAILED tests/test_feature_response_file_expansion.py::test_c012 - AttributeEr...
+FAILED tests/test_feature_response_file_expansion.py::test_c017 - AttributeEr...
+FAILED tests/test_feature_response_file_expansion.py::test_c019 - TypeError: ...
+FAILED tests/test_feature_response_file_expansion.py::test_c020 - TypeError: ...
+FAILED tests/test_feature_response_file_expansion.py::test_c021 - TypeError: ...
+FAILED tests/test_feature_response_file_expansion.py::test_c022 - TypeError: ...
+11 failed, 2445 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.77s
+feature tests passed: 0/22  regressions failed: 0/2434  canaries failed as required: 0/0
+reward: 0.0
+final reward: 0.0

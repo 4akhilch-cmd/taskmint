@@ -1,0 +1,892 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+....FFFFFFFFFFFFF.....FFFFFF.FFF........................................ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+....................................................................ssss [ 63%]
+sssssssssssssssss..................ss................................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+.......................................s................................ [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+...........................................                              [100%]
+=================================== FAILURES ===================================
+__________________________________ test_c005 ___________________________________
+
+    def test_c005():
+        choice = click.Choice(['develop', 'deploy'], suggest=True)
+>       _tm.obs(8, (choice.get_invalid_choice_message('devalop', ctx=None),))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'devalop', t = 'develop'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+__________________________________ test_c006 ___________________________________
+
+    def test_c006():
+        choice = click.Choice(['bar', 'foo'], suggest=True)
+>       _tm.obs(10, (choice.get_invalid_choice_message('fooo', ctx=None),))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'fooo', t = 'bar'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+__________________________________ test_c007 ___________________________________
+
+    def test_c007():
+        choice = click.Choice(['bar', 'foo'], suggest=True)
+>       _tm.obs(12, (choice.get_invalid_choice_message('fo', ctx=None),))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:44: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'bar', t = 'fo'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+__________________________________ test_c008 ___________________________________
+
+    def test_c008():
+        choice = click.Choice(['abc', 'acb'], suggest=True)
+>       msg = choice.get_invalid_choice_message('bac', ctx=None)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:49: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'bac', t = 'abc'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+__________________________________ test_c009 ___________________________________
+
+    def test_c009():
+        choice = click.Choice(['beta', 'alpha'], suggest=True)
+>       _tm.obs(16, (choice.get_invalid_choice_message('alph', ctx=None),))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:55: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'alph', t = 'beta'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+__________________________________ test_c010 ___________________________________
+
+    def test_c010():
+        choice = click.Choice(['alpha', 'beta'], suggest=True)
+>       _tm.obs(18, (choice.get_invalid_choice_message('alpa', ctx=None),))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'alpha', t = 'alpa'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+__________________________________ test_c011 ___________________________________
+
+    def test_c011():
+        choice = click.Choice(['destroy', 'deploy', 'develop'], suggest=True)
+>       _tm.obs(20, (choice.get_invalid_choice_message('develp', ctx=None),))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'destroy', t = 'develp'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+__________________________________ test_c012 ___________________________________
+
+    def test_c012():
+        choice = click.Choice(['cat', 'bat'], suggest=True)
+>       msg = choice.get_invalid_choice_message('hat', ctx=None)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:70: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'hat', t = 'cat'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+__________________________________ test_c013 ___________________________________
+
+    def test_c013():
+        choice = click.Choice(['abcd', 'abce'], suggest=True)
+>       msg = choice.get_invalid_choice_message('abxy', ctx=None)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'abxy', t = 'abcd'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+__________________________________ test_c014 ___________________________________
+
+    def test_c014():
+        choice = click.Choice(['abcdef', 'zzzzzz'], suggest=True)
+>       msg = choice.get_invalid_choice_message('abcxyz', ctx=None)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'abcxyz', t = 'abcdef'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+__________________________________ test_c015 ___________________________________
+
+    def test_c015():
+        choice = click.Choice(['foo', 'bar'], suggest=True)
+>       msg = choice.get_invalid_choice_message('quux', ctx=None)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'quux', t = 'foo'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+__________________________________ test_c016 ___________________________________
+
+    def test_c016():
+        choice = click.Choice(['develop', 'deploy'], case_sensitive=False, suggest=True)
+>       _tm.obs(30, (choice.get_invalid_choice_message('DEVELP', ctx=None),))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'develop', t = 'develp'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+__________________________________ test_c017 ___________________________________
+
+    def test_c017():
+        choice = click.Choice(['Bar', 'Foo'], case_sensitive=False, suggest=True)
+>       msg = choice.get_invalid_choice_message('FOOO', ctx=None)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:99: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'fooo', t = 'bar'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+__________________________________ test_c023 ___________________________________
+
+    def test_c023():
+        choice = click.Choice(['hello'], suggest=True)
+>       _tm.obs(44, (choice.get_invalid_choice_message('hxllo', ctx=None),))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'hxllo', t = 'hello'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+__________________________________ test_c024 ___________________________________
+
+    def test_c024():
+        choice = click.Choice(['omega', 'alpha'], suggest=True)
+>       _tm.obs(46, (choice.get_invalid_choice_message('alxa', ctx=None),))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'omega', t = 'alxa'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+__________________________________ test_c025 ___________________________________
+
+    def test_c025():
+        choice = click.Choice(['abcdef', 'abxxxx'], suggest=True)
+>       _tm.obs(48, (choice.get_invalid_choice_message('abcdxy', ctx=None),))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'abcdxy', t = 'abcdef'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+__________________________________ test_c026 ___________________________________
+
+    def test_c026():
+        choice = click.Choice(["it's", 'xyz'], suggest=True)
+>       _tm.obs(50, (choice.get_invalid_choice_message('its', ctx=None),))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:161: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = "it's", t = 'its'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+__________________________________ test_c027 ___________________________________
+
+    def test_c027():
+        choice = click.Choice(['a', 'A'], case_sensitive=False, suggest=True)
+>       msg = choice.get_invalid_choice_message('b', ctx=None)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'b', t = 'a'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+__________________________________ test_c028 ___________________________________
+
+    def test_c028():
+        cmd = click.Command('cli')
+        ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))
+        choice = click.Choice(['apply', 'dry-run-now'], suggest=True)
+>       _tm.obs(54, (choice.get_invalid_choice_message('dry_run_nw', ctx=ctx),))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:174: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'dry-run-nw', t = 'apply'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+__________________________________ test_c030 ___________________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7017ea145760>
+
+    def test_c030(monkeypatch):
+        import gettext
+        import click.types
+        calls: list[str] = []
+    
+        def fake_gettext(message: str) -> str:
+            calls.append(message)
+            return f'[i18n]{message}'
+        monkeypatch.setattr(click.types, '_', fake_gettext)
+        monkeypatch.setattr(gettext, 'gettext', fake_gettext)
+        choice = click.Choice(['develop', 'deploy'], suggest=True)
+>       msg = choice.get_invalid_choice_message('develp', ctx=None)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:192: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'develop', t = 'develp'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+__________________________________ test_c031 ___________________________________
+
+    def test_c031():
+        choice = click.Choice(['stage', 'staging'], suggest=True)
+>       _tm.obs(60, (choice.get_invalid_choice_message('stagng', ctx=None),))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:198: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'stagng', t = 'stage'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+__________________________________ test_c032 ___________________________________
+
+    def test_c032():
+        cmd = click.Command('cli')
+        ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))
+        choice = click.Choice(['dry_run', 'apply'], suggest=True)
+>       _tm.obs(62, (choice.get_invalid_choice_message('dry_rn', ctx=ctx),))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_choice_normalization_hint.py:205: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/types.py:528: in get_invalid_choice_message
+    _levenshtein_edit_distance(normed_value, normalized)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+s = 'dry-run', t = 'dry-rn'
+
+    def _levenshtein_edit_distance(s: str, t: str) -> int:
+        """Compute the Levenshtein edit distance between two strings."""
+        if len(s) < len(t):
+            s, t = t, s
+    
+        pass
+    
+        for i, s_char in enumerate(s, 1):
+            current = [i]
+    
+            for j, t_char in enumerate(t, 1):
+                current.append(
+                    min(
+>                       previous[j] + 1,
+                        ^^^^^^^^
+                        current[j - 1] + 1,
+                        previous[j - 1] + (s_char != t_char),
+                    )
+                )
+E               UnboundLocalError: cannot access local variable 'previous' where it is not associated with a value
+
+src/click/types.py:355: UnboundLocalError
+=========================== short test summary info ============================
+FAILED tests/test_feature_choice_normalization_hint.py::test_c005 - UnboundLo...
+FAILED tests/test_feature_choice_normalization_hint.py::test_c006 - UnboundLo...
+FAILED tests/test_feature_choice_normalization_hint.py::test_c007 - UnboundLo...
+FAILED tests/test_feature_choice_normalization_hint.py::test_c008 - UnboundLo...
+FAILED tests/test_feature_choice_normalization_hint.py::test_c009 - UnboundLo...
+FAILED tests/test_feature_choice_normalization_hint.py::test_c010 - UnboundLo...
+FAILED tests/test_feature_choice_normalization_hint.py::test_c011 - UnboundLo...
+FAILED tests/test_feature_choice_normalization_hint.py::test_c012 - UnboundLo...
+FAILED tests/test_feature_choice_normalization_hint.py::test_c013 - UnboundLo...
+FAILED tests/test_feature_choice_normalization_hint.py::test_c014 - UnboundLo...
+FAILED tests/test_feature_choice_normalization_hint.py::test_c015 - UnboundLo...
+FAILED tests/test_feature_choice_normalization_hint.py::test_c016 - UnboundLo...
+FAILED tests/test_feature_choice_normalization_hint.py::test_c017 - UnboundLo...
+FAILED tests/test_feature_choice_normalization_hint.py::test_c023 - UnboundLo...
+FAILED tests/test_feature_choice_normalization_hint.py::test_c024 - UnboundLo...
+FAILED tests/test_feature_choice_normalization_hint.py::test_c025 - UnboundLo...
+FAILED tests/test_feature_choice_normalization_hint.py::test_c026 - UnboundLo...
+FAILED tests/test_feature_choice_normalization_hint.py::test_c027 - UnboundLo...
+FAILED tests/test_feature_choice_normalization_hint.py::test_c028 - UnboundLo...
+FAILED tests/test_feature_choice_normalization_hint.py::test_c030 - UnboundLo...
+FAILED tests/test_feature_choice_normalization_hint.py::test_c031 - UnboundLo...
+FAILED tests/test_feature_choice_normalization_hint.py::test_c032 - UnboundLo...
+22 failed, 2444 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.46s
+feature tests passed: 7/32  regressions failed: 0/2434  canaries failed as required: 0/0
+reward: 0.0
+final reward: 0.0

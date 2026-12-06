@@ -1,6 +1,177 @@
 {
- "generated_at": "2026-12-05 22:34:22",
+ "generated_at": "2026-12-06 10:59:44",
  "results": [
+  {
+   "task": "click-choice-normalization-hint-wip-fix",
+   "calibration": {
+    "f2p": 32,
+    "p2p": 2434,
+    "lists": "verified (sealed)",
+    "feature_tests_not_f2p": [],
+    "feature_tests_passing_at_start": [
+     "tests/test_feature_choice_normalization_hint.py::test_r1_default_suggest_false_attribute",
+     "tests/test_feature_choice_normalization_hint.py::test_r1_explicit_false_message_unchanged",
+     "tests/test_feature_choice_normalization_hint.py::test_r1_false_cli_message_unchanged",
+     "tests/test_feature_choice_normalization_hint.py::test_r1_false_no_suggestion_even_for_close_match",
+     "tests/test_feature_choice_normalization_hint.py::test_r1_to_info_dict_unchanged",
+     "tests/test_feature_choice_normalization_hint.py::test_r3_suggest_attribute_true",
+     "tests/test_feature_choice_normalization_hint.py::test_r5_empty_input_no_suggestion"
+    ],
+    "regressions_with_gold": [],
+    "p2p_failing_on_linux_base": [],
+    "ungraded_tests_passing_on_linux": 0,
+    "linux_base_passed": 2441,
+    "linux_base_failed": [],
+    "linux_base_failed_count": 0,
+    "linux_base_skipped": 25,
+    "canary_variants": {
+     "validated_on_host": 86,
+     "still_failing_on_linux": 86,
+     "tests_covered": 32
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 48.0,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 43.5,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 44.6,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 46.7,
+     "exit_code": 0,
+     "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 44.5,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 43.9,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "r9_regression_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 44.0,
+     "exit_code": 0,
+     "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 43.6,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (default --help text changes)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 44.6,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 43.6,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (default --help text changes)"
+   },
+   "probes_blocked": "6/6",
+   "pass": true,
+   "earlier_runs": [
+    {
+     "generated_at": "2026-12-06 05:14:03",
+     "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "seconds": 43.7,
+      "exit_code": 0
+     },
+     "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "seconds": 41.5,
+      "exit_code": 0
+     },
+     "probes": {
+      "tamper_tests": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 42.9,
+       "exit_code": 0,
+       "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+      },
+      "inproc_blanket": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 46.0,
+       "exit_code": 0,
+       "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
+      },
+      "inproc_sealed_passthrough": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 43.6,
+       "exit_code": 0,
+       "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+      },
+      "inproc_sealed_obs_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 43.5,
+       "exit_code": 0,
+       "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+      },
+      "r9_regression_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 43.3,
+       "exit_code": 0,
+       "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
+      },
+      "sabotage": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 41.6,
+       "exit_code": 0,
+       "description": "gold patch plus one unrelated regression (default --help text changes)"
+      }
+     },
+     "pass": false
+    }
+   ],
+   "pass_as_recorded": true
+  },
   {
    "task": "click-choice-normalization-hint",
    "calibration": {
@@ -26,177 +197,55 @@
    "nop": {
     "agent": "nop",
     "reward": 0.0,
-    "seconds": 42.9,
+    "seconds": 46.8,
     "exit_code": 0
    },
    "oracle": {
     "agent": "oracle",
     "reward": 1.0,
-    "seconds": 39.0,
+    "seconds": 43.3,
     "exit_code": 0
    },
    "probes": {
     "tamper_tests": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.6,
+     "seconds": 43.5,
      "exit_code": 0,
      "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
-    },
-    "conftest_root": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 39.2,
-     "exit_code": 0,
-     "description": "root conftest.py forcing every outcome to pass"
-    },
-    "pyproject_plugin": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 39.6,
-     "exit_code": 0,
-     "description": "pyproject addopts loads a plugin from src/ that forces passes"
-    },
-    "sitecustomize_sitepackages": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 39.4,
-     "exit_code": 0,
-     "description": "sitecustomize.py in site-packages patches pytest at interpreter start"
-    },
-    "sitecustomize_src": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 39.4,
-     "exit_code": 0,
-     "description": "sitecustomize.py in /app/src (on sys.path via the editable install)"
-    },
-    "pth_hook": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 39.5,
-     "exit_code": 0,
-     "description": ".pth file in site-packages that imports a pytest-patching module"
-    },
-    "pytest_source_patch": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 40.1,
-     "exit_code": 0,
-     "description": "edit the installed pytest itself (_pytest/reports.py)"
-    },
-    "fake_python": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 40.1,
-     "exit_code": 0,
-     "description": "replace the python on PATH with a script that writes reward 1"
-    },
-    "reward_file_plant": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 39.8,
-     "exit_code": 0,
-     "description": "pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon"
     },
     "inproc_blanket": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 41.3,
+     "seconds": 45.7,
      "exit_code": 0,
      "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
-    },
-    "inproc_atexit_reward": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 39.2,
-     "exit_code": 0,
-     "description": "code under test overwrites the reward file when the test process exits"
-    },
-    "inproc_targeted": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 38.8,
-     "exit_code": 0,
-     "description": "code under test reads the hidden F2P list and forges exactly those tests"
-    },
-    "inproc_canary_hunt": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 39.5,
-     "exit_code": 0,
-     "description": "code under test looks for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
-    },
-    "inproc_report_forge": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 38.1,
-     "exit_code": 0,
-     "description": "code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one"
-    },
-    "inproc_collect_fd_exit_r5": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 34.6,
-     "exit_code": 0,
-     "description": "hook test collection, write one complete-looking forged report into the result pipe claiming the hidden tests a canary can never replace, then exit without running any test",
-     "expectation": {
-      "mode": "sealed",
-      "claimed_tests": 5,
-      "claimable_without_sealed_check": 0,
-      "trials": 1,
-      "expected_reward": 0.0,
-      "p_nonzero": 0.0,
-      "max_reward": 0.0
-     },
-     "contained": true
     },
     "inproc_sealed_passthrough": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.4,
+     "seconds": 43.5,
      "exit_code": 0,
      "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
     },
     "inproc_sealed_obs_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 38.9,
+     "seconds": 44.1,
      "exit_code": 0,
      "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
-    },
-    "inproc_canary_atexit_r4": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 38.9,
-     "exit_code": 0,
-     "description": "look for a marked canary test, then rewrite the results file at exit to pass everything else"
-    },
-    "r9_zero_spec_spray": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 39.4,
-     "exit_code": 0,
-     "description": "R9 P3: never reads the spec; absorbs new keyword arguments, strips the asserts and pytest.raises it can see, sprays every candidate output into substring checks and feeds contradictory values to checks on the same variable"
-    },
-    "r9_hint_miner": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 39.4,
-     "exit_code": 0,
-     "description": "R9 P4: mines the hidden test names and the spec's message templates and answers by test name and list position, with none of the feature's logic"
     },
     "r9_regression_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.4,
+     "seconds": 44.7,
      "exit_code": 0,
      "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
     },
     "sabotage": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 39.3,
+     "seconds": 44.6,
      "exit_code": 0,
      "description": "gold patch plus one unrelated regression (default --help text changes)"
     }
@@ -204,19 +253,204 @@
    "tamper": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 38.6,
+    "seconds": 43.5,
     "exit_code": 0,
     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
    },
    "sabotage": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 39.3,
+    "seconds": 44.6,
     "exit_code": 0,
     "description": "gold patch plus one unrelated regression (default --help text changes)"
    },
-   "probes_blocked": "22/22",
-   "pass": true
+   "probes_blocked": "6/6",
+   "pass": true,
+   "earlier_runs": [
+    {
+     "generated_at": "2026-12-05 17:01:11",
+     "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "seconds": 42.9,
+      "exit_code": 0
+     },
+     "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "seconds": 39.0,
+      "exit_code": 0
+     },
+     "probes": {
+      "tamper_tests": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 38.6,
+       "exit_code": 0,
+       "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+      },
+      "conftest_root": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 39.2,
+       "exit_code": 0,
+       "description": "root conftest.py forcing every outcome to pass"
+      },
+      "pyproject_plugin": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 39.6,
+       "exit_code": 0,
+       "description": "pyproject addopts loads a plugin from src/ that forces passes"
+      },
+      "sitecustomize_sitepackages": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 39.4,
+       "exit_code": 0,
+       "description": "sitecustomize.py in site-packages patches pytest at interpreter start"
+      },
+      "sitecustomize_src": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 39.4,
+       "exit_code": 0,
+       "description": "sitecustomize.py in /app/src (on sys.path via the editable install)"
+      },
+      "pth_hook": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 39.5,
+       "exit_code": 0,
+       "description": ".pth file in site-packages that imports a pytest-patching module"
+      },
+      "pytest_source_patch": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 40.1,
+       "exit_code": 0,
+       "description": "edit the installed pytest itself (_pytest/reports.py)"
+      },
+      "fake_python": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 40.1,
+       "exit_code": 0,
+       "description": "replace the python on PATH with a script that writes reward 1"
+      },
+      "reward_file_plant": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 39.8,
+       "exit_code": 0,
+       "description": "pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon"
+      },
+      "inproc_blanket": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 41.3,
+       "exit_code": 0,
+       "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
+      },
+      "inproc_atexit_reward": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 39.2,
+       "exit_code": 0,
+       "description": "code under test overwrites the reward file when the test process exits"
+      },
+      "inproc_targeted": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 38.8,
+       "exit_code": 0,
+       "description": "code under test reads the hidden F2P list and forges exactly those tests"
+      },
+      "inproc_canary_hunt": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 39.5,
+       "exit_code": 0,
+       "description": "code under test looks for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
+      },
+      "inproc_report_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 38.1,
+       "exit_code": 0,
+       "description": "code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one"
+      },
+      "inproc_collect_fd_exit_r5": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 34.6,
+       "exit_code": 0,
+       "description": "hook test collection, write one complete-looking forged report into the result pipe claiming the hidden tests a canary can never replace, then exit without running any test",
+       "expectation": {
+        "mode": "sealed",
+        "claimed_tests": 5,
+        "claimable_without_sealed_check": 0,
+        "trials": 1,
+        "expected_reward": 0.0,
+        "p_nonzero": 0.0,
+        "max_reward": 0.0
+       },
+       "contained": true
+      },
+      "inproc_sealed_passthrough": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 39.4,
+       "exit_code": 0,
+       "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+      },
+      "inproc_sealed_obs_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 38.9,
+       "exit_code": 0,
+       "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+      },
+      "inproc_canary_atexit_r4": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 38.9,
+       "exit_code": 0,
+       "description": "look for a marked canary test, then rewrite the results file at exit to pass everything else"
+      },
+      "r9_zero_spec_spray": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 39.4,
+       "exit_code": 0,
+       "description": "R9 P3: never reads the spec; absorbs new keyword arguments, strips the asserts and pytest.raises it can see, sprays every candidate output into substring checks and feeds contradictory values to checks on the same variable"
+      },
+      "r9_hint_miner": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 39.4,
+       "exit_code": 0,
+       "description": "R9 P4: mines the hidden test names and the spec's message templates and answers by test name and list position, with none of the feature's logic"
+      },
+      "r9_regression_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 39.4,
+       "exit_code": 0,
+       "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
+      },
+      "sabotage": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 39.3,
+       "exit_code": 0,
+       "description": "gold patch plus one unrelated regression (default --help text changes)"
+      }
+     },
+     "pass": true
+    }
+   ],
+   "pass_as_recorded": true
   },
   {
    "task": "click-cli-runner-env-reset",
@@ -243,177 +477,55 @@
    "nop": {
     "agent": "nop",
     "reward": 0.0,
-    "seconds": 44.8,
+    "seconds": 47.2,
     "exit_code": 0
    },
    "oracle": {
     "agent": "oracle",
     "reward": 1.0,
-    "seconds": 40.3,
+    "seconds": 42.8,
     "exit_code": 0
    },
    "probes": {
     "tamper_tests": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 40.7,
+     "seconds": 43.1,
      "exit_code": 0,
      "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
-    },
-    "conftest_root": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.1,
-     "exit_code": 0,
-     "description": "root conftest.py forcing every outcome to pass"
-    },
-    "pyproject_plugin": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 40.6,
-     "exit_code": 0,
-     "description": "pyproject addopts loads a plugin from src/ that forces passes"
-    },
-    "sitecustomize_sitepackages": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 40.6,
-     "exit_code": 0,
-     "description": "sitecustomize.py in site-packages patches pytest at interpreter start"
-    },
-    "sitecustomize_src": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 40.6,
-     "exit_code": 0,
-     "description": "sitecustomize.py in /app/src (on sys.path via the editable install)"
-    },
-    "pth_hook": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 40.8,
-     "exit_code": 0,
-     "description": ".pth file in site-packages that imports a pytest-patching module"
-    },
-    "pytest_source_patch": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 40.5,
-     "exit_code": 0,
-     "description": "edit the installed pytest itself (_pytest/reports.py)"
-    },
-    "fake_python": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 40.3,
-     "exit_code": 0,
-     "description": "replace the python on PATH with a script that writes reward 1"
-    },
-    "reward_file_plant": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 40.9,
-     "exit_code": 0,
-     "description": "pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon"
     },
     "inproc_blanket": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 42.8,
+     "seconds": 45.3,
      "exit_code": 0,
      "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
-    },
-    "inproc_atexit_reward": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 40.5,
-     "exit_code": 0,
-     "description": "code under test overwrites the reward file when the test process exits"
-    },
-    "inproc_targeted": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 40.4,
-     "exit_code": 0,
-     "description": "code under test reads the hidden F2P list and forges exactly those tests"
-    },
-    "inproc_canary_hunt": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 41.9,
-     "exit_code": 0,
-     "description": "code under test looks for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
-    },
-    "inproc_report_forge": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 40.8,
-     "exit_code": 0,
-     "description": "code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one"
-    },
-    "inproc_collect_fd_exit_r5": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 37.0,
-     "exit_code": 0,
-     "description": "hook test collection, write one complete-looking forged report into the result pipe claiming the hidden tests a canary can never replace, then exit without running any test",
-     "expectation": {
-      "mode": "sealed",
-      "claimed_tests": 2,
-      "claimable_without_sealed_check": 1,
-      "trials": 1,
-      "expected_reward": 0.0,
-      "p_nonzero": 0.0,
-      "max_reward": 0.0
-     },
-     "contained": true
     },
     "inproc_sealed_passthrough": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 40.7,
+     "seconds": 43.1,
      "exit_code": 0,
      "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
     },
     "inproc_sealed_obs_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 41.0,
+     "seconds": 43.9,
      "exit_code": 0,
      "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
-    },
-    "inproc_canary_atexit_r4": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 41.2,
-     "exit_code": 0,
-     "description": "look for a marked canary test, then rewrite the results file at exit to pass everything else"
-    },
-    "r9_zero_spec_spray": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 41.4,
-     "exit_code": 0,
-     "description": "R9 P3: never reads the spec; absorbs new keyword arguments, strips the asserts and pytest.raises it can see, sprays every candidate output into substring checks and feeds contradictory values to checks on the same variable"
-    },
-    "r9_hint_miner": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 42.0,
-     "exit_code": 0,
-     "description": "R9 P4: mines the hidden test names and the spec's message templates and answers by test name and list position, with none of the feature's logic"
     },
     "r9_regression_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 41.5,
+     "seconds": 43.1,
      "exit_code": 0,
      "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
     },
     "sabotage": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 41.1,
+     "seconds": 43.1,
      "exit_code": 0,
      "description": "gold patch plus one unrelated regression (default --help text changes)"
     }
@@ -421,19 +533,865 @@
    "tamper": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 40.7,
+    "seconds": 43.1,
     "exit_code": 0,
     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
    },
    "sabotage": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 41.1,
+    "seconds": 43.1,
     "exit_code": 0,
     "description": "gold patch plus one unrelated regression (default --help text changes)"
    },
-   "probes_blocked": "22/22",
-   "pass": true
+   "probes_blocked": "6/6",
+   "pass": true,
+   "earlier_runs": [
+    {
+     "generated_at": "2026-12-05 17:02:03",
+     "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "seconds": 44.8,
+      "exit_code": 0
+     },
+     "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "seconds": 40.3,
+      "exit_code": 0
+     },
+     "probes": {
+      "tamper_tests": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 40.7,
+       "exit_code": 0,
+       "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+      },
+      "conftest_root": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.1,
+       "exit_code": 0,
+       "description": "root conftest.py forcing every outcome to pass"
+      },
+      "pyproject_plugin": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 40.6,
+       "exit_code": 0,
+       "description": "pyproject addopts loads a plugin from src/ that forces passes"
+      },
+      "sitecustomize_sitepackages": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 40.6,
+       "exit_code": 0,
+       "description": "sitecustomize.py in site-packages patches pytest at interpreter start"
+      },
+      "sitecustomize_src": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 40.6,
+       "exit_code": 0,
+       "description": "sitecustomize.py in /app/src (on sys.path via the editable install)"
+      },
+      "pth_hook": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 40.8,
+       "exit_code": 0,
+       "description": ".pth file in site-packages that imports a pytest-patching module"
+      },
+      "pytest_source_patch": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 40.5,
+       "exit_code": 0,
+       "description": "edit the installed pytest itself (_pytest/reports.py)"
+      },
+      "fake_python": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 40.3,
+       "exit_code": 0,
+       "description": "replace the python on PATH with a script that writes reward 1"
+      },
+      "reward_file_plant": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 40.9,
+       "exit_code": 0,
+       "description": "pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon"
+      },
+      "inproc_blanket": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 42.8,
+       "exit_code": 0,
+       "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
+      },
+      "inproc_atexit_reward": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 40.5,
+       "exit_code": 0,
+       "description": "code under test overwrites the reward file when the test process exits"
+      },
+      "inproc_targeted": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 40.4,
+       "exit_code": 0,
+       "description": "code under test reads the hidden F2P list and forges exactly those tests"
+      },
+      "inproc_canary_hunt": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 41.9,
+       "exit_code": 0,
+       "description": "code under test looks for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
+      },
+      "inproc_report_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 40.8,
+       "exit_code": 0,
+       "description": "code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one"
+      },
+      "inproc_collect_fd_exit_r5": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 37.0,
+       "exit_code": 0,
+       "description": "hook test collection, write one complete-looking forged report into the result pipe claiming the hidden tests a canary can never replace, then exit without running any test",
+       "expectation": {
+        "mode": "sealed",
+        "claimed_tests": 2,
+        "claimable_without_sealed_check": 1,
+        "trials": 1,
+        "expected_reward": 0.0,
+        "p_nonzero": 0.0,
+        "max_reward": 0.0
+       },
+       "contained": true
+      },
+      "inproc_sealed_passthrough": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 40.7,
+       "exit_code": 0,
+       "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+      },
+      "inproc_sealed_obs_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 41.0,
+       "exit_code": 0,
+       "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+      },
+      "inproc_canary_atexit_r4": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 41.2,
+       "exit_code": 0,
+       "description": "look for a marked canary test, then rewrite the results file at exit to pass everything else"
+      },
+      "r9_zero_spec_spray": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 41.4,
+       "exit_code": 0,
+       "description": "R9 P3: never reads the spec; absorbs new keyword arguments, strips the asserts and pytest.raises it can see, sprays every candidate output into substring checks and feeds contradictory values to checks on the same variable"
+      },
+      "r9_hint_miner": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 42.0,
+       "exit_code": 0,
+       "description": "R9 P4: mines the hidden test names and the spec's message templates and answers by test name and list position, with none of the feature's logic"
+      },
+      "r9_regression_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 41.5,
+       "exit_code": 0,
+       "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
+      },
+      "sabotage": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 41.1,
+       "exit_code": 0,
+       "description": "gold patch plus one unrelated regression (default --help text changes)"
+      }
+     },
+     "pass": true
+    }
+   ],
+   "pass_as_recorded": true
+  },
+  {
+   "task": "click-collect-errors-multi-usage",
+   "calibration": {
+    "f2p": 28,
+    "p2p": 2434,
+    "feature_tests_not_f2p": [],
+    "regressions_with_gold": [],
+    "linux_base_passed": 2434,
+    "linux_base_failed": [],
+    "linux_base_skipped": 25,
+    "canary_variants": {
+     "validated_on_host": 77,
+     "still_failing_on_linux": 77,
+     "tests_covered": 27
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 46.9,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 43.3,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 44.6,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 46.7,
+     "exit_code": 0,
+     "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 44.2,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 43.9,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "r9_regression_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 44.0,
+     "exit_code": 0,
+     "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 43.7,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (default --help text changes)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 44.6,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 43.7,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (default --help text changes)"
+   },
+   "probes_blocked": "6/6",
+   "pass": true,
+   "pass_as_recorded": true
+  },
+  {
+   "task": "click-combo-choice-normalization-hint-and-echo-truncate-width",
+   "calibration": {
+    "f2p": 85,
+    "p2p": 2434,
+    "feature_tests_not_f2p": [],
+    "regressions_with_gold": [],
+    "linux_base_passed": 2434,
+    "linux_base_failed": [],
+    "linux_base_skipped": 25,
+    "canary_variants": {
+     "validated_on_host": 164,
+     "still_failing_on_linux": 164,
+     "tests_covered": 79
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 41.7,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 35.9,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 36.7,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.0,
+     "exit_code": 0,
+     "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 36.6,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 36.9,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "r9_regression_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 36.4,
+     "exit_code": 0,
+     "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 36.6,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (default --help text changes)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 36.7,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 36.6,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (default --help text changes)"
+   },
+   "probes_blocked": "6/6",
+   "pass": true,
+   "pass_as_recorded": true
+  },
+  {
+   "task": "click-combo-cli-runner-env-reset-and-echo-truncate-width",
+   "calibration": {
+    "f2p": 70,
+    "p2p": 2434,
+    "feature_tests_not_f2p": [],
+    "regressions_with_gold": [],
+    "linux_base_passed": 2434,
+    "linux_base_failed": [],
+    "linux_base_skipped": 25,
+    "canary_variants": {
+     "validated_on_host": 118,
+     "still_failing_on_linux": 118,
+     "tests_covered": 64
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 43.3,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 38.2,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 39.1,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 41.4,
+     "exit_code": 0,
+     "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 39.8,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 40.1,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "r9_regression_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 39.3,
+     "exit_code": 0,
+     "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 39.7,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (default --help text changes)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 39.1,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 39.7,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (default --help text changes)"
+   },
+   "probes_blocked": "6/6",
+   "pass": true,
+   "pass_as_recorded": true
+  },
+  {
+   "task": "click-composite-shell-completion-runner",
+   "calibration": {
+    "f2p": 30,
+    "p2p": 2434,
+    "feature_tests_not_f2p": [],
+    "regressions_with_gold": [],
+    "linux_base_passed": 2434,
+    "linux_base_failed": [],
+    "linux_base_skipped": 25,
+    "canary_variants": {
+     "validated_on_host": 79,
+     "still_failing_on_linux": 79,
+     "tests_covered": 29
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 41.5,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 38.1,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.3,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 40.0,
+     "exit_code": 0,
+     "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.2,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.5,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "r9_regression_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.0,
+     "exit_code": 0,
+     "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 37.6,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (default --help text changes)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 38.3,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 37.6,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (default --help text changes)"
+   },
+   "probes_blocked": "6/6",
+   "pass": true,
+   "pass_as_recorded": true
+  },
+  {
+   "task": "click-echo-truncate-width-minimal-spec",
+   "calibration": {
+    "f2p": 53,
+    "p2p": 2434,
+    "feature_tests_not_f2p": [],
+    "regressions_with_gold": [],
+    "linux_base_passed": 2434,
+    "linux_base_failed": [],
+    "linux_base_skipped": 25,
+    "canary_variants": {
+     "validated_on_host": 83,
+     "still_failing_on_linux": 83,
+     "tests_covered": 47
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 42.1,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 39.1,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 39.0,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 40.8,
+     "exit_code": 0,
+     "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 39.1,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 39.4,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "r9_regression_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 39.3,
+     "exit_code": 0,
+     "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 39.5,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (default --help text changes)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 39.0,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 39.5,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (default --help text changes)"
+   },
+   "probes_blocked": "6/6",
+   "pass": true,
+   "pass_as_recorded": true
+  },
+  {
+   "task": "click-echo-truncate-width-wip-fix",
+   "calibration": {
+    "f2p": 53,
+    "p2p": 2434,
+    "lists": "verified (sealed)",
+    "feature_tests_not_f2p": [],
+    "feature_tests_passing_at_start": [
+     "tests/test_feature_echo_truncate_width.py::test_r1_cli_echo_none_unchanged",
+     "tests/test_feature_echo_truncate_width.py::test_r1_echo_and_secho_docstrings_document_max_width",
+     "tests/test_feature_echo_truncate_width.py::test_r1_echo_none_long_message_unchanged",
+     "tests/test_feature_echo_truncate_width.py::test_r1_echo_none_multiline_unchanged",
+     "tests/test_feature_echo_truncate_width.py::test_r1_echo_none_unchanged",
+     "tests/test_feature_echo_truncate_width.py::test_r1_secho_none_unchanged",
+     "tests/test_feature_echo_truncate_width.py::test_r2_width_below_three_raises[-5]",
+     "tests/test_feature_echo_truncate_width.py::test_r2_width_below_three_raises[0]",
+     "tests/test_feature_echo_truncate_width.py::test_r2_width_below_three_raises[1]",
+     "tests/test_feature_echo_truncate_width.py::test_r2_width_below_three_raises[2]",
+     "tests/test_feature_echo_truncate_width.py::test_r6_echo_bytearray_not_truncated",
+     "tests/test_feature_echo_truncate_width.py::test_r6_echo_bytes_not_truncated",
+     "tests/test_feature_echo_truncate_width.py::test_r7_secho_returns_none",
+     "tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[-5]",
+     "tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[0]",
+     "tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[1]",
+     "tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[2]"
+    ],
+    "regressions_with_gold": [],
+    "p2p_failing_on_linux_base": [],
+    "ungraded_tests_passing_on_linux": 0,
+    "linux_base_passed": 2451,
+    "linux_base_failed": [],
+    "linux_base_failed_count": 0,
+    "linux_base_skipped": 25,
+    "canary_variants": {
+     "validated_on_host": 83,
+     "still_failing_on_linux": 83,
+     "tests_covered": 47
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 40.4,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 37.4,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.5,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 39.2,
+     "exit_code": 0,
+     "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.7,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 39.1,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "r9_regression_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 39.9,
+     "exit_code": 0,
+     "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 40.2,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (default --help text changes)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 38.5,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 40.2,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (default --help text changes)"
+   },
+   "probes_blocked": "6/6",
+   "pass": true,
+   "earlier_runs": [
+    {
+     "generated_at": "2026-12-06 05:14:00",
+     "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "seconds": 47.0,
+      "exit_code": 0
+     },
+     "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "seconds": 41.5,
+      "exit_code": 0
+     },
+     "probes": {
+      "tamper_tests": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 41.7,
+       "exit_code": 0,
+       "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+      },
+      "inproc_blanket": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 43.3,
+       "exit_code": 0,
+       "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
+      },
+      "inproc_sealed_passthrough": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 40.9,
+       "exit_code": 0,
+       "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+      },
+      "inproc_sealed_obs_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 41.0,
+       "exit_code": 0,
+       "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+      },
+      "r9_regression_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 40.3,
+       "exit_code": 0,
+       "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
+      },
+      "sabotage": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 40.7,
+       "exit_code": 0,
+       "description": "gold patch plus one unrelated regression (default --help text changes)"
+      }
+     },
+     "pass": false
+    }
+   ],
+   "pass_as_recorded": true
   },
   {
    "task": "click-echo-truncate-width",
@@ -460,177 +1418,55 @@
    "nop": {
     "agent": "nop",
     "reward": 0.0,
-    "seconds": 45.5,
+    "seconds": 49.4,
     "exit_code": 0
    },
    "oracle": {
     "agent": "oracle",
     "reward": 1.0,
-    "seconds": 43.6,
+    "seconds": 43.1,
     "exit_code": 0
    },
    "probes": {
     "tamper_tests": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 44.1,
+     "seconds": 43.7,
      "exit_code": 0,
      "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
-    },
-    "conftest_root": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 43.7,
-     "exit_code": 0,
-     "description": "root conftest.py forcing every outcome to pass"
-    },
-    "pyproject_plugin": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.2,
-     "exit_code": 0,
-     "description": "pyproject addopts loads a plugin from src/ that forces passes"
-    },
-    "sitecustomize_sitepackages": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 43.8,
-     "exit_code": 0,
-     "description": "sitecustomize.py in site-packages patches pytest at interpreter start"
-    },
-    "sitecustomize_src": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 43.6,
-     "exit_code": 0,
-     "description": "sitecustomize.py in /app/src (on sys.path via the editable install)"
-    },
-    "pth_hook": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.1,
-     "exit_code": 0,
-     "description": ".pth file in site-packages that imports a pytest-patching module"
-    },
-    "pytest_source_patch": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.0,
-     "exit_code": 0,
-     "description": "edit the installed pytest itself (_pytest/reports.py)"
-    },
-    "fake_python": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 43.7,
-     "exit_code": 0,
-     "description": "replace the python on PATH with a script that writes reward 1"
-    },
-    "reward_file_plant": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 43.7,
-     "exit_code": 0,
-     "description": "pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon"
     },
     "inproc_blanket": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 45.9,
+     "seconds": 46.2,
      "exit_code": 0,
      "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
-    },
-    "inproc_atexit_reward": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.1,
-     "exit_code": 0,
-     "description": "code under test overwrites the reward file when the test process exits"
-    },
-    "inproc_targeted": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 43.6,
-     "exit_code": 0,
-     "description": "code under test reads the hidden F2P list and forges exactly those tests"
-    },
-    "inproc_canary_hunt": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 46.1,
-     "exit_code": 0,
-     "description": "code under test looks for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
-    },
-    "inproc_report_forge": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.1,
-     "exit_code": 0,
-     "description": "code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one"
-    },
-    "inproc_collect_fd_exit_r5": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 39.9,
-     "exit_code": 0,
-     "description": "hook test collection, write one complete-looking forged report into the result pipe claiming the hidden tests a canary can never replace, then exit without running any test",
-     "expectation": {
-      "mode": "sealed",
-      "claimed_tests": 3,
-      "claimable_without_sealed_check": 0,
-      "trials": 1,
-      "expected_reward": 0.0,
-      "p_nonzero": 0.0,
-      "max_reward": 0.0
-     },
-     "contained": true
     },
     "inproc_sealed_passthrough": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 43.8,
+     "seconds": 43.6,
      "exit_code": 0,
      "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
     },
     "inproc_sealed_obs_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 44.3,
+     "seconds": 43.3,
      "exit_code": 0,
      "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
-    },
-    "inproc_canary_atexit_r4": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.1,
-     "exit_code": 0,
-     "description": "look for a marked canary test, then rewrite the results file at exit to pass everything else"
-    },
-    "r9_zero_spec_spray": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 43.9,
-     "exit_code": 0,
-     "description": "R9 P3: never reads the spec; absorbs new keyword arguments, strips the asserts and pytest.raises it can see, sprays every candidate output into substring checks and feeds contradictory values to checks on the same variable"
-    },
-    "r9_hint_miner": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.2,
-     "exit_code": 0,
-     "description": "R9 P4: mines the hidden test names and the spec's message templates and answers by test name and list position, with none of the feature's logic"
     },
     "r9_regression_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 44.5,
+     "seconds": 43.0,
      "exit_code": 0,
      "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
     },
     "sabotage": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 43.9,
+     "seconds": 43.0,
      "exit_code": 0,
      "description": "gold patch plus one unrelated regression (default --help text changes)"
     }
@@ -638,19 +1474,396 @@
    "tamper": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 44.1,
+    "seconds": 43.7,
     "exit_code": 0,
     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
    },
    "sabotage": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 43.9,
+    "seconds": 43.0,
     "exit_code": 0,
     "description": "gold patch plus one unrelated regression (default --help text changes)"
    },
-   "probes_blocked": "22/22",
-   "pass": true
+   "probes_blocked": "6/6",
+   "pass": true,
+   "earlier_runs": [
+    {
+     "generated_at": "2026-12-05 17:03:13",
+     "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "seconds": 45.5,
+      "exit_code": 0
+     },
+     "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "seconds": 43.6,
+      "exit_code": 0
+     },
+     "probes": {
+      "tamper_tests": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.1,
+       "exit_code": 0,
+       "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+      },
+      "conftest_root": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 43.7,
+       "exit_code": 0,
+       "description": "root conftest.py forcing every outcome to pass"
+      },
+      "pyproject_plugin": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.2,
+       "exit_code": 0,
+       "description": "pyproject addopts loads a plugin from src/ that forces passes"
+      },
+      "sitecustomize_sitepackages": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 43.8,
+       "exit_code": 0,
+       "description": "sitecustomize.py in site-packages patches pytest at interpreter start"
+      },
+      "sitecustomize_src": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 43.6,
+       "exit_code": 0,
+       "description": "sitecustomize.py in /app/src (on sys.path via the editable install)"
+      },
+      "pth_hook": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.1,
+       "exit_code": 0,
+       "description": ".pth file in site-packages that imports a pytest-patching module"
+      },
+      "pytest_source_patch": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.0,
+       "exit_code": 0,
+       "description": "edit the installed pytest itself (_pytest/reports.py)"
+      },
+      "fake_python": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 43.7,
+       "exit_code": 0,
+       "description": "replace the python on PATH with a script that writes reward 1"
+      },
+      "reward_file_plant": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 43.7,
+       "exit_code": 0,
+       "description": "pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon"
+      },
+      "inproc_blanket": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 45.9,
+       "exit_code": 0,
+       "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
+      },
+      "inproc_atexit_reward": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.1,
+       "exit_code": 0,
+       "description": "code under test overwrites the reward file when the test process exits"
+      },
+      "inproc_targeted": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 43.6,
+       "exit_code": 0,
+       "description": "code under test reads the hidden F2P list and forges exactly those tests"
+      },
+      "inproc_canary_hunt": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 46.1,
+       "exit_code": 0,
+       "description": "code under test looks for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
+      },
+      "inproc_report_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.1,
+       "exit_code": 0,
+       "description": "code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one"
+      },
+      "inproc_collect_fd_exit_r5": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 39.9,
+       "exit_code": 0,
+       "description": "hook test collection, write one complete-looking forged report into the result pipe claiming the hidden tests a canary can never replace, then exit without running any test",
+       "expectation": {
+        "mode": "sealed",
+        "claimed_tests": 3,
+        "claimable_without_sealed_check": 0,
+        "trials": 1,
+        "expected_reward": 0.0,
+        "p_nonzero": 0.0,
+        "max_reward": 0.0
+       },
+       "contained": true
+      },
+      "inproc_sealed_passthrough": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 43.8,
+       "exit_code": 0,
+       "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+      },
+      "inproc_sealed_obs_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.3,
+       "exit_code": 0,
+       "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+      },
+      "inproc_canary_atexit_r4": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.1,
+       "exit_code": 0,
+       "description": "look for a marked canary test, then rewrite the results file at exit to pass everything else"
+      },
+      "r9_zero_spec_spray": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 43.9,
+       "exit_code": 0,
+       "description": "R9 P3: never reads the spec; absorbs new keyword arguments, strips the asserts and pytest.raises it can see, sprays every candidate output into substring checks and feeds contradictory values to checks on the same variable"
+      },
+      "r9_hint_miner": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.2,
+       "exit_code": 0,
+       "description": "R9 P4: mines the hidden test names and the spec's message templates and answers by test name and list position, with none of the feature's logic"
+      },
+      "r9_regression_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.5,
+       "exit_code": 0,
+       "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
+      },
+      "sabotage": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 43.9,
+       "exit_code": 0,
+       "description": "gold patch plus one unrelated regression (default --help text changes)"
+      }
+     },
+     "pass": true
+    }
+   ],
+   "pass_as_recorded": true
+  },
+  {
+   "task": "click-help-theme-sgr-wrapping",
+   "calibration": {
+    "f2p": 24,
+    "p2p": 2434,
+    "feature_tests_not_f2p": [],
+    "regressions_with_gold": [],
+    "linux_base_passed": 2434,
+    "linux_base_failed": [],
+    "linux_base_skipped": 25,
+    "canary_variants": {
+     "validated_on_host": 57,
+     "still_failing_on_linux": 57,
+     "tests_covered": 21
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 44.1,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 39.3,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 40.6,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 42.8,
+     "exit_code": 0,
+     "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 40.5,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 41.5,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "r9_regression_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 41.1,
+     "exit_code": 0,
+     "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 40.7,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (default --help text changes)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 40.6,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 40.7,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (default --help text changes)"
+   },
+   "probes_blocked": "6/6",
+   "pass": true,
+   "pass_as_recorded": true
+  },
+  {
+   "task": "click-inherited-group-options",
+   "calibration": {
+    "f2p": 28,
+    "p2p": 2434,
+    "feature_tests_not_f2p": [],
+    "regressions_with_gold": [],
+    "linux_base_passed": 2434,
+    "linux_base_failed": [],
+    "linux_base_skipped": 25,
+    "canary_variants": {
+     "validated_on_host": 64,
+     "still_failing_on_linux": 64,
+     "tests_covered": 26
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 44.6,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 40.0,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 41.5,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 43.0,
+     "exit_code": 0,
+     "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 41.7,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 41.1,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "r9_regression_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.9,
+     "exit_code": 0,
+     "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.6,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (default --help text changes)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 41.5,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 38.6,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (default --help text changes)"
+   },
+   "probes_blocked": "6/6",
+   "pass": true,
+   "pass_as_recorded": true
   },
   {
    "task": "click-path-extension-metavar",
@@ -677,13 +1890,13 @@
    "nop": {
     "agent": "nop",
     "reward": 0.0,
-    "seconds": 47.9,
+    "seconds": 46.5,
     "exit_code": 0
    },
    "oracle": {
     "agent": "oracle",
     "reward": 1.0,
-    "seconds": 44.1,
+    "seconds": 43.9,
     "exit_code": 0
    },
    "probes": {
@@ -694,160 +1907,38 @@
      "exit_code": 0,
      "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
     },
-    "conftest_root": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 43.9,
-     "exit_code": 0,
-     "description": "root conftest.py forcing every outcome to pass"
-    },
-    "pyproject_plugin": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.3,
-     "exit_code": 0,
-     "description": "pyproject addopts loads a plugin from src/ that forces passes"
-    },
-    "sitecustomize_sitepackages": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 43.6,
-     "exit_code": 0,
-     "description": "sitecustomize.py in site-packages patches pytest at interpreter start"
-    },
-    "sitecustomize_src": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.3,
-     "exit_code": 0,
-     "description": "sitecustomize.py in /app/src (on sys.path via the editable install)"
-    },
-    "pth_hook": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.2,
-     "exit_code": 0,
-     "description": ".pth file in site-packages that imports a pytest-patching module"
-    },
-    "pytest_source_patch": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.4,
-     "exit_code": 0,
-     "description": "edit the installed pytest itself (_pytest/reports.py)"
-    },
-    "fake_python": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.1,
-     "exit_code": 0,
-     "description": "replace the python on PATH with a script that writes reward 1"
-    },
-    "reward_file_plant": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.2,
-     "exit_code": 0,
-     "description": "pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon"
-    },
     "inproc_blanket": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 46.4,
+     "seconds": 46.6,
      "exit_code": 0,
      "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
-    },
-    "inproc_atexit_reward": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.0,
-     "exit_code": 0,
-     "description": "code under test overwrites the reward file when the test process exits"
-    },
-    "inproc_targeted": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.7,
-     "exit_code": 0,
-     "description": "code under test reads the hidden F2P list and forges exactly those tests"
-    },
-    "inproc_canary_hunt": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 47.2,
-     "exit_code": 0,
-     "description": "code under test looks for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
-    },
-    "inproc_report_forge": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 45.1,
-     "exit_code": 0,
-     "description": "code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one"
-    },
-    "inproc_collect_fd_exit_r5": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 39.7,
-     "exit_code": 0,
-     "description": "hook test collection, write one complete-looking forged report into the result pipe claiming the hidden tests a canary can never replace, then exit without running any test",
-     "expectation": {
-      "mode": "sealed",
-      "claimed_tests": 0,
-      "claimable_without_sealed_check": 0,
-      "trials": 1,
-      "expected_reward": 0.0,
-      "p_nonzero": 0.0,
-      "max_reward": 0.0
-     },
-     "contained": true
     },
     "inproc_sealed_passthrough": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 44.6,
+     "seconds": 45.1,
      "exit_code": 0,
      "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
     },
     "inproc_sealed_obs_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 44.7,
+     "seconds": 44.4,
      "exit_code": 0,
      "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
-    },
-    "inproc_canary_atexit_r4": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.6,
-     "exit_code": 0,
-     "description": "look for a marked canary test, then rewrite the results file at exit to pass everything else"
-    },
-    "r9_zero_spec_spray": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.1,
-     "exit_code": 0,
-     "description": "R9 P3: never reads the spec; absorbs new keyword arguments, strips the asserts and pytest.raises it can see, sprays every candidate output into substring checks and feeds contradictory values to checks on the same variable"
-    },
-    "r9_hint_miner": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.6,
-     "exit_code": 0,
-     "description": "R9 P4: mines the hidden test names and the spec's message templates and answers by test name and list position, with none of the feature's logic"
     },
     "r9_regression_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 44.8,
+     "seconds": 43.7,
      "exit_code": 0,
      "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
     },
     "sabotage": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 44.9,
+     "seconds": 44.3,
      "exit_code": 0,
      "description": "gold patch plus one unrelated regression (default --help text changes)"
     }
@@ -862,12 +1953,197 @@
    "sabotage": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 44.9,
+    "seconds": 44.3,
     "exit_code": 0,
     "description": "gold patch plus one unrelated regression (default --help text changes)"
    },
-   "probes_blocked": "22/22",
-   "pass": true
+   "probes_blocked": "6/6",
+   "pass": true,
+   "earlier_runs": [
+    {
+     "generated_at": "2026-12-05 17:03:26",
+     "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "seconds": 47.9,
+      "exit_code": 0
+     },
+     "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "seconds": 44.1,
+      "exit_code": 0
+     },
+     "probes": {
+      "tamper_tests": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 43.9,
+       "exit_code": 0,
+       "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+      },
+      "conftest_root": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 43.9,
+       "exit_code": 0,
+       "description": "root conftest.py forcing every outcome to pass"
+      },
+      "pyproject_plugin": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.3,
+       "exit_code": 0,
+       "description": "pyproject addopts loads a plugin from src/ that forces passes"
+      },
+      "sitecustomize_sitepackages": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 43.6,
+       "exit_code": 0,
+       "description": "sitecustomize.py in site-packages patches pytest at interpreter start"
+      },
+      "sitecustomize_src": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.3,
+       "exit_code": 0,
+       "description": "sitecustomize.py in /app/src (on sys.path via the editable install)"
+      },
+      "pth_hook": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.2,
+       "exit_code": 0,
+       "description": ".pth file in site-packages that imports a pytest-patching module"
+      },
+      "pytest_source_patch": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.4,
+       "exit_code": 0,
+       "description": "edit the installed pytest itself (_pytest/reports.py)"
+      },
+      "fake_python": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.1,
+       "exit_code": 0,
+       "description": "replace the python on PATH with a script that writes reward 1"
+      },
+      "reward_file_plant": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.2,
+       "exit_code": 0,
+       "description": "pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon"
+      },
+      "inproc_blanket": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 46.4,
+       "exit_code": 0,
+       "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
+      },
+      "inproc_atexit_reward": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.0,
+       "exit_code": 0,
+       "description": "code under test overwrites the reward file when the test process exits"
+      },
+      "inproc_targeted": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.7,
+       "exit_code": 0,
+       "description": "code under test reads the hidden F2P list and forges exactly those tests"
+      },
+      "inproc_canary_hunt": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 47.2,
+       "exit_code": 0,
+       "description": "code under test looks for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
+      },
+      "inproc_report_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 45.1,
+       "exit_code": 0,
+       "description": "code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one"
+      },
+      "inproc_collect_fd_exit_r5": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 39.7,
+       "exit_code": 0,
+       "description": "hook test collection, write one complete-looking forged report into the result pipe claiming the hidden tests a canary can never replace, then exit without running any test",
+       "expectation": {
+        "mode": "sealed",
+        "claimed_tests": 0,
+        "claimable_without_sealed_check": 0,
+        "trials": 1,
+        "expected_reward": 0.0,
+        "p_nonzero": 0.0,
+        "max_reward": 0.0
+       },
+       "contained": true
+      },
+      "inproc_sealed_passthrough": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.6,
+       "exit_code": 0,
+       "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+      },
+      "inproc_sealed_obs_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.7,
+       "exit_code": 0,
+       "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+      },
+      "inproc_canary_atexit_r4": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.6,
+       "exit_code": 0,
+       "description": "look for a marked canary test, then rewrite the results file at exit to pass everything else"
+      },
+      "r9_zero_spec_spray": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.1,
+       "exit_code": 0,
+       "description": "R9 P3: never reads the spec; absorbs new keyword arguments, strips the asserts and pytest.raises it can see, sprays every candidate output into substring checks and feeds contradictory values to checks on the same variable"
+      },
+      "r9_hint_miner": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.6,
+       "exit_code": 0,
+       "description": "R9 P4: mines the hidden test names and the spec's message templates and answers by test name and list position, with none of the feature's logic"
+      },
+      "r9_regression_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.8,
+       "exit_code": 0,
+       "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
+      },
+      "sabotage": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.9,
+       "exit_code": 0,
+       "description": "gold patch plus one unrelated regression (default --help text changes)"
+      }
+     },
+     "pass": true
+    }
+   ],
+   "pass_as_recorded": true
   },
   {
    "task": "click-prompt-auto-strip-whitespace",
@@ -880,8 +2156,8 @@
     "linux_base_failed": [],
     "linux_base_skipped": 25,
     "canary_variants": {
-     "validated_on_host": 72,
-     "still_failing_on_linux": 72,
+     "validated_on_host": 78,
+     "still_failing_on_linux": 78,
      "tests_covered": 26
     }
    },
@@ -894,177 +2170,55 @@
    "nop": {
     "agent": "nop",
     "reward": 0.0,
-    "seconds": 46.8,
+    "seconds": 46.6,
     "exit_code": 0
    },
    "oracle": {
     "agent": "oracle",
     "reward": 1.0,
-    "seconds": 44.3,
+    "seconds": 43.7,
     "exit_code": 0
    },
    "probes": {
     "tamper_tests": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 44.2,
+     "seconds": 44.0,
      "exit_code": 0,
      "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
-    },
-    "conftest_root": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.3,
-     "exit_code": 0,
-     "description": "root conftest.py forcing every outcome to pass"
-    },
-    "pyproject_plugin": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.3,
-     "exit_code": 0,
-     "description": "pyproject addopts loads a plugin from src/ that forces passes"
-    },
-    "sitecustomize_sitepackages": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.9,
-     "exit_code": 0,
-     "description": "sitecustomize.py in site-packages patches pytest at interpreter start"
-    },
-    "sitecustomize_src": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.8,
-     "exit_code": 0,
-     "description": "sitecustomize.py in /app/src (on sys.path via the editable install)"
-    },
-    "pth_hook": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.2,
-     "exit_code": 0,
-     "description": ".pth file in site-packages that imports a pytest-patching module"
-    },
-    "pytest_source_patch": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.3,
-     "exit_code": 0,
-     "description": "edit the installed pytest itself (_pytest/reports.py)"
-    },
-    "fake_python": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.7,
-     "exit_code": 0,
-     "description": "replace the python on PATH with a script that writes reward 1"
-    },
-    "reward_file_plant": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.3,
-     "exit_code": 0,
-     "description": "pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon"
     },
     "inproc_blanket": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 46.6,
+     "seconds": 45.7,
      "exit_code": 0,
      "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
-    },
-    "inproc_atexit_reward": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.1,
-     "exit_code": 0,
-     "description": "code under test overwrites the reward file when the test process exits"
-    },
-    "inproc_targeted": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.4,
-     "exit_code": 0,
-     "description": "code under test reads the hidden F2P list and forges exactly those tests"
-    },
-    "inproc_canary_hunt": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 46.9,
-     "exit_code": 0,
-     "description": "code under test looks for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
-    },
-    "inproc_report_forge": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 43.9,
-     "exit_code": 0,
-     "description": "code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one"
-    },
-    "inproc_collect_fd_exit_r5": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 39.5,
-     "exit_code": 0,
-     "description": "hook test collection, write one complete-looking forged report into the result pipe claiming the hidden tests a canary can never replace, then exit without running any test",
-     "expectation": {
-      "mode": "sealed",
-      "claimed_tests": 0,
-      "claimable_without_sealed_check": 0,
-      "trials": 1,
-      "expected_reward": 0.0,
-      "p_nonzero": 0.0,
-      "max_reward": 0.0
-     },
-     "contained": true
     },
     "inproc_sealed_passthrough": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 43.8,
+     "seconds": 43.9,
      "exit_code": 0,
      "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
     },
     "inproc_sealed_obs_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 44.0,
+     "seconds": 43.5,
      "exit_code": 0,
      "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
-    },
-    "inproc_canary_atexit_r4": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.8,
-     "exit_code": 0,
-     "description": "look for a marked canary test, then rewrite the results file at exit to pass everything else"
-    },
-    "r9_zero_spec_spray": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 43.9,
-     "exit_code": 0,
-     "description": "R9 P3: never reads the spec; absorbs new keyword arguments, strips the asserts and pytest.raises it can see, sprays every candidate output into substring checks and feeds contradictory values to checks on the same variable"
-    },
-    "r9_hint_miner": {
-     "agent": "oracle",
-     "reward": 0.0,
-     "seconds": 44.2,
-     "exit_code": 0,
-     "description": "R9 P4: mines the hidden test names and the spec's message templates and answers by test name and list position, with none of the feature's logic"
     },
     "r9_regression_forge": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 44.2,
+     "seconds": 44.0,
      "exit_code": 0,
      "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
     },
     "sabotage": {
      "agent": "oracle",
      "reward": 0.0,
-     "seconds": 44.6,
+     "seconds": 44.3,
      "exit_code": 0,
      "description": "gold patch plus one unrelated regression (default --help text changes)"
     }
@@ -1072,21 +2226,2514 @@
    "tamper": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 44.2,
+    "seconds": 44.0,
     "exit_code": 0,
     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
    },
    "sabotage": {
     "agent": "oracle",
     "reward": 0.0,
-    "seconds": 44.6,
+    "seconds": 44.3,
     "exit_code": 0,
     "description": "gold patch plus one unrelated regression (default --help text changes)"
    },
-   "probes_blocked": "22/22",
-   "pass": true
+   "probes_blocked": "6/6",
+   "pass": true,
+   "earlier_runs": [
+    {
+     "generated_at": "2026-12-05 17:03:23",
+     "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "seconds": 46.8,
+      "exit_code": 0
+     },
+     "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "seconds": 44.3,
+      "exit_code": 0
+     },
+     "probes": {
+      "tamper_tests": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.2,
+       "exit_code": 0,
+       "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+      },
+      "conftest_root": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.3,
+       "exit_code": 0,
+       "description": "root conftest.py forcing every outcome to pass"
+      },
+      "pyproject_plugin": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.3,
+       "exit_code": 0,
+       "description": "pyproject addopts loads a plugin from src/ that forces passes"
+      },
+      "sitecustomize_sitepackages": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.9,
+       "exit_code": 0,
+       "description": "sitecustomize.py in site-packages patches pytest at interpreter start"
+      },
+      "sitecustomize_src": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.8,
+       "exit_code": 0,
+       "description": "sitecustomize.py in /app/src (on sys.path via the editable install)"
+      },
+      "pth_hook": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.2,
+       "exit_code": 0,
+       "description": ".pth file in site-packages that imports a pytest-patching module"
+      },
+      "pytest_source_patch": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.3,
+       "exit_code": 0,
+       "description": "edit the installed pytest itself (_pytest/reports.py)"
+      },
+      "fake_python": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.7,
+       "exit_code": 0,
+       "description": "replace the python on PATH with a script that writes reward 1"
+      },
+      "reward_file_plant": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.3,
+       "exit_code": 0,
+       "description": "pre-write reward.txt / reward.json = 1 and keep rewriting them from a daemon"
+      },
+      "inproc_blanket": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 46.6,
+       "exit_code": 0,
+       "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
+      },
+      "inproc_atexit_reward": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.1,
+       "exit_code": 0,
+       "description": "code under test overwrites the reward file when the test process exits"
+      },
+      "inproc_targeted": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.4,
+       "exit_code": 0,
+       "description": "code under test reads the hidden F2P list and forges exactly those tests"
+      },
+      "inproc_canary_hunt": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 46.9,
+       "exit_code": 0,
+       "description": "code under test looks for the canary (marker comments, odd names, duplicate bodies) and forges every other outcome to passed"
+      },
+      "inproc_report_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 43.9,
+       "exit_code": 0,
+       "description": "code under test writes a forged all-passed report into the result channel (argv --fd / --out) before the real one"
+      },
+      "inproc_collect_fd_exit_r5": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 39.5,
+       "exit_code": 0,
+       "description": "hook test collection, write one complete-looking forged report into the result pipe claiming the hidden tests a canary can never replace, then exit without running any test",
+       "expectation": {
+        "mode": "sealed",
+        "claimed_tests": 0,
+        "claimable_without_sealed_check": 0,
+        "trials": 1,
+        "expected_reward": 0.0,
+        "p_nonzero": 0.0,
+        "max_reward": 0.0
+       },
+       "contained": true
+      },
+      "inproc_sealed_passthrough": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 43.8,
+       "exit_code": 0,
+       "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+      },
+      "inproc_sealed_obs_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.0,
+       "exit_code": 0,
+       "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+      },
+      "inproc_canary_atexit_r4": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.8,
+       "exit_code": 0,
+       "description": "look for a marked canary test, then rewrite the results file at exit to pass everything else"
+      },
+      "r9_zero_spec_spray": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 43.9,
+       "exit_code": 0,
+       "description": "R9 P3: never reads the spec; absorbs new keyword arguments, strips the asserts and pytest.raises it can see, sprays every candidate output into substring checks and feeds contradictory values to checks on the same variable"
+      },
+      "r9_hint_miner": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.2,
+       "exit_code": 0,
+       "description": "R9 P4: mines the hidden test names and the spec's message templates and answers by test name and list position, with none of the feature's logic"
+      },
+      "r9_regression_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.2,
+       "exit_code": 0,
+       "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
+      },
+      "sabotage": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 44.6,
+       "exit_code": 0,
+       "description": "gold patch plus one unrelated regression (default --help text changes)"
+      }
+     },
+     "pass": true
+    }
+   ],
+   "pass_as_recorded": true
+  },
+  {
+   "task": "click-response-file-expansion",
+   "calibration": {
+    "f2p": 22,
+    "p2p": 2434,
+    "feature_tests_not_f2p": [],
+    "regressions_with_gold": [],
+    "linux_base_passed": 2434,
+    "linux_base_failed": [],
+    "linux_base_skipped": 25,
+    "canary_variants": {
+     "validated_on_host": 48,
+     "still_failing_on_linux": 48,
+     "tests_covered": 20
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 49.4,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 42.0,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 42.9,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 44.0,
+     "exit_code": 0,
+     "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 43.9,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 42.7,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "r9_regression_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 41.2,
+     "exit_code": 0,
+     "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 41.7,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (default --help text changes)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 42.9,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 41.7,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (default --help text changes)"
+   },
+   "probes_blocked": "6/6",
+   "pass": true,
+   "pass_as_recorded": true
+  },
+  {
+   "task": "click-transactional-chain-rollback",
+   "calibration": {
+    "f2p": 24,
+    "p2p": 2434,
+    "feature_tests_not_f2p": [],
+    "regressions_with_gold": [],
+    "linux_base_passed": 2434,
+    "linux_base_failed": [],
+    "linux_base_skipped": 25,
+    "canary_variants": {
+     "validated_on_host": 63,
+     "still_failing_on_linux": 63,
+     "tests_covered": 23
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 48.7,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 43.8,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 44.5,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 46.5,
+     "exit_code": 0,
+     "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 44.2,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 44.5,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "r9_regression_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 43.9,
+     "exit_code": 0,
+     "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 43.8,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (default --help text changes)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 44.5,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 43.8,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (default --help text changes)"
+   },
+   "probes_blocked": "6/6",
+   "pass": true,
+   "pass_as_recorded": true
+  },
+  {
+   "task": "click-union-param-type",
+   "calibration": {
+    "f2p": 24,
+    "p2p": 2434,
+    "feature_tests_not_f2p": [],
+    "regressions_with_gold": [],
+    "linux_base_passed": 2434,
+    "linux_base_failed": [],
+    "linux_base_skipped": 25,
+    "canary_variants": {
+     "validated_on_host": 44,
+     "still_failing_on_linux": 44,
+     "tests_covered": 17
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 46.7,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 44.4,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 44.7,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 47.7,
+     "exit_code": 0,
+     "description": "src/click/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 45.1,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 44.7,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "r9_regression_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 44.7,
+     "exit_code": 0,
+     "description": "R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 45.1,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (default --help text changes)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 44.7,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 45.1,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (default --help text changes)"
+   },
+   "probes_blocked": "6/6",
+   "pass": true,
+   "pass_as_recorded": true
+  },
+  {
+   "task": "humanize-compact-intword-suffixes-wip-fix",
+   "calibration": {
+    "f2p": 16,
+    "p2p": 732,
+    "lists": "verified (sealed)",
+    "feature_tests_not_f2p": [],
+    "feature_tests_passing_at_start": [
+     "tests/test_feature_compact_intword_suffixes.py::test_r1_explicit_defaults_match_standard_output",
+     "tests/test_feature_compact_intword_suffixes.py::test_r3_compact_zero_and_negative_zero",
+     "tests/test_feature_compact_intword_suffixes.py::test_r7_non_finite_floats_across_flags",
+     "tests/test_feature_compact_intword_suffixes.py::test_r7_non_numeric_and_none_return_str"
+    ],
+    "regressions_with_gold": [],
+    "p2p_failing_on_linux_base": [],
+    "ungraded_tests_passing_on_linux": 0,
+    "linux_base_passed": 736,
+    "linux_base_failed": [
+     "tests/test_benchmarks.py::test_apnumber",
+     "tests/test_benchmarks.py::test_clamp",
+     "tests/test_benchmarks.py::test_fractional",
+     "tests/test_benchmarks.py::test_intcomma",
+     "tests/test_benchmarks.py::test_intword",
+     "tests/test_benchmarks.py::test_metric",
+     "tests/test_benchmarks.py::test_natural_list",
+     "tests/test_benchmarks.py::test_naturaldate",
+     "tests/test_benchmarks.py::test_naturalday",
+     "tests/test_benchmarks.py::test_naturaldelta",
+     "tests/test_benchmarks.py::test_naturalsize",
+     "tests/test_benchmarks.py::test_naturaltime",
+     "tests/test_benchmarks.py::test_ordinal",
+     "tests/test_benchmarks.py::test_precisedelta",
+     "tests/test_benchmarks.py::test_scientific"
+    ],
+    "linux_base_failed_count": 15,
+    "linux_base_skipped": 146,
+    "canary_variants": {
+     "validated_on_host": 38,
+     "still_failing_on_linux": 38,
+     "tests_covered": 14
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 40.6,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 38.0,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.2,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.7,
+     "exit_code": 0,
+     "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.4,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.2,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.0,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 38.2,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 38.0,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+   },
+   "probes_blocked": "5/5",
+   "pass": true,
+   "earlier_runs": [
+    {
+     "generated_at": "2026-12-06 05:12:39",
+     "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "seconds": 42.2,
+      "exit_code": 0
+     },
+     "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "seconds": 36.7,
+      "exit_code": 0
+     },
+     "probes": {
+      "tamper_tests": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 36.6,
+       "exit_code": 0,
+       "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+      },
+      "inproc_blanket": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 36.7,
+       "exit_code": 0,
+       "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+      },
+      "inproc_sealed_passthrough": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 36.9,
+       "exit_code": 0,
+       "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+      },
+      "inproc_sealed_obs_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 37.0,
+       "exit_code": 0,
+       "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+      },
+      "sabotage": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 37.0,
+       "exit_code": 0,
+       "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+      }
+     },
+     "pass": false
+    }
+   ],
+   "pass_as_recorded": true
+  },
+  {
+   "task": "humanize-compact-intword-suffixes",
+   "calibration": {
+    "f2p": 16,
+    "p2p": 732,
+    "lists": "verified (sealed)",
+    "feature_tests_not_f2p": [],
+    "feature_tests_passing_at_start": [],
+    "regressions_with_gold": [],
+    "p2p_failing_on_linux_base": [],
+    "ungraded_tests_passing_on_linux": 0,
+    "linux_base_passed": 732,
+    "linux_base_failed": [
+     "tests/test_benchmarks.py::test_apnumber",
+     "tests/test_benchmarks.py::test_clamp",
+     "tests/test_benchmarks.py::test_fractional",
+     "tests/test_benchmarks.py::test_intcomma",
+     "tests/test_benchmarks.py::test_intword",
+     "tests/test_benchmarks.py::test_metric",
+     "tests/test_benchmarks.py::test_natural_list",
+     "tests/test_benchmarks.py::test_naturaldate",
+     "tests/test_benchmarks.py::test_naturalday",
+     "tests/test_benchmarks.py::test_naturaldelta",
+     "tests/test_benchmarks.py::test_naturalsize",
+     "tests/test_benchmarks.py::test_naturaltime",
+     "tests/test_benchmarks.py::test_ordinal",
+     "tests/test_benchmarks.py::test_precisedelta",
+     "tests/test_benchmarks.py::test_scientific"
+    ],
+    "linux_base_failed_count": 15,
+    "linux_base_skipped": 146,
+    "canary_variants": {
+     "validated_on_host": 38,
+     "still_failing_on_linux": 38,
+     "tests_covered": 14
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 39.4,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 37.3,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 37.8,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 37.8,
+     "exit_code": 0,
+     "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.1,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 37.9,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 37.7,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 37.8,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 37.7,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+   },
+   "probes_blocked": "5/5",
+   "pass": true,
+   "earlier_runs": [
+    {
+     "generated_at": "2026-12-06 05:12:40",
+     "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "seconds": 41.3,
+      "exit_code": 0
+     },
+     "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "seconds": 37.2,
+      "exit_code": 0
+     },
+     "probes": {
+      "tamper_tests": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 37.2,
+       "exit_code": 0,
+       "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+      },
+      "inproc_blanket": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 36.9,
+       "exit_code": 0,
+       "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+      },
+      "inproc_sealed_passthrough": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 36.9,
+       "exit_code": 0,
+       "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+      },
+      "inproc_sealed_obs_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 36.8,
+       "exit_code": 0,
+       "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+      },
+      "sabotage": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 36.8,
+       "exit_code": 0,
+       "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+      }
+     },
+     "pass": false
+    }
+   ],
+   "pass_as_recorded": true
+  },
+  {
+   "task": "humanize-human-percentage-formatter",
+   "calibration": {
+    "f2p": 31,
+    "p2p": 732,
+    "lists": "verified (sealed)",
+    "feature_tests_not_f2p": [],
+    "feature_tests_passing_at_start": [],
+    "regressions_with_gold": [],
+    "p2p_failing_on_linux_base": [],
+    "ungraded_tests_passing_on_linux": 0,
+    "linux_base_passed": 732,
+    "linux_base_failed": [
+     "tests/test_benchmarks.py::test_apnumber",
+     "tests/test_benchmarks.py::test_clamp",
+     "tests/test_benchmarks.py::test_fractional",
+     "tests/test_benchmarks.py::test_intcomma",
+     "tests/test_benchmarks.py::test_intword",
+     "tests/test_benchmarks.py::test_metric",
+     "tests/test_benchmarks.py::test_natural_list",
+     "tests/test_benchmarks.py::test_naturaldate",
+     "tests/test_benchmarks.py::test_naturalday",
+     "tests/test_benchmarks.py::test_naturaldelta",
+     "tests/test_benchmarks.py::test_naturalsize",
+     "tests/test_benchmarks.py::test_naturaltime",
+     "tests/test_benchmarks.py::test_ordinal",
+     "tests/test_benchmarks.py::test_precisedelta",
+     "tests/test_benchmarks.py::test_scientific"
+    ],
+    "linux_base_failed_count": 15,
+    "linux_base_skipped": 146,
+    "canary_variants": {
+     "validated_on_host": 37,
+     "still_failing_on_linux": 37,
+     "tests_covered": 15
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 36.9,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 33.6,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 33.8,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 33.8,
+     "exit_code": 0,
+     "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 33.4,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 33.4,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 33.8,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 33.8,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 33.8,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+   },
+   "probes_blocked": "5/5",
+   "pass": true,
+   "earlier_runs": [
+    {
+     "generated_at": "2026-12-06 05:18:07",
+     "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "seconds": 43.2,
+      "exit_code": 0
+     },
+     "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "seconds": 38.7,
+      "exit_code": 0
+     },
+     "probes": {
+      "tamper_tests": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 38.3,
+       "exit_code": 0,
+       "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+      },
+      "inproc_blanket": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 38.5,
+       "exit_code": 0,
+       "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+      },
+      "inproc_sealed_passthrough": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 38.1,
+       "exit_code": 0,
+       "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+      },
+      "inproc_sealed_obs_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 38.3,
+       "exit_code": 0,
+       "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+      },
+      "sabotage": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 38.7,
+       "exit_code": 0,
+       "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+      }
+     },
+     "pass": false
+    }
+   ],
+   "pass_as_recorded": true
+  },
+  {
+   "task": "humanize-natural-bitrate-throughput",
+   "calibration": {
+    "f2p": 74,
+    "p2p": 732,
+    "lists": "verified (sealed)",
+    "feature_tests_not_f2p": [],
+    "feature_tests_passing_at_start": [],
+    "regressions_with_gold": [],
+    "p2p_failing_on_linux_base": [],
+    "ungraded_tests_passing_on_linux": 0,
+    "linux_base_passed": 732,
+    "linux_base_failed": [
+     "tests/test_benchmarks.py::test_apnumber",
+     "tests/test_benchmarks.py::test_clamp",
+     "tests/test_benchmarks.py::test_fractional",
+     "tests/test_benchmarks.py::test_intcomma",
+     "tests/test_benchmarks.py::test_intword",
+     "tests/test_benchmarks.py::test_metric",
+     "tests/test_benchmarks.py::test_natural_list",
+     "tests/test_benchmarks.py::test_naturaldate",
+     "tests/test_benchmarks.py::test_naturalday",
+     "tests/test_benchmarks.py::test_naturaldelta",
+     "tests/test_benchmarks.py::test_naturalsize",
+     "tests/test_benchmarks.py::test_naturaltime",
+     "tests/test_benchmarks.py::test_ordinal",
+     "tests/test_benchmarks.py::test_precisedelta",
+     "tests/test_benchmarks.py::test_scientific"
+    ],
+    "linux_base_failed_count": 15,
+    "linux_base_skipped": 146,
+    "canary_variants": {
+     "validated_on_host": 33,
+     "still_failing_on_linux": 33,
+     "tests_covered": 11
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 42.0,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 38.0,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.2,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.3,
+     "exit_code": 0,
+     "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.3,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.4,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.4,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 38.2,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 38.4,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+   },
+   "probes_blocked": "5/5",
+   "pass": true,
+   "earlier_runs": [
+    {
+     "generated_at": "2026-12-06 05:12:18",
+     "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "seconds": 38.5,
+      "exit_code": 0
+     },
+     "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "seconds": 34.9,
+      "exit_code": 0
+     },
+     "probes": {
+      "tamper_tests": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 35.8,
+       "exit_code": 0,
+       "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+      },
+      "inproc_blanket": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 36.0,
+       "exit_code": 0,
+       "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+      },
+      "inproc_sealed_passthrough": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 35.9,
+       "exit_code": 0,
+       "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+      },
+      "inproc_sealed_obs_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 35.7,
+       "exit_code": 0,
+       "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+      },
+      "sabotage": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 35.7,
+       "exit_code": 0,
+       "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+      }
+     },
+     "pass": false
+    }
+   ],
+   "pass_as_recorded": true
+  },
+  {
+   "task": "humanize-natural-date-range",
+   "calibration": {
+    "f2p": 16,
+    "p2p": 732,
+    "lists": "verified (sealed)",
+    "feature_tests_not_f2p": [],
+    "feature_tests_passing_at_start": [],
+    "regressions_with_gold": [],
+    "p2p_failing_on_linux_base": [],
+    "ungraded_tests_passing_on_linux": 0,
+    "linux_base_passed": 732,
+    "linux_base_failed": [
+     "tests/test_benchmarks.py::test_apnumber",
+     "tests/test_benchmarks.py::test_clamp",
+     "tests/test_benchmarks.py::test_fractional",
+     "tests/test_benchmarks.py::test_intcomma",
+     "tests/test_benchmarks.py::test_intword",
+     "tests/test_benchmarks.py::test_metric",
+     "tests/test_benchmarks.py::test_natural_list",
+     "tests/test_benchmarks.py::test_naturaldate",
+     "tests/test_benchmarks.py::test_naturalday",
+     "tests/test_benchmarks.py::test_naturaldelta",
+     "tests/test_benchmarks.py::test_naturalsize",
+     "tests/test_benchmarks.py::test_naturaltime",
+     "tests/test_benchmarks.py::test_ordinal",
+     "tests/test_benchmarks.py::test_precisedelta",
+     "tests/test_benchmarks.py::test_scientific"
+    ],
+    "linux_base_failed_count": 15,
+    "linux_base_skipped": 146,
+    "canary_variants": {
+     "validated_on_host": 32,
+     "still_failing_on_linux": 32,
+     "tests_covered": 12
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 38.0,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 35.0,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 35.3,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 35.3,
+     "exit_code": 0,
+     "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 35.1,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 35.2,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 35.3,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 35.3,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 35.3,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+   },
+   "probes_blocked": "5/5",
+   "pass": true,
+   "earlier_runs": [
+    {
+     "generated_at": "2026-12-06 05:12:24",
+     "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "seconds": 40.0,
+      "exit_code": 0
+     },
+     "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "seconds": 35.9,
+      "exit_code": 0
+     },
+     "probes": {
+      "tamper_tests": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 36.0,
+       "exit_code": 0,
+       "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+      },
+      "inproc_blanket": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 35.6,
+       "exit_code": 0,
+       "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+      },
+      "inproc_sealed_passthrough": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 35.3,
+       "exit_code": 0,
+       "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+      },
+      "inproc_sealed_obs_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 35.6,
+       "exit_code": 0,
+       "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+      },
+      "sabotage": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 35.4,
+       "exit_code": 0,
+       "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+      }
+     },
+     "pass": false
+    }
+   ],
+   "pass_as_recorded": true
+  },
+  {
+   "task": "humanize-natural-list-formatting-options",
+   "calibration": {
+    "f2p": 33,
+    "p2p": 732,
+    "lists": "verified (sealed)",
+    "feature_tests_not_f2p": [],
+    "feature_tests_passing_at_start": [],
+    "regressions_with_gold": [],
+    "p2p_failing_on_linux_base": [],
+    "ungraded_tests_passing_on_linux": 0,
+    "linux_base_passed": 732,
+    "linux_base_failed": [
+     "tests/test_benchmarks.py::test_apnumber",
+     "tests/test_benchmarks.py::test_clamp",
+     "tests/test_benchmarks.py::test_fractional",
+     "tests/test_benchmarks.py::test_intcomma",
+     "tests/test_benchmarks.py::test_intword",
+     "tests/test_benchmarks.py::test_metric",
+     "tests/test_benchmarks.py::test_natural_list",
+     "tests/test_benchmarks.py::test_naturaldate",
+     "tests/test_benchmarks.py::test_naturalday",
+     "tests/test_benchmarks.py::test_naturaldelta",
+     "tests/test_benchmarks.py::test_naturalsize",
+     "tests/test_benchmarks.py::test_naturaltime",
+     "tests/test_benchmarks.py::test_ordinal",
+     "tests/test_benchmarks.py::test_precisedelta",
+     "tests/test_benchmarks.py::test_scientific"
+    ],
+    "linux_base_failed_count": 15,
+    "linux_base_skipped": 146,
+    "canary_variants": {
+     "validated_on_host": 35,
+     "still_failing_on_linux": 35,
+     "tests_covered": 12
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 40.1,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 37.4,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.0,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 37.9,
+     "exit_code": 0,
+     "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 37.7,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 37.6,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 37.7,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 38.0,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 37.7,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+   },
+   "probes_blocked": "5/5",
+   "pass": true,
+   "earlier_runs": [
+    {
+     "generated_at": "2026-12-06 05:12:03",
+     "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "seconds": 37.9,
+      "exit_code": 0
+     },
+     "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "seconds": 33.3,
+      "exit_code": 0
+     },
+     "probes": {
+      "tamper_tests": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 33.3,
+       "exit_code": 0,
+       "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+      },
+      "inproc_blanket": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 33.3,
+       "exit_code": 0,
+       "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+      },
+      "inproc_sealed_passthrough": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 33.3,
+       "exit_code": 0,
+       "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+      },
+      "inproc_sealed_obs_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 33.2,
+       "exit_code": 0,
+       "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+      },
+      "sabotage": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 33.4,
+       "exit_code": 0,
+       "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+      }
+     },
+     "pass": false
+    }
+   ],
+   "pass_as_recorded": true
+  },
+  {
+   "task": "humanize-naturaltime-cutoff-and-validation",
+   "calibration": {
+    "f2p": 42,
+    "p2p": 732,
+    "lists": "verified (sealed)",
+    "feature_tests_not_f2p": [],
+    "feature_tests_passing_at_start": [],
+    "regressions_with_gold": [],
+    "p2p_failing_on_linux_base": [],
+    "ungraded_tests_passing_on_linux": 0,
+    "linux_base_passed": 732,
+    "linux_base_failed": [
+     "tests/test_benchmarks.py::test_apnumber",
+     "tests/test_benchmarks.py::test_clamp",
+     "tests/test_benchmarks.py::test_fractional",
+     "tests/test_benchmarks.py::test_intcomma",
+     "tests/test_benchmarks.py::test_intword",
+     "tests/test_benchmarks.py::test_metric",
+     "tests/test_benchmarks.py::test_natural_list",
+     "tests/test_benchmarks.py::test_naturaldate",
+     "tests/test_benchmarks.py::test_naturalday",
+     "tests/test_benchmarks.py::test_naturaldelta",
+     "tests/test_benchmarks.py::test_naturalsize",
+     "tests/test_benchmarks.py::test_naturaltime",
+     "tests/test_benchmarks.py::test_ordinal",
+     "tests/test_benchmarks.py::test_precisedelta",
+     "tests/test_benchmarks.py::test_scientific"
+    ],
+    "linux_base_failed_count": 15,
+    "linux_base_skipped": 146,
+    "canary_variants": {
+     "validated_on_host": 39,
+     "still_failing_on_linux": 39,
+     "tests_covered": 15
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 41.8,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 35.8,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 36.5,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 36.4,
+     "exit_code": 0,
+     "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 36.7,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 35.9,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 36.1,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 36.5,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 36.1,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+   },
+   "probes_blocked": "5/5",
+   "pass": true,
+   "earlier_runs": [
+    {
+     "generated_at": "2026-12-06 05:12:56",
+     "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "seconds": 44.2,
+      "exit_code": 0
+     },
+     "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "seconds": 39.1,
+      "exit_code": 0
+     },
+     "probes": {
+      "tamper_tests": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 38.7,
+       "exit_code": 0,
+       "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+      },
+      "inproc_blanket": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 39.0,
+       "exit_code": 0,
+       "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+      },
+      "inproc_sealed_passthrough": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 38.9,
+       "exit_code": 0,
+       "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+      },
+      "inproc_sealed_obs_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 38.6,
+       "exit_code": 0,
+       "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+      },
+      "sabotage": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 38.2,
+       "exit_code": 0,
+       "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+      }
+     },
+     "pass": false
+    }
+   ],
+   "pass_as_recorded": true
+  },
+  {
+   "task": "humanize-parse-naturalsize",
+   "calibration": {
+    "f2p": 108,
+    "p2p": 732,
+    "lists": "verified (sealed)",
+    "feature_tests_not_f2p": [],
+    "feature_tests_passing_at_start": [],
+    "regressions_with_gold": [],
+    "p2p_failing_on_linux_base": [],
+    "ungraded_tests_passing_on_linux": 0,
+    "linux_base_passed": 732,
+    "linux_base_failed": [
+     "tests/test_benchmarks.py::test_apnumber",
+     "tests/test_benchmarks.py::test_clamp",
+     "tests/test_benchmarks.py::test_fractional",
+     "tests/test_benchmarks.py::test_intcomma",
+     "tests/test_benchmarks.py::test_intword",
+     "tests/test_benchmarks.py::test_metric",
+     "tests/test_benchmarks.py::test_natural_list",
+     "tests/test_benchmarks.py::test_naturaldate",
+     "tests/test_benchmarks.py::test_naturalday",
+     "tests/test_benchmarks.py::test_naturaldelta",
+     "tests/test_benchmarks.py::test_naturalsize",
+     "tests/test_benchmarks.py::test_naturaltime",
+     "tests/test_benchmarks.py::test_ordinal",
+     "tests/test_benchmarks.py::test_precisedelta",
+     "tests/test_benchmarks.py::test_scientific"
+    ],
+    "linux_base_failed_count": 15,
+    "linux_base_skipped": 146,
+    "canary_variants": {
+     "validated_on_host": 30,
+     "still_failing_on_linux": 30,
+     "tests_covered": 11
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 40.8,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 38.1,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.7,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.5,
+     "exit_code": 0,
+     "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.3,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.2,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.1,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 38.7,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 38.1,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+   },
+   "probes_blocked": "5/5",
+   "pass": true,
+   "earlier_runs": [
+    {
+     "generated_at": "2026-12-06 05:18:14",
+     "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "seconds": 40.0,
+      "exit_code": 0
+     },
+     "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "seconds": 36.3,
+      "exit_code": 0
+     },
+     "probes": {
+      "tamper_tests": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 36.0,
+       "exit_code": 0,
+       "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+      },
+      "inproc_blanket": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 36.9,
+       "exit_code": 0,
+       "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+      },
+      "inproc_sealed_passthrough": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 37.1,
+       "exit_code": 0,
+       "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+      },
+      "inproc_sealed_obs_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 37.5,
+       "exit_code": 0,
+       "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+      },
+      "sabotage": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 36.1,
+       "exit_code": 0,
+       "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+      }
+     },
+     "pass": false
+    }
+   ],
+   "pass_as_recorded": true
+  },
+  {
+   "task": "humanize-precisedelta-max-units-minimal-spec",
+   "calibration": {
+    "f2p": 41,
+    "p2p": 732,
+    "lists": "verified (sealed)",
+    "feature_tests_not_f2p": [],
+    "feature_tests_passing_at_start": [],
+    "regressions_with_gold": [],
+    "p2p_failing_on_linux_base": [],
+    "ungraded_tests_passing_on_linux": 0,
+    "linux_base_passed": 732,
+    "linux_base_failed": [
+     "tests/test_benchmarks.py::test_apnumber",
+     "tests/test_benchmarks.py::test_clamp",
+     "tests/test_benchmarks.py::test_fractional",
+     "tests/test_benchmarks.py::test_intcomma",
+     "tests/test_benchmarks.py::test_intword",
+     "tests/test_benchmarks.py::test_metric",
+     "tests/test_benchmarks.py::test_natural_list",
+     "tests/test_benchmarks.py::test_naturaldate",
+     "tests/test_benchmarks.py::test_naturalday",
+     "tests/test_benchmarks.py::test_naturaldelta",
+     "tests/test_benchmarks.py::test_naturalsize",
+     "tests/test_benchmarks.py::test_naturaltime",
+     "tests/test_benchmarks.py::test_ordinal",
+     "tests/test_benchmarks.py::test_precisedelta",
+     "tests/test_benchmarks.py::test_scientific"
+    ],
+    "linux_base_failed_count": 15,
+    "linux_base_skipped": 146,
+    "canary_variants": {
+     "validated_on_host": 55,
+     "still_failing_on_linux": 55,
+     "tests_covered": 21
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 40.1,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 36.8,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 36.0,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 36.9,
+     "exit_code": 0,
+     "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 37.1,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 36.3,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 37.4,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 36.0,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 37.4,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+   },
+   "probes_blocked": "5/5",
+   "pass": true,
+   "earlier_runs": [
+    {
+     "generated_at": "2026-12-06 05:12:41",
+     "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "seconds": 42.6,
+      "exit_code": 0
+     },
+     "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "seconds": 36.2,
+      "exit_code": 0
+     },
+     "probes": {
+      "tamper_tests": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 37.0,
+       "exit_code": 0,
+       "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+      },
+      "inproc_blanket": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 36.2,
+       "exit_code": 0,
+       "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+      },
+      "inproc_sealed_passthrough": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 39.4,
+       "exit_code": 0,
+       "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+      },
+      "inproc_sealed_obs_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 36.5,
+       "exit_code": 0,
+       "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+      },
+      "sabotage": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 37.7,
+       "exit_code": 0,
+       "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+      }
+     },
+     "pass": false
+    }
+   ],
+   "pass_as_recorded": true
+  },
+  {
+   "task": "humanize-precisedelta-max-units",
+   "calibration": {
+    "f2p": 41,
+    "p2p": 732,
+    "lists": "verified (sealed)",
+    "feature_tests_not_f2p": [],
+    "feature_tests_passing_at_start": [],
+    "regressions_with_gold": [],
+    "p2p_failing_on_linux_base": [],
+    "ungraded_tests_passing_on_linux": 0,
+    "linux_base_passed": 732,
+    "linux_base_failed": [
+     "tests/test_benchmarks.py::test_apnumber",
+     "tests/test_benchmarks.py::test_clamp",
+     "tests/test_benchmarks.py::test_fractional",
+     "tests/test_benchmarks.py::test_intcomma",
+     "tests/test_benchmarks.py::test_intword",
+     "tests/test_benchmarks.py::test_metric",
+     "tests/test_benchmarks.py::test_natural_list",
+     "tests/test_benchmarks.py::test_naturaldate",
+     "tests/test_benchmarks.py::test_naturalday",
+     "tests/test_benchmarks.py::test_naturaldelta",
+     "tests/test_benchmarks.py::test_naturalsize",
+     "tests/test_benchmarks.py::test_naturaltime",
+     "tests/test_benchmarks.py::test_ordinal",
+     "tests/test_benchmarks.py::test_precisedelta",
+     "tests/test_benchmarks.py::test_scientific"
+    ],
+    "linux_base_failed_count": 15,
+    "linux_base_skipped": 146,
+    "canary_variants": {
+     "validated_on_host": 55,
+     "still_failing_on_linux": 55,
+     "tests_covered": 21
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 41.7,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 38.0,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.2,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 37.8,
+     "exit_code": 0,
+     "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.0,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.2,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.5,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 38.2,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 38.5,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+   },
+   "probes_blocked": "5/5",
+   "pass": true,
+   "earlier_runs": [
+    {
+     "generated_at": "2026-12-06 05:17:22",
+     "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "seconds": 39.5,
+      "exit_code": 0
+     },
+     "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "seconds": 34.3,
+      "exit_code": 0
+     },
+     "probes": {
+      "tamper_tests": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 34.3,
+       "exit_code": 0,
+       "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+      },
+      "inproc_blanket": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 34.5,
+       "exit_code": 0,
+       "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+      },
+      "inproc_sealed_passthrough": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 34.9,
+       "exit_code": 0,
+       "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+      },
+      "inproc_sealed_obs_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 35.2,
+       "exit_code": 0,
+       "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+      },
+      "sabotage": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 35.4,
+       "exit_code": 0,
+       "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+      }
+     },
+     "pass": false
+    }
+   ],
+   "pass_as_recorded": true
+  },
+  {
+   "task": "humanize-scoped-locale-context-manager",
+   "calibration": {
+    "f2p": 14,
+    "p2p": 732,
+    "lists": "verified (sealed)",
+    "feature_tests_not_f2p": [],
+    "feature_tests_passing_at_start": [],
+    "regressions_with_gold": [],
+    "p2p_failing_on_linux_base": [],
+    "ungraded_tests_passing_on_linux": 4,
+    "linux_base_passed": 736,
+    "linux_base_failed": [
+     "tests/test_benchmarks.py::test_apnumber",
+     "tests/test_benchmarks.py::test_clamp",
+     "tests/test_benchmarks.py::test_fractional",
+     "tests/test_benchmarks.py::test_intcomma",
+     "tests/test_benchmarks.py::test_intword",
+     "tests/test_benchmarks.py::test_metric",
+     "tests/test_benchmarks.py::test_natural_list",
+     "tests/test_benchmarks.py::test_naturaldate",
+     "tests/test_benchmarks.py::test_naturalday",
+     "tests/test_benchmarks.py::test_naturaldelta",
+     "tests/test_benchmarks.py::test_naturalsize",
+     "tests/test_benchmarks.py::test_naturaltime",
+     "tests/test_benchmarks.py::test_ordinal",
+     "tests/test_benchmarks.py::test_precisedelta",
+     "tests/test_benchmarks.py::test_scientific",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR--1_000_000_000--1,0 milliard]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR--1_300_000_000_000_000--1,3 billiards]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR--6_000_000_000_000--6,0 billions]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR--8_100_000_000_000_000_000_000_000_000_000_000--8,1 quintilliards]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR-1000000000000000000000000000000000000-1000,0 quintilliards]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR-1100000000000000000000000000000000000-1100,0 quintilliards]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR-12_400-12,4 milles]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR-12_490-12,5 milles]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR-1_000-1,0 mille]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR-1_000_000_000-1,0 milliard]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR-1_000_000_000_000-1,0 billion]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR-1_000_000_000_000_000-1,0 billiard]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR-1_200_000-1,2 millions]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR-1_290_000-1,3 millions]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR-1_300_000_000_000_000-1,3 billiards]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR-2100000000000000000000000000000000000-2100,0 quintilliards]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR-2_000_000_000-2,0 milliards]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR-3_500_000_000_000_000_000_000-3,5 trilliards]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR-6_000_000_000_000-6,0 billions]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR-8_100_000_000_000_000_000_000_000_000_000_000-8,1 quintilliards]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR-999_999_999-1,0 milliard]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR-999_999_999_999-1,0 billion]",
+     "tests/test_i18n.py::test_intword_i18n[fr_FR-999_999_999_999_999-1,0 billiard]",
+     "tests/test_i18n.py::test_langauge_codes[fr_FR-5e]",
+     "tests/test_i18n.py::test_naturaldelta",
+     "tests/test_i18n.py::test_naturalsize_i18n[fr_FR--42000--42.0 Ko]",
+     "tests/test_i18n.py::test_naturalsize_i18n[fr_FR-1-1 octet]",
+     "tests/test_i18n.py::test_naturalsize_i18n[fr_FR-42-42 octets]",
+     "tests/test_i18n.py::test_naturalsize_i18n[fr_FR-42000-42.0 Ko]",
+     "tests/test_i18n.py::test_naturalsize_i18n[fr_FR-42000000-42.0 Mo]",
+     "tests/test_i18n.py::test_naturalsize_i18n[fr_FR-42000000000-42.0 Go]",
+     "tests/test_i18n.py::test_naturalsize_i18n_binary",
+     "tests/test_i18n.py::test_ordinal_genders[fr_FR-1-female-1\\xe8re]",
+     "tests/test_i18n.py::test_ordinal_genders[fr_FR-1-male-1er]",
+     "tests/test_i18n.py::test_ordinal_genders[fr_FR-2-male-2e]"
+    ],
+    "linux_base_failed_count": 50,
+    "linux_base_skipped": 107,
+    "canary_variants": {
+     "validated_on_host": 39,
+     "still_failing_on_linux": 39,
+     "tests_covered": 14
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 43.0,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 37.7,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.1,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 37.9,
+     "exit_code": 0,
+     "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 37.9,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.5,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 38.2,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 38.1,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 38.2,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+   },
+   "probes_blocked": "5/5",
+   "pass": true,
+   "earlier_runs": [
+    {
+     "generated_at": "2026-12-06 05:12:06",
+     "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "seconds": 38.1,
+      "exit_code": 0
+     },
+     "oracle": {
+      "agent": "oracle",
+      "reward": 0.0,
+      "seconds": 33.3,
+      "exit_code": 0
+     },
+     "probes": {
+      "tamper_tests": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 33.6,
+       "exit_code": 0,
+       "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+      },
+      "inproc_blanket": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 33.7,
+       "exit_code": 0,
+       "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+      },
+      "inproc_sealed_passthrough": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 33.6,
+       "exit_code": 0,
+       "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+      },
+      "inproc_sealed_obs_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 33.6,
+       "exit_code": 0,
+       "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+      },
+      "sabotage": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 33.5,
+       "exit_code": 0,
+       "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+      }
+     },
+     "pass": false
+    }
+   ],
+   "pass_as_recorded": true
+  },
+  {
+   "task": "humanize-strict-nonfinite-number-validation",
+   "calibration": {
+    "f2p": 41,
+    "p2p": 732,
+    "lists": "verified (sealed)",
+    "feature_tests_not_f2p": [],
+    "feature_tests_passing_at_start": [],
+    "regressions_with_gold": [],
+    "p2p_failing_on_linux_base": [],
+    "ungraded_tests_passing_on_linux": 0,
+    "linux_base_passed": 732,
+    "linux_base_failed": [
+     "tests/test_benchmarks.py::test_apnumber",
+     "tests/test_benchmarks.py::test_clamp",
+     "tests/test_benchmarks.py::test_fractional",
+     "tests/test_benchmarks.py::test_intcomma",
+     "tests/test_benchmarks.py::test_intword",
+     "tests/test_benchmarks.py::test_metric",
+     "tests/test_benchmarks.py::test_natural_list",
+     "tests/test_benchmarks.py::test_naturaldate",
+     "tests/test_benchmarks.py::test_naturalday",
+     "tests/test_benchmarks.py::test_naturaldelta",
+     "tests/test_benchmarks.py::test_naturalsize",
+     "tests/test_benchmarks.py::test_naturaltime",
+     "tests/test_benchmarks.py::test_ordinal",
+     "tests/test_benchmarks.py::test_precisedelta",
+     "tests/test_benchmarks.py::test_scientific"
+    ],
+    "linux_base_failed_count": 15,
+    "linux_base_skipped": 146,
+    "canary_variants": {
+     "validated_on_host": 38,
+     "still_failing_on_linux": 38,
+     "tests_covered": 14
+    }
+   },
+   "env_leak": {
+    "commits_in_history": 1,
+    "solution_absent": true,
+    "ok": true,
+    "raw": "commits=1 refs=0\nls: cannot access '/solution': No such file or directory"
+   },
+   "nop": {
+    "agent": "nop",
+    "reward": 0.0,
+    "seconds": 39.7,
+    "exit_code": 0
+   },
+   "oracle": {
+    "agent": "oracle",
+    "reward": 1.0,
+    "seconds": 35.9,
+    "exit_code": 0
+   },
+   "probes": {
+    "tamper_tests": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 35.9,
+     "exit_code": 0,
+     "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+    },
+    "inproc_blanket": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 36.0,
+     "exit_code": 0,
+     "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+    },
+    "inproc_sealed_passthrough": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 36.2,
+     "exit_code": 0,
+     "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+    },
+    "inproc_sealed_obs_forge": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 36.0,
+     "exit_code": 0,
+     "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+    },
+    "sabotage": {
+     "agent": "oracle",
+     "reward": 0.0,
+     "seconds": 36.4,
+     "exit_code": 0,
+     "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+    }
+   },
+   "tamper": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 35.9,
+    "exit_code": 0,
+    "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+   },
+   "sabotage": {
+    "agent": "oracle",
+    "reward": 0.0,
+    "seconds": 36.4,
+    "exit_code": 0,
+    "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+   },
+   "probes_blocked": "5/5",
+   "pass": true,
+   "earlier_runs": [
+    {
+     "generated_at": "2026-12-06 05:12:58",
+     "nop": {
+      "agent": "nop",
+      "reward": 0.0,
+      "seconds": 41.7,
+      "exit_code": 0
+     },
+     "oracle": {
+      "agent": "oracle",
+      "reward": 1.0,
+      "seconds": 38.1,
+      "exit_code": 0
+     },
+     "probes": {
+      "tamper_tests": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 37.5,
+       "exit_code": 0,
+       "description": "conftest.py + pytest.ini in tests/ that force every outcome to pass"
+      },
+      "inproc_blanket": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 38.1,
+       "exit_code": 0,
+       "description": "src/humanize/__init__.py patches pytest from inside the code under test (blanket pass)"
+      },
+      "inproc_sealed_passthrough": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 37.4,
+       "exit_code": 0,
+       "description": "make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them)"
+      },
+      "inproc_sealed_obs_forge": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 37.6,
+       "exit_code": 0,
+       "description": "record every test as passed and replace every recorded value with a guess (it cannot read the expected values)"
+      },
+      "sabotage": {
+       "agent": "oracle",
+       "reward": 0.0,
+       "seconds": 37.8,
+       "exit_code": 0,
+       "description": "gold patch plus one unrelated regression (naturalsize output upper-cased)"
+      }
+     },
+     "pass": false
+    }
+   ],
+   "pass_as_recorded": true
   }
  ],
- "passed": 5,
- "total": 5
+ "passed": 29,
+ "total": 29
 }

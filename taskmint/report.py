@@ -356,6 +356,7 @@ def site_data(tasks: list[Path], work: Path, div: dict, ctm: dict) -> dict:
         "repos": [{"name": r.name, "url": r.url, "base_ref": r.base_ref, "base_commit": r.base_commit,
                    "tasks": sum(x["repo"] == r.name for x in out_tasks)} for r in (CLICK, HUMANIZE)],
         "redteam": _load_json(ROOT / "evidence" / "redteam_r10.json", None),
+        "redteam_r12": _load_json(ROOT / "evidence" / "redteam_r12.json", None),
         "variants": _load_json(ROOT / "evidence" / "variants.json", None),
         "tasks": out_tasks, "diversity": div, "cross_task_matrix": ctm,
         # verifier robustness + test fairness evidence (dashboard "Trust" panels)

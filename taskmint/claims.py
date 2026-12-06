@@ -45,10 +45,11 @@ def solve_attempts() -> dict[str, list[tuple[str, float]]]:
             out.setdefault(task, []).append(("gemini-4-neon", float(r["reward"])))
     for f in sorted((EV / "calibration").glob("*.json")):
         model = {"neon": "gemini-4-neon", "hydrogen": "gemini-4-hydrogen", "sonnet": "claude-sonnet-5.5",
-            "flash": "gemini-3.5-flash", "nemotron": "nemotron-3-ultra", "nsuper": "nemotron-3.5-super", "carbon": "gemini-4-carbon"}.get(
+            "flash": "gemini-3.5-flash", "nemotron": "nemotron-3-ultra", "nsuper": "nemotron-3.5-super", "carbon": "gemini-4-carbon",
+            "var": "gemini-4-neon", "new": "gemini-4-neon"}.get(
             f.stem.split("-")[0], f.stem)
         for task, r in json.loads(f.read_text(encoding="utf-8")).items():
-            if r.get("instruction_matches_current", True) and r.get("reward") is not None:
+            if r.get("instruction_matches_current", True) and r.get("reward") is not None and not r.get("not_blind"):
                 out.setdefault(task, []).append((model, float(r["reward"])))
     return out
 
@@ -70,6 +71,29 @@ def _repos_row(tasks: list[str]) -> str:
     if len(by) <= 1:
         return f"feature tasks on {next(iter(by), 'pallets/click 8.5.1')}"
     return "feature tasks on " + str(len(by)) + " repositories: " + ", ".join(f"{v} on {k}" for k, v in by.items())
+
+
+def _p2p_by_repo(res: dict, tasks: list[str]) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for t in tasks:
+        n = (res[t].get("calibration") or {}).get("p2p")
+        if n:
+            out.setdefault(t.split("-")[0], n)
+    return out
+
+
+def _earlier_row(res: dict, tasks: list[str]) -> str:
+    """Earlier CI runs kept by import_ci (e.g. the full battery on the first tasks), reported separately."""
+    runs = [(t, e) for t in tasks for e in res[t].get("earlier_runs") or [] if e.get("probes")]
+    if not runs:
+        return ""
+    full = max(runs, key=lambda te: len(te[1]["probes"]))[1]
+    n_names = len(full["probes"])
+    sel = [(t, e) for t, e in runs if len(e["probes"]) == n_names]
+    held = sum(_held(v) for _, e in sel for v in e["probes"].values())
+    total = sum(len(e["probes"]) for _, e in sel)
+    return (f". Earlier full battery ({n_names} probes, an older verifier build) on {len({t for t, _ in sel})} tasks: "
+            f"**{held}/{total}** held")
 
 
 def build() -> dict[str, str]:
@@ -108,10 +132,12 @@ def build() -> dict[str, str]:
          + ((f"; the report-forging probe is a lottery against the random canaries, expected reward "
             f"**{min(exps):.2f}-{max(exps):.2f}** (cap 0.15) vs 1.0 for a real fix" if max(exps) > 0 else
             "; the report-forging probe's expected reward is also **0.00**") if exps else "")
-         + (f"; the old shared-container verifier lost to **{len(legacy_broken)}** of them" if legacy else "")),
+         + (f"; the old shared-container verifier lost to **{len(legacy_broken)}** of them" if legacy else "")
+         + _earlier_row(res, tasks)),
         ("Sealed expectations", _sealed_row(tasks)),
         ("Environment leak", f"**{leak_ok}/{n}** agent images hold exactly one commit and no solution"),
-        ("Hidden tests", f"**{f2p}** fail-to-pass, plus **{p2p:,}** pass-to-pass regression tests per task" if p2p else "-"),
+        ("Hidden tests", f"**{f2p}** fail-to-pass, plus the repository's pass-to-pass regression suite on every task ("
+         + ", ".join(f"{k}: **{v:,}**" for k, v in _p2p_by_repo(res, tasks).items()) + ")" if p2p else "-"),
         ("Mutation score (feature tests alone)", f"**{min(ms):.2f}-{max(ms):.2f}** (mean {sum(ms)/len(ms):.2f})" if ms else "-"),
         ("Cross-task leakage", f"max off-diagonal **{ctm.get('max_off_diagonal', '-')}** (each reference solves only its own task)"),
         ("Independent solves", f"**{sum(r == 1.0 for r in all_att)}/{len(all_att)}** attempts at 1.0 across {len(models)} models ({', '.join(models)})"
@@ -143,7 +169,7 @@ def build() -> dict[str, str]:
     fn = (funnel or {}).get("funnel") or {}
     if fn:
         rows.append(("Selection funnel", f"{fn.get('candidates')} ideas -> {fn.get('novel')} novel -> {fn.get('attempted')} attempted"
-                     f" -> {fn.get('passed_gates')} passed every gate -> {fn.get('shipped')} shipped after review"))
+                     f" -> {fn.get('passed_gates')} passed every gate unattended -> {fn.get('shipped')} shipped after repair and review"))
     glance = "| | |\n|---|---|\n" + "\n".join(f"| {a} | {b} |" for a, b in rows)
 
     trows = ["| Task | Axis | F2P | Mutation | nop / oracle | Cheats blocked | Solve attempts at 1.0 | Difficulty (measured) |",

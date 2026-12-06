@@ -251,6 +251,7 @@ def unmask(d: dict, names: dict[str, str], file: str | None = None) -> dict:
     out = {}
     for k, v in d.items():
         path, sep, rest = k.partition("::")
+        rest = names.get(rest, rest) if "[" in rest else rest  # opaque case id of a stripped parametrize
         fn, br, params = rest.partition("[")
         if sep and fn.split("::")[-1] in names:
             fn = "::".join([*fn.split("::")[:-1], names[fn.split("::")[-1]]])
@@ -343,8 +344,9 @@ def compute_reward(f2p: list[str], p2p: list[str], outcomes: dict[str, str],
     p2p_failed = [t for t in p2p if outcomes.get(t) != "passed"]
     f2p_passed = [t for t in f2p if outcomes.get(t) == "passed"]
     ok = set(f2p_passed)
+    every = list((groups or {}).values()) + list(requirement_groups(f2p).values())
     part_low = any(len(ok & set(g)) < PARTIAL_CREDIT_FLOOR * len(set(g) & set(f2p))
-                   for g in (groups or {}).values() if set(g) & set(f2p))
+                   for g in every if set(g) & set(f2p))
     if p2p_failed:
         reward = 0.0
     elif not f2p:
@@ -354,6 +356,19 @@ def compute_reward(f2p: list[str], p2p: list[str], outcomes: dict[str, str],
     else:
         reward = len(f2p_passed) / len(f2p)
     return round(reward, 4), f2p_passed, p2p_failed
+
+
+def requirement_groups(f2p: list[str]) -> dict[str, list[str]]:
+    """Hidden tests by spec rule (`<file>::test_r3_...` -> "<file> R3"). Partial credit needs half of every rule's
+    tests, not just half of all tests: otherwise a task whose list is dominated by parametrized error cases is
+    half-solved by raising the documented error everywhere (review/REDTEAM_R12.md, H1 + weighting)."""
+    import re
+    out: dict[str, list[str]] = {}
+    for t in f2p:
+        m = re.search(r"^(.*?)::test_r(\d+)_", t)
+        if m:
+            out.setdefault(f"{m.group(1)} R{m.group(2)}", []).append(t)
+    return out
 
 
 def load_groups(f2p_path: str | Path) -> dict[str, list[str]] | None:

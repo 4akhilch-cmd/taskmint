@@ -61,7 +61,7 @@
  },
  "humanize-strict-nonfinite-number-validation": {
   "patch_lines": 229,
-  "instruction_matches_current": true,
+  "instruction_matches_current": false,
   "graded_at_tasks_commit": "326e844",
   "reward": 0.9024,
   "f2p_passed": 37,
@@ -72,6 +72,7 @@
    "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_custom_real_like_non_finite_raises_value_error[inf]",
    "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_custom_real_like_non_finite_raises_value_error[nan]",
    "tests/test_feature_strict_nonfinite_number_validation.py::test_r6_custom_float_like_finite_value_accepted"
-  ]
+  ],
+  "note": "graded against the earlier instruction; R3/R6 then gained the __float__ rule its 4 failed tests check (see new-2/NOTE.md)"
  }
 }

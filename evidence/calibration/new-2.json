@@ -1,0 +1,14 @@
+{
+ "humanize-strict-nonfinite-number-validation": {
+  "patch_lines": 241,
+  "instruction_matches_current": true,
+  "graded_at_tasks_commit": "1a341c1",
+  "reward": 1.0,
+  "f2p_passed": 41,
+  "f2p_total": 41,
+  "regressions": 0,
+  "failed_feature_tests": [],
+  "not_blind": true,
+  "note": "re-attempt by the same agent conversation after the spec fix; not counted as a blind solve"
+ }
+}

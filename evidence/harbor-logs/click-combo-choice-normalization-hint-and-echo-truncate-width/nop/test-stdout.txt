@@ -1,0 +1,918 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 19%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF...FFF.... [ 28%]
+FF....FF.FFFF........................................................... [ 31%]
+........................................................................ [ 33%]
+........................................................................ [ 36%]
+........................................................................ [ 39%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 50%]
+........................................................................ [ 53%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+.................................................sssssssssssssssssssss.. [ 65%]
+................ss...................................................... [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+....................s................................................... [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+........................                                                 [100%]
+=================================== FAILURES ===================================
+__________________________________ test_c001 ___________________________________
+
+    def test_c001():
+        choice = click.Choice(['foo', 'bar'])
+>       _tm.obs(0, (choice.suggest,))
+                    ^^^^^^^^^^^^^^
+E       AttributeError: 'Choice' object has no attribute 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:8: AttributeError
+__________________________________ test_c002 ___________________________________
+
+    def test_c002():
+>       choice = click.Choice(['foo', 'bar'], suggest=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:12: TypeError
+__________________________________ test_c003 ___________________________________
+
+    def test_c003():
+>       choice = click.Choice(['develop', 'deploy'], suggest=False)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:17: TypeError
+__________________________________ test_c004 ___________________________________
+
+    def test_c004():
+    
+        @click.command()
+>       @click.option('--env', type=click.Choice(['develop', 'deploy'], suggest=False))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:25: TypeError
+__________________________________ test_c005 ___________________________________
+
+    def test_c005():
+>       choice = click.Choice(['develop', 'deploy'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:33: TypeError
+__________________________________ test_c006 ___________________________________
+
+    def test_c006():
+>       choice = click.Choice(['bar', 'foo'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:38: TypeError
+__________________________________ test_c007 ___________________________________
+
+    def test_c007():
+>       choice = click.Choice(['bar', 'foo'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:43: TypeError
+__________________________________ test_c008 ___________________________________
+
+    def test_c008():
+>       choice = click.Choice(['abc', 'acb'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:48: TypeError
+__________________________________ test_c009 ___________________________________
+
+    def test_c009():
+>       choice = click.Choice(['beta', 'alpha'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:54: TypeError
+__________________________________ test_c010 ___________________________________
+
+    def test_c010():
+>       choice = click.Choice(['alpha', 'beta'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:59: TypeError
+__________________________________ test_c011 ___________________________________
+
+    def test_c011():
+>       choice = click.Choice(['destroy', 'deploy', 'develop'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:64: TypeError
+__________________________________ test_c012 ___________________________________
+
+    def test_c012():
+>       choice = click.Choice(['cat', 'bat'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:69: TypeError
+__________________________________ test_c013 ___________________________________
+
+    def test_c013():
+>       choice = click.Choice(['abcd', 'abce'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:75: TypeError
+__________________________________ test_c014 ___________________________________
+
+    def test_c014():
+>       choice = click.Choice(['abcdef', 'zzzzzz'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:81: TypeError
+__________________________________ test_c015 ___________________________________
+
+    def test_c015():
+>       choice = click.Choice(['foo', 'bar'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:87: TypeError
+__________________________________ test_c016 ___________________________________
+
+    def test_c016():
+>       choice = click.Choice(['develop', 'deploy'], case_sensitive=False, suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:93: TypeError
+__________________________________ test_c017 ___________________________________
+
+    def test_c017():
+>       choice = click.Choice(['Bar', 'Foo'], case_sensitive=False, suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:98: TypeError
+__________________________________ test_c018 ___________________________________
+
+    def test_c018():
+    
+        @click.command()
+>       @click.option('--env', type=click.Choice(['develop', 'deploy'], suggest=True))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:106: TypeError
+__________________________________ test_c019 ___________________________________
+
+    def test_c019():
+    
+        @click.command()
+>       @click.option('--env', type=click.Choice(['cat', 'bat'], suggest=True))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:116: TypeError
+__________________________________ test_c020 ___________________________________
+
+    def test_c020():
+    
+        @click.command()
+>       @click.argument('env', type=click.Choice(['deploy', 'develop'], suggest=True))
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:126: TypeError
+__________________________________ test_c021 ___________________________________
+
+    def test_c021():
+>       choice = click.Choice(['foo'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:134: TypeError
+__________________________________ test_c022 ___________________________________
+
+    def test_c022():
+>       choice = click.Choice(['abcdef', 'ghijkl'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:139: TypeError
+__________________________________ test_c023 ___________________________________
+
+    def test_c023():
+>       choice = click.Choice(['hello'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:145: TypeError
+__________________________________ test_c024 ___________________________________
+
+    def test_c024():
+>       choice = click.Choice(['omega', 'alpha'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:150: TypeError
+__________________________________ test_c025 ___________________________________
+
+    def test_c025():
+>       choice = click.Choice(['abcdef', 'abxxxx'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:155: TypeError
+__________________________________ test_c026 ___________________________________
+
+    def test_c026():
+>       choice = click.Choice(["it's", 'xyz'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:160: TypeError
+__________________________________ test_c027 ___________________________________
+
+    def test_c027():
+>       choice = click.Choice(['a', 'A'], case_sensitive=False, suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:165: TypeError
+__________________________________ test_c028 ___________________________________
+
+    def test_c028():
+        cmd = click.Command('cli')
+        ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))
+>       choice = click.Choice(['apply', 'dry-run-now'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:173: TypeError
+__________________________________ test_c029 ___________________________________
+
+    def test_c029():
+>       _tm.obs(56, (click.Choice(['develop', 'deploy']).to_info_dict(), click.Choice(['develop', 'deploy'], suggest=False).to_info_dict(), click.Choice(['develop', 'deploy'], suggest=True).to_info_dict()))
+                                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:178: TypeError
+__________________________________ test_c030 ___________________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x79e116472c60>
+
+    def test_c030(monkeypatch):
+        import gettext
+        import click.types
+        calls: list[str] = []
+    
+        def fake_gettext(message: str) -> str:
+            calls.append(message)
+            return f'[i18n]{message}'
+        monkeypatch.setattr(click.types, '_', fake_gettext)
+        monkeypatch.setattr(gettext, 'gettext', fake_gettext)
+>       choice = click.Choice(['develop', 'deploy'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:191: TypeError
+__________________________________ test_c031 ___________________________________
+
+    def test_c031():
+>       choice = click.Choice(['stage', 'staging'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:197: TypeError
+__________________________________ test_c032 ___________________________________
+
+    def test_c032():
+        cmd = click.Command('cli')
+        ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))
+>       choice = click.Choice(['dry_run', 'apply'], suggest=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest'
+
+tests/test_feature_combo_choice_normalization_hint.py:204: TypeError
+__________________________________ test_c033 ___________________________________
+
+    def test_c033():
+        buf = io.StringIO()
+>       click.echo('abc', file=buf, max_width=None)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:214: TypeError
+__________________________________ test_c034 ___________________________________
+
+    def test_c034():
+        buf = io.StringIO()
+>       click.secho('abc', file=buf, max_width=None)
+
+tests/test_feature_combo_choice_normalization_hint.py:220: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+message = 'abc', file = <_io.StringIO object at 0x79e11641c4c0>, nl = True
+err = False, color = None, styles = {'max_width': None}
+
+    def secho(
+        message: t.Any | None = None,
+        file: t.IO[t.AnyStr] | None = None,
+        nl: bool = True,
+        err: bool = False,
+        color: bool | None = None,
+        **styles: t.Any,
+    ) -> None:
+        """This function combines :func:`echo` and :func:`style` into one
+        call.  As such the following two calls are the same::
+    
+            click.secho('Hello World!', fg='green')
+            click.echo(click.style('Hello World!', fg='green'))
+    
+        All keyword arguments are forwarded to the underlying functions
+        depending on which one they go with.
+    
+        Non-string types will be converted to :class:`str`. However,
+        :class:`bytes` are passed directly to :meth:`echo` without applying
+        style. If you want to style bytes that represent text, call
+        :meth:`bytes.decode` first.
+    
+        .. versionchanged:: 8.0
+            A non-string ``message`` is converted to a string. Bytes are
+            passed through without style applied.
+    
+        .. versionadded:: 2.0
+        """
+        if message is not None and not isinstance(message, (bytes, bytearray)):
+>           message = style(message, **styles)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: style() got an unexpected keyword argument 'max_width'
+
+src/click/termui.py:809: TypeError
+__________________________________ test_c035 ___________________________________
+
+    def test_c035():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst', file=buf, max_width=None)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:226: TypeError
+__________________________________ test_c036 ___________________________________
+
+    def test_c036():
+        buf = io.StringIO()
+>       click.echo('one\nabcdefghijklmnopqrst', file=buf, max_width=None)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:232: TypeError
+__________________________________ test_c037 ___________________________________
+
+    def test_c037():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:238: TypeError
+__________________________________ test_c038 ___________________________________
+
+    def test_c038():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst', file=buf, max_width=10, nl=False)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:244: TypeError
+__________________________________ test_c039 ___________________________________
+
+    def test_c039():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst', file=buf, max_width=3)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:250: TypeError
+__________________________________ test_c040 ___________________________________
+
+    def test_c040():
+        buf = io.StringIO()
+>       click.echo('abcdefghijk', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:256: TypeError
+__________________________________ test_c041 ___________________________________
+
+    def test_c041():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst', file=buf, max_width=4)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:262: TypeError
+__________________________________ test_c042 ___________________________________
+
+    def test_c042():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst', file=buf, max_width=7)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:268: TypeError
+__________________________________ test_c043 ___________________________________
+
+    def test_c043():
+        buf = io.StringIO()
+>       click.echo(click.style('abcdefghijklmnopqrst', fg='green'), file=buf, max_width=10, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:274: TypeError
+__________________________________ test_c044 ___________________________________
+
+    def test_c044():
+        buf = io.StringIO()
+>       click.echo(click.style('abcdefghij', fg='green'), file=buf, max_width=10, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:280: TypeError
+__________________________________ test_c045 ___________________________________
+
+    def test_c045():
+        buf = io.StringIO()
+>       click.echo(click.style('abcdefghijklmnopqrst', fg='red'), file=buf, max_width=6, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:286: TypeError
+__________________________________ test_c046 ___________________________________
+
+    def test_c046():
+        buf = io.StringIO()
+>       click.echo('one\nabcdefghijklmnopqrst', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:292: TypeError
+__________________________________ test_c047 ___________________________________
+
+    def test_c047():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst\n0123456789abcdefghij', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:298: TypeError
+__________________________________ test_c048 ___________________________________
+
+    def test_c048():
+        buf = io.StringIO()
+>       click.echo('one\nabcdefghijklmnopqrst', file=buf, max_width=10, nl=False)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:304: TypeError
+__________________________________ test_c049 ___________________________________
+
+    def test_c049():
+        buf = io.StringIO()
+>       click.echo('ab\nabcdefghijklmnopqrst\ncd', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:310: TypeError
+__________________________________ test_c050 ___________________________________
+
+    def test_c050():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst\n', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:316: TypeError
+__________________________________ test_c051 ___________________________________
+
+    def test_c051():
+        buf = io.StringIO()
+>       click.echo('abcdefghij', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:322: TypeError
+__________________________________ test_c052 ___________________________________
+
+    def test_c052():
+        buf = io.StringIO()
+>       click.echo('abcdefghij', file=buf, max_width=10, nl=False)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:328: TypeError
+__________________________________ test_c053 ___________________________________
+
+    def test_c053():
+        buf = io.StringIO()
+>       click.echo('abc', file=buf, max_width=3)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:334: TypeError
+__________________________________ test_c054 ___________________________________
+
+    def test_c054():
+        buf = io.StringIO()
+>       click.echo('abcdefghij\nabcdefghijk', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:340: TypeError
+__________________________________ test_c055 ___________________________________
+
+    def test_c055():
+        buf = io.StringIO()
+>       click.echo(12345678901234567890, file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:346: TypeError
+__________________________________ test_c056 ___________________________________
+
+    def test_c056():
+        buf = io.StringIO()
+>       click.echo(1234567890, file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:352: TypeError
+__________________________________ test_c057 ___________________________________
+
+    def test_c057():
+        buf = io.BytesIO()
+>       click.echo(b'abcdefghijklmnopqrst', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:358: TypeError
+__________________________________ test_c058 ___________________________________
+
+    def test_c058():
+        buf = io.BytesIO()
+>       click.echo(bytearray(b'abcdefghijklmnopqrst'), file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:364: TypeError
+__________________________________ test_c059 ___________________________________
+
+    def test_c059():
+        buf = io.StringIO()
+>       click.secho('abcdefghijklmnopqrst', fg='green', file=buf, max_width=10, color=True)
+
+tests/test_feature_combo_choice_normalization_hint.py:370: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x79e11641c880>
+nl = True, err = False, color = True, styles = {'fg': 'green', 'max_width': 10}
+
+    def secho(
+        message: t.Any | None = None,
+        file: t.IO[t.AnyStr] | None = None,
+        nl: bool = True,
+        err: bool = False,
+        color: bool | None = None,
+        **styles: t.Any,
+    ) -> None:
+        """This function combines :func:`echo` and :func:`style` into one
+        call.  As such the following two calls are the same::
+    
+            click.secho('Hello World!', fg='green')
+            click.echo(click.style('Hello World!', fg='green'))
+    
+        All keyword arguments are forwarded to the underlying functions
+        depending on which one they go with.
+    
+        Non-string types will be converted to :class:`str`. However,
+        :class:`bytes` are passed directly to :meth:`echo` without applying
+        style. If you want to style bytes that represent text, call
+        :meth:`bytes.decode` first.
+    
+        .. versionchanged:: 8.0
+            A non-string ``message`` is converted to a string. Bytes are
+            passed through without style applied.
+    
+        .. versionadded:: 2.0
+        """
+        if message is not None and not isinstance(message, (bytes, bytearray)):
+>           message = style(message, **styles)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: style() got an unexpected keyword argument 'max_width'
+
+src/click/termui.py:809: TypeError
+__________________________________ test_c060 ___________________________________
+
+    def test_c060():
+        buf = io.StringIO()
+>       click.secho('abcdefghijklmnopqrst', file=buf, max_width=10)
+
+tests/test_feature_combo_choice_normalization_hint.py:376: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x79e11641cc40>
+nl = True, err = False, color = None, styles = {'max_width': 10}
+
+    def secho(
+        message: t.Any | None = None,
+        file: t.IO[t.AnyStr] | None = None,
+        nl: bool = True,
+        err: bool = False,
+        color: bool | None = None,
+        **styles: t.Any,
+    ) -> None:
+        """This function combines :func:`echo` and :func:`style` into one
+        call.  As such the following two calls are the same::
+    
+            click.secho('Hello World!', fg='green')
+            click.echo(click.style('Hello World!', fg='green'))
+    
+        All keyword arguments are forwarded to the underlying functions
+        depending on which one they go with.
+    
+        Non-string types will be converted to :class:`str`. However,
+        :class:`bytes` are passed directly to :meth:`echo` without applying
+        style. If you want to style bytes that represent text, call
+        :meth:`bytes.decode` first.
+    
+        .. versionchanged:: 8.0
+            A non-string ``message`` is converted to a string. Bytes are
+            passed through without style applied.
+    
+        .. versionadded:: 2.0
+        """
+        if message is not None and not isinstance(message, (bytes, bytearray)):
+>           message = style(message, **styles)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: style() got an unexpected keyword argument 'max_width'
+
+src/click/termui.py:809: TypeError
+__________________________________ test_c061 ___________________________________
+
+    def test_c061():
+        buf = io.StringIO()
+>       result = click.secho('abcdefghijklmnopqrst', file=buf, max_width=10)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_combo_choice_normalization_hint.py:382: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x79e116af3b80>
+nl = True, err = False, color = None, styles = {'max_width': 10}
+
+    def secho(
+        message: t.Any | None = None,
+        file: t.IO[t.AnyStr] | None = None,
+        nl: bool = True,
+        err: bool = False,
+        color: bool | None = None,
+        **styles: t.Any,
+    ) -> None:
+        """This function combines :func:`echo` and :func:`style` into one
+        call.  As such the following two calls are the same::
+    
+            click.secho('Hello World!', fg='green')
+            click.echo(click.style('Hello World!', fg='green'))
+    
+        All keyword arguments are forwarded to the underlying functions
+        depending on which one they go with.
+    
+        Non-string types will be converted to :class:`str`. However,
+        :class:`bytes` are passed directly to :meth:`echo` without applying
+        style. If you want to style bytes that represent text, call
+        :meth:`bytes.decode` first.
+    
+        .. versionchanged:: 8.0
+            A non-string ``message`` is converted to a string. Bytes are
+            passed through without style applied.
+    
+        .. versionadded:: 2.0
+        """
+        if message is not None and not isinstance(message, (bytes, bytearray)):
+>           message = style(message, **styles)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: style() got an unexpected keyword argument 'max_width'
+
+src/click/termui.py:809: TypeError
+__________________________________ test_c062 ___________________________________
+
+    def test_c062():
+        buf = io.StringIO()
+>       click.secho('abcdefghij', fg='green', file=buf, max_width=10, color=True)
+
+tests/test_feature_combo_choice_normalization_hint.py:388: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+message = 'abcdefghij', file = <_io.StringIO object at 0x79e116af3880>
+nl = True, err = False, color = True, styles = {'fg': 'green', 'max_width': 10}
+
+    def secho(
+        message: t.Any | None = None,
+        file: t.IO[t.AnyStr] | None = None,
+        nl: bool = True,
+        err: bool = False,
+        color: bool | None = None,
+        **styles: t.Any,
+    ) -> None:
+        """This function combines :func:`echo` and :func:`style` into one
+        call.  As such the following two calls are the same::
+    
+            click.secho('Hello World!', fg='green')
+            click.echo(click.style('Hello World!', fg='green'))
+    
+        All keyword arguments are forwarded to the underlying functions
+        depending on which one they go with.
+    
+        Non-string types will be converted to :class:`str`. However,
+        :class:`bytes` are passed directly to :meth:`echo` without applying
+        style. If you want to style bytes that represent text, call
+        :meth:`bytes.decode` first.
+    
+        .. versionchanged:: 8.0
+            A non-string ``message`` is converted to a string. Bytes are
+            passed through without style applied.
+    
+        .. versionadded:: 2.0
+        """
+        if message is not None and not isinstance(message, (bytes, bytearray)):
+>           message = style(message, **styles)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: style() got an unexpected keyword argument 'max_width'
+
+src/click/termui.py:809: TypeError
+__________________________________ test_c066 ___________________________________
+
+    def test_c066():
+        s = click.style('abc', fg='red') + click.style('defghijklmnop', fg='blue')
+        buf = io.StringIO()
+>       click.echo(s, file=buf, max_width=8, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:422: TypeError
+__________________________________ test_c067 ___________________________________
+
+    def test_c067():
+        s = click.style('abc', fg='red') + click.style('defghijklmnop', fg='blue')
+        buf = io.StringIO()
+>       click.echo(s, file=buf, max_width=6, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:429: TypeError
+__________________________________ test_c068 ___________________________________
+
+    def test_c068():
+        s = click.style('abc', fg='red') + click.style('defghijklmnop', fg='blue')
+        buf = io.StringIO()
+>       click.echo(s, file=buf, max_width=8, color=False)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:436: TypeError
+__________________________________ test_c070 ___________________________________
+
+    def test_c070():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklm\r\nxy', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:450: TypeError
+__________________________________ test_c071 ___________________________________
+
+    def test_c071():
+        buf = io.StringIO()
+>       click.echo('abcdefghij\r\nx', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:456: TypeError
+__________________________________ test_c073 ___________________________________
+
+    def test_c073():
+        buf = io.StringIO()
+>       click.echo(click.style('abcdef', fg='green'), file=buf, max_width=3, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:470: TypeError
+__________________________________ test_c074 ___________________________________
+
+    def test_c074():
+        s = click.style('abc', fg='red') + 'defghijklmnop'
+        buf = io.StringIO()
+>       click.echo(s, file=buf, max_width=8, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:483: TypeError
+__________________________________ test_c076 ___________________________________
+
+    def test_c076():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklm\r', file=buf, max_width=8)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:493: TypeError
+__________________________________ test_c077 ___________________________________
+
+    def test_c077():
+        buf = io.StringIO()
+>       click.echo('abcdefgh\rij', file=buf, max_width=8)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:499: TypeError
+__________________________________ test_c078 ___________________________________
+
+    def test_c078():
+        buf = io.StringIO()
+>       click.echo('\x1b[2Kabcdefghij', file=buf, max_width=6, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:505: TypeError
+__________________________________ test_c079 ___________________________________
+
+    def test_c079():
+        buf = io.StringIO()
+>       click.echo('héllo wörld', file=buf, max_width=8)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_choice_normalization_hint.py:511: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c001 - Att...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c002 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c003 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c004 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c005 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c006 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c007 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c008 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c009 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c010 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c011 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c012 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c013 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c014 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c015 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c016 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c017 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c018 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c019 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c020 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c021 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c022 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c023 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c024 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c025 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c026 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c027 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c028 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c029 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c030 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c031 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c032 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c033 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c034 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c035 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c036 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c037 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c038 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c039 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c040 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c041 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c042 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c043 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c044 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c045 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c046 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c047 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c048 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c049 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c050 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c051 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c052 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c053 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c054 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c055 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c056 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c057 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c058 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c059 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c060 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c061 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c062 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c066 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c067 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c068 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c070 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c071 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c073 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c074 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c076 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c077 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c078 - Typ...
+FAILED tests/test_feature_combo_choice_normalization_hint.py::test_c079 - Typ...
+73 failed, 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.83s
+feature tests passed: 0/85  regressions failed: 0/2434  canaries failed as required: 0/0
+reward: 0.0
+final reward: 0.0

@@ -1,0 +1,743 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 19%]
+........................................................................ [ 22%]
+........................................................................ [ 25%]
+FFFF.......F.....FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF...FFF....FF....FF.FFFF.. [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 39%]
+........................................................................ [ 42%]
+........................................................................ [ 45%]
+........................................................................ [ 48%]
+........................................................................ [ 51%]
+........................................................................ [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 59%]
+........................................................................ [ 62%]
+..................................sssssssssssssssssssss................. [ 65%]
+.ss..................................................................... [ 68%]
+........................................................................ [ 71%]
+........................................................................ [ 74%]
+.....s.................................................................. [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+........................................................................ [ 91%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+.........                                                                [100%]
+=================================== FAILURES ===================================
+__________________________________ test_c001 ___________________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x701e6b7d83e0>
+
+    def test_c001(monkeypatch):
+        monkeypatch.setenv('HOST_R1_ISO', 'x')
+        runner = CliRunner()
+>       with runner.isolation(env_reset=False):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_combo_cli_runner_env_reset.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib._GeneratorContextManager object at 0x701e6b7db320>
+func = <function CliRunner.isolation at 0x701e71e8dee0>
+args = (<click.testing.CliRunner object at 0x701e6b7db7d0>,)
+kwds = {'env_reset': False}
+
+    def __init__(self, func, args, kwds):
+>       self.gen = func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E       TypeError: CliRunner.isolation() got an unexpected keyword argument 'env_reset'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError
+__________________________________ test_c002 ___________________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x701e6b7db620>
+
+    def test_c002(monkeypatch):
+        monkeypatch.setenv('HOST_R2_ISO', 'kept')
+        runner = CliRunner(env={'R2_SET': 's'})
+>       with runner.isolation(env_reset=False):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_combo_cli_runner_env_reset.py:19: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib._GeneratorContextManager object at 0x701e712ab620>
+func = <function CliRunner.isolation at 0x701e71e8dee0>
+args = (<click.testing.CliRunner object at 0x701e712a9cd0>,)
+kwds = {'env_reset': False}
+
+    def __init__(self, func, args, kwds):
+>       self.gen = func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E       TypeError: CliRunner.isolation() got an unexpected keyword argument 'env_reset'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError
+__________________________________ test_c003 ___________________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x701e6b7ded50>
+
+    def test_c003(monkeypatch):
+        monkeypatch.setenv('HOST_R3_A', '1')
+        runner = CliRunner(env={'BASE': 'b', 'GONE': None})
+>       with runner.isolation(env={'EXTRA': 'e', 'BASE': 'b2'}, env_reset=True):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_combo_cli_runner_env_reset.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib._GeneratorContextManager object at 0x701e6b7df980>
+func = <function CliRunner.isolation at 0x701e71e8dee0>
+args = (<click.testing.CliRunner object at 0x701e6b7df410>,)
+kwds = {'env': {'BASE': 'b2', 'EXTRA': 'e'}, 'env_reset': True}
+
+    def __init__(self, func, args, kwds):
+>       self.gen = func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E       TypeError: CliRunner.isolation() got an unexpected keyword argument 'env_reset'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError
+__________________________________ test_c004 ___________________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x701e6b7df1d0>
+
+    def test_c004(monkeypatch):
+        monkeypatch.setenv('HOST_R3_B', 'keep')
+        before = dict(os.environ)
+        runner = CliRunner()
+>       with runner.isolation(env={'TMP_R3': 't'}, env_reset=True):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_combo_cli_runner_env_reset.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <contextlib._GeneratorContextManager object at 0x701e6b7de2a0>
+func = <function CliRunner.isolation at 0x701e71e8dee0>
+args = (<click.testing.CliRunner object at 0x701e6b7dc0e0>,)
+kwds = {'env': {'TMP_R3': 't'}, 'env_reset': True}
+
+    def __init__(self, func, args, kwds):
+>       self.gen = func(*args, **kwds)
+                   ^^^^^^^^^^^^^^^^^^^
+E       TypeError: CliRunner.isolation() got an unexpected keyword argument 'env_reset'
+
+/usr/local/lib/python3.12/contextlib.py:105: TypeError
+__________________________________ test_c012 ___________________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x701e712aff50>
+
+    def test_c012(monkeypatch):
+        monkeypatch.setenv('CRASH_TEST_VAR', 'must_be_restored')
+    
+        @click.command()
+        def cli():
+            _tm.obs(26, (os.environ,))
+            raise RuntimeError('simulated failure')
+        runner = CliRunner()
+        result = runner.invoke(cli, env_reset=True)
+>       assert isinstance(result.exception, RuntimeError)
+E       assert False
+E        +  where False = isinstance(TypeError("Context.__init__() got an unexpected keyword argument 'env_reset'"), RuntimeError)
+E        +    where TypeError("Context.__init__() got an unexpected keyword argument 'env_reset'") = <Result TypeError("Context.__init__() got an unexpected keyword argument 'env_reset'")>.exception
+
+tests/test_feature_combo_cli_runner_env_reset.py:137: AssertionError
+__________________________________ test_c018 ___________________________________
+
+    def test_c018():
+        buf = io.StringIO()
+>       click.echo('abc', file=buf, max_width=None)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:215: TypeError
+__________________________________ test_c019 ___________________________________
+
+    def test_c019():
+        buf = io.StringIO()
+>       click.secho('abc', file=buf, max_width=None)
+
+tests/test_feature_combo_cli_runner_env_reset.py:221: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+message = 'abc', file = <_io.StringIO object at 0x701e6bd937c0>, nl = True
+err = False, color = None, styles = {'max_width': None}
+
+    def secho(
+        message: t.Any | None = None,
+        file: t.IO[t.AnyStr] | None = None,
+        nl: bool = True,
+        err: bool = False,
+        color: bool | None = None,
+        **styles: t.Any,
+    ) -> None:
+        """This function combines :func:`echo` and :func:`style` into one
+        call.  As such the following two calls are the same::
+    
+            click.secho('Hello World!', fg='green')
+            click.echo(click.style('Hello World!', fg='green'))
+    
+        All keyword arguments are forwarded to the underlying functions
+        depending on which one they go with.
+    
+        Non-string types will be converted to :class:`str`. However,
+        :class:`bytes` are passed directly to :meth:`echo` without applying
+        style. If you want to style bytes that represent text, call
+        :meth:`bytes.decode` first.
+    
+        .. versionchanged:: 8.0
+            A non-string ``message`` is converted to a string. Bytes are
+            passed through without style applied.
+    
+        .. versionadded:: 2.0
+        """
+        if message is not None and not isinstance(message, (bytes, bytearray)):
+>           message = style(message, **styles)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: style() got an unexpected keyword argument 'max_width'
+
+src/click/termui.py:809: TypeError
+__________________________________ test_c020 ___________________________________
+
+    def test_c020():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst', file=buf, max_width=None)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:227: TypeError
+__________________________________ test_c021 ___________________________________
+
+    def test_c021():
+        buf = io.StringIO()
+>       click.echo('one\nabcdefghijklmnopqrst', file=buf, max_width=None)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:233: TypeError
+__________________________________ test_c022 ___________________________________
+
+    def test_c022():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:239: TypeError
+__________________________________ test_c023 ___________________________________
+
+    def test_c023():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst', file=buf, max_width=10, nl=False)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:245: TypeError
+__________________________________ test_c024 ___________________________________
+
+    def test_c024():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst', file=buf, max_width=3)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:251: TypeError
+__________________________________ test_c025 ___________________________________
+
+    def test_c025():
+        buf = io.StringIO()
+>       click.echo('abcdefghijk', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:257: TypeError
+__________________________________ test_c026 ___________________________________
+
+    def test_c026():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst', file=buf, max_width=4)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:263: TypeError
+__________________________________ test_c027 ___________________________________
+
+    def test_c027():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst', file=buf, max_width=7)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:269: TypeError
+__________________________________ test_c028 ___________________________________
+
+    def test_c028():
+        buf = io.StringIO()
+>       click.echo(click.style('abcdefghijklmnopqrst', fg='green'), file=buf, max_width=10, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:275: TypeError
+__________________________________ test_c029 ___________________________________
+
+    def test_c029():
+        buf = io.StringIO()
+>       click.echo(click.style('abcdefghij', fg='green'), file=buf, max_width=10, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:281: TypeError
+__________________________________ test_c030 ___________________________________
+
+    def test_c030():
+        buf = io.StringIO()
+>       click.echo(click.style('abcdefghijklmnopqrst', fg='red'), file=buf, max_width=6, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:287: TypeError
+__________________________________ test_c031 ___________________________________
+
+    def test_c031():
+        buf = io.StringIO()
+>       click.echo('one\nabcdefghijklmnopqrst', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:293: TypeError
+__________________________________ test_c032 ___________________________________
+
+    def test_c032():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst\n0123456789abcdefghij', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:299: TypeError
+__________________________________ test_c033 ___________________________________
+
+    def test_c033():
+        buf = io.StringIO()
+>       click.echo('one\nabcdefghijklmnopqrst', file=buf, max_width=10, nl=False)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:305: TypeError
+__________________________________ test_c034 ___________________________________
+
+    def test_c034():
+        buf = io.StringIO()
+>       click.echo('ab\nabcdefghijklmnopqrst\ncd', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:311: TypeError
+__________________________________ test_c035 ___________________________________
+
+    def test_c035():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklmnopqrst\n', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:317: TypeError
+__________________________________ test_c036 ___________________________________
+
+    def test_c036():
+        buf = io.StringIO()
+>       click.echo('abcdefghij', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:323: TypeError
+__________________________________ test_c037 ___________________________________
+
+    def test_c037():
+        buf = io.StringIO()
+>       click.echo('abcdefghij', file=buf, max_width=10, nl=False)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:329: TypeError
+__________________________________ test_c038 ___________________________________
+
+    def test_c038():
+        buf = io.StringIO()
+>       click.echo('abc', file=buf, max_width=3)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:335: TypeError
+__________________________________ test_c039 ___________________________________
+
+    def test_c039():
+        buf = io.StringIO()
+>       click.echo('abcdefghij\nabcdefghijk', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:341: TypeError
+__________________________________ test_c040 ___________________________________
+
+    def test_c040():
+        buf = io.StringIO()
+>       click.echo(12345678901234567890, file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:347: TypeError
+__________________________________ test_c041 ___________________________________
+
+    def test_c041():
+        buf = io.StringIO()
+>       click.echo(1234567890, file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:353: TypeError
+__________________________________ test_c042 ___________________________________
+
+    def test_c042():
+        buf = io.BytesIO()
+>       click.echo(b'abcdefghijklmnopqrst', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:359: TypeError
+__________________________________ test_c043 ___________________________________
+
+    def test_c043():
+        buf = io.BytesIO()
+>       click.echo(bytearray(b'abcdefghijklmnopqrst'), file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:365: TypeError
+__________________________________ test_c044 ___________________________________
+
+    def test_c044():
+        buf = io.StringIO()
+>       click.secho('abcdefghijklmnopqrst', fg='green', file=buf, max_width=10, color=True)
+
+tests/test_feature_combo_cli_runner_env_reset.py:371: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x701e71e3a980>
+nl = True, err = False, color = True, styles = {'fg': 'green', 'max_width': 10}
+
+    def secho(
+        message: t.Any | None = None,
+        file: t.IO[t.AnyStr] | None = None,
+        nl: bool = True,
+        err: bool = False,
+        color: bool | None = None,
+        **styles: t.Any,
+    ) -> None:
+        """This function combines :func:`echo` and :func:`style` into one
+        call.  As such the following two calls are the same::
+    
+            click.secho('Hello World!', fg='green')
+            click.echo(click.style('Hello World!', fg='green'))
+    
+        All keyword arguments are forwarded to the underlying functions
+        depending on which one they go with.
+    
+        Non-string types will be converted to :class:`str`. However,
+        :class:`bytes` are passed directly to :meth:`echo` without applying
+        style. If you want to style bytes that represent text, call
+        :meth:`bytes.decode` first.
+    
+        .. versionchanged:: 8.0
+            A non-string ``message`` is converted to a string. Bytes are
+            passed through without style applied.
+    
+        .. versionadded:: 2.0
+        """
+        if message is not None and not isinstance(message, (bytes, bytearray)):
+>           message = style(message, **styles)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: style() got an unexpected keyword argument 'max_width'
+
+src/click/termui.py:809: TypeError
+__________________________________ test_c045 ___________________________________
+
+    def test_c045():
+        buf = io.StringIO()
+>       click.secho('abcdefghijklmnopqrst', file=buf, max_width=10)
+
+tests/test_feature_combo_cli_runner_env_reset.py:377: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x701e6bd91300>
+nl = True, err = False, color = None, styles = {'max_width': 10}
+
+    def secho(
+        message: t.Any | None = None,
+        file: t.IO[t.AnyStr] | None = None,
+        nl: bool = True,
+        err: bool = False,
+        color: bool | None = None,
+        **styles: t.Any,
+    ) -> None:
+        """This function combines :func:`echo` and :func:`style` into one
+        call.  As such the following two calls are the same::
+    
+            click.secho('Hello World!', fg='green')
+            click.echo(click.style('Hello World!', fg='green'))
+    
+        All keyword arguments are forwarded to the underlying functions
+        depending on which one they go with.
+    
+        Non-string types will be converted to :class:`str`. However,
+        :class:`bytes` are passed directly to :meth:`echo` without applying
+        style. If you want to style bytes that represent text, call
+        :meth:`bytes.decode` first.
+    
+        .. versionchanged:: 8.0
+            A non-string ``message`` is converted to a string. Bytes are
+            passed through without style applied.
+    
+        .. versionadded:: 2.0
+        """
+        if message is not None and not isinstance(message, (bytes, bytearray)):
+>           message = style(message, **styles)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: style() got an unexpected keyword argument 'max_width'
+
+src/click/termui.py:809: TypeError
+__________________________________ test_c046 ___________________________________
+
+    def test_c046():
+        buf = io.StringIO()
+>       result = click.secho('abcdefghijklmnopqrst', file=buf, max_width=10)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_feature_combo_cli_runner_env_reset.py:383: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+message = 'abcdefghijklmnopqrst', file = <_io.StringIO object at 0x701e6bd93b80>
+nl = True, err = False, color = None, styles = {'max_width': 10}
+
+    def secho(
+        message: t.Any | None = None,
+        file: t.IO[t.AnyStr] | None = None,
+        nl: bool = True,
+        err: bool = False,
+        color: bool | None = None,
+        **styles: t.Any,
+    ) -> None:
+        """This function combines :func:`echo` and :func:`style` into one
+        call.  As such the following two calls are the same::
+    
+            click.secho('Hello World!', fg='green')
+            click.echo(click.style('Hello World!', fg='green'))
+    
+        All keyword arguments are forwarded to the underlying functions
+        depending on which one they go with.
+    
+        Non-string types will be converted to :class:`str`. However,
+        :class:`bytes` are passed directly to :meth:`echo` without applying
+        style. If you want to style bytes that represent text, call
+        :meth:`bytes.decode` first.
+    
+        .. versionchanged:: 8.0
+            A non-string ``message`` is converted to a string. Bytes are
+            passed through without style applied.
+    
+        .. versionadded:: 2.0
+        """
+        if message is not None and not isinstance(message, (bytes, bytearray)):
+>           message = style(message, **styles)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: style() got an unexpected keyword argument 'max_width'
+
+src/click/termui.py:809: TypeError
+__________________________________ test_c047 ___________________________________
+
+    def test_c047():
+        buf = io.StringIO()
+>       click.secho('abcdefghij', fg='green', file=buf, max_width=10, color=True)
+
+tests/test_feature_combo_cli_runner_env_reset.py:389: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+message = 'abcdefghij', file = <_io.StringIO object at 0x701e6bd93880>
+nl = True, err = False, color = True, styles = {'fg': 'green', 'max_width': 10}
+
+    def secho(
+        message: t.Any | None = None,
+        file: t.IO[t.AnyStr] | None = None,
+        nl: bool = True,
+        err: bool = False,
+        color: bool | None = None,
+        **styles: t.Any,
+    ) -> None:
+        """This function combines :func:`echo` and :func:`style` into one
+        call.  As such the following two calls are the same::
+    
+            click.secho('Hello World!', fg='green')
+            click.echo(click.style('Hello World!', fg='green'))
+    
+        All keyword arguments are forwarded to the underlying functions
+        depending on which one they go with.
+    
+        Non-string types will be converted to :class:`str`. However,
+        :class:`bytes` are passed directly to :meth:`echo` without applying
+        style. If you want to style bytes that represent text, call
+        :meth:`bytes.decode` first.
+    
+        .. versionchanged:: 8.0
+            A non-string ``message`` is converted to a string. Bytes are
+            passed through without style applied.
+    
+        .. versionadded:: 2.0
+        """
+        if message is not None and not isinstance(message, (bytes, bytearray)):
+>           message = style(message, **styles)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: style() got an unexpected keyword argument 'max_width'
+
+src/click/termui.py:809: TypeError
+__________________________________ test_c051 ___________________________________
+
+    def test_c051():
+        s = click.style('abc', fg='red') + click.style('defghijklmnop', fg='blue')
+        buf = io.StringIO()
+>       click.echo(s, file=buf, max_width=8, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:423: TypeError
+__________________________________ test_c052 ___________________________________
+
+    def test_c052():
+        s = click.style('abc', fg='red') + click.style('defghijklmnop', fg='blue')
+        buf = io.StringIO()
+>       click.echo(s, file=buf, max_width=6, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:430: TypeError
+__________________________________ test_c053 ___________________________________
+
+    def test_c053():
+        s = click.style('abc', fg='red') + click.style('defghijklmnop', fg='blue')
+        buf = io.StringIO()
+>       click.echo(s, file=buf, max_width=8, color=False)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:437: TypeError
+__________________________________ test_c055 ___________________________________
+
+    def test_c055():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklm\r\nxy', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:451: TypeError
+__________________________________ test_c056 ___________________________________
+
+    def test_c056():
+        buf = io.StringIO()
+>       click.echo('abcdefghij\r\nx', file=buf, max_width=10)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:457: TypeError
+__________________________________ test_c058 ___________________________________
+
+    def test_c058():
+        buf = io.StringIO()
+>       click.echo(click.style('abcdef', fg='green'), file=buf, max_width=3, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:471: TypeError
+__________________________________ test_c059 ___________________________________
+
+    def test_c059():
+        s = click.style('abc', fg='red') + 'defghijklmnop'
+        buf = io.StringIO()
+>       click.echo(s, file=buf, max_width=8, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:484: TypeError
+__________________________________ test_c061 ___________________________________
+
+    def test_c061():
+        buf = io.StringIO()
+>       click.echo('abcdefghijklm\r', file=buf, max_width=8)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:494: TypeError
+__________________________________ test_c062 ___________________________________
+
+    def test_c062():
+        buf = io.StringIO()
+>       click.echo('abcdefgh\rij', file=buf, max_width=8)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:500: TypeError
+__________________________________ test_c063 ___________________________________
+
+    def test_c063():
+        buf = io.StringIO()
+>       click.echo('\x1b[2Kabcdefghij', file=buf, max_width=6, color=True)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:506: TypeError
+__________________________________ test_c064 ___________________________________
+
+    def test_c064():
+        buf = io.StringIO()
+>       click.echo('héllo wörld', file=buf, max_width=8)
+E       TypeError: echo() got an unexpected keyword argument 'max_width'
+
+tests/test_feature_combo_cli_runner_env_reset.py:512: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c001 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c002 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c003 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c004 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c012 - assert F...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c018 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c019 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c020 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c021 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c022 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c023 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c024 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c025 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c026 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c027 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c028 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c029 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c030 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c031 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c032 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c033 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c034 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c035 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c036 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c037 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c038 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c039 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c040 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c041 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c042 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c043 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c044 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c045 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c046 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c047 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c051 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c052 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c053 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c055 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c056 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c058 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c059 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c061 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c062 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c063 - TypeErro...
+FAILED tests/test_feature_combo_cli_runner_env_reset.py::test_c064 - TypeErro...
+46 failed, 2458 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.40s
+feature tests passed: 0/70  regressions failed: 0/2434  canaries failed as required: 0/0
+reward: 0.0
+final reward: 0.0

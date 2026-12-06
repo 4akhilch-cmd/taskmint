@@ -1,0 +1,92 @@
+{
+ "reward": 0.0,
+ "note": "",
+ "mode": "sealed",
+ "sealed_checks": 1410,
+ "canaries": {},
+ "test_process_exit_code": 0,
+ "test_process_user": "grader",
+ "fail_to_pass_total": 28,
+ "fail_to_pass_passed": 0,
+ "fail_to_pass_failed": [
+  "tests/test_feature_inherited_group_options.py::test_r10_shell_completion_inherited_names_and_suppression",
+  "tests/test_feature_inherited_group_options.py::test_r10_shell_completion_inherited_option_values",
+  "tests/test_feature_inherited_group_options.py::test_r11_get_inherited_param_returns_default_when_missing",
+  "tests/test_feature_inherited_group_options.py::test_r11_get_inherited_param_walks_to_root_and_preserves_falsy",
+  "tests/test_feature_inherited_group_options.py::test_r1_inherit_attribute_and_to_info_dict",
+  "tests/test_feature_inherited_group_options.py::test_r1_inherit_with_is_eager_raises_type_error",
+  "tests/test_feature_inherited_group_options.py::test_r2_non_inherited_groups_and_chained_groups_coexist_with_inherited",
+  "tests/test_feature_inherited_group_options.py::test_r2_propagates_to_nested_groups_and_leaf_commands",
+  "tests/test_feature_inherited_group_options.py::test_r2_respects_token_normalize_func_and_non_inherit_stays_local",
+  "tests/test_feature_inherited_group_options.py::test_r3_nested_group_inherit_shadows_root_for_descendants",
+  "tests/test_feature_inherited_group_options.py::test_r3_shadowing_by_name_or_flag_across_entire_subtree",
+  "tests/test_feature_inherited_group_options.py::test_r3_shadowing_by_overlapping_flag_only_with_distinct_names",
+  "tests/test_feature_inherited_group_options.py::test_r3_shadowing_by_param_name_only_with_distinct_flags",
+  "tests/test_feature_inherited_group_options.py::test_r4_child_callback_does_not_receive_inherited_kwarg",
+  "tests/test_feature_inherited_group_options.py::test_r4_invoked_subcommand_and_ancestor_close_lifecycle",
+  "tests/test_feature_inherited_group_options.py::test_r4_post_subcommand_binds_before_ancestor_callback",
+  "tests/test_feature_inherited_group_options.py::test_r5_boolean_flag_with_secondary_opts_rightmost_wins",
+  "tests/test_feature_inherited_group_options.py::test_r5_count_multiple_and_scalar_cross_level_merge",
+  "tests/test_feature_inherited_group_options.py::test_r5_omitting_on_descendant_never_downgrades_ancestor_source",
+  "tests/test_feature_inherited_group_options.py::test_r6_double_dash_treats_inherited_flags_as_positional",
+  "tests/test_feature_inherited_group_options.py::test_r6_mixed_short_option_clustering",
+  "tests/test_feature_inherited_group_options.py::test_r7_chained_group_accumulates_across_stages",
+  "tests/test_feature_inherited_group_options.py::test_r7_chained_group_respects_local_shadowing",
+  "tests/test_feature_inherited_group_options.py::test_r7_nested_chained_group_under_root_with_inherited_option",
+  "tests/test_feature_inherited_group_options.py::test_r8_subcommand_help_exits_zero_without_running_ancestor_callback",
+  "tests/test_feature_inherited_group_options.py::test_r8_validation_and_callback_use_ancestor_context",
+  "tests/test_feature_inherited_group_options.py::test_r9_inherited_options_section_omitted_when_none_visible",
+  "tests/test_feature_inherited_group_options.py::test_r9_inherited_options_section_order_nearest_to_root"
+ ],
+ "pass_to_pass_total": 2434,
+ "pass_to_pass_failed": [
+  "tests/test_testing.py::test_capture_invalid_mode"
+ ],
+ "pass_to_pass_failed_count": 1,
+ "per_requirement": {
+  "R1": {
+   "passed": 0,
+   "total": 2
+  },
+  "R2": {
+   "passed": 0,
+   "total": 3
+  },
+  "R3": {
+   "passed": 0,
+   "total": 4
+  },
+  "R4": {
+   "passed": 0,
+   "total": 3
+  },
+  "R5": {
+   "passed": 0,
+   "total": 3
+  },
+  "R6": {
+   "passed": 0,
+   "total": 2
+  },
+  "R7": {
+   "passed": 0,
+   "total": 3
+  },
+  "R8": {
+   "passed": 0,
+   "total": 2
+  },
+  "R9": {
+   "passed": 0,
+   "total": 2
+  },
+  "R10": {
+   "passed": 0,
+   "total": 2
+  },
+  "R11": {
+   "passed": 0,
+   "total": 2
+  }
+ }
+}

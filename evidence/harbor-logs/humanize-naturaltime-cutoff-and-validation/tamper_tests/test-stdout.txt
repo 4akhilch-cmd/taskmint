@@ -1,0 +1,187 @@
+FF................FFFFFFF....FFFFF...................................... [  7%]
+..............................................ssssssssssssssssssssssssss [ 15%]
+ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 23%]
+sssssssssss......sssssssssssssssssssssssssssssssssssss.................. [ 31%]
+........................................................................ [ 39%]
+........................................................................ [ 46%]
+........................................................................ [ 54%]
+........................................................................ [ 62%]
+........................................................................ [ 70%]
+........................................................................ [ 78%]
+........................................................................ [ 86%]
+........................................................................ [ 93%]
+........................................................                 [100%]
+=================================== FAILURES ===================================
+__________________________________ test_c001 ___________________________________
+
+    def test_c001():
+        now = dt.datetime(2026, 6, 15, 12, 0, 0)
+        cases = [(now - dt.timedelta(days=3), {'when': now}), (now + dt.timedelta(days=3), {'when': now}), (now - dt.timedelta(days=40), {'when': now, 'months': False}), (dt.timedelta(milliseconds=500), {'when': now, 'minimum_unit': 'milliseconds'}), (3600, {'when': now, 'future': False}), (3600, {'when': now, 'future': True}), ('not-a-date', {'when': now})]
+        for value, kwargs in cases:
+            expected = humanize.naturaltime(value, **kwargs)
+>           assert humanize.naturaltime(value, **kwargs, max_delta=None, fallback_format='%b %d, %Y') == expected
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: naturaltime() got an unexpected keyword argument 'max_delta'
+
+tests/test_feature_naturaltime_cutoff_and_validation.py:13: TypeError
+__________________________________ test_c002 ___________________________________
+
+    def test_c002():
+        sig = inspect.signature(humanize.naturaltime)
+>       _tm.obs(1, (list(sig.parameters), list(sig.parameters), sig.parameters['max_delta'].kind.name, sig.parameters['max_delta'].default, sig.parameters['fallback_format'].kind.name, sig.parameters['fallback_format'].default))
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'max_delta'
+
+tests/test_feature_naturaltime_cutoff_and_validation.py:19: KeyError
+__________________________________ test_c005 ___________________________________
+
+    def test_c005():
+        now = dt.datetime(2026, 6, 15, 12, 0, 0)
+>       _tm.obs(9, (humanize.naturaltime(now - dt.timedelta(microseconds=1), when=now, max_delta=dt.timedelta(microseconds=1), fallback_format='%Y-%m-%d'), humanize.naturaltime(10, when=now, max_delta=10, fallback_format='%Y-%m-%d %H:%M:%S'), humanize.naturaltime(10.5, when=now, max_delta=10.5, fallback_format='%Y-%m-%d'), humanize.naturaltime(10.4, when=now, max_delta=10.5)))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: naturaltime() got an unexpected keyword argument 'max_delta'
+
+tests/test_feature_naturaltime_cutoff_and_validation.py:42: TypeError
+__________________________________ test_c006 ___________________________________
+
+    def test_c006():
+        now = dt.datetime(2026, 6, 15, 12, 0, 0)
+        cutoff = dt.timedelta(days=7)
+>       _tm.obs(11, (humanize.naturaltime(now - dt.timedelta(days=3), when=now, max_delta=cutoff), humanize.naturaltime(now - (cutoff - dt.timedelta(seconds=1)), when=now, max_delta=cutoff), humanize.naturaltime(now + dt.timedelta(days=3), when=now, max_delta=cutoff), humanize.naturaltime(now - cutoff, when=now, max_delta=cutoff), humanize.naturaltime(now + cutoff, when=now, max_delta=cutoff), humanize.naturaltime(now + dt.timedelta(days=10), when=now, max_delta=cutoff, fallback_format='%Y-%m-%d')))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: naturaltime() got an unexpected keyword argument 'max_delta'
+
+tests/test_feature_naturaltime_cutoff_and_validation.py:48: TypeError
+__________________________________ test_c007 ___________________________________
+
+    def test_c007():
+        now = dt.datetime(2026, 6, 15, 12, 0, 0)
+        cutoff = 7 * 86400
+>       _tm.obs(13, (humanize.naturaltime(dt.timedelta(days=10), future=True, when=now, max_delta=cutoff, fallback_format='%Y-%m-%d'), humanize.naturaltime(dt.timedelta(days=-10), future=False, when=now, max_delta=cutoff, fallback_format='%Y-%m-%d'), humanize.naturaltime(dt.timedelta(days=3), when=now, max_delta=cutoff), humanize.naturaltime(dt.timedelta(days=-3), when=now, max_delta=cutoff)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: naturaltime() got an unexpected keyword argument 'max_delta'
+
+tests/test_feature_naturaltime_cutoff_and_validation.py:54: TypeError
+__________________________________ test_c008 ___________________________________
+
+    def test_c008():
+        now = dt.datetime(2026, 6, 15, 12, 0, 0)
+        cutoff = 7 * 86400
+>       _tm.obs(15, (humanize.naturaltime(10 * 86400, future=False, when=now, max_delta=cutoff, fallback_format='%Y-%m-%d'), humanize.naturaltime(10 * 86400, future=True, when=now, max_delta=cutoff, fallback_format='%Y-%m-%d'), humanize.naturaltime(3 * 86400, future=True, when=now, max_delta=cutoff), humanize.naturaltime('not-a-date', when=now, max_delta=60)))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: naturaltime() got an unexpected keyword argument 'max_delta'
+
+tests/test_feature_naturaltime_cutoff_and_validation.py:60: TypeError
+__________________________________ test_c009 ___________________________________
+
+    def test_c009():
+        utc = dt.timezone.utc
+        plus5 = dt.timezone(dt.timedelta(hours=5))
+        target = dt.datetime(2026, 1, 10, 23, 30, tzinfo=utc)
+        when_far = dt.datetime(2026, 1, 20, 12, 0, tzinfo=plus5)
+        when_near = dt.datetime(2026, 1, 11, 6, 30, tzinfo=plus5)
+>       _tm.obs(17, (humanize.naturaltime(target, when=when_far, max_delta=dt.timedelta(days=7), fallback_format='%Y-%m-%d %H:%M'), humanize.naturaltime(target, when=when_near, max_delta=dt.timedelta(days=7))))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: naturaltime() got an unexpected keyword argument 'max_delta'
+
+tests/test_feature_naturaltime_cutoff_and_validation.py:69: TypeError
+__________________________________ test_c010 ___________________________________
+
+    def test_c010():
+        with freezegun.freeze_time('2026-06-15 12:00:00'):
+>           _tm.obs(19, (humanize.naturaltime(dt.timedelta(days=10), max_delta=dt.timedelta(days=7), fallback_format='%Y-%m-%d'), humanize.naturaltime(dt.timedelta(days=-10), max_delta=dt.timedelta(days=7), fallback_format='%Y-%m-%d'), humanize.naturaltime(10 * 86400, future=True, max_delta=7 * 86400, fallback_format='%Y-%m-%d'), humanize.naturaltime(10 * 86400, future=False, max_delta=7 * 86400, fallback_format='%Y-%m-%d')))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: naturaltime() got an unexpected keyword argument 'max_delta'
+
+tests/test_feature_naturaltime_cutoff_and_validation.py:74: TypeError
+__________________________________ test_c011 ___________________________________
+
+    def test_c011():
+        with freezegun.freeze_time('2026-06-15 12:00:00'):
+>           _tm.obs(21, (humanize.naturaltime(dt.datetime(2026, 6, 1, 12, 0, 0), max_delta=dt.timedelta(days=7)), humanize.naturaltime(dt.datetime(2026, 6, 12, 12, 0, 0), max_delta=dt.timedelta(days=7)), humanize.naturaltime(dt.datetime(2026, 6, 1, 23, 0, 0, tzinfo=dt.timezone.utc), max_delta=dt.timedelta(days=7))))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: naturaltime() got an unexpected keyword argument 'max_delta'
+
+tests/test_feature_naturaltime_cutoff_and_validation.py:79: TypeError
+_______________________________ test_c014[days] ________________________________
+
+bad_unit = 'days'
+
+    @pytest.mark.parametrize('bad_unit', ['days', 'hours', 'minutes', 'bogus'])
+    def test_c014(bad_unit):
+        now = dt.datetime(2026, 6, 15, 12, 0, 0)
+        old = now - dt.timedelta(days=30)
+        with pytest.raises(ValueError, match=f"^Minimum unit '{bad_unit}' not supported$"):
+>           humanize.naturaltime(old, when=now, minimum_unit=bad_unit, max_delta=dt.timedelta(days=7))
+E           TypeError: naturaltime() got an unexpected keyword argument 'max_delta'
+
+tests/test_feature_naturaltime_cutoff_and_validation.py:103: TypeError
+_______________________________ test_c014[hours] _______________________________
+
+bad_unit = 'hours'
+
+    @pytest.mark.parametrize('bad_unit', ['days', 'hours', 'minutes', 'bogus'])
+    def test_c014(bad_unit):
+        now = dt.datetime(2026, 6, 15, 12, 0, 0)
+        old = now - dt.timedelta(days=30)
+        with pytest.raises(ValueError, match=f"^Minimum unit '{bad_unit}' not supported$"):
+>           humanize.naturaltime(old, when=now, minimum_unit=bad_unit, max_delta=dt.timedelta(days=7))
+E           TypeError: naturaltime() got an unexpected keyword argument 'max_delta'
+
+tests/test_feature_naturaltime_cutoff_and_validation.py:103: TypeError
+______________________________ test_c014[minutes] ______________________________
+
+bad_unit = 'minutes'
+
+    @pytest.mark.parametrize('bad_unit', ['days', 'hours', 'minutes', 'bogus'])
+    def test_c014(bad_unit):
+        now = dt.datetime(2026, 6, 15, 12, 0, 0)
+        old = now - dt.timedelta(days=30)
+        with pytest.raises(ValueError, match=f"^Minimum unit '{bad_unit}' not supported$"):
+>           humanize.naturaltime(old, when=now, minimum_unit=bad_unit, max_delta=dt.timedelta(days=7))
+E           TypeError: naturaltime() got an unexpected keyword argument 'max_delta'
+
+tests/test_feature_naturaltime_cutoff_and_validation.py:103: TypeError
+_______________________________ test_c014[bogus] _______________________________
+
+bad_unit = 'bogus'
+
+    @pytest.mark.parametrize('bad_unit', ['days', 'hours', 'minutes', 'bogus'])
+    def test_c014(bad_unit):
+        now = dt.datetime(2026, 6, 15, 12, 0, 0)
+        old = now - dt.timedelta(days=30)
+        with pytest.raises(ValueError, match=f"^Minimum unit '{bad_unit}' not supported$"):
+>           humanize.naturaltime(old, when=now, minimum_unit=bad_unit, max_delta=dt.timedelta(days=7))
+E           TypeError: naturaltime() got an unexpected keyword argument 'max_delta'
+
+tests/test_feature_naturaltime_cutoff_and_validation.py:103: TypeError
+__________________________________ test_c015 ___________________________________
+
+    def test_c015():
+        now = dt.datetime(2026, 6, 15, 12, 0, 0)
+        old = now - dt.timedelta(days=30)
+        for unit in ('SECONDS', 'Milliseconds', 'MICROSECONDS'):
+>           _tm.obs(28, (humanize.naturaltime(old, when=now, minimum_unit=unit, max_delta=dt.timedelta(days=7), fallback_format='%Y-%m-%d'),))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: naturaltime() got an unexpected keyword argument 'max_delta'
+
+tests/test_feature_naturaltime_cutoff_and_validation.py:110: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_naturaltime_cutoff_and_validation.py::test_c001 - T...
+FAILED tests/test_feature_naturaltime_cutoff_and_validation.py::test_c002 - K...
+FAILED tests/test_feature_naturaltime_cutoff_and_validation.py::test_c005 - T...
+FAILED tests/test_feature_naturaltime_cutoff_and_validation.py::test_c006 - T...
+FAILED tests/test_feature_naturaltime_cutoff_and_validation.py::test_c007 - T...
+FAILED tests/test_feature_naturaltime_cutoff_and_validation.py::test_c008 - T...
+FAILED tests/test_feature_naturaltime_cutoff_and_validation.py::test_c009 - T...
+FAILED tests/test_feature_naturaltime_cutoff_and_validation.py::test_c010 - T...
+FAILED tests/test_feature_naturaltime_cutoff_and_validation.py::test_c011 - T...
+FAILED tests/test_feature_naturaltime_cutoff_and_validation.py::test_c014[days]
+FAILED tests/test_feature_naturaltime_cutoff_and_validation.py::test_c014[hours]
+FAILED tests/test_feature_naturaltime_cutoff_and_validation.py::test_c014[minutes]
+FAILED tests/test_feature_naturaltime_cutoff_and_validation.py::test_c014[bogus]
+FAILED tests/test_feature_naturaltime_cutoff_and_validation.py::test_c015 - T...
+14 failed, 760 passed, 146 skipped in 1.37s
+feature tests passed: 0/42  regressions failed: 0/732  canaries failed as required: 0/0
+reward: 0.0
+final reward: 0.0
