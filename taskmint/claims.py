@@ -185,8 +185,12 @@ def build() -> dict[str, str]:
     if all_att:
         rates = {t: sum(x == 1.0 for _, x in att.get(t, [])) / len(att[t]) for t in tasks if att.get(t)}
         mid = sum(1 for v in rates.values() if 0.3 <= v <= 0.7)
-        rows.append(("Discrimination", f"**{mid}/{len(rates)}** tasks in the informative 30-70% solve band "
-                     f"(solve rates {min(rates.values()):.0%}-{max(rates.values()):.0%}); see [Known Limitations](DATASET_CARD.md#known-limitations)"))
+        _lad = json.loads((ROOT / "evidence" / "difficulty_ladder.json").read_text(encoding="utf-8"))             if (ROOT / "evidence" / "difficulty_ladder.json").exists() else {}
+        _sep = (_lad.get("summary") or {}).get("separating")
+        rows.append(("Discrimination", (f"**{_sep}/{len(rates)}** tasks separate IDE agents from single-shot models "
+                     "([difficulty ladder](#difficulty-ladder-ide-agents-vs-single-shot-models)); " if _sep is not None else "")
+                     + f"{mid}/{len(rates)} in the 30-70% all-solver band (per-task solve rates range "
+                     f"{min(rates.values()):.0%} to {max(rates.values()):.0%}); see [Known Limitations](DATASET_CARD.md#known-limitations)"))
     fn = (funnel or {}).get("funnel") or {}
     if fn:
         rows.append(("Selection funnel", f"{fn.get('candidates')} ideas -> {fn.get('novel')} novel -> {fn.get('attempted')} attempted"
@@ -213,7 +217,7 @@ def build() -> dict[str, str]:
                      f"{sum(_held(v) for v in pr.values())}/{len(pr)} | {s}/{len(a)} | {difficulty(s, len(a))} |")
     if n_capped:
         trows.append("")
-        trows.append(f"*Mutation testing is capped at 200 mutants per task; {n_capped} hard tasks hit this cap (`evidence/mutation/*.json`).")
+        trows.append(f"*Mutation testing is capped at 200 mutants per task; {n_capped} multi-module (hard-mode) tasks hit this cap (`evidence/mutation/*.json`).")
     per_task = "\n".join(trows)
 
     has_legacy = bool(legacy)

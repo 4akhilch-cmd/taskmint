@@ -1,0 +1,390 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..dfbf4a2 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -35,6 +35,7 @@ from .formatting import HelpFormatter
+ from .formatting import join_options
+ from .globals import pop_context
+ from .globals import push_context
++from .parser import _normalize_opt
+ from .parser import _OptionParser
+ from .parser import _split_opt
+ from .termui import confirm
+@@ -341,6 +342,8 @@ class Context:
+     _parameter_source: dict[str, ParameterSource]
+     _param_default_explicit: dict[str, bool]
+     _exit_stack: ExitStack
++    _pending_invoke: t.Callable[[], t.Any] | None
++    _deferred_required_params: list[tuple[Context, Parameter]]
+ 
+     def __init__(
+         self,
+@@ -516,6 +519,8 @@ class Context:
+         # and both fall back to their default value.
+         self._param_default_explicit = {}
+         self._exit_stack = ExitStack()
++        self._pending_invoke = None
++        self._deferred_required_params = []
+ 
+     @property
+     def protected_args(self) -> list[str]:
+@@ -938,6 +943,18 @@ class Context:
+         """
+         self._parameter_source[name] = source
+ 
++    def get_inherited_param(self, name: str, default: t.Any = None) -> t.Any:
++        """Walk from this context upward through parent contexts and return
++        the first value for *name* found in :attr:`params`, or *default* if
++        no context in the chain contains *name*.
++        """
++        cur: Context | None = self
++        while cur is not None:
++            if name in cur.params:
++                return cur.params[name]
++            cur = cur.parent
++        return default
++
+     def get_parameter_source(self, name: str) -> ParameterSource | None:
+         """Get the source of a parameter. This indicates the location
+         from which the value of the parameter was obtained.
+@@ -957,6 +974,39 @@ class Context:
+         return self._parameter_source.get(name)
+ 
+ 
++def _has_inherited_options(ctx: Context) -> bool:
++    cur: Context | None = ctx
++    while cur is not None:
++        if any(isinstance(p, Option) and p.inherit for p in cur.command.get_params(cur)):
++            return True
++        cur = cur.parent
++    return False
++
++
++def _flush_pending_invokes(ctx: Context) -> None:
++    chain: list[Context] = []
++    cur: Context | None = ctx
++    while cur is not None:
++        chain.append(cur)
++        cur = cur.parent
++
++    for ancestor in reversed(chain):
++        if ancestor._deferred_required_params:
++            deferred = list(ancestor._deferred_required_params)
++            ancestor._deferred_required_params.clear()
++            for req_ctx, req_param in deferred:
++                val = req_ctx.params.get(req_param.name)
++                if val is None or val is UNSET:
++                    with req_ctx.scope(cleanup=False):
++                        raise MissingParameter(ctx=req_ctx, param=req_param)
++
++        if ancestor._pending_invoke is not None:
++            pending = ancestor._pending_invoke
++            ancestor._pending_invoke = None
++            with ancestor.scope(cleanup=False):
++                pending()
++
++
+ class Command:
+     """Commands are the basic building block of command line interfaces in
+     Click.  A basic command handles command line parsing and might dispatch
+@@ -1224,11 +1274,49 @@ class Command:
+ 
+         return self._help_option
+ 
++    def _get_inherited_options(self, ctx: Context) -> list[tuple[Context, Option]]:
++        """Return ``(ancestor_ctx, option)`` pairs for all active inherited
++        options visible to this command, ordered from nearest ancestor group
++        to root group and preserving declaration order within each group.
++        """
++        shadowed_names: set[str] = set()
++        shadowed_opts: set[str] = set()
++
++        for p in self.get_params(ctx):
++            if isinstance(p, Option):
++                if p.name is not None:
++                    shadowed_names.add(p.name)
++                for o in (*p.opts, *p.secondary_opts):
++                    shadowed_opts.add(_normalize_opt(o, ctx))
++
++        result: list[tuple[Context, Option]] = []
++        ancestor = ctx.parent
++        while ancestor is not None:
++            for p in ancestor.command.get_params(ancestor):
++                if isinstance(p, Option):
++                    p_opts = {_normalize_opt(o, ctx) for o in (*p.opts, *p.secondary_opts)} | {
++                        _normalize_opt(o, ancestor) for o in (*p.opts, *p.secondary_opts)
++                    }
++                    if p.inherit:
++                        if not (
++                            (p.name is not None and p.name in shadowed_names)
++                            or (p_opts & shadowed_opts)
++                        ):
++                            result.append((ancestor, p))
++                    if p.name is not None:
++                        shadowed_names.add(p.name)
++                    shadowed_opts.update(p_opts)
++            ancestor = ancestor.parent
++
++        return result
++
+     def make_parser(self, ctx: Context) -> _OptionParser:
+         """Creates the underlying option parser for this command."""
+         parser = _OptionParser(ctx)
+         for param in self.get_params(ctx):
+             param.add_to_parser(parser, ctx)
++        for _ancestor_ctx, param in self._get_inherited_options(ctx):
++            param.add_to_parser(parser, ctx)
+         return parser
+ 
+     def get_help(self, ctx: Context) -> str:
+@@ -1305,6 +1393,16 @@ class Command:
+             with formatter.section(_("Options")):
+                 formatter.write_dl(opts)
+ 
++        inherited_opts = []
++        for ancestor_ctx, param in self._get_inherited_options(ctx):
++            rv = param.get_help_record(ancestor_ctx)
++            if rv is not None:
++                inherited_opts.append(rv)
++
++        if inherited_opts:
++            with formatter.section(_("Inherited Options")):
++                formatter.write_dl(inherited_opts)
++
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all arguments into the formatter, if at least one is documented.
+ 
+@@ -1371,8 +1469,19 @@ class Command:
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
+ 
++        defer_required = isinstance(self, Group) and bool(args) and not ctx.resilient_parsing
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+-            _, args = param.handle_parse_result(ctx, opts, args)
++            if defer_required and isinstance(param, Option) and param.inherit and param.required:
++                try:
++                    _, args = param.handle_parse_result(ctx, opts, args)
++                except MissingParameter:
++                    ctx._deferred_required_params.append((ctx, param))
++            else:
++                _, args = param.handle_parse_result(ctx, opts, args)
++
++        inherited = self._get_inherited_options(ctx)
++        if inherited:
++            self._process_inherited_options(ctx, inherited, opts, args, param_order)
+ 
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+@@ -1397,10 +1506,72 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _process_inherited_options(
++        self,
++        ctx: Context,
++        inherited: list[tuple[Context, Option]],
++        opts: cabc.MutableMapping[str, t.Any],
++        args: list[str],
++        param_order: list[Parameter],
++    ) -> None:
++        ancestor_by_param = {param: ancestor_ctx for ancestor_ctx, param in inherited}
++        inherited_params = [param for _, param in inherited]
++
++        for param in iter_params_for_processing(param_order, inherited_params):
++            if param.name is None or param.name not in opts or param not in param_order:
++                continue
++
++            ancestor_ctx = ancestor_by_param[param]
++            with ancestor_ctx.scope(cleanup=False):
++                if param.count:
++                    new_count = opts[param.name]
++                    if (
++                        ancestor_ctx.get_parameter_source(param.name)
++                        is ParameterSource.COMMANDLINE
++                        and isinstance(ancestor_ctx.params.get(param.name), int)
++                    ):
++                        combined_opts = {
++                            param.name: ancestor_ctx.params[param.name] + new_count
++                        }
++                    else:
++                        combined_opts = {param.name: new_count}
++                    param.handle_parse_result(ancestor_ctx, combined_opts, args)
++                elif param.multiple:
++                    raw_vals = opts[param.name]
++                    with augment_usage_errors(ancestor_ctx, param=param):
++                        ancestor_ctx.set_parameter_source(
++                            param.name, ParameterSource.COMMANDLINE
++                        )
++                        try:
++                            new_vals = param.type_cast_value(ancestor_ctx, raw_vals)
++                        except Exception:
++                            if not ancestor_ctx.resilient_parsing:
++                                raise
++                            new_vals = UNSET
++
++                        if new_vals is not UNSET:
++                            existing = ancestor_ctx.params.get(param.name)
++                            if (
++                                ancestor_ctx.get_parameter_source(param.name)
++                                is ParameterSource.COMMANDLINE
++                                and isinstance(existing, tuple)
++                            ):
++                                combined = existing + new_vals
++                            else:
++                                combined = new_vals
++
++                            if param.callback is not None and not ancestor_ctx.resilient_parsing:
++                                combined = param.callback(ancestor_ctx, param, combined)
++
++                            ancestor_ctx.params[param.name] = combined
++                else:
++                    param.handle_parse_result(ancestor_ctx, opts, args)
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+         """
++        _flush_pending_invokes(ctx)
+         if self.deprecated:
+             message = _(
+                 "DeprecationWarning: The command {name!r} is deprecated.{extra_message}"
+@@ -1448,6 +1619,33 @@ class Command:
+                     if name.startswith(incomplete)
+                 )
+ 
++            for ancestor_ctx, param in self._get_inherited_options(ctx):
++                if (
++                    param.hidden
++                    or (
++                        not param.multiple
++                        and not param.count
++                        and ancestor_ctx.get_parameter_source(param.name)
++                        is ParameterSource.COMMANDLINE
++                    )
++                ):
++                    continue
++
++                norm = ctx.token_normalize_func
++                if norm is not None:
++                    norm_incomplete = norm(incomplete)
++                    results.extend(
++                        CompletionItem(name, help=param.help)
++                        for name in [*param.opts, *param.secondary_opts]
++                        if norm(name).startswith(norm_incomplete)
++                    )
++                else:
++                    results.extend(
++                        CompletionItem(name, help=param.help)
++                        for name in [*param.opts, *param.secondary_opts]
++                        if name.startswith(incomplete)
++                    )
++
+         while ctx.parent is not None:
+             ctx = ctx.parent
+ 
+@@ -2041,6 +2239,8 @@ class Group(Command):
+         # If we're not in chain mode, we only allow the invocation of a
+         # single command but we also inform the current context about the
+         # name of the command to invoke.
++        has_inherited = _has_inherited_options(ctx)
++
+         if not self.chain:
+             # Make sure the context is entered so we do not clean up
+             # resources until the result processor has worked.
+@@ -2048,7 +2248,10 @@ class Group(Command):
+                 cmd_name, cmd, args = self.resolve_command(ctx, args)
+                 assert cmd is not None
+                 ctx.invoked_subcommand = cmd_name
+-                super().invoke(ctx)
++                if has_inherited:
++                    ctx._pending_invoke = lambda: super(Group, self).invoke(ctx)
++                else:
++                    super().invoke(ctx)
+                 sub_ctx = cmd.make_context(cmd_name, args, parent=ctx)
+                 with sub_ctx:
+                     return _process_result(sub_ctx.command.invoke(sub_ctx))
+@@ -2060,7 +2263,8 @@ class Group(Command):
+         # but nothing else.
+         with ctx:
+             ctx.invoked_subcommand = "*" if args else None
+-            super().invoke(ctx)
++            if not has_inherited:
++                super().invoke(ctx)
+ 
+             # Otherwise we make every single context and invoke them in a
+             # chain.  In that case the return value to the result processor
+@@ -2079,6 +2283,9 @@ class Group(Command):
+                 contexts.append(sub_ctx)
+                 args, sub_ctx.args = sub_ctx.args, []
+ 
++            if has_inherited:
++                super().invoke(ctx)
++
+             rv = []
+             for sub_ctx in contexts:
+                 with sub_ctx:
+@@ -2979,6 +3186,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    inherit: bool
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3207,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        inherit: bool = False,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3009,6 +3218,9 @@ class Option(Parameter):
+             help=help,
+             **attrs,
+         )
++        if inherit and self.is_eager:
++            raise TypeError("Inherited options cannot be eager.")
++        self.inherit = inherit
+ 
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+@@ -3217,6 +3429,8 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++        if self.inherit:
++            info_dict["inherit"] = True
+         return info_dict
+ 
+     def get_default(
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..ba39ad9 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -685,7 +685,13 @@ def _is_incomplete_option(ctx: Context, args: list[str], param: Parameter) -> bo
+             last_option = arg
+             break
+ 
+-    return last_option is not None and last_option in param.opts
++    if last_option is None:
++        return False
++
++    from .parser import _normalize_opt
++
++    norm_last = _normalize_opt(last_option, ctx)
++    return any(_normalize_opt(opt, ctx) == norm_last for opt in param.opts)
+ 
+ 
+ def _resolve_context(
+@@ -785,6 +791,10 @@ def _resolve_incomplete(
+         if _is_incomplete_option(ctx, args, param):
+             return param, incomplete
+ 
++    for _ancestor_ctx, param in ctx.command._get_inherited_options(ctx):
++        if _is_incomplete_option(ctx, args, param):
++            return param, incomplete
++
+     # It's not an option name or value. The first argument without a
+     # parsed value will provide value completions.
+     for param in params:

@@ -1,0 +1,397 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..c18bd8e 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -31,6 +31,7 @@ from .exceptions import Abort as Abort
+ from .exceptions import BadArgumentUsage as BadArgumentUsage
+ from .exceptions import BadOptionUsage as BadOptionUsage
+ from .exceptions import BadParameter as BadParameter
++from .exceptions import ChainError as ChainError
+ from .exceptions import ClickException as ClickException
+ from .exceptions import FileError as FileError
+ from .exceptions import MissingParameter as MissingParameter
+diff --git a/src/click/_compat.py b/src/click/_compat.py
+index 8507a50..949e36d 100644
+--- a/src/click/_compat.py
++++ b/src/click/_compat.py
+@@ -467,7 +467,13 @@ class _AtomicFile:
+         if self.closed:
+             return
+         self._f.close()
+-        os.replace(self._tmp_filename, self._real_filename)
++        if delete:
++            try:
++                os.remove(self._tmp_filename)
++            except FileNotFoundError:
++                pass
++        else:
++            os.replace(self._tmp_filename, self._real_filename)
+         self.closed = True
+ 
+     def __getattr__(self, name: str) -> t.Any:
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..14ab574 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -25,6 +25,7 @@ from ._utils import FLAG_NEEDS_VALUE
+ from ._utils import UNSET
+ from .exceptions import Abort
+ from .exceptions import BadParameter
++from .exceptions import ChainError
+ from .exceptions import ClickException
+ from .exceptions import Exit
+ from .exceptions import MissingParameter
+@@ -341,6 +342,7 @@ class Context:
+     _parameter_source: dict[str, ParameterSource]
+     _param_default_explicit: dict[str, bool]
+     _exit_stack: ExitStack
++    _rollback_callbacks: list[t.Callable[[], t.Any]]
+ 
+     def __init__(
+         self,
+@@ -516,6 +518,7 @@ class Context:
+         # and both fall back to their default value.
+         self._param_default_explicit = {}
+         self._exit_stack = ExitStack()
++        self._rollback_callbacks = []
+ 
+     @property
+     def protected_args(self) -> list[str]:
+@@ -690,6 +693,15 @@ class Context:
+         """
+         return self._exit_stack.callback(f)
+ 
++    def call_on_rollback(self, f: t.Callable[[], t.Any]) -> t.Callable[[], t.Any]:
++        """Register a function to be called when the context tears down
++        abnormally.
++
++        :param f: The function to execute on abnormal teardown.
++        """
++        self._rollback_callbacks.append(f)
++        return f
++
+     def close(self) -> None:
+         """Invoke all close callbacks registered with
+         :meth:`call_on_close`, and exit all context managers entered
+@@ -709,11 +721,24 @@ class Context:
+ 
+         :return: Whatever ``exit_stack.__exit__()`` returns.
+         """
+-        exit_result = self._exit_stack.__exit__(exc_type, exc_value, tb)
++        rollbacks = self._rollback_callbacks
++        self._rollback_callbacks = []
++
++        is_abnormal = exc_type is not None and not (
++            isinstance(exc_value, Exit) and exc_value.exit_code == 0
++        )
++
++        exit_stack = self._exit_stack
+         # In case the context is reused, create a new exit stack.
+         self._exit_stack = ExitStack()
+ 
+-        return exit_result
++        if is_abnormal and not self.resilient_parsing and rollbacks:
++            rollback_stack = ExitStack()
++            for cb in rollbacks:
++                rollback_stack.callback(cb)
++            exit_stack.enter_context(rollback_stack)
++
++        return exit_stack.__exit__(exc_type, exc_value, tb)
+ 
+     @property
+     def command_path(self) -> str:
+@@ -827,8 +852,12 @@ class Context:
+             Callbacks and context managers registered with :meth:`call_on_close`
+             and :meth:`with_resource` are closed before exiting.
+         """
+-        self.close()
+-        raise Exit(code)
++        exc = Exit(code)
++        if code != 0:
++            self._close_with_exception_info(Exit, exc, None)
++        else:
++            self.close()
++        raise exc
+ 
+     def get_usage(self) -> str:
+         """Helper method to get formatted usage string for the current
+@@ -1738,9 +1767,21 @@ class Group(Command):
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        chain_error_policy: t.Literal["abort", "continue"] = "abort",
+         **kwargs: t.Any,
+     ) -> None:
++        if not isinstance(chain_error_policy, str) or chain_error_policy not in (
++            "abort",
++            "continue",
++        ):
++            raise ValueError(
++                f"chain_error_policy must be 'abort' or 'continue', not {chain_error_policy!r}."
++            )
++        if chain_error_policy == "continue" and not chain:
++            raise TypeError("chain_error_policy='continue' requires chain=True.")
++
+         super().__init__(name, **kwargs)
++        self.chain_error_policy: t.Literal["abort", "continue"] = chain_error_policy
+ 
+         if commands is None:
+             commands = {}
+@@ -1798,6 +1839,8 @@ class Group(Command):
+                 commands[name] = command.to_info_dict(sub_ctx)
+ 
+         info_dict.update(commands=commands, chain=self.chain)
++        if self.chain:
++            info_dict["chain_error_policy"] = self.chain_error_policy
+         return info_dict
+ 
+     def add_command(self, cmd: Command, name: str | None = None) -> None:
+@@ -2065,24 +2108,101 @@ class Group(Command):
+             # Otherwise we make every single context and invoke them in a
+             # chain.  In that case the return value to the result processor
+             # is the list of all invoked subcommand's results.
+-            contexts = []
+-            while args:
+-                cmd_name, cmd, args = self.resolve_command(ctx, args)
+-                assert cmd is not None
+-                sub_ctx = cmd.make_context(
+-                    cmd_name,
+-                    args,
+-                    parent=ctx,
+-                    allow_extra_args=True,
+-                    allow_interspersed_args=False,
+-                )
+-                contexts.append(sub_ctx)
+-                args, sub_ctx.args = sub_ctx.args, []
++            contexts: list[Context] = []
++            try:
++                while args:
++                    cmd_name, cmd, args = self.resolve_command(ctx, args)
++                    assert cmd is not None
++                    sub_ctx = cmd.make_context(
++                        cmd_name,
++                        args,
++                        parent=ctx,
++                        allow_extra_args=True,
++                        allow_interspersed_args=False,
++                    )
++                    contexts.append(sub_ctx)
++                    args, sub_ctx.args = sub_ctx.args, []
++            except BaseException as exc:
++                for sub_ctx in reversed(contexts):
++                    sub_ctx._close_with_exception_info(
++                        type(exc), exc, exc.__traceback__
++                    )
++                raise
++
++            if self.chain_error_policy == "continue":
++                results: list[tuple[int, str, t.Any]] = []
++                failures: list[tuple[int, str, BaseException]] = []
++                torn_down: set[int] = set()
++
++                for pos, sub_ctx in enumerate(contexts, start=1):
++                    stage_name = sub_ctx.info_name or sub_ctx.command.name or ""
++                    try:
++                        with sub_ctx.scope(cleanup=False):
++                            res = sub_ctx.command.invoke(sub_ctx)
++                        results.append((pos, stage_name, res))
++                    except Exit as exc:
++                        if exc.exit_code == 0:
++                            for p, sctx in enumerate(contexts, start=1):
++                                if p not in torn_down:
++                                    torn_down.add(p)
++                                    sctx.close()
++                            if failures:
++                                raise ChainError(failures, results) from None
++                            raise
++                        torn_down.add(pos)
++                        sub_ctx._close_with_exception_info(
++                            Exit, exc, exc.__traceback__
++                        )
++                        failures.append((pos, stage_name, exc))
++                    except (ClickException, Abort) as exc:
++                        torn_down.add(pos)
++                        sub_ctx._close_with_exception_info(
++                            type(exc), exc, exc.__traceback__
++                        )
++                        failures.append((pos, stage_name, exc))
++                    except BaseException as exc:
++                        for p, sctx in reversed(list(enumerate(contexts, start=1))):
++                            if p not in torn_down:
++                                torn_down.add(p)
++                                sctx._close_with_exception_info(
++                                    type(exc), exc, exc.__traceback__
++                                )
++                        raise
++
++                for p, sctx in enumerate(contexts, start=1):
++                    if p not in torn_down:
++                        torn_down.add(p)
++                        sctx.close()
++
++                if failures:
++                    raise ChainError(failures, results)
++
++                return _process_result([r for _, _, r in results])
+ 
+             rv = []
+             for sub_ctx in contexts:
+-                with sub_ctx:
+-                    rv.append(sub_ctx.command.invoke(sub_ctx))
++                try:
++                    with sub_ctx.scope(cleanup=False):
++                        rv.append(sub_ctx.command.invoke(sub_ctx))
++                except Exit as exc:
++                    if exc.exit_code == 0:
++                        for sctx in contexts:
++                            sctx.close()
++                        raise
++                    for sctx in reversed(contexts):
++                        sctx._close_with_exception_info(
++                            type(exc), exc, exc.__traceback__
++                        )
++                    raise
++                except BaseException as exc:
++                    for sctx in reversed(contexts):
++                        sctx._close_with_exception_info(
++                            type(exc), exc, exc.__traceback__
++                        )
++                    raise
++
++            for sctx in contexts:
++                sctx.close()
+             return _process_result(rv)
+ 
+     def resolve_command(
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..9a5fe57 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -376,3 +376,48 @@ class Exit(RuntimeError):
+ 
+     def __init__(self, code: int = 0) -> None:
+         self.exit_code = code
++
++
++class ChainError(ClickException):
++    """Raised when one or more stages fail in a chained group with
++    ``chain_error_policy="continue"``.
++    """
++
++    failures: list[tuple[int, str, BaseException]]
++    results: list[tuple[int, str, t.Any]]
++    exit_code: int  # type: ignore[misc]
++
++    def __init__(
++        self,
++        failures: cabc.Sequence[tuple[int, str, BaseException]],
++        results: cabc.Sequence[tuple[int, str, t.Any]],
++    ) -> None:
++        self.failures = list(failures)
++        self.results = list(results)
++
++        if self.failures:
++            first_exc = self.failures[0][2]
++            if isinstance(first_exc, ClickException):
++                self.exit_code = first_exc.exit_code
++            elif isinstance(first_exc, Abort):
++                self.exit_code = 1
++            elif isinstance(first_exc, Exit):
++                self.exit_code = first_exc.exit_code
++            else:
++                self.exit_code = 1
++        else:
++            self.exit_code = 1
++
++        lines = [f"Chain failed in {len(self.failures)} command(s):"]
++        for position, name, exc in self.failures:
++            if isinstance(exc, ClickException):
++                detail = exc.format_message()
++            elif isinstance(exc, Abort):
++                detail = "Aborted!"
++            elif isinstance(exc, Exit):
++                detail = f"Exited with code {exc.exit_code}."
++            else:
++                detail = str(exc)
++            lines.append(f"  - {name} (stage {position}): {detail}")
++
++        super().__init__("\n".join(lines))
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..5fd129e 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -993,12 +993,22 @@ class File(ParamType[t.IO[t.Any]]):
+         try:
+             lazy = self.resolve_lazy_flag(value)
+ 
++            if ctx is not None and ctx.resilient_parsing and self.atomic:
++                lf = _LazyFile(
++                    value, self.mode, self.encoding, self.errors, atomic=self.atomic
++                )
++                return t.cast("t.IO[t.Any]", lf)
++
+             if lazy:
+                 lf = _LazyFile(
+                     value, self.mode, self.encoding, self.errors, atomic=self.atomic
+                 )
+ 
+                 if ctx is not None:
++                    if self.atomic:
++                        ctx.call_on_rollback(
++                            lambda lf=lf: lf.close_intelligently(delete=True)
++                        )
+                     ctx.call_on_close(lf.close_intelligently)
+ 
+                 return t.cast("t.IO[t.Any]", lf)
+@@ -1014,6 +1024,11 @@ class File(ParamType[t.IO[t.Any]]):
+             # type is used with prompts.
+             if ctx is not None:
+                 if should_close:
++                    if self.atomic:
++                        from ._compat import _AtomicFile
++
++                        if isinstance(f, _AtomicFile):
++                            ctx.call_on_rollback(lambda f=f: f.close(delete=True))
+                     ctx.call_on_close(_safecall(f.close))
+                 else:
+                     ctx.call_on_close(_safecall(f.flush))
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..c6399ed 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -168,17 +168,23 @@ class _LazyFile:
+         self._f = rv
+         return rv
+ 
+-    def close(self) -> None:
++    def close(self, delete: bool = False) -> None:
+         """Closes the underlying file, no matter what."""
+         if self._f is not None:
++            if delete:
++                from ._compat import _AtomicFile
++
++                if isinstance(self._f, _AtomicFile):
++                    self._f.close(delete=True)
++                    return
+             self._f.close()
+ 
+-    def close_intelligently(self) -> None:
++    def close_intelligently(self, delete: bool = False) -> None:
+         """This function only closes the file if it was opened by the lazy
+         file wrapper.  For instance this will never close stdin.
+         """
+         if self.should_close:
+-            self.close()
++            self.close(delete=delete)
+ 
+     def __enter__(self) -> _LazyFile:
+         return self
+@@ -189,7 +195,7 @@ class _LazyFile:
+         exc_value: BaseException | None,
+         tb: TracebackType | None,
+     ) -> None:
+-        self.close_intelligently()
++        self.close_intelligently(delete=exc_type is not None)
+ 
+     def __iter__(self) -> cabc.Iterator[t.AnyStr]:
+         self.open()

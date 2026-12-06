@@ -82,6 +82,14 @@ def main() -> int:
     if "<!-- ladder:start -->" in s:
         s = re.sub(r"<!-- ladder:start -->.*?<!-- ladder:end -->", lambda _: block, s, flags=re.S)
         readme.write_text(s, encoding="utf-8", newline="\n")
+    card = ROOT / "DATASET_CARD.md"
+    c = card.read_text(encoding="utf-8")
+    sm = d["summary"]
+    c2 = re.sub(r"solved \d+/\d+ attempts; single-shot API models (\(`taskmint\.selfsolve`, at most 4 rounds\)) solved \d+/\d+; \d+ of (\d+) tasks",
+                lambda m: (f"solved {sm['agent_solved']}/{sm['agent_attempts']} attempts; single-shot API models {m.group(1)} solved "
+                           f"{sm['single_shot_solved']}/{sm['single_shot_attempts']}; {sm['separating']} of {m.group(2)} tasks"), c)
+    if c2 != c:
+        card.write_text(c2, encoding="utf-8", newline="\n")
     print(table(d))
     return 0
 

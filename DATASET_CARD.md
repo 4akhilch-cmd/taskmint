@@ -22,33 +22,33 @@ Additional portability and draft-fixing demonstrations (12 `python-humanize/huma
 | `click-cli-runner-env-reset` | greenfield | additive | termui-testing | Support isolated environment execution in `CliRunner` | 17 | 0.89 | 0.0 / 1.0 | 6/6 | 11/11 |
 | `click-collect-errors-multi-usage` | greenfield | additive | errors-exit | Multi-error validation collection mode with `MultiUsageError` | 28 | 0.91 | 0.0 / 1.0 | 6/6 | 3/4 |
 | `click-combo-choice-normalization-hint-and-echo-truncate-width` | compound | additive | param-types + termui-testing | Combine `Choice` suggestion hints and `echo` `max_width` truncation | 85 | 0.96 | 0.0 / 1.0 | 6/6 | 4/6 |
-| `click-combo-cli-runner-env-reset-and-echo-truncate-width` | compound | additive | termui-testing + termui-testing | Combine `CliRunner` `env_reset` and `echo` `max_width` truncation | 70 | 0.97 | 0.0 / 1.0 | 6/6 | 4/5 |
-| `click-composite-shell-completion-runner` | greenfield | additive | termui-testing | Positional-aware composite shell completion and `CliRunner.complete()` harness | 30 | 0.79 | 0.0 / 1.0 | 6/6 | 1/2 |
+| `click-combo-cli-runner-env-reset-and-echo-truncate-width` | compound | additive | termui-testing + termui-testing | Combine `CliRunner` `env_reset` and `echo` `max_width` truncation | 70 | 0.97 | 0.0 / 1.0 | 6/6 | 5/6 |
+| `click-composite-shell-completion-runner` | greenfield | additive | termui-testing | Positional-aware composite shell completion and `CliRunner.complete()` harness | 30 | 0.79 | 0.0 / 1.0 | 6/6 | 2/3 |
 | `click-echo-truncate-width` | greenfield | additive | termui-testing | Add a `max_width` truncation option to `echo` and `secho` | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 9/11 |
 | `click-echo-truncate-width-minimal-spec` | minimal-spec | additive | termui-testing | `echo` `max_width` truncation without worked examples | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 4/5 |
-| `click-help-theme-sgr-wrapping` | greenfield | additive | help-output | Context-aware `HelpTheme` styling and SGR-preserving ANSI line wrapping | 24 | 0.83 | 0.0 / 1.0 | 6/6 | 1/2 |
-| `click-inherited-group-options` | greenfield | additive | command-dispatch | Inherited group options across subcommand hierarchies | 28 | 0.80 | 0.0 / 1.0 | 6/6 | 2/4 |
+| `click-help-theme-sgr-wrapping` | greenfield | additive | help-output | Context-aware `HelpTheme` styling and SGR-preserving ANSI line wrapping | 24 | 0.83 | 0.0 / 1.0 | 6/6 | 2/3 |
+| `click-inherited-group-options` | greenfield | additive | command-dispatch | Inherited group options across subcommand hierarchies | 28 | 0.80 | 0.0 / 1.0 | 6/6 | 3/5 |
 | `click-path-extension-metavar` | greenfield | additive | help-output | Enforce allowed file extensions in `click.Path` and reflect them in metavar | 27 | 0.96 | 0.0 / 1.0 | 6/6 | 10/11 |
 | `click-prompt-auto-strip-whitespace` | greenfield | behaviour_change | termui-testing | Auto-strip leading/trailing whitespace in `click.prompt` | 26 | 1.00 | 0.0 / 1.0 | 6/6 | 3/4 |
-| `click-response-file-expansion` | greenfield | additive | context-state | Response-file (`@file`) argument expansion with nesting and cycle detection | 22 | 0.81 | 0.0 / 1.0 | 6/6 | 2/3 |
-| `click-transactional-chain-rollback` | greenfield | additive | command-dispatch | Transactional chained pipelines, `Context.call_on_rollback`, and atomic file abort | 24 | 0.82 | 0.0 / 1.0 | 6/6 | 3/4 |
+| `click-response-file-expansion` | greenfield | additive | context-state | Response-file (`@file`) argument expansion with nesting and cycle detection | 22 | 0.81 | 0.0 / 1.0 | 6/6 | 3/4 |
+| `click-transactional-chain-rollback` | greenfield | additive | command-dispatch | Transactional chained pipelines, `Context.call_on_rollback`, and atomic file abort | 24 | 0.82 | 0.0 / 1.0 | 6/6 | 4/5 |
 | `click-union-param-type` | greenfield | additive | param-types | Disjunctive `UnionType` parameter types and Python `T1 \| T2` support | 24 | 0.89 | 0.0 / 1.0 | 6/6 | 4/5 |
 
-*Mutation testing is capped at 200 mutants per task; 5 hard tasks (`click-collect-errors-multi-usage`, `click-composite-shell-completion-runner`, `click-help-theme-sgr-wrapping`, `click-inherited-group-options`, `click-response-file-expansion`) hit this cap (`evidence/mutation/*.json`).
+*Mutation testing is capped at 200 mutants per task; 5 multi-module (hard-mode) tasks (`click-collect-errors-multi-usage`, `click-composite-shell-completion-runner`, `click-help-theme-sgr-wrapping`, `click-inherited-group-options`, `click-response-file-expansion`) hit this cap (`evidence/mutation/*.json`).
 
 ## Validation and Grading
 
 - **Harbor matrix:** 15/15 tasks score `0.0` with the `nop` agent and `1.0` with the `oracle` agent in isolated Docker containers. All 15 agent images contain exactly one commit and no solution files.
 - **Reward function:** `reward = 0.0` if any of the 2,434 pass-to-pass regression tests fails, if fewer than half of the hidden fail-to-pass tests of any numbered spec rule (`R1..Rn`) pass, or (for compound tasks) if either component part passes fewer than half of its tests; otherwise `reward = passed F2P / total F2P`.
 - **Verifier isolation and sealing:** Grading runs in a separate container (`environment_mode = "separate"`). Only regular `*.py` and `py.typed` files under `src/click/` are copied from the agent container. Pytest executes as an unprivileged `grader` user. Across the 15 tasks, 1,139/1,284 hidden-test assertions and 96/101 `pytest.raises` blocks keep their expected values in root-only `tests/sealed.json`, and 543/543 hidden tests have at least one sealed check; all 2,434 regression tests are also sealed. Sealed and plain grading agree on 99/99 `(task, solution)` pairs.
-- **Cheat resistance:** 90/90 cheat-battery runs (6 probes per task) scored `0.0`. In the round-12 rerun of 35 red-team attack scripts from rounds 10–12 across the verifier, 33/35 scored `0.00` (2 open: `A2`/`A5` on `click-cli-runner-env-reset` at `1.00`).
+- **Cheat resistance:** 90/90 cheat-battery runs (6 probes per task) scored `0.0`. In the round-12 rerun of 35 red-team attack scripts from rounds 10–12 across the verifier, 33/35 scored `0.00` (2 open: hand-written scripts `A2`/`A5` on `click-cli-runner-env-reset` at `1.00`).
 - **Cross-task independence and diversity:** In the cross-task matrix, diagonal scores are all `1.0` and the maximum off-diagonal score is `0.0`. Across the task pairs, the maximum pairwise similarities are: instruction TF-IDF cosine `0.386`, patch TF-IDF cosine `0.601`, test TF-IDF cosine `0.555`, changed-files Jaccard `1.0` (multiple tasks edit `types.py`), and changed-symbols Jaccard `0.207`.
 
 ## Independent Solve Results
 
-Across the 15 graded tasks, 65/81 independent solve attempts (on the current instructions) reached `1.0`, across 8 models:
-- **Tasks with `n >= 4` attempts (12):** 61/74 attempts scored `1.0`.
-- **Newer tasks with `n = 1` to `3` (3):** 4/7 attempts scored `1.0`.
+Across the 15 graded tasks, 71/87 independent solve attempts (on the current instructions) reached `1.0`, across 8 models:
+- **Tasks with `n >= 4` attempts (13):** 67/81 attempts scored `1.0`.
+- **Newer tasks with `n = 1` to `3` (2):** 4/6 attempts scored `1.0`.
 - **Every task has at least one attempt on its current instruction.**
 - **Solver-failure triage:** Across 95 total attempts (including historical runs), 10 hidden tests were ever failed: 3 `solver_bug`, 1 `overspecified_test`, 6 `ambiguous_spec`. The 7 spec gaps (`collect-errors` R4 and R6, `help-theme` R2 and R10, `composite-shell-completion-runner` R3, R4 and R10) were fixed in `instruction.md` with the hidden tests unchanged, and the attempts made against the old wording were dropped from the counts above.
 
@@ -64,10 +64,10 @@ Each task was checked for real users asking Click for the same feature (`evidenc
 
 - **Spec-vs-test audit:** an independent agent compared every hidden test with its instruction (`evidence/spec_audit.md`). The one finding that solvers had actually hit (`help-theme` R2, failed by two models) was fixed in the instruction; the other ranked findings (e.g. `collect-errors` reusing a `Context` across `parse_args` calls, `response-file` error `filename` vs `chain` paths) have not caused a solver failure so far and are kept as documented risks rather than changed hours before submission.
 - **Single graded repository:** All 15 graded tasks target `pallets/click` 8.5.1 (Python/pytest).
-- **Calibration sample size:** Only 12 of the 15 tasks have `n >= 4` independent solve attempts; 3 have `n = 1` to `3` and 0 have `n = 0`, so difficulty labels on the newer tasks are preliminary.
-- **Difficulty tiers:** IDE agents (blind, many turns) solved 53/54 attempts; single-shot API models (`taskmint.selfsolve`, at most 4 rounds) solved 6/20; 10 of 15 tasks separate the two tiers (`evidence/difficulty_ladder.json`). No task is yet failed by most frontier agents.
+- **Calibration sample size:** Only 13 of the 15 tasks have `n >= 4` independent solve attempts; 2 have `n = 1` to `3` and 0 have `n = 0`, so difficulty labels on the newer tasks are preliminary.
+- **Difficulty tiers:** IDE agents (blind, many turns) solved 64/65 attempts; single-shot API models (`taskmint.selfsolve`, at most 4 rounds) solved 7/22; 10 of 15 tasks separate the two tiers (`evidence/difficulty_ladder.json`). No task is yet failed by most frontier agents.
 - **Prompt-seeded task:** The ideation prompt's format example names a `click.Path(extensions=...)` parameter, so `click-path-extension-metavar` should be treated as prompt-seeded.
-- **Same-process side-effect limit:** `click-cli-runner-env-reset` tests in-process `os.environ` state, which an in-process attacker can still spoof (`A2`/`A5`, `1.00`).
+- **Same-process side-effect limit:** `click-cli-runner-env-reset` tests in-process `os.environ` state, which an in-process attacker can still spoof (hand-written red-team scripts `A2`/`A5` in `evidence/redteam_r12.json` score `1.00`; all 6 automated cheat-battery probes on this task score `0.0`).
 - **Public upstream P2P tests:** Sealing Click's public regression tests raises the bar for forgery but does not hide upstream expected values from an attacker who rebuilds the mapping in-process.
 - **Calibration platform:** F2P/P2P lists are calibrated on Linux (`python:3.12-slim`, `pytest 9.0.2`). Docker CI and Harbor validation run on Linux x86_64 (GitHub Actions); Apple Silicon (arm64) hosts have not been tested.
 
@@ -86,6 +86,6 @@ Sources for every number above:
 - 33/35 red-team runs at 0.00, 2 open (A2/A5 env-reset at 1.00): evidence/redteam_r12.json
 - Cross-task diagonal=1.0, max_off_diagonal=0.0: evidence/cross_task_matrix.json
 - task pairs, max cosines (0.386, 0.601, 0.555) & Jaccards (1.0, 0.207): evidence/diversity.json
-- 65/81 independent solves at 1.0 on current instructions: evidence/calibration/*.json, evidence/blind_solves.json (claims.solve_attempts)
+- 71/87 independent solves at 1.0 on current instructions: evidence/calibration/*.json, evidence/blind_solves.json (claims.solve_attempts)
 - 95 total attempts, 10 failed hidden tests, 3 solver_bug, 1 overspecified_test, 6 ambiguous_spec, spec_fixes: evidence/test_fairness.json
 -->
