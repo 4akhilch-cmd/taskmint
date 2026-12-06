@@ -6,6 +6,8 @@ solution, hidden fail-to-pass tests and the repository's full pass-to-pass regre
 the hidden tests' expected values out of the agent's reach, and every task is attacked in real Harbor runs by a
 battery of cheating agents with root in their container.
 
+**Live evidence dashboard:** https://4akhilch-cmd.github.io/taskmint/dashboard/ (every number is read from `evidence/`).
+
 **Graded submission:** the 15 task packages in [`tasks/`](tasks/), all on pallets/click 8.5.1 at
 `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (BSD-3-Clause), all new-feature tasks that start from that clean commit:
 12 generated features, 2 two-feature tasks and 1 spec with its worked examples removed.
@@ -27,7 +29,8 @@ a modified checkout and are therefore outside Track 1's rules. They went through
 
 ## 60-second inspection path
 
-1. **Dashboard (no install):** `python -m http.server 8790`, then open http://127.0.0.1:8790/dashboard/. Start at
+1. **Dashboard (no install):** open https://4akhilch-cmd.github.io/taskmint/dashboard/ (or locally: `python -m http.server 8790`,
+   then http://127.0.0.1:8790/dashboard/). Start at
    *Verifier vs cheaters*, then open any task page for its spec, reference diff, hidden tests and mutation survivors.
 2. **One Harbor package:** [`tasks/click-choice-normalization-hint/`](tasks/click-choice-normalization-hint/)
    (`instruction.md` is all the agent sees; `tests/` and `solution/` stay in the verifier).
