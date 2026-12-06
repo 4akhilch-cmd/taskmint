@@ -212,7 +212,7 @@ solver's diff, the test source and the spec. A judge model then classifies it as
 `solver_bug` is a defect to fix. Over 92 solve attempts 9 hidden tests were ever failed (`evidence/test_fairness.json`):
 3 `solver_bug`, 1 `overspecified_test`, 5 `ambiguous_spec`. Example solver bug: on `choice`,
 `test_r5_distance_three_no_suggestion` failed because the solver accepted ties at distance 3, which R5 forbids.
-Three of the five spec gaps came from the hard tasks and were found when a second solver missed the same tests a first
+Three of the six spec gaps came from the hard tasks and were found when a second solver missed the same tests a first
 solver had missed (an earlier automatic judge had called them solver bugs; a re-triage with the full spec, test and
 diff disagreed, and a hand check agreed with the re-triage): `collect-errors` R4 never said whether a `nargs > 1`
 option that records `BadOptionUsage` still consumes its partial values, R6 never stated what a direct
@@ -225,6 +225,12 @@ solve on the fixed spec then missed one R4 check: R4 never said whether an optio
 Each was fixed by adding one sentence or clause to `instruction.md`; the hidden tests did not change, and the 10
 attempts made against the old wording no longer count towards solve rates. The same task's instruction also had
 7 em dashes garbled by a cp1252 round trip at generation time; they were repaired (text otherwise unchanged).
+The sixth came from an independent spec-vs-test audit of all 15 tasks (`evidence/spec_audit.md`): it ranked
+`help-theme` `test_r2_wrap_empty_lines_and_raw_blocks_stay_unstyled` the riskiest test, and two models (new-8, hydrogen-4) had
+failed it. It had been triaged as a solver bug; Click's own `wrap_text` wraps paragraphs independently, so reading R2 per paragraph
+is reasonable, and the verdict was changed to `ambiguous_spec`. R2 now says SGR state carries across paragraph separators and ``
+block newlines; the test is unchanged and the task's earlier attempts no longer count. The audit's other findings have not caused a
+solver failure and are listed as risks in `DATASET_CARD.md`.
 
 ### Failure analysis of the factory itself (5 Dec)
 

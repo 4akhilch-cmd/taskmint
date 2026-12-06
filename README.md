@@ -275,7 +275,7 @@ prompts: that is how python-humanize was added.
 | Yield | 63 ideas -> 54 novel (absent upstream) -> 31 attempted -> 13 passed every gate unattended -> 22 shipped after repair/review (12 graded Click + 10 Humanize); 7 more derived variants (3 graded Click, 4 in `extras/`) | rejection reason per candidate in `evidence/funnel.json` |
 | Human review | 12 review rounds (the last four were red-team attacks with working cheat scripts); every finding either fixed (with a factory test) or listed as open in TECHNICAL.md; each edit re-verified by `taskmint recheck` and CI | `review/REDTEAM_R*.md`, `evidence/redteam_r10.json`, `evidence/redteam_r12.json` |
 | Validation cost | one CI job per task, all in parallel (Linux calibration, nop, oracle, cheat probes), free on GitHub Actions | `.github/workflows/validate.yml`, `evidence/validation_matrix.json`, `evidence/harbor-logs/` |
-| Difficulty | the five original click tasks are easy: 37/41 solves across five models. Hard mode (reference patch >= 60 lines or >= 40 across 2 files) shipped 7 click tasks; their solve counts are still small (see the per-task table); solver misses on them exposed 5 spec gaps, now fixed | per-attempt results in `evidence/blind_solves.json` and `evidence/calibration/` |
+| Difficulty | the five original click tasks are easy: 37/41 solves across five models. Hard mode (reference patch >= 60 lines or >= 40 across 2 files) shipped 7 click tasks; their solve counts are still small (see the per-task table); solver misses on them and an independent spec audit exposed 6 spec gaps, now fixed | per-attempt results in `evidence/blind_solves.json` and `evidence/calibration/` |
 
 Why generated feature tasks rather than mined pull requests:
 
