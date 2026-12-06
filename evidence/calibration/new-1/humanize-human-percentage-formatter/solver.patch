@@ -1,0 +1,89 @@
+diff --git a/src/humanize/__init__.py b/src/humanize/__init__.py
+index 4f54bc4..d496e76 100644
+--- a/src/humanize/__init__.py
++++ b/src/humanize/__init__.py
+@@ -22,6 +22,7 @@ from humanize.number import (
+     intword,
+     metric,
+     ordinal,
++    percentage,
+     scientific,
+ )
+ from humanize.time import (
+@@ -52,6 +53,7 @@ __all__ = [
+     "naturalsize",
+     "naturaltime",
+     "ordinal",
++    "percentage",
+     "precisedelta",
+     "scientific",
+     "thousands_separator",
+diff --git a/src/humanize/number.py b/src/humanize/number.py
+index e5a2612..32ac560 100644
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -612,3 +612,64 @@ def metric(value: float, unit: str = "", precision: int = 3) -> str:
+         space = " "
+ 
+     return f"{value_}{space}{ordinal_}{unit}"
++
++
++def percentage(
++    value: int | float | Decimal,
++    *,
++    precision: int = 1,
++    from_ratio: bool = True,
++    strip_zeros: bool = False,
++    clamp_extremes: bool = False,
++    signed: bool = False,
++) -> str:
++    """Format a ratio or percentage value as a localized percentage string."""
++    import math
++    from decimal import ROUND_HALF_UP, Decimal, localcontext
++
++    if isinstance(value, bool) or not isinstance(value, (int, float, Decimal)):
++        msg = "value must be an int, float, or Decimal"
++        raise TypeError(msg)
++
++    if isinstance(value, float) and not math.isfinite(value):
++        msg = "value must be finite"
++        raise ValueError(msg)
++    if isinstance(value, Decimal) and not value.is_finite():
++        msg = "value must be finite"
++        raise ValueError(msg)
++
++    if isinstance(precision, bool) or not isinstance(precision, int) or precision < 0:
++        msg = "precision must be a non-negative integer"
++        raise ValueError(msg)
++
++    dec = value if isinstance(value, Decimal) else Decimal(str(value))
++    pct = dec * Decimal(100) if from_ratio else dec
++    step = Decimal(10) ** -precision
++    dec_sep = decimal_separator()
++
++    with localcontext() as ctx:
++        ctx.prec = max(ctx.prec, len(pct.as_tuple().digits) + precision + 10)
++        rounded = pct.quantize(step, rounding=ROUND_HALF_UP)
++
++    if clamp_extremes:
++        if 0 < pct < step:
++            step_str = format(step, f".{precision}f").replace(".", dec_sep)
++            return f"<{step_str}%"
++        if pct < 100 and rounded == 100:
++            upper_str = format(Decimal(100) - step, f".{precision}f").replace(
++                ".", dec_sep
++            )
++            return f">{upper_str}%"
++
++    if rounded == 0:
++        rounded = Decimal(0).quantize(step)
++
++    num_str = format(rounded, f".{precision}f")
++    if strip_zeros and precision > 0 and "." in num_str:
++        num_str = num_str.rstrip("0").rstrip(".")
++    num_str = num_str.replace(".", dec_sep)
++
++    if signed and rounded > 0:
++        num_str = f"+{num_str}"
++
++    return f"{num_str}%"

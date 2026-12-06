@@ -24,7 +24,7 @@ When `strict=False` (default), `intcomma`, `intword`, `metric`, and `scientific`
 When `strict=True`, passing `None` or a `bool` (`True`/`False`) as `value` to any of the four functions raises `TypeError` with exact message `value must be a real number, not bool or None`. Passing any other non-numeric, non-`str` type (such as `list`, `dict`, `complex`, or `object()`) raises `TypeError`.
 
 **R3. Rejection of non-finite values (`strict=True`).**
-When `strict=True`, passing any non-finite numeric value—`float("nan")`, `float("inf")`, `float("-inf")`, `Decimal("NaN")`, `Decimal("sNaN")`, `Decimal("Infinity")`, `Decimal("-Infinity")`, or case-insensitive strings such as `"nan"`, `"inf"`, `"+inf"`, `"-inf"`, `"Infinity"`, `"-Infinity"` (with optional surrounding whitespace)—to any of the four functions raises `ValueError` with exact message `value must be a finite number`.
+When `strict=True`, passing any non-finite numeric value—`float("nan")`, `float("inf")`, `float("-inf")`, `Decimal("NaN")`, `Decimal("sNaN")`, `Decimal("Infinity")`, `Decimal("-Infinity")`, or case-insensitive strings such as `"nan"`, `"inf"`, `"+inf"`, `"-inf"`, `"Infinity"`, `"-Infinity"` (with optional surrounding whitespace)—to any of the four functions raises `ValueError` with exact message `value must be a finite number`. This includes any other object that defines `__float__` (for example a user class whose `__float__` returns `float("inf")`): such objects are judged by their `float()` value.
 
 **R4. Rejection of unparseable strings (`strict=True`).**
 When `strict=True`, passing an unparseable string (such as `"abc"`, `""`, or `"   "`) to any of the four functions raises `ValueError` with a non-empty descriptive message rather than returning the original string.
@@ -36,6 +36,7 @@ When `strict=True`, passing a negative `ndigits` (`ndigits < 0`) to `intcomma`, 
 When `strict=True`:
 - Valid finite `int`, `float`, and `Decimal` values (including `0`, `-0.0`, negative numbers, and large integers such as `10**400` in `intcomma` and `10**100` in `intword`) produce output identical to `strict=False`.
 - Valid finite numeric strings produce output identical to `strict=False` for `intcomma` (including thousands/decimal separators), `intword` (integer strings), and `scientific`, and in `metric` parse as finite floats matching `metric(float(value), unit=unit, precision=precision)`.
+- Any other object that defines `__float__` and has a finite `float()` value (for example `fractions.Fraction(3000, 2)`) is accepted and formatted exactly as its `float()` value would be (`intword(Fraction(3000, 2), strict=True) == "1.5 thousand"`).
 
 ## Examples
 

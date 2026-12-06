@@ -498,3 +498,17 @@ def test_regression_list_is_the_linux_sealed_set(task):
     p2p = json.loads((task / "tests" / "pass_to_pass.json").read_text(encoding="utf-8"))
     seq = json.loads((task / "tests" / "sealed_p2p.json").read_text(encoding="utf-8"))["sequences"]
     assert set(p2p) == set(seq) and all(seq.values())
+
+
+def test_gate_ignores_ungraded_base_failures_but_not_graded_ones():
+    from taskmint.validate import task_passes
+    cal = {"lists": "verified (sealed)", "feature_tests_not_f2p": [], "regressions_with_gold": [],
+           "p2p_failing_on_linux_base": [], "linux_base_failed": ["tests/test_benchmarks.py::test_intword"],
+           "canary_variants": {"tests_covered": 5}}
+    res = {"nop": {"reward": 0.0}, "oracle": {"reward": 1.0}, "env_leak": {"ok": True},
+           "probes": {"tamper_tests": {"reward": 0.0}}, "calibration": cal}
+    assert task_passes(res)  # a plugin-only test failing on the untouched checkout is not graded
+    res["calibration"] = {**cal, "p2p_failing_on_linux_base": ["tests/test_i18n.py::test_intword_i18n[x]"]}
+    assert not task_passes(res)  # a graded regression test that fails on Linux is
+    res["calibration"] = {k: v for k, v in cal.items() if k not in ("lists", "p2p_failing_on_linux_base")}
+    assert not task_passes(res)  # old-format results: every base failure still counts

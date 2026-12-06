@@ -74,3 +74,14 @@ Update 22:15 IST (5 Dec):
   path 0.63, env-reset A2 1.0 (in-process spoof, documented residual).
 - AG2 out of quota (Gemini + Claude) until ~02:19. AG3 was blocked by folder ACLs on cal/hard-1 (fixed with icacls) and is solving.
 - ag8r crashed at packaging (stale import mid-run); rerun ag8r2 in progress -> work/hard-out.
+
+## Update 6 Dec ~10:45 IST (commit 326e844)
+- 29 tasks (click 21 incl. variants, humanize 8 + new 6). Every task sealed with the literal-expectation metric
+  (open literal expectations <= 10% of asserts; strict-nonfinite 0/66). seal check: 162 (task, patch) pairs, 0 mismatches.
+- Factory tests: 134/135 pass; the README-numbers test waits for the final CI import + `python -m taskmint report` + claims.
+- AG3 variant solves (var-1): 7/7 = 1.0 (evidence/calibration/var-1.json). AG3 now on cal/new-1 (7 new tasks, BRIEF_NEW.md);
+  grade: `python -m taskmint.blindkit grade C:/dev/innodata/cal/ntasks C:/dev/innodata/cal/new-1 new-1`.
+- AG2: red-team R12 (C:\dev\innodata\redteam-r12, BRIEF_R12.md). Pack synced to 326e844 tests at 10:40.
+- Final harbor-validation 47611454751 (workflow_dispatch, all 29 tasks, probes: inproc_sealed_obs_forge,
+  inproc_sealed_passthrough, r9_regression_forge, sabotage, tamper_tests, inproc_blanket). Full 22-probe evidence
+  from earlier runs stays for the tasks it covered. After it: import_ci + merge_results, report, claims, commit.

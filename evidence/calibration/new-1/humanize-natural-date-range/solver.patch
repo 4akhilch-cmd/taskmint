@@ -1,0 +1,130 @@
+diff --git a/src/humanize/__init__.py b/src/humanize/__init__.py
+index 4f54bc4..40de504 100644
+--- a/src/humanize/__init__.py
++++ b/src/humanize/__init__.py
+@@ -28,6 +28,7 @@ from humanize.time import (
+     naturaldate,
+     naturalday,
+     naturaldelta,
++    naturalrange,
+     naturaltime,
+     precisedelta,
+ )
+@@ -49,6 +50,7 @@ __all__ = [
+     "naturaldate",
+     "naturalday",
+     "naturaldelta",
++    "naturalrange",
+     "naturalsize",
+     "naturaltime",
+     "ordinal",
+diff --git a/src/humanize/time.py b/src/humanize/time.py
+index ea91b88..7fb7d90 100644
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -24,6 +24,7 @@ __all__ = [
+     "naturaldate",
+     "naturalday",
+     "naturaldelta",
++    "naturalrange",
+     "naturaltime",
+     "precisedelta",
+ ]
+@@ -699,3 +700,97 @@ def _rounding_by_fmt(format: str, value: float) -> float | int:
+         value = float(result)
+ 
+     return value
++
++
++_SHORT_MONTHS = (
++    "",
++    "Jan",
++    "Feb",
++    "Mar",
++    "Apr",
++    "May",
++    "Jun",
++    "Jul",
++    "Aug",
++    "Sep",
++    "Oct",
++    "Nov",
++    "Dec",
++)
++
++
++def naturalrange(
++    start: dt.date | dt.datetime,
++    end: dt.date | dt.datetime,
++    *,
++    separator: str = "\u2013",
++    include_time: bool = False,
++    include_year: bool = True,
++) -> str:
++    """Format a concise date or datetime range with redundant components elided."""
++    import datetime as dt
++
++    if not isinstance(start, dt.date) or not isinstance(end, dt.date):
++        msg = "start and end must be date or datetime objects"
++        raise TypeError(msg)
++
++    if not isinstance(separator, str) or separator == "":
++        msg = "separator must be a non-empty string"
++        raise ValueError(msg)
++
++    start_is_dt = isinstance(start, dt.datetime)
++    end_is_dt = isinstance(end, dt.datetime)
++
++    if include_time and not (start_is_dt and end_is_dt):
++        msg = "include_time requires datetime objects"
++        raise TypeError(msg)
++
++    if start_is_dt and end_is_dt:
++        if (start.tzinfo is None) != (end.tzinfo is None):
++            msg = "cannot mix timezone-aware and naive datetimes"
++            raise ValueError(msg)
++        if end < start:
++            msg = "end must not be earlier than start"
++            raise ValueError(msg)
++    else:
++        start_date = start.date() if start_is_dt else start
++        end_date = end.date() if end_is_dt else end
++        if end_date < start_date:
++            msg = "end must not be earlier than start"
++            raise ValueError(msg)
++
++    m1 = _SHORT_MONTHS[start.month]
++    m2 = _SHORT_MONTHS[end.month]
++    y1 = f"{start.year:04d}"
++    y2 = f"{end.year:04d}"
++    same_day = (start.year, start.month, start.day) == (end.year, end.month, end.day)
++
++    if include_time:
++        assert isinstance(start, dt.datetime) and isinstance(end, dt.datetime)
++        t1 = f"{start.hour:02d}:{start.minute:02d}"
++        t2 = f"{end.hour:02d}:{end.minute:02d}"
++        if same_day:
++            date_str = f"{m1} {start.day}, {y1}" if include_year else f"{m1} {start.day}"
++            if (start.hour, start.minute) == (end.hour, end.minute):
++                return f"{date_str}, {t1}"
++            return f"{date_str}, {t1}{separator}{t2}"
++
++        show_year = include_year or (start.year != end.year)
++        d1_str = f"{m1} {start.day}, {y1}" if show_year else f"{m1} {start.day}"
++        d2_str = f"{m2} {end.day}, {y2}" if show_year else f"{m2} {end.day}"
++        return f"{d1_str}, {t1} {separator} {d2_str}, {t2}"
++
++    if same_day:
++        return f"{m1} {start.day}, {y1}" if include_year else f"{m1} {start.day}"
++
++    if start.year != end.year:
++        return f"{m1} {start.day}, {y1} {separator} {m2} {end.day}, {y2}"
++
++    if start.month == end.month:
++        if include_year:
++            return f"{m1} {start.day}{separator}{end.day}, {y1}"
++        return f"{m1} {start.day}{separator}{end.day}"
++
++    if include_year:
++        return f"{m1} {start.day} {separator} {m2} {end.day}, {y1}"
++    return f"{m1} {start.day} {separator} {m2} {end.day}"

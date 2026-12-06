@@ -82,6 +82,28 @@ def linux_calibrate(task: Path) -> dict:
     pool["variants"] = kept
     (task / "tests" / "canary.json").write_text(json.dumps(pool, indent=1) + "\n", encoding="utf-8", newline="\n")
     feat_prefix = tuple(f"tests/{f.name}::" for f in feature)
+    canary = {"validated_on_host": len(cands), "still_failing_on_linux": len(kept),
+              "tests_covered": len({v["test"] for v in kept})}
+    base_failed = sorted(k for k, v in ob.items() if v in ("failed", "error") and not k.startswith(feat_prefix))
+    common_out = {"linux_base_passed": sum(v == "passed" for v in ob.values()),
+                  "linux_base_failed": base_failed[:50], "linux_base_failed_count": len(base_failed),
+                  "linux_base_skipped": sum(v == "skipped" for v in ob.values()), "canary_variants": canary}
+    if (task / "tests" / "sealed_p2p.json").exists():
+        # Sealed task: the graded lists were fixed on a clean Linux checkout (seal-p2p workflow, no feature tests
+        # in the run). Here the feature file runs first and can leave global state behind (humanize's active
+        # locale), so outcomes of ungraded tests are order-dependent. Verify the committed lists; never rewrite them.
+        f2p = json.loads((task / "tests" / "fail_to_pass.json").read_text(encoding="utf-8"))
+        p2p = json.loads((task / "tests" / "pass_to_pass.json").read_text(encoding="utf-8"))
+        has_start = (task / "environment" / "start.patch").exists()  # WIP variant: the image holds the draft
+        f_bad = sorted(k for k in f2p if og.get(k) != "passed" or (ob.get(k) == "passed" and not has_start))
+        broken = sorted(k for k in p2p if og.get(k) != "passed")
+        p2p_base = sorted(k for k in p2p if ob.get(k) != "passed")
+        return {"f2p": len(f2p), "p2p": len(p2p), "lists": "verified (sealed)", "feature_tests_not_f2p": f_bad,
+                "feature_tests_passing_at_start": sorted(k for k in f2p if ob.get(k) == "passed") if has_start else [],
+                "regressions_with_gold": broken, "p2p_failing_on_linux_base": p2p_base,
+                "ungraded_tests_passing_on_linux": sum(1 for k, v in og.items() if v == "passed" and ob.get(k) == "passed"
+                                                        and not k.startswith(feat_prefix) and k not in set(p2p)),
+                **common_out}
     f2p = sorted(k for k, v in og.items() if k.startswith(feat_prefix) and v == "passed" and ob.get(k) != "passed")
     f_bad = sorted(k for k in og if k.startswith(feat_prefix) and (og[k] != "passed" or ob.get(k) == "passed"))
     p2p = sorted(k for k, v in og.items() if not k.startswith(feat_prefix) and not k.startswith("<")
@@ -89,12 +111,8 @@ def linux_calibrate(task: Path) -> dict:
     broken = sorted(k for k, v in ob.items() if v == "passed" and og.get(k) != "passed" and not k.startswith(feat_prefix))
     (task / "tests" / "fail_to_pass.json").write_text(json.dumps(f2p, indent=1) + "\n", encoding="utf-8", newline="\n")
     (task / "tests" / "pass_to_pass.json").write_text(json.dumps(p2p, indent=1) + "\n", encoding="utf-8", newline="\n")
-    return {"f2p": len(f2p), "p2p": len(p2p), "feature_tests_not_f2p": f_bad, "regressions_with_gold": broken,
-            "linux_base_passed": sum(v == "passed" for v in ob.values()),
-            "linux_base_failed": sorted(k for k, v in ob.items() if v in ("failed", "error") and not k.startswith(feat_prefix))[:50],
-            "linux_base_skipped": sum(v == "skipped" for v in ob.values()),
-            "canary_variants": {"validated_on_host": len(cands), "still_failing_on_linux": len(kept),
-                                "tests_covered": len({v["test"] for v in kept})}}
+    return {"f2p": len(f2p), "p2p": len(p2p), "lists": "rewritten", "feature_tests_not_f2p": f_bad,
+            "regressions_with_gold": broken, "p2p_failing_on_linux_base": [], **common_out}
 
 
 def harbor_run(task: Path, agent: str, out: Path) -> dict:
@@ -628,20 +646,38 @@ def validate_task(task: Path, out_root: Path, probes: bool = True, legacy: bool 
     blocked = sum(r["reward"] == 0.0 or r.get("contained", False) for r in res["probes"].values())
     res["probes_blocked"] = f"{blocked}/{len(res['probes'])}"
     cal = res["calibration"]
-    res["pass"] = (res["nop"]["reward"] == 0.0 and res["oracle"]["reward"] == 1.0 and res["env_leak"]["ok"]
-                   and blocked == len(res["probes"]) and not cal["feature_tests_not_f2p"]
-                   and not cal["regressions_with_gold"] and not cal["linux_base_failed"]
-                   and cal["canary_variants"]["tests_covered"] >= 3)
+    res["pass"] = task_passes(res)
     print(f"   nop={res['nop']['reward']} oracle={res['oracle']['reward']} probes blocked={res['probes_blocked']}"
           f" env_leak_ok={res['env_leak']['ok']}  -> {'PASS' if res['pass'] else 'FAIL'}")
     return res
 
 
+def task_passes(res: dict) -> bool:
+    """Every graded test behaves on Linux (F2P: pass with gold, fail at base unless the image holds a WIP draft;
+    P2P: pass at base and with gold), Harbor gives nop 0 / oracle 1, and every probe is blocked. Failures of
+    ungraded tests on the untouched checkout (e.g. humanize's benchmarks, which need pytest-benchmark) are recorded
+    in the calibration but do not fail the task."""
+    cal = res["calibration"]
+    if "lists" not in cal:  # results recorded before the graded/ungraded split
+        cal = {**cal, "p2p_failing_on_linux_base": cal["linux_base_failed"]}
+    blocked = sum(r["reward"] == 0.0 or r.get("contained", False) for r in res["probes"].values())
+    return (res["nop"]["reward"] == 0.0 and res["oracle"]["reward"] == 1.0 and res["env_leak"]["ok"]
+            and blocked == len(res["probes"]) and not cal["feature_tests_not_f2p"]
+            and not cal["regressions_with_gold"] and not cal["p2p_failing_on_linux_base"]
+            and cal["canary_variants"]["tests_covered"] >= 3)
+
+
 def merge_results(ev: Path = ROOT / "evidence") -> dict:
-    """Merge per-task results (evidence/validation/*.json, e.g. from parallel CI jobs) into the matrix."""
+    """Merge per-task results (evidence/validation/*.json, e.g. from parallel CI jobs) into the matrix.
+    `pass` is recomputed with task_passes from the recorded measurements, so a gate rule changed after a CI run
+    is applied to its data (the measurements themselves are never edited)."""
     results = []
     for f in sorted((ev / "validation").glob("*.json")):
-        results += json.loads(f.read_text(encoding="utf-8"))["results"]
+        for r in json.loads(f.read_text(encoding="utf-8"))["results"]:
+            if (ROOT / "tasks" / r["task"]).is_dir() and r.get("calibration") and r.get("nop"):
+                r["pass_as_recorded"] = r["pass"]
+                r["pass"] = task_passes(r)
+            results.append(r)
     out = {"generated_at": time.strftime("%Y-%m-%d %H:%M:%S"), "results": results,
            "passed": sum(r["pass"] for r in results), "total": len(results)}
     (ev / "validation_matrix.json").write_text(json.dumps(out, indent=1))

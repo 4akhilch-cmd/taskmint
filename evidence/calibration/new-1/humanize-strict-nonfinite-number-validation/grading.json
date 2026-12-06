@@ -1,0 +1,15 @@
+{
+ "patch_lines": 229,
+ "instruction_matches_current": true,
+ "graded_at_tasks_commit": "326e844",
+ "reward": 0.9024,
+ "f2p_passed": 37,
+ "f2p_total": 41,
+ "regressions": 0,
+ "failed_feature_tests": [
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_custom_real_like_non_finite_raises_value_error[-inf]",
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_custom_real_like_non_finite_raises_value_error[inf]",
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_custom_real_like_non_finite_raises_value_error[nan]",
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r6_custom_float_like_finite_value_accepted"
+ ]
+}

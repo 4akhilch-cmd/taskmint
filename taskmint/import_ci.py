@@ -21,10 +21,18 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def import_dir(src: Path) -> None:
-    for art in sorted(p for p in src.iterdir() if p.name.startswith("validation-click-")):
+    for art in sorted(p for p in src.iterdir() if p.name.startswith("validation-")):
         task = art.name.removeprefix("validation-")
         dst_task = ROOT / "tasks" / task
+        if not dst_task.is_dir():  # every repository's tasks (click-*, humanize-*), nothing else
+            continue
+        sealed = (dst_task / "tests" / "sealed_p2p.json").exists()
         for f in (art / "tasks" / task / "tests").glob("*.json"):
+            if sealed and f.name in ("fail_to_pass.json", "pass_to_pass.json"):
+                # graded lists of a sealed task are fixed by the clean-checkout seal run; CI only verifies them
+                if json.loads(f.read_text()) != json.loads((dst_task / "tests" / f.name).read_text()):
+                    print(f"{task}: CI {f.name} differs from the sealed list; kept the sealed list")
+                continue
             shutil.copy(f, dst_task / "tests" / f.name)
         pool_f = dst_task / "tests" / "canary.json"
         pool = json.loads(pool_f.read_text(encoding="utf-8"))

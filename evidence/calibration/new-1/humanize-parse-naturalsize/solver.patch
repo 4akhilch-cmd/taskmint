@@ -1,0 +1,123 @@
+diff --git a/src/humanize/__init__.py b/src/humanize/__init__.py
+index 4f54bc4..1be41da 100644
+--- a/src/humanize/__init__.py
++++ b/src/humanize/__init__.py
+@@ -11,7 +11,7 @@ __lazy_modules__ = {
+     "humanize.time",
+ }
+ 
+-from humanize.filesize import naturalsize
++from humanize.filesize import naturalsize, parse_size
+ from humanize.i18n import activate, deactivate, decimal_separator, thousands_separator
+ from humanize.lists import natural_list
+ from humanize.number import (
+@@ -52,6 +52,7 @@ __all__ = [
+     "naturalsize",
+     "naturaltime",
+     "ordinal",
++    "parse_size",
+     "precisedelta",
+     "scientific",
+     "thousands_separator",
+diff --git a/src/humanize/filesize.py b/src/humanize/filesize.py
+index 386752b..619762b 100644
+--- a/src/humanize/filesize.py
++++ b/src/humanize/filesize.py
+@@ -109,3 +109,97 @@ def naturalsize(
+     space = "" if gnu else " "
+     ret: str = format % (bytes_ / (base**exp)) + space + _(suffix[exp - 1])
+     return ret
++
++
++_DECIMAL_SI_UNITS = {
++    "kb": 1,
++    "mb": 2,
++    "gb": 3,
++    "tb": 4,
++    "pb": 5,
++    "eb": 6,
++    "zb": 7,
++    "yb": 8,
++    "rb": 9,
++    "qb": 10,
++}
++
++_BINARY_IEC_UNITS = {
++    "kib": 1,
++    "mib": 2,
++    "gib": 3,
++    "tib": 4,
++    "pib": 5,
++    "eib": 6,
++    "zib": 7,
++    "yib": 8,
++    "rib": 9,
++    "qib": 10,
++}
++
++_GNU_UNITS = {
++    "k": 1,
++    "m": 2,
++    "g": 3,
++    "t": 4,
++    "p": 5,
++    "e": 6,
++    "z": 7,
++    "y": 8,
++    "r": 9,
++    "q": 10,
++}
++
++
++def parse_size(text: str, *, binary: bool | None = None) -> int:
++    """Parse a human-readable file size string into an exact integer byte count."""
++    import re
++    from decimal import ROUND_HALF_EVEN, Decimal, localcontext
++
++    if not isinstance(text, str):
++        msg = "text must be a str"
++        raise TypeError(msg)
++
++    stripped = text.strip()
++    if not stripped:
++        msg = "size string cannot be empty"
++        raise ValueError(msg)
++
++    match = re.match(
++        r"\A([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*([A-Za-z]*)\Z", stripped, re.ASCII
++    )
++    if match is None:
++        msg = "invalid size string"
++        raise ValueError(msg)
++
++    num_str, unit_raw = match.groups()
++    unit = unit_raw.lower()
++
++    if unit in ("", "b", "byte", "bytes"):
++        factor = 1
++    elif unit in _BINARY_IEC_UNITS:
++        if binary is False:
++            msg = "binary=False conflicts with IEC binary unit"
++            raise ValueError(msg)
++        factor = 1024 ** _BINARY_IEC_UNITS[unit]
++    elif unit in _DECIMAL_SI_UNITS:
++        if binary is True:
++            msg = "binary=True conflicts with decimal SI unit"
++            raise ValueError(msg)
++        factor = 1000 ** _DECIMAL_SI_UNITS[unit]
++    elif unit in _GNU_UNITS:
++        base = 1024 if binary is True else 1000
++        factor = base ** _GNU_UNITS[unit]
++    else:
++        msg = "unknown size unit"
++        raise ValueError(msg)
++
++    dec = Decimal(num_str)
++    factor_dec = Decimal(factor)
++    with localcontext() as ctx:
++        ctx.prec = max(
++            ctx.prec,
++            len(dec.as_tuple().digits) + len(factor_dec.as_tuple().digits) + 10,
++        )
++        result = dec * factor_dec
++        return int(result.to_integral_value(rounding=ROUND_HALF_EVEN))
