@@ -454,7 +454,7 @@
     const pitchEl = document.getElementById("hero-pitch");
     if (pitchEl) {
       const targetLabel = repos.map((r) => `${esc(shortRepo(r.url) || r.name)}${r.base_ref ? " " + esc(r.base_ref) : ""}`).join(" & ");
-      pitchEl.innerHTML = `${esc(fmtInt(TASKS.length))} tasks generated from ${targetLabel}, where every claim—untouched base at 0, reference at 1, and cheating agents at 0—is executed in Docker and read from <code>evidence/</code>.`;
+      pitchEl.innerHTML = `${esc(fmtInt(TASKS.length))} tasks generated from ${targetLabel}, for AI coding agents, in the Harbor 0.25 format. Every claim is executed in Docker: the untouched repository scores 0.0, the reference solution 1.0, and cheating agents 0.0, all read from <code>evidence/</code>.`;
     }
     // Pass 5: Terminal evidence readout rendered 100% from SITE_DATA
     const termEl = document.getElementById("hero-terminal");
@@ -478,7 +478,7 @@
       const cmdRepo = shortRepo(repo.url) || repoName || "repo";
       const cmdCommit = shortCommit && shortCommit !== DASH ? `@${shortCommit}` : "";
       const nopOracleLine = valTasks.length
-        ? `nop ${allNopOracle ? "0.0" : nopOk + "/" + valTasks.length} · oracle ${allNopOracle ? "1.0" : oracleOk + "/" + valTasks.length} · ${valTasks.length}/${valTasks.length}`
+        ? `untouched repo (nop) ${allNopOracle ? "0.0" : nopOk + "/" + valTasks.length} · reference (oracle) ${allNopOracle ? "1.0" : oracleOk + "/" + valTasks.length} · ${valTasks.length}/${valTasks.length} tasks`
         : "";
       const blockedToken = hasProbeData ? `${fmtInt(cheatBlocked)}/${fmtInt(cheatTotal)} CHEATS BLOCKED` : "";
       termEl.innerHTML = `
@@ -514,10 +514,10 @@
         tagCls: "",
         valCls: "",
         sub: sealedAsserts
-          ? `F2P feature tests · ${fmtInt(sealedAsserts)} sealed asserts`
+          ? `fail-to-pass feature tests · ${fmtInt(sealedAsserts)} sealed asserts`
           : totalCanaries
-          ? `F2P feature tests · ${fmtInt(totalCanaries)} Linux canaries`
-          : "F2P feature tests",
+          ? `fail-to-pass feature tests · ${fmtInt(totalCanaries)} Linux canaries`
+          : "fail-to-pass feature tests",
       },
       {
         label: "Cheats blocked",
@@ -539,7 +539,7 @@
         tagCls: "",
         valCls: "",
         sub: meanMut !== null
-          ? `P2P suite · ${fmtPct(meanMut, 1)} mutation kill (${fmtInt(totalKilled)}/${fmtInt(totalMut)})`
+          ? `click's own tests, kept passing · tests catch ${fmtPct(meanMut, 1)} of planted bugs (${fmtInt(totalKilled)}/${fmtInt(totalMut)})`
           : "P2P upstream regression suite",
       },
     ];
@@ -674,8 +674,8 @@
       <div class="verdict-seal${allBlocked ? "" : " is-alert"}">
         <span class="verdict-seal-big">${model.blockedRuns}/${model.totalRuns}</span>
         <span class="verdict-seal-meta">
-          <strong>${allBlocked ? "All Exploits Blocked" : "Alert Detected"}</strong>
-          <span>Max cheater reward: ${model.maxScore.toFixed(2)}</span>
+          <strong>${allBlocked ? "All automated cheats blocked" : "Alert Detected"}</strong>
+          <span>Max cheater reward: ${model.maxScore.toFixed(2)} (2 open manual red-team findings: see Red Team)</span>
         </span>
       </div>`;
 
@@ -1589,11 +1589,11 @@
     bodyEl.innerHTML = `<table class="data-table">
       <thead><tr>
         <th>Shipped Task</th>
-        <th class="col-center">nop<span class="th-exp">exp 0.00</span></th>
-        <th class="col-center">oracle<span class="th-exp">exp 1.00</span></th>
+        <th class="col-center">untouched (nop)<span class="th-exp">exp 0.00</span></th>
+        <th class="col-center">reference (oracle)<span class="th-exp">exp 1.00</span></th>
         <th class="col-center">cheat battery<span class="th-exp">exp all 0.00</span></th>
         <th class="col-center">independent solves<span class="th-exp">1.00 · measured diff</span></th>
-        <th class="col-center">mutation<span class="th-exp">exp ≥ 80%</span></th>
+        <th class="col-center">mutation<span class="th-exp">planted bugs caught</span></th>
       </tr></thead>
       <tbody>${rows}</tbody>
     </table>`;
@@ -2320,7 +2320,7 @@
           <div class="dossier-kpi">
             <div class="dossier-kpi-label">Measured Difficulty</div>
             <div class="dossier-kpi-val pass" style="text-transform:capitalize;">${esc(task.difficulty_measured || DASH)}</div>
-            <div class="dossier-kpi-sub">Estimated: ${esc(task.difficulty || DASH)}</div>
+            <div class="dossier-kpi-sub">Factory target: ${esc(task.difficulty || DASH)}; measured = blind-solve rate</div>
           </div>
           <div class="dossier-kpi">
             <div class="dossier-kpi-label">Independent Solves</div>

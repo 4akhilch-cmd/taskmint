@@ -185,7 +185,7 @@ def build() -> dict[str, str]:
         rates = {t: sum(x == 1.0 for _, x in att.get(t, [])) / len(att[t]) for t in tasks if att.get(t)}
         mid = sum(1 for v in rates.values() if 0.3 <= v <= 0.7)
         rows.append(("Discrimination", f"**{mid}/{len(rates)}** tasks in the informative 30-70% solve band "
-                     f"(solve rates {min(rates.values()):.0%}-{max(rates.values()):.0%}); see Limitations"))
+                     f"(solve rates {min(rates.values()):.0%}-{max(rates.values()):.0%}); see [Known Limitations](DATASET_CARD.md#known-limitations)"))
     fn = (funnel or {}).get("funnel") or {}
     if fn:
         rows.append(("Selection funnel", f"{fn.get('candidates')} ideas -> {fn.get('novel')} novel -> {fn.get('attempted')} attempted"

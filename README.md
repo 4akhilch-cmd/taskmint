@@ -76,7 +76,7 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 | Requirement coverage | **142/142** spec rules have at least one graded `test_rN_*` hidden test (min 1 per rule) |
 | Real-user demand | **13/15** tasks match feature requests real users filed on pallets/click (6 the same feature, 7 an adjacent one; 1 weak, 1 none found; every link checked against the GitHub API) |
 | Test fairness (solver-failure triage) | **9** hidden tests were ever failed by an independent solver (92 total attempts, including historical pre-spec-fix and extras runs; 63 on current graded Click instructions): 3 solver bug, 1 overspecified test, 5 ambiguous spec (2 attempts that failed outright, e.g. code that did not compile, are not triaged per test) |
-| Discrimination | **1/15** tasks in the informative 30-70% solve band (solve rates 67%-100%); see Limitations |
+| Discrimination | **1/15** tasks in the informative 30-70% solve band (solve rates 67%-100%); see [Known Limitations](DATASET_CARD.md#known-limitations) |
 | Selection funnel | 63 ideas -> 54 novel -> 31 attempted -> 13 passed every gate unattended -> 22 shipped after repair and review (whole factory, both repositories; the graded set here is the click tasks that start from the clean commit) |
 <!-- claims:glance:end -->
 
@@ -107,9 +107,10 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 Difficulty is **measured**, not guessed: the share of independent solve attempts on the current hidden tests that
 scored 1.0 (easy ≥ 2/3, medium ≥ 1/3, hard below; thresholds fixed before the attempts ran). Agent attempts
 (Gemini 4 Neon, Gemini 4 Hydrogen, Claude Sonnet 5.5, Claude Opus 5.5) see only `instruction.md` and the base repository; the
-Nemotron attempts (`taskmint.selfsolve`) are single model calls that are also told which files to edit. The first
-five tasks are all **easy** for today's frontier models; the hard-mode tasks (reference patch spread over two or more
-modules) are where solvers start to miss hidden tests. Each miss is triaged as a
+Nemotron attempts (`taskmint.selfsolve`) are single model calls that are also told which files to edit. Measured this
+way, every task is currently **easy** for frontier agents that are given the full instruction (solve rates 67-100%); the
+hard-mode tasks (reference patch spread over two or more modules) are where solvers miss hidden tests, and where every
+spec gap was found. Tasks that frontier agents fail is the main open limitation (`DATASET_CARD.md`, Known Limitations). Each miss is triaged as a
 solver bug, an overspecified test or an ambiguous spec (`python -m taskmint.fairness`, Gemini judge; the latest
 round by a separate Gemini 4 Neon agent, checked by hand). A spec gap is fixed in `instruction.md`, never by weakening the
 test, and attempts made against the old instruction stop counting (`evidence/test_fairness.json`, `spec_fixes`).
@@ -293,7 +294,7 @@ Why generated feature tasks rather than mined pull requests:
 | Verifier | usually the agent's own container | separate container, unprivileged test process, expected values sealed from the agent |
 | Spec | the original issue text | numbered rules R1..Rn, every rule covered by graded tests, solver-failure triage |
 | Test strength | whatever the PR shipped | mutation-tested against the reference diff (scores in the table above) |
-| Realism | real bugs | features real users asked for and Click never merged: 13/15 tasks match a filed request (`evidence/upstream_demand.json`), 1 has none |
+| Realism | real bugs | features real users asked for and Click never merged: 13/15 tasks match a filed request (6 the same feature, 7 an adjacent one), 1 weak, 1 none (`evidence/upstream_demand.json`) |
 
 ## Quick start
 
