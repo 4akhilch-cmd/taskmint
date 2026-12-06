@@ -1,11 +1,11 @@
 {
  "generated_at": "2026-12-06 09:42:50",
- "solve_attempts": 66,
- "failed_hidden_tests": 4,
+ "solve_attempts": 90,
+ "failed_hidden_tests": 7,
  "summary": {
   "solver_bug": 4,
-  "overspecified_test": 0,
-  "ambiguous_spec": 0,
+  "overspecified_test": 1,
+  "ambiguous_spec": 2,
   "untriaged": 0
  },
  "failures": [
@@ -20,7 +20,7 @@
     "evidence/calibration/hydrogen-1/click-choice-normalization-hint/solver.patch",
     "evidence/calibration/hydrogen-2/click-choice-normalization-hint/solver.patch"
    ],
-   "solve_attempts_total": 66,
+   "solve_attempts_total": 90,
    "triage": {
     "verdict": "solver_bug",
     "rule": "R5",
@@ -33,13 +33,23 @@
    "task": "click-collect-errors-multi-usage",
    "test": "tests/test_feature_collect_errors_multi_usage.py::test_r4_parser_recovery_unknown_fuzzy_and_bad_option_usage",
    "failed_by": [
-    "neon-hard-1"
+    "neon-hard-1",
+    "new-8"
    ],
    "patches": [
-    "evidence/calibration/neon-hard-1/click-collect-errors-multi-usage/solver.patch"
+    "evidence/calibration/neon-hard-1/click-collect-errors-multi-usage/solver.patch",
+    "evidence/calibration/new-8/click-collect-errors-multi-usage/solver.patch"
    ],
-   "solve_attempts_total": 66,
+   "solve_attempts_total": 90,
    "triage": {
+    "verdict": "ambiguous_spec",
+    "rule": "R4",
+    "quote": "Parser errors ... are recorded in left-to-right argv order without aborting parsing of subsequent tokens.",
+    "explanation": "R4 did not say whether a nargs>1 option that records BadOptionUsage still consumes its partial value tokens; one reading leaves 'onlyone' as an extra positional argument. Failed by two different solvers (neon-hard-1, new-8).",
+    "spec_fix": "R4 now states that the option consumes its attached value and following non-option tokens up to nargs, and those are not reported as extra arguments.",
+    "judge": "antigravity:gemini-4-neon (TRIAGE brief, reviewed by hand)"
+   },
+   "earlier_triage": {
     "verdict": "solver_bug",
     "rule": "R4",
     "quote": "Parser errors\u2014`NoSuchOption` (including fuzzy suggestions), `BadOptionUsage` (missing option argument(s) or unexpected `=value` on a flag), and `BadArgumentUsage` (partially supplied fixed-`nargs` argument)\u2014are recorded in left-to-right `argv` order without aborting parsing of subsequent tokens.",
@@ -58,7 +68,7 @@
     "evidence/calibration/nemotron-1/click-echo-truncate-width/solver.patch",
     "evidence/calibration/nsuper-1/click-echo-truncate-width/solver.patch"
    ],
-   "solve_attempts_total": 66,
+   "solve_attempts_total": 90,
    "triage": {
     "verdict": "solver_bug",
     "rule": "R3",
@@ -71,22 +81,87 @@
    "task": "click-help-theme-sgr-wrapping",
    "test": "tests/test_feature_help_theme_sgr_wrapping.py::test_r10_long_word_breaking_with_mid_word_style_changes",
    "failed_by": [
-    "neon-hard-1"
+    "neon-hard-1",
+    "new-8"
    ],
    "patches": [
-    "evidence/calibration/neon-hard-1/click-help-theme-sgr-wrapping/solver.patch"
+    "evidence/calibration/neon-hard-1/click-help-theme-sgr-wrapping/solver.patch",
+    "evidence/calibration/new-8/click-help-theme-sgr-wrapping/solver.patch"
    ],
-   "solve_attempts_total": 66,
+   "solve_attempts_total": 90,
    "triage": {
+    "verdict": "ambiguous_spec",
+    "rule": "R10",
+    "quote": "closing active SGR with \\x1b[0m at each break and reopening after subsequent_indent",
+    "explanation": "R10 did not say where a reset that sits exactly at a cut point goes; the solver output renders identically but differs byte-for-byte. Failed by two different solvers (neon-hard-1, new-8).",
+    "spec_fix": "R10 now states that a reset at the cut point stays on the earlier line, with a worked example.",
+    "judge": "antigravity:gemini-4-neon (TRIAGE brief, reviewed by hand)"
+   },
+   "earlier_triage": {
     "verdict": "solver_bug",
     "rule": "R10",
     "quote": "When a single word exceeds available visible width, `wrap_text` cuts only between visible characters\u2014never inside an ANSI escape\u2014closing active SGR with `\u001b[0m` at each break and reopening after `subsequent_indent`, without emitting empty or escape-only trailing lines.",
     "explanation": "The agent's `_wrap_chunks` implementation in `src/click/_textwrap.py` is missing the `else` branch for `if cur_line:` that handles breaking a long word when the current line is empty. This causes long-word breaking (required by R10) to fail entirely for strings without whitespace, such as the test inputs `\u001b[31mab\u001b[0mcd` and `\u001b[31mab\u001b[1mcdef\u001b[0m`. The standard textwrap logic breaks overlong chunks by slicing them to fit the width, but the agent's code only handles flushing an existing `cur_line` and truncation via placeholder, not the case where a single chunk exceeds the line width on an empty line.",
     "judge": "gemini2:gemini-3.5-flash"
    }
+  },
+  {
+   "task": "click-collect-errors-multi-usage",
+   "test": "tests/test_feature_collect_errors_multi_usage.py::test_r4_mixed_short_clusters_flags_and_value_options",
+   "failed_by": [
+    "new-8"
+   ],
+   "patches": [
+    "evidence/calibration/new-8/click-collect-errors-multi-usage/solver.patch"
+   ],
+   "triage": {
+    "verdict": "solver_bug",
+    "rule": "R4",
+    "quote": "valid value-taking short options inside a mixed cluster still consume their argument(s) or record BadOptionUsage if missing.",
+    "explanation": "The solver pushed the cluster tail '1' back onto rargs and did not discard it after BadOptionUsage, producing a spurious extra-argument error; argv had no positional argument.",
+    "judge": "antigravity:gemini-4-neon (TRIAGE brief, reviewed by hand)"
+   },
+   "solve_attempts_total": 90
+  },
+  {
+   "task": "click-collect-errors-multi-usage",
+   "test": "tests/test_feature_collect_errors_multi_usage.py::test_r6_custom_param_type_binds_ctx_and_param_and_direct_single_error",
+   "failed_by": [
+    "new-8"
+   ],
+   "patches": [
+    "evidence/calibration/new-8/click-collect-errors-multi-usage/solver.patch"
+   ],
+   "triage": {
+    "verdict": "overspecified_test",
+    "rule": "R6",
+    "quote": "every failing occurrence/token records its own BadParameter (bound to param and ctx)",
+    "explanation": "The test checks what direct calls to Parameter.type_cast_value / Tuple.convert raise under collect_errors; the spec did not state that contract.",
+    "spec_fix": "R6 now states the direct-call contract (one failure -> that BadParameter; two or more -> MultiUsageError, with binding rules). The test was kept, the spec was fixed.",
+    "judge": "antigravity:gemini-4-neon (TRIAGE brief, reviewed by hand)"
+   },
+   "solve_attempts_total": 90
+  },
+  {
+   "task": "click-help-theme-sgr-wrapping",
+   "test": "tests/test_feature_help_theme_sgr_wrapping.py::test_r2_wrap_empty_lines_and_raw_blocks_stay_unstyled",
+   "failed_by": [
+    "new-8"
+   ],
+   "patches": [
+    "evidence/calibration/new-8/click-help-theme-sgr-wrapping/solver.patch"
+   ],
+   "triage": {
+    "verdict": "solver_bug",
+    "rule": "R2",
+    "quote": "Empty lines (including paragraph separators under preserve_paragraphs=True ...) stay completely empty with zero ANSI codes.",
+    "explanation": "The solver did not carry SGR state across paragraphs, so the style was not closed before the blank line nor reopened after the indent of the second paragraph.",
+    "judge": "antigravity:gemini-4-neon (TRIAGE brief, reviewed by hand)"
+   },
+   "solve_attempts_total": 90
   }
  ],
- "note": "only near-misses (attempts scoring above 0) are triaged per test; attempts that failed outright are listed in outright_failures",
+ "note": "only near-misses (attempts scoring above 0) are triaged per test; attempts that failed outright are listed in outright_failures; when a verdict is ambiguous_spec or overspecified_test the instruction is fixed (the hidden test is kept), and solve attempts made against the old instruction stop counting for that task",
  "outright_failures": [
   {
    "run": "nemotron-1",
@@ -97,6 +172,23 @@
    "run": "nemotron-1",
    "task": "click-prompt-auto-strip-whitespace",
    "failed_tests": 26
+  }
+ ],
+ "spec_fixes": [
+  {
+   "task": "click-collect-errors-multi-usage",
+   "rule": "R4",
+   "fix": "R4 now states that the option consumes its attached value and following non-option tokens up to nargs, and those are not reported as extra arguments."
+  },
+  {
+   "task": "click-help-theme-sgr-wrapping",
+   "rule": "R10",
+   "fix": "R10 now states that a reset at the cut point stays on the earlier line, with a worked example."
+  },
+  {
+   "task": "click-collect-errors-multi-usage",
+   "rule": "R6",
+   "fix": "R6 now states the direct-call contract (one failure -> that BadParameter; two or more -> MultiUsageError, with binding rules). The test was kept, the spec was fixed."
   }
  ]
 }

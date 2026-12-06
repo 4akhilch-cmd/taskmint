@@ -34,6 +34,7 @@ When `collect_errors=True` (and `resilient_parsing=False`):
 When `collect_errors=True`:
 - Parser errors—`NoSuchOption` (including fuzzy suggestions), `BadOptionUsage` (missing option argument(s) or unexpected `=value` on a flag), and `BadArgumentUsage` (partially supplied fixed-`nargs` argument)—are recorded in left-to-right `argv` order without aborting parsing of subsequent tokens.
 - Mixed short-option clusters such as `-xvy` (where `-v` is valid and `-x`, `-y` are unknown) record `NoSuchOption` for `-x`, still apply valid `-v`, and record `NoSuchOption` for `-y` in cluster order; valid value-taking short options inside a mixed cluster still consume their argument(s) or record `BadOptionUsage` if missing.
+- When a multi-value option (`nargs > 1`) records `BadOptionUsage` because fewer than `nargs` values remain, it still consumes its attached value (`--opt=value`, or the rest of a short-option cluster such as `-q1`) and any following non-option tokens up to its `nargs`; those tokens are not re-parsed as options and are not reported as unexpected extra arguments.
 - When an option or argument already recorded a parser `BadOptionUsage` or `BadArgumentUsage` for missing values, do not emit a duplicate `MissingParameter` for that same parameter.
 - Respects `--` end-of-options sentinel, `ignore_unknown_options`, and `token_normalize_func`.
 
@@ -45,6 +46,7 @@ When `collect_errors=True`:
 **R6. Per-occurrence `multiple=True`, multi-token `nargs`, and per-slot `Tuple` collection.**
 - For `multiple=True` options (and non-composite `nargs > 1` or `nargs = -1` parameters), every failing occurrence/token records its own `BadParameter` (bound to `param` and `ctx`) in occurrence/token order instead of stopping at the first failure.
 - For `click.Tuple`, when `ctx is not None and ctx.collect_errors` is `True` and input length matches `Tuple.arity`, every slot is validated in declaration order and each failing slot records its own `BadParameter` (wrong input length still fails with Click's length `BadParameter`). Combining `multiple=True` with `Tuple` collects all failing slots across all occurrences in occurrence-then-slot order.
+- The same collection applies when `Parameter.type_cast_value(ctx, value)` or `Tuple.convert(value, param, ctx)` is called directly with `ctx.collect_errors` true: exactly one failing element/slot raises that single `BadParameter`; two or more raise `MultiUsageError` whose `errors` are those `BadParameter`s in order. Unbound errors are bound to `ctx` and `param`; errors that already carry their own `ctx`/`param` keep them.
 
 **R7. Extra arguments and prompt suppression.**
 - When unexpected extra positional arguments remain (and `not ctx.allow_extra_args`), Click's standard extra-argument `UsageError` (`"Got unexpected extra argument ({args})"` / `"Got unexpected extra arguments ({args})"`) is appended to the collected errors.

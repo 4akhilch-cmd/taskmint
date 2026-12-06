@@ -62,6 +62,7 @@ When `ctx.help_theme is not None and ctx.color is not False`:
 
 **R10. Long-word breaking inside styled spans.**
 - When a single word exceeds available visible width, `wrap_text` cuts only between visible characters—never inside an ANSI escape—closing active SGR with `\x1b[0m` at each break and reopening after `subsequent_indent`, without emitting empty or escape-only trailing lines.
+- If a full SGR reset (`\x1b[0m` or `\x1b[m`) sits exactly at a cut point, it stays at the end of the earlier line, so the continuation line starts unstyled (no reopen-then-reset pair). Example: `wrap_text("\x1b[31mab\x1b[0mcd", width=2)` returns `"\x1b[31mab\x1b[0m\ncd"`.
 
 ## Examples
 

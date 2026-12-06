@@ -1,7 +1,7 @@
 {
  "click-collect-errors-multi-usage": {
   "patch_lines": 491,
-  "instruction_matches_current": true,
+  "instruction_matches_current": false,
   "graded_at_tasks_commit": "2b331dc",
   "reward": 0.8929,
   "f2p_passed": 25,
@@ -11,7 +11,8 @@
    "tests/test_feature_collect_errors_multi_usage.py::test_r4_mixed_short_clusters_flags_and_value_options",
    "tests/test_feature_collect_errors_multi_usage.py::test_r4_parser_recovery_unknown_fuzzy_and_bad_option_usage",
    "tests/test_feature_collect_errors_multi_usage.py::test_r6_custom_param_type_binds_ctx_and_param_and_direct_single_error"
-  ]
+  ],
+  "superseded": "instruction revised 2026-12-06 after solver-failure triage (evidence/test_fairness.json spec_fixes)"
  },
  "click-combo-choice-normalization-hint-and-echo-truncate-width": {
   "patch_lines": 217,
@@ -35,7 +36,7 @@
  },
  "click-help-theme-sgr-wrapping": {
   "patch_lines": 693,
-  "instruction_matches_current": true,
+  "instruction_matches_current": false,
   "graded_at_tasks_commit": "2b331dc",
   "reward": 0.9167,
   "f2p_passed": 22,
@@ -44,6 +45,7 @@
   "failed_feature_tests": [
    "tests/test_feature_help_theme_sgr_wrapping.py::test_r10_long_word_breaking_with_mid_word_style_changes",
    "tests/test_feature_help_theme_sgr_wrapping.py::test_r2_wrap_empty_lines_and_raw_blocks_stay_unstyled"
-  ]
+  ],
+  "superseded": "instruction revised 2026-12-06 after solver-failure triage (evidence/test_fairness.json spec_fixes)"
  }
 }

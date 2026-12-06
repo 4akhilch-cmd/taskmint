@@ -3,7 +3,7 @@
   {
    "a": "click-choice-normalization-hint",
    "b": "click-cli-runner-env-reset",
-   "instruction_tfidf_cosine": 0.165,
+   "instruction_tfidf_cosine": 0.164,
    "patch_tfidf_cosine": 0.072,
    "tests_tfidf_cosine": 0.153,
    "files_jaccard": 0.0,
@@ -12,7 +12,7 @@
   {
    "a": "click-choice-normalization-hint",
    "b": "click-collect-errors-multi-usage",
-   "instruction_tfidf_cosine": 0.162,
+   "instruction_tfidf_cosine": 0.168,
    "patch_tfidf_cosine": 0.232,
    "tests_tfidf_cosine": 0.226,
    "files_jaccard": 0.2,
@@ -21,7 +21,7 @@
   {
    "a": "click-choice-normalization-hint",
    "b": "click-composite-shell-completion-runner",
-   "instruction_tfidf_cosine": 0.181,
+   "instruction_tfidf_cosine": 0.182,
    "patch_tfidf_cosine": 0.183,
    "tests_tfidf_cosine": 0.259,
    "files_jaccard": 0.2,
@@ -30,7 +30,7 @@
   {
    "a": "click-choice-normalization-hint",
    "b": "click-echo-truncate-width",
-   "instruction_tfidf_cosine": 0.144,
+   "instruction_tfidf_cosine": 0.143,
    "patch_tfidf_cosine": 0.084,
    "tests_tfidf_cosine": 0.1,
    "files_jaccard": 0.0,
@@ -39,7 +39,7 @@
   {
    "a": "click-choice-normalization-hint",
    "b": "click-help-theme-sgr-wrapping",
-   "instruction_tfidf_cosine": 0.114,
+   "instruction_tfidf_cosine": 0.118,
    "patch_tfidf_cosine": 0.201,
    "tests_tfidf_cosine": 0.189,
    "files_jaccard": 0.0,
@@ -57,7 +57,7 @@
   {
    "a": "click-choice-normalization-hint",
    "b": "click-path-extension-metavar",
-   "instruction_tfidf_cosine": 0.211,
+   "instruction_tfidf_cosine": 0.21,
    "patch_tfidf_cosine": 0.169,
    "tests_tfidf_cosine": 0.132,
    "files_jaccard": 1.0,
@@ -102,7 +102,7 @@
   {
    "a": "click-cli-runner-env-reset",
    "b": "click-collect-errors-multi-usage",
-   "instruction_tfidf_cosine": 0.169,
+   "instruction_tfidf_cosine": 0.17,
    "patch_tfidf_cosine": 0.15,
    "tests_tfidf_cosine": 0.234,
    "files_jaccard": 0.0,
@@ -111,7 +111,7 @@
   {
    "a": "click-cli-runner-env-reset",
    "b": "click-composite-shell-completion-runner",
-   "instruction_tfidf_cosine": 0.216,
+   "instruction_tfidf_cosine": 0.217,
    "patch_tfidf_cosine": 0.208,
    "tests_tfidf_cosine": 0.312,
    "files_jaccard": 0.2,
@@ -120,7 +120,7 @@
   {
    "a": "click-cli-runner-env-reset",
    "b": "click-echo-truncate-width",
-   "instruction_tfidf_cosine": 0.162,
+   "instruction_tfidf_cosine": 0.161,
    "patch_tfidf_cosine": 0.136,
    "tests_tfidf_cosine": 0.13,
    "files_jaccard": 0.0,
@@ -129,7 +129,7 @@
   {
    "a": "click-cli-runner-env-reset",
    "b": "click-help-theme-sgr-wrapping",
-   "instruction_tfidf_cosine": 0.169,
+   "instruction_tfidf_cosine": 0.17,
    "patch_tfidf_cosine": 0.166,
    "tests_tfidf_cosine": 0.231,
    "files_jaccard": 0.0,
@@ -147,7 +147,7 @@
   {
    "a": "click-cli-runner-env-reset",
    "b": "click-path-extension-metavar",
-   "instruction_tfidf_cosine": 0.154,
+   "instruction_tfidf_cosine": 0.153,
    "patch_tfidf_cosine": 0.099,
    "tests_tfidf_cosine": 0.278,
    "files_jaccard": 0.0,
@@ -192,7 +192,7 @@
   {
    "a": "click-collect-errors-multi-usage",
    "b": "click-composite-shell-completion-runner",
-   "instruction_tfidf_cosine": 0.342,
+   "instruction_tfidf_cosine": 0.35,
    "patch_tfidf_cosine": 0.522,
    "tests_tfidf_cosine": 0.406,
    "files_jaccard": 0.429,
@@ -201,7 +201,7 @@
   {
    "a": "click-collect-errors-multi-usage",
    "b": "click-echo-truncate-width",
-   "instruction_tfidf_cosine": 0.145,
+   "instruction_tfidf_cosine": 0.147,
    "patch_tfidf_cosine": 0.175,
    "tests_tfidf_cosine": 0.165,
    "files_jaccard": 0.0,
@@ -210,7 +210,7 @@
   {
    "a": "click-collect-errors-multi-usage",
    "b": "click-help-theme-sgr-wrapping",
-   "instruction_tfidf_cosine": 0.32,
+   "instruction_tfidf_cosine": 0.315,
    "patch_tfidf_cosine": 0.529,
    "tests_tfidf_cosine": 0.401,
    "files_jaccard": 0.429,
@@ -219,7 +219,7 @@
   {
    "a": "click-collect-errors-multi-usage",
    "b": "click-inherited-group-options",
-   "instruction_tfidf_cosine": 0.304,
+   "instruction_tfidf_cosine": 0.311,
    "patch_tfidf_cosine": 0.52,
    "tests_tfidf_cosine": 0.409,
    "files_jaccard": 0.167,
@@ -228,7 +228,7 @@
   {
    "a": "click-collect-errors-multi-usage",
    "b": "click-path-extension-metavar",
-   "instruction_tfidf_cosine": 0.2,
+   "instruction_tfidf_cosine": 0.202,
    "patch_tfidf_cosine": 0.29,
    "tests_tfidf_cosine": 0.14,
    "files_jaccard": 0.2,
@@ -237,7 +237,7 @@
   {
    "a": "click-collect-errors-multi-usage",
    "b": "click-prompt-auto-strip-whitespace",
-   "instruction_tfidf_cosine": 0.212,
+   "instruction_tfidf_cosine": 0.209,
    "patch_tfidf_cosine": 0.206,
    "tests_tfidf_cosine": 0.26,
    "files_jaccard": 0.0,
@@ -246,7 +246,7 @@
   {
    "a": "click-collect-errors-multi-usage",
    "b": "click-response-file-expansion",
-   "instruction_tfidf_cosine": 0.301,
+   "instruction_tfidf_cosine": 0.309,
    "patch_tfidf_cosine": 0.601,
    "tests_tfidf_cosine": 0.27,
    "files_jaccard": 0.667,
@@ -255,7 +255,7 @@
   {
    "a": "click-collect-errors-multi-usage",
    "b": "click-transactional-chain-rollback",
-   "instruction_tfidf_cosine": 0.28,
+   "instruction_tfidf_cosine": 0.284,
    "patch_tfidf_cosine": 0.449,
    "tests_tfidf_cosine": 0.419,
    "files_jaccard": 0.571,
@@ -264,7 +264,7 @@
   {
    "a": "click-collect-errors-multi-usage",
    "b": "click-union-param-type",
-   "instruction_tfidf_cosine": 0.379,
+   "instruction_tfidf_cosine": 0.385,
    "patch_tfidf_cosine": 0.438,
    "tests_tfidf_cosine": 0.555,
    "files_jaccard": 0.5,
@@ -273,7 +273,7 @@
   {
    "a": "click-composite-shell-completion-runner",
    "b": "click-echo-truncate-width",
-   "instruction_tfidf_cosine": 0.139,
+   "instruction_tfidf_cosine": 0.14,
    "patch_tfidf_cosine": 0.202,
    "tests_tfidf_cosine": 0.14,
    "files_jaccard": 0.0,
@@ -282,7 +282,7 @@
   {
    "a": "click-composite-shell-completion-runner",
    "b": "click-help-theme-sgr-wrapping",
-   "instruction_tfidf_cosine": 0.244,
+   "instruction_tfidf_cosine": 0.247,
    "patch_tfidf_cosine": 0.386,
    "tests_tfidf_cosine": 0.331,
    "files_jaccard": 0.111,
@@ -291,7 +291,7 @@
   {
    "a": "click-composite-shell-completion-runner",
    "b": "click-inherited-group-options",
-   "instruction_tfidf_cosine": 0.276,
+   "instruction_tfidf_cosine": 0.277,
    "patch_tfidf_cosine": 0.509,
    "tests_tfidf_cosine": 0.383,
    "files_jaccard": 0.4,
@@ -300,7 +300,7 @@
   {
    "a": "click-composite-shell-completion-runner",
    "b": "click-path-extension-metavar",
-   "instruction_tfidf_cosine": 0.205,
+   "instruction_tfidf_cosine": 0.206,
    "patch_tfidf_cosine": 0.263,
    "tests_tfidf_cosine": 0.219,
    "files_jaccard": 0.2,
@@ -309,7 +309,7 @@
   {
    "a": "click-composite-shell-completion-runner",
    "b": "click-prompt-auto-strip-whitespace",
-   "instruction_tfidf_cosine": 0.162,
+   "instruction_tfidf_cosine": 0.163,
    "patch_tfidf_cosine": 0.218,
    "tests_tfidf_cosine": 0.281,
    "files_jaccard": 0.0,
@@ -318,7 +318,7 @@
   {
    "a": "click-composite-shell-completion-runner",
    "b": "click-response-file-expansion",
-   "instruction_tfidf_cosine": 0.301,
+   "instruction_tfidf_cosine": 0.302,
    "patch_tfidf_cosine": 0.433,
    "tests_tfidf_cosine": 0.248,
    "files_jaccard": 0.429,
@@ -327,7 +327,7 @@
   {
    "a": "click-composite-shell-completion-runner",
    "b": "click-transactional-chain-rollback",
-   "instruction_tfidf_cosine": 0.215,
+   "instruction_tfidf_cosine": 0.216,
    "patch_tfidf_cosine": 0.333,
    "tests_tfidf_cosine": 0.354,
    "files_jaccard": 0.222,
@@ -336,7 +336,7 @@
   {
    "a": "click-composite-shell-completion-runner",
    "b": "click-union-param-type",
-   "instruction_tfidf_cosine": 0.369,
+   "instruction_tfidf_cosine": 0.371,
    "patch_tfidf_cosine": 0.382,
    "tests_tfidf_cosine": 0.482,
    "files_jaccard": 0.286,
@@ -345,7 +345,7 @@
   {
    "a": "click-echo-truncate-width",
    "b": "click-help-theme-sgr-wrapping",
-   "instruction_tfidf_cosine": 0.23,
+   "instruction_tfidf_cosine": 0.235,
    "patch_tfidf_cosine": 0.32,
    "tests_tfidf_cosine": 0.213,
    "files_jaccard": 0.0,
@@ -354,7 +354,7 @@
   {
    "a": "click-echo-truncate-width",
    "b": "click-inherited-group-options",
-   "instruction_tfidf_cosine": 0.116,
+   "instruction_tfidf_cosine": 0.117,
    "patch_tfidf_cosine": 0.133,
    "tests_tfidf_cosine": 0.179,
    "files_jaccard": 0.0,
@@ -363,7 +363,7 @@
   {
    "a": "click-echo-truncate-width",
    "b": "click-path-extension-metavar",
-   "instruction_tfidf_cosine": 0.146,
+   "instruction_tfidf_cosine": 0.145,
    "patch_tfidf_cosine": 0.099,
    "tests_tfidf_cosine": 0.107,
    "files_jaccard": 0.0,
@@ -372,7 +372,7 @@
   {
    "a": "click-echo-truncate-width",
    "b": "click-prompt-auto-strip-whitespace",
-   "instruction_tfidf_cosine": 0.158,
+   "instruction_tfidf_cosine": 0.159,
    "patch_tfidf_cosine": 0.201,
    "tests_tfidf_cosine": 0.149,
    "files_jaccard": 0.5,
@@ -417,7 +417,7 @@
   {
    "a": "click-help-theme-sgr-wrapping",
    "b": "click-path-extension-metavar",
-   "instruction_tfidf_cosine": 0.163,
+   "instruction_tfidf_cosine": 0.166,
    "patch_tfidf_cosine": 0.323,
    "tests_tfidf_cosine": 0.161,
    "files_jaccard": 0.0,
@@ -426,7 +426,7 @@
   {
    "a": "click-help-theme-sgr-wrapping",
    "b": "click-prompt-auto-strip-whitespace",
-   "instruction_tfidf_cosine": 0.156,
+   "instruction_tfidf_cosine": 0.158,
    "patch_tfidf_cosine": 0.173,
    "tests_tfidf_cosine": 0.258,
    "files_jaccard": 0.0,
@@ -435,7 +435,7 @@
   {
    "a": "click-help-theme-sgr-wrapping",
    "b": "click-response-file-expansion",
-   "instruction_tfidf_cosine": 0.228,
+   "instruction_tfidf_cosine": 0.229,
    "patch_tfidf_cosine": 0.447,
    "tests_tfidf_cosine": 0.227,
    "files_jaccard": 0.429,
@@ -444,7 +444,7 @@
   {
    "a": "click-help-theme-sgr-wrapping",
    "b": "click-transactional-chain-rollback",
-   "instruction_tfidf_cosine": 0.204,
+   "instruction_tfidf_cosine": 0.206,
    "patch_tfidf_cosine": 0.429,
    "tests_tfidf_cosine": 0.34,
    "files_jaccard": 0.375,
@@ -453,7 +453,7 @@
   {
    "a": "click-help-theme-sgr-wrapping",
    "b": "click-union-param-type",
-   "instruction_tfidf_cosine": 0.284,
+   "instruction_tfidf_cosine": 0.282,
    "patch_tfidf_cosine": 0.425,
    "tests_tfidf_cosine": 0.423,
    "files_jaccard": 0.286,
@@ -534,7 +534,7 @@
   {
    "a": "click-path-extension-metavar",
    "b": "click-union-param-type",
-   "instruction_tfidf_cosine": 0.191,
+   "instruction_tfidf_cosine": 0.192,
    "patch_tfidf_cosine": 0.303,
    "tests_tfidf_cosine": 0.163,
    "files_jaccard": 0.25,
@@ -579,7 +579,7 @@
   {
    "a": "click-response-file-expansion",
    "b": "click-union-param-type",
-   "instruction_tfidf_cosine": 0.283,
+   "instruction_tfidf_cosine": 0.284,
    "patch_tfidf_cosine": 0.318,
    "tests_tfidf_cosine": 0.295,
    "files_jaccard": 0.286,
@@ -596,7 +596,7 @@
   }
  ],
  "max": {
-  "instruction_tfidf_cosine": 0.379,
+  "instruction_tfidf_cosine": 0.385,
   "patch_tfidf_cosine": 0.601,
   "tests_tfidf_cosine": 0.555,
   "files_jaccard": 1.0,
@@ -605,7 +605,7 @@
  "scorecard": {
   "greenfield": {
    "tasks": 12,
-   "vendi_instruction_tfidf": 10.084,
+   "vendi_instruction_tfidf": 10.069,
    "vendi_code_properties": 4.623,
    "vendi_taxonomy": 2.536,
    "repos": [
@@ -619,7 +619,7 @@
   },
   "all": {
    "tasks": 15,
-   "vendi_instruction_tfidf": 9.338,
+   "vendi_instruction_tfidf": 9.328,
    "vendi_code_properties": 4.648,
    "vendi_taxonomy": 3.165,
    "repos": [

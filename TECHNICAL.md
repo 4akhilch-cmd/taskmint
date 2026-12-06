@@ -18,7 +18,7 @@ packaging. Generating such tasks is easy to fake. The failure modes we designed 
 
 ## 2. Architecture
 
-`taskmint/` (about 6.8 k lines, Python standard library plus pytest only):
+`taskmint/` (about 6.8 k lines, Python standard library plus pytest; numpy only for the Vendi diversity score in the report):
 
 - `repo.py`: pinned clone, thread-safe git worktrees per task, patch apply in binary mode (Windows-safe), test
   outcome collection in a subprocess, repo map (AST outline) used to ground ideation.
@@ -206,10 +206,16 @@ gates. Examples of real defects this loop caught, which no execution-based gate 
 Every hidden test that any independent solver failed is collected by `python -m taskmint.fairness` with the
 solver's diff, the test source and the spec. A judge model then classifies it as `solver_bug`,
 `overspecified_test` (the test checks something the spec never states) or `ambiguous_spec`. Anything but
-`solver_bug` is a defect to fix. Over 66 solve attempts 4 hidden tests were ever failed
-(on `choice`, `collect-errors`, `echo` and `help-theme`); all 4 were judged `solver_bug`, none
-`overspecified_test` or `ambiguous_spec` (`evidence/test_fairness.json`). Example: on `choice`,
+`solver_bug` is a defect to fix. Over 90 solve attempts 7 hidden tests were ever failed (`evidence/test_fairness.json`):
+4 `solver_bug`, 1 `overspecified_test`, 2 `ambiguous_spec`. Example solver bug: on `choice`,
 `test_r5_distance_three_no_suggestion` failed because the solver accepted ties at distance 3, which R5 forbids.
+The three spec gaps came from the hard tasks and were found when a second solver missed the same tests a first
+solver had missed (an earlier automatic judge had called them solver bugs; a re-triage with the full spec, test and
+diff disagreed, and a hand check agreed with the re-triage): `collect-errors` R4 never said whether a `nargs > 1`
+option that records `BadOptionUsage` still consumes its partial values, R6 never stated what a direct
+`type_cast_value` / `Tuple.convert` call raises, and `help-theme` R10 never said where a reset that sits exactly
+at a cut point goes. Each was fixed by adding one sentence to `instruction.md`; the hidden tests did not change,
+and the 6 attempts made against the old wording no longer count towards solve rates.
 
 ### Failure analysis of the factory itself (5 Dec)
 

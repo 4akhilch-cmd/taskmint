@@ -1,7 +1,7 @@
 {
  "click-collect-errors-multi-usage": {
   "patch_lines": 571,
-  "instruction_matches_current": true,
+  "instruction_matches_current": false,
   "graded_at_tasks_commit": "7591644",
   "reward": 0.9643,
   "f2p_passed": 27,
@@ -9,7 +9,8 @@
   "regressions": 0,
   "failed_feature_tests": [
    "tests/test_feature_collect_errors_multi_usage.py::test_r4_parser_recovery_unknown_fuzzy_and_bad_option_usage"
-  ]
+  ],
+  "superseded": "instruction revised 2026-12-06 after solver-failure triage (evidence/test_fairness.json spec_fixes)"
  },
  "click-composite-shell-completion-runner": {
   "patch_lines": 522,
@@ -23,7 +24,7 @@
  },
  "click-help-theme-sgr-wrapping": {
   "patch_lines": 768,
-  "instruction_matches_current": true,
+  "instruction_matches_current": false,
   "graded_at_tasks_commit": "7591644",
   "reward": 0.9583,
   "f2p_passed": 23,
@@ -31,7 +32,8 @@
   "regressions": 0,
   "failed_feature_tests": [
    "tests/test_feature_help_theme_sgr_wrapping.py::test_r10_long_word_breaking_with_mid_word_style_changes"
-  ]
+  ],
+  "superseded": "instruction revised 2026-12-06 after solver-failure triage (evidence/test_fairness.json spec_fixes)"
  },
  "click-union-param-type": {
   "patch_lines": 264,

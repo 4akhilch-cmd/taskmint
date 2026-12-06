@@ -101,6 +101,11 @@ def build() -> dict[str, str]:
     res = {r["task"]: r for r in vm["results"]}
     tasks = sorted(t for t in res if (ROOT / "tasks" / t).is_dir())  # graded set only (extras/ is not graded)
     mut = {t: _j(EV / "mutation" / f"{t}.json", {}) for t in tasks}
+    for t in tasks:  # no re-run yet: fall back to the factory's own mutation run recorded in task.toml
+        if not mut[t]:
+            m = re.search(r"^mutation_score = ([0-9.]+)", (ROOT / "tasks" / t / "task.toml").read_text(encoding="utf-8"), re.M)
+            if m:
+                mut[t] = {"score": float(m.group(1)), "from_task_toml": True}
     ctm = _j(EV / "cross_task_matrix.json", {})
     funnel = _j(EV / "funnel.json", {})
     att = solve_attempts()
@@ -118,6 +123,7 @@ def build() -> dict[str, str]:
     f2p = sum((res[t].get("calibration") or {}).get("f2p", 0) for t in tasks)
     p2p = (res[tasks[0]].get("calibration") or {}).get("p2p") if tasks else 0
     ms = [mscore(mut[t]) for t in tasks if mut[t]]  # a task without a mutation run is not a 0
+    n_toml = sum(1 for t in tasks if mut[t].get("from_task_toml"))
     all_att = [r for t in tasks for _, r in att.get(t, [])]
     models = sorted({m for t in tasks for m, _ in att.get(t, [])})
 
@@ -138,7 +144,9 @@ def build() -> dict[str, str]:
         ("Environment leak", f"**{leak_ok}/{n}** agent images hold exactly one commit and no solution"),
         ("Hidden tests", f"**{f2p}** fail-to-pass, plus the repository's pass-to-pass regression suite on every task ("
          + ", ".join(f"{k}: **{v:,}**" for k, v in _p2p_by_repo(res, tasks).items()) + ")" if p2p else "-"),
-        ("Mutation score (feature tests alone)", f"**{min(ms):.2f}-{max(ms):.2f}** (mean {sum(ms)/len(ms):.2f}, {len(ms)}/{len(tasks)} tasks measured)" if ms else "-"),
+        ("Mutation score (feature tests alone)", (f"**{min(ms):.2f}-{max(ms):.2f}** (mean {sum(ms)/len(ms):.2f}, {len(ms)}/{len(tasks)} tasks measured"
+         + (f"; {n_toml} from the factory's own mutation run in task.toml, the rest re-run by taskmint.remutate" if n_toml else "")
+         + ")") if ms else "-"),
         ("Cross-task leakage", f"max off-diagonal **{ctm.get('max_off_diagonal', '-')}** (each reference solves only its own task)"),
         ("Independent solves", f"**{sum(r == 1.0 for r in all_att)}/{len(all_att)}** attempts at 1.0 across {len(models)} models ({', '.join(models)})"
          if all_att else "-"),
@@ -240,7 +248,9 @@ def _variation_row(tasks: list[str]) -> str:
         for key, bag in (("axis", axes), ("task_type", kinds)):
             m = re.search(rf'^{key} = "([^"]*)"', toml, re.M)
             if m:
-                bag[m.group(1)] = bag.get(m.group(1), 0) + 1
+                # a compound task ("a + b") counts towards each of its feature areas once
+                for v in (dict.fromkeys(m.group(1).split(" + ")) if key == "axis" else [m.group(1)]):
+                    bag[v] = bag.get(v, 0) + 1
         patch = (ROOT / "tasks" / t / "solution" / "solution.patch").read_text(encoding="utf-8")
         files |= set(re.findall(r"^\+\+\+ b/(\S+)", patch, re.M))
     div = _j(EV / "diversity.json", {}).get("max", {})
