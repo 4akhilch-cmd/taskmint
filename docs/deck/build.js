@@ -74,13 +74,13 @@ async function icon(Comp, color, size = 256) {
   pres.addSection({ title: "Intro" });
   let s = pres.addSlide({ masterName: "DARK_TITLE", sectionTitle: "Intro" });
   s.addText("TaskMint", { placeholder: "title" });
-  s.addText("Turns a real repository into feature-development tasks for AI coding agents, and proves every task is real, fair and un-gameable", { placeholder: "body" });
+  s.addText("Turns a real Python library (pallets/click) into feature tasks for AI coding agents, and proves each task is new, fair, and hard to game", { placeholder: "body" });
   txt(s, [
     { text: "Team: ", options: { bold: true } }, { text: D.team, options: { breakLine: true } },
     { text: "Problem statement: ", options: { bold: true } }, { text: "Track 1, Coding Task Factory (Harbor)", options: { breakLine: true } },
     { text: "Team leader: ", options: { bold: true } }, { text: D.leader },
   ], { x: 0.6, y: 4.1, w: 8.8, h: 1.0, fontSize: 14, color: C.background1, objectName: "team" });
-  s.addNotes("TaskMint is a factory for Harbor coding tasks built on pallets/click.");
+  s.addNotes(`TaskMint is a factory for Harbor 0.25 coding tasks. ${D.n_tasks} tasks on ${D.repos.map((r) => r.slug).join(" and ")}.`);
 
   // ---------- 2. problem
   pres.addSection({ title: "Idea" });
@@ -105,10 +105,10 @@ async function icon(Comp, color, size = 256) {
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Idea" });
   s.addText("Our USP: every claim a task makes is executed", { placeholder: "title" });
   const rows = [
-    ["Is it new?", "Prompted \"don't repeat\"", "AST gate vs base AND upstream main, plus the hidden tests run on upstream main"],
-    ["Fair to other designs?", "Tests written from the patch", "Tests written blind from the spec; disagreements arbitrated; an independent model attempts it from instruction.md alone"],
+    ["Is it new?", "Prompted \"don't repeat\"", "AST gate vs the base AND upstream main; the hidden tests must also fail on upstream main"],
+    ["Fair to other designs?", "Tests written from the patch", "Tests written from the spec alone; independent agents solve from instruction.md; every hidden test they fail is triaged"],
     ["Are the tests strong?", "Test count", "Diff-scoped AST mutation testing with survivor-driven strengthening"],
-    ["Can it be gamed?", "Trusted", "Verifier restores tests/config; tamper and sabotage probes must score 0"],
+    ["Can it be gamed?", "Tests in the agent's container", "Expected values never enter the agent's container: a root-only judge holds them. Cheating agents run in Harbor on every task"],
     ["Does it hold in Linux?", "Assumed", "F2P/P2P re-calibrated inside the task image on GitHub Actions"],
   ];
   const head = (t) => ({ text: t, options: { bold: true, color: C.background1, fill: { color: C.text2 } } });
@@ -124,9 +124,9 @@ async function icon(Comp, color, size = 256) {
   s.addText("Process flow: from repository to validated task", { placeholder: "title" });
   const steps = [
     ["Ideate", "6 axes, realism rules"], ["Novelty gate", "AST vs base + upstream"], ["Spec", "numbered rules R1..Rn"],
-    ["Reference patch", "repair loop vs 2,410 tests"], ["Blind tests", "from the spec only"], ["Reconcile", "blame test / code / spec"],
+    ["Reference patch", "repair loop vs full suite"], ["Blind tests", "from the spec only"], ["Reconcile", "blame test / code / spec"],
     ["Mutation", "kill mutants of the patch"], ["Upstream gate", "tests must fail on main"], ["Audit + review", "independent critic, recheck"],
-    ["Package", "Harbor 0.25 task"], ["Docker CI", "calibrate, nop/oracle, probes"], ["Blind solve", "reward from real grader"],
+    ["Seal + package", "expected values root-only"], ["Docker CI", "calibrate, nop/oracle, probes"], ["Blind solve", "reward from real grader"],
   ];
   steps.forEach(([h, b], i) => {
     const row = Math.floor(i / 4), col = row === 1 ? 3 - (i % 4) : i % 4;
@@ -148,9 +148,9 @@ async function icon(Comp, color, size = 256) {
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Solution" });
   s.addText("Architecture", { placeholder: "title" });
   const lanes = [
-    ["Models", ["DeepSeek v4-pro (code, arbitration, audit)", "DeepSeek flash (ideas, tests)", "Gemini (early runs)", "Replay cache: every call reproducible offline"]],
-    ["Factory (Python)", ["stages: ideate → spec → implement → tests → reconcile", "mutate: AST mutator on the patch's own lines", "audit / recheck: critic + re-run every gate", "package: Harbor 0.25 task.toml, Dockerfile, grader"]],
-    ["Verification", ["git worktrees per task, 2,410-test baseline", "GitHub Actions: Docker + Harbor per task", "Independent agents: reviewer + blind solver", "report: diversity, cross-task matrix, dashboard"]],
+    ["Models", ["DeepSeek v4-pro / flash, Gemini 3.x flash, free OpenRouter models", "Antigravity agents as a file queue", "Replay cache: every call reproducible offline"]],
+    ["Factory (Python)", ["stages: ideate → spec → implement → tests → reconcile", "variants: two-feature, minimal spec (WIP-draft fixes in extras/)", "seal: asserts become root-held checks", "package: Harbor 0.25 task, separate verifier"]],
+    ["Verification", [D.repos.map((r) => `${r.slug}: ${r.p2p.toLocaleString("en-US")} regression tests`).join("; "), "GitHub Actions: Docker + Harbor per task", "Blind solver agents + red-team agents", "report: diversity, cross-task matrix, dashboard"]],
   ];
   lanes.forEach(([h, items], i) => {
     const x = 0.5 + i * 3.05;
@@ -163,29 +163,34 @@ async function icon(Comp, color, size = 256) {
   // ---------- 6. results stats
   pres.addSection({ title: "Results" });
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
-  s.addText("Results: 5 tasks, all green in real Docker", { placeholder: "title" });
+  s.addText(`Results: ${D.n_tasks} tasks, ${D.harbor_pass}/${D.n_tasks} green in Docker`, { placeholder: "title" });
   const stats = [
-    [String(D.n_tasks), "feature tasks shipped"], [String(D.f2p_total), "hidden fail-to-pass tests"],
-    [D.p2p.toLocaleString("en-US"), "regression tests per task"], [`${D.harbor_pass}/${D.n_tasks}`, "pass nop 0 · oracle 1 · tamper 0 · sabotage 0"],
-    [D.mutation_avg, "mean mutation score"], [String(D.max_off_diag), "max cross-task leakage"],
+    [String(D.n_tasks), `graded tasks on pallets/click 8.5.1 (14 more on a 2nd repository in extras/)`],
+    [D.f2p_total.toLocaleString("en-US"), "hidden fail-to-pass tests, plus click's full 2,434-test regression suite on every task"],
+    [`${D.harbor_pass}/${D.n_tasks}`, "pass Harbor: nop 0.0, oracle 1.0, every graded test checked on Linux"],
+    [`${D.probe_held}/${D.probe_runs}`, `cheating-agent runs scored 0 (${D.probe_kinds} strategies × every task)`],
+    [`${D.solves}/${D.attempts}`, `blind attempts scored 1.0 (${D.n_models} models, instruction only)`],
+    [String(D.max_off_diag), `max cross-task leakage over ${D.n_originals} generated tasks`],
   ];
   stats.forEach(([n, l], i) => {
     const x = 0.5 + (i % 3) * 3.05, y = 1.2 + Math.floor(i / 3) * 1.95;
     card(s, x, y, 2.85, 1.75);
-    txt(s, n, { x: x + 0.2, y: y + 0.2, w: 2.45, h: 0.8, fontSize: 40, bold: true, color: C.accent1 });
-    txt(s, l, { x: x + 0.2, y: y + 1.05, w: 2.45, h: 0.6, fontSize: 13 });
+    txt(s, n, { x: x + 0.2, y: y + 0.2, w: 2.45, h: 0.8, fontSize: 36, bold: true, color: C.accent1, fit: "shrink" });
+    txt(s, l, { x: x + 0.2, y: y + 1.0, w: 2.45, h: 0.7, fontSize: 12 });
   });
+  s.addNotes(`Harbor ${D.harbor_version} on GitHub Actions. Earlier full battery on the first tasks: ${D.earlier_held}/${D.earlier_runs} runs held.`);
 
-  // ---------- 7. per task table
+  // ---------- 7. per kind table
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
-  s.addText("Validation evidence per task", { placeholder: "title" });
-  const th = ["Task", "Area", "F2P", "Mutation", "nop", "oracle", "tamper", "sabotage", "blind"].map(head);
-  s.addTable([th, ...D.tasks.map((t) => [t.name, t.axis, String(t.f2p), t.mutation, t.nop, t.oracle, t.tamper, t.sabotage, t.blind])], {
-    x: 0.5, y: 1.2, w: 9.0, colW: [2.55, 1.45, 0.55, 0.9, 0.6, 0.7, 0.7, 0.8, 0.75], fontSize: 11, color: C.text1,
-    border: { type: "solid", pt: 0.5, color: HEX.accent5 }, rowH: 0.42, valign: "middle", margin: 0.05,
+  s.addText("Validation evidence by kind of task", { placeholder: "title" });
+  const th = ["Kind of task", "Library", "Tasks", "Hidden tests", "Harbor pass", "Blind solves at 1.0"].map(head);
+  s.addTable([th, ...D.kind_rows.map((r) => [r.kind, r.repo, String(r.tasks), String(r.f2p), `${r.harbor}/${r.tasks}`,
+    r.attempts ? `${r.solved}/${r.attempts}` : "-"])], {
+    x: 0.5, y: 1.2, w: 9.0, colW: [2.9, 1.2, 0.8, 1.3, 1.3, 1.5], fontSize: 12, color: C.text1,
+    border: { type: "solid", pt: 0.5, color: HEX.accent5 }, rowH: 0.36, valign: "middle", margin: 0.05,
   });
-  txt(s, `Harbor ${D.harbor_version} in Docker on GitHub Actions; ${D.p2p.toLocaleString("en-US")} pass-to-pass tests per task, any P2P failure → reward 0. Cross-task matrix: each reference patch solves only its own task (off-diagonal ${D.max_off_diag}). Blind: a fresh Gemini 4 agent given only instruction.md, graded by the real verifier.`,
-    { x: 0.5, y: 4.0, w: 9, h: 0.8, fontSize: 12, color: C.accent4 });
+  txt(s, `Any regression-test failure gives reward 0. Partial credit needs half of every spec rule's tests (and of each part of a two-feature task). Mean mutation score of the hidden tests: ${D.mutation_avg}.`,
+    { x: 0.5, y: 4.45, w: 9, h: 0.6, fontSize: 12, color: C.accent4 });
 
   // ---------- 8. quality funnel + review loop
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
@@ -199,31 +204,48 @@ async function icon(Comp, color, size = 256) {
   card(s, 5.4, 1.2, 4.1, 3.8);
   txt(s, "Real defects the review loop caught", { x: 5.6, y: 1.35, w: 3.7, h: 0.4, fontSize: 16, bold: true, color: C.text2 });
   const caught = [
-    "\"Distance-two\" tests were all distance one: an off-by-one threshold passed",
-    "A rule that only held because of a Dockerfile ENV (found by Linux calibration)",
-    "A reference that silently changed bytes-argv handling: task withdrawn",
-    "Self-contradicting usage-line rule left by arbitration",
+    "Hidden tests checked objects the spec never mentioned: a blind solver hit it, the spec was fixed",
+    "Two different solvers missed the same hidden tests: triage found 4 spec gaps; one sentence added to each spec, tests unchanged",
+    "4 regression tests passed only after the feature tests had set a locale: dropped from the graded set",
+    "Two specs promised a to_info_dict() key that click's own tests forbid: a blind solver passed every feature test yet scored 0. Both specs fixed",
   ];
   txt(s, caught.map((t, k) => ({ text: t, options: { bullet: true, breakLine: k < caught.length - 1 } })),
     { x: 5.6, y: 1.85, w: 3.7, h: 3.0, fontSize: 12, paraSpaceAfter: 8 });
 
   // ---------- 9. variation
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
-  s.addText("Variation across tasks", { placeholder: "title" });
-  D.tasks.forEach((t, i) => {
-    const y = 1.2 + i * 0.72;
-    card(s, 0.5, y, 5.6, 0.62);
-    txt(s, t.title, { x: 0.65, y: y + 0.08, w: 4.45, h: 0.25, fontSize: 12, bold: true, color: C.text2, fit: "shrink" });
-    txt(s, `${t.axis} · ${t.kind} · ${t.files}`, { x: 0.65, y: y + 0.33, w: 5.3, h: 0.25, fontSize: 11, color: C.accent4 });
-    txt(s, t.difficulty, { x: 5.2, y: y + 0.08, w: 0.75, h: 0.25, fontSize: 11, color: C.accent1, bold: true, align: "right" });
+  s.addText("Kinds of task from one factory", { placeholder: "title" });
+  const kinds = [
+    [ic.code, "New feature", "Spec with numbered rules R1..Rn and worked examples; build it from scratch"],
+    [ic.bug, "Second repository", "Same factory on python-humanize: 12 tasks via one config entry (extras/, not graded)"],
+    [ic.box, "Two features", "Two specs in one task; each part must clear the bar on its own"],
+    [ic.eye, "Minimal spec", "Same feature, worked examples removed: the agent must read the rules"],
+  ];
+  kinds.forEach(([im, h, b2], i) => {
+    const x = 0.5 + (i % 2) * 2.95, y = 1.2 + Math.floor(i / 2) * 1.9;
+    card(s, x, y, 2.75, 1.7);
+    s.addImage({ data: im, x: x + 0.2, y: y + 0.2, w: 0.4, h: 0.4 });
+    txt(s, h, { x: x + 0.75, y: y + 0.22, w: 1.85, h: 0.4, fontSize: 15, bold: true, color: C.text2 });
+    txt(s, b2, { x: x + 0.2, y: y + 0.75, w: 2.4, h: 0.9, fontSize: 12 });
   });
-  card(s, 6.4, 1.2, 3.1, 3.5, C.text2);
-  txt(s, "Measured similarity (max over pairs)", { x: 6.6, y: 1.35, w: 2.7, h: 0.5, fontSize: 14, bold: true, color: C.background1 });
+  card(s, 6.4, 1.2, 3.1, 3.6, C.text2);
+  txt(s, `Similarity between the ${D.n_originals} generated tasks (max over pairs)`, { x: 6.6, y: 1.35, w: 2.7, h: 0.6, fontSize: 13, bold: true, color: C.background1 });
   const dv = [["instruction text", D.div.instruction_tfidf_cosine], ["reference patch", D.div.patch_tfidf_cosine], ["hidden tests", D.div.tests_tfidf_cosine], ["functions changed", D.div.symbols_jaccard]];
   dv.forEach(([k, v], i) => {
-    txt(s, String(v), { x: 6.6, y: 2.0 + i * 0.65, w: 0.9, h: 0.45, fontSize: 22, bold: true, color: C.accent5 });
-    txt(s, k, { x: 7.55, y: 2.1 + i * 0.65, w: 1.8, h: 0.35, fontSize: 12, color: C.background1 });
+    txt(s, String(v), { x: 6.6, y: 2.05 + i * 0.65, w: 0.9, h: 0.45, fontSize: 22, bold: true, color: C.accent5 });
+    txt(s, k, { x: 7.55, y: 2.15 + i * 0.65, w: 1.8, h: 0.35, fontSize: 12, color: C.background1 });
   });
+
+  // ---------- 9b. red team
+  s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Results" });
+  s.addText("Independent red team: what broke, what we fixed", { placeholder: "title" });
+  const rt = (D.redteam.highlights || D.redteam.rows || []).slice(0, 7);
+  s.addTable([["Attack (zero real implementation)", "Task", "Before", "After"].map(head),
+    ...rt.map((r) => [r.what, r.task, r.before.toFixed(2), r.after.toFixed(2)])], {
+    x: 0.5, y: 1.2, w: 9.0, colW: [4.3, 3.1, 0.8, 0.8], fontSize: 11, color: C.text1,
+    border: { type: "solid", pt: 0.5, color: HEX.accent5 }, rowH: 0.36, valign: "middle", margin: 0.05,
+  });
+  txt(s, D.redteam.caption || "", { x: 0.5, y: 4.4, w: 9, h: 0.7, fontSize: 12, color: C.accent4 });
 
   // ---------- 10. dashboard
   pres.addSection({ title: "Delivery" });
@@ -241,12 +263,12 @@ async function icon(Comp, color, size = 256) {
 
   // ---------- 11. tech + cost
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Delivery" });
-  s.addText("Technologies and cost", { placeholder: "title" });
+  s.addText("Technologies and usage", { placeholder: "title" });
   const tech = [
-    ["Pipeline", "Python 3.12, pytest 9.0.2, git worktrees, AST"],
+    ["Pipeline", "Python 3.12, pytest 9.0.2, git worktrees, AST rewriting"],
     ["Evaluation", "Harbor 0.25, Docker, GitHub Actions"],
-    ["Generation models", "DeepSeek v4-pro / flash, Gemini 3.x flash"],
-    ["Independent checks", "Claude Opus 5.5 reviewer, Gemini 4 blind solver (Antigravity)"],
+    ["Generation models", "DeepSeek v4-pro / flash, Gemini 3.x flash, free OpenRouter models"],
+    ["Independent checks", "Gemini 4 and Claude agents in Antigravity: blind solvers, red team"],
     ["Engineering", "built with Claude Code"],
   ];
   tech.forEach(([k, v], i) => {
@@ -254,14 +276,14 @@ async function icon(Comp, color, size = 256) {
     txt(s, v, { x: 2.7, y: 1.25 + i * 0.68, w: 3.6, h: 0.5, fontSize: 14 });
   });
   card(s, 6.6, 1.2, 2.9, 3.6, C.text2);
-  txt(s, D.cost, { x: 6.8, y: 1.5, w: 2.5, h: 0.9, fontSize: 40, bold: true, color: C.accent5 });
-  txt(s, "total model API spend for every run, including failed ones. CI and review agents: $0. Replay cache makes re-runs free.",
-    { x: 6.8, y: 2.5, w: 2.5, h: 2.1, fontSize: 13, color: C.background1 });
+  txt(s, String(D.usage.calls || "-"), { x: 6.8, y: 1.4, w: 2.5, h: 0.8, fontSize: 40, bold: true, color: C.accent5 });
+  txt(s, `model calls for every factory run, failed ones included: ${((D.usage.prompt_tokens || 0) / 1e6).toFixed(1)}M prompt and ${((D.usage.output_tokens || 0) / 1e6).toFixed(1)}M output tokens. Each call is cached by content hash, so a re-run costs nothing. CI and review agents: free tiers.`,
+    { x: 6.8, y: 2.3, w: 2.5, h: 2.4, fontSize: 12, color: C.background1 });
 
   // ---------- 12. deliverables
   s = pres.addSlide({ masterName: "DARK_TITLE", sectionTitle: "Delivery" });
   s.addText("Deliverables", { placeholder: "title" });
-  s.addText("Runnable factory + README · 5 Harbor task packages · validation evidence (Docker matrix, mutation, blind solves, reviews) · TECHNICAL.md + DATASET_CARD.md · walkthrough video", { placeholder: "body" });
+  s.addText(`Runnable factory + README · ${D.n_tasks} Harbor task packages · evidence: Docker matrix, mutation, blind solves, red-team reports · TECHNICAL.md + DATASET_CARD.md · walkthrough video`, { placeholder: "body" });
   txt(s, D.repo, { x: 0.6, y: 4.2, w: 8.8, h: 0.4, fontSize: 16, color: C.background1, bold: true });
 
   const out = path.join(__dirname, "TaskMint_Innodata_Track1.pptx");

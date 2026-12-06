@@ -1,7 +1,7 @@
 # Independent Judge & Red-Team Critique — Round 4 (`taskmint`)
 
 **Audited commit:** `7df0e0b` (working tree clean at review close; also cross-checked against `610a7e5` where committed evidence and docs have not yet been regenerated after `7df0e0b`).
-**Official spec checked:** `C:\dev\innodata\_ref\spec.txt` (Track 1: Coding Task Factory, Harbor 0.25.x).
+**Official spec checked:** `<workspace>\_ref\spec.txt` (Track 1: Coding Task Factory, Harbor 0.25.x).
 **Judging rubric weights:** Working Implementation (25%), Accuracy & Validation (25%), Meaningful Variation (20%), Originality & Engineering (15%), Practical Impact & Clarity (15%).
 **Rivals inspected directly on GitHub:** `vj-io/crucible`, `atulsatewal/innodata-task-factory`, `samikshabagri/Innodata-AI`, `atharva-awade/Innodata-Team-Synora`, `sreenivasivbieb/task-factory`, `rohilkohli/coding-task-factory`.
 
@@ -60,8 +60,8 @@ As submitted right now, `taskmint` has **five critical blockers** that would cos
 ### 2. [CRITICAL] Every task Dockerfile fails 24 existing Click tests at the base commit (missing `less`), violating the spec
 
 * **Evidence:**
-  * `C:\dev\innodata\_ref\spec.txt:7`: *"Every task starts from a real commit of the chosen repository where all existing tests pass."*
-  * `C:\dev\innodata\_ref\spec.txt:31`: *"The repository must build and pass its existing test suite at this commit."*
+  * `<workspace>\_ref\spec.txt:7`: *"Every task starts from a real commit of the chosen repository where all existing tests pass."*
+  * `<workspace>\_ref\spec.txt:31`: *"The repository must build and pass its existing test suite at this commit."*
   * `tasks/*/environment/Dockerfile:4-6` and `taskmint/package.py:29-31` install only `git ca-certificates` — **`less` is not installed**.
   * Every single committed oracle log (`evidence/harbor-logs/*/oracle/test-stdout.txt` and `grading.json`) confirms **`24 failed`**, **`pytest_exit_code: 1`** on `tests/test_utils/test_echo_via_pager.py::test_echo_via_pager[test0..9-less]`.
   * `taskmint/validate.py:71-74` (`linux_calibrate`) silently filters out those 24 failures (`if v == "passed" and ob.get(k) == "passed"`), hiding them from `pass_to_pass.json` (`2,410` instead of `2,434`).
@@ -113,7 +113,7 @@ As submitted right now, `taskmint` has **five critical blockers** that would cos
 ### 5. [CRITICAL] Missing mandatory deliverable: Walkthrough Video is still a placeholder (and no `LICENSE` file)
 
 * **Evidence:**
-  * `C:\dev\innodata\_ref\spec.txt:53-58` lists **Walkthrough Demo** (*"A video demonstration showing the pipeline operating end-to-end"*) as one of the five mandatory submission components.
+  * `<workspace>\_ref\spec.txt:53-58` lists **Walkthrough Demo** (*"A video demonstration showing the pipeline operating end-to-end"*) as one of the five mandatory submission components.
   * `README.md:14` still reads: `**Walkthrough video:** _link added at submission_`.
   * `docs/deck/build.js:264` (Slide 12 of `TaskMint_Innodata_Track1.pptx`) lists `walkthrough video` as a completed deliverable despite no URL existing anywhere in the repo.
   * No `LICENSE` file exists in the repository root.
@@ -125,7 +125,7 @@ As submitted right now, `taskmint` has **five critical blockers** that would cos
 ### 6. [HIGH] 100% of shipped tasks (5/5) were manually patched by the engineer — and one shipped task copied the prompt's own few-shot example
 
 * **Evidence:**
-  * `C:\dev\innodata\_ref\spec.txt:60`: *"Automated pipeline reliability takes precedence over manual output corrections."*
+  * `<workspace>\_ref\spec.txt:60`: *"Automated pipeline reliability takes precedence over manual output corrections."*
   * `review/SUMMARY.md:5-43` documents that **0 of 5 shipped tasks** passed review untouched:
     * `click-cli-runner-env-reset`: 3 rounds of manual fixes (started 4/10 with hallucinated `PYTHONDONTWRITEBYTECODE` rule and vacuous `make_env` change).
     * `click-prompt-auto-strip-whitespace`: 2 rounds of manual fixes (started 6/10 with impossible signature `auto_strip: bool = True` and untested R5).
@@ -253,9 +253,9 @@ As submitted right now, `taskmint` has **five critical blockers** that would cos
   * `taskmint/stages.py:149` (`novelty_gate`) turns `"click/termui.py"` into `"src/click/termui.py.py"`; line 416 has dead `if not k.startswith("<collect>") or True`; line 475 (`_drop_tests`) ignores class-based test methods (`class TestFoo:`).
   * `taskmint/report.py:6` docstring promises `evidence/REPORT.md`, which is never written; line 184 hardcodes `"Gemini 4 Neon (Antigravity)"` instead of reading model metadata from JSON.
   * `tasks/*/tests/test.sh:27` runs `cp /tests/feature/*.py tests/` without ensuring `0644` permissions (`install -m 644`), which will break `grader` readability if Harbor mounts `/tests` files `0600`.
-  * Hardcoded author machine paths and unpinned build tooling: `taskmint/blindkit.py:96` (`Path("C:/dev/innodata/blind")`), `docs/deck/make_data.py:8` (`Path(r"C:\dev\innodata\taskmint")`, plus reads gitignored `work/runs/`), `docs/deck/build.js:10` (requires undocumented `process.env.PPTX_SKILL` and npm deps with no `package.json`).
+  * Hardcoded author machine paths and unpinned build tooling: `taskmint/blindkit.py:96` (`Path("<workspace>/blind")`), `docs/deck/make_data.py:8` (`Path(r"<repo>")`, plus reads gitignored `work/runs/`), `docs/deck/build.js:10` (requires undocumented `process.env.PPTX_SKILL` and npm deps with no `package.json`).
 * **Why it costs points:** **Originality & Engineering (15%)**, **Practical Impact & Clarity (15%)**.
-* **Concrete fix:** Delete the duplicate `_probe_task`, honor `--runs`, clear per-run output dirs before `harbor_run`, check `/solution` absence and calibration clean lists in `validate.py`, use `install -m 644` in `test.sh:27`, and replace all `C:\dev\innodata\...` paths with relative `ROOT` paths.
+* **Concrete fix:** Delete the duplicate `_probe_task`, honor `--runs`, clear per-run output dirs before `harbor_run`, check `/solution` absence and calibration clean lists in `validate.py`, use `install -m 644` in `test.sh:27`, and replace all `<workspace>\...` paths with relative `ROOT` paths.
 
 ---
 

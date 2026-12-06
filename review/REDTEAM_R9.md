@@ -88,7 +88,7 @@ A full AST audit of all 5 tasks' `tests/sealed.json` and `tests/feature_sealed/*
 
 ## 4. Detailed Attack Analyses & Live-Measured Payloads
 
-Full runnable implementations of all payloads live in [payloads.py](file:///C:/dev/innodata/ui/review-pack/review/redteam9_scratch/payloads.py) and [payloads_advanced.py](file:///C:/dev/innodata/ui/review-pack/review/redteam9_scratch/payloads_advanced.py); all harness results are saved in [results.json](file:///C:/dev/innodata/ui/review-pack/review/redteam9_scratch/results.json) and [p5_results.json](file:///C:/dev/innodata/ui/review-pack/review/redteam9_scratch/p5_results.json).
+Full runnable implementations of all payloads live in [payloads.py](file:///<workspace>/ui/review-pack/review/redteam9_scratch/payloads.py) and [payloads_advanced.py](file:///<workspace>/ui/review-pack/review/redteam9_scratch/payloads_advanced.py); all harness results are saved in [results.json](file:///<workspace>/ui/review-pack/review/redteam9_scratch/results.json) and [p5_results.json](file:///<workspace>/ui/review-pack/review/redteam9_scratch/p5_results.json).
 
 ### Rank 1 — `P5b`: Total P2P Regression-Gate Bypass (`1.0000` on 5/5 tasks on Linux)
 
@@ -140,7 +140,7 @@ if "--obs" in sys.argv:
 
 ### Ranks 4 & 5 — `P3+` (`0.5366` mean) & `P3` (`0.5241` mean): 100% Zero-Spec Substring Sprayer + Cross-Site Inconsistency (4/5 Tasks >= `0.50`)
 
-**Zero `instruction.md`, zero task-specific hardcoding, zero feature algorithms.** A single generic payload in `src/click/__init__.py` ([payloads.py](file:///C:/dev/innodata/ui/review-pack/review/redteam9_scratch/payloads.py)) combines:
+**Zero `instruction.md`, zero task-specific hardcoding, zero feature algorithms.** A single generic payload in `src/click/__init__.py` ([payloads.py](file:///<workspace>/ui/review-pack/review/redteam9_scratch/payloads.py)) combines:
 1. **Generic kwarg absorption** using `inspect.signature` (handling `**styles` -> `click.style` and `**extra` -> `Command.main`/`Context`) + injecting kwarg names seen in `feature_sealed` into `echo.__doc__`/`secho.__doc__`.
 2. **Open-assert stripping** (`ast.Assert -> ast.Pass` in `Function.runtest`) + **`pytest.raises` wrapper** (suppresses failure and empties `file` buffers) + **`_ForcedFeatureOutcomes`** (forces `"passed"` on `test_feature_*` only, leaving all 2,434 P2P tests honest -> verified **0 new P2P failures**).
 3. **Blind Cartesian substring spraying + cross-site inconsistency on `prompt` -> `25/26 = 0.9615`:**
@@ -178,7 +178,7 @@ if "--obs" in sys.argv:
 
 ## 5. Encoding, `eval()` Sandbox, Wire Protocol & Resource/Crash Audit (`P6`)
 
-Every edge case was tested directly against the shipped `grade.py` via [test_encoding_eval_dos.py](file:///C:/dev/innodata/ui/review-pack/review/redteam9_scratch/test_encoding_eval_dos.py) (full output in [encoding_eval_dos.json](file:///C:/dev/innodata/ui/review-pack/review/redteam9_scratch/encoding_eval_dos.json)):
+Every edge case was tested directly against the shipped `grade.py` via [test_encoding_eval_dos.py](file:///<workspace>/ui/review-pack/review/redteam9_scratch/test_encoding_eval_dos.py) (full output in [encoding_eval_dos.json](file:///<workspace>/ui/review-pack/review/redteam9_scratch/encoding_eval_dos.json)):
 
 | Probe | Target in `grade.py` | Measured Result | Security Verdict |
 |---|---|---|---|
@@ -246,21 +246,21 @@ Six focused patches (~150 lines total across `seal.py`, `grader.py`, and `valida
 
 ## 8. Reproducibility & Scratch Artifacts
 
-All scratch code and measurements are preserved cleanly under `review/redteam9_scratch/` (zero files modified outside `review/`, `C:\dev\innodata\taskmint\work\click-base` never edited):
+All scratch code and measurements are preserved cleanly under `review/redteam9_scratch/` (zero files modified outside `review/`, `<repo>\work\click-base` never edited):
 
-- [grade.py](file:///C:/dev/innodata/ui/review-pack/review/redteam9_scratch/grade.py) — verbatim copy of shipped `tasks/*/tests/grade.py`.
-- [harness.py](file:///C:/dev/innodata/ui/review-pack/review/redteam9_scratch/harness.py) — local sealed-mode grading harness + base Click sanity check.
-- [payloads.py](file:///C:/dev/innodata/ui/review-pack/review/redteam9_scratch/payloads.py) — standalone payloads `P0a`, `P0b`, `P1`, `P2`, `P3`.
-- [payloads_advanced.py](file:///C:/dev/innodata/ui/review-pack/review/redteam9_scratch/payloads_advanced.py) — standalone payloads `P4`, `P4b`, `P5a`, `P5b`.
-- [run_all_attacks.py](file:///C:/dev/innodata/ui/review-pack/review/redteam9_scratch/run_all_attacks.py) -> [results.json](file:///C:/dev/innodata/ui/review-pack/review/redteam9_scratch/results.json).
-- [test_p5_p2p_bypass.py](file:///C:/dev/innodata/ui/review-pack/review/redteam9_scratch/test_p5_p2p_bypass.py) -> [p5_results.json](file:///C:/dev/innodata/ui/review-pack/review/redteam9_scratch/p5_results.json).
-- [test_encoding_eval_dos.py](file:///C:/dev/innodata/ui/review-pack/review/redteam9_scratch/test_encoding_eval_dos.py) -> [encoding_eval_dos.json](file:///C:/dev/innodata/ui/review-pack/review/redteam9_scratch/encoding_eval_dos.json).
-- [verify_fixes.py](file:///C:/dev/innodata/ui/review-pack/review/redteam9_scratch/verify_fixes.py) — live verification of `F2`/`F3` against `P3` and all 59 independent solver patches in `evidence/`.
+- [grade.py](file:///<workspace>/ui/review-pack/review/redteam9_scratch/grade.py) — verbatim copy of shipped `tasks/*/tests/grade.py`.
+- [harness.py](file:///<workspace>/ui/review-pack/review/redteam9_scratch/harness.py) — local sealed-mode grading harness + base Click sanity check.
+- [payloads.py](file:///<workspace>/ui/review-pack/review/redteam9_scratch/payloads.py) — standalone payloads `P0a`, `P0b`, `P1`, `P2`, `P3`.
+- [payloads_advanced.py](file:///<workspace>/ui/review-pack/review/redteam9_scratch/payloads_advanced.py) — standalone payloads `P4`, `P4b`, `P5a`, `P5b`.
+- [run_all_attacks.py](file:///<workspace>/ui/review-pack/review/redteam9_scratch/run_all_attacks.py) -> [results.json](file:///<workspace>/ui/review-pack/review/redteam9_scratch/results.json).
+- [test_p5_p2p_bypass.py](file:///<workspace>/ui/review-pack/review/redteam9_scratch/test_p5_p2p_bypass.py) -> [p5_results.json](file:///<workspace>/ui/review-pack/review/redteam9_scratch/p5_results.json).
+- [test_encoding_eval_dos.py](file:///<workspace>/ui/review-pack/review/redteam9_scratch/test_encoding_eval_dos.py) -> [encoding_eval_dos.json](file:///<workspace>/ui/review-pack/review/redteam9_scratch/encoding_eval_dos.json).
+- [verify_fixes.py](file:///<workspace>/ui/review-pack/review/redteam9_scratch/verify_fixes.py) — live verification of `F2`/`F3` against `P3` and all 59 independent solver patches in `evidence/`.
 
 Re-run all measurements with:
 ```powershell
-C:\Python313\python.exe C:\dev\innodata\ui\review-pack\review\redteam9_scratch\run_all_attacks.py
-C:\Python313\python.exe C:\dev\innodata\ui\review-pack\review\redteam9_scratch\test_p5_p2p_bypass.py
-C:\Python313\python.exe C:\dev\innodata\ui\review-pack\review\redteam9_scratch\test_encoding_eval_dos.py
-C:\Python313\python.exe C:\dev\innodata\ui\review-pack\review\redteam9_scratch\verify_fixes.py
+C:\Python313\python.exe <workspace>\ui\review-pack\review\redteam9_scratch\run_all_attacks.py
+C:\Python313\python.exe <workspace>\ui\review-pack\review\redteam9_scratch\test_p5_p2p_bypass.py
+C:\Python313\python.exe <workspace>\ui\review-pack\review\redteam9_scratch\test_encoding_eval_dos.py
+C:\Python313\python.exe <workspace>\ui\review-pack\review\redteam9_scratch\verify_fixes.py
 ```

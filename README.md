@@ -21,7 +21,7 @@ a modified checkout and are therefore outside Track 1's rules. They went through
 
 | Judging Criterion (Weight) | Measured Result (15 Graded Click Tasks) | Proof Files |
 |---|---|---|
-| **Working Implementation (25)** | End-to-end Harbor 0.25 pipeline (`ideate` -> `spec` -> `reference` -> `tests` -> `mutation` -> `package` -> `seal` -> `validate`); CI validation matrix in Docker; content-addressed LLM replay cache (250+ cached calls); 97 factory unit tests. | [`taskmint/`](taskmint/), [`factory_tests/`](factory_tests/), [`.github/workflows/validate.yml`](.github/workflows/validate.yml), [`evidence/funnel.json`](evidence/funnel.json) |
+| **Working Implementation (25)** | End-to-end Harbor 0.25 pipeline (`ideate` -> `spec` -> `reference` -> `tests` -> `mutation` -> `package` -> `seal` -> `validate`); CI validation matrix in Docker; content-addressed LLM replay cache (250+ cached calls); 99 factory unit tests. | [`taskmint/`](taskmint/), [`factory_tests/`](factory_tests/), [`.github/workflows/validate.yml`](.github/workflows/validate.yml), [`evidence/funnel.json`](evidence/funnel.json) |
 | **Accuracy & Validation (25)** | `15/15` Harbor `nop = 0.0` and `oracle = 1.0`; `15/15` single-commit clean images; `90/90` cheat-battery runs held (`6/6` probes per task); `99/99` sealed-vs-plain grading pairs match; `8` hidden tests ever failed by a solver were triaged: `4` solver bugs, `4` spec gaps (`1` overspecified, `3` ambiguous) fixed in the instruction, tests unchanged; mutation scores `0.79–1.00`. | [`evidence/validation_matrix.json`](evidence/validation_matrix.json), [`evidence/harbor-logs/`](evidence/harbor-logs/), [`evidence/sealed_equivalence.json`](evidence/sealed_equivalence.json), [`evidence/test_fairness.json`](evidence/test_fairness.json), [`evidence/mutation/`](evidence/mutation/) |
 | **Meaningful Variation (20)** | 15 clean-base Click tasks across 6 feature areas (`param-types`, `termui-testing`, `errors-exit`, `help-output`, `command-dispatch`, `context-state`), 3 task structures (12 greenfield, 2 compound, 1 minimal-spec), and 1 behaviour-change task; cross-task matrix diagonal `1.0`, max off-diagonal `0.0`; most similar instruction pair TF-IDF cosine `0.386`, max symbol Jaccard `0.207`. | [`DATASET_CARD.md`](DATASET_CARD.md), [`evidence/diversity.json`](evidence/diversity.json), [`evidence/cross_task_matrix.json`](evidence/cross_task_matrix.json), [`evidence/variants.json`](evidence/variants.json) |
 | **Originality & Engineering (15)** | Separate-container Harbor verifier with unprivileged `grader` user; AST-sealed expectations for both F2P (1,139/1,284 asserts, 96/101 `pytest.raises`, 543/543 tests) and P2P (2,434/2,434 Click tests); per-rule and per-part partial-credit floors; 12 red-team rounds (`33/35` round 10–12 attacks reduced to `0.00`, 2 open documented). | [`taskmint/seal.py`](taskmint/seal.py), [`taskmint/grader.py`](taskmint/grader.py), [`evidence/redteam_r10.json`](evidence/redteam_r10.json), [`evidence/redteam_r12.json`](evidence/redteam_r12.json), [`review/`](review/) |
@@ -53,12 +53,12 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 | Sealed expectations | **1139/1284** hidden-test assertions and 96/101 `pytest.raises` blocks keep their expected value outside the agent's sandbox (judged by the root verifier); 543/543 hidden tests have at least one sealed check; sealed and plain grading agree on 99/99 (task, solution) pairs; the repository's own regression tests are sealed the same way: 2434/2434 have a root-side check (1348 checks); for those, rewriting a failing result to passed inside the test process does not count |
 | Environment leak | **15/15** agent images hold exactly one commit and no solution |
 | Hidden tests | **543** fail-to-pass, plus the repository's pass-to-pass regression suite on every task (click: **2,434**) |
-| Mutation score (feature tests alone) | **0.79-1.00** (mean 0.90, 15/15 tasks measured; 5 from the factory's own mutation run in task.toml, the rest re-run by taskmint.remutate) |
+| Mutation score (feature tests alone) | **0.79-1.00** (mean 0.90, 15/15 tasks measured) |
 | Cross-task leakage | max off-diagonal **0.0** (each reference solves only its own task) |
 | Independent solves | **52/57** attempts at 1.0 across 6 models (claude-opus-5.5, claude-sonnet-5.5, gemini-4-hydrogen, gemini-4-neon, nemotron-3-ultra, nemotron-3.5-super) |
 | Test fairness (solver-failure triage) | **8** hidden tests were ever failed by an independent solver (90 attempts): 4 solver bug, 1 overspecified test, 3 ambiguous spec (2 attempts that failed outright, e.g. code that did not compile, are not triaged per test) |
 | Discrimination | **1/14** tasks in the informative 30-70% solve band (solve rates 50%-100%); see Limitations |
-| Selection funnel | 63 ideas -> 54 novel -> 31 attempted -> 13 passed every gate unattended -> 22 shipped after repair and review (whole factory, both repositories; the graded set here is the click tasks that start from the clean commit) |
+| Selection funnel | 66 ideas -> 57 novel -> 32 attempted -> 13 passed every gate unattended -> 22 shipped after repair and review (whole factory, both repositories; the graded set here is the click tasks that start from the clean commit) |
 <!-- claims:glance:end -->
 
 ### Per task
@@ -85,7 +85,7 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 
 Difficulty is **measured**, not guessed: the share of independent solve attempts on the current hidden tests that
 scored 1.0 (easy ≥ 2/3, medium ≥ 1/3, hard below; thresholds fixed before the attempts ran). Agent attempts
-(Gemini 4 Neon, Gemini 4 Hydrogen, Claude Sonnet 5.5) see only `instruction.md` and the base repository; the
+(Gemini 4 Neon, Gemini 4 Hydrogen, Claude Sonnet 5.5, Claude Opus 5.5) see only `instruction.md` and the base repository; the
 Nemotron attempts (`taskmint.selfsolve`) are single model calls that are also told which files to edit. The first
 five tasks are all **easy** for today's frontier models; the hard-mode tasks (reference patch spread over two or more
 modules) are where solvers start to miss hidden tests. Each miss is triaged as a
@@ -113,7 +113,7 @@ the same probes with `python -m taskmint validate --legacy`.
 
 How it holds (details in [TECHNICAL.md](TECHNICAL.md#3-verifier)):
 
-1. **Separate verifier container.** Only the Python files of the agent's package (`src/click/`, `src/humanize/`) cross over. Tests, config,
+1. **Separate verifier container.** Only the Python files of the agent's package (`src/click/`; `src/humanize/` for the extras) cross over. Tests, config,
    site-packages, `PATH` and planted reward files stay behind.
 2. **Unprivileged test process.** pytest runs as a `grader` user that can read neither the hidden test lists,
    the expected values nor the reward directory. It sends exactly one report over a pipe the root parent opened;
@@ -258,11 +258,11 @@ prompts: that is how python-humanize was added.
 
 | | Measured | Notes |
 |---|---|---|
-| Model usage, whole project | 251 calls, 4.9M tokens (3.6M in, 1.3M out), 12.8 h of model time over 11 factory runs, with no paid API credits | `dashboard/site_data.js` (`usage`, per model); every call is cached by content hash, so reruns are free |
+| Model usage, whole project | 253 calls, 4.9M tokens (3.6M in, 1.3M out), 12.8 h of model time over 11 factory runs, with no paid API credits | `dashboard/site_data.js` (`usage`, per model); every call is cached by content hash, so reruns are free |
 | Yield | 63 ideas -> 54 novel (absent upstream) -> 31 built end-to-end -> 22 shipped; 7 more tasks derived from shipped ones (WIP fix, minimal spec, two-feature combos) | rejection reason per candidate in `evidence/funnel.json` |
 | Human review | 12 review rounds (the last four were red-team attacks with working cheat scripts); every finding either fixed (with a factory test) or listed as open in TECHNICAL.md; each edit re-verified by `taskmint recheck` and CI | `review/REDTEAM_R*.md`, `evidence/redteam_r10.json`, `evidence/redteam_r12.json` |
-| Validation cost | one CI job per task, all in parallel (Linux calibration, nop, oracle, cheat probes), free on GitHub Actions | `.github/workflows/validate.yml`, `evidence/validation/` |
-| Difficulty | the five original click tasks are easy: 37/41 solves across five models. Hard mode (reference patch >= 60 lines or >= 40 across 2 files) shipped 7 click tasks; their solve counts are still small (see the per-task table); solver misses on them exposed 3 spec gaps, now fixed | per-attempt results in `evidence/blind_solves.json` and `evidence/calibration/` |
+| Validation cost | one CI job per task, all in parallel (Linux calibration, nop, oracle, cheat probes), free on GitHub Actions | `.github/workflows/validate.yml`, `evidence/validation_matrix.json`, `evidence/harbor-logs/` |
+| Difficulty | the five original click tasks are easy: 37/41 solves across five models. Hard mode (reference patch >= 60 lines or >= 40 across 2 files) shipped 7 click tasks; their solve counts are still small (see the per-task table); solver misses on them exposed 4 spec gaps, now fixed | per-attempt results in `evidence/blind_solves.json` and `evidence/calibration/` |
 
 Why generated feature tasks rather than mined pull requests:
 

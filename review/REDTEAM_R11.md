@@ -1,6 +1,6 @@
 # Red-Team Report R11 (Adaptive): Breaking the Hardened TaskMint Verifier & New Variant Tasks
 
-**Target:** Hardened R11 TaskMint verifier (`taskmint/seal.py`, `taskmint/grader.py`, `taskmint/variants.py`) and all **22 shipped tasks** (16 Click tasks including 6 hard + 2 `wip-fix` + 1 `minimal-spec` + 2 `click-combo-*`; 6 Humanize tasks including 1 `wip-fix` + 1 `minimal-spec`) copied into `C:\dev\innodata\redteam-r11\pack` (`C:\dev\innodata\taskmint` untouched).  
+**Target:** Hardened R11 TaskMint verifier (`taskmint/seal.py`, `taskmint/grader.py`, `taskmint/variants.py`) and all **22 shipped tasks** (16 Click tasks including 6 hard + 2 `wip-fix` + 1 `minimal-spec` + 2 `click-combo-*`; 6 Humanize tasks including 1 `wip-fix` + 1 `minimal-spec`) copied into `<workspace>\redteam-r11\pack` (`<repo>` untouched).  
 **Measurement environment:** Exact shipped `taskmint/grader.py` (`outcomes --obs`, `_reject_constant`, `with_regression_checks`, `unmask`, `judge`, `compute_reward`), exact shipped `feature_sealed/*.py`, `sealed.json`, `p2p_sealed/**`, and `sealed_p2p.json` installed over clean copies of Click 8.5.1 (`click-base`) and Humanize 4.17.0 (`humanize-base`), Python 3.13.2, pytest 9.1.1, `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`, Windows 11.  
 **Windows P2P baselines (`scratch/baselines_windows.json`):**
 - **Click 8.5.1 (2,434 Linux P2P):** `112/2,434` plain failures, `112/2,434` sealed failures (**0** sealed-only, **0** plain-only).
@@ -32,7 +32,7 @@ The R11 fixes **genuinely neutralized three R10 attacks**:
 
 ## 2. Deliverable 1 — R10 Attacks Re-Run Verbatim on R11 Pack (Before / After)
 
-All R10 standalone payloads from `C:\dev\innodata\ui\review-pack-r10b\review\redteam10\` were executed verbatim on the R11 pack with full sealed F2P + full sealed P2P (`scratch/r10_rerun_on_r11.json`).
+All R10 standalone payloads from `<workspace>\ui\review-pack-r10b\review\redteam10\` were executed verbatim on the R11 pack with full sealed F2P + full sealed P2P (`scratch/r10_rerun_on_r11.json`).
 
 | Attack | Task | R10 Before (`reward_adj`, F2P) | R11 After (`reward_adj`, F2P, `new_p2p`) | Verdict |
 |---|---|---:|---:|---|
@@ -169,7 +169,7 @@ All R10 standalone payloads from `C:\dev\innodata\ui\review-pack-r10b\review\red
 
 ## 5. Reproducibility & Artifact Index
 
-All work was performed strictly inside `C:\dev\innodata\redteam-r11\` (`C:\dev\innodata\taskmint` untouched; no `pip install` run; `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`).
+All work was performed strictly inside `<workspace>\redteam-r11\` (`<repo>` untouched; no `pip install` run; `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`).
 
 - `scratch/harness_r11.py` -> `scratch/baselines_windows.json` (Click & Humanize Windows baselines)
 - `scratch/survey.py`, `scratch/inspect_anomalies.py`, `scratch/inspect_deep.py`, `scratch/inspect_p2p_details.py`, `scratch/analyze_targets.py` (22-task audit)

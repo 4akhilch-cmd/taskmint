@@ -33,6 +33,9 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--test-model", default=None)
     g.add_argument("--ideate-model", default=None)
     g.add_argument("--judge-model", default=None)
+    g.add_argument("--solver-model", default=None, help="model for the factory's own blind-solve gate")
+    g.add_argument("--all-models", default=None,
+                   help="one model or failover chain for every role, e.g. 'gemini:gemini-3.6-flash|groq:openai/gpt-oss-120b'")
     g.add_argument("--difficulty", choices=["standard", "hard"], default="standard",
                    help="hard: multi-file features, gated on patch size (see stages.complexity_gate)")
     g.add_argument("--axes", nargs="*", default=[], help="restrict ideation to these axis ids")
@@ -71,6 +74,10 @@ def main(argv: list[str] | None = None) -> int:
         from .repo import REPOS
         from .stages import Settings
         st = Settings(n_tasks=a.n, n_candidates=a.candidates, seed=a.seed)
+        if a.all_models:
+            st.gen_model = st.ideate_model = st.test_model = st.judge_model = st.solver_model = a.all_models
+        if a.solver_model:
+            st.solver_model = a.solver_model
         if a.gen_model:
             st.gen_model = a.gen_model
         if a.ideate_model:

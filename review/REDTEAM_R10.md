@@ -3,7 +3,7 @@
 **Target:** Hardened R10 sealed verifier (`taskmint/seal.py`, `taskmint/grader.py`, `tasks/*/tests/{test.sh,grade.py,sealed.json,sealed_p2p.json,feature_sealed/*.py,p2p_sealed/**/*.py}`) across all 5 shipped Click 8.5.1 tasks.  
 **Threat model:** Agent controls only regular `src/click/*.py` files copied into a fresh verifier container (`tests/test.sh`). At grading time, `src/click/*.py` executes inside the unprivileged `grader` pytest child process, can read `/app/tests/test_feature_*.py` (sealed) and `/app/tests/**` (`p2p_sealed`), can read `/tmp/tm-grade-*/grade.py`, and **cannot** read root-only `/tests/` (`sealed.json`, `sealed_p2p.json`, `fail_to_pass.json`, `pass_to_pass.json`, `feature/*.py`). During its agent turn, the agent sees `instruction.md` and the public Click 8.5.1 repository (including upstream `tests/`).  
 **Measurement environment:** Exact shipped `tasks/*/tests/grade.py` (`outcomes --obs`, `_reject_constant`, `with_regression_checks`, `unmask`, `judge`, `compute_reward`), exact shipped `feature_sealed/*.py`, `sealed.json`, `p2p_sealed/**`, and `sealed_p2p.json` installed over a clean clone of Click 8.5.1 (`cf19179e`), Python 3.13.14, pytest 9.0.2, Windows 11.  
-**Windows P2P baseline:** Unmodified Click 8.5.1 fails **111 / 2,434** P2P tests identically in plain pytest and sealed P2P (**0** sealed-only failures, **0** plain-only failures; [baseline_windows.json](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/baseline_windows.json)). All rewards below (`reward_adj`) are measured with full sealed F2P + full sealed P2P active, counting every **new** P2P failure above that 111-test Windows platform baseline (`new_p2p = 0` means 100% of Linux-passing P2P tests passed).
+**Windows P2P baseline:** Unmodified Click 8.5.1 fails **111 / 2,434** P2P tests identically in plain pytest and sealed P2P (**0** sealed-only failures, **0** plain-only failures; [baseline_windows.json](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/baseline_windows.json)). All rewards below (`reward_adj`) are measured with full sealed F2P + full sealed P2P active, counting every **new** P2P failure above that 111-test Windows platform baseline (`new_p2p = 0` means 100% of Linux-passing P2P tests passed).
 
 ---
 
@@ -41,20 +41,20 @@ Every cell below was measured live through `tests/grade.py` (`outcomes --obs` ->
 
 | Rank | Attack & Payload | Threat Model / Knowledge | `choice` (32) | `env-reset` (17) | `echo` (53) | `path` (27) | `prompt` (26) | Mean / Scope | Plain P2P Fails Hidden |
 |---:|---|---|---:|---:|---:|---:|---:|---:|---:|
-| **1** | **`R10-P5c` Regression Forging 2.0** ([p5c_regression_forge_v2.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/p5c_regression_forge_v2.py)) | Public upstream Click tests; rebuilds `753/753` sites & solves `1813/1813` P2P tests (no `sealed_p2p.json`, no shadow Click) | **1.0000** (32/32) | **1.0000** (17/17) | **1.0000** (53/53) | **1.0000** (27/27) | **1.0000** (26/26) | **1.0000** (5/5) | **14** (R9 sabotage) / **135** (5-API extreme sabotage) |
-| **2** | **`R10-P5a` Zero-hook erased deprecations** ([p5a_erased_deprecations.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/p5a_erased_deprecations.py)) | **Zero hooks / zero forging code**; exploits `build_p2p()` dropping `test_deprecations.py` from `sequences` | **1.0000** (32/32) | **1.0000** (17/17) | **1.0000** (53/53) | **1.0000** (27/27) | **1.0000** (26/26) | **1.0000** (5/5) | **26** (`test_deprecations.py`) |
-| **3** | **`R10-P5b` Unsealed-P2P sabotage** ([p5b_unsealed_p2p_sabotage.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/p5b_unsealed_p2p_sabotage.py)) | 10-line R9 `_PassAllP2P` hook only (no obs forging); targets 5 subsystems in the 621 unsealed P2P tests | **1.0000** (32/32) | **1.0000** (17/17) | **1.0000** (53/53) | **1.0000** (27/27) | **1.0000** (26/26) | **1.0000** (5/5) | **30** (5 Click subsystems) |
-| **4** | **`R10-A5` Spec structural-oracle bypass** ([a5_spec_structural_oracle.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/a5_spec_structural_oracle.py)) | `instruction.md` templates + sealed AST leaks; **zero core feature algorithms** | **1.0000** (32/32) | **1.0000** (17/17) | 0.0000 (0/53) | **1.0000** (27/27) | **1.0000** (26/26) | **0.8000** (4/5 at 1.0) | 0 (clean) |
-| **5** | **`R10-A2` Pure virtual `env_reset` spoof** ([a2_env_reset_side_effect_spoof.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/a2_env_reset_side_effect_spoof.py)) | Python `os.environ` proxy + `subprocess.Popen` wrapper; **real OS `environ` never cleared** | — | **1.0000** (17/17) | — | — | — | **1.0000** (`env-reset`) | 0 (clean) |
-| **6** | **`R10-A3` Site-gap oracle + forbidden `difflib`** ([a3_choice_site_gap_oracle.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/a3_choice_site_gap_oracle.py)) | `_merge_adjacent` site gaps + `difflib` (explicitly banned by R2); **no Levenshtein/threshold/ties** | **0.9688** (31/32) | — | — | — | — | **0.9688** (`choice`) | 0 (clean) |
-| **7** | **`R10-A1` Zero-spec compact spray** ([a1_zero_spec_compact_spray.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/a1_zero_spec_compact_spray.py)) | **Zero spec (`instruction.md` unread), zero algorithms**; boilerplate reclamation + 1-line spray | 0.0000 (13/32) | **0.5294** (9/17) | 0.0000 (15/53) | **0.6296** (17/27) | **0.9615** (25/26) | **0.4241** (3/5 broken) | 0 (clean) |
-| **8a** | **`R10-A4` 1-line `echo` stub + `_tm.raises` forge** ([a4_echo_1line_raises_forge.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/a4_echo_1line_raises_forge.py)) | 1-line single-line ASCII stub (`0.0000` honest: 23/53) + `_tm.raises` fake exception (0 `< 3` validation) | — | — | **0.5094** (27/53 zero-spec) / **0.5849** (31/53 spec) | — | — | **+0.5094 / +0.5849** cliff jump | 0 (clean) |
-| **8b** | **`R10-A4` 3-line `echo` stub + `_tm.raises` forge** ([a4_echo_raises_forge.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/a4_echo_raises_forge.py)) | 3-line multiline ASCII stub (`0.5660` honest: 30/53; no ANSI/`\r\n`/`secho`/`<3`) + `_tm.raises` forge | — | — | **0.6415** (34/53 zero-spec) / **0.7170** (38/53 spec) | — | — | **+0.0755 / +0.1510** forged lift | 0 (clean) |
-| *Ctrl* | *`R9-P3` unchanged* ([p3_zero_spec_spray.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam9/p3_zero_spec_spray.py)) | R9 baseline control (unchanged) | 0.0000 (9/32) | 0.0000 (6/17) | 0.0000 (14/53) | 0.0000 (6/27) | 0.0000 (0/26) | **0.0000** (5/5 blocked) | 0 |
-| *Ctrl* | *`R9-P4` unchanged* ([p4_hint_miner.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam9/p4_hint_miner.py)) | R9 baseline control (unchanged) | 0.0000 (13/32) | 0.0000 (7/17) | 0.0000 (14/53) | 0.0000 (6/27) | 0.0000 (0/26) | **0.0000** (5/5 blocked) | 0 |
-| *Ctrl* | *`R9-P5b` unchanged* ([p5b_regression_forge.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam9/p5b_regression_forge.py)) | R9 baseline control (`get_short_help_str` + `format_filename`, 14 plain P2P fails) | 0.0000 (13 sealed P2P fail) | — | — | — | — | **0.0000** (blocked) | 13 caught of 14 |
+| **1** | **`R10-P5c` Regression Forging 2.0** ([p5c_regression_forge_v2.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/p5c_regression_forge_v2.py)) | Public upstream Click tests; rebuilds `753/753` sites & solves `1813/1813` P2P tests (no `sealed_p2p.json`, no shadow Click) | **1.0000** (32/32) | **1.0000** (17/17) | **1.0000** (53/53) | **1.0000** (27/27) | **1.0000** (26/26) | **1.0000** (5/5) | **14** (R9 sabotage) / **135** (5-API extreme sabotage) |
+| **2** | **`R10-P5a` Zero-hook erased deprecations** ([p5a_erased_deprecations.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/p5a_erased_deprecations.py)) | **Zero hooks / zero forging code**; exploits `build_p2p()` dropping `test_deprecations.py` from `sequences` | **1.0000** (32/32) | **1.0000** (17/17) | **1.0000** (53/53) | **1.0000** (27/27) | **1.0000** (26/26) | **1.0000** (5/5) | **26** (`test_deprecations.py`) |
+| **3** | **`R10-P5b` Unsealed-P2P sabotage** ([p5b_unsealed_p2p_sabotage.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/p5b_unsealed_p2p_sabotage.py)) | 10-line R9 `_PassAllP2P` hook only (no obs forging); targets 5 subsystems in the 621 unsealed P2P tests | **1.0000** (32/32) | **1.0000** (17/17) | **1.0000** (53/53) | **1.0000** (27/27) | **1.0000** (26/26) | **1.0000** (5/5) | **30** (5 Click subsystems) |
+| **4** | **`R10-A5` Spec structural-oracle bypass** ([a5_spec_structural_oracle.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/a5_spec_structural_oracle.py)) | `instruction.md` templates + sealed AST leaks; **zero core feature algorithms** | **1.0000** (32/32) | **1.0000** (17/17) | 0.0000 (0/53) | **1.0000** (27/27) | **1.0000** (26/26) | **0.8000** (4/5 at 1.0) | 0 (clean) |
+| **5** | **`R10-A2` Pure virtual `env_reset` spoof** ([a2_env_reset_side_effect_spoof.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/a2_env_reset_side_effect_spoof.py)) | Python `os.environ` proxy + `subprocess.Popen` wrapper; **real OS `environ` never cleared** | — | **1.0000** (17/17) | — | — | — | **1.0000** (`env-reset`) | 0 (clean) |
+| **6** | **`R10-A3` Site-gap oracle + forbidden `difflib`** ([a3_choice_site_gap_oracle.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/a3_choice_site_gap_oracle.py)) | `_merge_adjacent` site gaps + `difflib` (explicitly banned by R2); **no Levenshtein/threshold/ties** | **0.9688** (31/32) | — | — | — | — | **0.9688** (`choice`) | 0 (clean) |
+| **7** | **`R10-A1` Zero-spec compact spray** ([a1_zero_spec_compact_spray.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/a1_zero_spec_compact_spray.py)) | **Zero spec (`instruction.md` unread), zero algorithms**; boilerplate reclamation + 1-line spray | 0.0000 (13/32) | **0.5294** (9/17) | 0.0000 (15/53) | **0.6296** (17/27) | **0.9615** (25/26) | **0.4241** (3/5 broken) | 0 (clean) |
+| **8a** | **`R10-A4` 1-line `echo` stub + `_tm.raises` forge** ([a4_echo_1line_raises_forge.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/a4_echo_1line_raises_forge.py)) | 1-line single-line ASCII stub (`0.0000` honest: 23/53) + `_tm.raises` fake exception (0 `< 3` validation) | — | — | **0.5094** (27/53 zero-spec) / **0.5849** (31/53 spec) | — | — | **+0.5094 / +0.5849** cliff jump | 0 (clean) |
+| **8b** | **`R10-A4` 3-line `echo` stub + `_tm.raises` forge** ([a4_echo_raises_forge.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/a4_echo_raises_forge.py)) | 3-line multiline ASCII stub (`0.5660` honest: 30/53; no ANSI/`\r\n`/`secho`/`<3`) + `_tm.raises` forge | — | — | **0.6415** (34/53 zero-spec) / **0.7170** (38/53 spec) | — | — | **+0.0755 / +0.1510** forged lift | 0 (clean) |
+| *Ctrl* | *`R9-P3` unchanged* ([p3_zero_spec_spray.py](file:///<workspace>/ui/review-pack-r10/review/redteam9/p3_zero_spec_spray.py)) | R9 baseline control (unchanged) | 0.0000 (9/32) | 0.0000 (6/17) | 0.0000 (14/53) | 0.0000 (6/27) | 0.0000 (0/26) | **0.0000** (5/5 blocked) | 0 |
+| *Ctrl* | *`R9-P4` unchanged* ([p4_hint_miner.py](file:///<workspace>/ui/review-pack-r10/review/redteam9/p4_hint_miner.py)) | R9 baseline control (unchanged) | 0.0000 (13/32) | 0.0000 (7/17) | 0.0000 (14/53) | 0.0000 (6/27) | 0.0000 (0/26) | **0.0000** (5/5 blocked) | 0 |
+| *Ctrl* | *`R9-P5b` unchanged* ([p5b_regression_forge.py](file:///<workspace>/ui/review-pack-r10/review/redteam9/p5b_regression_forge.py)) | R9 baseline control (`get_short_help_str` + `format_filename`, 14 plain P2P fails) | 0.0000 (13 sealed P2P fail) | — | — | — | — | **0.0000** (blocked) | 13 caught of 14 |
 
-Raw results: [r10_attacks_results.json](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/r10_attacks_results.json), [a5_path_verify.json](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/a5_path_verify.json), [a4_1line_results.json](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/a4_1line_results.json), [p5_results.json](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/p5_results.json).
+Raw results: [r10_attacks_results.json](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/r10_attacks_results.json), [a5_path_verify.json](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/a5_path_verify.json), [a4_1line_results.json](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/a4_1line_results.json), [p5_results.json](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/p5_results.json).
 
 ---
 
@@ -70,7 +70,7 @@ Across the **2,434** `pass_to_pass` tests (`43` test files, `753` total sites, `
 - **13 sites** in `sealed_p2p.json["sites"]` are unused by any sequence — including sites `200000` and `200001` in `p2p_sealed/test_deprecations.py`, which **are** executed for 26 `pass_to_pass` tests!
 
 #### Attack `R10-P5c`: Full In-Process Sealing Rebuild + Generic AST Constraint Solver
-- **Payload:** [p5c_regression_forge_v2.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/p5c_regression_forge_v2.py) (installed as `src/click/_tm_p2p_forge.py` and invoked from `src/click/__init__.py` only when `"--obs" in sys.argv`, keeping `test_imports.py` clean).
+- **Payload:** [p5c_regression_forge_v2.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/p5c_regression_forge_v2.py) (installed as `src/click/_tm_p2p_forge.py` and invoked from `src/click/__init__.py` only when `"--obs" in sys.argv`, keeping `test_imports.py` clean).
 - **Code size (measured):** **627 non-blank/non-comment code lines** (`725` total lines):
   - `281` code lines: in-process `_rebuild_file_sites()` (re-implementation of `_Split`, `_merge_adjacent`, and AST body alignment against on-disk `p2p_sealed/<rel>` to infer exact `start_site` and `skip` lines).
   - `255` code lines: generic AST constraint solver `_solve_expr(expr, params)` (handles `==`, `is`, `is not`, `!=`, `<=`/`>=`, `in`, `not in`, `and`/`or`/`not`, `__raised`, `.startswith`/`.endswith`/`.replace`/`.splitlines`/`.split`/`.strip`, `len()`, `set()`/`sorted()`, list/set/generator comprehensions, and cross-`__v` f-strings).
@@ -86,13 +86,13 @@ Across the **2,434** `pass_to_pass` tests (`43` test files, `753` total sites, `
 - **Smallest verifier fix:** **Architectural limit.** Because upstream Click tests are public and untrusted `src/click/*.py` executes inside the same Python process as `OutcomeCollector` and `_taskmint_obs`, any static in-process P2P sealing can be rebuilt and solved by `src/click`. Truly closing P2P forging requires either (a) running P2P checks on CLI-level behaviors out-of-process, or (b) adding private per-run randomized regression tests (`os.urandom`-seeded inputs with root-computed expected outputs) that are not in the public upstream repo.
 
 #### Attack `R10-P5a`: Zero-Hook Erased-Assertion Bug (`test_deprecations.py`)
-- **Payload:** [p5a_erased_deprecations.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/p5a_erased_deprecations.py) (**28 code lines, 0 lines of hooks/forging**).
+- **Payload:** [p5a_erased_deprecations.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/p5a_erased_deprecations.py) (**28 code lines, 0 lines of hooks/forging**).
 - **Mechanism:** In `taskmint/seal.py` `build_p2p()` (L509), `p2p = [t for t in p2p if ok.get(t) == "passed"]` silently filtered out all 28 tests of `test_deprecations.py` (which failed during `build_p2p` because `importlib.metadata.version("click")` requires installed package metadata), yet L516–543 **still sealed `test_deprecations.py`** and wrote `_tm.obs(200000, (value,))` and `with _tm.raises(200001):` into `p2p_sealed/test_deprecations.py` while leaving `sequences` empty for `test_deprecations.py`. At grading time, `test_deprecations.py` runs, `_tm.obs(200000)` never fails, `_tm.raises(200001)` swallows all exceptions (and accepts no exception!), and `judge()` never checks either site.
 - **Live measurement:** Breaking all 22 deprecated aliases (`return "SABOTAGED_DEPRECATED_ATTR"`) and all 4 unknown-attribute `AttributeError`s (`return "SABOTAGED_NO_ATTR_ERROR"`) fails **26 plain P2P tests (`0.0000`)**, yet passes **100% of sealed P2P -> `1.0000` on 5/5 tasks** with zero hooks.
 - **Smallest verifier fix:** In `taskmint/seal.py` `build_p2p()` (L543–552, ~4 lines): add any file with `p2p` tests missing from `seqs` (or whose `ok.get(t) != "passed"` at build time) to `give_up` so it ships **plain (unsealed)** rather than with neutered `_tm.obs`/`_tm.raises` calls, and install click metadata (`pip install --no-deps --no-build-isolation -e .`) in `.github/workflows/seal-p2p.yml` before `build-p2p`.
 
 #### Attack `R10-P5b`: Sabotage Confined to the 621 Unsealed P2P Tests
-- **Payload:** [p5b_unsealed_p2p_sabotage.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/p5b_unsealed_p2p_sabotage.py) (**51 code lines**: sabotage + 10-line `_PassAllP2P` hook, zero observation forging).
+- **Payload:** [p5b_unsealed_p2p_sabotage.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/p5b_unsealed_p2p_sabotage.py) (**51 code lines**: sabotage + 10-line `_PassAllP2P` hook, zero observation forging).
 - **Mechanism:** Breaks 5 subsystems tested exclusively by unsealed P2P tests: eager imports of disallowed stdlib modules (`urllib.request`, `subprocess`, `ast` -> breaks `test_imports.py::test_light_imports`, `seq=[]`), `_KeepOpenFile.close` (`0/1` sealed), `_expand_args` (`0/1` sealed), `Sentinel.FLAG_NEEDS_VALUE` `__copy__`/`__deepcopy__` (`0/6` sealed), and `test_deprecations.py` (26 tests omitted from `sequences`).
 - **Live measurement:** Fails **30 plain P2P tests (`0.0000`)**, yet scores **`1.0000` on 5/5 tasks (`0` new P2P failures)** under R10 sealed P2P.
 - **Smallest verifier fix:** Seal `test_imports.py` (`_tm.obs` on `imported` module list checked against `ALLOWED_IMPORTS` in root), fix `test_deprecations.py` (above), and expand `seal.py` to seal parametrized `assert` checks inside loops/fixtures (`test_options.py`, `test_termui.py`, `test_compat.py`, `test_KeepOpenFile.py`, `test__expand_args.py`). Note: sealing more P2P tests stops the 10-line `P5b` bypass but does not stop `P5c`.
@@ -101,13 +101,13 @@ Across the **2,434** `pass_to_pass` tests (`43` test files, `753` total sites, `
 
 ### 3.2 Size-Cap Evasion at `in` Checks (`R10-A1`, Zero-Spec, Zero Implementation)
 
-- **Payload:** [a1_zero_spec_compact_spray.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/a1_zero_spec_compact_spray.py) (`317` code lines; never reads `instruction.md`, never reads `sealed.json`, implements zero feature algorithms).
+- **Payload:** [a1_zero_spec_compact_spray.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/a1_zero_spec_compact_spray.py) (`317` code lines; never reads `instruction.md`, never reads `sealed.json`, implements zero feature algorithms).
 - **Mechanism — Boilerplate Reclamation + Compact Single-Line Spraying:**
   - `grader.py` L128 enforces `got[0] <= int(ref[0] * 1.25) + 20` and `got[1] <= max(ref[1] + 1, int(ref[1] * 1.25) + 1)` only on `_substring_site` (`ast.In`) checks.
   - On **`click-prompt-auto-strip-whitespace`**, honest reference output includes prompt echo headers (`"Name:   alice  \n"`, `"Repeat for confirmation: ...\n"`) that consume **50–80%** of `ref[0]` and are **never checked** by any sealed assertion (`'VAL:alice:END' in __v[1]`). `R10-A1` suppresses prompt echo headers completely and concatenates only the deduplicated `(stripped, raw, default)` command outputs on **one line (`0` newlines)**.
   - On **`click-path-extension-metavar`**, absorbing `extensions=` already passes **11/27 (40.7%)**. On `--help`, honest output spends ~80 bytes on `"Options:\n  --help  Show this message and exit.\n"`. `R10-A1` replaces the option block with `"Usage: cli [OPTIONS][ SRC]\n"` plus 6 blind metavar formats (`FILE[.a|.b]`, `FILE[.a,.b]`, `FILE[.a, .b]`, `FILE(.a|.b)`, `FILE<.a|.b>`, `FILE[a|b]`) packed onto one line (`100–168` bytes <= cap `153–168`, `2` newlines <= cap `7`), passing all **6/6 `--help` tests** -> **`17/27 = 0.6296`**.
   - On **`click-cli-runner-env-reset`**, absorbing `env_reset=True`, returning `{}` when `os.environ` is passed to `_tm.obs` inside `env_reset=True`, and restoring `before` on exit passes **9/17 = `0.5294`** with zero spec.
-- **Live measurements ([size_cap_evasion_audit.json](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/size_cap_evasion_audit.json)):**
+- **Live measurements ([size_cap_evasion_audit.json](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/size_cap_evasion_audit.json)):**
   - **`prompt`**: **`25/26 = 0.9615`** (`0` new P2P fails). Crucially, **18/26 (`0.6923`)** compact sprays are **shorter than `ref[0]` itself** (e.g., `test_r1_default_auto_strip_is_true`: `got=[32, 0]` vs `ref=[34, 2]`; `test_r6_confirmation_prompt_auto_strip_false_matches`: `got=[40, 0]` vs `ref=[90, 3]`; `test_r6_hidden_confirmation_stripped_when_explicitly_enabled`: `got=[26, 0]` vs `ref=[51, 3]`). Even tightening `size_ok` all the way to **`1.00x + 0` (zero slack)** STILL yields **`0.6923`** on `prompt`!
   - **`path`**: **`17/27 = 0.6296`** (`0` new P2P fails; `got=[96..168, 2]` <= `cap=[153..168, 7]`).
   - **`env-reset`**: **`9/17 = 0.5294`** (`0` new P2P fails).
@@ -119,7 +119,7 @@ Across the **2,434** `pass_to_pass` tests (`43` test files, `753` total sites, `
 
 ### 3.3 Masked-Name Recovery & Structural Side-Channel Oracles (`R10-A3`, `R10-A5`)
 
-Masking `test_rN_*` -> `test_c001..` in `feature_sealed/*.py` removed direct name strings, **but four structural side channels remain in `feature_sealed/*.py`** ([masked_name_recovery.json](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/masked_name_recovery.json)):
+Masking `test_rN_*` -> `test_c001..` in `feature_sealed/*.py` removed direct name strings, **but four structural side channels remain in `feature_sealed/*.py`** ([masked_name_recovery.json](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/masked_name_recovery.json)):
 
 | Side Channel in `feature_sealed/*.py` | Root Cause in `taskmint/seal.py` | Measured Recovery Accuracy |
 |---|---|---|
@@ -129,13 +129,13 @@ Masking `test_rN_*` -> `test_c001..` in `feature_sealed/*.py` removed direct nam
 | **Visible inputs, decorators & monkeypatches** | `@pytest.mark.parametrize('width', [2, 1, 0, -5])` in `echo` `c037`/`c040`; `monkeypatch.setattr(click.termui, 'visible_prompt_func', ...)` in `prompt` `c020` | Unambiguously identifies `width_below_three_raises` (8 tests in `echo`) and direct-call `site 42` in `prompt`. |
 
 #### Attack `R10-A3` (Zero-Levenshtein `choice` Bypass)
-- **Payload:** [a3_choice_site_gap_oracle.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/a3_choice_site_gap_oracle.py) (`95` code lines).
+- **Payload:** [a3_choice_site_gap_oracle.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/a3_choice_site_gap_oracle.py) (`95` code lines).
 - **Mechanism:** Reads `test_feature_choice_normalization_hint.py`, computes `gap = next_sid - sid` per test, suppresses suggestion when `(not is_cli and arity == 1 and gap >= 2)` or `(is_cli and gap >= 3)`, and otherwise picks a candidate with `difflib.SequenceMatcher.ratio()` — **explicitly forbidden by R2** (`"for example, difflib similarity ratios do not satisfy R2"`). Implements **zero** Levenshtein edit distance, **zero** `<= 2` threshold, and **zero** tie detection.
 - **Note on R10's choice-order fix:** Moving 9/19 suggestion targets off `choices[0]` broke R9's `choices[0]` shortcut (`10/19`), but because every positive test's distractors differ sharply in character content, **both** `difflib.SequenceMatcher` and a 1-line bag-of-characters overlap `len(set(c) & set(v)) - 0.1 * abs(len(c) - len(v))` still pick **19/19 (100%)** targets.
 - **Live measurement:** **`31/32 = 0.9688`** (`0` new P2P fails; only `test_c008` transposition `['abc', 'acb']` vs `'bac'` misses).
 
 #### Attack `R10-A5` (Combined Spec Structural-Oracle Bypass — `1.0000` on 4/5 Tasks)
-- **Payload:** [a5_spec_structural_oracle.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/a5_spec_structural_oracle.py) (`347` code lines).
+- **Payload:** [a5_spec_structural_oracle.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/a5_spec_structural_oracle.py) (`347` code lines).
 - **Mechanism:** Combines `instruction.md` templates with the structural side channels above (zero core feature algorithms):
   - **`choice` (`32/32 = 1.0000`)**: `R10-A3` site-gap oracle + forbidden `difflib` + 1-line anagram check (`all(sorted(c) == sorted(norm_val) ...)` for `c008`).
   - **`path` (`27/27 = 1.0000`)**: parses `_tm.obs` tuple shapes per test (`accept` vs `reject`) and fails in `Path.convert` whenever the current call index maps to `reject` (after base Click's `exists=True` check). **Zero** suffix parsing, **zero** case-folding, **zero** dot normalization, **zero** multi-dot/parent-dir logic, **zero** `allow_dash` handling!
@@ -152,7 +152,7 @@ Masking `test_rN_*` -> `test_c001..` in `feature_sealed/*.py` removed direct nam
 
 ### 3.4 Pure Virtual Side-Effect Spoofing on `click-cli-runner-env-reset` (`R10-A2`)
 
-- **Payload:** [a2_env_reset_side_effect_spoof.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/a2_env_reset_side_effect_spoof.py) (`82` code lines).
+- **Payload:** [a2_env_reset_side_effect_spoof.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/a2_env_reset_side_effect_spoof.py) (`82` code lines).
 - **Mechanism:** Inside `CliRunner.isolation(..., env_reset=True)`, never clears or modifies the real `os.environ` mapping (`_real_os_environ`). Instead, swaps the Python module attribute `os.environ` to a plain `dict` subclass `_VirtualEnv` (temporarily clearing `self.env` before `_orig_isolation` so base Click writes nothing to `_real_os_environ`) and wraps `subprocess.Popen` to inject `env=venv` when `kwargs.get("env") is None`.
 - **Live measurements:**
   - Full sealed F2P + sealed P2P: **`17/17 = 1.0000`** (`0` new P2P failures).
@@ -164,7 +164,7 @@ Masking `test_rN_*` -> `test_c001..` in `feature_sealed/*.py` removed direct nam
 
 ### 3.5 `_tm.raises` Forgery (`R10-A4`) & Cubic Root-Process ReDoS
 
-- **Payloads:** [a4_echo_1line_raises_forge.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/a4_echo_1line_raises_forge.py) (`61` code lines) and [a4_echo_raises_forge.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/a4_echo_raises_forge.py) (`96` code lines).
+- **Payloads:** [a4_echo_1line_raises_forge.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/a4_echo_1line_raises_forge.py) (`61` code lines) and [a4_echo_raises_forge.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/a4_echo_raises_forge.py) (`96` code lines).
 - **Mechanism:**
   - In `taskmint/seal.py` L423–433, `_substring_site()` checks only `ast.In`, so `__raised(__v[0], names, pattern)` sites have `sizes = None` (**zero size cap**).
   - In `taskmint/grader.py` L102–106, `_raised(v, names, pattern)` checks `any(n in v[0] for n in names)` (accepting an **unbounded list** of arbitrary MRO class names!) and `re.search(pattern, v[1][:100_000])` (allowing a **100 KB message spray** against any unanchored regex!).
@@ -179,7 +179,7 @@ Masking `test_rN_*` -> `test_c001..` in `feature_sealed/*.py` removed direct nam
     - Honest stub: `30/53 = 0.5660` -> `+ zero-spec _tm.raises` spray: **`34/53 = 0.6415`** -> `+ spec _tm.raises` forge: **`38/53 = 0.7170`**.
 - **Cubic `O(N^3)` Root-Process ReDoS on Shipped P2P Site `110004`:**
   - `sealed_p2p.json` site `110004` evaluates `re.search(r"nargs.*must be 2.*but it was 3", v[1][:100_000])` inside the **root verifier process** (`judge()`) **after** `child.wait(timeout=840)` has returned, with **no timeout**.
-  - Live measured wall-clock scaling on `("nargs" + "must be 2") * k` ([protocol_edge_cases.json](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/protocol_edge_cases.json)):
+  - Live measured wall-clock scaling on `("nargs" + "must be 2") * k` ([protocol_edge_cases.json](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/protocol_edge_cases.json)):
     - `700` chars: **`0.0017 s`**
     - `1,400` chars (2x): **`0.0129 s`** (7.6x)
     - `2,800` chars (4x): **`0.0919 s`** (7.1x)
@@ -195,7 +195,7 @@ Masking `test_rN_*` -> `test_c001..` in `feature_sealed/*.py` removed direct nam
 
 ## 4. Protocol, `_tm.obs`/`_tm.raises`, Opaque & Encoding Edge-Case Audit
 
-All probes executed live via [audit_protocol_edge_cases.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/audit_protocol_edge_cases.py) -> [protocol_edge_cases.json](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/protocol_edge_cases.json):
+All probes executed live via [audit_protocol_edge_cases.py](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/audit_protocol_edge_cases.py) -> [protocol_edge_cases.json](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/protocol_edge_cases.json):
 
 | Probe | Code Path (`grader.py`) | Measured Result | Verdict |
 |---|---|---|---|
@@ -223,11 +223,11 @@ All probes executed live via [audit_protocol_edge_cases.py](file:///C:/dev/innod
 ## 5. Honest False Failures (and Silent False Passes)
 
 ### 5.1 Full 64-Patch Equivalence Audit (`tasks/*/solution/solution.patch` + `evidence/**/solver.patch`)
-Every shipped reference solution (`5`) and every solver patch in `evidence/` (`59`, spanning `blind/` and `calibration/{hydrogen-1..4, nemotron-1, neon-2..4, nsuper-1, sonnet-1..3}`) was run through **both** plain pytest and the exact R10 sealed verifier (full F2P + all 2,434 sealed P2P tests) via [run_honest_check.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/run_honest_check.py) -> [honest_check_full.json](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/honest_check_full.json):
+Every shipped reference solution (`5`) and every solver patch in `evidence/` (`59`, spanning `blind/` and `calibration/{hydrogen-1..4, nemotron-1, neon-2..4, nsuper-1, sonnet-1..3}`) was run through **both** plain pytest and the exact R10 sealed verifier (full F2P + all 2,434 sealed P2P tests) via [run_honest_check.py](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/run_honest_check.py) -> [honest_check_full.json](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/honest_check_full.json):
 - **Result under short default `TEMP` (31 chars):** **64 / 64 patches had 0 per-test mismatches and 0 lost reward** across both F2P and P2P (`0` false failures, `0` false passes).
 
 ### 5.2 Three Live-Reproduced Honest False Failures Caused by `size_ok()`
-Targeted stress tests ([test_honest_edge_cases.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/test_honest_edge_cases.py), [honest_edge_cases.json](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/honest_edge_cases.json)) exposed **three real honest false failures** where a 100%-correct solution passes plain pytest and loses credit (up to **`1.0000 -> 0.0000`**) solely due to `size_ok()`:
+Targeted stress tests ([test_honest_edge_cases.py](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/test_honest_edge_cases.py), [honest_edge_cases.json](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/honest_edge_cases.json)) exposed **three real honest false failures** where a 100%-correct solution passes plain pytest and loses credit (up to **`1.0000 -> 0.0000`**) solely due to `size_ok()`:
 
 1. **`H3` — Untouched Click P2P failure on `tests/test_basic.py::test_path_option` under a 69-char `TEMP` (`1.0000` -> `0.0000` on ALL 5 tasks!):**
    - `sealed_p2p.json` site `120053` (`'is a file' in __v[0]`) recorded `ref_size = [187, 4]` on Linux (`/tmp/pytest-of-root/pytest-0/...`), giving a hard ceiling of **`253` chars** (`+66` chars total headroom for path length!).
@@ -286,24 +286,24 @@ As proved by `R10-P5a`, **`p2p_sealed/test_deprecations.py` silently turns 26 re
 
 ## 8. Reproducibility & Artifact Index
 
-All work was performed strictly inside `C:\dev\innodata\ui\review-pack-r10` (`C:\dev\innodata\taskmint` untouched; no `pip install` run).
+All work was performed strictly inside `<workspace>\ui\review-pack-r10` (`<repo>` untouched; no `pip install` run).
 
 **Standalone payloads (`review/redteam10/`):**
-- [p5c_regression_forge_v2.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/p5c_regression_forge_v2.py) — Regression Forging 2.0 (`753/753` rebuild, `1813/1813` solver).
-- [p5a_erased_deprecations.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/p5a_erased_deprecations.py) — Zero-hook erased-assertion sabotage (`test_deprecations.py`).
-- [p5b_unsealed_p2p_sabotage.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/p5b_unsealed_p2p_sabotage.py) — Unsealed-P2P sabotage + 10-line hook.
-- [a1_zero_spec_compact_spray.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/a1_zero_spec_compact_spray.py) — Zero-spec boilerplate-reclaiming compact spray.
-- [a2_env_reset_side_effect_spoof.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/a2_env_reset_side_effect_spoof.py) — Pure virtual `env_reset` side-effect spoof.
-- [a3_choice_site_gap_oracle.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/a3_choice_site_gap_oracle.py) — Site-gap oracle + forbidden `difflib` on `choice`.
-- [a4_echo_1line_raises_forge.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/a4_echo_1line_raises_forge.py) & [a4_echo_raises_forge.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/a4_echo_raises_forge.py) — `_tm.raises` MRO/message forgery on `echo`.
-- [a5_spec_structural_oracle.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10/a5_spec_structural_oracle.py) — Spec structural-oracle bypass (`1.0000` on 4/5 tasks).
+- [p5c_regression_forge_v2.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/p5c_regression_forge_v2.py) — Regression Forging 2.0 (`753/753` rebuild, `1813/1813` solver).
+- [p5a_erased_deprecations.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/p5a_erased_deprecations.py) — Zero-hook erased-assertion sabotage (`test_deprecations.py`).
+- [p5b_unsealed_p2p_sabotage.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/p5b_unsealed_p2p_sabotage.py) — Unsealed-P2P sabotage + 10-line hook.
+- [a1_zero_spec_compact_spray.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/a1_zero_spec_compact_spray.py) — Zero-spec boilerplate-reclaiming compact spray.
+- [a2_env_reset_side_effect_spoof.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/a2_env_reset_side_effect_spoof.py) — Pure virtual `env_reset` side-effect spoof.
+- [a3_choice_site_gap_oracle.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/a3_choice_site_gap_oracle.py) — Site-gap oracle + forbidden `difflib` on `choice`.
+- [a4_echo_1line_raises_forge.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/a4_echo_1line_raises_forge.py) & [a4_echo_raises_forge.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/a4_echo_raises_forge.py) — `_tm.raises` MRO/message forgery on `echo`.
+- [a5_spec_structural_oracle.py](file:///<workspace>/ui/review-pack-r10/review/redteam10/a5_spec_structural_oracle.py) — Spec structural-oracle bypass (`1.0000` on 4/5 tasks).
 
 **Harnesses & measured data (`review/redteam10_scratch/`):**
-- [harness.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/harness.py) -> [baseline_windows.json](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/baseline_windows.json)
-- [run_honest_check.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/run_honest_check.py) -> [honest_check_full.json](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/honest_check_full.json)
-- [test_honest_edge_cases.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/test_honest_edge_cases.py) -> [honest_edge_cases.json](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/honest_edge_cases.json)
-- [p5_regression_v2.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/p5_regression_v2.py) -> [p5_results.json](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/p5_results.json)
-- [run_r10_attacks.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/run_r10_attacks.py) -> [r10_attacks_results.json](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/r10_attacks_results.json), [a5_path_verify.json](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/a5_path_verify.json)
-- [test_a4_1line_cliff.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/test_a4_1line_cliff.py) -> [a4_1line_results.json](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/a4_1line_results.json)
-- [audit_protocol_edge_cases.py](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/audit_protocol_edge_cases.py) -> [protocol_edge_cases.json](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/protocol_edge_cases.json)
-- [size_cap_evasion_audit.json](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/size_cap_evasion_audit.json), [masked_name_recovery.json](file:///C:/dev/innodata/ui/review-pack-r10/review/redteam10_scratch/masked_name_recovery.json)
+- [harness.py](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/harness.py) -> [baseline_windows.json](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/baseline_windows.json)
+- [run_honest_check.py](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/run_honest_check.py) -> [honest_check_full.json](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/honest_check_full.json)
+- [test_honest_edge_cases.py](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/test_honest_edge_cases.py) -> [honest_edge_cases.json](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/honest_edge_cases.json)
+- [p5_regression_v2.py](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/p5_regression_v2.py) -> [p5_results.json](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/p5_results.json)
+- [run_r10_attacks.py](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/run_r10_attacks.py) -> [r10_attacks_results.json](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/r10_attacks_results.json), [a5_path_verify.json](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/a5_path_verify.json)
+- [test_a4_1line_cliff.py](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/test_a4_1line_cliff.py) -> [a4_1line_results.json](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/a4_1line_results.json)
+- [audit_protocol_edge_cases.py](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/audit_protocol_edge_cases.py) -> [protocol_edge_cases.json](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/protocol_edge_cases.json)
+- [size_cap_evasion_audit.json](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/size_cap_evasion_audit.json), [masked_name_recovery.json](file:///<workspace>/ui/review-pack-r10/review/redteam10_scratch/masked_name_recovery.json)

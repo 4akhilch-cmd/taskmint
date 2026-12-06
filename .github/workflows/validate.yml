@@ -2,8 +2,8 @@ name: harbor-validation
 
 # Validates every task package in real Docker through Harbor:
 #   Linux F2P/P2P calibration (as the unprivileged grader user), env-leak check, nop = 0.0, oracle = 1.0,
-#   sealed-assertion verifier (expected values never enter the sandbox), and a 19-probe cheat battery (18 cheating
-#   agents + 1 regression sabotage, incl. two sealed-mode forgers); deterministic
+#   sealed-assertion verifier (expected values never enter the sandbox), and the cheat battery (6 probes per task:
+#   5 cheating strategies + 1 regression sabotage); deterministic
 #   probes must score 0.0, the report-forging probe is gated on its expected reward.
 on:
   push:

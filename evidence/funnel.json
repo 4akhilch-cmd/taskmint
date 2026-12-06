@@ -1,8 +1,8 @@
 {
  "funnel": {
-  "candidates": 63,
-  "novel": 54,
-  "attempted": 31,
+  "candidates": 66,
+  "novel": 57,
+  "attempted": 32,
   "passed_gates": 13,
   "accepted": 15,
   "shipped": 22
@@ -232,6 +232,21 @@
    "rejected": []
   },
   {
+   "seed": "replay-demo",
+   "funnel": {
+    "candidates": 3,
+    "attempted": 1,
+    "accepted": 0
+   },
+   "rejected": [
+    {
+     "slug": "missing-parameter-help-hint",
+     "reason": "run process exited while this task was being built; no state saved (logs/replay-demo.log)",
+     "infra": false
+    }
+   ]
+  },
+  {
    "seed": "s1",
    "funnel": {
     "candidates": 12,
@@ -443,6 +458,27 @@
    "reason": "new in base and upstream: Option.__init__(max_count), Option.__init__(min_count), option(max_count), option(min_count)",
    "axis": "context-state",
    "kind": "additive"
+  },
+  {
+   "slug": "comma-separated-list",
+   "novel": true,
+   "reason": "new in base and upstream: CommaSeparatedList",
+   "axis": "param-types",
+   "kind": "additive"
+  },
+  {
+   "slug": "missing-parameter-help-hint",
+   "novel": true,
+   "reason": "no structural API change declared (behaviour-only); left to the behavioural upstream gate",
+   "axis": "errors-exit",
+   "kind": "behaviour_change"
+  },
+  {
+   "slug": "envvar-case-insensitive",
+   "novel": true,
+   "reason": "new in base and upstream: Context.__init__(envvar_case_insensitive)",
+   "axis": "context-state",
+   "kind": "behaviour_change"
   },
   {
    "slug": "int-range-step-validation",
@@ -852,6 +888,11 @@
    "infra": false
   },
   {
+   "slug": "missing-parameter-help-hint",
+   "reason": "run process exited while this task was being built; no state saved (logs/replay-demo.log)",
+   "infra": false
+  },
+  {
    "slug": "context-get-all-parameter-sources",
    "reason": "reference implementation never passed the regression suite",
    "infra": false
@@ -898,10 +939,10 @@
   }
  ],
  "usage": {
-  "calls": 251,
-  "prompt_tokens": 3582328,
-  "output_tokens": 1300295,
-  "seconds": 46123.6,
+  "calls": 254,
+  "prompt_tokens": 3595313,
+  "output_tokens": 1305718,
+  "seconds": 46137.1,
   "by_model": {
    "fileq:neon3": 20,
    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": 33,
@@ -910,7 +951,7 @@
    "gemini:gemini-3.6-flash": 18,
    "gemini:gemini-3.5-flash": 24,
    "deepseek:deepseek-v4-pro": 31,
-   "groq:openai/gpt-oss-120b": 4,
+   "groq:openai/gpt-oss-120b": 7,
    "deepseek:deepseek-flash": 20,
    "openrouter:nvidia/nemotron-3.5-super-vl:free": 6
   }

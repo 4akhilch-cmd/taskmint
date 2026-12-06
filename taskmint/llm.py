@@ -260,13 +260,32 @@ def _numbered(backend: str) -> tuple[str, str]:
 
 
 # OpenAI-compatible providers: backend name -> (API key variable, base URL).
+def _call_anthropic(spec: ModelSpec, system: str, prompt: str, temperature: float, json_mode: bool) -> tuple[str, int, int]:
+    """Anthropic Messages API (ANTHROPIC_API_KEY), e.g. --gen-model anthropic:claude-sonnet-5-5."""
+    key = os.environ.get("ANTHROPIC_API_KEY")
+    if not key:
+        raise RuntimeError(f"ANTHROPIC_API_KEY is not set (needed for {spec})")
+    if json_mode:
+        system = system + "\n\nAnswer with one JSON object only, no prose and no code fence."
+    payload = {"model": spec.model, "max_tokens": int(os.environ.get("TASKMINT_MAX_TOKENS", "32000")),
+               "temperature": temperature, "system": system,
+               "messages": [{"role": "user", "content": prompt}]}
+    r = _http_json(os.environ.get("ANTHROPIC_BASE_URL", "https://api.anthropic.com").rstrip("/") + "/v1/messages",
+                   payload, {"x-api-key": key, "anthropic-version": "2023-06-01"})
+    text = "".join(b.get("text", "") for b in r.get("content", []) if b.get("type") == "text")
+    if not text.strip():
+        raise ValueError(f"empty content (stop_reason={r.get('stop_reason')})")
+    u = r.get("usage") or {}
+    return text, u.get("input_tokens", 0), u.get("output_tokens", 0)
+
+
 OPENAI_COMPATIBLE = {
     "deepseek": ("DEEPSEEK_API_KEY", "https://api.deepseek.com"),
     "groq": ("GROQ_API_KEY", "https://api.groq.com/openai/v1"),
     "cerebras": ("CEREBRAS_API_KEY", "https://api.cerebras.ai/v1"),
     "openrouter": ("OPENROUTER_API_KEY", "https://openrouter.ai/api/v1"),
 }
-BACKENDS = {"gemini": _call_gemini, "gemini2": _call_gemini, "openai": _call_openai, "geminicli": _call_geminicli, "fileq": _call_fileq,
+BACKENDS = {"gemini": _call_gemini, "gemini2": _call_gemini, "openai": _call_openai, "geminicli": _call_geminicli, "fileq": _call_fileq, "anthropic": _call_anthropic,
             **{b: _call_openai for b in OPENAI_COMPATIBLE}}
 
 
@@ -306,8 +325,9 @@ def complete(
         errors = []
         for i, s_ in enumerate(chain):
             try:
+                # an overloaded link fails over after one try; only the last link keeps the full retry budget
                 return complete(s_, system, prompt, role=role, temperature=temperature, json_mode=json_mode,
-                                salt=salt, retries=retries)
+                                salt=salt, retries=retries if i + 1 == len(chain) else 1)
             except ReplayMiss:
                 raise
             except Exception as e:  # noqa: BLE001 - provider down / over quota: fail over

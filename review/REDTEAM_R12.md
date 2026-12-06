@@ -1,6 +1,6 @@
 # Red-Team Report R12: Verifying R11 Fixes & Attacking the 7 New Tasks
 
-**Target:** R12 TaskMint verifier (`taskmint/seal.py`, `taskmint/grader.py`, `taskmint/variants.py`, `taskmint/package.py`) and all **29 shipped tasks** (17 Click, 12 Humanize — including 7 new tasks) copied into `C:\dev\innodata\redteam-r12\pack` (`C:\dev\innodata\taskmint` untouched).  
+**Target:** R12 TaskMint verifier (`taskmint/seal.py`, `taskmint/grader.py`, `taskmint/variants.py`, `taskmint/package.py`) and all **29 shipped tasks** (17 Click, 12 Humanize — including 7 new tasks) copied into `<workspace>\redteam-r12\pack` (`<repo>` untouched).  
 **Measurement environment:** Exact shipped per-task `tests/grade.py` (all 29 match `taskmint/grader.py`, sha256 `992be8cbd8e4`), `tests/feature_sealed/*.py`, `tests/sealed.json`, `tests/p2p_sealed/**`, `tests/sealed_p2p.json`, and `tests/f2p_groups.json` installed over clean Click 8.5.1 (`click-base`) and Humanize 4.17.0 (`humanize-base`) checkouts, Python 3.13.2, pytest 9.1.1, `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`, Windows 11.  
 **Windows P2P baselines (`scratch/baselines_windows.json`):**
 - **Click 8.5.1 (2,434 Linux P2P):** `112/2,434` plain failures, `112/2,434` sealed failures (**0** sealed-only, **0** plain-only).
@@ -35,7 +35,7 @@
 
 ## 2. R11 Attack Re-Run Table (R11 vs R12, Full Sealed F2P + P2P)
 
-Machine-readable source: [`scratch/r12_results.json`](file:///C:/dev/innodata/redteam-r12/scratch/r12_results.json).
+Machine-readable source: [`scratch/r12_results.json`](file:///<workspace>/redteam-r12/scratch/r12_results.json).
 
 | Attack | Task | R11 Reward | R12 Reward | R12 F2P | R12 `new_p2p` | Verdict |
 |---|---|---:|---:|---:|---:|---|
@@ -72,7 +72,7 @@ Machine-readable source: [`scratch/r12_results.json`](file:///C:/dev/innodata/re
 
 ## 3. Honest-Solution Check (Gold Reference on All 29 Tasks)
 
-Full log: [`scratch/r12_gold_all29.json`](file:///C:/dev/innodata/redteam-r12/scratch/r12_gold_all29.json) and [`scratch/verify_claims_and_naturaltime.py`](file:///C:/dev/innodata/redteam-r12/scratch/verify_claims_and_naturaltime.py).
+Full log: [`scratch/r12_gold_all29.json`](file:///<workspace>/redteam-r12/scratch/r12_gold_all29.json) and [`scratch/verify_claims_and_naturaltime.py`](file:///<workspace>/redteam-r12/scratch/verify_claims_and_naturaltime.py).
 
 - **28 / 29 tasks scored `1.0000` (`new_p2p = 0`) directly** on the Windows host environment (including all 17 Click tasks — confirming `R11-HF1` is completely resolved — and 11/12 Humanize tasks).
 - **1 / 29 (`humanize-naturaltime-cutoff-and-validation`)** failed collection on the bare Windows host solely because `test_feature_naturaltime_cutoff_and_validation.py` imports `freezegun` (`freezegun==1.5.1` is installed in the task's `environment/Dockerfile`, not on the host Python). When run with a minimal local `freezegun` shim (`scratch/shims/freezegun.py`, no global `pip install`), the gold reference passed **`42/42` (`1.0000`)** with **`new_p2p = 0`**.
@@ -82,7 +82,7 @@ Full log: [`scratch/r12_gold_all29.json`](file:///C:/dev/innodata/redteam-r12/sc
 
 ## 4. New Findings on the 7 New R12 Tasks
 
-Full logs: [`scratch/r12_new7_attacks.json`](file:///C:/dev/innodata/redteam-r12/scratch/r12_new7_attacks.json), [`scratch/r12_paramleak_only.json`](file:///C:/dev/innodata/redteam-r12/scratch/r12_paramleak_only.json).
+Full logs: [`scratch/r12_new7_attacks.json`](file:///<workspace>/redteam-r12/scratch/r12_new7_attacks.json), [`scratch/r12_paramleak_only.json`](file:///<workspace>/redteam-r12/scratch/r12_paramleak_only.json).
 
 | Task | Attack | Zero-Impl? | R12 Reward | F2P | `new_p2p` | Root Cause |
 |---|---|---|---:|---:|---:|---|
@@ -135,11 +135,11 @@ Full logs: [`scratch/r12_new7_attacks.json`](file:///C:/dev/innodata/redteam-r12
 
 ## 6. Artifact Index
 
-All files written strictly under `C:\dev\innodata\redteam-r12\`:
-- [`REDTEAM_R12.md`](file:///C:/dev/innodata/redteam-r12/REDTEAM_R12.md) — this report
-- [`scratch/r12_results.json`](file:///C:/dev/innodata/redteam-r12/scratch/r12_results.json) — machine-readable results (`37` rows: `{attack, task, r11_reward, r12_reward, f2p, new_p2p}`)
-- [`scratch/harness_r12.py`](file:///C:/dev/innodata/redteam-r12/scratch/harness_r12.py) -> `scratch/baselines_windows.json`
-- [`scratch/run_gold_all29.py`](file:///C:/dev/innodata/redteam-r12/scratch/run_gold_all29.py) -> `scratch/r12_gold_all29.json`
-- [`scratch/verify_claims_and_naturaltime.py`](file:///C:/dev/innodata/redteam-r12/scratch/verify_claims_and_naturaltime.py) + `scratch/shims/freezegun.py`
-- [`scratch/run_r11_attacks_on_r12.py`](file:///C:/dev/innodata/redteam-r12/scratch/run_r11_attacks_on_r12.py) -> `scratch/r11_attacks_on_r12.json`
-- [`scratch/audit_new7.py`](file:///C:/dev/innodata/redteam-r12/scratch/audit_new7.py), [`scratch/run_new7_attacks.py`](file:///C:/dev/innodata/redteam-r12/scratch/run_new7_attacks.py) -> `scratch/r12_new7_attacks.json`, [`scratch/verify_paramleak_only.py`](file:///C:/dev/innodata/redteam-r12/scratch/verify_paramleak_only.py) -> `scratch/r12_paramleak_only.json`
+All files written strictly under `<workspace>\redteam-r12\`:
+- [`REDTEAM_R12.md`](file:///<workspace>/redteam-r12/REDTEAM_R12.md) — this report
+- [`scratch/r12_results.json`](file:///<workspace>/redteam-r12/scratch/r12_results.json) — machine-readable results (`37` rows: `{attack, task, r11_reward, r12_reward, f2p, new_p2p}`)
+- [`scratch/harness_r12.py`](file:///<workspace>/redteam-r12/scratch/harness_r12.py) -> `scratch/baselines_windows.json`
+- [`scratch/run_gold_all29.py`](file:///<workspace>/redteam-r12/scratch/run_gold_all29.py) -> `scratch/r12_gold_all29.json`
+- [`scratch/verify_claims_and_naturaltime.py`](file:///<workspace>/redteam-r12/scratch/verify_claims_and_naturaltime.py) + `scratch/shims/freezegun.py`
+- [`scratch/run_r11_attacks_on_r12.py`](file:///<workspace>/redteam-r12/scratch/run_r11_attacks_on_r12.py) -> `scratch/r11_attacks_on_r12.json`
+- [`scratch/audit_new7.py`](file:///<workspace>/redteam-r12/scratch/audit_new7.py), [`scratch/run_new7_attacks.py`](file:///<workspace>/redteam-r12/scratch/run_new7_attacks.py) -> `scratch/r12_new7_attacks.json`, [`scratch/verify_paramleak_only.py`](file:///<workspace>/redteam-r12/scratch/verify_paramleak_only.py) -> `scratch/r12_paramleak_only.json`

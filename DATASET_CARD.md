@@ -40,15 +40,15 @@ Additional portability and draft-fixing demonstrations (12 `python-humanize/huma
 - **Reward function:** `reward = 0.0` if any of the 2,434 pass-to-pass regression tests fails, if fewer than half of the hidden fail-to-pass tests of any numbered spec rule (`R1..Rn`) pass, or (for compound tasks) if either component part passes fewer than half of its tests; otherwise `reward = passed F2P / total F2P`.
 - **Verifier isolation and sealing:** Grading runs in a separate container (`environment_mode = "separate"`). Only regular `*.py` and `py.typed` files under `src/click/` are copied from the agent container. Pytest executes as an unprivileged `grader` user. Across the 15 tasks, 1,139/1,284 hidden-test assertions and 96/101 `pytest.raises` blocks keep their expected values in root-only `tests/sealed.json`, and 543/543 hidden tests have at least one sealed check; all 2,434 regression tests are also sealed. Sealed and plain grading agree on 99/99 `(task, solution)` pairs.
 - **Cheat resistance:** 90/90 cheat-battery runs (6 probes per task) scored `0.0`. In the round-12 rerun of 35 red-team attack scripts from rounds 10–12 across the verifier, 33/35 scored `0.00` (2 open: `A2`/`A5` on `click-cli-runner-env-reset` at `1.00`).
-- **Cross-task independence and diversity:** In the cross-task matrix, diagonal scores are all `1.0` and the maximum off-diagonal score is `0.0`. Across the task pairs, the maximum pairwise similarities are: instruction TF-IDF cosine `0.385`, patch TF-IDF cosine `0.601`, test TF-IDF cosine `0.555`, changed-files Jaccard `1.0` (multiple tasks edit `types.py`), and changed-symbols Jaccard `0.207`.
+- **Cross-task independence and diversity:** In the cross-task matrix, diagonal scores are all `1.0` and the maximum off-diagonal score is `0.0`. Across the task pairs, the maximum pairwise similarities are: instruction TF-IDF cosine `0.386`, patch TF-IDF cosine `0.601`, test TF-IDF cosine `0.555`, changed-files Jaccard `1.0` (multiple tasks edit `types.py`), and changed-symbols Jaccard `0.207`.
 
 ## Independent Solve Results
 
 Across the 15 graded tasks, 52/57 independent solve attempts (on the current instructions) reached `1.0`, across 6 models:
 - **Tasks with `n >= 4` attempts (5):** 37/41 attempts scored `1.0`.
-- **Newer tasks with `n = 1` to `3` (6):** 10/11 attempts scored `1.0`.
-- **Fresh solves pending on the current instruction (`n = 0`, 4):** `click-collect-errors-multi-usage`, `click-help-theme-sgr-wrapping`, `click-response-file-expansion`, `click-transactional-chain-rollback` (earlier attempts were made against a since-fixed instruction).
-- **Solver-failure triage:** Across 90 total attempts (including historical runs), 8 hidden tests were ever failed: 4 `solver_bug`, 1 `overspecified_test`, 3 `ambiguous_spec`. The 4 spec gaps (`collect-errors` R4 and R6, `help-theme` R10, `composite-shell-completion-runner` R3) were fixed in `instruction.md` with the hidden tests unchanged, and the attempts made against the old wording were dropped from the counts above.
+- **Newer tasks with `n = 1` to `3` (9):** 15/16 attempts scored `1.0`.
+- **Fresh solves pending on the current instruction (`n = 0`, 1):** `click-composite-shell-completion-runner` (earlier attempts were made against a since-fixed instruction).
+- **Solver-failure triage:** Across 90 total attempts (including historical runs), 8 hidden tests were ever failed: 4 `solver_bug`, 1 `overspecified_test`, 3 `ambiguous_spec`. The 4 spec gaps (`collect-errors` R4 and R6, `help-theme` R10) were fixed in `instruction.md` with the hidden tests unchanged, and the attempts made against the old wording were dropped from the counts above.
 
 ## Known Limitations
 
@@ -66,14 +66,14 @@ Across the 15 graded tasks, 52/57 independent solve attempts (on the current ins
 
 <!--
 Sources for every number above:
-- 15 Click tasks, 12 greenfield, 2 compound, 1 minimal-spec, 11 additive greenfield, 1 behaviour_change, 543 F2P, 2,434 P2P, base commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1, per-task descriptions & mutation scores (0.79-1.00): tasks/click-*/task.toml (5 original mutation scores also in evidence/mutation/click-*.json: 44/48=0.9167, 16/18=0.8889, 57/57=1.0, 23/24=0.9583, 11/11=1.0)
+- 15 Click tasks, 12 greenfield, 2 compound, 1 minimal-spec, 11 additive greenfield, 1 behaviour_change, 543 F2P, 2,434 P2P, base commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1, per-task descriptions & mutation scores (0.79-1.00): tasks/click-*/task.toml (15 mutation results in evidence/mutation/click-*.json: 44/48=0.9167, 16/18=0.8889, 57/57=1.0, 23/24=0.9583, 11/11=1.0)
 - 14 extras tasks (12 humanize-* incl. 1 wip-fix + 2 click-*-wip-fix): tasks/*/task.toml, evidence/variants.json
 - Harbor 15/15 nop=0.0, 15/15 oracle=1.0, 90/90 cheat probes (6/6 per task), 15/15 env_leak pass: evidence/validation_matrix.json
 - 1,139/1,284 asserts sealed, 96/101 raises sealed, 543/543 tests with sealed check, 2,434/2,434 P2P sealed: tasks/click-*/tests/sealed.json, tasks/click-*/tests/sealed_p2p.json
 - 99/99 sealed-vs-plain pairs agree: evidence/sealed_equivalence.json
 - 33/35 red-team runs at 0.00, 2 open (A2/A5 env-reset at 1.00): evidence/redteam_r12.json
 - Cross-task diagonal=1.0, max_off_diagonal=0.0: evidence/cross_task_matrix.json
-- task pairs, max cosines (0.385, 0.601, 0.555) & Jaccards (1.0, 0.207): evidence/diversity.json
+- task pairs, max cosines (0.386, 0.601, 0.555) & Jaccards (1.0, 0.207): evidence/diversity.json
 - 52/57 independent solves at 1.0 on current instructions: evidence/calibration/*.json, evidence/blind_solves.json (claims.solve_attempts)
 - 90 total attempts, 8 failed hidden tests, 4 solver_bug, 1 overspecified_test, 3 ambiguous_spec, spec_fixes: evidence/test_fairness.json
 -->

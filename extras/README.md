@@ -2,7 +2,7 @@
 
 These packages are not part of the submission's graded tasks (those are the 15 pallets/click tasks in `../tasks/`).
 They are kept because they show what the same factory does beyond the track's scope, and they passed the same
-gates and the same Harbor validation in Docker (per-task results in `../evidence/validation/`).
+gates and the same Harbor validation in Docker (per-task results in `../evidence/validation_matrix.json`).
 
 | Folder | Why it is not graded |
 |---|---|

@@ -44,7 +44,10 @@ packaging. Generating such tasks is easy to fake. The failure modes we designed 
 - `report.py`: diversity (TF-IDF text distance, file and symbol Jaccard), cross-task matrix (each task's tests
   against every other task's reference patch, to show the tasks are independent), dataset card.
 - `blindkit.py`: builds a solver kit (base source + `TASK.md` = `instruction.md`) and grades the solver's diff.
-- `llm.py`: provider-agnostic client (Gemini REST, OpenAI-compatible/DeepSeek, SSE streaming). Every call is
+- `llm.py`: provider-agnostic client: Gemini REST, Anthropic Messages, and any OpenAI-compatible endpoint (OpenAI,
+  DeepSeek, Groq, Cerebras, OpenRouter; SSE streaming). Each role takes a failover chain
+  (`--all-models "gemini:gemini-3.6-flash|groq:openai/gpt-oss-120b"`); an overloaded link is tried once before the
+  next one takes over, and the cache record names the model that answered. Every call is
   stored in a content-addressed **replay cache** (`.cache/llm`), so `TASKMINT_REPLAY=1` reproduces a run offline
   with zero API cost.
 
@@ -209,6 +212,13 @@ solver's diff, the test source and the spec. A judge model then classifies it as
 `solver_bug` is a defect to fix. Over 90 solve attempts 8 hidden tests were ever failed (`evidence/test_fairness.json`):
 4 `solver_bug`, 1 `overspecified_test`, 3 `ambiguous_spec`. Example solver bug: on `choice`,
 `test_r5_distance_three_no_suggestion` failed because the solver accepted ties at distance 3, which R5 forbids.
+The three spec gaps came from the hard tasks and were found when a second solver missed the same tests a first
+solver had missed (an earlier automatic judge had called them solver bugs; a re-triage with the full spec, test and
+diff disagreed, and a hand check agreed with the re-triage): `collect-errors` R4 never said whether a `nargs > 1`
+option that records `BadOptionUsage` still consumes its partial values, R6 never stated what a direct
+`type_cast_value` / `Tuple.convert` call raises, and `help-theme` R10 never said where a reset that sits exactly
+at a cut point goes. Each was fixed by adding one sentence to `instruction.md`; the hidden tests did not change,
+and the 6 attempts made against the old wording no longer count towards solve rates.
 Three of the four spec gaps came from the hard tasks and were found when a second solver missed the same tests a first
 solver had missed (an earlier automatic judge had called them solver bugs; a re-triage with the full spec, test and
 diff disagreed, and a hand check agreed with the re-triage): `collect-errors` R4 never said whether a `nargs > 1`

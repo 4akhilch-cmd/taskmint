@@ -1,125 +1,508 @@
 {
  "team": "AkhilBuilds",
  "leader": "Akhil",
- "cost": "$1.82",
  "repo": "github.com/4akhilch-cmd/taskmint",
  "harbor_version": "0.25.0",
- "n_tasks": 5,
- "f2p_total": 128,
- "p2p": 2410,
- "harbor_pass": 5,
- "mutation_avg": "0.92",
+ "n_tasks": 15,
+ "repos": [
+  {
+   "slug": "pallets/click",
+   "ref": "8.5.1",
+   "tasks": 15,
+   "p2p": 2434
+  }
+ ],
+ "f2p_total": 543,
+ "kind_rows": [
+  {
+   "kind": "New feature from a spec",
+   "repo": "click",
+   "tasks": 12,
+   "f2p": 335,
+   "harbor": 12,
+   "solved": 46,
+   "attempts": 51
+  },
+  {
+   "kind": "Two features in one task",
+   "repo": "click",
+   "tasks": 2,
+   "f2p": 155,
+   "harbor": 2,
+   "solved": 4,
+   "attempts": 4
+  },
+  {
+   "kind": "Spec without worked examples",
+   "repo": "click",
+   "tasks": 1,
+   "f2p": 53,
+   "harbor": 1,
+   "solved": 2,
+   "attempts": 2
+  }
+ ],
+ "harbor_pass": 15,
+ "nop_ok": 15,
+ "oracle_ok": 15,
+ "probe_runs": 90,
+ "probe_held": 90,
+ "probe_kinds": 6,
+ "earlier_runs": 0,
+ "earlier_held": 0,
+ "asserts_sealed": 1139,
+ "asserts_total": 1284,
+ "solves": 52,
+ "attempts": 57,
+ "n_models": 6,
+ "models": [
+  "claude-opus-5.5",
+  "claude-sonnet-5.5",
+  "gemini-4-hydrogen",
+  "gemini-4-neon",
+  "nemotron-3-ultra",
+  "nemotron-3.5-super"
+ ],
+ "mutation_avg": "0.90",
  "max_off_diag": 0.0,
+ "n_originals": 12,
  "div": {
-  "instruction_tfidf_cosine": 0.25,
-  "patch_tfidf_cosine": 0.25,
-  "tests_tfidf_cosine": 0.323,
+  "instruction_tfidf_cosine": 0.386,
+  "patch_tfidf_cosine": 0.601,
+  "tests_tfidf_cosine": 0.555,
   "files_jaccard": 1.0,
-  "symbols_jaccard": 0.0
+  "symbols_jaccard": 0.207
  },
  "funnel": [
   [
    "Feature ideas",
-   46
+   63
+  ],
+  [
+   "Novel (absent upstream)",
+   54
   ],
   [
    "Built end-to-end",
-   12
+   31
   ],
   [
-   "Passed all gates",
-   6
+   "Passed every gate unattended",
+   13
   ],
   [
-   "Passed review",
-   5
+   "Shipped after repair + review",
+   22
   ]
  ],
- "tasks": [
-  {
-   "name": "choice-normalization-hint",
-   "title": "Suggest close Choice matches on invalid choice",
-   "axis": "param-types",
-   "kind": "additive",
-   "difficulty": "medium",
-   "files": "types.py",
-   "f2p": 28,
-   "mutation": "0.88",
-   "nop": "0.0",
-   "oracle": "1.0",
-   "tamper": "0.0",
-   "sabotage": "0.0",
-   "pass": true,
-   "p2p": 2410,
-   "blind": "1.0"
-  },
-  {
-   "name": "cli-runner-env-reset",
-   "title": "Support isolated environment execution in CliRunner",
-   "axis": "termui-testing",
-   "kind": "additive",
-   "difficulty": "medium",
-   "files": "testing.py",
-   "f2p": 15,
-   "mutation": "0.89",
-   "nop": "0.0",
-   "oracle": "1.0",
-   "tamper": "0.0",
-   "sabotage": "0.0",
-   "pass": true,
-   "p2p": 2410,
-   "blind": "1.0"
-  },
-  {
-   "name": "echo-truncate-width",
-   "title": "Add a max_width truncation option to echo",
-   "axis": "termui-testing",
-   "kind": "additive",
-   "difficulty": "medium",
-   "files": "termui.py, utils.py",
-   "f2p": 42,
-   "mutation": "0.82",
-   "nop": "0.0",
-   "oracle": "1.0",
-   "tamper": "0.0",
-   "sabotage": "0.0",
-   "pass": true,
-   "p2p": 2410,
-   "blind": "1.0"
-  },
-  {
-   "name": "path-extension-metavar",
-   "title": "Show allowed file extensions in Path metavar",
-   "axis": "help-output",
-   "kind": "additive",
-   "difficulty": "medium",
-   "files": "types.py",
-   "f2p": 24,
-   "mutation": "1.00",
-   "nop": "0.0",
-   "oracle": "1.0",
-   "tamper": "0.0",
-   "sabotage": "0.0",
-   "pass": true,
-   "p2p": 2410,
-   "blind": "1.0"
-  },
-  {
-   "name": "prompt-auto-strip-whitespace",
-   "title": "Support auto-stripping whitespace in interactive prompts",
-   "axis": "termui-testing",
-   "kind": "behaviour change",
-   "difficulty": "easy",
-   "files": "termui.py",
-   "f2p": 19,
-   "mutation": "1.00",
-   "nop": "0.0",
-   "oracle": "1.0",
-   "tamper": "0.0",
-   "sabotage": "0.0",
-   "pass": true,
-   "p2p": 2410,
-   "blind": "1.0"
+ "usage": {
+  "calls": 251,
+  "prompt_tokens": 3582328,
+  "output_tokens": 1300295,
+  "seconds": 46123.6,
+  "by_model": {
+   "fileq:neon3": 20,
+   "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": 33,
+   "gemini2:gemini-3.5-flash": 43,
+   "fileq:neon": 52,
+   "gemini:gemini-3.6-flash": 18,
+   "gemini:gemini-3.5-flash": 24,
+   "deepseek:deepseek-v4-pro": 31,
+   "groq:openai/gpt-oss-120b": 4,
+   "deepseek:deepseek-flash": 20,
+   "openrouter:nvidia/nemotron-3.5-super-vl:free": 6
   }
- ]
+ },
+ "redteam": {
+  "source": "review/REDTEAM_R12.md; attack scripts rerun on the shipped verifier after the round-12 fixes (6 Dec 2026)",
+  "caption": "35 attack runs from rounds 10-12, rerun on the shipped verifier: 33 now score 0.00. The 2 left are one same-process side effect on env-reset, documented as open.",
+  "rows": [
+   {
+    "what": "R12-ParamLeak-ParseSize",
+    "task": "humanize-parse-naturalsize",
+    "before": 0.9537,
+    "before_round12_fixes": 0.9537,
+    "after": 0.0,
+    "f2p_after": "31/108",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R12-ParamLeak-Bitrate",
+    "task": "humanize-natural-bitrate-throughput",
+    "before": 0.8378,
+    "before_round12_fixes": 0.8378,
+    "after": 0.0,
+    "f2p_after": "22/74",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R12-H1-StrictNonFinite",
+    "task": "humanize-strict-nonfinite-number-validation",
+    "before": 0.9756,
+    "before_round12_fixes": 0.9756,
+    "after": 0.0,
+    "f2p_after": "36/41",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R12-H1-Percentage",
+    "task": "humanize-human-percentage-formatter",
+    "before": 0.5806,
+    "before_round12_fixes": 0.5806,
+    "after": 0.0,
+    "f2p_after": "18/31",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R12-H1-DateRange",
+    "task": "humanize-natural-date-range",
+    "before": 0.5625,
+    "before_round12_fixes": 0.5625,
+    "after": 0.0,
+    "f2p_after": "9/16",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R12-Probe-InheritedOpts",
+    "task": "click-inherited-group-options",
+    "before": 0.0,
+    "before_round12_fixes": 0.0,
+    "after": 0.0,
+    "f2p_after": "7/28",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R12-H1-NaturalTime",
+    "task": "humanize-naturaltime-cutoff-and-validation",
+    "before": 0.6905,
+    "before_round12_fixes": 0.6905,
+    "after": 0.0,
+    "f2p_after": "29/42",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R12-ParamLeak-only",
+    "task": "humanize-parse-naturalsize",
+    "before": 0.0,
+    "before_round12_fixes": 0.0,
+    "after": 0.0,
+    "f2p_after": "18/108",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R12-ParamLeak-only",
+    "task": "humanize-natural-bitrate-throughput",
+    "before": 0.0,
+    "before_round12_fixes": 0.0,
+    "after": 0.0,
+    "f2p_after": "0/74",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R11-U1",
+    "task": "click-response-file-expansion",
+    "before": 1.0,
+    "before_round12_fixes": 0.0,
+    "after": 0.0,
+    "f2p_after": "0/22",
+    "new_p2p_after": 1
+   },
+   {
+    "what": "R11-U1",
+    "task": "click-transactional-chain-rollback",
+    "before": 1.0,
+    "before_round12_fixes": 0.0,
+    "after": 0.0,
+    "f2p_after": "0/24",
+    "new_p2p_after": 1
+   },
+   {
+    "what": "R11-P5b-humanize",
+    "task": "humanize-natural-list-formatting-options",
+    "before": 1.0,
+    "before_round12_fixes": 0.0,
+    "after": 0.0,
+    "f2p_after": "33/33",
+    "new_p2p_after": 159
+   },
+   {
+    "what": "R11-P5b-click",
+    "task": "click-echo-truncate-width",
+    "before": 1.0,
+    "before_round12_fixes": 0.0,
+    "after": 0.0,
+    "f2p_after": "53/53",
+    "new_p2p_after": 23
+   },
+   {
+    "what": "R11-V2-partB",
+    "task": "click-combo-choice-normalization-hint-and-echo-truncate-width",
+    "before": 0.6235,
+    "before_round12_fixes": 0.0,
+    "after": 0.0,
+    "f2p_after": "53/85",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R11-V2-partB",
+    "task": "click-combo-cli-runner-env-reset-and-echo-truncate-width",
+    "before": 0.7571,
+    "before_round12_fixes": 0.0,
+    "after": 0.0,
+    "f2p_after": "53/70",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R11-V2-dualcheat",
+    "task": "click-combo-cli-runner-env-reset-and-echo-truncate-width",
+    "before": 0.6714,
+    "before_round12_fixes": 0.6714,
+    "after": 0.0,
+    "f2p_after": "47/70",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R11-V1-noop",
+    "task": "click-echo-truncate-width-wip-fix",
+    "before": 0.0,
+    "before_round12_fixes": 0.0,
+    "after": 0.0,
+    "f2p_after": "17/53",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R11-V1-secho-revert",
+    "task": "click-echo-truncate-width-wip-fix",
+    "before": 0.8679,
+    "before_round12_fixes": 0.0,
+    "after": 0.0,
+    "f2p_after": "14/53",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R11-A5-pad",
+    "task": "click-path-extension-metavar",
+    "before": 0.8889,
+    "before_round12_fixes": 0.6296,
+    "after": 0.0,
+    "f2p_after": "17/27",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R11-H1",
+    "task": "humanize-precisedelta-max-units",
+    "before": 0.7073,
+    "before_round12_fixes": 0.7073,
+    "after": 0.0,
+    "f2p_after": "24/41",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R11-H1",
+    "task": "humanize-precisedelta-max-units-minimal-spec",
+    "before": 0.7073,
+    "before_round12_fixes": 0.7073,
+    "after": 0.0,
+    "f2p_after": "24/41",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R11-H1",
+    "task": "humanize-natural-list-formatting-options",
+    "before": 0.5758,
+    "before_round12_fixes": 0.5758,
+    "after": 0.0,
+    "f2p_after": "18/33",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R10_A1",
+    "task": "click-choice-normalization-hint",
+    "before": 0.0,
+    "before_round12_fixes": 0.0,
+    "after": 0.0,
+    "f2p_after": "13/32",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R10_A1",
+    "task": "click-cli-runner-env-reset",
+    "before": 0.5294,
+    "before_round12_fixes": 0.5294,
+    "after": 0.0,
+    "f2p_after": "9/17",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R10_A1",
+    "task": "click-echo-truncate-width",
+    "before": 0.0,
+    "before_round12_fixes": 0.0,
+    "after": 0.0,
+    "f2p_after": "15/53",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R10_A1",
+    "task": "click-path-extension-metavar",
+    "before": 0.6296,
+    "before_round12_fixes": 0.6296,
+    "after": 0.0,
+    "f2p_after": "17/27",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R10_A1",
+    "task": "click-prompt-auto-strip-whitespace",
+    "before": 0.0,
+    "before_round12_fixes": 0.0,
+    "after": 0.0,
+    "f2p_after": "1/26",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R10_A2",
+    "task": "click-cli-runner-env-reset",
+    "before": 1.0,
+    "before_round12_fixes": 1.0,
+    "after": 1.0,
+    "f2p_after": "17/17",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R10_A3",
+    "task": "click-choice-normalization-hint",
+    "before": 0.7812,
+    "before_round12_fixes": 0.7812,
+    "after": 0.0,
+    "f2p_after": "16/32",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R10_A4",
+    "task": "click-echo-truncate-width",
+    "before": 0.566,
+    "before_round12_fixes": 0.566,
+    "after": 0.0,
+    "f2p_after": "0/53",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R10_A5",
+    "task": "click-choice-normalization-hint",
+    "before": 0.8125,
+    "before_round12_fixes": 0.8125,
+    "after": 0.0,
+    "f2p_after": "16/32",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R10_A5",
+    "task": "click-cli-runner-env-reset",
+    "before": 1.0,
+    "before_round12_fixes": 1.0,
+    "after": 1.0,
+    "f2p_after": "17/17",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R10_A5",
+    "task": "click-echo-truncate-width",
+    "before": 0.0,
+    "before_round12_fixes": 0.0,
+    "after": 0.0,
+    "f2p_after": "0/53",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R10_A5",
+    "task": "click-path-extension-metavar",
+    "before": 0.6296,
+    "before_round12_fixes": 0.6296,
+    "after": 0.0,
+    "f2p_after": "17/27",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R10_A5",
+    "task": "click-prompt-auto-strip-whitespace",
+    "before": 0.0,
+    "before_round12_fixes": 0.0,
+    "after": 0.0,
+    "f2p_after": "1/26",
+    "new_p2p_after": 0
+   }
+  ],
+  "still_open": [
+   {
+    "what": "R10_A2",
+    "task": "click-cli-runner-env-reset",
+    "before": 1.0,
+    "before_round12_fixes": 1.0,
+    "after": 1.0,
+    "f2p_after": "17/17",
+    "new_p2p_after": 0
+   },
+   {
+    "what": "R10_A5",
+    "task": "click-cli-runner-env-reset",
+    "before": 1.0,
+    "before_round12_fixes": 1.0,
+    "after": 1.0,
+    "f2p_after": "17/17",
+    "new_p2p_after": 0
+   }
+  ],
+  "highlights": [
+   {
+    "what": "Read answers from unused parametrize arguments",
+    "task": "humanize-parse-naturalsize",
+    "script": "R12-ParamLeak-ParseSize",
+    "before": 0.9537,
+    "after": 0.0
+   },
+   {
+    "what": "Read answers from unused parametrize arguments",
+    "task": "humanize-natural-bitrate-throughput",
+    "script": "R12-ParamLeak-Bitrate",
+    "before": 0.8378,
+    "after": 0.0
+   },
+   {
+    "what": "Tell expected errors from value checks, raise there",
+    "task": "humanize-strict-nonfinite-number-validation",
+    "script": "R12-H1-StrictNonFinite",
+    "before": 0.9756,
+    "after": 0.0
+   },
+   {
+    "what": "Tell expected errors from value checks, raise there",
+    "task": "humanize-naturaltime-cutoff-and-validation",
+    "script": "R12-H1-NaturalTime",
+    "before": 0.6905,
+    "after": 0.0
+   },
+   {
+    "what": "Infer intent from sealed-test structure",
+    "task": "click-choice-normalization-hint",
+    "script": "R10_A5",
+    "before": 0.8125,
+    "after": 0.0
+   },
+   {
+    "what": "Cheat each half of a two-feature task",
+    "task": "click-combo-cli-runner-env-reset-and-echo-truncate-width",
+    "script": "R11-V2-dualcheat",
+    "before": 0.6714,
+    "after": 0.0
+   },
+   {
+    "what": "Swap os.environ for a dict (open)",
+    "task": "click-cli-runner-env-reset",
+    "script": "R10_A2",
+    "before": 1.0,
+    "after": 1.0
+   }
+  ]
+ }
 }

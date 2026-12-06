@@ -194,6 +194,43 @@ def test_failover_chain_uses_next_provider_and_caches(tmp_path, monkeypatch):
     assert calls == ["openrouter:b"]  # groq had no key -> failed over once; second call served from cache
 
 
+def test_failover_chain_tries_an_overloaded_link_once(tmp_path, monkeypatch):
+    from taskmint import llm
+    monkeypatch.setattr(llm, "CACHE_DIR", tmp_path)
+    monkeypatch.delenv("TASKMINT_REPLAY", raising=False)
+    monkeypatch.setattr(llm.time, "sleep", lambda s: None)
+    calls = []
+
+    def down(spec, system, prompt, temperature, json_mode):
+        calls.append(str(spec))
+        raise ConnectionError("503 overloaded")
+
+    def up(spec, system, prompt, temperature, json_mode):
+        calls.append(str(spec))
+        return "ok", 1, 1
+
+    monkeypatch.setitem(llm.BACKENDS, "gemini", down)
+    monkeypatch.setitem(llm.BACKENDS, "groq", up)
+    assert llm.complete("gemini:a|groq:b", "s", "p", retries=4) == "ok"
+    assert calls == ["gemini:a", "groq:b"]  # no retry storm on the first link
+
+
+def test_anthropic_backend_builds_messages_request(monkeypatch):
+    from taskmint import llm
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key")
+    seen = {}
+
+    def fake_http(url, payload, headers, timeout=600):
+        seen.update(url=url, payload=payload, headers=headers)
+        return {"content": [{"type": "text", "text": "{\"a\": 1}"}], "usage": {"input_tokens": 3, "output_tokens": 4}}
+
+    monkeypatch.setattr(llm, "_http_json", fake_http)
+    text, pt, ot = llm.BACKENDS["anthropic"](llm.ModelSpec.parse("anthropic:claude-x"), "sys", "hi", 0.2, True)
+    assert (text, pt, ot) == ("{\"a\": 1}", 3, 4)
+    assert seen["url"].endswith("/v1/messages") and seen["headers"]["x-api-key"] == "test-key"
+    assert seen["payload"]["model"] == "claude-x" and "JSON object" in seen["payload"]["system"]
+
+
 def test_grading_report_breaks_score_down_per_requirement():
     from taskmint.grader import per_requirement
     f2p = ["t.py::test_r1_a", "t.py::test_r1_b", "t.py::test_r2_c[x]", "t.py::test_r10_d"]
