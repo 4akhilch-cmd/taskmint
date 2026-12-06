@@ -1,15 +1,13 @@
-diff --git b/src/click/termui.py a/src/click/termui.py
-index 0f0ce4e..6df155c 100644
---- b/src/click/termui.py
-+++ a/src/click/termui.py
-@@ -815,7 +815,9 @@ def secho(
-     if message is not None and not isinstance(message, (bytes, bytearray)):
-         message = style(message, **styles)
+diff --git b/src/click/utils.py a/src/click/utils.py
+index 4be0516..1acd7b0 100644
+--- b/src/click/utils.py
++++ a/src/click/utils.py
+@@ -288,7 +288,7 @@ def _truncate_echo_text(text: str, max_width: int) -> str:
+         cr = "\r" if line.endswith("\r") else ""
+         body = line[: len(line) - len(cr)]
  
--    return None
-+    return echo(
-+        message, file=file, nl=nl, err=err, color=color, max_width=max_width
-+    )
+-        if not term_len(body) > max_width:
++        if term_len(body) > max_width:
+             body = _truncate_line(body, max_width)
  
- 
- @t.overload
+         lines.append(body + cr)

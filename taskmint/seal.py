@@ -795,6 +795,9 @@ def build_p2p(out: Path, p2p: list[str], cfg=None) -> dict:
                     rel = site_file.get(site)
                     if rel:
                         skip[rel] |= set(lines.get(site, []))
+                    if rnd and bad < 5:
+                        print(f"    still bad: {nid} site {site} {sites.get(site)!r} lines {lines.get(site)} "
+                              f"values {str(vals)[:160]}", flush=True)
                     bad += 1
         failing = [t for t in p2p if outs.get(t) != "passed"]
         print(f"  round {rnd}: {len(sites)} sites, {bad} bad observations, {len(failing)} regression tests "

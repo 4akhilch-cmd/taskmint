@@ -106,24 +106,26 @@ def _reject_constant(name: str):
     raise ValueError(f"{name} is not allowed in a report")  # NaN/Infinity would satisfy any != / < / > check
 
 
-def decode(v):
+def decode(v, finite: bool = True):
+    """finite=False only for root-held data (parametrize arguments from sealed.json): an observation from the
+    test process may not carry NaN/inf (NaN satisfies every `!=`), but `parametrize('x', [nan, inf])` is legitimate."""
     if isinstance(v, list):
-        return [decode(x) for x in v]
+        return [decode(x, finite) for x in v]
     if isinstance(v, dict):
         if "__b" in v:
             return base64.b64decode(v["__b"])
         if "__t" in v:
-            return tuple(decode(x) for x in v["__t"])
+            return tuple(decode(x, finite) for x in v["__t"])
         if "__s" in v:
-            return {_hashable(decode(x)) for x in v["__s"]}
+            return {_hashable(decode(x, finite)) for x in v["__s"]}
         if "__d" in v:
-            return {_hashable(decode(k)): decode(x) for k, x in v["__d"]}
+            return {_hashable(decode(k, finite)): decode(x, finite) for k, x in v["__d"]}
         if "__o" in v:
             return Opaque(str(v["__o"]))
         if "__e" in v:
-            return EnumMember(str(v["__e"]), decode(v.get("v")))
+            return EnumMember(str(v["__e"]), decode(v.get("v"), finite))
         raise ValueError("untagged mapping in an observation")
-    if isinstance(v, float) and v != v or v in (float("inf"), float("-inf")):
+    if finite and isinstance(v, float) and (v != v or v in (float("inf"), float("-inf"))):
         raise ValueError("non-finite float in an observation")
     return v
 
@@ -161,7 +163,7 @@ def evaluate(expr: str, values: list, params: dict | None = None) -> bool:
     try:
         return bool(eval(compile(expr, "<sealed>", "eval"), {"__builtins__": SAFE_BUILTINS},  # noqa: S307
                          {"__v": [decode(v) for v in values], "__raised": _raised,
-                          "__p": {k: decode(v) for k, v in (params or {}).items()}}))
+                          "__p": {k: decode(v, finite=False) for k, v in (params or {}).items()}}))
     except Exception:  # noqa: BLE001 - an expectation that cannot even be evaluated is not met
         return False
 

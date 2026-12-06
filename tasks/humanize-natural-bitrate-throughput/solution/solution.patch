@@ -1,0 +1,124 @@
+diff --git a/src/humanize/__init__.py b/src/humanize/__init__.py
+index 4f54bc4..568b1ca 100644
+--- a/src/humanize/__init__.py
++++ b/src/humanize/__init__.py
+@@ -11,7 +11,7 @@ __lazy_modules__ = {
+     "humanize.time",
+ }
+ 
+-from humanize.filesize import naturalsize
++from humanize.filesize import naturalrate, naturalsize
+ from humanize.i18n import activate, deactivate, decimal_separator, thousands_separator
+ from humanize.lists import natural_list
+ from humanize.number import (
+@@ -49,6 +49,7 @@ __all__ = [
+     "naturaldate",
+     "naturalday",
+     "naturaldelta",
++    "naturalrate",
+     "naturalsize",
+     "naturaltime",
+     "ordinal",
+diff --git a/src/humanize/filesize.py b/src/humanize/filesize.py
+index 386752b..a013093 100644
+--- a/src/humanize/filesize.py
++++ b/src/humanize/filesize.py
+@@ -109,3 +109,98 @@ def naturalsize(
+     space = "" if gnu else " "
+     ret: str = format % (bytes_ / (base**exp)) + space + _(suffix[exp - 1])
+     return ret
++
++
++_RATE_INTERVALS: dict[str, int] = {
++    "s": 1,
++    "min": 60,
++    "h": 3600,
++}
++
++_RATE_SUFFIXES: dict[tuple[bool, bool], tuple[str, ...]] = {
++    (False, False): ("kB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB", "RB", "QB"),
++    (False, True): (
++        "KiB",
++        "MiB",
++        "GiB",
++        "TiB",
++        "PiB",
++        "EiB",
++        "ZiB",
++        "YiB",
++        "RiB",
++        "QiB",
++    ),
++    (True, False): ("kb", "Mb", "Gb", "Tb", "Pb", "Eb", "Zb", "Yb", "Rb", "Qb"),
++    (True, True): (
++        "Kib",
++        "Mib",
++        "Gib",
++        "Tib",
++        "Pib",
++        "Eib",
++        "Zib",
++        "Yib",
++        "Rib",
++        "Qib",
++    ),
++}
++
++
++def naturalrate(
++    value: float | str,
++    *,
++    bits: bool = False,
++    binary: bool = False,
++    per: str = "s",
++    format: str = "%.1f",
++) -> str:
++    """Format a byte-per-second throughput rate as a human-readable string.
++
++    Args:
++        value (float, str): Data transfer rate in bytes per second.
++        bits (bool): If `True`, multiply by 8 and format using bit suffixes
++            (`b/s`, `kb/s`, `Mb/s`, or binary `Kib/s`, `Mib/s`).
++        binary (bool): If `True`, use IEC binary prefixes with base 1024
++            instead of SI decimal prefixes with base 1000.
++        per (str): Time interval for scaling: `'s'`, `'min'`, or `'h'`.
++        format (str): Percent-style format string applied to scaled magnitudes.
++
++    Returns:
++        str: Human-readable throughput rate string.
++    """
++    import math
++
++    if not isinstance(per, str) or per not in _RATE_INTERVALS:
++        msg = "per must be one of 's', 'min', 'h'"
++        raise ValueError(msg)
++
++    if isinstance(value, bool) or value is None:
++        msg = "value must be a number or numeric string"
++        raise TypeError(msg)
++
++    rate = float(value)
++    if not math.isfinite(rate):
++        msg = "value must be finite"
++        raise ValueError(msg)
++
++    scaled = rate * (8 if bits else 1) * _RATE_INTERVALS[per]
++    if not math.isfinite(scaled):
++        msg = "value must be finite"
++        raise ValueError(msg)
++
++    base_unit = "b" if bits else "B"
++    if scaled == 0:
++        return f"0 {base_unit}/{per}"
++
++    base = 1024 if binary else 1000
++    abs_scaled = abs(scaled)
++    if abs_scaled < base:
++        return f"{int(scaled)} {base_unit}/{per}"
++
++    unit_suffixes = _RATE_SUFFIXES[(bool(bits), bool(binary))]
++    exp = int(min(math.log(abs_scaled, base), len(unit_suffixes)))
++    if exp < len(unit_suffixes) and abs(float(format % (abs_scaled / (base**exp)))) >= base:
++        exp += 1
++
++    return f"{format % (scaled / (base**exp))} {unit_suffixes[exp - 1]}/{per}"

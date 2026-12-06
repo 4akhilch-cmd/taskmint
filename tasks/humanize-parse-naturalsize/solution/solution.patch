@@ -1,0 +1,100 @@
+diff --git a/src/humanize/__init__.py b/src/humanize/__init__.py
+index 4f54bc4..1be41da 100644
+--- a/src/humanize/__init__.py
++++ b/src/humanize/__init__.py
+@@ -11,7 +11,7 @@ __lazy_modules__ = {
+     "humanize.time",
+ }
+ 
+-from humanize.filesize import naturalsize
++from humanize.filesize import naturalsize, parse_size
+ from humanize.i18n import activate, deactivate, decimal_separator, thousands_separator
+ from humanize.lists import natural_list
+ from humanize.number import (
+@@ -52,6 +52,7 @@ __all__ = [
+     "naturalsize",
+     "naturaltime",
+     "ordinal",
++    "parse_size",
+     "precisedelta",
+     "scientific",
+     "thousands_separator",
+diff --git a/src/humanize/filesize.py b/src/humanize/filesize.py
+index 386752b..f1cf551 100644
+--- a/src/humanize/filesize.py
++++ b/src/humanize/filesize.py
+@@ -109,3 +109,74 @@ def naturalsize(
+     space = "" if gnu else " "
+     ret: str = format % (bytes_ / (base**exp)) + space + _(suffix[exp - 1])
+     return ret
++
++
++_DECIMAL_EXPONENTS: dict[str, int] = {
++    unit.lower(): idx for idx, unit in enumerate(suffixes["decimal"], start=1)
++}
++_BINARY_EXPONENTS: dict[str, int] = {
++    unit.lower(): idx for idx, unit in enumerate(suffixes["binary"], start=1)
++}
++_GNU_EXPONENTS: dict[str, int] = {
++    unit.lower(): idx for idx, unit in enumerate(suffixes["gnu"], start=1)
++}
++_BYTE_UNITS: frozenset[str] = frozenset({"", "b", "byte", "bytes"})
++
++
++def parse_size(text: str, *, binary: bool | None = None) -> int:
++    """Parse a human-readable file size string into an exact integer byte count.
++
++    Args:
++        text (str): Human-readable size string (e.g., `"1.5 MiB"`, `"250kB"`, `"512"`).
++        binary (bool | None): Controls the base for GNU single-letter suffixes
++            (`1024` when `True`, `1000` when `False` or `None`) and validates
++            compatibility with explicit SI (`kB`..`QB`) and IEC (`KiB`..`QiB`) units.
++
++    Returns:
++        int: Exact byte count rounded half-to-even from Decimal arithmetic.
++    """
++    import re
++    from decimal import Decimal, localcontext
++
++    if not isinstance(text, str):
++        msg = "text must be a str"
++        raise TypeError(msg)
++
++    stripped = text.strip()
++    if not stripped:
++        msg = "size string cannot be empty"
++        raise ValueError(msg)
++
++    match = re.fullmatch(r"([+-]?(?:\d+(?:\.\d*)?|\.\d+))\s*([A-Za-z]*)", stripped)
++    if match is None:
++        msg = "invalid size string"
++        raise ValueError(msg)
++
++    num_str, raw_unit = match.groups()
++    unit = raw_unit.lower()
++
++    if unit in _BYTE_UNITS:
++        factor = 1
++    elif unit in _BINARY_EXPONENTS:
++        if binary is False:
++            msg = "binary=False conflicts with IEC binary unit"
++            raise ValueError(msg)
++        factor = 1024 ** _BINARY_EXPONENTS[unit]
++    elif unit in _DECIMAL_EXPONENTS:
++        if binary is True:
++            msg = "binary=True conflicts with decimal SI unit"
++            raise ValueError(msg)
++        factor = 1000 ** _DECIMAL_EXPONENTS[unit]
++    elif unit in _GNU_EXPONENTS:
++        base = 1024 if binary is True else 1000
++        factor = base ** _GNU_EXPONENTS[unit]
++    else:
++        msg = "unknown size unit"
++        raise ValueError(msg)
++
++    needed_prec = max(60, len(num_str) + len(str(factor)) + 10)
++    with localcontext() as ctx:
++        ctx.prec = needed_prec
++        exact_bytes = Decimal(num_str) * Decimal(factor)
++
++    return round(exact_bytes)

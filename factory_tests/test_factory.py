@@ -480,3 +480,12 @@ def test_enum_members_match_by_name_after_renumbering():
     assert evaluate("__v[0] == __p['e']", [encode(new.DEFAULT)], {"e": encode(old.DEFAULT)})
     assert not evaluate("__v[0] == __p['e']", [encode(new.ENVIRONMENT)], {"e": encode(old.DEFAULT)})
     assert evaluate("__v[0] == 4 and __v[0] > 1", [encode(new.DEFAULT)], {})
+
+
+def test_root_held_params_may_be_non_finite():
+    """humanize's own tests parametrize over nan/inf: decoding those root-held arguments with the observation rules
+    made every check of those tests fail on the reference (28 regression checks)."""
+    from taskmint.grader import evaluate
+    assert evaluate("True", [], {"x": float("nan")})
+    assert evaluate("__v[0] == __p['x']", [float("inf") * 0 + 5], {"x": 5})
+    assert not evaluate("__v[0] != 1", [float("nan")], {})  # observations still may not be NaN

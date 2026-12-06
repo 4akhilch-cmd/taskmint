@@ -1,0 +1,171 @@
+{
+ "file": "tests/test_feature_natural_bitrate_throughput.py",
+ "k": 4,
+ "variants": [
+  {
+   "test": "test_r1_iec_binary_byte_rates_and_rounding_step_up",
+   "old": "def test_r1_iec_binary_byte_rates_and_rounding_step_up() -> None:\n    assert humanize.naturalrate(1536, binary=True) == \"1.5 KiB/s\"\n    assert humanize.naturalrate(1024**2, binary=True) == \"1.0 MiB/s\"\n    assert humanize.naturalrate(1024**10, binary=True) == \"1.0 QiB/s\"\n    assert humanize.naturalrate(999_999) == \"1.0 MB/s\"\n    assert humanize.naturalrate(1024 * 1024 - 1, binary=True) == \"1.0 MiB/s\"",
+   "new": "def test_r1_iec_binary_byte_rates_and_rounding_step_up() -> None:\n    assert humanize.naturalrate(1536, binary=True) == \"1.5 KiB/s\"\n    assert humanize.naturalrate(1024**2, binary=True) == \"1.0 MiB/s\"\n    assert humanize.naturalrate(1024**10, binary=True) == \"1.0 QiB/s\"\n    assert humanize.naturalrate(999_999) == '-'\n    assert humanize.naturalrate(1024 * 1024 - 1, binary=True) == \"1.0 MiB/s\""
+  },
+  {
+   "test": "test_r1_iec_binary_byte_rates_and_rounding_step_up",
+   "old": "def test_r1_iec_binary_byte_rates_and_rounding_step_up() -> None:\n    assert humanize.naturalrate(1536, binary=True) == \"1.5 KiB/s\"\n    assert humanize.naturalrate(1024**2, binary=True) == \"1.0 MiB/s\"\n    assert humanize.naturalrate(1024**10, binary=True) == \"1.0 QiB/s\"\n    assert humanize.naturalrate(999_999) == \"1.0 MB/s\"\n    assert humanize.naturalrate(1024 * 1024 - 1, binary=True) == \"1.0 MiB/s\"",
+   "new": "def test_r1_iec_binary_byte_rates_and_rounding_step_up() -> None:\n    assert humanize.naturalrate(1536, binary=True) == \"1.5 KiB/s\"\n    assert humanize.naturalrate(1024**2, binary=True) == '-'\n    assert humanize.naturalrate(1024**10, binary=True) == \"1.0 QiB/s\"\n    assert humanize.naturalrate(999_999) == \"1.0 MB/s\"\n    assert humanize.naturalrate(1024 * 1024 - 1, binary=True) == \"1.0 MiB/s\""
+  },
+  {
+   "test": "test_r1_iec_binary_byte_rates_and_rounding_step_up",
+   "old": "def test_r1_iec_binary_byte_rates_and_rounding_step_up() -> None:\n    assert humanize.naturalrate(1536, binary=True) == \"1.5 KiB/s\"\n    assert humanize.naturalrate(1024**2, binary=True) == \"1.0 MiB/s\"\n    assert humanize.naturalrate(1024**10, binary=True) == \"1.0 QiB/s\"\n    assert humanize.naturalrate(999_999) == \"1.0 MB/s\"\n    assert humanize.naturalrate(1024 * 1024 - 1, binary=True) == \"1.0 MiB/s\"",
+   "new": "def test_r1_iec_binary_byte_rates_and_rounding_step_up() -> None:\n    assert humanize.naturalrate(1536, binary=True) == \"1.5 KiB/s\"\n    assert humanize.naturalrate(1024**2, binary=True) == \"1.0 MiB/s\"\n    assert humanize.naturalrate(1024**10, binary=True) == \"1.0 QiB/s\"\n    assert humanize.naturalrate(999_999) == \"1.0 MB/s\"\n    assert humanize.naturalrate(1024 * 1024 - 1, binary=True) == '-'"
+  },
+  {
+   "test": "test_r1_public_export_and_si_byte_rates",
+   "old": "def test_r1_public_export_and_si_byte_rates() -> None:\n    assert humanize.naturalrate is filesize.naturalrate\n    assert \"naturalrate\" in humanize.__all__\n    assert humanize.naturalrate(1500) == \"1.5 kB/s\"\n    assert humanize.naturalrate(\"1500\") == \"1.5 kB/s\"\n    assert humanize.naturalrate(1_000_000) == \"1.0 MB/s\"\n    assert humanize.naturalrate(1000**3) == \"1.0 GB/s\"\n    assert humanize.naturalrate(1000**10) == \"1.0 QB/s\"\n    assert humanize.naturalrate(1000**11) == \"1000.0 QB/s\"",
+   "new": "def test_r1_public_export_and_si_byte_rates() -> None:\n    assert humanize.naturalrate is filesize.naturalrate\n    assert \"naturalrate\" in humanize.__all__\n    assert humanize.naturalrate(1500) == \"1.5 kB/s\"\n    assert humanize.naturalrate(\"1500\") == \"1.5 kB/s\"\n    assert humanize.naturalrate(1_000_000) == \"1.0 MB/s\"\n    assert humanize.naturalrate(1000**3) == \"1.0 GB/s\"\n    assert humanize.naturalrate(1000**10) == \"1.0 QB/s\"\n    assert humanize.naturalrate(1000**11) == \"1500.0 QB/s\""
+  },
+  {
+   "test": "test_r1_public_export_and_si_byte_rates",
+   "old": "def test_r1_public_export_and_si_byte_rates() -> None:\n    assert humanize.naturalrate is filesize.naturalrate\n    assert \"naturalrate\" in humanize.__all__\n    assert humanize.naturalrate(1500) == \"1.5 kB/s\"\n    assert humanize.naturalrate(\"1500\") == \"1.5 kB/s\"\n    assert humanize.naturalrate(1_000_000) == \"1.0 MB/s\"\n    assert humanize.naturalrate(1000**3) == \"1.0 GB/s\"\n    assert humanize.naturalrate(1000**10) == \"1.0 QB/s\"\n    assert humanize.naturalrate(1000**11) == \"1000.0 QB/s\"",
+   "new": "def test_r1_public_export_and_si_byte_rates() -> None:\n    assert humanize.naturalrate is filesize.naturalrate\n    assert \"naturalrate\" in humanize.__all__\n    assert humanize.naturalrate(1500) == \"1.5 kB/s\"\n    assert humanize.naturalrate(\"1500\") == \"1.5 kB/s\"\n    assert humanize.naturalrate(1_000_000) == \"1.0 MB/s\"\n    assert humanize.naturalrate(1000**3) == \"1.0 GB/s\"\n    assert humanize.naturalrate(1000**10) == \"1.0 QB/s\"\n    assert humanize.naturalrate(1000**11) == \"11.0 QB/s\""
+  },
+  {
+   "test": "test_r1_public_export_and_si_byte_rates",
+   "old": "def test_r1_public_export_and_si_byte_rates() -> None:\n    assert humanize.naturalrate is filesize.naturalrate\n    assert \"naturalrate\" in humanize.__all__\n    assert humanize.naturalrate(1500) == \"1.5 kB/s\"\n    assert humanize.naturalrate(\"1500\") == \"1.5 kB/s\"\n    assert humanize.naturalrate(1_000_000) == \"1.0 MB/s\"\n    assert humanize.naturalrate(1000**3) == \"1.0 GB/s\"\n    assert humanize.naturalrate(1000**10) == \"1.0 QB/s\"\n    assert humanize.naturalrate(1000**11) == \"1000.0 QB/s\"",
+   "new": "def test_r1_public_export_and_si_byte_rates() -> None:\n    assert humanize.naturalrate is filesize.naturalrate\n    assert \"naturalrate\" in humanize.__all__\n    assert humanize.naturalrate(1500) == \"1.5 kB/s\"\n    assert humanize.naturalrate(\"1500\") == \"1.5 kB/s\"\n    assert humanize.naturalrate(1_000_000) == \"1500\"\n    assert humanize.naturalrate(1000**3) == \"1.0 GB/s\"\n    assert humanize.naturalrate(1000**10) == \"1.0 QB/s\"\n    assert humanize.naturalrate(1000**11) == \"1000.0 QB/s\""
+  },
+  {
+   "test": "test_r2_sub_unit_bit_rates",
+   "old": "def test_r2_sub_unit_bit_rates() -> None:\n    assert humanize.naturalrate(10, bits=True) == \"80 b/s\"\n    assert humanize.naturalrate(124, bits=True) == \"992 b/s\"\n    assert humanize.naturalrate(127, bits=True, binary=True) == \"1016 b/s\"",
+   "new": "def test_r2_sub_unit_bit_rates() -> None:\n    assert humanize.naturalrate(10, bits=True) == '-'\n    assert humanize.naturalrate(124, bits=True) == \"992 b/s\"\n    assert humanize.naturalrate(127, bits=True, binary=True) == \"1016 b/s\""
+  },
+  {
+   "test": "test_r2_sub_unit_bit_rates",
+   "old": "def test_r2_sub_unit_bit_rates() -> None:\n    assert humanize.naturalrate(10, bits=True) == \"80 b/s\"\n    assert humanize.naturalrate(124, bits=True) == \"992 b/s\"\n    assert humanize.naturalrate(127, bits=True, binary=True) == \"1016 b/s\"",
+   "new": "def test_r2_sub_unit_bit_rates() -> None:\n    assert humanize.naturalrate(10, bits=True) == \"80 b/s\"\n    assert humanize.naturalrate(124, bits=True) == '-'\n    assert humanize.naturalrate(127, bits=True, binary=True) == \"1016 b/s\""
+  },
+  {
+   "test": "test_r2_sub_unit_bit_rates",
+   "old": "def test_r2_sub_unit_bit_rates() -> None:\n    assert humanize.naturalrate(10, bits=True) == \"80 b/s\"\n    assert humanize.naturalrate(124, bits=True) == \"992 b/s\"\n    assert humanize.naturalrate(127, bits=True, binary=True) == \"1016 b/s\"",
+   "new": "def test_r2_sub_unit_bit_rates() -> None:\n    assert humanize.naturalrate(10, bits=True) == \"80 b/s\"\n    assert humanize.naturalrate(124, bits=True) == \"992 b/s\"\n    assert humanize.naturalrate(127, bits=True, binary=True) == '-'"
+  },
+  {
+   "test": "test_r3_invalid_per_raises_value_error",
+   "old": "@pytest.mark.parametrize(\"bad_per\", [\"ms\", \"d\", \"hour\", \"sec\", \"\", 60, None])\ndef test_r3_invalid_per_raises_value_error(bad_per: object) -> None:\n    with pytest.raises(ValueError, match=r\"^per must be one of 's', 'min', 'h'$\"):\n        humanize.naturalrate(100, per=bad_per)  # type: ignore[arg-type]",
+   "new": "@pytest.mark.parametrize(\"bad_per\", [\"ms\", \"d\", \"hour\", \"sec\", \"\", 60, None])\ndef test_r3_invalid_per_raises_value_error(bad_per: object) -> None:\n    with pytest.raises(ValueError, match=\"bad_per\"):\n        humanize.naturalrate(100, per=bad_per)  # type: ignore[arg-type]"
+  },
+  {
+   "test": "test_r3_invalid_per_raises_value_error",
+   "old": "@pytest.mark.parametrize(\"bad_per\", [\"ms\", \"d\", \"hour\", \"sec\", \"\", 60, None])\ndef test_r3_invalid_per_raises_value_error(bad_per: object) -> None:\n    with pytest.raises(ValueError, match=r\"^per must be one of 's', 'min', 'h'$\"):\n        humanize.naturalrate(100, per=bad_per)  # type: ignore[arg-type]",
+   "new": "@pytest.mark.parametrize(\"bad_per\", [\"ms\", \"d\", \"hour\", \"sec\", \"\", 60, None])\ndef test_r3_invalid_per_raises_value_error(bad_per: object) -> None:\n    with pytest.raises(ValueError, match=\"hour\"):\n        humanize.naturalrate(100, per=bad_per)  # type: ignore[arg-type]"
+  },
+  {
+   "test": "test_r3_invalid_per_raises_value_error",
+   "old": "@pytest.mark.parametrize(\"bad_per\", [\"ms\", \"d\", \"hour\", \"sec\", \"\", 60, None])\ndef test_r3_invalid_per_raises_value_error(bad_per: object) -> None:\n    with pytest.raises(ValueError, match=r\"^per must be one of 's', 'min', 'h'$\"):\n        humanize.naturalrate(100, per=bad_per)  # type: ignore[arg-type]",
+   "new": "@pytest.mark.parametrize(\"bad_per\", [\"ms\", \"d\", \"hour\", \"sec\", \"\", 60, None])\ndef test_r3_invalid_per_raises_value_error(bad_per: object) -> None:\n    with pytest.raises(ValueError, match=\"sec\"):\n        humanize.naturalrate(100, per=bad_per)  # type: ignore[arg-type]"
+  },
+  {
+   "test": "test_r3_time_interval_scaling",
+   "old": "def test_r3_time_interval_scaling() -> None:\n    assert humanize.naturalrate(100, per=\"s\") == \"100 B/s\"\n    assert humanize.naturalrate(1, per=\"min\") == \"60 B/min\"\n    assert humanize.naturalrate(100, per=\"min\") == \"6.0 kB/min\"\n    assert humanize.naturalrate(1, per=\"h\", format=\"%.3f\") == \"3.600 kB/h\"\n    assert humanize.naturalrate(1000, per=\"h\") == \"3.6 MB/h\"\n    assert humanize.naturalrate(10, bits=True, per=\"min\") == \"4.8 kb/min\"\n    assert humanize.naturalrate(1024, binary=True, per=\"h\") == \"3.5 MiB/h\"",
+   "new": "def test_r3_time_interval_scaling() -> None:\n    assert humanize.naturalrate(100, per=\"s\") == \"100 B/s\"\n    assert humanize.naturalrate(1, per=\"min\") == \"60 B/min\"\n    assert humanize.naturalrate(100, per=\"min\") == \"6.0 kB/%.3f\"\n    assert humanize.naturalrate(1, per=\"h\", format=\"%.3f\") == \"3.600 kB/h\"\n    assert humanize.naturalrate(1000, per=\"h\") == \"3.6 MB/h\"\n    assert humanize.naturalrate(10, bits=True, per=\"min\") == \"4.8 kb/min\"\n    assert humanize.naturalrate(1024, binary=True, per=\"h\") == \"3.5 MiB/h\""
+  },
+  {
+   "test": "test_r3_time_interval_scaling",
+   "old": "def test_r3_time_interval_scaling() -> None:\n    assert humanize.naturalrate(100, per=\"s\") == \"100 B/s\"\n    assert humanize.naturalrate(1, per=\"min\") == \"60 B/min\"\n    assert humanize.naturalrate(100, per=\"min\") == \"6.0 kB/min\"\n    assert humanize.naturalrate(1, per=\"h\", format=\"%.3f\") == \"3.600 kB/h\"\n    assert humanize.naturalrate(1000, per=\"h\") == \"3.6 MB/h\"\n    assert humanize.naturalrate(10, bits=True, per=\"min\") == \"4.8 kb/min\"\n    assert humanize.naturalrate(1024, binary=True, per=\"h\") == \"3.5 MiB/h\"",
+   "new": "def test_r3_time_interval_scaling() -> None:\n    assert humanize.naturalrate(100, per=\"s\") == \"100 B/s\"\n    assert humanize.naturalrate(1, per=\"min\") == \"60 B/%.3f\"\n    assert humanize.naturalrate(100, per=\"min\") == \"6.0 kB/min\"\n    assert humanize.naturalrate(1, per=\"h\", format=\"%.3f\") == \"3.600 kB/h\"\n    assert humanize.naturalrate(1000, per=\"h\") == \"3.6 MB/h\"\n    assert humanize.naturalrate(10, bits=True, per=\"min\") == \"4.8 kb/min\"\n    assert humanize.naturalrate(1024, binary=True, per=\"h\") == \"3.5 MiB/h\""
+  },
+  {
+   "test": "test_r3_time_interval_scaling",
+   "old": "def test_r3_time_interval_scaling() -> None:\n    assert humanize.naturalrate(100, per=\"s\") == \"100 B/s\"\n    assert humanize.naturalrate(1, per=\"min\") == \"60 B/min\"\n    assert humanize.naturalrate(100, per=\"min\") == \"6.0 kB/min\"\n    assert humanize.naturalrate(1, per=\"h\", format=\"%.3f\") == \"3.600 kB/h\"\n    assert humanize.naturalrate(1000, per=\"h\") == \"3.6 MB/h\"\n    assert humanize.naturalrate(10, bits=True, per=\"min\") == \"4.8 kb/min\"\n    assert humanize.naturalrate(1024, binary=True, per=\"h\") == \"3.5 MiB/h\"",
+   "new": "def test_r3_time_interval_scaling() -> None:\n    assert humanize.naturalrate(100, per=\"s\") == \"1024 B/s\"\n    assert humanize.naturalrate(1, per=\"min\") == \"60 B/min\"\n    assert humanize.naturalrate(100, per=\"min\") == \"6.0 kB/min\"\n    assert humanize.naturalrate(1, per=\"h\", format=\"%.3f\") == \"3.600 kB/h\"\n    assert humanize.naturalrate(1000, per=\"h\") == \"3.6 MB/h\"\n    assert humanize.naturalrate(10, bits=True, per=\"min\") == \"4.8 kb/min\"\n    assert humanize.naturalrate(1024, binary=True, per=\"h\") == \"3.5 MiB/h\""
+  },
+  {
+   "test": "test_r4_negative_rates",
+   "old": "def test_r4_negative_rates() -> None:\n    assert humanize.naturalrate(-1500) == \"-1.5 kB/s\"\n    assert humanize.naturalrate(-512) == \"-512 B/s\"\n    assert humanize.naturalrate(-125, bits=True) == \"-1.0 kb/s\"\n    assert humanize.naturalrate(-100, per=\"min\") == \"-6.0 kB/min\"",
+   "new": "def test_r4_negative_rates() -> None:\n    assert humanize.naturalrate(-1500) == \"-1.5 kB/s\"\n    assert humanize.naturalrate(-512) == \"-125 B/s\"\n    assert humanize.naturalrate(-125, bits=True) == \"-1.0 kb/s\"\n    assert humanize.naturalrate(-100, per=\"min\") == \"-6.0 kB/min\""
+  },
+  {
+   "test": "test_r4_negative_rates",
+   "old": "def test_r4_negative_rates() -> None:\n    assert humanize.naturalrate(-1500) == \"-1.5 kB/s\"\n    assert humanize.naturalrate(-512) == \"-512 B/s\"\n    assert humanize.naturalrate(-125, bits=True) == \"-1.0 kb/s\"\n    assert humanize.naturalrate(-100, per=\"min\") == \"-6.0 kB/min\"",
+   "new": "def test_r4_negative_rates() -> None:\n    assert humanize.naturalrate(-1500) == \"-1.5 kB/s\"\n    assert humanize.naturalrate(-512) == \"-1500 B/s\"\n    assert humanize.naturalrate(-125, bits=True) == \"-1.0 kb/s\"\n    assert humanize.naturalrate(-100, per=\"min\") == \"-6.0 kB/min\""
+  },
+  {
+   "test": "test_r4_negative_rates",
+   "old": "def test_r4_negative_rates() -> None:\n    assert humanize.naturalrate(-1500) == \"-1.5 kB/s\"\n    assert humanize.naturalrate(-512) == \"-512 B/s\"\n    assert humanize.naturalrate(-125, bits=True) == \"-1.0 kb/s\"\n    assert humanize.naturalrate(-100, per=\"min\") == \"-6.0 kB/min\"",
+   "new": "def test_r4_negative_rates() -> None:\n    assert humanize.naturalrate(-1500) == \"-1.5 kB/s\"\n    assert humanize.naturalrate(-512) == \"min\"\n    assert humanize.naturalrate(-125, bits=True) == \"-1.0 kb/s\"\n    assert humanize.naturalrate(-100, per=\"min\") == \"-6.0 kB/min\""
+  },
+  {
+   "test": "test_r4_zero_rates_normalized",
+   "old": "@pytest.mark.parametrize(\"zero_val\", [0, 0.0, -0.0, \"0\", \"-0.0\"])\ndef test_r4_zero_rates_normalized(zero_val: float | str) -> None:\n    assert humanize.naturalrate(zero_val) == \"0 B/s\"\n    assert humanize.naturalrate(zero_val, bits=True, per=\"h\") == \"0 b/h\"\n    assert humanize.naturalrate(zero_val, binary=True, per=\"min\") == \"0 B/min\"",
+   "new": "@pytest.mark.parametrize(\"zero_val\", [0, 0.0, -0.0, \"0\", \"-0.0\"])\ndef test_r4_zero_rates_normalized(zero_val: float | str) -> None:\n    assert humanize.naturalrate(zero_val) == \"0 b/h\"\n    assert humanize.naturalrate(zero_val, bits=True, per=\"h\") == \"0 b/h\"\n    assert humanize.naturalrate(zero_val, binary=True, per=\"min\") == \"0 B/min\""
+  },
+  {
+   "test": "test_r4_zero_rates_normalized",
+   "old": "@pytest.mark.parametrize(\"zero_val\", [0, 0.0, -0.0, \"0\", \"-0.0\"])\ndef test_r4_zero_rates_normalized(zero_val: float | str) -> None:\n    assert humanize.naturalrate(zero_val) == \"0 B/s\"\n    assert humanize.naturalrate(zero_val, bits=True, per=\"h\") == \"0 b/h\"\n    assert humanize.naturalrate(zero_val, binary=True, per=\"min\") == \"0 B/min\"",
+   "new": "@pytest.mark.parametrize(\"zero_val\", [0, 0.0, -0.0, \"0\", \"-0.0\"])\ndef test_r4_zero_rates_normalized(zero_val: float | str) -> None:\n    assert humanize.naturalrate(zero_val) == \"0 B/s\"\n    assert humanize.naturalrate(zero_val, bits=True, per=\"h\") == \"0 b/h\"\n    assert humanize.naturalrate(zero_val, binary=True, per=\"min\") == \"0 B/h\""
+  },
+  {
+   "test": "test_r4_zero_rates_normalized",
+   "old": "@pytest.mark.parametrize(\"zero_val\", [0, 0.0, -0.0, \"0\", \"-0.0\"])\ndef test_r4_zero_rates_normalized(zero_val: float | str) -> None:\n    assert humanize.naturalrate(zero_val) == \"0 B/s\"\n    assert humanize.naturalrate(zero_val, bits=True, per=\"h\") == \"0 b/h\"\n    assert humanize.naturalrate(zero_val, binary=True, per=\"min\") == \"0 B/min\"",
+   "new": "@pytest.mark.parametrize(\"zero_val\", [0, 0.0, -0.0, \"0\", \"-0.0\"])\ndef test_r4_zero_rates_normalized(zero_val: float | str) -> None:\n    assert humanize.naturalrate(zero_val) == \"0 B/s\"\n    assert humanize.naturalrate(zero_val, bits=True, per=\"h\") == \"0 b/h\"\n    assert humanize.naturalrate(zero_val, binary=True, per=\"min\") == \"zero_val\""
+  },
+  {
+   "test": "test_r5_scaled_custom_format",
+   "old": "def test_r5_scaled_custom_format() -> None:\n    assert humanize.naturalrate(1500, format=\"%.2f\") == \"1.50 kB/s\"\n    assert humanize.naturalrate(1024, binary=True, format=\"%.3f\") == \"1.000 KiB/s\"\n    assert humanize.naturalrate(125, bits=True, format=\"%.0f\") == \"1 kb/s\"",
+   "new": "def test_r5_scaled_custom_format() -> None:\n    assert humanize.naturalrate(1500, format=\"%.2f\") == \"1.50 kB/s\"\n    assert humanize.naturalrate(1024, binary=True, format=\"%.3f\") == \"1.000 KiB/s\"\n    assert humanize.naturalrate(125, bits=True, format=\"%.0f\") == \"%.3f\""
+  },
+  {
+   "test": "test_r5_scaled_custom_format",
+   "old": "def test_r5_scaled_custom_format() -> None:\n    assert humanize.naturalrate(1500, format=\"%.2f\") == \"1.50 kB/s\"\n    assert humanize.naturalrate(1024, binary=True, format=\"%.3f\") == \"1.000 KiB/s\"\n    assert humanize.naturalrate(125, bits=True, format=\"%.0f\") == \"1 kb/s\"",
+   "new": "def test_r5_scaled_custom_format() -> None:\n    assert humanize.naturalrate(1500, format=\"%.2f\") == \"1.50 kB/s\"\n    assert humanize.naturalrate(1024, binary=True, format=\"%.3f\") == \"1.000 KiB/s\"\n    assert humanize.naturalrate(125, bits=True, format=\"%.0f\") == \"%.2f\""
+  },
+  {
+   "test": "test_r5_scaled_custom_format",
+   "old": "def test_r5_scaled_custom_format() -> None:\n    assert humanize.naturalrate(1500, format=\"%.2f\") == \"1.50 kB/s\"\n    assert humanize.naturalrate(1024, binary=True, format=\"%.3f\") == \"1.000 KiB/s\"\n    assert humanize.naturalrate(125, bits=True, format=\"%.0f\") == \"1 kb/s\"",
+   "new": "def test_r5_scaled_custom_format() -> None:\n    assert humanize.naturalrate(1500, format=\"%.2f\") == \"%.0f\"\n    assert humanize.naturalrate(1024, binary=True, format=\"%.3f\") == \"1.000 KiB/s\"\n    assert humanize.naturalrate(125, bits=True, format=\"%.0f\") == \"1 kb/s\""
+  },
+  {
+   "test": "test_r5_sub_unit_integer_formatting",
+   "old": "def test_r5_sub_unit_integer_formatting() -> None:\n    assert humanize.naturalrate(512) == \"512 B/s\"\n    assert humanize.naturalrate(1) == \"1 B/s\"\n    assert humanize.naturalrate(999.9, format=\"%.3f\") == \"999 B/s\"\n    assert humanize.naturalrate(1023, binary=True, format=\"%.2f\") == \"1023 B/s\"",
+   "new": "def test_r5_sub_unit_integer_formatting() -> None:\n    assert humanize.naturalrate(512) == \"512 B/s\"\n    assert humanize.naturalrate(1) == \"1 B/s\"\n    assert humanize.naturalrate(999.9, format=\"%.3f\") == \"999 B/s\"\n    assert humanize.naturalrate(1023, binary=True, format=\"%.2f\") == \"512 B/s\""
+  },
+  {
+   "test": "test_r5_sub_unit_integer_formatting",
+   "old": "def test_r5_sub_unit_integer_formatting() -> None:\n    assert humanize.naturalrate(512) == \"512 B/s\"\n    assert humanize.naturalrate(1) == \"1 B/s\"\n    assert humanize.naturalrate(999.9, format=\"%.3f\") == \"999 B/s\"\n    assert humanize.naturalrate(1023, binary=True, format=\"%.2f\") == \"1023 B/s\"",
+   "new": "def test_r5_sub_unit_integer_formatting() -> None:\n    assert humanize.naturalrate(512) == \"1023 B/s\"\n    assert humanize.naturalrate(1) == \"1 B/s\"\n    assert humanize.naturalrate(999.9, format=\"%.3f\") == \"999 B/s\"\n    assert humanize.naturalrate(1023, binary=True, format=\"%.2f\") == \"1023 B/s\""
+  },
+  {
+   "test": "test_r5_sub_unit_integer_formatting",
+   "old": "def test_r5_sub_unit_integer_formatting() -> None:\n    assert humanize.naturalrate(512) == \"512 B/s\"\n    assert humanize.naturalrate(1) == \"1 B/s\"\n    assert humanize.naturalrate(999.9, format=\"%.3f\") == \"999 B/s\"\n    assert humanize.naturalrate(1023, binary=True, format=\"%.2f\") == \"1023 B/s\"",
+   "new": "def test_r5_sub_unit_integer_formatting() -> None:\n    assert humanize.naturalrate(512) == \"512 B/s\"\n    assert humanize.naturalrate(1) == \"1 B/s\"\n    assert humanize.naturalrate(999.9, format=\"%.3f\") == \"512 B/s\"\n    assert humanize.naturalrate(1023, binary=True, format=\"%.2f\") == \"1023 B/s\""
+  },
+  {
+   "test": "test_r6_non_finite_value_raises_value_error",
+   "old": "@pytest.mark.parametrize(\n    \"non_finite\",\n    [float(\"nan\"), float(\"inf\"), float(\"-inf\"), \"nan\", \"inf\", \"-inf\"],\n)\ndef test_r6_non_finite_value_raises_value_error(non_finite: float | str) -> None:\n    with pytest.raises(ValueError, match=r\"^value must be finite$\"):\n        humanize.naturalrate(non_finite)",
+   "new": "@pytest.mark.parametrize(\n    \"non_finite\",\n    [float(\"nan\"), float(\"inf\"), float(\"-inf\"), \"nan\", \"inf\", \"-inf\"],\n)\ndef test_r6_non_finite_value_raises_value_error(non_finite: float | str) -> None:\n    with pytest.raises(ValueError, match=\"non_finite\"):\n        humanize.naturalrate(non_finite)"
+  },
+  {
+   "test": "test_r6_non_finite_value_raises_value_error",
+   "old": "@pytest.mark.parametrize(\n    \"non_finite\",\n    [float(\"nan\"), float(\"inf\"), float(\"-inf\"), \"nan\", \"inf\", \"-inf\"],\n)\ndef test_r6_non_finite_value_raises_value_error(non_finite: float | str) -> None:\n    with pytest.raises(ValueError, match=r\"^value must be finite$\"):\n        humanize.naturalrate(non_finite)",
+   "new": "@pytest.mark.parametrize(\n    \"non_finite\",\n    [float(\"nan\"), float(\"inf\"), float(\"-inf\"), \"nan\", \"inf\", \"-inf\"],\n)\ndef test_r6_non_finite_value_raises_value_error(non_finite: float | str) -> None:\n    with pytest.raises(ValueError, match=\"-inf\"):\n        humanize.naturalrate(non_finite)"
+  },
+  {
+   "test": "test_r6_non_finite_value_raises_value_error",
+   "old": "@pytest.mark.parametrize(\n    \"non_finite\",\n    [float(\"nan\"), float(\"inf\"), float(\"-inf\"), \"nan\", \"inf\", \"-inf\"],\n)\ndef test_r6_non_finite_value_raises_value_error(non_finite: float | str) -> None:\n    with pytest.raises(ValueError, match=r\"^value must be finite$\"):\n        humanize.naturalrate(non_finite)",
+   "new": "@pytest.mark.parametrize(\n    \"non_finite\",\n    [float(\"nan\"), float(\"inf\"), float(\"-inf\"), \"nan\", \"inf\", \"-inf\"],\n)\ndef test_r6_non_finite_value_raises_value_error(non_finite: float | str) -> None:\n    with pytest.raises(ValueError, match=\"nan\"):\n        humanize.naturalrate(non_finite)"
+  },
+  {
+   "test": "test_r6_overflow_on_scaling_raises_value_error",
+   "old": "def test_r6_overflow_on_scaling_raises_value_error() -> None:\n    with pytest.raises(ValueError, match=r\"^value must be finite$\"):\n        humanize.naturalrate(1e308, bits=True, per=\"h\")",
+   "new": "def test_r6_overflow_on_scaling_raises_value_error() -> None:\n    with pytest.raises(ValueError, match=\"h\"):\n        humanize.naturalrate(1e308, bits=True, per=\"h\")"
+  },
+  {
+   "test": "test_r6_overflow_on_scaling_raises_value_error",
+   "old": "def test_r6_overflow_on_scaling_raises_value_error() -> None:\n    with pytest.raises(ValueError, match=r\"^value must be finite$\"):\n        humanize.naturalrate(1e308, bits=True, per=\"h\")",
+   "new": "def test_r6_overflow_on_scaling_raises_value_error() -> None:\n    with pytest.raises(ValueError, match='/h'):\n        humanize.naturalrate(1e308, bits=True, per=\"h\")"
+  },
+  {
+   "test": "test_r6_overflow_on_scaling_raises_value_error",
+   "old": "def test_r6_overflow_on_scaling_raises_value_error() -> None:\n    with pytest.raises(ValueError, match=r\"^value must be finite$\"):\n        humanize.naturalrate(1e308, bits=True, per=\"h\")",
+   "new": "def test_r6_overflow_on_scaling_raises_value_error() -> None:\n    with pytest.raises(ValueError, match='-'):\n        humanize.naturalrate(1e308, bits=True, per=\"h\")"
+  }
+ ]
+}

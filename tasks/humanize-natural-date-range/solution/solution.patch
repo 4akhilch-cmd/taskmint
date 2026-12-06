@@ -1,0 +1,151 @@
+diff --git a/src/humanize/__init__.py b/src/humanize/__init__.py
+index 4f54bc4..40de504 100644
+--- a/src/humanize/__init__.py
++++ b/src/humanize/__init__.py
+@@ -28,6 +28,7 @@ from humanize.time import (
+     naturaldate,
+     naturalday,
+     naturaldelta,
++    naturalrange,
+     naturaltime,
+     precisedelta,
+ )
+@@ -49,6 +50,7 @@ __all__ = [
+     "naturaldate",
+     "naturalday",
+     "naturaldelta",
++    "naturalrange",
+     "naturalsize",
+     "naturaltime",
+     "ordinal",
+diff --git a/src/humanize/time.py b/src/humanize/time.py
+index ea91b88..db0980c 100644
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -24,10 +24,27 @@ __all__ = [
+     "naturaldate",
+     "naturalday",
+     "naturaldelta",
++    "naturalrange",
+     "naturaltime",
+     "precisedelta",
+ ]
+ 
++_MONTH_ABBR = (
++    "",
++    "Jan",
++    "Feb",
++    "Mar",
++    "Apr",
++    "May",
++    "Jun",
++    "Jul",
++    "Aug",
++    "Sep",
++    "Oct",
++    "Nov",
++    "Dec",
++)
++
+ 
+ @total_ordering
+ class Unit(Enum):
+@@ -383,6 +400,98 @@ def naturaldate(value: dt.date | dt.datetime) -> str:
+     return naturalday(original_value)
+ 
+ 
++def naturalrange(
++    start: dt.date | dt.datetime,
++    end: dt.date | dt.datetime,
++    *,
++    separator: str = "–",
++    include_time: bool = False,
++    include_year: bool = True,
++) -> str:
++    """Format a date or datetime interval concisely by eliding shared components.
++
++    Args:
++        start: Start date or datetime.
++        end: End date or datetime (must not be earlier than ``start``).
++        separator: Range separator string (defaults to en-dash ``"–"``).
++        include_time: If ``True``, include ``HH:MM`` timestamps (requires ``datetime``
++            objects for both ``start`` and ``end``).
++        include_year: If ``False``, omit year when ``start`` and ``end`` share a year.
++
++    Returns:
++        str: Formatted date or datetime range.
++    """
++    import datetime as dt
++
++    if not isinstance(start, dt.date) or not isinstance(end, dt.date):
++        msg = "start and end must be date or datetime objects"
++        raise TypeError(msg)
++
++    if not isinstance(separator, str) or not separator:
++        msg = "separator must be a non-empty string"
++        raise ValueError(msg)
++
++    start_is_dt = isinstance(start, dt.datetime)
++    end_is_dt = isinstance(end, dt.datetime)
++
++    if include_time and not (start_is_dt and end_is_dt):
++        msg = "include_time requires datetime objects"
++        raise TypeError(msg)
++
++    if start_is_dt and end_is_dt:
++        if (start.tzinfo is None) != (end.tzinfo is None):
++            msg = "cannot mix timezone-aware and naive datetimes"
++            raise ValueError(msg)
++        if end < start:
++            msg = "end must not be earlier than start"
++            raise ValueError(msg)
++    else:
++        s_date = start.date() if start_is_dt else start
++        e_date = end.date() if end_is_dt else end
++        if e_date < s_date:
++            msg = "end must not be earlier than start"
++            raise ValueError(msg)
++
++    def _fmt_date(d: dt.date, show_year: bool) -> str:
++        if show_year:
++            return f"{_MONTH_ABBR[d.month]} {d.day}, {d.year:04d}"
++        return f"{_MONTH_ABBR[d.month]} {d.day}"
++
++    same_year = start.year == end.year
++    same_month = same_year and start.month == end.month
++    same_day = same_month and start.day == end.day
++
++    if include_time:
++        assert isinstance(start, dt.datetime) and isinstance(end, dt.datetime)
++        t1 = f"{start.hour:02d}:{start.minute:02d}"
++        t2 = f"{end.hour:02d}:{end.minute:02d}"
++        if same_day:
++            date_str = _fmt_date(start, include_year)
++            if t1 == t2:
++                return f"{date_str}, {t1}"
++            return f"{date_str}, {t1}{separator}{t2}"
++        show_year = include_year or not same_year
++        return (
++            f"{_fmt_date(start, show_year)}, {t1}"
++            f" {separator} "
++            f"{_fmt_date(end, show_year)}, {t2}"
++        )
++
++    if same_day:
++        return _fmt_date(start, include_year)
++    if same_month:
++        year_part = f", {start.year:04d}" if include_year else ""
++        return f"{_MONTH_ABBR[start.month]} {start.day}{separator}{end.day}{year_part}"
++    if same_year:
++        year_part = f", {start.year:04d}" if include_year else ""
++        return (
++            f"{_MONTH_ABBR[start.month]} {start.day}"
++            f" {separator} "
++            f"{_MONTH_ABBR[end.month]} {end.day}{year_part}"
++        )
++    return f"{_fmt_date(start, True)} {separator} {_fmt_date(end, True)}"
++
++
+ def _quotient_and_remainder(
+     value: float,
+     divisor: float,

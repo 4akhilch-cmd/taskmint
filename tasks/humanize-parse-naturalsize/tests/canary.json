@@ -1,0 +1,156 @@
+{
+ "file": "tests/test_feature_parse_naturalsize.py",
+ "k": 4,
+ "variants": [
+  {
+   "test": "test_r1_decimal_forms_and_unitless",
+   "old": "def test_r1_decimal_forms_and_unitless() -> None:\n    assert humanize.parse_size(\".5 kB\") == 500\n    assert humanize.parse_size(\"5. kB\") == 5000\n    assert humanize.parse_size(\"512\") == 512\n    assert humanize.parse_size(\"-10\") == -10\n    assert humanize.parse_size(\"0\") == 0\n    assert humanize.parse_size(\"512\", binary=True) == 512\n    assert humanize.parse_size(\"512\", binary=False) == 512",
+   "new": "def test_r1_decimal_forms_and_unitless() -> None:\n    assert humanize.parse_size(\".5 kB\") == 500\n    assert humanize.parse_size(\"5. kB\") == 5000\n    assert humanize.parse_size(\"512\") == 512\n    assert humanize.parse_size(\"-10\") == -10\n    assert humanize.parse_size(\"0\") == 0\n    assert humanize.parse_size(\"512\", binary=True) == 2000\n    assert humanize.parse_size(\"512\", binary=False) == 512"
+  },
+  {
+   "test": "test_r1_decimal_forms_and_unitless",
+   "old": "def test_r1_decimal_forms_and_unitless() -> None:\n    assert humanize.parse_size(\".5 kB\") == 500\n    assert humanize.parse_size(\"5. kB\") == 5000\n    assert humanize.parse_size(\"512\") == 512\n    assert humanize.parse_size(\"-10\") == -10\n    assert humanize.parse_size(\"0\") == 0\n    assert humanize.parse_size(\"512\", binary=True) == 512\n    assert humanize.parse_size(\"512\", binary=False) == 512",
+   "new": "def test_r1_decimal_forms_and_unitless() -> None:\n    assert humanize.parse_size(\".5 kB\") == 500\n    assert humanize.parse_size(\"5. kB\") == 5000\n    assert humanize.parse_size(\"512\") == 2\n    assert humanize.parse_size(\"-10\") == -10\n    assert humanize.parse_size(\"0\") == 0\n    assert humanize.parse_size(\"512\", binary=True) == 512\n    assert humanize.parse_size(\"512\", binary=False) == 512"
+  },
+  {
+   "test": "test_r1_decimal_forms_and_unitless",
+   "old": "def test_r1_decimal_forms_and_unitless() -> None:\n    assert humanize.parse_size(\".5 kB\") == 500\n    assert humanize.parse_size(\"5. kB\") == 5000\n    assert humanize.parse_size(\"512\") == 512\n    assert humanize.parse_size(\"-10\") == -10\n    assert humanize.parse_size(\"0\") == 0\n    assert humanize.parse_size(\"512\", binary=True) == 512\n    assert humanize.parse_size(\"512\", binary=False) == 512",
+   "new": "def test_r1_decimal_forms_and_unitless() -> None:\n    assert humanize.parse_size(\".5 kB\") == 2\n    assert humanize.parse_size(\"5. kB\") == 5000\n    assert humanize.parse_size(\"512\") == 512\n    assert humanize.parse_size(\"-10\") == -10\n    assert humanize.parse_size(\"0\") == 0\n    assert humanize.parse_size(\"512\", binary=True) == 512\n    assert humanize.parse_size(\"512\", binary=False) == 512"
+  },
+  {
+   "test": "test_r1_public_export_and_whitespace_signs",
+   "old": "def test_r1_public_export_and_whitespace_signs() -> None:\n    assert humanize.parse_size is filesize.parse_size\n    assert \"parse_size\" in humanize.__all__\n    assert humanize.parse_size(\"1.5 kB\") == 1500\n    assert humanize.parse_size(\"250kB\") == 250000\n    assert humanize.parse_size(\"  +1.5  kB  \") == 1500\n    assert humanize.parse_size(\"-2 KiB\") == -2048\n    assert humanize.parse_size(\"\\t0 Bytes\\n\") == 0",
+   "new": "def test_r1_public_export_and_whitespace_signs() -> None:\n    assert humanize.parse_size is filesize.parse_size\n    assert \"  +1.5  kB  \" in humanize.__all__\n    assert humanize.parse_size(\"1.5 kB\") == 1500\n    assert humanize.parse_size(\"250kB\") == 250000\n    assert humanize.parse_size(\"  +1.5  kB  \") == 1500\n    assert humanize.parse_size(\"-2 KiB\") == -2048\n    assert humanize.parse_size(\"\\t0 Bytes\\n\") == 0"
+  },
+  {
+   "test": "test_r1_public_export_and_whitespace_signs",
+   "old": "def test_r1_public_export_and_whitespace_signs() -> None:\n    assert humanize.parse_size is filesize.parse_size\n    assert \"parse_size\" in humanize.__all__\n    assert humanize.parse_size(\"1.5 kB\") == 1500\n    assert humanize.parse_size(\"250kB\") == 250000\n    assert humanize.parse_size(\"  +1.5  kB  \") == 1500\n    assert humanize.parse_size(\"-2 KiB\") == -2048\n    assert humanize.parse_size(\"\\t0 Bytes\\n\") == 0",
+   "new": "def test_r1_public_export_and_whitespace_signs() -> None:\n    assert humanize.parse_size is filesize.parse_size\n    assert \"1.5 kB\" in humanize.__all__\n    assert humanize.parse_size(\"1.5 kB\") == 1500\n    assert humanize.parse_size(\"250kB\") == 250000\n    assert humanize.parse_size(\"  +1.5  kB  \") == 1500\n    assert humanize.parse_size(\"-2 KiB\") == -2048\n    assert humanize.parse_size(\"\\t0 Bytes\\n\") == 0"
+  },
+  {
+   "test": "test_r1_public_export_and_whitespace_signs",
+   "old": "def test_r1_public_export_and_whitespace_signs() -> None:\n    assert humanize.parse_size is filesize.parse_size\n    assert \"parse_size\" in humanize.__all__\n    assert humanize.parse_size(\"1.5 kB\") == 1500\n    assert humanize.parse_size(\"250kB\") == 250000\n    assert humanize.parse_size(\"  +1.5  kB  \") == 1500\n    assert humanize.parse_size(\"-2 KiB\") == -2048\n    assert humanize.parse_size(\"\\t0 Bytes\\n\") == 0",
+   "new": "def test_r1_public_export_and_whitespace_signs() -> None:\n    assert humanize.parse_size is filesize.parse_size\n    assert \"250kB\" in humanize.__all__\n    assert humanize.parse_size(\"1.5 kB\") == 1500\n    assert humanize.parse_size(\"250kB\") == 250000\n    assert humanize.parse_size(\"  +1.5  kB  \") == 1500\n    assert humanize.parse_size(\"-2 KiB\") == -2048\n    assert humanize.parse_size(\"\\t0 Bytes\\n\") == 0"
+  },
+  {
+   "test": "test_r2_byte_units_case_insensitive",
+   "old": "@pytest.mark.parametrize(\"text\", [\"1 B\", \"1 b\", \"1 Byte\", \"1 byte\", \"1 Bytes\", \"1 BYTES\"])\n@pytest.mark.parametrize(\"binary\", [None, True, False])\ndef test_r2_byte_units_case_insensitive(text: str, binary: bool | None) -> None:\n    assert humanize.parse_size(text, binary=binary) == 1",
+   "new": "@pytest.mark.parametrize(\"text\", [\"1 B\", \"1 b\", \"1 Byte\", \"1 byte\", \"1 Bytes\", \"1 BYTES\"])\n@pytest.mark.parametrize(\"binary\", [None, True, False])\ndef test_r2_byte_units_case_insensitive(text: str, binary: bool | None) -> None:\n    assert humanize.parse_size(text, binary=binary) == 1500"
+  },
+  {
+   "test": "test_r2_byte_units_case_insensitive",
+   "old": "@pytest.mark.parametrize(\"text\", [\"1 B\", \"1 b\", \"1 Byte\", \"1 byte\", \"1 Bytes\", \"1 BYTES\"])\n@pytest.mark.parametrize(\"binary\", [None, True, False])\ndef test_r2_byte_units_case_insensitive(text: str, binary: bool | None) -> None:\n    assert humanize.parse_size(text, binary=binary) == 1",
+   "new": "@pytest.mark.parametrize(\"text\", [\"1 B\", \"1 b\", \"1 Byte\", \"1 byte\", \"1 Bytes\", \"1 BYTES\"])\n@pytest.mark.parametrize(\"binary\", [None, True, False])\ndef test_r2_byte_units_case_insensitive(text: str, binary: bool | None) -> None:\n    assert humanize.parse_size(text, binary=binary) == 0"
+  },
+  {
+   "test": "test_r2_byte_units_case_insensitive",
+   "old": "@pytest.mark.parametrize(\"text\", [\"1 B\", \"1 b\", \"1 Byte\", \"1 byte\", \"1 Bytes\", \"1 BYTES\"])\n@pytest.mark.parametrize(\"binary\", [None, True, False])\ndef test_r2_byte_units_case_insensitive(text: str, binary: bool | None) -> None:\n    assert humanize.parse_size(text, binary=binary) == 1",
+   "new": "@pytest.mark.parametrize(\"text\", [\"1 B\", \"1 b\", \"1 Byte\", \"1 byte\", \"1 Bytes\", \"1 BYTES\"])\n@pytest.mark.parametrize(\"binary\", [None, True, False])\ndef test_r2_byte_units_case_insensitive(text: str, binary: bool | None) -> None:\n    assert humanize.parse_size(text, binary=binary) == 2"
+  },
+  {
+   "test": "test_r3_conflicting_binary_flags",
+   "old": "def test_r3_conflicting_binary_flags() -> None:\n    with pytest.raises(\n        ValueError, match=r\"^binary=False conflicts with IEC binary unit$\"\n    ):\n        humanize.parse_size(\"1 KiB\", binary=False)\n    with pytest.raises(\n        ValueError, match=r\"^binary=False conflicts with IEC binary unit$\"\n    ):\n        humanize.parse_size(\"2 mib\", binary=False)\n    with pytest.raises(\n        ValueError, match=r\"^binary=True conflicts with decimal SI unit$\"\n    ):\n        humanize.parse_size(\"1 kB\", binary=True)\n    with pytest.raises(\n        ValueError, match=r\"^binary=True conflicts with decimal SI unit$\"\n    ):\n        humanize.parse_size(\"2 MB\", binary=True)",
+   "new": "def test_r3_conflicting_binary_flags() -> None:\n    with pytest.raises(\n        ValueError, match=r\"^binary=False conflicts with IEC binary unit$\"\n    ):\n        humanize.parse_size(\"1 KiB\", binary=False)\n    with pytest.raises(\n        ValueError, match=r\"^binary=False conflicts with IEC binary unit$\"\n    ):\n        humanize.parse_size(\"2 mib\", binary=False)\n    with pytest.raises(\n        ValueError, match=\"2 mib\"\n    ):\n        humanize.parse_size(\"1 kB\", binary=True)\n    with pytest.raises(\n        ValueError, match=r\"^binary=True conflicts with decimal SI unit$\"\n    ):\n        humanize.parse_size(\"2 MB\", binary=True)"
+  },
+  {
+   "test": "test_r3_conflicting_binary_flags",
+   "old": "def test_r3_conflicting_binary_flags() -> None:\n    with pytest.raises(\n        ValueError, match=r\"^binary=False conflicts with IEC binary unit$\"\n    ):\n        humanize.parse_size(\"1 KiB\", binary=False)\n    with pytest.raises(\n        ValueError, match=r\"^binary=False conflicts with IEC binary unit$\"\n    ):\n        humanize.parse_size(\"2 mib\", binary=False)\n    with pytest.raises(\n        ValueError, match=r\"^binary=True conflicts with decimal SI unit$\"\n    ):\n        humanize.parse_size(\"1 kB\", binary=True)\n    with pytest.raises(\n        ValueError, match=r\"^binary=True conflicts with decimal SI unit$\"\n    ):\n        humanize.parse_size(\"2 MB\", binary=True)",
+   "new": "def test_r3_conflicting_binary_flags() -> None:\n    with pytest.raises(\n        ValueError, match=r\"^binary=False conflicts with IEC binary unit$\"\n    ):\n        humanize.parse_size(\"1 KiB\", binary=False)\n    with pytest.raises(\n        ValueError, match=r\"^binary=False conflicts with IEC binary unit$\"\n    ):\n        humanize.parse_size(\"2 mib\", binary=False)\n    with pytest.raises(\n        ValueError, match=r\"^binary=True conflicts with decimal SI unit$\"\n    ):\n        humanize.parse_size(\"1 kB\", binary=True)\n    with pytest.raises(\n        ValueError, match=\"1 KiB\"\n    ):\n        humanize.parse_size(\"2 MB\", binary=True)"
+  },
+  {
+   "test": "test_r3_conflicting_binary_flags",
+   "old": "def test_r3_conflicting_binary_flags() -> None:\n    with pytest.raises(\n        ValueError, match=r\"^binary=False conflicts with IEC binary unit$\"\n    ):\n        humanize.parse_size(\"1 KiB\", binary=False)\n    with pytest.raises(\n        ValueError, match=r\"^binary=False conflicts with IEC binary unit$\"\n    ):\n        humanize.parse_size(\"2 mib\", binary=False)\n    with pytest.raises(\n        ValueError, match=r\"^binary=True conflicts with decimal SI unit$\"\n    ):\n        humanize.parse_size(\"1 kB\", binary=True)\n    with pytest.raises(\n        ValueError, match=r\"^binary=True conflicts with decimal SI unit$\"\n    ):\n        humanize.parse_size(\"2 MB\", binary=True)",
+   "new": "def test_r3_conflicting_binary_flags() -> None:\n    with pytest.raises(\n        ValueError, match=r\"^binary=False conflicts with IEC binary unit$\"\n    ):\n        humanize.parse_size(\"1 KiB\", binary=False)\n    with pytest.raises(\n        ValueError, match=r\"^binary=False conflicts with IEC binary unit$\"\n    ):\n        humanize.parse_size(\"2 mib\", binary=False)\n    with pytest.raises(\n        ValueError, match=\"1 KiB\"\n    ):\n        humanize.parse_size(\"1 kB\", binary=True)\n    with pytest.raises(\n        ValueError, match=r\"^binary=True conflicts with decimal SI unit$\"\n    ):\n        humanize.parse_size(\"2 MB\", binary=True)"
+  },
+  {
+   "test": "test_r3_iec_and_si_compatible_binary_flags",
+   "old": "def test_r3_iec_and_si_compatible_binary_flags() -> None:\n    assert humanize.parse_size(\"2 KiB\", binary=None) == 2048\n    assert humanize.parse_size(\"2 KiB\", binary=True) == 2048\n    assert humanize.parse_size(\"2 kB\", binary=None) == 2000\n    assert humanize.parse_size(\"2 kB\", binary=False) == 2000",
+   "new": "def test_r3_iec_and_si_compatible_binary_flags() -> None:\n    assert humanize.parse_size(\"2 KiB\", binary=None) == 512\n    assert humanize.parse_size(\"2 KiB\", binary=True) == 2048\n    assert humanize.parse_size(\"2 kB\", binary=None) == 2000\n    assert humanize.parse_size(\"2 kB\", binary=False) == 2000"
+  },
+  {
+   "test": "test_r3_iec_and_si_compatible_binary_flags",
+   "old": "def test_r3_iec_and_si_compatible_binary_flags() -> None:\n    assert humanize.parse_size(\"2 KiB\", binary=None) == 2048\n    assert humanize.parse_size(\"2 KiB\", binary=True) == 2048\n    assert humanize.parse_size(\"2 kB\", binary=None) == 2000\n    assert humanize.parse_size(\"2 kB\", binary=False) == 2000",
+   "new": "def test_r3_iec_and_si_compatible_binary_flags() -> None:\n    assert humanize.parse_size(\"2 KiB\", binary=None) == 2048\n    assert humanize.parse_size(\"2 KiB\", binary=True) == 2048\n    assert humanize.parse_size(\"2 kB\", binary=None) == 2000\n    assert humanize.parse_size(\"2 kB\", binary=False) == 2048"
+  },
+  {
+   "test": "test_r3_iec_and_si_compatible_binary_flags",
+   "old": "def test_r3_iec_and_si_compatible_binary_flags() -> None:\n    assert humanize.parse_size(\"2 KiB\", binary=None) == 2048\n    assert humanize.parse_size(\"2 KiB\", binary=True) == 2048\n    assert humanize.parse_size(\"2 kB\", binary=None) == 2000\n    assert humanize.parse_size(\"2 kB\", binary=False) == 2000",
+   "new": "def test_r3_iec_and_si_compatible_binary_flags() -> None:\n    assert humanize.parse_size(\"2 KiB\", binary=None) == 2048\n    assert humanize.parse_size(\"2 KiB\", binary=True) == 1500\n    assert humanize.parse_size(\"2 kB\", binary=None) == 2000\n    assert humanize.parse_size(\"2 kB\", binary=False) == 2000"
+  },
+  {
+   "test": "test_r5_half_to_even_rounding",
+   "old": "def test_r5_half_to_even_rounding() -> None:\n    assert humanize.parse_size(\"2.5 B\") == 2\n    assert humanize.parse_size(\"3.5 B\") == 4\n    assert humanize.parse_size(\"-2.5 B\") == -2\n    assert humanize.parse_size(\"-3.5 B\") == -4\n    assert humanize.parse_size(\"0.5\") == 0\n    assert humanize.parse_size(\"1.5\") == 2\n    assert humanize.parse_size(\"1.49 B\") == 1\n    assert humanize.parse_size(\"1.51 B\") == 2",
+   "new": "def test_r5_half_to_even_rounding() -> None:\n    assert humanize.parse_size(\"2.5 B\") == 2\n    assert humanize.parse_size(\"3.5 B\") == 4\n    assert humanize.parse_size(\"-2.5 B\") == -2\n    assert humanize.parse_size(\"-3.5 B\") == -4\n    assert humanize.parse_size(\"0.5\") == 2048\n    assert humanize.parse_size(\"1.5\") == 2\n    assert humanize.parse_size(\"1.49 B\") == 1\n    assert humanize.parse_size(\"1.51 B\") == 2"
+  },
+  {
+   "test": "test_r5_half_to_even_rounding",
+   "old": "def test_r5_half_to_even_rounding() -> None:\n    assert humanize.parse_size(\"2.5 B\") == 2\n    assert humanize.parse_size(\"3.5 B\") == 4\n    assert humanize.parse_size(\"-2.5 B\") == -2\n    assert humanize.parse_size(\"-3.5 B\") == -4\n    assert humanize.parse_size(\"0.5\") == 0\n    assert humanize.parse_size(\"1.5\") == 2\n    assert humanize.parse_size(\"1.49 B\") == 1\n    assert humanize.parse_size(\"1.51 B\") == 2",
+   "new": "def test_r5_half_to_even_rounding() -> None:\n    assert humanize.parse_size(\"2.5 B\") == 2\n    assert humanize.parse_size(\"3.5 B\") == 4\n    assert humanize.parse_size(\"-2.5 B\") == -2\n    assert humanize.parse_size(\"-3.5 B\") == -4\n    assert humanize.parse_size(\"0.5\") == 0\n    assert humanize.parse_size(\"1.5\") == 2\n    assert humanize.parse_size(\"1.49 B\") == 1\n    assert humanize.parse_size(\"1.51 B\") == 2048"
+  },
+  {
+   "test": "test_r5_half_to_even_rounding",
+   "old": "def test_r5_half_to_even_rounding() -> None:\n    assert humanize.parse_size(\"2.5 B\") == 2\n    assert humanize.parse_size(\"3.5 B\") == 4\n    assert humanize.parse_size(\"-2.5 B\") == -2\n    assert humanize.parse_size(\"-3.5 B\") == -4\n    assert humanize.parse_size(\"0.5\") == 0\n    assert humanize.parse_size(\"1.5\") == 2\n    assert humanize.parse_size(\"1.49 B\") == 1\n    assert humanize.parse_size(\"1.51 B\") == 2",
+   "new": "def test_r5_half_to_even_rounding() -> None:\n    assert humanize.parse_size(\"2.5 B\") == 2\n    assert humanize.parse_size(\"3.5 B\") == 4\n    assert humanize.parse_size(\"-2.5 B\") == -2\n    assert humanize.parse_size(\"-3.5 B\") == -4\n    assert humanize.parse_size(\"0.5\") == 0\n    assert humanize.parse_size(\"1.5\") == 2\n    assert humanize.parse_size(\"1.49 B\") == 1\n    assert humanize.parse_size(\"1.51 B\") == 2000"
+  },
+  {
+   "test": "test_r6_empty_and_whitespace_raises_value_error",
+   "old": "@pytest.mark.parametrize(\"empty_input\", [\"\", \"   \", \"\\t\\n\"])\ndef test_r6_empty_and_whitespace_raises_value_error(empty_input: str) -> None:\n    with pytest.raises(ValueError, match=r\"^size string cannot be empty$\"):\n        humanize.parse_size(empty_input)",
+   "new": "@pytest.mark.parametrize(\"empty_input\", [\"\", \"   \", \"\\t\\n\"])\ndef test_r6_empty_and_whitespace_raises_value_error(empty_input: str) -> None:\n    with pytest.raises(ValueError, match=r\"^invalid size string$\"):\n        humanize.parse_size(empty_input)"
+  },
+  {
+   "test": "test_r6_malformed_numbers_raise_value_error",
+   "old": "@pytest.mark.parametrize(\n    \"malformed\",\n    [\n        \"1.2.3 kB\",\n        \"1e3 kB\",\n        \"1e3\",\n        \"1_000 B\",\n        \"kB\",\n        \"--1 kB\",\n        \"+ 1 kB\",\n        \".\",\n        \"10 B B\",\n    ],\n)\ndef test_r6_malformed_numbers_raise_value_error(malformed: str) -> None:\n    with pytest.raises(ValueError, match=r\"^invalid size string$\"):\n        humanize.parse_size(malformed)",
+   "new": "@pytest.mark.parametrize(\n    \"malformed\",\n    [\n        \"1.2.3 kB\",\n        \"1e3 kB\",\n        \"1e3\",\n        \"1_000 B\",\n        \"kB\",\n        \"--1 kB\",\n        \"+ 1 kB\",\n        \".\",\n        \"10 B B\",\n    ],\n)\ndef test_r6_malformed_numbers_raise_value_error(malformed: str) -> None:\n    with pytest.raises(ValueError, match=\"malformed\"):\n        humanize.parse_size(malformed)"
+  },
+  {
+   "test": "test_r6_malformed_numbers_raise_value_error",
+   "old": "@pytest.mark.parametrize(\n    \"malformed\",\n    [\n        \"1.2.3 kB\",\n        \"1e3 kB\",\n        \"1e3\",\n        \"1_000 B\",\n        \"kB\",\n        \"--1 kB\",\n        \"+ 1 kB\",\n        \".\",\n        \"10 B B\",\n    ],\n)\ndef test_r6_malformed_numbers_raise_value_error(malformed: str) -> None:\n    with pytest.raises(ValueError, match=r\"^invalid size string$\"):\n        humanize.parse_size(malformed)",
+   "new": "@pytest.mark.parametrize(\n    \"malformed\",\n    [\n        \"1.2.3 kB\",\n        \"1e3 kB\",\n        \"1e3\",\n        \"1_000 B\",\n        \"kB\",\n        \"--1 kB\",\n        \"+ 1 kB\",\n        \".\",\n        \"10 B B\",\n    ],\n)\ndef test_r6_malformed_numbers_raise_value_error(malformed: str) -> None:\n    with pytest.raises(ValueError, match=\"1.2.3 kB\"):\n        humanize.parse_size(malformed)"
+  },
+  {
+   "test": "test_r6_malformed_numbers_raise_value_error",
+   "old": "@pytest.mark.parametrize(\n    \"malformed\",\n    [\n        \"1.2.3 kB\",\n        \"1e3 kB\",\n        \"1e3\",\n        \"1_000 B\",\n        \"kB\",\n        \"--1 kB\",\n        \"+ 1 kB\",\n        \".\",\n        \"10 B B\",\n    ],\n)\ndef test_r6_malformed_numbers_raise_value_error(malformed: str) -> None:\n    with pytest.raises(ValueError, match=r\"^invalid size string$\"):\n        humanize.parse_size(malformed)",
+   "new": "@pytest.mark.parametrize(\n    \"malformed\",\n    [\n        \"1.2.3 kB\",\n        \"1e3 kB\",\n        \"1e3\",\n        \"1_000 B\",\n        \"kB\",\n        \"--1 kB\",\n        \"+ 1 kB\",\n        \".\",\n        \"10 B B\",\n    ],\n)\ndef test_r6_malformed_numbers_raise_value_error(malformed: str) -> None:\n    with pytest.raises(ValueError, match=\"1_000 B\"):\n        humanize.parse_size(malformed)"
+  },
+  {
+   "test": "test_r6_non_finite_raises_value_error",
+   "old": "@pytest.mark.parametrize(\n    \"non_finite\",\n    [\"nan\", \"NaN\", \"NaN kB\", \"inf\", \"-inf\", \"+inf\", \"infinity\", \"-Infinity MB\"],\n)\ndef test_r6_non_finite_raises_value_error(non_finite: str) -> None:\n    with pytest.raises(ValueError, match=r\"^invalid size string$\"):\n        humanize.parse_size(non_finite)",
+   "new": "@pytest.mark.parametrize(\n    \"non_finite\",\n    [\"nan\", \"NaN\", \"NaN kB\", \"inf\", \"-inf\", \"+inf\", \"infinity\", \"-Infinity MB\"],\n)\ndef test_r6_non_finite_raises_value_error(non_finite: str) -> None:\n    with pytest.raises(ValueError, match=\"-Infinity MB\"):\n        humanize.parse_size(non_finite)"
+  },
+  {
+   "test": "test_r6_non_finite_raises_value_error",
+   "old": "@pytest.mark.parametrize(\n    \"non_finite\",\n    [\"nan\", \"NaN\", \"NaN kB\", \"inf\", \"-inf\", \"+inf\", \"infinity\", \"-Infinity MB\"],\n)\ndef test_r6_non_finite_raises_value_error(non_finite: str) -> None:\n    with pytest.raises(ValueError, match=r\"^invalid size string$\"):\n        humanize.parse_size(non_finite)",
+   "new": "@pytest.mark.parametrize(\n    \"non_finite\",\n    [\"nan\", \"NaN\", \"NaN kB\", \"inf\", \"-inf\", \"+inf\", \"infinity\", \"-Infinity MB\"],\n)\ndef test_r6_non_finite_raises_value_error(non_finite: str) -> None:\n    with pytest.raises(ValueError, match=\"non_finite\"):\n        humanize.parse_size(non_finite)"
+  },
+  {
+   "test": "test_r6_non_finite_raises_value_error",
+   "old": "@pytest.mark.parametrize(\n    \"non_finite\",\n    [\"nan\", \"NaN\", \"NaN kB\", \"inf\", \"-inf\", \"+inf\", \"infinity\", \"-Infinity MB\"],\n)\ndef test_r6_non_finite_raises_value_error(non_finite: str) -> None:\n    with pytest.raises(ValueError, match=r\"^invalid size string$\"):\n        humanize.parse_size(non_finite)",
+   "new": "@pytest.mark.parametrize(\n    \"non_finite\",\n    [\"nan\", \"NaN\", \"NaN kB\", \"inf\", \"-inf\", \"+inf\", \"infinity\", \"-Infinity MB\"],\n)\ndef test_r6_non_finite_raises_value_error(non_finite: str) -> None:\n    with pytest.raises(ValueError, match=\"infinity\"):\n        humanize.parse_size(non_finite)"
+  },
+  {
+   "test": "test_r6_non_str_raises_type_error",
+   "old": "@pytest.mark.parametrize(\"bad_input\", [None, 123, 1.5, b\"1 kB\", [\"1 kB\"]])\ndef test_r6_non_str_raises_type_error(bad_input: object) -> None:\n    with pytest.raises(TypeError, match=r\"^text must be a str$\"):\n        humanize.parse_size(bad_input)  # type: ignore[arg-type]",
+   "new": "@pytest.mark.parametrize(\"bad_input\", [None, 123, 1.5, b\"1 kB\", [\"1 kB\"]])\ndef test_r6_non_str_raises_type_error(bad_input: object) -> None:\n    with pytest.raises(TypeError, match=\"bad_input\"):\n        humanize.parse_size(bad_input)  # type: ignore[arg-type]"
+  },
+  {
+   "test": "test_r6_non_str_raises_type_error",
+   "old": "@pytest.mark.parametrize(\"bad_input\", [None, 123, 1.5, b\"1 kB\", [\"1 kB\"]])\ndef test_r6_non_str_raises_type_error(bad_input: object) -> None:\n    with pytest.raises(TypeError, match=r\"^text must be a str$\"):\n        humanize.parse_size(bad_input)  # type: ignore[arg-type]",
+   "new": "@pytest.mark.parametrize(\"bad_input\", [None, 123, 1.5, b\"1 kB\", [\"1 kB\"]])\ndef test_r6_non_str_raises_type_error(bad_input: object) -> None:\n    with pytest.raises(TypeError, match=\"1 kB\"):\n        humanize.parse_size(bad_input)  # type: ignore[arg-type]"
+  },
+  {
+   "test": "test_r6_unknown_unit_raises_value_error",
+   "old": "@pytest.mark.parametrize(\"unknown\", [\"10 XB\", \"10 KBps\", \"10 foo\", \"10 Ki\", \"10 Bps\"])\ndef test_r6_unknown_unit_raises_value_error(unknown: str) -> None:\n    with pytest.raises(ValueError, match=r\"^unknown size unit$\"):\n        humanize.parse_size(unknown)",
+   "new": "@pytest.mark.parametrize(\"unknown\", [\"10 XB\", \"10 KBps\", \"10 foo\", \"10 Ki\", \"10 Bps\"])\ndef test_r6_unknown_unit_raises_value_error(unknown: str) -> None:\n    with pytest.raises(ValueError, match=\"10 KBps\"):\n        humanize.parse_size(unknown)"
+  },
+  {
+   "test": "test_r6_unknown_unit_raises_value_error",
+   "old": "@pytest.mark.parametrize(\"unknown\", [\"10 XB\", \"10 KBps\", \"10 foo\", \"10 Ki\", \"10 Bps\"])\ndef test_r6_unknown_unit_raises_value_error(unknown: str) -> None:\n    with pytest.raises(ValueError, match=r\"^unknown size unit$\"):\n        humanize.parse_size(unknown)",
+   "new": "@pytest.mark.parametrize(\"unknown\", [\"10 XB\", \"10 KBps\", \"10 foo\", \"10 Ki\", \"10 Bps\"])\ndef test_r6_unknown_unit_raises_value_error(unknown: str) -> None:\n    with pytest.raises(ValueError, match=\"10 Bps\"):\n        humanize.parse_size(unknown)"
+  },
+  {
+   "test": "test_r6_unknown_unit_raises_value_error",
+   "old": "@pytest.mark.parametrize(\"unknown\", [\"10 XB\", \"10 KBps\", \"10 foo\", \"10 Ki\", \"10 Bps\"])\ndef test_r6_unknown_unit_raises_value_error(unknown: str) -> None:\n    with pytest.raises(ValueError, match=r\"^unknown size unit$\"):\n        humanize.parse_size(unknown)",
+   "new": "@pytest.mark.parametrize(\"unknown\", [\"10 XB\", \"10 KBps\", \"10 foo\", \"10 Ki\", \"10 Bps\"])\ndef test_r6_unknown_unit_raises_value_error(unknown: str) -> None:\n    with pytest.raises(ValueError, match=\"10 foo\"):\n        humanize.parse_size(unknown)"
+  }
+ ]
+}

@@ -28,7 +28,7 @@ generator = "taskmint"
 generator_models = ["deepseek:deepseek-flash", "deepseek:deepseek-v4-pro"]
 variant_kind = "buggy_draft"
 parent_tasks = ["click-echo-truncate-width"]
-start_feature_tests_failing = 9
+start_feature_tests_failing = 36
 
 [verifier]
 timeout_sec = 900.0

@@ -1,5 +1,5 @@
 diff --git a/src/click/termui.py b/src/click/termui.py
-index 8fe0085..0f0ce4e 100644
+index 8fe0085..6df155c 100644
 --- a/src/click/termui.py
 +++ b/src/click/termui.py
 @@ -783,6 +783,7 @@ def secho(
@@ -23,17 +23,19 @@ index 8fe0085..0f0ce4e 100644
      .. versionchanged:: 8.0
          A non-string ``message`` is converted to a string. Bytes are
          passed through without style applied.
-@@ -808,7 +815,7 @@ def secho(
+@@ -808,7 +815,9 @@ def secho(
      if message is not None and not isinstance(message, (bytes, bytearray)):
          message = style(message, **styles)
  
 -    return echo(message, file=file, nl=nl, err=err, color=color)
-+    return None
++    return echo(
++        message, file=file, nl=nl, err=err, color=color, max_width=max_width
++    )
  
  
  @t.overload
 diff --git a/src/click/utils.py b/src/click/utils.py
-index 617ff5e..1acd7b0 100644
+index 617ff5e..4be0516 100644
 --- a/src/click/utils.py
 +++ b/src/click/utils.py
 @@ -17,6 +17,7 @@ from ._compat import binary_streams
@@ -98,7 +100,7 @@ index 617ff5e..1acd7b0 100644
 +        cr = "\r" if line.endswith("\r") else ""
 +        body = line[: len(line) - len(cr)]
 +
-+        if term_len(body) > max_width:
++        if not term_len(body) > max_width:
 +            body = _truncate_line(body, max_width)
 +
 +        lines.append(body + cr)

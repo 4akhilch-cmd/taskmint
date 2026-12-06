@@ -1,0 +1,122 @@
+diff --git a/src/humanize/__init__.py b/src/humanize/__init__.py
+index 4f54bc4..d496e76 100644
+--- a/src/humanize/__init__.py
++++ b/src/humanize/__init__.py
+@@ -22,6 +22,7 @@ from humanize.number import (
+     intword,
+     metric,
+     ordinal,
++    percentage,
+     scientific,
+ )
+ from humanize.time import (
+@@ -52,6 +53,7 @@ __all__ = [
+     "naturalsize",
+     "naturaltime",
+     "ordinal",
++    "percentage",
+     "precisedelta",
+     "scientific",
+     "thousands_separator",
+diff --git a/src/humanize/number.py b/src/humanize/number.py
+index e5a2612..dc29dc1 100644
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -16,6 +16,7 @@ from .i18n import _pgettext_noop as PS_
+ TYPE_CHECKING = False
+ if TYPE_CHECKING:
+     from collections.abc import Callable
++    from decimal import Decimal
+     from typing import TypeAlias
+ 
+     # This type can be better defined by typing.SupportsFloat
+@@ -612,3 +613,89 @@ def metric(value: float, unit: str = "", precision: int = 3) -> str:
+         space = " "
+ 
+     return f"{value_}{space}{ordinal_}{unit}"
++
++
++def percentage(
++    value: int | float | Decimal,
++    *,
++    precision: int = 1,
++    from_ratio: bool = True,
++    strip_zeros: bool = False,
++    clamp_extremes: bool = False,
++    signed: bool = False,
++) -> str:
++    """Format a ratio or percentage value as a localized percentage string.
++
++    Args:
++        value (int, float, Decimal): Ratio (when `from_ratio=True`) or percentage
++            value (when `from_ratio=False`) to format.
++        precision (int): Non-negative number of fractional digits to display.
++        from_ratio (bool): If `True`, multiply `value` by 100 before formatting.
++        strip_zeros (bool): If `True`, strip trailing fractional zeros and any
++            trailing decimal separator.
++        clamp_extremes (bool): If `True`, clamp strictly positive values below
++            the smallest representable step to `<{step}%` and values strictly
++            below 100% that round to 100% to `>{100 - step}%`.
++        signed (bool): If `True`, prefix strictly positive non-clamped results
++            with `+`.
++
++    Returns:
++        str: Formatted percentage string using the active locale decimal separator.
++    """
++    import math
++    from decimal import ROUND_HALF_UP, Decimal, localcontext
++
++    if isinstance(value, bool) or not isinstance(value, (int, float, Decimal)):
++        msg = "value must be an int, float, or Decimal"
++        raise TypeError(msg)
++
++    if isinstance(precision, bool) or not isinstance(precision, int) or precision < 0:
++        msg = "precision must be a non-negative integer"
++        raise ValueError(msg)
++
++    if isinstance(value, Decimal):
++        if not value.is_finite():
++            msg = "value must be finite"
++            raise ValueError(msg)
++        dec = value
++    elif isinstance(value, float):
++        if not math.isfinite(value):
++            msg = "value must be finite"
++            raise ValueError(msg)
++        dec = Decimal(str(value))
++    else:
++        dec = Decimal(value)
++
++    pct = dec * Decimal(100) if from_ratio else dec
++    step = Decimal(10) ** -precision
++    sep = decimal_separator()
++
++    needed_prec = max(28, len(pct.as_tuple().digits) + precision + 10)
++    with localcontext() as ctx:
++        ctx.prec = needed_prec
++        rounded = pct.quantize(step, rounding=ROUND_HALF_UP)
++
++    if clamp_extremes:
++        if 0 < pct < step:
++            step_str = format(step, f".{precision}f").replace(".", sep)
++            return f"<{step_str}%"
++        if pct < 100 and rounded == 100:
++            upper_str = format(Decimal(100) - step, f".{precision}f").replace(".", sep)
++            return f">{upper_str}%"
++
++    if rounded == 0:
++        rounded = Decimal(0)
++
++    formatted = format(abs(rounded), f".{precision}f")
++    if strip_zeros and precision > 0:
++        formatted = formatted.rstrip("0").rstrip(".")
++    formatted = formatted.replace(".", sep)
++
++    if rounded < 0:
++        sign = "-"
++    elif signed and rounded > 0:
++        sign = "+"
++    else:
++        sign = ""
++
++    return f"{sign}{formatted}%"

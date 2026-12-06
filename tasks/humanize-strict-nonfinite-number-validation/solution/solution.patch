@@ -1,0 +1,217 @@
+diff --git a/src/humanize/number.py b/src/humanize/number.py
+index e5a2612..08c29f8 100644
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -91,6 +91,57 @@ def _format_not_finite(value: float) -> str:
+     return ""
+ 
+ 
++def _validate_strict_precision(precision: int) -> None:
++    if precision < 0:
++        msg = "precision must be non-negative"
++        raise ValueError(msg)
++
++
++def _validate_strict_value(value: object) -> None:
++    import math
++    from decimal import Decimal
++
++    if value is None or isinstance(value, bool):
++        msg = "value must be a real number, not bool or None"
++        raise TypeError(msg)
++    if isinstance(value, int):
++        return
++    if isinstance(value, float):
++        if not math.isfinite(value):
++            msg = "value must be a finite number"
++            raise ValueError(msg)
++        return
++    if isinstance(value, Decimal):
++        if not value.is_finite():
++            msg = "value must be a finite number"
++            raise ValueError(msg)
++        return
++    if isinstance(value, str):
++        stripped = value.strip()
++        if not stripped:
++            msg = f"cannot parse numeric string: {value!r}"
++            raise ValueError(msg)
++        try:
++            int(stripped)
++            return
++        except ValueError:
++            pass
++        try:
++            parsed = float(stripped)
++        except ValueError as exc:
++            msg = f"cannot parse numeric string: {value!r}"
++            raise ValueError(msg) from exc
++        if not math.isfinite(parsed):
++            msg = "value must be a finite number"
++            raise ValueError(msg)
++        return
++    # Reject non-numeric types (list, dict, complex, object, etc.) with TypeError.
++    parsed = float(value)  # type: ignore[arg-type]
++    if not math.isfinite(parsed):
++        msg = "value must be a finite number"
++        raise ValueError(msg)
++
++
+ def ordinal(value: NumberOrString, gender: str = "male") -> str:
+     """Converts an integer to its ordinal as a string.
+ 
+@@ -141,7 +192,9 @@ def ordinal(value: NumberOrString, gender: str = "male") -> str:
+     return f"{value}{P_(*_ORDINAL_SUFFIXES[gender][digit])}"
+ 
+ 
+-def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
++def intcomma(
++    value: NumberOrString, ndigits: int | None = None, *, strict: bool = False
++) -> str:
+     """Converts an integer to a string containing commas every three digits.
+ 
+     For example, 3000 becomes "3,000" and 45000 becomes "45,000". To maintain some
+@@ -179,21 +232,34 @@ def intcomma(value: NumberOrString, ndigits: int | None = None) -> str:
+ 
+     thousands_sep = thousands_separator()
+     decimal_sep = decimal_separator()
+-    try:
++    if strict:
++        if ndigits is not None:
++            _validate_strict_precision(ndigits)
+         if isinstance(value, str):
+-            value = value.replace(thousands_sep, "").replace(decimal_sep, ".")
+-            if not math.isfinite(float(value)):
+-                return _format_not_finite(float(value))
+-            if "." in value:
+-                value = float(value)
+-            else:
+-                value = int(value)
+-        elif not isinstance(value, int):
+-            if not math.isfinite(float(value)):
+-                return _format_not_finite(float(value))
+-            float(value)
+-    except (TypeError, ValueError):
+-        return str(value)
++            cleaned = value.replace(thousands_sep, "").replace(decimal_sep, ".")
++            _validate_strict_value(cleaned)
++            try:
++                value = int(cleaned)
++            except ValueError:
++                value = float(cleaned)
++        else:
++            _validate_strict_value(value)
++    else:
++        try:
++            if isinstance(value, str):
++                value = value.replace(thousands_sep, "").replace(decimal_sep, ".")
++                if not math.isfinite(float(value)):
++                    return _format_not_finite(float(value))
++                if "." in value:
++                    value = float(value)
++                else:
++                    value = int(value)
++            elif not isinstance(value, int):
++                if not math.isfinite(float(value)):
++                    return _format_not_finite(float(value))
++                float(value)
++        except (TypeError, ValueError):
++            return str(value)
+ 
+     if ndigits is not None:
+         result = f"{value:,.{ndigits}f}"
+@@ -221,7 +287,9 @@ human_powers = (
+ )
+ 
+ 
+-def intword(value: NumberOrString, format: str = "%.1f") -> str:
++def intword(
++    value: NumberOrString, format: str = "%.1f", *, strict: bool = False
++) -> str:
+     """Converts a large integer to a friendly text representation.
+ 
+     Works best for numbers over 1 million. For example, 1_000_000 becomes "1.0 million",
+@@ -258,12 +326,20 @@ def intword(value: NumberOrString, format: str = "%.1f") -> str:
+     """
+     import math
+ 
+-    try:
+-        if not math.isfinite(float(value)):
+-            return _format_not_finite(float(value))
+-        value = int(value)
+-    except (TypeError, ValueError):
+-        return str(value)
++    if strict:
++        _validate_strict_value(value)
++        try:
++            value = int(value)
++        except ValueError as exc:
++            msg = f"cannot parse integer string: {value!r}"
++            raise ValueError(msg) from exc
++    else:
++        try:
++            if not math.isfinite(float(value)):
++                return _format_not_finite(float(value))
++            value = int(value)
++        except (TypeError, ValueError):
++            return str(value)
+ 
+     if value < 0:
+         value *= -1
+@@ -411,7 +487,9 @@ def fractional(value: NumberOrString) -> str:
+     return f"{whole_number:.0f} {abs(numerator):.0f}/{denominator:.0f}"
+ 
+ 
+-def scientific(value: NumberOrString, precision: int = 2) -> str:
++def scientific(
++    value: NumberOrString, precision: int = 2, *, strict: bool = False
++) -> str:
+     """Return number in string scientific notation z.wq x 10ⁿ.
+ 
+     Examples:
+@@ -444,12 +522,17 @@ def scientific(value: NumberOrString, precision: int = 2) -> str:
+     """
+     import math
+ 
+-    try:
++    if strict:
++        _validate_strict_precision(precision)
++        _validate_strict_value(value)
+         value = float(value)
+-        if not math.isfinite(value):
+-            return _format_not_finite(value)
+-    except (ValueError, TypeError):
+-        return str(value)
++    else:
++        try:
++            value = float(value)
++            if not math.isfinite(value):
++                return _format_not_finite(value)
++        except (ValueError, TypeError):
++            return str(value)
+     fmt = f"{{:.{int(precision)}e}}"
+     n = fmt.format(value)
+     part1, part2 = n.split("e")
+@@ -536,7 +619,9 @@ def clamp(
+     raise ValueError(msg)
+ 
+ 
+-def metric(value: float, unit: str = "", precision: int = 3) -> str:
++def metric(
++    value: float, unit: str = "", precision: int = 3, *, strict: bool = False
++) -> str:
+     """Return a value with a metric SI unit-prefix appended.
+ 
+     Examples:
+@@ -582,6 +667,11 @@ def metric(value: float, unit: str = "", precision: int = 3) -> str:
+     """
+     import math
+ 
++    if strict:
++        _validate_strict_precision(precision)
++        _validate_strict_value(value)
++        if isinstance(value, str):
++            value = float(value)
+     if not math.isfinite(value):
+         return _format_not_finite(value)
+     exponent = math.floor(math.log10(abs(value))) if value != 0 else 0

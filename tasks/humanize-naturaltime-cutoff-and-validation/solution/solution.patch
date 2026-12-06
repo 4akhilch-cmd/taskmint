@@ -1,0 +1,102 @@
+diff --git a/src/humanize/time.py b/src/humanize/time.py
+index ea91b88..fec50d6 100644
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -263,6 +263,9 @@ def naturaltime(
+     months: bool = True,
+     minimum_unit: str = "seconds",
+     when: dt.datetime | None = None,
++    *,
++    max_delta: dt.timedelta | float | None = None,
++    fallback_format: str = "%b %d, %Y",
+ ) -> str:
+     """Return a natural representation of a time in a resolution that makes sense.
+ 
+@@ -281,12 +284,87 @@ def naturaltime(
+         minimum_unit (str): The lowest unit that can be used.
+         when (datetime.datetime): Point in time relative to which _value_ is
+             interpreted.  Defaults to the current time in the local timezone.
++        max_delta (datetime.timedelta | float | None): Optional positive finite
++            cutoff duration; when ``abs(delta) >= max_delta``, return the target
++            datetime formatted with ``fallback_format``.
++        fallback_format (str): ``strftime`` format string used past ``max_delta``.
+ 
+     Returns:
+         str: A natural representation of the input in a resolution that makes sense.
+     """
+     import datetime as dt
+ 
++    if not isinstance(fallback_format, str) or not fallback_format.strip():
++        msg = "fallback_format must be a non-empty string"
++        raise ValueError(msg)
++
++    if max_delta is not None:
++        import math
++
++        if isinstance(max_delta, bool):
++            msg = "max_delta must be a positive finite duration"
++            raise ValueError(msg)
++        if isinstance(max_delta, dt.timedelta):
++            if max_delta <= dt.timedelta(0):
++                msg = "max_delta must be a positive finite duration"
++                raise ValueError(msg)
++            cutoff = max_delta
++        elif isinstance(max_delta, (int, float)):
++            if not math.isfinite(max_delta) or max_delta <= 0:
++                msg = "max_delta must be a positive finite duration"
++                raise ValueError(msg)
++            cutoff = dt.timedelta(seconds=max_delta)
++        else:
++            msg = "max_delta must be a timedelta, int, or float"
++            raise TypeError(msg)
++
++        try:
++            min_unit = Unit[minimum_unit.upper()]
++        except (KeyError, AttributeError):
++            msg = f"Minimum unit '{minimum_unit}' not supported"
++            raise ValueError(msg) from None
++        if min_unit not in (Unit.SECONDS, Unit.MILLISECONDS, Unit.MICROSECONDS):
++            msg = f"Minimum unit '{minimum_unit}' not supported"
++            raise ValueError(msg)
++
++        if isinstance(value, float) and not math.isfinite(value):
++            msg = "value must be finite"
++            raise ValueError(msg)
++
++        if (
++            isinstance(value, dt.datetime)
++            and isinstance(when, dt.datetime)
++            and (value.tzinfo is None) != (when.tzinfo is None)
++        ):
++            msg = "cannot mix timezone-aware and naive datetimes"
++            raise ValueError(msg)
++
++        target: dt.datetime | None = None
++        abs_delta: dt.timedelta | None = None
++        if isinstance(value, dt.datetime):
++            ref_now = (
++                when
++                if when is not None
++                else (
++                    dt.datetime.now(value.tzinfo)
++                    if value.tzinfo is not None
++                    else _now()
++                )
++            )
++            target = value
++            abs_delta = abs(ref_now - value)
++        elif isinstance(value, dt.timedelta):
++            ref_now = when if when is not None else _now()
++            target = ref_now - value
++            abs_delta = abs(value)
++        elif isinstance(value, (int, float)):
++            ref_now = when if when is not None else _now()
++            abs_delta = dt.timedelta(seconds=abs(value))
++            target = ref_now + abs_delta if future else ref_now - abs_delta
++
++        if target is not None and abs_delta is not None and abs_delta >= cutoff:
++            return target.strftime(fallback_format)
++
+     value = _convert_aware_datetime(value)
+     when = _convert_aware_datetime(when)
+ 
