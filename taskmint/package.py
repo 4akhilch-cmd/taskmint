@@ -81,7 +81,9 @@ fi
 cd /app
 # Install the agent's click package: regular *.py files (and py.typed) only.
 # Symlinks, bytecode, native extensions, .pth files and anything outside src/click are dropped.
-rm -rf src/click && mkdir -p src/click
+# Remove the base package's Python files (a file the agent deleted stays deleted) but keep its data files
+# (humanize's locale/ catalogues): those are part of the base checkout, not of the submission.
+find src/click \( -name '*.py' -o -name '*.pyc' -o -name py.typed \) -type f -delete; mkdir -p src/click
 (cd "$SUB" && find . -type f \( -name '*.py' -o -name 'py.typed' \) -not -path '*/__pycache__/*' -print0) \
   | while IFS= read -r -d '' f; do install -D -m 644 "$SUB/$f" "src/click/$f"; done
 

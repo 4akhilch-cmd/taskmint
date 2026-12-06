@@ -467,3 +467,16 @@ def test_compound_parts_must_each_clear_the_floor():
     assert compute_reward(f2p, [], {t: "passed" for t in f2p}, g)[0] == 1.0
     almost = {t: "passed" for t in g["b"] + g["a"][:9]}
     assert compute_reward(f2p, [], almost, g)[0] == round(62 / 70, 4)
+
+
+def test_enum_members_match_by_name_after_renumbering():
+    """CI oracle failure (click-response-file-expansion): the spec adds ParameterSource.RESPONSE_FILE between two
+    existing IntEnum members, which renumbers DEFAULT; click's own test compares members, so the sealed check must
+    too (it compared the old integer and failed the reference)."""
+    import enum
+    from taskmint.grader import encode, evaluate
+    old = enum.IntEnum("ParameterSource", ["COMMANDLINE", "ENVIRONMENT", "DEFAULT"])
+    new = enum.IntEnum("ParameterSource", ["COMMANDLINE", "RESPONSE_FILE", "ENVIRONMENT", "DEFAULT"])
+    assert evaluate("__v[0] == __p['e']", [encode(new.DEFAULT)], {"e": encode(old.DEFAULT)})
+    assert not evaluate("__v[0] == __p['e']", [encode(new.ENVIRONMENT)], {"e": encode(old.DEFAULT)})
+    assert evaluate("__v[0] == 4 and __v[0] > 1", [encode(new.DEFAULT)], {})

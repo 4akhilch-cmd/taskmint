@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import base64
 import builtins
+import enum
 import json
 import os
 import re
@@ -38,6 +39,10 @@ SAFE_BUILTINS = {n: getattr(builtins, n) for n in ("len", "sorted", "set", "list
 
 def encode(v):
     """Plain JSON form of an observed value; raises TypeError for anything else (that site is not sealable)."""
+    if isinstance(v, enum.Enum):
+        # by member name, value kept for int comparisons: a task that adds a member in the middle of an IntEnum
+        # renumbers the members after it, and `source == ParameterSource.DEFAULT` must still hold
+        return {"__e": f"{type(v).__name__}.{v.name}", "v": encode(v.value)}
     if v is None or isinstance(v, (bool, int, float, str)):
         return v
     if isinstance(v, bytes):
@@ -59,6 +64,32 @@ def encode_obs(v):
         return encode(v)
     except TypeError:
         return {"__o": type(v).__name__}
+
+
+class EnumMember:
+    """Root-side stand-in for an enum member: equal to the same member (by class and name), or to its value."""
+
+    def __init__(self, name: str, value) -> None:
+        self.name, self.value = name, value
+
+    def __eq__(self, other):
+        if isinstance(other, EnumMember):
+            return self.name == other.name
+        return not isinstance(other, bool) and self.value == other
+
+    def __hash__(self):
+        return hash(self.name)
+
+    def _v(self, other):
+        return other.value if isinstance(other, EnumMember) else other
+
+    def __lt__(self, o): return self.value < self._v(o)
+    def __le__(self, o): return self.value <= self._v(o)
+    def __gt__(self, o): return self.value > self._v(o)
+    def __ge__(self, o): return self.value >= self._v(o)
+
+    def __repr__(self) -> str:
+        return f"<{self.name}>"
 
 
 class Opaque:
@@ -89,6 +120,8 @@ def decode(v):
             return {_hashable(decode(k)): decode(x) for k, x in v["__d"]}
         if "__o" in v:
             return Opaque(str(v["__o"]))
+        if "__e" in v:
+            return EnumMember(str(v["__e"]), decode(v.get("v")))
         raise ValueError("untagged mapping in an observation")
     if isinstance(v, float) and v != v or v in (float("inf"), float("-inf")):
         raise ValueError("non-finite float in an observation")

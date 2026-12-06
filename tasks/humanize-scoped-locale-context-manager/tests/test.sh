@@ -19,7 +19,9 @@ fi
 cd /app
 # Install the agent's humanize package: regular *.py files (and py.typed) only.
 # Symlinks, bytecode, native extensions, .pth files and anything outside src/humanize are dropped.
-rm -rf src/humanize && mkdir -p src/humanize
+# Remove the base package's Python files (a file the agent deleted stays deleted) but keep its data files
+# (humanize's locale/ catalogues): those are part of the base checkout, not of the submission.
+find src/humanize \( -name '*.py' -o -name '*.pyc' -o -name py.typed \) -type f -delete; mkdir -p src/humanize
 (cd "$SUB" && find . -type f \( -name '*.py' -o -name 'py.typed' \) -not -path '*/__pycache__/*' -print0) \
   | while IFS= read -r -d '' f; do install -D -m 644 "$SUB/$f" "src/humanize/$f"; done
 
