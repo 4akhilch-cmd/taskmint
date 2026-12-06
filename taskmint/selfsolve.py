@@ -41,7 +41,9 @@ def solve_one(task: Path, model: str, tag: str, bpass: set[str], base: Path) -> 
            "patch_lines": len(patch.splitlines()), "instruction_matches_current": True,
            "seconds": round(time.time() - t0, 1)}
     if not patch.strip():
-        res.update(reward=0.0, note="no change produced")
+        # An empty diff is almost always a provider failure (rate limit, request too large), not a solve: record
+        # nothing. This can only drop failures, so it never makes a task look harder than it is.
+        raise RuntimeError("no change produced (provider errors?): not counted as an attempt")
     else:
         feat = next((task / "tests" / "feature").glob("*.py"))
         (wt / "tests" / feat.name).write_text(feat.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")

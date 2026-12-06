@@ -1,0 +1,390 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..0b38770 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -65,6 +65,7 @@ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
+ from .types import Tuple as Tuple
++from .types import UnionType as UnionType
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+ from .utils import echo as echo
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..97f2ab9 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -3497,6 +3497,15 @@ class Option(Parameter):
+ 
+             if range_str:
+                 extra["range"] = range_str
++        elif isinstance(self.type, types.UnionType):
++            ranges = [
++                r
++                for ty in self.type.types
++                if isinstance(ty, types._NumberRangeBase)
++                and (r := ty._describe_range())
++            ]
++            if ranges:
++                extra["range"] = " | ".join(dict.fromkeys(ranges))
+ 
+         if self.required:
+             extra["required"] = "required"
+@@ -3722,7 +3731,8 @@ class Argument(Parameter):
+             # The argument gets automatically required if it has no explicit default
+             # value set and is setup to match at least one value.
+             if attrs.get("default", UNSET) is UNSET:
+-                required = attrs.get("nargs", 1) > 0
++                nargs_val = attrs.get("nargs")
++                required = (1 if nargs_val is None else nargs_val) > 0
+             # If the argument has a default value, it is not required.
+             else:
+                 required = False
+@@ -3749,6 +3759,15 @@ class Argument(Parameter):
+         # outer brackets as the optional-argument indicator instead of wrapping
+         # the metavar in a second pair, which would produce ``[[a|b|c]]``.
+         already_bracketed = var.startswith("[") and var.endswith("]")
++        if already_bracketed and isinstance(self.type, types.UnionType):
++            unique_mvs = {
++                mv
++                if (mv := ty.get_metavar(param=self, ctx=ctx)) is not None
++                else ty.name.upper()
++                for ty in self.type.types
++            }
++            if len(unique_mvs) > 1:
++                already_bracketed = False
+         if self.deprecated:
+             var += "!"
+         if not self.required and not already_bracketed:
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..7249a5a 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -18,9 +18,11 @@ from ._compat import strip_ansi
+ from .exceptions import Abort
+ from .exceptions import UsageError
+ from .globals import resolve_color_default
++from .types import _is_typing_union
+ from .types import Choice
+ from .types import convert_type
+ from .types import ParamType
++from .types import UnionType
+ from .utils import _LazyFile
+ from .utils import echo
+ 
+@@ -114,8 +116,21 @@ def _build_prompt(
+     type: object | None = None,
+ ) -> str:
+     prompt = text
+-    if type is not None and show_choices and isinstance(type, Choice):
+-        prompt += f" ({', '.join(map(str, type.choices))})"
++    if type is not None and show_choices:
++        resolved_type = convert_type(type) if _is_typing_union(type) else type
++        if isinstance(resolved_type, Choice):
++            prompt += f" ({', '.join(map(str, resolved_type.choices))})"
++        elif isinstance(resolved_type, UnionType):
++            choices = list(
++                dict.fromkeys(
++                    str(c)
++                    for ty in resolved_type.types
++                    if isinstance(ty, Choice)
++                    for c in ty.choices
++                )
++            )
++            if choices:
++                prompt += f" ({', '.join(choices)})"
+     default_preview = ""
+     if show_default:
+         if isinstance(show_default, str):
+@@ -244,6 +259,9 @@ def prompt(
+                 echo(None, err=err)
+             raise Abort() from None
+ 
++    if type is not None and _is_typing_union(type):
++        type = convert_type(type)
++
+     if value_proc is None:
+         value_proc = convert_type(type, default)
+ 
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..fb837c8 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -6,8 +6,10 @@ import enum
+ import os
+ import stat
+ import sys
++import types as pytypes
+ import typing as t
+ import uuid
++from contextlib import ExitStack
+ from datetime import datetime
+ from gettext import gettext as _
+ from gettext import ngettext
+@@ -57,6 +59,26 @@ else:
+     _PathT_co = t.TypeVar("_PathT_co", covariant=True)
+ 
+ 
++_NONE_UNION_MSG = (
++    "UnionType does not accept None or NoneType; "
++    "use required=False or default=None instead."
++)
++
++
++def _is_typing_union(tp: t.Any) -> bool:
++    origin = t.get_origin(tp)
++    return origin is t.Union or origin is pytypes.UnionType
++
++
++def _is_union_operand(other: t.Any) -> bool:
++    return (
++        other is None
++        or isinstance(other, (ParamType, type, tuple))
++        or _is_typing_union(other)
++        or callable(other)
++    )
++
++
+ class ParamTypeInfoDict(t.TypedDict):
+     param_type: str
+     name: str
+@@ -238,6 +260,16 @@ class ParamType(t.Generic[_ValueT_co, _InputT_contra], abc.ABC):
+         """
+         return []
+ 
++    def __or__(self, other: t.Any) -> UnionType:
++        if not _is_union_operand(other):
++            return NotImplemented
++        return UnionType([self, other])
++
++    def __ror__(self, other: t.Any) -> UnionType:
++        if not _is_union_operand(other):
++            return NotImplemented
++        return UnionType([other, self])
++
+ 
+ class CompositeParamType(ParamType[_ValueT_co]):
+     is_composite: t.ClassVar[bool] = True
+@@ -560,7 +592,7 @@ class DateTime(ParamType[datetime]):
+     def _try_to_convert_date(self, value: t.Any, format: str) -> datetime | None:
+         try:
+             return datetime.strptime(value, format)
+-        except ValueError:
++        except (ValueError, TypeError):
+             return None
+ 
+     def convert(
+@@ -600,7 +632,7 @@ class _NumberParamTypeBase(
+     ) -> _ValueT_co:
+         try:
+             return self._number_class(value)
+-        except ValueError:
++        except (ValueError, TypeError):
+             self.fail(
+                 _("{value!r} is not a valid {number_type}.").format(
+                     value=value, number_type=self.name
+@@ -865,6 +897,8 @@ class BoolParamType(ParamType[bool]):
+         """
+         if isinstance(value, bool):
+             return value
++        if not isinstance(value, str):
++            return None
+         return BoolParamType.bool_states.get(value.strip().lower())
+ 
+     def convert(
+@@ -894,6 +928,11 @@ class UUIDParameterType(ParamType[uuid.UUID]):
+         if isinstance(value, uuid.UUID):
+             return value
+ 
++        if not isinstance(value, str):
++            self.fail(
++                _("{value!r} is not a valid UUID.").format(value=value), param, ctx
++            )
++
+         value = value.strip()
+ 
+         try:
+@@ -990,6 +1029,9 @@ class File(ParamType[t.IO[t.Any]]):
+         if _is_file_like(value):
+             return value
+ 
++        if not isinstance(value, (str, bytes, os.PathLike)):
++            self.fail(f"{value!r}: invalid filename", param, ctx)
++
+         try:
+             lazy = self.resolve_lazy_flag(value)
+ 
+@@ -1164,6 +1206,15 @@ class Path(ParamType[_PathT_co, str | os.PathLike[str]], t.Generic[_PathT_co]):
+         param: Parameter | None,
+         ctx: Context | None,
+     ) -> _PathT_co:
++        if not isinstance(value, (str, bytes, os.PathLike)):
++            self.fail(
++                _("{name} {filename!r} does not exist.").format(
++                    name=self.name.title(), filename=value
++                ),
++                param,
++                ctx,
++            )
++
+         rv = value
+ 
+         dash = b"-" if isinstance(rv, bytes) else "-"
+@@ -1308,6 +1359,147 @@ class Tuple(CompositeParamType[tuple[t.Any, ...]]):
+         )
+ 
+ 
++class UnionTypeInfoDict(ParamTypeInfoDict):
++    types: list[ParamTypeInfoDict]
++
++
++class UnionType(ParamType[t.Any]):
++    """A parameter type that accepts values matching any of several member
++    types, trying each in declaration order.
++    """
++
++    types: tuple[ParamType[t.Any], ...]
++    name: str
++    _arity: int
++
++    def __init__(
++        self, types: cabc.Sequence[t.Any], name: str | None = None
++    ) -> None:
++        flattened: list[ParamType[t.Any]] = []
++
++        def _collect(items: cabc.Iterable[t.Any]) -> None:
++            for item in items:
++                if item is None or item is type(None):
++                    raise TypeError(_NONE_UNION_MSG)
++                if isinstance(item, UnionType):
++                    flattened.extend(item.types)
++                elif _is_typing_union(item):
++                    _collect(t.get_args(item))
++                else:
++                    converted = convert_type(item)
++                    if isinstance(converted, UnionType):
++                        flattened.extend(converted.types)
++                    else:
++                        flattened.append(converted)
++
++        _collect(types)
++
++        if len(flattened) < 2:
++            raise TypeError("UnionType requires at least two types.")
++
++        first_arity = flattened[0].arity
++        if any(ty.arity != first_arity for ty in flattened[1:]):
++            raise TypeError("All UnionType members must have the same arity.")
++
++        self.types = tuple(flattened)
++        self._arity = first_arity
++        self.name = (
++            name
++            if name is not None
++            else "|".join(dict.fromkeys(ty.name for ty in self.types))
++        )
++
++    @property
++    def arity(self) -> int:  # type: ignore[override]
++        return self._arity
++
++    @property
++    def is_composite(self) -> bool:  # type: ignore[override]
++        return self._arity > 1
++
++    @property
++    def envvar_list_splitter(self) -> str | None:  # type: ignore[override]
++        for ty in self.types:
++            if ty.envvar_list_splitter is not None:
++                return ty.envvar_list_splitter
++        return None
++
++    def to_info_dict(self) -> UnionTypeInfoDict:
++        return {
++            **super().to_info_dict(),
++            "types": [ty.to_info_dict() for ty in self.types],
++        }
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str:
++        metavars: list[str] = []
++        for ty in self.types:
++            mv = ty.get_metavar(param=param, ctx=ctx)
++            if mv is None:
++                mv = ty.name.upper()
++            metavars.append(mv)
++        return "|".join(dict.fromkeys(metavars))
++
++    def split_envvar_value(self, rv: str) -> cabc.Sequence[str]:
++        return (rv or "").split(self.envvar_list_splitter)
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.Any:
++        messages: list[str] = []
++        has_exit_stack = ctx is not None and hasattr(ctx, "_exit_stack")
++
++        for ty in self.types:
++            if not has_exit_stack:
++                try:
++                    return ty.convert(value, param, ctx)
++                except BadParameter as exc:
++                    messages.append(exc.message)
++            else:
++                assert ctx is not None
++                orig_stack = ctx._exit_stack
++                branch_stack = ExitStack()
++                ctx._exit_stack = branch_stack
++                try:
++                    rv = ty.convert(value, param, ctx)
++                except BadParameter as exc:
++                    ctx._exit_stack = orig_stack
++                    branch_stack.__exit__(*sys.exc_info())
++                    messages.append(exc.message)
++                except BaseException:
++                    ctx._exit_stack = orig_stack
++                    branch_stack.__exit__(*sys.exc_info())
++                    raise
++                else:
++                    ctx._exit_stack = orig_stack
++                    orig_stack.enter_context(branch_stack)
++                    return rv
++
++        self.fail("; ".join(messages), param=param, ctx=ctx)
++
++    def shell_complete(
++        self, ctx: Context, param: Parameter, incomplete: str
++    ) -> list[CompletionItem]:
++        seen: set[tuple[str, t.Any]] = set()
++        plain_items: list[CompletionItem] = []
++        other_items: list[CompletionItem] = []
++
++        for ty in self.types:
++            for item in ty.shell_complete(ctx, param, incomplete):
++                key = (item.type, item.value)
++                if key in seen:
++                    continue
++                seen.add(key)
++                if item.type == "plain":
++                    plain_items.append(item)
++                else:
++                    other_items.append(item)
++
++        return plain_items + other_items
++
++    def __repr__(self) -> str:
++        return f"UnionType({list(self.types)!r})"
++
++
+ def _guess_type(
+     ty: type[t.Any] | ParamType[t.Any] | None,
+     default: t.Any | None,
+@@ -1363,6 +1555,9 @@ def convert_type(
+     guessed = _guess_type(ty, default)
+     is_guessed = guessed is not ty
+ 
++    if _is_typing_union(guessed):
++        return UnionType(t.get_args(guessed))
++
+     if isinstance(guessed, tuple):
+         return Tuple(guessed)
+ 

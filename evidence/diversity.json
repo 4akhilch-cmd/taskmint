@@ -21,7 +21,7 @@
   {
    "a": "click-choice-normalization-hint",
    "b": "click-composite-shell-completion-runner",
-   "instruction_tfidf_cosine": 0.187,
+   "instruction_tfidf_cosine": 0.188,
    "patch_tfidf_cosine": 0.183,
    "tests_tfidf_cosine": 0.259,
    "files_jaccard": 0.2,
@@ -111,7 +111,7 @@
   {
    "a": "click-cli-runner-env-reset",
    "b": "click-composite-shell-completion-runner",
-   "instruction_tfidf_cosine": 0.214,
+   "instruction_tfidf_cosine": 0.217,
    "patch_tfidf_cosine": 0.208,
    "tests_tfidf_cosine": 0.312,
    "files_jaccard": 0.2,
@@ -138,7 +138,7 @@
   {
    "a": "click-cli-runner-env-reset",
    "b": "click-inherited-group-options",
-   "instruction_tfidf_cosine": 0.149,
+   "instruction_tfidf_cosine": 0.148,
    "patch_tfidf_cosine": 0.124,
    "tests_tfidf_cosine": 0.284,
    "files_jaccard": 0.0,
@@ -147,7 +147,7 @@
   {
    "a": "click-cli-runner-env-reset",
    "b": "click-path-extension-metavar",
-   "instruction_tfidf_cosine": 0.154,
+   "instruction_tfidf_cosine": 0.153,
    "patch_tfidf_cosine": 0.099,
    "tests_tfidf_cosine": 0.278,
    "files_jaccard": 0.0,
@@ -156,7 +156,7 @@
   {
    "a": "click-cli-runner-env-reset",
    "b": "click-prompt-auto-strip-whitespace",
-   "instruction_tfidf_cosine": 0.208,
+   "instruction_tfidf_cosine": 0.209,
    "patch_tfidf_cosine": 0.179,
    "tests_tfidf_cosine": 0.293,
    "files_jaccard": 0.0,
@@ -165,7 +165,7 @@
   {
    "a": "click-cli-runner-env-reset",
    "b": "click-response-file-expansion",
-   "instruction_tfidf_cosine": 0.164,
+   "instruction_tfidf_cosine": 0.165,
    "patch_tfidf_cosine": 0.141,
    "tests_tfidf_cosine": 0.208,
    "files_jaccard": 0.0,
@@ -192,7 +192,7 @@
   {
    "a": "click-collect-errors-multi-usage",
    "b": "click-composite-shell-completion-runner",
-   "instruction_tfidf_cosine": 0.367,
+   "instruction_tfidf_cosine": 0.366,
    "patch_tfidf_cosine": 0.522,
    "tests_tfidf_cosine": 0.406,
    "files_jaccard": 0.429,
@@ -273,7 +273,7 @@
   {
    "a": "click-composite-shell-completion-runner",
    "b": "click-echo-truncate-width",
-   "instruction_tfidf_cosine": 0.139,
+   "instruction_tfidf_cosine": 0.138,
    "patch_tfidf_cosine": 0.202,
    "tests_tfidf_cosine": 0.14,
    "files_jaccard": 0.0,
@@ -282,7 +282,7 @@
   {
    "a": "click-composite-shell-completion-runner",
    "b": "click-help-theme-sgr-wrapping",
-   "instruction_tfidf_cosine": 0.252,
+   "instruction_tfidf_cosine": 0.251,
    "patch_tfidf_cosine": 0.386,
    "tests_tfidf_cosine": 0.331,
    "files_jaccard": 0.111,
@@ -318,7 +318,7 @@
   {
    "a": "click-composite-shell-completion-runner",
    "b": "click-response-file-expansion",
-   "instruction_tfidf_cosine": 0.312,
+   "instruction_tfidf_cosine": 0.311,
    "patch_tfidf_cosine": 0.433,
    "tests_tfidf_cosine": 0.248,
    "files_jaccard": 0.429,
@@ -327,7 +327,7 @@
   {
    "a": "click-composite-shell-completion-runner",
    "b": "click-transactional-chain-rollback",
-   "instruction_tfidf_cosine": 0.223,
+   "instruction_tfidf_cosine": 0.228,
    "patch_tfidf_cosine": 0.333,
    "tests_tfidf_cosine": 0.354,
    "files_jaccard": 0.222,
@@ -336,7 +336,7 @@
   {
    "a": "click-composite-shell-completion-runner",
    "b": "click-union-param-type",
-   "instruction_tfidf_cosine": 0.376,
+   "instruction_tfidf_cosine": 0.375,
    "patch_tfidf_cosine": 0.382,
    "tests_tfidf_cosine": 0.482,
    "files_jaccard": 0.286,
@@ -462,7 +462,7 @@
   {
    "a": "click-inherited-group-options",
    "b": "click-path-extension-metavar",
-   "instruction_tfidf_cosine": 0.21,
+   "instruction_tfidf_cosine": 0.209,
    "patch_tfidf_cosine": 0.226,
    "tests_tfidf_cosine": 0.204,
    "files_jaccard": 0.0,
@@ -534,7 +534,7 @@
   {
    "a": "click-path-extension-metavar",
    "b": "click-union-param-type",
-   "instruction_tfidf_cosine": 0.192,
+   "instruction_tfidf_cosine": 0.191,
    "patch_tfidf_cosine": 0.303,
    "tests_tfidf_cosine": 0.163,
    "files_jaccard": 0.25,
@@ -605,7 +605,7 @@
  "scorecard": {
   "greenfield": {
    "tasks": 12,
-   "vendi_instruction_tfidf": 10.039,
+   "vendi_instruction_tfidf": 10.04,
    "vendi_code_properties": 4.623,
    "vendi_taxonomy": 2.536,
    "repos": [

@@ -1,0 +1,58 @@
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..55d134f 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -339,6 +339,53 @@ class NoArgsIsHelpError(UsageError):
+         echo(self.format_message(), file=file, err=True, color=self.ctx.color)
+ 
+ 
++class MultiUsageError(UsageError):
++    """Collects multiple usage errors and reports them together.
++
++    .. versionadded:: 8.5.1
++    """
++
++    exit_code: t.ClassVar[int] = 2
++    errors: t.Final[tuple[UsageError, ...]]
++
++    def __init__(
++        self,
++        errors: cabc.Sequence[UsageError],
++        ctx: Context | None = None,
++    ) -> None:
++        if not errors:
++            raise ValueError("MultiUsageError requires at least one error.")
++        for err in errors:
++            if not isinstance(err, UsageError):
++                raise TypeError("All errors must be UsageError instances.")
++        self.errors = tuple(errors)
++        # Use the first error's context if none provided
++        if ctx is None:
++            ctx = errors[0].ctx
++        super().__init__("", ctx=ctx)
++
++    def format_message(self) -> str:
++        lines = [f"Multiple usage errors ({len(self.errors)}):"]
++        for err in self.errors:
++            lines.append(f"  - {err.format_message()}")
++        return "\n".join(lines)
++
++    def show(self, file: t.IO[t.Any] | None = None) -> None:
++        if file is None:
++            file = get_text_stderr()
++        color = None
++        if self.ctx is not None:
++            color = self.ctx.color
++            # Print usage and help hint once
++            help_names = self.ctx.command.get_help_option_names(self.ctx)
++            hint = _("Try '{command} {option}' for help.").format(
++                command=self.ctx.command_path,
++                option=max(help_names, key=len),
++            )
++            echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)
++        echo(_("Error: {message}").format(message=self.format_message()), file=file, color=color)
++
++
+ class FileError(ClickException):
+     """Raised if a file cannot be opened."""
+ 

@@ -1,0 +1,214 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..c666743 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -783,6 +783,7 @@ def secho(
+     nl: bool = True,
+     err: bool = False,
+     color: bool | None = None,
++    max_width: int | None = None,
+     **styles: t.Any,
+ ) -> None:
+     """This function combines :func:`echo` and :func:`style` into one
+@@ -799,6 +800,9 @@ def secho(
+     style. If you want to style bytes that represent text, call
+     :meth:`bytes.decode` first.
+ 
++    .. versionchanged:: 8.5.0
++        Added the ``max_width`` parameter.
++
+     .. versionchanged:: 8.0
+         A non-string ``message`` is converted to a string. Bytes are
+         passed through without style applied.
+@@ -808,7 +812,7 @@ def secho(
+     if message is not None and not isinstance(message, (bytes, bytearray)):
+         message = style(message, **styles)
+ 
+-    return echo(message, file=file, nl=nl, err=err, color=color)
++    return echo(message, file=file, nl=nl, err=err, color=color, max_width=max_width)
+ 
+ 
+ @t.overload
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..4259fa7 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -352,6 +352,11 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     :param case_sensitive: Set to false to make choices case
+         insensitive. Defaults to true.
++    :param suggest: If true, suggest a close match when a choice is invalid.
++        Defaults to false.
++
++    .. versionchanged:: 8.5.0
++        Added the ``suggest`` parameter.
+ 
+     .. versionchanged:: 8.4.0
+         Now generic in the choice value type. Parameterize with the type of
+@@ -371,12 +376,17 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     choices: tuple[_ValueT_co, ...]
+     case_sensitive: bool
++    suggest: bool
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: cabc.Iterable[_ValueT_co],
++        case_sensitive: bool = True,
++        suggest: bool = False,
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
++        self.suggest = suggest
+ 
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+         return {
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..00ffbcf 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -243,6 +243,7 @@ def echo(
+     nl: bool = True,
+     err: bool = False,
+     color: bool | None = None,
++    max_width: int | None = None,
+ ) -> None:
+     """Print a message and newline to stdout or a file. This should be
+     used instead of :func:`print` because it provides better support
+@@ -266,8 +267,13 @@ def echo(
+     :param color: Force showing or hiding colors and other styles. By
+         default Click will remove color if the output does not look like
+         an interactive terminal.
++    :param max_width: Maximum visible width of each line. Lines longer
++        than this are truncated to ``max_width - 3`` characters plus
++        ``"..."``. ANSI escape sequences are not counted toward the width.
++        Must be at least 3. Defaults to ``None`` (no truncation).
+ 
+     .. versionchanged:: 8.5.0
++        Added the ``max_width`` parameter.
+         Colorama is no longer used for color on Windows.
+ 
+     .. versionchanged:: 6.0
+@@ -303,6 +309,13 @@ def echo(
+         case _:
+             out = str(message)
+ 
++    if max_width is not None:
++        if max_width < 3:
++            raise ValueError("max_width must be at least 3.")
++        if isinstance(out, str):
++            out = _truncate_lines(out, max_width, nl)
++        # bytes and bytearray are not truncated
++
+     if nl:
+         if isinstance(out, str):
+             out += "\n"
+@@ -654,6 +667,107 @@ def _expand_args(
+     return out
+ 
+ 
++def _truncate_lines(text: str, max_width: int, nl: bool) -> str:
++    """Truncate each line in text to max_width visible characters.
++    ANSI escape sequences are preserved and not counted toward width.
++    """
++    import re
++    
++    # Split on newlines, preserving the newlines
++    lines = text.split('\n')
++    result_lines = []
++    
++    for i, line in enumerate(lines):
++        # Check if this line ends with \r (part of \r\n)
++        ends_with_cr = line.endswith('\r')
++        if ends_with_cr:
++            line = line[:-1]
++        
++        # Truncate the line
++        truncated = _truncate_line(line, max_width)
++        
++        if ends_with_cr:
++            truncated += '\r'
++        
++        result_lines.append(truncated)
++    
++    # Join with newlines
++    result = '\n'.join(result_lines)
++    
++    return result
++
++
++def _truncate_line(line: str, max_width: int) -> str:
++    """Truncate a single line to max_width visible characters.
++    ANSI escape sequences are preserved and not counted toward width.
++    """
++    import re
++    
++    # Pattern to match ANSI escape sequences (CSI sequences)
++    ansi_pattern = re.compile(r'\x1b\[[0-9;]*[a-zA-Z]')
++    
++    # Find all ANSI sequences and their positions
++    ansi_matches = list(ansi_pattern.finditer(line))
++    
++    # Build a string without ANSI sequences to measure visible width
++    visible_chars = []
++    visible_to_original = []  # maps visible index to original index
++    
++    last_end = 0
++    for match in ansi_matches:
++        # Add visible characters before this ANSI sequence
++        visible_part = line[last_end:match.start()]
++        for idx, ch in enumerate(visible_part):
++            visible_chars.append(ch)
++            visible_to_original.append(last_end + idx)
++        last_end = match.end()
++    
++    # Add remaining visible characters after last ANSI sequence
++    visible_part = line[last_end:]
++    for idx, ch in enumerate(visible_part):
++        visible_chars.append(ch)
++        visible_to_original.append(last_end + idx)
++    
++    visible_text = ''.join(visible_chars)
++    
++    if len(visible_text) <= max_width:
++        return line
++    
++    # Need to truncate: keep first (max_width - 3) visible chars + '...'
++    keep_visible = max_width - 3
++    
++    # Find the original index corresponding to the keep_visible-th visible char
++    if keep_visible >= len(visible_to_original):
++        return line
++    
++    cut_original_idx = visible_to_original[keep_visible - 1] + 1
++    
++    # Now we need to include all ANSI sequences that start before cut_original_idx
++    result_parts = []
++    last_pos = 0
++    
++    for match in ansi_matches:
++        if match.start() < cut_original_idx:
++            # This ANSI sequence is before or at the cut point, include it
++            result_parts.append(line[last_pos:match.end()])
++            last_pos = match.end()
++        else:
++            break
++    
++    # Add the visible text up to cut_original_idx
++    result_parts.append(line[last_pos:cut_original_idx])
++    
++    # Add the ellipsis
++    result_parts.append('...')
++    
++    # Add any ANSI sequences that start at or after cut_original_idx
++    for match in ansi_matches:
++        if match.start() >= cut_original_idx:
++            result_parts.append(match.group())
++    
++    return ''.join(result_parts)
++
++
+ def __getattr__(name: str) -> object:
+     import warnings
+ 

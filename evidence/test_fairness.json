@@ -1,11 +1,11 @@
 {
  "generated_at": "2026-12-06 09:42:50",
- "solve_attempts": 92,
- "failed_hidden_tests": 9,
+ "solve_attempts": 95,
+ "failed_hidden_tests": 10,
  "summary": {
   "solver_bug": 3,
   "overspecified_test": 1,
-  "ambiguous_spec": 5,
+  "ambiguous_spec": 6,
   "untriaged": 0
  },
  "failures": [
@@ -199,6 +199,24 @@
     "judge": "hand triage (traced by running the failing test against the solver's patch)"
    },
    "solve_attempts_total": 92
+  },
+  {
+   "task": "click-composite-shell-completion-runner",
+   "test": "tests/test_feature_composite_shell_completion_runner.py::test_r10_env_restoration_no_leak_and_exception_cleanup",
+   "failed_by": [
+    "hydrogen-6"
+   ],
+   "patches": [
+    "evidence/calibration/hydrogen-6/click-composite-shell-completion-runner/solver.patch"
+   ],
+   "triage": {
+    "verdict": "ambiguous_spec",
+    "rule": "R10",
+    "quote": "always restores `os.environ` upon exit (even if an exception occurs)",
+    "explanation": "The test expects an exception from a shell_complete callback to propagate out of CliRunner.complete in wire mode. The solver built wire mode on CliRunner.invoke, which catches exceptions into the result's exit code, so environment cleanup held but nothing was raised. R10 implies an exception can escape but never says it must, and CliRunner.invoke's own convention is to catch, so both readings are defensible. R10 now says exceptions propagate in both modes.",
+    "judge": "hand triage (traced by running the failing test against the solver's patch)"
+   },
+   "solve_attempts_total": 95
   }
  ],
  "note": "only near-misses (attempts scoring above 0) are triaged per test; attempts that failed outright are listed in outright_failures; when a verdict is ambiguous_spec or overspecified_test the instruction is fixed (the hidden test is kept), and solve attempts made against the old instruction stop counting for that task",
@@ -244,6 +262,11 @@
    "task": "click-help-theme-sgr-wrapping",
    "rule": "R2",
    "fix": "R2 now states that SGR state is tracked across the whole text, so a style open at a paragraph separator or a newline inside a \b block is closed before the break and re-emitted after the next non-empty line's indent. The test was kept, the spec was fixed; earlier attempts on this task no longer count."
+  },
+  {
+   "task": "click-composite-shell-completion-runner",
+   "rule": "R10",
+   "fix": "R10 now states that an exception raised while computing completions propagates to the caller of CliRunner.complete in both modes instead of being caught into an exit code. The test was kept, the spec was fixed; earlier attempts on this task no longer count."
   }
  ]
 }

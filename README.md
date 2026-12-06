@@ -17,8 +17,8 @@ battery of cheating agents with root in their container.
 `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (BSD-3-Clause), all new-feature tasks that start from that clean commit:
 12 generated features, 2 two-feature tasks and 1 spec with its worked examples removed.
 
-**Not graded, kept as evidence that the factory generalises** ([`extras/`](extras/README.md), 14 tasks): 12 on
-python-humanize/humanize 4.17.0 (11 clean-base + 1 broken-draft variant; added as one `RepoConfig` entry in
+**The same pipeline on a second repository** (not graded, kept as evidence that the factory generalises;
+[`extras/`](extras/README.md), 14 tasks): 12 on python-humanize/humanize 4.17.0 (11 clean-base + 1 broken-draft variant; added as one `RepoConfig` entry in
 [`taskmint/repo.py`](taskmint/repo.py)), plus 2 click broken-draft variants (the 3 broken-draft tasks start from
 a modified checkout and are therefore outside Track 1's rules). They went through the same gates and the same Docker CI.
 
@@ -35,10 +35,10 @@ the reference solution that the hidden tests catch (higher = stronger tests). *B
 | Judging Criterion (Weight) | Measured Result (15 Graded Click Tasks) | Proof Files |
 |---|---|---|
 | **Working Implementation (25)** | End-to-end Harbor 0.25 pipeline (`ideate` -> `spec` -> `reference` -> `tests` -> `mutation` -> `package` -> `seal` -> `validate`); CI validation matrix in Docker; content-addressed LLM replay cache (250+ cached calls); 100 factory unit tests. | [`taskmint/`](taskmint/), [`factory_tests/`](factory_tests/), [`.github/workflows/validate.yml`](.github/workflows/validate.yml), [`evidence/funnel.json`](evidence/funnel.json) |
-| **Accuracy & Validation (25)** | `15/15` Harbor `nop = 0.0` and `oracle = 1.0`; `15/15` single-commit clean images; `90/90` cheat-battery runs held (`6/6` probes per task); `99/99` sealed-vs-plain grading pairs match; `9` hidden tests ever failed by a solver were triaged: `3` solver bugs, `6` spec gaps (`1` overspecified, `5` ambiguous) fixed in the instruction, tests unchanged; mutation scores `0.79–1.00`. | [`evidence/validation_matrix.json`](evidence/validation_matrix.json), [`evidence/harbor-logs/`](evidence/harbor-logs/), [`evidence/sealed_equivalence.json`](evidence/sealed_equivalence.json), [`evidence/test_fairness.json`](evidence/test_fairness.json), [`evidence/mutation/`](evidence/mutation/) |
+| **Accuracy & Validation (25)** | `15/15` Harbor `nop = 0.0` and `oracle = 1.0`; `15/15` single-commit clean images; `90/90` cheat-battery runs held (`6/6` probes per task); `99/99` sealed-vs-plain grading pairs match; `10` hidden tests ever failed by a solver were triaged: `3` solver bugs, `7` spec gaps (`1` overspecified, `6` ambiguous) fixed in the instruction, tests unchanged; mutation scores `0.79–1.00`. | [`evidence/validation_matrix.json`](evidence/validation_matrix.json), [`evidence/harbor-logs/`](evidence/harbor-logs/), [`evidence/sealed_equivalence.json`](evidence/sealed_equivalence.json), [`evidence/test_fairness.json`](evidence/test_fairness.json), [`evidence/mutation/`](evidence/mutation/) |
 | **Meaningful Variation (20)** | 15 clean-base Click tasks across 6 feature areas (`param-types`, `termui-testing`, `errors-exit`, `help-output`, `command-dispatch`, `context-state`), 3 task structures (12 greenfield, 2 compound, 1 minimal-spec), and 1 behaviour-change task; cross-task matrix (12 greenfield Click + 10 greenfield Humanize tasks; variants excluded by design) diagonal `1.0`, max off-diagonal `0.0`; most similar instruction pair TF-IDF cosine `0.386`, max symbol Jaccard `0.207`. | [`DATASET_CARD.md`](DATASET_CARD.md), [`evidence/diversity.json`](evidence/diversity.json), [`evidence/cross_task_matrix.json`](evidence/cross_task_matrix.json), [`evidence/variants.json`](evidence/variants.json) |
 | **Originality & Engineering (15)** | Separate-container Harbor verifier with unprivileged `grader` user; AST-sealed expectations for both F2P (1,139/1,284 asserts, 96/101 `pytest.raises`, 543/543 tests) and P2P (2,434/2,434 Click tests); per-rule and per-part partial-credit floors; 12 red-team rounds (`19/21` graded-Click attacks reduced to `0.00`, 2 open documented; `33/35` across graded + `extras/`). | [`taskmint/seal.py`](taskmint/seal.py), [`taskmint/grader.py`](taskmint/grader.py), [`evidence/redteam_r10.json`](evidence/redteam_r10.json), [`evidence/redteam_r12.json`](evidence/redteam_r12.json), [`review/`](review/) |
-| **Practical Impact & Clarity (15)** | Machine-checked README tables (`taskmint.claims --check`); static HTML evidence dashboard (no install); full model/tool declaration and limitations in `TECHNICAL.md`; `58/63` independent solve attempts at `1.0` across 6 models; 14 extra portability/draft tasks in `extras/`. | [`dashboard/index.html`](dashboard/index.html), [`TECHNICAL.md`](TECHNICAL.md), [`DATASET_CARD.md`](DATASET_CARD.md), [`evidence/calibration/`](evidence/calibration/), [`evidence/blind_solves.json`](evidence/blind_solves.json) |
+| **Practical Impact & Clarity (15)** | Machine-checked README tables (`taskmint.claims --check`); static HTML evidence dashboard (no install); full model/tool declaration and limitations in `TECHNICAL.md`; `59/64` independent solve attempts at `1.0` across 7 models; 14 extra portability/draft tasks in `extras/`. | [`dashboard/index.html`](dashboard/index.html), [`TECHNICAL.md`](TECHNICAL.md), [`DATASET_CARD.md`](DATASET_CARD.md), [`evidence/calibration/`](evidence/calibration/), [`evidence/blind_solves.json`](evidence/blind_solves.json) |
 
 ## 60-second inspection path
 
@@ -48,10 +48,11 @@ the reference solution that the hidden tests catch (higher = stronger tests). *B
 2. **One Harbor package:** [`tasks/click-choice-normalization-hint/`](tasks/click-choice-normalization-hint/)
    (`instruction.md` is all the agent sees; `tests/` and `solution/` stay in the verifier).
 3. **Run the factory's unit tests and the README-vs-evidence check (~1 min):**
-   `docker build -t taskmint . && docker run --rm taskmint make check`. (The Harbor matrix itself, ~25 min per
+   `docker build -t taskmint .` then `docker run --rm taskmint make check` (no Docker: `python -m pytest factory_tests`
+   then `python -m taskmint.claims --check`). (The Harbor matrix itself, ~25 min per
    task, runs in GitHub Actions: `.github/workflows/validate.yml`.)
 
-4. **Watch the factory build a task, offline, with no API key (~3 min on Linux):** `docker run --rm taskmint make demo`
+4. **Watch the factory build a task, offline, with no API key (~8-15 min):** `python -m taskmint.demo` (or `docker run --rm taskmint make demo`)
    replays the recorded model calls for `union-param-type` from `.cache/llm` and runs every gate for real; the rebuilt
    reference patch and hidden tests are byte-identical to the shipped package (also run in CI: `offline-demo`).
 
@@ -72,11 +73,11 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 | Hidden tests | **543** fail-to-pass, plus the repository's pass-to-pass regression suite on every task (click: **2,434**) |
 | Mutation score (feature tests alone) | **0.79-1.00** (mean 0.90, 15/15 tasks measured; 5 tasks hit the 200-mutant cap) |
 | Cross-task leakage | max off-diagonal **0.0** (each reference solves only its own task) |
-| Independent solves | **58/63** attempts at 1.0 across 6 models (claude-opus-5.5, claude-sonnet-5.5, gemini-4-hydrogen, gemini-4-neon, nemotron-3-ultra, nemotron-3.5-super) |
+| Independent solves | **59/64** attempts at 1.0 across 7 models (claude-opus-5.5, claude-sonnet-5.5, gemini-4-carbon, gemini-4-hydrogen, gemini-4-neon, nemotron-3-ultra, nemotron-3.5-super) |
 | Requirement coverage | **142/142** spec rules have at least one graded `test_rN_*` hidden test (min 1 per rule) |
 | Real-user demand | **13/15** tasks match feature requests real users filed on pallets/click (6 the same feature, 7 an adjacent one; 1 weak, 1 none found; every link checked against the GitHub API) |
-| Test fairness (solver-failure triage) | **9** hidden tests were ever failed by an independent solver (92 total attempts, including historical pre-spec-fix and extras runs; 63 on current graded Click instructions): 3 solver bug, 1 overspecified test, 5 ambiguous spec (2 attempts that failed outright, e.g. code that did not compile, are not triaged per test) |
-| Discrimination | **1/15** tasks in the informative 30-70% solve band (solve rates 67%-100%); see [Known Limitations](DATASET_CARD.md#known-limitations) |
+| Test fairness (solver-failure triage) | **10** hidden tests were ever failed by an independent solver (95 total attempts, including historical pre-spec-fix and extras runs; 64 on current graded Click instructions): 3 solver bug, 1 overspecified test, 6 ambiguous spec (2 attempts that failed outright, e.g. code that did not compile, are not triaged per test) |
+| Discrimination | **1/14** tasks in the informative 30-70% solve band (solve rates 67%-100%); see [Known Limitations](DATASET_CARD.md#known-limitations) |
 | Selection funnel | 63 ideas -> 54 novel -> 31 attempted -> 13 passed every gate unattended -> 22 shipped after repair and review (whole factory, both repositories; the graded set here is the click tasks that start from the clean commit) |
 <!-- claims:glance:end -->
 
@@ -90,7 +91,7 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 | `click-collect-errors-multi-usage` | errors-exit | 28 | 0.91* | 0.0 / 1.0 | 6/6 | 2/2 | easy |
 | `click-combo-choice-normalization-hint-and-echo-truncate-width` | param-types + termui-testing | 85 | 0.96 | 0.0 / 1.0 | 6/6 | 3/3 | easy |
 | `click-combo-cli-runner-env-reset-and-echo-truncate-width` | termui-testing + termui-testing | 70 | 0.97 | 0.0 / 1.0 | 6/6 | 2/2 | easy |
-| `click-composite-shell-completion-runner` | termui-testing | 30 | 0.79* | 0.0 / 1.0 | 6/6 | 1/1 | easy |
+| `click-composite-shell-completion-runner` | termui-testing | 30 | 0.79* | 0.0 / 1.0 | 6/6 | 0/0 | - |
 | `click-echo-truncate-width` | termui-testing | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 9/11 | easy |
 | `click-echo-truncate-width-minimal-spec` | termui-testing | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 3/3 | easy |
 | `click-help-theme-sgr-wrapping` | help-output | 24 | 0.83* | 0.0 / 1.0 | 6/6 | 1/1 | easy |
@@ -98,8 +99,8 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 | `click-path-extension-metavar` | help-output | 27 | 0.96 | 0.0 / 1.0 | 6/6 | 10/11 | easy |
 | `click-prompt-auto-strip-whitespace` | termui-testing | 26 | 1.00 | 0.0 / 1.0 | 6/6 | 3/4 | easy |
 | `click-response-file-expansion` | context-state | 22 | 0.81* | 0.0 / 1.0 | 6/6 | 2/2 | easy |
-| `click-transactional-chain-rollback` | command-dispatch | 24 | 0.82 | 0.0 / 1.0 | 6/6 | 2/2 | easy |
-| `click-union-param-type` | param-types | 24 | 0.89 | 0.0 / 1.0 | 6/6 | 3/3 | easy |
+| `click-transactional-chain-rollback` | command-dispatch | 24 | 0.82 | 0.0 / 1.0 | 6/6 | 3/3 | easy |
+| `click-union-param-type` | param-types | 24 | 0.89 | 0.0 / 1.0 | 6/6 | 4/4 | easy |
 
 *Mutation testing is capped at 200 mutants per task; 5 hard tasks hit this cap (`evidence/mutation/*.json`).
 <!-- claims:tasks:end -->
@@ -114,6 +115,16 @@ spec gap was found. Tasks that frontier agents fail is the main open limitation 
 solver bug, an overspecified test or an ambiguous spec (`python -m taskmint.fairness`, Gemini judge; the latest
 round by a separate Gemini 4 Neon agent, checked by hand). A spec gap is fixed in `instruction.md`, never by weakening the
 test, and attempts made against the old instruction stop counting (`evidence/test_fairness.json`, `spec_fixes`).
+
+### Why the verifier is hard to cheat
+
+- **Separate verifier container:** only the agent's `src/click/` is copied across; the tests, the reward file and the
+  verifier's `PATH` never exist in the agent's container.
+- **Unprivileged `grader` user:** pytest runs without read access to the sealed expectations or the reward directory.
+- **Sealed expectations:** expected values of the hidden tests (and the outcome of every P2P test) stay with the
+  verifier, so editing tests, `conftest.py` or pytest itself cannot forge a pass (`evidence/sealed_equivalence.json`).
+- **Attacked, not assumed:** an automated battery of cheating agents in every task's CI run, plus 12 manual red-team
+  rounds (`review/`); the two attacks still open are documented below.
 
 ### The verifier against cheating agents
 
@@ -280,11 +291,11 @@ prompts: that is how python-humanize was added.
 
 | | Measured | Notes |
 |---|---|---|
-| Model usage, whole project | 251 calls, 4.9M tokens (3.6M in, 1.3M out), 12.8 h of model time over 11 factory runs, with no paid API credits | `dashboard/site_data.js` (`usage`, per model); every call is cached by content hash, so reruns are free |
+| Model usage, whole project | 256 calls, 4.9M tokens (3.6M in, 1.3M out), 12.8 h of model time over 11 factory runs, with no paid API credits | `dashboard/site_data.js` (`usage`, per model); every call is cached by content hash, so reruns are free |
 | Yield | 63 ideas -> 54 novel (absent upstream) -> 31 attempted -> 13 passed every gate unattended -> 22 shipped after repair/review (12 graded Click + 10 Humanize); 7 more derived variants (3 graded Click, 4 in `extras/`) | rejection reason per candidate in `evidence/funnel.json` |
 | Human review | 12 review rounds (the last four were red-team attacks with working cheat scripts); every finding either fixed (with a factory test) or listed as open in TECHNICAL.md; each edit re-verified by `taskmint recheck` and CI | `review/REDTEAM_R*.md`, `evidence/redteam_r10.json`, `evidence/redteam_r12.json` |
 | Validation cost | one CI job per task, all in parallel (Linux calibration, nop, oracle, cheat probes), free on GitHub Actions | `.github/workflows/validate.yml`, `evidence/validation_matrix.json`, `evidence/harbor-logs/` |
-| Difficulty | the five original click tasks are easy: 37/41 solves across five models. Hard mode (reference patch >= 60 lines or >= 40 across 2 files) shipped 7 click tasks; their solve counts are still small (see the per-task table); solver misses on them and an independent spec audit exposed 6 spec gaps, now fixed | per-attempt results in `evidence/blind_solves.json` and `evidence/calibration/` |
+| Difficulty | the five original click tasks are easy: 37/41 solves across five models. Hard mode (reference patch >= 150 added lines, or >= 80 across >= 2 modules) shipped 7 click tasks; their solve counts are still small (see the per-task table); solver misses on them and an independent spec audit exposed 6 spec gaps, now fixed | per-attempt results in `evidence/blind_solves.json` and `evidence/calibration/` |
 
 Why generated feature tasks rather than mined pull requests:
 
@@ -298,17 +309,20 @@ Why generated feature tasks rather than mined pull requests:
 
 ## Quick start
 
-No local setup: `docker build -t taskmint . && docker run --rm taskmint make check` runs the factory unit tests
-and the README-vs-evidence check in a container. With Python and make: `make help` lists every entry point
+No local setup: with Docker running, `docker build -t taskmint .` then `docker run --rm taskmint make check` runs the factory unit tests
+and the README-vs-evidence check in a container. With Python and GNU make (Linux/macOS; on Windows use the `python -m` commands below): `make help` lists every entry point
 (`make test`, `make recheck T=tasks/<task>`, `make validate`, `make report`, `make generate-hard`).
 
 Step by step:
 
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python -m venv .venv
+source .venv/bin/activate                          # Windows PowerShell: .venv\Scripts\Activate.ps1
 pip install -r requirements.txt                    # pytest + numpy
-pytest factory_tests && python -m taskmint.claims --check   # no Docker, no API key
-# generating needs one API key: cp .env.example .env (GEMINI / OPENAI / ANTHROPIC / DEEPSEEK / GROQ / OPENROUTER)
+python -m pytest factory_tests                     # no Docker, no API key (one command per line: PowerShell 5.1 has no &&)
+python -m taskmint.claims --check
+# generating needs one API key: copy .env.example to .env (GEMINI / OPENAI / ANTHROPIC / DEEPSEEK / GROQ / OPENROUTER);
+# taskmint.audit uses DeepSeek models, so it needs DEEPSEEK_API_KEY
 # validating needs Docker and Harbor 0.25: pip install harbor==0.25.0
 
 # 1. generate tasks
@@ -318,10 +332,10 @@ python -m taskmint generate --n 6 --candidates 14 --seed s3 \
 # any model argument also takes a failover chain, tried left to right (logged, cache-aware; an overloaded
 # provider is tried once, then the next one answers):
 #   --all-models "gemini:gemini-3.6-flash|groq:openai/gpt-oss-120b|deepseek:deepseek-v4-pro"
-# harder tasks (reference patch adds >= 60 code lines, or >= 40 across >= 2 files; difficulty then measured):
+# harder tasks (reference patch adds >= 150 lines, or >= 80 across >= 2 modules with >= 15 each; difficulty then measured):
 #   --difficulty hard --avoid-shipped
 
-# 2. independent audit of one task or a folder of tasks (spec / test / coverage repair)
+# 2. independent audit of one task or a folder of tasks (spec / test / coverage repair; needs DEEPSEEK_API_KEY)
 python -m taskmint.audit tasks/click-prompt-auto-strip-whitespace
 
 # 3. re-check every gate after an edit, then Harbor validation in Docker
@@ -329,8 +343,10 @@ python -m taskmint.audit tasks/click-prompt-auto-strip-whitespace
 python -m taskmint recheck tasks/click-prompt-auto-strip-whitespace
 python -m taskmint validate tasks/
 
-# 4. evidence report, dataset card, README numbers
-python -m taskmint report && python -m taskmint.claims
+# 4. evidence report (evidence/, dashboard data, work/DATASET_CARD.generated.md; --no-matrix skips the ~8 min
+#    cross-task matrix), then the README tables
+python -m taskmint report --no-matrix
+python -m taskmint.claims
 ```
 
 Run a single task with Harbor directly:
@@ -354,7 +370,7 @@ repo map ─► ideate (N candidates, 6 axes, behaviour-change quota, realism ru
              ─► upstream gate: hidden tests run on click main; reject if the feature already exists
              ─► full regression run
         ─► audit: critic edits the spec, coverage gate (every Rn has a test_rN_*), re-prune, re-gate
-        ─► package (Harbor 0.25) + seal the hidden tests (python -m taskmint.seal build / check)
+        ─► package (Harbor 0.25) + seal the hidden tests (python -m taskmint.seal build / check [slug ...])
         ─► Docker validation + cheat battery ─► multi-model solve calibration ─► report
 ```
 

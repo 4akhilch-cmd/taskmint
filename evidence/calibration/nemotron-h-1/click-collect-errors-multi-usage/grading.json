@@ -1,0 +1,83 @@
+{
+ "solver": "taskmint.selfsolve (openrouter:nvidia/nemotron-3-ultra-550b-a55b:free)",
+ "implement_loop_green": true,
+ "patch_lines": 58,
+ "instruction_matches_current": true,
+ "seconds": 85.1,
+ "reward": 0.0,
+ "f2p_passed": 0,
+ "f2p_total": 28,
+ "regressions": 0,
+ "failed_feature_tests": [
+  "tests/test_feature_collect_errors_multi_usage.py::test_r10_invocation_order_and_uninvoked_declaration_order",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r10_three_phase_ordering_parser_param_extra",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r1_collect_errors_false_preserves_extra_args_and_deprecated",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r1_direct_child_context_inheritance_and_override",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r1_group_and_chain_inheritance_and_override",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r1_root_default_and_to_info_dict",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r2_multiple_errors_raise_multi_usage_error",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r2_reused_context_parse_args_resets_collected_state",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r2_zero_errors_and_single_error_passthrough",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r3_custom_eager_option_short_circuit_and_eager_error",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r3_help_and_version_short_circuit_despite_errors",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r4_double_dash_ignore_unknown_and_token_normalize",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r4_mixed_short_clusters_flags_and_value_options",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r4_no_duplicate_missing_parameter_for_parser_failed_params",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r4_parser_recovery_unknown_fuzzy_and_bad_option_usage",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r5_feature_switch_preserves_winner_and_arbitration",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r5_type_failure_skips_callback_and_callback_errors_collect",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r6_custom_param_type_binds_ctx_and_param_and_direct_single_error",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r6_multiple_and_nargs_collect_every_failing_token",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r6_multiple_tuple_occurrence_then_slot_order",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r6_tuple_per_slot_collection_and_wrong_length",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r7_extra_arguments_singular_plural_and_allow_extra",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r7_flag_value_prompt_required_false_normal_and_resilient",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r7_prompt_suppression_after_error_and_normal_prompt_without_errors",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r8_resilient_parsing_and_shell_complete",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r8_standalone_mode_false_and_true",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r9_multi_usage_error_format_message_and_show",
+  "tests/test_feature_collect_errors_multi_usage.py::test_r9_multi_usage_error_validation_and_attributes"
+ ],
+ "per_requirement": {
+  "R1": {
+   "passed": 0,
+   "total": 4
+  },
+  "R2": {
+   "passed": 0,
+   "total": 3
+  },
+  "R3": {
+   "passed": 0,
+   "total": 2
+  },
+  "R4": {
+   "passed": 0,
+   "total": 4
+  },
+  "R5": {
+   "passed": 0,
+   "total": 2
+  },
+  "R6": {
+   "passed": 0,
+   "total": 4
+  },
+  "R7": {
+   "passed": 0,
+   "total": 3
+  },
+  "R8": {
+   "passed": 0,
+   "total": 2
+  },
+  "R9": {
+   "passed": 0,
+   "total": 2
+  },
+  "R10": {
+   "passed": 0,
+   "total": 2
+  }
+ }
+}

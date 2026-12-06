@@ -1092,7 +1092,8 @@ def _patches(task: Path) -> list[tuple[str, str]]:
 def main(argv: list[str]) -> int:
     root = Path(__file__).resolve().parent.parent
     cmd, names = argv[0], argv[1:]
-    tasks = [root / "tasks" / n for n in names] or sorted(p for p in (root / "tasks").iterdir()
+    # a bare slug or a tasks/<slug> path
+    tasks = [root / "tasks" / Path(n).name for n in names] or sorted(p for p in (root / "tasks").iterdir()
                                                            if (p / "task.toml").exists())
     report = {}
     if cmd == "build-p2p":  # python -m taskmint.seal build-p2p <out_dir> [repo]
@@ -1109,8 +1110,10 @@ def main(argv: list[str]) -> int:
         elif cmd == "check":
             report[t.name] = check(t, _patches(t))
     if cmd == "check":
-        (root / "evidence" / "sealed_equivalence.json").write_text(json.dumps(report, indent=1) + "\n",
-                                                                     encoding="utf-8", newline="\n")
+        ev = root / "evidence" / "sealed_equivalence.json"
+        if names and ev.exists():  # a subset was checked: merge into the full report instead of replacing it
+            report = {**json.loads(ev.read_text(encoding="utf-8")), **report}
+        ev.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8", newline="\n")
         bad = sum(len(r["mismatches"]) for rows in report.values() for r in rows)
         print(f"== {sum(len(v) for v in report.values())} (task, patch) pairs, {bad} per-test mismatches")
         return 1 if bad else 0

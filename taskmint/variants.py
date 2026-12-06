@@ -1,6 +1,6 @@
 """Task variants: new, fully verified tasks derived from shipped ones with no LLM calls.
 
-  python -m taskmint variants buggy-draft  <task>          [--out tasks]
+  python -m taskmint variants buggy-draft  <task>          [--out tasks] [--bugs N]
   python -m taskmint variants compound     <taskA> <taskB> [--out tasks]
   python -m taskmint variants minimal-spec <task>          [--out tasks]
 
@@ -269,6 +269,134 @@ def buggy_draft(parent: Path, out: Path, lo: float = 0.55, hi: float = 0.95, max
     return d
 
 
+# ---------------------------------------------------------------- multi-bug draft (difficulty knob)
+MULTI_WIP_HEADER = """\
+> **Starting point: unfinished work.** The working tree already contains a colleague's implementation of the
+> feature below, as uncommitted changes (`git diff` shows them). It does not meet the specification: it has
+> {n} independent defects, in different parts of the implementation, and each one breaks at least one requirement.
+> Find and fix all of them so that every requirement holds. Keep the public interface described below.
+
+"""
+
+
+def _line_edits(orig: str, small: str) -> list[tuple[int, int, list[str]]]:
+    """Line-level edits (i1, i2, new lines) that turn orig into small, in orig's coordinates."""
+    import difflib
+    a, b = orig.splitlines(keepends=True), small.splitlines(keepends=True)
+    sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
+    return [(i1, i2, b[j1:j2]) for op, i1, i2, j1, j2 in sm.get_opcodes() if op != "equal"]
+
+
+def _apply_edits(orig: str, edits: list) -> str:
+    lines = orig.splitlines(keepends=True)
+    for i1, i2, new in sorted(edits, key=lambda e: e[0], reverse=True):
+        lines[i1:i2] = new
+    return "".join(lines)
+
+
+def multi_bug_draft(parent: Path, out: Path, bugs: int = 3, hi: float = 0.95, min_gap: int = 12,
+                    max_mutants: int = 200) -> Path:
+    """A harder buggy draft: `bugs` independent mutants, at least `min_gap` lines apart, each adding at least one
+    failing feature test on top of the others, none breaking the regression suite. Fixing any one defect alone
+    still leaves failing tests (recorded per defect), so the agent has to find all of them."""
+    from .mutate import added_lines_from_patch, enumerate_mutants
+    cfg = repo_for_task(parent)
+    gold = reference_patch(parent)
+    f2p = _f2p(parent)
+    feat = _feature(parent)
+    rel = f"tests/{feat.name}"
+    wt = _wt(cfg, cfg.name)
+    apply_patch(wt, gold)
+    git(["add", "-A"], wt)
+    git(["-c", "user.email=v@x", "-c", "user.name=v", "commit", "-qm", "reference"], wt)
+    _w(wt / rel, feat.read_text(encoding="utf-8"))
+    p2p_list = json.loads((parent / "tests" / "pass_to_pass.json").read_text(encoding="utf-8"))
+    p2p_files = sorted({t.split("::", 1)[0] for t in p2p_list})
+    ref_out = outcomes(wt, cfg, p2p_files)
+    p2p_ref = [t for t in p2p_list if ref_out.get(t) == "passed"]
+    origs: dict[str, str] = {}
+    chosen: list[dict] = []
+
+    def state(f_rel: str, extra=(), skip=None) -> str:
+        es = [e for c in chosen if c["file"] == f_rel and c is not skip for e in c["_edits"]]
+        return _apply_edits(origs[f_rel], [*es, *extra])
+
+    per_file = []
+    for f_rel, lines in sorted(added_lines_from_patch(gold).items()):
+        if f_rel.endswith(".py") and (wt / f_rel).exists():
+            origs[f_rel] = (wt / f_rel).read_text(encoding="utf-8")
+            ms = [m for m in enumerate_mutants(f_rel, origs[f_rel], lines) if m.operator not in WIP_SKIP_OPS]
+            per_file.append((f_rel, ms))
+    # round-robin across files, striding inside each file, so defects spread over the implementation
+    order, longest = [], max((len(ms) for _, ms in per_file), default=0)
+    for i in range(longest):
+        for f_rel, ms in per_file:
+            if i < len(ms):
+                order.append((f_rel, ms[(i * 7) % len(ms)]))
+    failing_now: set[str] = set()
+    tried, seen = 0, set()
+    for f_rel, m in order:
+        if len(chosen) >= bugs or tried >= max_mutants:
+            break
+        if (f_rel, m.line, m.operator) in seen:
+            continue
+        seen.add((f_rel, m.line, m.operator))
+        if any(c["file"] == f_rel and abs(c["line"] - m.line) < min_gap for c in chosen):
+            continue
+        small = minimal_mutant(origs[f_rel], m.source)
+        if small is None:
+            continue
+        new = _line_edits(origs[f_rel], small)
+        tried += 1
+        _w(wt / f_rel, state(f_rel, new))
+        o = outcomes(wt, cfg, [rel])
+        fail = {t for t in f2p if o.get(t) != "passed"}
+        ok = bool(fail - failing_now) and len(fail) / len(f2p) <= hi
+        if ok:
+            p2p_now = outcomes(wt, cfg, p2p_files)
+            ok = all(p2p_now.get(t) == "passed" for t in p2p_ref)
+        if not ok:
+            _w(wt / f_rel, state(f_rel))
+            continue
+        chosen.append({"file": f_rel, "line": m.line, "operator": m.operator, "description": m.description,
+                       "new_failing": len(fail - failing_now), "_edits": new})
+        failing_now = fail
+    if len(chosen) < bugs:
+        raise RuntimeError(f"{parent.name}: only {len(chosen)} independent mutants among {tried}")
+    for c in chosen:  # fix this defect alone: how many feature tests still fail?
+        _w(wt / c["file"], state(c["file"], skip=c))
+        o = outcomes(wt, cfg, [rel])
+        c["failing_with_only_this_fixed"] = sum(1 for t in f2p if o.get(t) != "passed")
+        _w(wt / c["file"], state(c["file"]))
+    for c in chosen:
+        del c["_edits"]
+    failing = len(failing_now)
+    to_gold = git(["diff", "--no-color", "-R", "--src-prefix=a/", "--dst-prefix=b/", "HEAD", "--", cfg.src_dir], wt)
+    start = git(["diff", "--no-color", cfg.base_commit, "--", cfg.src_dir], wt)
+    git(["checkout", "-q", "--detach", cfg.base_commit], wt, check=False)
+    reset_clean(wt)
+
+    d = _copy(parent, f"{parent.name}-wip-fix-{bugs}bugs", out)
+    _w(d / "environment" / "start.patch", start)
+    df = (d / "environment" / "Dockerfile").read_text(encoding="utf-8")
+    anchor = "&& git config --global --add safe.directory /app\n"
+    assert anchor in df, "unexpected Dockerfile layout"
+    _w(d / "environment" / "Dockerfile", df.replace(anchor, anchor + DOCKER_WIP, 1))
+    _w(d / "solution" / "solution.patch", to_gold)
+    _w(d / "solution" / "from_base.patch", gold)
+    instr = (parent / "instruction.md").read_text(encoding="utf-8")
+    title, rest = instr.split("\n", 1)
+    _w(d / "instruction.md", f"{title}: fix the work in progress\n\n{MULTI_WIP_HEADER.format(n=bugs)}{rest.lstrip()}")
+    _retag(d, "multi_bug_draft", [parent.name], description=f"{title.lstrip('# ').strip()} (fix {bugs} defects in a WIP)",
+           start_feature_tests_failing=failing, task_type="debugging")
+    rec = {"mode": "multi-bug-draft", "parents": [parent.name], "bugs": chosen, "mutants_tried": tried,
+           "feature_tests": len(f2p), "failing_at_start": failing, "start_pass_rate": round(1 - failing / len(f2p), 3)}
+    rec.update(_finish(d))
+    rec["start_state_check"] = rec["seal_check"].get("base")
+    _record(d.name, rec)
+    return d
+
+
 # ---------------------------------------------------------------- compound
 
 def _demote(md: str) -> str:
@@ -412,6 +540,7 @@ def minimal_spec(parent: Path, out: Path) -> Path:
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="taskmint variants")
     ap.add_argument("mode", choices=["buggy-draft", "compound", "minimal-spec"])
+    ap.add_argument("--bugs", type=int, default=1, help="buggy-draft: plant this many independent defects (difficulty knob)")
     ap.add_argument("tasks", nargs="+")
     ap.add_argument("--out", default=str(ROOT / "tasks"))
     a = ap.parse_args(argv)
@@ -420,7 +549,7 @@ def main(argv: list[str]) -> int:
     if a.mode == "compound":
         d = compound(tasks[0], tasks[1], out)
     elif a.mode == "buggy-draft":
-        d = buggy_draft(tasks[0], out)
+        d = buggy_draft(tasks[0], out) if a.bugs == 1 else multi_bug_draft(tasks[0], out, a.bugs)
     else:
         d = minimal_spec(tasks[0], out)
     print(json.dumps({d.name: json.loads(EVIDENCE.read_text(encoding="utf-8"))[d.name]}, indent=1))

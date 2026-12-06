@@ -65,6 +65,7 @@ Click's `Tuple` and multi-value (`nargs > 1`) parameters currently provide no pe
 
 **R10. Environment merging and clean teardown.**
 - `CliRunner.complete` merges `env` over `self.env` (respecting `None` entries to unset keys) and always restores `os.environ` upon exit (even if an exception occurs), never leaking `COMP_WORDS`, `COMP_CWORD`, or the completion instruction variable.
+- In both modes, an exception raised while computing completions (for example by a parameter's `shell_complete` callback) propagates to the caller of `CliRunner.complete`; it is not caught into a `CompletionResult` exit code, unlike `CliRunner.invoke`.
 
 **R11. Backward compatibility.**
 - All existing `shell_completion` public classes, functions, wire output formats, and tests remain unchanged.
