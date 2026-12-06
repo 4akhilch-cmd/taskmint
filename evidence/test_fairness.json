@@ -1,11 +1,11 @@
 {
  "generated_at": "2026-12-06 09:42:50",
- "solve_attempts": 90,
- "failed_hidden_tests": 8,
+ "solve_attempts": 92,
+ "failed_hidden_tests": 9,
  "summary": {
   "solver_bug": 4,
   "overspecified_test": 1,
-  "ambiguous_spec": 3,
+  "ambiguous_spec": 4,
   "untriaged": 0
  },
  "failures": [
@@ -178,6 +178,23 @@
     "explanation": "Two assertions fail. The first (nargs=1 argument set by an eager callback, then an unknown option) is a solver bug: base Click already skips COMMANDLINE-sourced arguments and the spec says to preserve existing behaviour. The second (nargs=2 argument holding a callback-written partial tuple) needs completion_index = len(value) when positional parsing never ran; base Click treats such a tuple as incomplete, but the spec never said which slot index to report. gemini-4-neon (neon-hard-1) inferred it and scored 1.0, so this is borderline; recorded as ambiguous_spec and R3 now states the fallback.",
     "judge": "antigravity:gemini-4-neon (TRIAGE brief, reviewed by hand); full trace in evidence/calibration/opus-1/click-composite-shell-completion-runner/TRIAGE.md"
    }
+  },
+  {
+   "task": "click-composite-shell-completion-runner",
+   "test": "tests/test_feature_composite_shell_completion_runner.py::test_r4_option_completion_without_normalize_func_and_partial_suppression",
+   "failed_by": [
+    "new-11"
+   ],
+   "patches": [
+    "evidence/calibration/new-11/click-composite-shell-completion-runner/solver.patch"
+   ],
+   "triage": {
+    "verdict": "ambiguous_spec",
+    "rule": "R4",
+    "quote": "Any non-`multiple` option already supplied on the command line—via primary spelling, secondary spelling (e.g. `--no-flag` for `--flag/--no-flag`), inline `--opt=val`, or a normalized spelling—has all of its spellings suppressed from further option completions",
+    "explanation": "After `--pair a` (one of two values) the test expects `--pair` to be suppressed. The solver kept Click's own rule (suppress when the parameter source is COMMANDLINE), which is not set while the option is still missing values. The spec lists spellings but never says whether a partly supplied option counts, so both readings are defensible. The solver's notes flagged R4 as the ambiguous sentence. R4 now says a partly supplied option counts.",
+    "judge": "hand triage (traced by running the failing test against the solver's patch)"
+   }
   }
  ],
  "note": "only near-misses (attempts scoring above 0) are triaged per test; attempts that failed outright are listed in outright_failures; when a verdict is ambiguous_spec or overspecified_test the instruction is fixed (the hidden test is kept), and solve attempts made against the old instruction stop counting for that task",
@@ -213,6 +230,11 @@
    "task": "click-composite-shell-completion-runner",
    "rule": "R3",
    "fix": "R3 now states the fallback when positional parsing did not run: a COMMANDLINE-sourced argument counts as 1 consumed value (nargs 1) or len(ctx.params[name]) values (tuple/list), with a worked example. The test was kept, the spec was fixed."
+  },
+  {
+   "task": "click-composite-shell-completion-runner",
+   "rule": "R4",
+   "fix": "R4 now states that an option whose name was given but which still lacks some of its nargs values counts as supplied (suppressed from option completion). The test was kept, the spec was fixed."
   }
  ]
 }

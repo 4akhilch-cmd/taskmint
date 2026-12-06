@@ -1,0 +1,25 @@
+{
+ "click-composite-shell-completion-runner": {
+  "patch_lines": 15061,
+  "instruction_matches_current": false,
+  "graded_at_tasks_commit": "33c724f",
+  "reward": 0.9667,
+  "f2p_passed": 29,
+  "f2p_total": 30,
+  "regressions": 0,
+  "failed_feature_tests": [
+   "tests/test_feature_composite_shell_completion_runner.py::test_r4_option_completion_without_normalize_func_and_partial_suppression"
+  ],
+  "superseded": "instruction revised 2026-12-06 after solver-failure triage (evidence/test_fairness.json spec_fixes)"
+ },
+ "click-union-param-type": {
+  "patch_lines": 13070,
+  "instruction_matches_current": true,
+  "graded_at_tasks_commit": "33c724f",
+  "reward": 1.0,
+  "f2p_passed": 24,
+  "f2p_total": 24,
+  "regressions": 0,
+  "failed_feature_tests": []
+ }
+}

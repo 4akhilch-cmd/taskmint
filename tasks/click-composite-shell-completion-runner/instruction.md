@@ -11,11 +11,11 @@ Click's `Tuple` and multi-value (`nargs > 1`) parameters currently provide no pe
 - **`click.types.Tuple.shell_complete(self, ctx: Context, param: Parameter, incomplete: str) -> list[CompletionItem]`**:
   - Delegates completion to the member `ParamType` at `ctx.completion_index`, or returns `[]` if out of range.
 - **`click.testing.CompletionResult`** (exported from `click.testing`):
-  - `items: list[CompletionItem]` â€” completion suggestions (direct items or parsed from wire stdout).
-  - `values: list[str]` â€” `[item.value for item in items]`.
-  - `formatted: str | None` â€” `None` when `shell is None`; raw UTF-8 wire stdout string when `shell` is set.
-  - `exit_code: int` â€” exit code (`0` in direct mode or CLI completion exit code in wire mode).
-  - `shell: str | None` â€” the `shell` argument passed (`None` or shell name).
+  - `items: list[CompletionItem]` — completion suggestions (direct items or parsed from wire stdout).
+  - `values: list[str]` — `[item.value for item in items]`.
+  - `formatted: str | None` — `None` when `shell is None`; raw UTF-8 wire stdout string when `shell` is set.
+  - `exit_code: int` — exit code (`0` in direct mode or CLI completion exit code in wire mode).
+  - `shell: str | None` — the `shell` argument passed (`None` or shell name).
 - **`click.testing.CliRunner.complete(self, cli: Command, args: str | collections.abc.Sequence[str] | None = None, incomplete: str = "", *, shell: str | None = None, env: collections.abc.Mapping[str, str | None] | None = None, prog_name: str | None = None, **extra: Any) -> CompletionResult`**:
   - Executes shell completion in an isolated environment directly (`shell=None`) or end-to-end through a shell wire protocol (`shell="bash" | "zsh" | "fish" | "powershell"`).
 
@@ -39,7 +39,7 @@ Click's `Tuple` and multi-value (`nargs > 1`) parameters currently provide no pe
 
 **R4. Normalized option matching and non-multiple option suppression.**
 - When `ctx.token_normalize_func` is set, option name completion compares `norm(opt_name).startswith(norm(incomplete))` across both primary and secondary option spellings and returns each matched option's declared spelling.
-- Any non-`multiple` option already supplied on the command lineâ€”via primary spelling, secondary spelling (e.g. `--no-flag` for `--flag/--no-flag`), inline `--opt=val`, or a normalized spellingâ€”has all of its spellings suppressed from further option completions, while `multiple=True` options continue to be suggested.
+- Any non-`multiple` option already supplied on the command line—via primary spelling, secondary spelling (e.g. `--no-flag` for `--flag/--no-flag`), inline `--opt=val`, or a normalized spelling, including an option whose name was given but which has not yet received all of its `nargs` values (e.g. `--pair a` for a two-value option)—has all of its spellings suppressed from further option completions, while `multiple=True` options continue to be suggested.
 
 **R5. `--` sentinel and `Group(chain=True)` transitions.**
 - Once `"--"` appears in `args`, option name completion stops (even when `incomplete` starts with `"-"`) and option value lookback stops at `"--"`; tokens after `"--"` are treated strictly as positional argument tokens advancing argument slots.
@@ -51,7 +51,7 @@ Click's `Tuple` and multi-value (`nargs > 1`) parameters currently provide no pe
 
 **R7. `CliRunner.complete(..., shell=name)` wire-protocol mode.**
 - Validates `shell` against `"bash"`, `"zsh"`, `"fish"`, and `"powershell"`. Any other non-`None` value raises `ValueError` with message `f"Unsupported shell {shell!r}. Expected one of: 'bash', 'fish', 'powershell', 'zsh'."`.
-- Derives Click's completion environment variable from `prog_name` (uppercase, `-` and `.` replaced with `_`, prefixed with `_` and suffixed with `_COMPLETE`), sets it to `f"{shell}_complete"`, sets shell-specific `COMP_WORDS` and `COMP_CWORD` (Fish receives the quoted `incomplete` stringâ€”or `""` when emptyâ€”in `COMP_CWORD`; Bash, Zsh, and PowerShell receive the integer index `str(len(args) + 1)` in `COMP_CWORD`), and invokes `cli.main` end-to-end inside isolation.
+- Derives Click's completion environment variable from `prog_name` (uppercase, `-` and `.` replaced with `_`, prefixed with `_` and suffixed with `_COMPLETE`), sets it to `f"{shell}_complete"`, sets shell-specific `COMP_WORDS` and `COMP_CWORD` (Fish receives the quoted `incomplete` string—or `""` when empty—in `COMP_CWORD`; Bash, Zsh, and PowerShell receive the integer index `str(len(args) + 1)` in `COMP_CWORD`), and invokes `cli.main` end-to-end inside isolation.
 
 **R8. Multi-shell wire stdout parsing.**
 - Wire mode captures raw stdout into `CompletionResult.formatted` and parses it back into `list[CompletionItem]` according to each shell's exact Click protocol (returning `[]` when no items are emitted):

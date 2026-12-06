@@ -1,0 +1,25 @@
+{
+ "task": "click-composite-shell-completion-runner",
+ "checked_at": "2026-12-06 15:58:30",
+ "feature_tests": 30,
+ "f2p": 30,
+ "not_f2p": [],
+ "regressions": [],
+ "upstream_passing": 0,
+ "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+ "requirements": {
+  "R1": 2,
+  "R2": 3,
+  "R3": 6,
+  "R4": 3,
+  "R5": 3,
+  "R6": 2,
+  "R7": 2,
+  "R8": 3,
+  "R9": 2,
+  "R10": 2,
+  "R11": 2
+ },
+ "uncovered_requirements": [],
+ "ok": true
+}

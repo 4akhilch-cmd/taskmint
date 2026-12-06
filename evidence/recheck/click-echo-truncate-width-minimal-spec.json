@@ -1,0 +1,21 @@
+{
+ "task": "click-echo-truncate-width-minimal-spec",
+ "checked_at": "2026-12-06 15:59:12",
+ "feature_tests": 53,
+ "f2p": 53,
+ "not_f2p": [],
+ "regressions": [],
+ "upstream_passing": 0,
+ "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+ "requirements": {
+  "R1": 6,
+  "R2": 11,
+  "R3": 10,
+  "R4": 9,
+  "R5": 4,
+  "R6": 4,
+  "R7": 9
+ },
+ "uncovered_requirements": [],
+ "ok": true
+}

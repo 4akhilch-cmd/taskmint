@@ -312,8 +312,325 @@
    }
   ]
  },
+ "with_module_regression_tests": {
+  "total": 200,
+  "killed": 166,
+  "score": 0.83,
+  "by_operator": {
+   "binop": {
+    "killed": 6,
+    "total": 10
+   },
+   "boolop": {
+    "killed": 5,
+    "total": 6
+   },
+   "cmp": {
+    "killed": 27,
+    "total": 29
+   },
+   "const": {
+    "killed": 61,
+    "total": 85
+   },
+   "drop_not": {
+    "killed": 2,
+    "total": 2
+   },
+   "drop_stmt": {
+    "killed": 41,
+    "total": 44
+   },
+   "negate": {
+    "killed": 21,
+    "total": 21
+   },
+   "return_none": {
+    "killed": 3,
+    "total": 3
+   }
+  },
+  "survivors": [
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 14,
+    "operator": "const",
+    "description": "2 -> 3",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 14,
+    "operator": "const",
+    "description": "3 -> 4",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 14,
+    "operator": "const",
+    "description": "5 -> 6",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 14,
+    "operator": "const",
+    "description": "6 -> 7",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 14,
+    "operator": "const",
+    "description": "7 -> 8",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 14,
+    "operator": "const",
+    "description": "8 -> 9",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 14,
+    "operator": "const",
+    "description": "9 -> 10",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 14,
+    "operator": "const",
+    "description": "53 -> 54",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 19,
+    "operator": "const",
+    "description": "6 -> 7",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 33,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 57,
+    "operator": "binop",
+    "description": "Add -> Sub",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 57,
+    "operator": "const",
+    "description": "1 -> 2",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 57,
+    "operator": "binop",
+    "description": "Add -> Sub",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 64,
+    "operator": "boolop",
+    "description": "And -> Or",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 64,
+    "operator": "binop",
+    "description": "Add -> Sub",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 64,
+    "operator": "const",
+    "description": "1 -> 2",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 64,
+    "operator": "binop",
+    "description": "Add -> Sub",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 72,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 72,
+    "operator": "const",
+    "description": "1 -> 2",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 73,
+    "operator": "const",
+    "description": "30 -> 31",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 73,
+    "operator": "const",
+    "description": "37 -> 38",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 73,
+    "operator": "cmp",
+    "description": "LtE -> Gt",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 73,
+    "operator": "const",
+    "description": "90 -> 91",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 73,
+    "operator": "const",
+    "description": "97 -> 98",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 78,
+    "operator": "const",
+    "description": "1 -> 2",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 79,
+    "operator": "const",
+    "description": "40 -> 41",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 79,
+    "operator": "const",
+    "description": "47 -> 48",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 79,
+    "operator": "cmp",
+    "description": "LtE -> Gt",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 79,
+    "operator": "const",
+    "description": "100 -> 101",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 79,
+    "operator": "const",
+    "description": "107 -> 108",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 81,
+    "operator": "const",
+    "description": "1 -> 2",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 84,
+    "operator": "const",
+    "description": "1 -> 2",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 93,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/_textwrap.py",
+    "line": 93,
+    "operator": "const",
+    "description": "1 -> 2",
+    "killed": false,
+    "detail": "SURVIVED"
+   }
+  ],
+  "extra_tests": [
+   "tests/test_exceptions",
+   "tests/test_formatting.py"
+  ]
+ },
  "score": 0.83,
+ "score_with_regression": 0.83,
  "killed": 166,
- "total": 200,
- "source": "the factory's own mutation run for this task (exported from its run state; matches task.toml mutation_score)"
+ "total": 200
 }

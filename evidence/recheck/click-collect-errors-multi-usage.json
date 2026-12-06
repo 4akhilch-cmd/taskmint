@@ -1,0 +1,24 @@
+{
+ "task": "click-collect-errors-multi-usage",
+ "checked_at": "2026-12-06 15:56:25",
+ "feature_tests": 28,
+ "f2p": 28,
+ "not_f2p": [],
+ "regressions": [],
+ "upstream_passing": 0,
+ "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+ "requirements": {
+  "R1": 4,
+  "R2": 3,
+  "R3": 2,
+  "R4": 4,
+  "R5": 2,
+  "R6": 4,
+  "R7": 3,
+  "R8": 2,
+  "R9": 2,
+  "R10": 2
+ },
+ "uncovered_requirements": [],
+ "ok": true
+}

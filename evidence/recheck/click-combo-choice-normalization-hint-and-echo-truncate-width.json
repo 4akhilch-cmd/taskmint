@@ -1,0 +1,36 @@
+{
+ "task": "click-combo-choice-normalization-hint-and-echo-truncate-width",
+ "checked_at": "2026-12-06 15:57:02",
+ "feature_tests": 85,
+ "f2p": 85,
+ "not_f2p": [],
+ "regressions": [],
+ "upstream_passing": 0,
+ "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+ "requirements": {
+  "R1": 11,
+  "R2": 15,
+  "R3": 20,
+  "R4": 12,
+  "R5": 7,
+  "R6": 8,
+  "R7": 12,
+  "R8": 0,
+  "R9": 0,
+  "R10": 0,
+  "R11": 0,
+  "R12": 0,
+  "R13": 0,
+  "R14": 0
+ },
+ "uncovered_requirements": [
+  "R8",
+  "R9",
+  "R10",
+  "R11",
+  "R12",
+  "R13",
+  "R14"
+ ],
+ "ok": false
+}

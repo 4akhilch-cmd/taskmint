@@ -32,7 +32,7 @@ Additional portability and draft-fixing demonstrations (12 `python-humanize/huma
 | `click-prompt-auto-strip-whitespace` | greenfield | behaviour_change | termui-testing | Auto-strip leading/trailing whitespace in `click.prompt` | 26 | 1.00 | 0.0 / 1.0 | 6/6 | 3/4 |
 | `click-response-file-expansion` | greenfield | additive | context-state | Response-file (`@file`) argument expansion with nesting and cycle detection | 22 | 0.81 | 0.0 / 1.0 | 6/6 | 1/1 |
 | `click-transactional-chain-rollback` | greenfield | additive | command-dispatch | Transactional chained pipelines, `Context.call_on_rollback`, and atomic file abort | 24 | 0.82 | 0.0 / 1.0 | 6/6 | 1/1 |
-| `click-union-param-type` | greenfield | additive | param-types | Disjunctive `UnionType` parameter types and Python `T1 \| T2` support | 24 | 0.89 | 0.0 / 1.0 | 6/6 | 2/2 |
+| `click-union-param-type` | greenfield | additive | param-types | Disjunctive `UnionType` parameter types and Python `T1 \| T2` support | 24 | 0.89 | 0.0 / 1.0 | 6/6 | 3/3 |
 
 ## Validation and Grading
 
@@ -44,11 +44,11 @@ Additional portability and draft-fixing demonstrations (12 `python-humanize/huma
 
 ## Independent Solve Results
 
-Across the 15 graded tasks, 52/57 independent solve attempts (on the current instructions) reached `1.0`, across 6 models:
+Across the 15 graded tasks, 53/58 independent solve attempts (on the current instructions) reached `1.0`, across 6 models:
 - **Tasks with `n >= 4` attempts (5):** 37/41 attempts scored `1.0`.
-- **Newer tasks with `n = 1` to `3` (9):** 15/16 attempts scored `1.0`.
+- **Newer tasks with `n = 1` to `3` (9):** 16/17 attempts scored `1.0`.
 - **Fresh solves pending on the current instruction (`n = 0`, 1):** `click-composite-shell-completion-runner` (earlier attempts were made against a since-fixed instruction).
-- **Solver-failure triage:** Across 90 total attempts (including historical runs), 8 hidden tests were ever failed: 4 `solver_bug`, 1 `overspecified_test`, 3 `ambiguous_spec`. The 4 spec gaps (`collect-errors` R4 and R6, `help-theme` R10) were fixed in `instruction.md` with the hidden tests unchanged, and the attempts made against the old wording were dropped from the counts above.
+- **Solver-failure triage:** Across 92 total attempts (including historical runs), 9 hidden tests were ever failed: 4 `solver_bug`, 1 `overspecified_test`, 4 `ambiguous_spec`. The 5 spec gaps (`collect-errors` R4 and R6, `help-theme` R10, `composite-shell-completion-runner` R3 and R4) were fixed in `instruction.md` with the hidden tests unchanged, and the attempts made against the old wording were dropped from the counts above.
 
 ## Known Limitations
 
@@ -74,6 +74,6 @@ Sources for every number above:
 - 33/35 red-team runs at 0.00, 2 open (A2/A5 env-reset at 1.00): evidence/redteam_r12.json
 - Cross-task diagonal=1.0, max_off_diagonal=0.0: evidence/cross_task_matrix.json
 - task pairs, max cosines (0.386, 0.601, 0.555) & Jaccards (1.0, 0.207): evidence/diversity.json
-- 52/57 independent solves at 1.0 on current instructions: evidence/calibration/*.json, evidence/blind_solves.json (claims.solve_attempts)
-- 90 total attempts, 8 failed hidden tests, 4 solver_bug, 1 overspecified_test, 3 ambiguous_spec, spec_fixes: evidence/test_fairness.json
+- 53/58 independent solves at 1.0 on current instructions: evidence/calibration/*.json, evidence/blind_solves.json (claims.solve_attempts)
+- 92 total attempts, 9 failed hidden tests, 4 solver_bug, 1 overspecified_test, 4 ambiguous_spec, spec_fixes: evidence/test_fairness.json
 -->

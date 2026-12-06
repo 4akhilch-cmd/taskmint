@@ -1,0 +1,24 @@
+{
+ "task": "click-help-theme-sgr-wrapping",
+ "checked_at": "2026-12-06 15:59:53",
+ "feature_tests": 24,
+ "f2p": 24,
+ "not_f2p": [],
+ "regressions": [],
+ "upstream_passing": 0,
+ "upstream_commit": "08b803cf32ceb2ae6a772c62d5da42757a897d44",
+ "requirements": {
+  "R1": 2,
+  "R2": 3,
+  "R3": 2,
+  "R4": 2,
+  "R5": 3,
+  "R6": 3,
+  "R7": 2,
+  "R8": 3,
+  "R9": 2,
+  "R10": 2
+ },
+ "uncovered_requirements": [],
+ "ok": true
+}
