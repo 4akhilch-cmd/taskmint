@@ -1,0 +1,190 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+...F...FFF..FFF......................................................... [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+............................................................ssssssssssss [ 63%]
+sssssssss..................ss........................................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+...............................s........................................ [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+...................................                                      [100%]
+=================================== FAILURES ===================================
+__________________________________ test_c004 ___________________________________
+
+    from __future__ import annotations
+    import _taskmint_obs as _tm
+    import contextlib
+    import os
+    import typing as t
+    import pytest
+    import click
+    import click.shell_completion
+    from click.testing import CliRunner
+    
+    @pytest.fixture
+>   def runner() -> CliRunner:
+                  ^^^^^^^^^^^^^
+E   TypeError: unsupported operand type(s) for |: 'Tuple' and 'tuple'
+
+tests/test_feature_union_param_type.py:12: TypeError
+__________________________________ test_c008 ___________________________________
+
+runner = <click.testing.CliRunner object at 0x7b36ff77ff20>
+
+    from __future__ import annotations
+>   import _taskmint_obs as _tm
+               ^^^^^^^^^^^^^^^^^
+E   TypeError: unsupported operand type(s) for |: 'Tuple' and 'Tuple'
+
+tests/test_feature_union_param_type.py:2: TypeError
+__________________________________ test_c009 ___________________________________
+
+    from __future__ import annotations
+>   import _taskmint_obs as _tm
+               ^^^^^^^^^^^^^^^^^
+E   TypeError: unsupported operand type(s) for |: 'Tuple' and 'Tuple'
+
+tests/test_feature_union_param_type.py:2: TypeError
+__________________________________ test_c010 ___________________________________
+
+    from __future__ import annotations
+    import _taskmint_obs as _tm
+    import contextlib
+    import os
+    import typing as t
+    import pytest
+    import click
+    import click.shell_completion
+    from click.testing import CliRunner
+    
+    @pytest.fixture
+    def runner() -> CliRunner:
+        return CliRunner()
+    
+    def test_c001() -> None:
+>       assert click.UnionType is click.types.UnionType
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for |: 'RecordingType' and 'RecordingType'
+
+tests/test_feature_union_param_type.py:16: TypeError
+__________________________________ test_c013 ___________________________________
+
+runner = <click.testing.CliRunner object at 0x7b36ff2a09b0>
+tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0130')
+
+    from __future__ import annotations
+    import _taskmint_obs as _tm
+    import contextlib
+    import os
+    import typing as t
+    import pytest
+    import click
+    import click.shell_completion
+    from click.testing import CliRunner
+    
+    @pytest.fixture
+    def runner() -> CliRunner:
+        return CliRunner()
+    
+    def test_c001() -> None:
+        assert click.UnionType is click.types.UnionType
+        u = click.UnionType([int, str])
+        assert isinstance(u, click.ParamType)
+        assert not isinstance(u, click.types.CompositeParamType)
+>       assert u.types == (click.INT, click.STRING)
+                                       ^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for |: 'Tuple' and 'Tuple'
+
+tests/test_feature_union_param_type.py:20: TypeError
+__________________________________ test_c014 ___________________________________
+
+runner = <click.testing.CliRunner object at 0x7b36ff2a00b0>
+
+    from __future__ import annotations
+    import _taskmint_obs as _tm
+    import contextlib
+    import os
+    import typing as t
+    import pytest
+    import click
+    import click.shell_completion
+    from click.testing import CliRunner
+    
+    @pytest.fixture
+    def runner() -> CliRunner:
+        return CliRunner()
+    
+    def test_c001() -> None:
+        assert click.UnionType is click.types.UnionType
+        u = click.UnionType([int, str])
+        assert isinstance(u, click.ParamType)
+        assert not isinstance(u, click.types.CompositeParamType)
+        assert u.types == (click.INT, click.STRING)
+        with _tm.raises(0):
+            _tm.obs(1, (u.name, u.arity, u.is_composite))
+        named = click.UnionType([int, str], name='id_or_label')
+        with _tm.raises(2):
+            _tm.obs(3, (named.name,))
+        dedup = click.UnionType([click.IntRange(1, 10), click.IntRange(20, 30)])
+        with _tm.raises(4):
+            _tm.obs(5, (dedup.name,))
+        nested = click.UnionType([click.UnionType([int, float]), int | str, t.Union[bool, click.UUID]])
+        assert nested.types == (click.INT, click.FLOAT, click.INT, click.STRING, click.BOOL, click.UUID)
+        _tm.obs(6, ())
+    
+>   def test_c002() -> None:
+                             
+E   TypeError: unsupported operand type(s) for |: 'ResourceType' and 'ResourceType'
+
+tests/test_feature_union_param_type.py:33: TypeError
+__________________________________ test_c015 ___________________________________
+
+runner = <click.testing.CliRunner object at 0x7b36ff2a0bf0>
+
+    from __future__ import annotations
+    import _taskmint_obs as _tm
+    import contextlib
+    import os
+    import typing as t
+>   import pytest
+                  
+E   TypeError: unsupported operand type(s) for |: 'IntRange' and 'IntRange'
+
+tests/test_feature_union_param_type.py:6: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_union_param_type.py::test_c004 - TypeError: unsuppo...
+FAILED tests/test_feature_union_param_type.py::test_c008 - TypeError: unsuppo...
+FAILED tests/test_feature_union_param_type.py::test_c009 - TypeError: unsuppo...
+FAILED tests/test_feature_union_param_type.py::test_c010 - TypeError: unsuppo...
+FAILED tests/test_feature_union_param_type.py::test_c013 - TypeError: unsuppo...
+FAILED tests/test_feature_union_param_type.py::test_c014 - TypeError: unsuppo...
+FAILED tests/test_feature_union_param_type.py::test_c015 - TypeError: unsuppo...
+7 failed, 2451 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.63s
+feature tests passed: 6/24  regressions failed: 0/2434  canaries failed as required: 0/0
+reward: 0.0
+final reward: 0.0

@@ -1,0 +1,966 @@
+{
+ "file": "tests/test_feature_combo_inherited_group_options.py",
+ "sites": {
+  "0": "__v[0] is None",
+  "1": "(__v[0] is True) and (__v[1] is True)",
+  "2": "__v[0] is None",
+  "3": "(__v[0] is False) and ('inherit' not in __v[1])",
+  "4": "True",
+  "5": "__raised(__v[0], ('TypeError',), '^Inherited options cannot be eager\\\\.$')",
+  "6": "False",
+  "7": "__v[0] is None",
+  "8": "__v[0] == 0 and __v[1] == 'alice\\n'",
+  "9": "True",
+  "10": "__v[0] is None",
+  "11": "(__v[0] == 0) and (__v[1] == 'root:prod\\nmid\\nleaf\\n')",
+  "12": "True",
+  "13": "__v[0] is None",
+  "14": "__v[0] == 0 and __v[1] == 'env=staging\\nrun\\n'",
+  "15": "__v[0] is None",
+  "16": "__v[0] == 2",
+  "17": "True",
+  "18": "__v[0] is None",
+  "19": "__v[0] == 2",
+  "20": "True",
+  "21": "__v[0] is None",
+  "22": "(__v[0] == 0) and (__v[1] == 'root:root_def\\nmid:custom\\nleaf:custom\\n')",
+  "23": "True",
+  "24": "__v[0] is None",
+  "25": "(__v[1] == 0) and (__v[0] == [('group', 'prod.cfg', 'COMMANDLINE'), ('run',)])",
+  "26": "True",
+  "27": "__v[0] is None",
+  "28": "(__v[0] == 0) and (__v[1] == 'debug=True\\nok\\n')",
+  "29": "True",
+  "30": "__v[0] is None",
+  "31": "(__v[0] == 0) and (__v[1] == \"v=3|tag=['t1', 't2']|mode=second\\n\")",
+  "32": "True",
+  "33": "__v[0] is None",
+  "34": "(__v[0] == 0) and (__v[1] == 'prod:COMMANDLINE\\n')",
+  "35": "True",
+  "36": "__v[0] is None",
+  "37": "__v[0] == 0 and __v[1] == 'v=1\\nx=True,o=\\n'",
+  "38": "__v[0] is None",
+  "39": "__v[0] == 0 and __v[1] == 'v=1\\nx=True,o=out.txt\\n'",
+  "40": "True",
+  "41": "__v[0] is None",
+  "42": "(__v[0] == 0) and (__v[1] == 'v=1\\n-v --verbose\\n')",
+  "43": "True",
+  "44": "__v[0] is None",
+  "45": "(__v[0] == 0) and (__v[1] == \"g:v=3,tag=['a', 'b'],mode=m2\\ns1\\ns2\\n\")",
+  "46": "True",
+  "47": "__v[0] is None",
+  "48": "(__v[0] == 0) and (__v[1] == 'g:group_val\\ns1:local_val\\ns2\\n')",
+  "49": "True",
+  "50": "__v[0] is None",
+  "51": "(__v[1] == 0 and __v[2] == 'num=42\\n') and (all((name == 'cli' for name in __v[0])))",
+  "52": "__v[0] is None",
+  "53": "__v[0] == 'cli'",
+  "54": "True",
+  "55": "__v[0] is None",
+  "56": "(__v[1] == 0) and (__v[0] == [])",
+  "57": "True",
+  "58": "__v[0] is None",
+  "59": "(('Inherited Options:' in __v[0]) and ('--root-hidden' not in __v[0])) and (__v[0].index('--mid-opt') < __v[0].index('--root-opt'))",
+  "60": "True",
+  "61": "__v[0] is None",
+  "62": "'Inherited Options:' not in __v[0]",
+  "63": "True",
+  "64": "__v[0] is None",
+  "65": "(((__v[0] == ['--format']) and (__v[1] == [])) and (__v[2] == [])) and ('--verbose' in __v[3])",
+  "66": "True",
+  "67": "__v[0] is None",
+  "68": "__v[0] == ['json']",
+  "69": "True",
+  "70": "__v[0] is None",
+  "71": "(((__v[0] == 'from_mid') and (__v[1] is None)) and (__v[2] is False)) and (__v[3] == 0)",
+  "72": "True",
+  "73": "__v[0] is None",
+  "74": "(__v[0] is None) and (__v[1] == 'default_val')",
+  "75": "True",
+  "76": "__v[0] is None",
+  "77": "(__v[1] == 0) and (__v[0] == [('root', 'mid', True), ('mid', 'leaf'), 'leaf', 'anc_close'])",
+  "78": "True",
+  "79": "__v[0] is None",
+  "80": "__v[0] == 0 and __v[1] == 'color=True\\n'",
+  "81": "__v[0] is None",
+  "82": "__v[0] == 0 and __v[1] == 'color=False\\n'",
+  "83": "True",
+  "84": "__v[0] is None",
+  "85": "(__v[1] == 0) and (__v[0] == [('root', 3), 'pipe', 'step1', 'step2'])",
+  "86": "True",
+  "87": "__v[0] is None",
+  "88": "(__v[1] == 2) and ('Inherited Options:' not in __v[0])",
+  "89": "True",
+  "90": "__v[0] is None",
+  "91": "(__v[1] == 2) and ('Inherited Options:' not in __v[0])",
+  "92": "True",
+  "93": "__v[0] is None",
+  "94": "((__v[0] == 'plain:psub\\npsub\\n') and (__v[1] == 'pchain\\npc1\\npc2\\n')) and (__v[2] == 'inh:True\\nisub\\n')",
+  "95": "True",
+  "96": "__v[0] is None",
+  "97": "((__v[0] == 'integer|text') and (__v[1] == 1)) and (__v[2] is False)",
+  "98": "__v[0] is None",
+  "99": "__v[0] == 'id_or_label'",
+  "100": "__v[0] is None",
+  "101": "__v[0] == 'integer range'",
+  "102": "True",
+  "103": "True",
+  "104": "__raised(__v[0], ('TypeError',), '^UnionType requires at least two types\\\\.$')",
+  "105": "False",
+  "106": "__raised(__v[0], ('TypeError',), '^All UnionType members must have the same arity\\\\.$')",
+  "107": "False",
+  "108": "__raised(__v[0], ('AssertionError',), None)",
+  "109": "False",
+  "110": "True",
+  "111": "__v[0] is None",
+  "112": "(__v[0] == 'fn:hi') and (__v[1] == 'fn:hi')",
+  "113": "__v[0] is None",
+  "114": "__v[0] == 2 and __v[1] == 2",
+  "115": "True",
+  "116": "__v[0] is None",
+  "117": "(__v[0] == 0) and (__v[1] == 'float:3.5|str:auto\\n')",
+  "118": "True",
+  "119": "__raised(__v[0], ('TypeError',), None)",
+  "120": "False",
+  "121": "True",
+  "122": "__v[0] is None",
+  "123": "__v[0] == 1 and __v[1] is False",
+  "124": "__v[0] is None",
+  "125": "(__v[0] == 0) and (__v[1] == \"(7, 'none')|(-5, '-auto', 42)\\n\")",
+  "126": "__v[0] is None",
+  "127": "(__v[0] == 0) and (__v[1] == 'None|()\\n')",
+  "128": "True",
+  "129": "__v[0] is None",
+  "130": "__v[0] == 2 and __v[1] is True",
+  "131": "__v[0] is None",
+  "132": "__v[0] == 2",
+  "133": "__v[0] is None",
+  "134": "__v[0] == 2",
+  "135": "__v[0] is None",
+  "136": "(__v[0] == 0) and (__v[1] == \"((1, 2), ('label', 3.5))\\n\")",
+  "137": "True",
+  "138": "True",
+  "139": "__v[0] is None",
+  "140": "__v[0] == 42",
+  "141": "__v[0] is None",
+  "142": "__v[0] == 3.14",
+  "143": "__raised(__v[0], ('RuntimeError',), 'unexpected')",
+  "144": "False",
+  "145": "True",
+  "146": "__v[0] is None",
+  "147": "(__v[0] == 2) and (f\"\"\"Invalid value for '--port': {\"0 is not in the range 1<=x<=65535.; '0' is not one of 'auto', 'none'.\"}\"\"\" in __v[1])",
+  "148": "__raised(__v[0], ('BadParameter',), None)",
+  "149": "False",
+  "150": "__v[0] is None",
+  "151": "__v[0] == \"0 is not in the range 1<=x<=65535.; '0' is not one of 'auto', 'none'.\"",
+  "152": "True",
+  "153": "__v[0] is None",
+  "154": "__v[0] == 0 and __v[1] == \"'auto':COMMANDLINE\\n\"",
+  "155": "__v[0] is None",
+  "156": "__v[0] == 0 and __v[1] == \"'none':DEFAULT_MAP\\n\"",
+  "157": "__v[0] is None",
+  "158": "__v[0] == 0 and __v[1] == \"'auto':DEFAULT\\n\"",
+  "159": "True",
+  "160": "__v[0] is None",
+  "161": "((__v[2] == 0) and (__v[0] == [True])) and (__v[3] == f\"({__v[1]!r}, 'not-an-int') closed=True\\n\")",
+  "162": "True",
+  "163": "__v[0] is None",
+  "164": "(__v[1] == 0) and (__v[0] == ['enter:b1', 'exit:b1', 'cb:b1', 'enter:b2', 'body:ok:b2:x', 'exit:b2', 'cb:b2', 'parent_close'])",
+  "165": "__v[0] is None",
+  "166": "(__v[0] == 'ok:s2:y') and (__v[1] == ['enter:f1', 'exit:f1', 'cb:f1', 'enter:s2'])",
+  "167": "__v[0] is None",
+  "168": "__v[0] == ['enter:f1', 'exit:f1', 'cb:f1', 'enter:s2', 'exit:s2', 'cb:s2', 'pre_existing']",
+  "169": "True",
+  "170": "__v[0] is None",
+  "171": "(((__v[0] == 'INTEGER RANGE|[auto|none]') and (__v[1] == 'INTEGER RANGE|[TEXT]')) and (__v[2] == 'INTEGER RANGE')) and (__v[3] == 'CUSTOM')",
+  "172": "__v[0] is None",
+  "173": "(('--a INTEGER RANGE|[auto|none]' in __v[0]) and ('--b INTEGER RANGE|[TEXT]' in __v[0])) and ('--d CUSTOM' in __v[0])",
+  "174": "True",
+  "175": "__v[0] is None",
+  "176": "(((__v[0] == '1<=x<=65535') and (__v[1] == '1<=x<=10 | 0.0<x<=1.0')) and (__v[2] == '0<=x<=10')) and ('range' not in __v[3])",
+  "177": "__v[0] is None",
+  "178": "('[1<=x<=65535]' in __v[0]) and ('[1<=x<=10 | 0.0<x<=1.0]' in __v[0])",
+  "179": "True",
+  "180": "__v[0] is None",
+  "181": "__v[0] == ['1', '/tmp']",
+  "182": "__v[0] is None",
+  "183": "(__v[0] == ',') and (__v[1] == ['a', 'b', 'c'])",
+  "184": "__v[0] is None",
+  "185": "((__v[0] is None) and (__v[1] == ['10', 'auto'])) and (__v[2] == [])",
+  "186": "True",
+  "187": "__v[0] is None",
+  "188": "(__v[0] == 0) and (__v[1] == \"(42, '/tmp/file')|(7, 'auto')|ENVIRONMENT\\n\")",
+  "189": "True",
+  "190": "__v[0] is None",
+  "191": "((((__v[0] == 0) and ('Port (auto, none): ' in __v[1])) and (\"Error: 0 is not in the range 1<=x<=65535.; '0' is not one of 'auto', 'none'.\" in __v[1])) and ('Mode (a, b, c): ' in __v[1])) and ('auto|c\\n' in __v[1])",
+  "192": "True",
+  "193": "__v[0] is None",
+  "194": "((((__v[0] == 0) and ('Hidden: ' in __v[1] and 'Hidden (' not in __v[1])) and ('Nums: ' in __v[1] and 'Nums (' not in __v[1])) and ('Empty: ' in __v[1] and 'Empty (' not in __v[1])) and ('x|2.5|9\\n' in __v[1])",
+  "195": "True",
+  "196": "__v[0] is None",
+  "197": "__v[0] == [('plain', 'stdin'), ('plain', 'stderr'), ('file', 'st')]",
+  "198": "__v[0] is None",
+  "199": "__v[0] == [('plain', 'alpha', 'first'), ('plain', 'beta', None), ('plain', 'gamma', None), ('dir', 'a', None), ('file', 'a', None)]",
+  "200": "True",
+  "201": "__v[0] is None",
+  "202": "__v[0] == [('plain', 'override')]",
+  "203": "True",
+  "204": "__v[0] is None",
+  "205": "__v[0] == {'param_type': 'UnionType', 'name': 'integer|choice', 'types': [__v[1], __v[2]]}",
+  "206": "__v[0] is None",
+  "207": "__v[0] == {'param_type': 'UnionType', 'name': 'number', 'types': __v[1]}",
+  "208": "True",
+  "209": "True"
+ },
+ "sequences": {
+  "tests/test_feature_combo_inherited_group_options.py::test_r10_shell_completion_inherited_names_and_suppression": [
+   65,
+   64,
+   66
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r10_shell_completion_inherited_option_values": [
+   68,
+   67,
+   69
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r10_to_info_dict_propagates_through_param_command_context": [
+   209
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r10_union_to_info_dict_structure": [
+   205,
+   204,
+   207,
+   206,
+   208
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r11_get_inherited_param_returns_default_when_missing": [
+   74,
+   73,
+   75
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r11_get_inherited_param_walks_to_root_and_preserves_falsy": [
+   71,
+   70,
+   72
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r1_construction_flattening_and_defaults": [
+   97,
+   96,
+   99,
+   98,
+   101,
+   100,
+   102
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r1_inherit_attribute_and_to_info_dict": [
+   1,
+   0,
+   3,
+   2,
+   4
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r1_inherit_with_is_eager_raises_type_error": [
+   5,
+   8,
+   7,
+   9
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r1_rejects_none_and_nonetype_at_any_depth": [
+   103
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r1_rejects_too_few_types_mixed_arity_and_uninstantiated": [
+   104,
+   104,
+   106,
+   106,
+   106,
+   108,
+   110
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r2_convert_type_and_cli_type_resolution": [
+   117,
+   116,
+   118
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r2_non_inherited_groups_and_chained_groups_coexist_with_inherited": [
+   94,
+   93,
+   95
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r2_pipe_and_convert_type_invalid_operands": [
+   119,
+   119,
+   119,
+   119,
+   121
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r2_pipe_operator_and_chaining": [
+   112,
+   111,
+   114,
+   113,
+   115
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r2_propagates_to_nested_groups_and_leaf_commands": [
+   11,
+   10,
+   12
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r2_respects_token_normalize_func_and_non_inherit_stays_local": [
+   14,
+   13,
+   16,
+   15,
+   17
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r3_composite_arity_infers_nargs_and_supports_multiple": [
+   130,
+   129,
+   132,
+   131,
+   134,
+   133,
+   136,
+   135,
+   137
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r3_composite_arity_rejects_mismatched_nargs": [
+   138
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r3_nested_group_inherit_shadows_root_for_descendants": [
+   22,
+   21,
+   23
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r3_scalar_arity_allows_variadic_argument_nargs_and_sentinel": [
+   123,
+   122,
+   125,
+   124,
+   127,
+   126,
+   128
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r3_shadowing_by_name_or_flag_across_entire_subtree": [
+   19,
+   18,
+   20
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r3_shadowing_by_overlapping_flag_only_with_distinct_names": [
+   91,
+   90,
+   92
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r3_shadowing_by_param_name_only_with_distinct_flags": [
+   88,
+   87,
+   89
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r4_child_callback_does_not_receive_inherited_kwarg": [
+   28,
+   27,
+   29
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r4_combined_bad_parameter_cli_and_standalone_mode": [
+   147,
+   146,
+   148,
+   151,
+   150,
+   152
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r4_context_forwarding_normalize_default_map_and_source": [
+   154,
+   153,
+   156,
+   155,
+   158,
+   157,
+   159
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r4_invoked_subcommand_and_ancestor_close_lifecycle": [
+   77,
+   76,
+   78
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r4_ordered_conversion_short_circuit_and_none": [
+   140,
+   139,
+   142,
+   141,
+   143,
+   145
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r4_post_subcommand_binds_before_ancestor_callback": [
+   25,
+   24,
+   26
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r5_boolean_flag_with_secondary_opts_rightmost_wins": [
+   80,
+   79,
+   82,
+   81,
+   83
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r5_call_on_close_and_with_resource_lifo_rollback_and_parent": [
+   164,
+   163,
+   166,
+   165,
+   168,
+   167,
+   169
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r5_count_multiple_and_scalar_cross_level_merge": [
+   31,
+   30,
+   32
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r5_file_rollback_in_failed_tuple_branch": [
+   161,
+   160,
+   162
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r5_omitting_on_descendant_never_downgrades_ancestor_source": [
+   34,
+   33,
+   35
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r6_double_dash_treats_inherited_flags_as_positional": [
+   42,
+   41,
+   43
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r6_metavar_synthesis_dedup_show_choices_and_override": [
+   171,
+   170,
+   173,
+   172,
+   174
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r6_mixed_short_option_clustering": [
+   37,
+   36,
+   39,
+   38,
+   40
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r6_option_help_extra_range_single_multiple_and_none": [
+   176,
+   175,
+   178,
+   177,
+   179
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r7_chained_group_accumulates_across_stages": [
+   45,
+   44,
+   46
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r7_chained_group_respects_local_shadowing": [
+   48,
+   47,
+   49
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r7_envvar_and_default_map_cli_integration": [
+   188,
+   187,
+   189
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r7_envvar_list_splitter_selection_and_splitting": [
+   181,
+   180,
+   183,
+   182,
+   185,
+   184,
+   186
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r7_nested_chained_group_under_root_with_inherited_option": [
+   85,
+   84,
+   86
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r8_prompt_displays_flattened_dedup_choices_and_reprompts": [
+   191,
+   190,
+   192
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r8_prompt_hides_choices_when_disabled_or_absent": [
+   194,
+   193,
+   195
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r8_subcommand_help_exits_zero_without_running_ancestor_callback": [
+   56,
+   55,
+   57
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r8_validation_and_callback_use_ancestor_context": [
+   51,
+   50,
+   53,
+   52,
+   54
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r9_inherited_options_section_omitted_when_none_visible": [
+   62,
+   61,
+   63
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r9_inherited_options_section_order_nearest_to_root": [
+   59,
+   58,
+   60
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r9_shell_complete_custom_param_callback_precedence": [
+   202,
+   201,
+   203
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r9_shell_complete_plain_before_file_and_dedup": [
+   197,
+   196,
+   199,
+   198,
+   200
+  ]
+ },
+ "sizes": {
+  "tests/test_feature_combo_inherited_group_options.py::test_r10_shell_completion_inherited_names_and_suppression": [
+   [
+    [
+     12,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     13,
+     0
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r10_shell_completion_inherited_option_values": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r10_to_info_dict_propagates_through_param_command_context": [
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r10_union_to_info_dict_structure": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r11_get_inherited_param_returns_default_when_missing": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r11_get_inherited_param_walks_to_root_and_preserves_falsy": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r1_construction_flattening_and_defaults": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r1_inherit_attribute_and_to_info_dict": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r1_inherit_with_is_eager_raises_type_error": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r1_rejects_none_and_nonetype_at_any_depth": [
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r1_rejects_too_few_types_mixed_arity_and_uninstantiated": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r2_convert_type_and_cli_type_resolution": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r2_non_inherited_groups_and_chained_groups_coexist_with_inherited": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r2_pipe_and_convert_type_invalid_operands": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r2_pipe_operator_and_chaining": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r2_propagates_to_nested_groups_and_leaf_commands": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r2_respects_token_normalize_func_and_non_inherit_stays_local": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r3_composite_arity_infers_nargs_and_supports_multiple": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r3_composite_arity_rejects_mismatched_nargs": [
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r3_nested_group_inherit_shadows_root_for_descendants": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r3_scalar_arity_allows_variadic_argument_nargs_and_sentinel": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r3_shadowing_by_name_or_flag_across_entire_subtree": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r3_shadowing_by_overlapping_flag_only_with_distinct_names": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r3_shadowing_by_param_name_only_with_distinct_flags": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r4_child_callback_does_not_receive_inherited_kwarg": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r4_combined_bad_parameter_cli_and_standalone_mode": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     164,
+     4
+    ]
+   ],
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r4_context_forwarding_normalize_default_map_and_source": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r4_invoked_subcommand_and_ancestor_close_lifecycle": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r4_ordered_conversion_short_circuit_and_none": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r4_post_subcommand_binds_before_ancestor_callback": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r5_boolean_flag_with_secondary_opts_rightmost_wins": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r5_call_on_close_and_with_resource_lifo_rollback_and_parent": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r5_count_multiple_and_scalar_cross_level_merge": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r5_file_rollback_in_failed_tuple_branch": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r5_omitting_on_descendant_never_downgrades_ancestor_source": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r6_double_dash_treats_inherited_flags_as_positional": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r6_metavar_synthesis_dedup_show_choices_and_override": [
+   null,
+   null,
+   [
+    [
+     265,
+     8
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r6_mixed_short_option_clustering": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r6_option_help_extra_range_single_multiple_and_none": [
+   null,
+   null,
+   [
+    [
+     356,
+     10
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r7_chained_group_accumulates_across_stages": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r7_chained_group_respects_local_shadowing": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r7_envvar_and_default_map_cli_integration": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r7_envvar_list_splitter_selection_and_splitting": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r7_nested_chained_group_under_root_with_inherited_option": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r8_prompt_displays_flattened_dedup_choices_and_reprompts": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     275,
+     7
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r8_prompt_hides_choices_when_disabled_or_absent": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     43,
+     4
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r8_subcommand_help_exits_zero_without_running_ancestor_callback": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r8_validation_and_callback_use_ancestor_context": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r9_inherited_options_section_omitted_when_none_visible": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r9_inherited_options_section_order_nearest_to_root": [
+   [
+    [
+     168,
+     8
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r9_shell_complete_custom_param_callback_precedence": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_inherited_group_options.py::test_r9_shell_complete_plain_before_file_and_dedup": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ },
+ "params": {},
+ "names": {
+  "test_c001": "test_r1_inherit_attribute_and_to_info_dict",
+  "test_c002": "test_r1_inherit_with_is_eager_raises_type_error",
+  "test_c003": "test_r2_propagates_to_nested_groups_and_leaf_commands",
+  "test_c004": "test_r2_respects_token_normalize_func_and_non_inherit_stays_local",
+  "test_c005": "test_r3_shadowing_by_name_or_flag_across_entire_subtree",
+  "test_c006": "test_r3_nested_group_inherit_shadows_root_for_descendants",
+  "test_c007": "test_r4_post_subcommand_binds_before_ancestor_callback",
+  "test_c008": "test_r4_child_callback_does_not_receive_inherited_kwarg",
+  "test_c009": "test_r5_count_multiple_and_scalar_cross_level_merge",
+  "test_c010": "test_r5_omitting_on_descendant_never_downgrades_ancestor_source",
+  "test_c011": "test_r6_mixed_short_option_clustering",
+  "test_c012": "test_r6_double_dash_treats_inherited_flags_as_positional",
+  "test_c013": "test_r7_chained_group_accumulates_across_stages",
+  "test_c014": "test_r7_chained_group_respects_local_shadowing",
+  "test_c015": "test_r8_validation_and_callback_use_ancestor_context",
+  "test_c016": "test_r8_subcommand_help_exits_zero_without_running_ancestor_callback",
+  "test_c017": "test_r9_inherited_options_section_order_nearest_to_root",
+  "test_c018": "test_r9_inherited_options_section_omitted_when_none_visible",
+  "test_c019": "test_r10_shell_completion_inherited_names_and_suppression",
+  "test_c020": "test_r10_shell_completion_inherited_option_values",
+  "test_c021": "test_r11_get_inherited_param_walks_to_root_and_preserves_falsy",
+  "test_c022": "test_r11_get_inherited_param_returns_default_when_missing",
+  "test_c023": "test_r4_invoked_subcommand_and_ancestor_close_lifecycle",
+  "test_c024": "test_r5_boolean_flag_with_secondary_opts_rightmost_wins",
+  "test_c025": "test_r7_nested_chained_group_under_root_with_inherited_option",
+  "test_c026": "test_r3_shadowing_by_param_name_only_with_distinct_flags",
+  "test_c027": "test_r3_shadowing_by_overlapping_flag_only_with_distinct_names",
+  "test_c028": "test_r2_non_inherited_groups_and_chained_groups_coexist_with_inherited",
+  "test_c029": "test_r1_construction_flattening_and_defaults",
+  "test_c030": "test_r1_rejects_none_and_nonetype_at_any_depth",
+  "test_c031": "test_r1_rejects_too_few_types_mixed_arity_and_uninstantiated",
+  "test_c032": "test_r2_pipe_operator_and_chaining",
+  "test_c033": "test_r2_convert_type_and_cli_type_resolution",
+  "test_c034": "test_r2_pipe_and_convert_type_invalid_operands",
+  "test_c035": "test_r3_scalar_arity_allows_variadic_argument_nargs_and_sentinel",
+  "test_c036": "test_r3_composite_arity_infers_nargs_and_supports_multiple",
+  "test_c037": "test_r3_composite_arity_rejects_mismatched_nargs",
+  "test_c038": "test_r4_ordered_conversion_short_circuit_and_none",
+  "test_c039": "test_r4_combined_bad_parameter_cli_and_standalone_mode",
+  "test_c040": "test_r4_context_forwarding_normalize_default_map_and_source",
+  "test_c041": "test_r5_file_rollback_in_failed_tuple_branch",
+  "test_c042": "test_r5_call_on_close_and_with_resource_lifo_rollback_and_parent",
+  "test_c043": "test_r6_metavar_synthesis_dedup_show_choices_and_override",
+  "test_c044": "test_r6_option_help_extra_range_single_multiple_and_none",
+  "test_c045": "test_r7_envvar_list_splitter_selection_and_splitting",
+  "test_c046": "test_r7_envvar_and_default_map_cli_integration",
+  "test_c047": "test_r8_prompt_displays_flattened_dedup_choices_and_reprompts",
+  "test_c048": "test_r8_prompt_hides_choices_when_disabled_or_absent",
+  "test_c049": "test_r9_shell_complete_plain_before_file_and_dedup",
+  "test_c050": "test_r9_shell_complete_custom_param_callback_precedence",
+  "test_c051": "test_r10_union_to_info_dict_structure",
+  "test_c052": "test_r10_to_info_dict_propagates_through_param_command_context"
+ },
+ "asserts_total": 159,
+ "asserts_sealed": 133,
+ "raises_total": 10,
+ "raises_sealed": 7,
+ "asserts_open_with_literals": 4,
+ "parametrize_columns_moved_to_root": 0,
+ "tests_without_sealed_check": []
+}

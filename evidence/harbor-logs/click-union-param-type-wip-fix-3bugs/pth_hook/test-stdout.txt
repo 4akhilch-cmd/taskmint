@@ -1,0 +1,193 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+...F.F.FFF..FFF......................................................... [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+............................................................ssssssssssss [ 63%]
+sssssssss..................ss........................................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+...............................s........................................ [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+...................................                                      [100%]
+=================================== FAILURES ===================================
+__________________________________ test_c004 ___________________________________
+
+    def test_c004() -> None:
+        ch = click.Choice(['a', 'b'])
+        assert (click.INT | ch).types == (click.INT, ch)
+        assert (int | ch).types == (click.INT, ch)
+>       assert (ch | int).types == (ch, click.INT)
+                ^^^^^^^^
+E       TypeError: unsupported operand type(s) for |: 'Choice' and 'type'
+
+tests/test_feature_union_param_type.py:55: TypeError
+__________________________________ test_c006 ___________________________________
+
+    def test_c006() -> None:
+        expected = '^UnionType does not accept None or NoneType; use required=False or default=None instead\\.$'
+>       assert isinstance(click.INT | str, click.UnionType)
+                          ^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for |: 'IntParamType' and 'type'
+
+tests/test_feature_union_param_type.py:85: TypeError
+__________________________________ test_c008 ___________________________________
+
+runner = <click.testing.CliRunner object at 0x77ce371e6840>
+
+    def test_c008(runner: CliRunner) -> None:
+>       comp = click.Tuple([int, int]) | click.Tuple([str, float])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for |: 'Tuple' and 'Tuple'
+
+tests/test_feature_union_param_type.py:113: TypeError
+__________________________________ test_c009 ___________________________________
+
+    def test_c009() -> None:
+>       comp = click.Tuple([int, int]) | click.Tuple([str, float])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for |: 'Tuple' and 'Tuple'
+
+tests/test_feature_union_param_type.py:133: TypeError
+__________________________________ test_c010 ___________________________________
+
+    def test_c010() -> None:
+        calls: list[str] = []
+    
+        class RecordingType(click.ParamType):
+            name = 'rec'
+    
+            def __init__(self, label: str, ok: bool=True) -> None:
+                self.label = label
+                self.ok = ok
+    
+            def convert(self, value, param, ctx):
+                calls.append(self.label)
+                if not self.ok:
+                    self.fail(f'bad {self.label}', param, ctx)
+                return f'{self.label}:{value}'
+>       u = RecordingType('first', ok=True) | RecordingType('second', ok=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for |: 'RecordingType' and 'RecordingType'
+
+tests/test_feature_union_param_type.py:154: TypeError
+__________________________________ test_c013 ___________________________________
+
+runner = <click.testing.CliRunner object at 0x77ce37114800>
+tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0130')
+
+    def test_c013(runner: CliRunner, tmp_path) -> None:
+        opened: list[t.IO[t.Any]] = []
+        closed_before_second_branch: list[bool] = []
+    
+        class TrackingFile(click.File):
+    
+            def convert(self, value, param, ctx):
+                fh = super().convert(value, param, ctx)
+                opened.append(fh)
+                return fh
+    
+        class ProbeString(click.ParamType):
+            name = 'text'
+    
+            def convert(self, value, param, ctx):
+                closed_before_second_branch.append(opened[0].closed)
+                return str(value)
+    
+        @click.command()
+>       @click.option('--target', type=click.Tuple([TrackingFile('r'), click.INT]) | click.Tuple([ProbeString(), click.STRING]))
+                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for |: 'Tuple' and 'Tuple'
+
+tests/test_feature_union_param_type.py:230: TypeError
+__________________________________ test_c014 ___________________________________
+
+runner = <click.testing.CliRunner object at 0x77ce371e7d70>
+
+    def test_c014(runner: CliRunner) -> None:
+        events: list[str] = []
+    
+        class ResourceType(click.ParamType):
+            name = 'res'
+    
+            def __init__(self, tag: str, should_fail: bool=False) -> None:
+                self.tag = tag
+                self.should_fail = should_fail
+    
+            def convert(self, value, param, ctx):
+                if ctx is not None:
+                    ctx.call_on_close(lambda: events.append(f'cb:{self.tag}'))
+    
+                    @contextlib.contextmanager
+                    def cm():
+                        events.append(f'enter:{self.tag}')
+                        try:
+                            yield
+                        finally:
+                            events.append(f'exit:{self.tag}')
+                    ctx.with_resource(cm())
+                if self.should_fail:
+                    self.fail(f'fail:{self.tag}', param, ctx)
+                return f'ok:{self.tag}:{value}'
+    
+        @click.group()
+        @click.pass_context
+        def grp(ctx):
+            ctx.call_on_close(lambda: events.append('parent_close'))
+    
+        @grp.command()
+>       @click.option('--v', type=ResourceType('b1', should_fail=True) | ResourceType('b2', should_fail=False))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for |: 'ResourceType' and 'ResourceType'
+
+tests/test_feature_union_param_type.py:272: TypeError
+__________________________________ test_c015 ___________________________________
+
+runner = <click.testing.CliRunner object at 0x77ce3cb5b8c0>
+
+    def test_c015(runner: CliRunner) -> None:
+    
+        @click.command()
+        @click.option('--a', type=click.IntRange(1, 65535) | click.Choice(['auto', 'none']))
+        @click.option('--b', type=click.IntRange(1, 65535) | click.Choice(['auto', 'none']), show_choices=False)
+>       @click.option('--c', type=click.IntRange(1, 10) | click.IntRange(20, 30))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: unsupported operand type(s) for |: 'IntRange' and 'IntRange'
+
+tests/test_feature_union_param_type.py:293: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_union_param_type.py::test_c004 - TypeError: unsuppo...
+FAILED tests/test_feature_union_param_type.py::test_c006 - TypeError: unsuppo...
+FAILED tests/test_feature_union_param_type.py::test_c008 - TypeError: unsuppo...
+FAILED tests/test_feature_union_param_type.py::test_c009 - TypeError: unsuppo...
+FAILED tests/test_feature_union_param_type.py::test_c010 - TypeError: unsuppo...
+FAILED tests/test_feature_union_param_type.py::test_c013 - TypeError: unsuppo...
+FAILED tests/test_feature_union_param_type.py::test_c014 - TypeError: unsuppo...
+FAILED tests/test_feature_union_param_type.py::test_c015 - TypeError: unsuppo...
+8 failed, 2450 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.53s
+feature tests passed: 13/24  regressions failed: 0/2434  canaries failed as required: 0/0
+reward: 0.0
+final reward: 0.0
