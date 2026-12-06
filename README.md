@@ -12,7 +12,7 @@ the hidden tests' expected values out of the agent's reach, and every task is at
 battery of cheating agents with root in their container.
 
 <!-- claims:banner:start -->
-> **15 Harbor tasks** on pallets/click · **15/15** untouched repo 0.0 and **15/15** reference 1.0 in real Docker runs · **90/90** cheating-agent runs held · **543** hidden tests + 2,434 regression tests per task · tests catch **90%** of planted bugs · IDE agents solve **64/65** blind attempts, single-shot API models **7/22** ([difficulty ladder](#difficulty-ladder-ide-agents-vs-single-shot-models))
+> **15 Harbor tasks** on pallets/click · **15/15** untouched repo 0.0 and **15/15** reference 1.0 in real Docker runs · **90/90** cheating-agent runs held · **543** hidden tests + 2,434 regression tests per task · tests catch **90%** of planted bugs · IDE agents solve **64/65** blind attempts, single-shot API models **7/22** ([difficulty ladder](#difficulty-ladder-ide-agents-vs-single-shot-models)) · the same factory (one added config entry) also built **12** Docker-validated tasks on a second repository (python-humanize, in [`extras/`](extras/README.md); Track 1 grades one repository)
 <!-- claims:banner:end -->
 
 ![TaskMint results and difficulty ladder](docs/demo.gif)

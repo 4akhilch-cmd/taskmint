@@ -250,6 +250,10 @@ def build() -> dict[str, str]:
                  f"models **{lad['single_shot_solved']}/{lad['single_shot_attempts']}** ([difficulty ladder](#difficulty-ladder-ide-agents-vs-single-shot-models))"
                  if lad.get("single_shot_attempts") else
                  f"**{sum(r == 1.0 for r in all_att)}/{len(all_att)}** blind solves at 1.0 across {len(models)} models"))
+    _hz = sorted(p.name for p in (ROOT / "extras").glob("humanize-*") if (p / "task.toml").exists())
+    if _hz:
+        banner += (f" · the same factory (one added config entry) also built **{len(_hz)}** Docker-validated tasks on a second repository "
+                   f"(python-humanize, in [`extras/`](extras/README.md); Track 1 grades one repository)")
     return {"glance": glance, "tasks": per_task, "cheats": cheats, "banner": banner}
 
 
