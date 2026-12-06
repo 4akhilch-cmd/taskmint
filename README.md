@@ -1,5 +1,9 @@
 # taskmint: a coding-task factory for Harbor
 
+[![factory checks](https://github.com/4akhilch-cmd/taskmint/actions/workflows/checks.yml/badge.svg)](https://github.com/4akhilch-cmd/taskmint/actions/workflows/checks.yml)
+[![Harbor validation](https://github.com/4akhilch-cmd/taskmint/actions/workflows/validate.yml/badge.svg)](https://github.com/4akhilch-cmd/taskmint/actions/workflows/validate.yml)
+[![dashboard](https://img.shields.io/badge/evidence-dashboard-1f5a3d)](https://4akhilch-cmd.github.io/taskmint/dashboard/)
+
 `taskmint` turns a pinned open-source repository into **verified coding tasks** in the
 [Harbor](https://github.com/harbor-framework/harbor) 0.25 format. Every task ships an instruction, a reference
 solution, hidden fail-to-pass tests and the repository's full pass-to-pass regression suite. The verifier keeps
@@ -287,14 +291,16 @@ Step by step:
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt                    # pytest + numpy
 pytest factory_tests && python -m taskmint.claims --check   # no Docker, no API key
-# generating needs API keys: cp .env.example .env (DEEPSEEK_API_KEY / GEMINI_API_KEY / OPENROUTER_API_KEY)
+# generating needs one API key: cp .env.example .env (GEMINI / OPENAI / ANTHROPIC / DEEPSEEK / GROQ / OPENROUTER)
 # validating needs Docker and Harbor 0.25: pip install harbor==0.25.0
 
 # 1. generate tasks
 python -m taskmint generate --n 6 --candidates 14 --seed s3 \
     --ideate-model deepseek:deepseek-flash --gen-model deepseek:deepseek-v4-pro --test-model deepseek:deepseek-flash
-# any model argument also takes a failover chain, tried left to right (logged, cache-aware):
-#   --gen-model "gemini:gemini-3.5-flash|openrouter:<model>|deepseek:deepseek-v4-pro"
+# one provider for every role: --all-models anthropic:claude-sonnet-5-5   (or openai:<model>, gemini:<model>, ...)
+# any model argument also takes a failover chain, tried left to right (logged, cache-aware; an overloaded
+# provider is tried once, then the next one answers):
+#   --all-models "gemini:gemini-3.6-flash|groq:openai/gpt-oss-120b|deepseek:deepseek-v4-pro"
 # harder tasks (reference patch adds >= 60 code lines, or >= 40 across >= 2 files; difficulty then measured):
 #   --difficulty hard --avoid-shipped
 
