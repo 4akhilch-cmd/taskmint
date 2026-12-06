@@ -1,0 +1,324 @@
+........................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+................................x....................................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+............FFFFFFFFFFFFF..F............................................ [ 28%]
+........................................................................ [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 54%]
+........................................................................ [ 57%]
+........................................................................ [ 60%]
+..................................................................ssssss [ 63%]
+sssssssssssssss..................ss..................................... [ 66%]
+........................................................................ [ 69%]
+........................................................................ [ 72%]
+.....................................s.................................. [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 80%]
+........................................................................ [ 83%]
+........................................................................ [ 86%]
+........................................................................ [ 89%]
+........................................................................ [ 92%]
+........................................................................ [ 95%]
+........................................................................ [ 98%]
+.........................................                                [100%]
+=================================== FAILURES ===================================
+__________________________________ test_c013 ___________________________________
+
+runner = <click.testing.CliRunner object at 0x76a7ecfaed20>
+
+    def test_c013(runner: CliRunner) -> None:
+    
+        @click.command()
+        @click.argument('env', type=click.Choice(['dev', 'prod']))
+        def cli(env):
+            pass
+>       res = runner.complete(cli, [], 'd')
+              ^^^^^^^^^^^^^^^
+E       AttributeError: 'CliRunner' object has no attribute 'complete'
+
+tests/test_feature_composite_shell_completion_runner.py:184: AttributeError
+__________________________________ test_c014 ___________________________________
+
+runner = <click.testing.CliRunner object at 0x76a7e7559880>
+
+    def test_c014(runner: CliRunner) -> None:
+    
+        def complete_from_obj(ctx, param, incomplete):
+            return [click.shell_completion.CompletionItem(f'{ctx.obj}:{incomplete}')]
+    
+        @click.command()
+        @click.option('--skip', type=str)
+        @click.argument('item', shell_complete=complete_from_obj)
+        def cli(skip, item):
+            pass
+>       res = runner.complete(cli, "--skip 'a b'", 'xy', obj='CTX')
+              ^^^^^^^^^^^^^^^
+E       AttributeError: 'CliRunner' object has no attribute 'complete'
+
+tests/test_feature_composite_shell_completion_runner.py:200: AttributeError
+__________________________________ test_c015 ___________________________________
+
+runner = <click.testing.CliRunner object at 0x76a7ed8d54c0>
+
+    def test_c015(runner: CliRunner) -> None:
+    
+        @click.command()
+        @click.option('--pair', type=(click.Choice(['read', 'write']), click.Choice(['json', 'yaml'])))
+        def cli(pair):
+            pass
+        for bad_shell in ('csh', '', 'tcsh'):
+            with pytest.raises(ValueError, match=f"^Unsupported shell {bad_shell!r}\\. Expected one of: 'bash', 'fish', 'powershell', 'zsh'\\.$"):
+>               runner.complete(cli, [], '', shell=bad_shell)
+                ^^^^^^^^^^^^^^^
+E               AttributeError: 'CliRunner' object has no attribute 'complete'
+
+tests/test_feature_composite_shell_completion_runner.py:213: AttributeError
+__________________________________ test_c016 ___________________________________
+
+runner = <click.testing.CliRunner object at 0x76a7e755a390>
+
+    def test_c016(runner: CliRunner) -> None:
+    
+        def echo_complete(ctx, param, incomplete):
+            return [click.shell_completion.CompletionItem(f"{ctx.params.get('first')}|{incomplete}")]
+    
+        @click.command()
+        @click.argument('first')
+        @click.argument('second', shell_complete=echo_complete)
+        def cli(first, second):
+            pass
+        for sh in ('bash', 'zsh', 'fish', 'powershell'):
+>           res = runner.complete(cli, ['same'], 'same', shell=sh)
+                  ^^^^^^^^^^^^^^^
+E           AttributeError: 'CliRunner' object has no attribute 'complete'
+
+tests/test_feature_composite_shell_completion_runner.py:234: AttributeError
+__________________________________ test_c017 ___________________________________
+
+runner = <click.testing.CliRunner object at 0x76a7e755a480>
+
+    def test_c017(runner: CliRunner) -> None:
+    
+        def complete_zsh(ctx, param, incomplete):
+            return [click.shell_completion.CompletionItem('host:80', help='with help'), click.shell_completion.CompletionItem('raw\\:val'), click.shell_completion.CompletionItem('plain:nohelp')]
+    
+        @click.command()
+        @click.argument('item', shell_complete=complete_zsh)
+        def cli(item):
+            pass
+>       zsh = runner.complete(cli, [], '', shell='zsh')
+              ^^^^^^^^^^^^^^^
+E       AttributeError: 'CliRunner' object has no attribute 'complete'
+
+tests/test_feature_composite_shell_completion_runner.py:248: AttributeError
+__________________________________ test_c018 ___________________________________
+
+runner = <click.testing.CliRunner object at 0x76a7e755adb0>
+
+    def test_c018(runner: CliRunner) -> None:
+    
+        def complete_items(ctx, param, incomplete):
+            return [click.shell_completion.CompletionItem('alpha', help='line1\nline2'), click.shell_completion.CompletionItem('beta')]
+    
+        @click.command()
+        @click.argument('item', shell_complete=complete_items)
+        def cli(item):
+            pass
+>       fish = runner.complete(cli, [], '', shell='fish')
+               ^^^^^^^^^^^^^^^
+E       AttributeError: 'CliRunner' object has no attribute 'complete'
+
+tests/test_feature_composite_shell_completion_runner.py:262: AttributeError
+__________________________________ test_c019 ___________________________________
+
+runner = <click.testing.CliRunner object at 0x76a7e755b560>
+
+    def test_c019(runner: CliRunner) -> None:
+    
+        @click.command()
+        @click.argument('choice', type=click.Choice(['aaa']))
+        def empty_cli(choice):
+            pass
+    
+        @click.command()
+        @click.argument('path', type=click.File())
+        def file_cli(path):
+            pass
+        for sh in ('bash', 'zsh', 'fish', 'powershell'):
+>           empty = runner.complete(empty_cli, [], 'zzz', shell=sh)
+                    ^^^^^^^^^^^^^^^
+E           AttributeError: 'CliRunner' object has no attribute 'complete'
+
+tests/test_feature_composite_shell_completion_runner.py:285: AttributeError
+__________________________________ test_c020 ___________________________________
+
+runner = <click.testing.CliRunner object at 0x76a7e71081a0>
+
+    def test_c020(runner: CliRunner) -> None:
+    
+        def complete_second(ctx, param, incomplete):
+            return [click.shell_completion.CompletionItem(f"{ctx.params.get('first')}|{incomplete}", help='ok')]
+    
+        @click.command()
+        @click.argument('first')
+        @click.argument('second', shell_complete=complete_second)
+        def cli(first, second):
+            pass
+        for sh in ('bash', 'zsh', 'fish', 'powershell'):
+>           res = runner.complete(cli, ['my file'], 'hello world', shell=sh)
+                  ^^^^^^^^^^^^^^^
+E           AttributeError: 'CliRunner' object has no attribute 'complete'
+
+tests/test_feature_composite_shell_completion_runner.py:304: AttributeError
+__________________________________ test_c021 ___________________________________
+
+runner = <click.testing.CliRunner object at 0x76a7e710b230>
+
+    def test_c021(runner: CliRunner) -> None:
+    
+        def complete_slot(ctx, param, incomplete):
+            return [click.shell_completion.CompletionItem(f's{ctx.completion_index}:{incomplete}')]
+    
+        @click.command()
+        @click.option('--pair', nargs=2, shell_complete=complete_slot)
+        def cli(pair):
+            pass
+        for sh in ('bash', 'zsh', 'fish', 'powershell'):
+>           res = runner.complete(cli, ['--pair', 'val with space'], 'part two', shell=sh)
+                  ^^^^^^^^^^^^^^^
+E           AttributeError: 'CliRunner' object has no attribute 'complete'
+
+tests/test_feature_composite_shell_completion_runner.py:319: AttributeError
+__________________________________ test_c022 ___________________________________
+
+    def test_c022() -> None:
+    
+        def complete_env(ctx, param, incomplete):
+            val = f"{os.environ.get('KEEP')}|{os.environ.get('OVR')}|{os.environ.get('DROP')}|{os.environ.get('ADD')}"
+            return [click.shell_completion.CompletionItem(val)]
+    
+        @click.command()
+        @click.argument('x', shell_complete=complete_env)
+        def cli(x):
+            pass
+        runner = CliRunner(env={'KEEP': 'k', 'OVR': 'old', 'DROP': 'gone'})
+        for sh in (None, 'bash', 'zsh', 'fish', 'powershell'):
+>           res = runner.complete(cli, [], '', shell=sh, env={'OVR': 'new', 'DROP': None, 'ADD': 'yes'})
+                  ^^^^^^^^^^^^^^^
+E           AttributeError: 'CliRunner' object has no attribute 'complete'
+
+tests/test_feature_composite_shell_completion_runner.py:336: AttributeError
+__________________________________ test_c023 ___________________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x76a7e7109e20>
+
+    def test_c023(monkeypatch: pytest.MonkeyPatch) -> None:
+        monkeypatch.setenv('COMP_WORDS', 'pre_words')
+        monkeypatch.delenv('COMP_CWORD', raising=False)
+        monkeypatch.delenv('_LEAK_CLI_COMPLETE', raising=False)
+    
+        def boom_complete(ctx, param, incomplete):
+            raise RuntimeError('boom')
+    
+        @click.command()
+        @click.argument('x', type=click.Choice(['a']))
+        def ok_cli(x):
+            pass
+    
+        @click.command()
+        @click.argument('x', shell_complete=boom_complete)
+        def fail_cli(x):
+            pass
+        runner = CliRunner(env={'RUNNER_ONLY': '1'})
+        for sh in ('bash', 'zsh', 'fish', 'powershell'):
+>           runner.complete(ok_cli, [], '', shell=sh, prog_name='leak-cli')
+            ^^^^^^^^^^^^^^^
+E           AttributeError: 'CliRunner' object has no attribute 'complete'
+
+tests/test_feature_composite_shell_completion_runner.py:360: AttributeError
+__________________________________ test_c024 ___________________________________
+
+runner = <click.testing.CliRunner object at 0x76a7e71096d0>
+
+    def test_c024(runner: CliRunner) -> None:
+    
+        @click.command()
+        @click.option('--pair', type=(click.Choice(['a', 'b']), click.Choice(['1', '2'])))
+        def cli(pair):
+            pass
+        direct_api = click.shell_completion.ShellComplete(cli, {}, 'cli', '_CLI_COMPLETE')
+        items_sc = direct_api.get_completions(['--pair', 'a'], '')
+>       res = runner.complete(cli, ['--pair', 'a'], '')
+              ^^^^^^^^^^^^^^^
+E       AttributeError: 'CliRunner' object has no attribute 'complete'
+
+tests/test_feature_composite_shell_completion_runner.py:377: AttributeError
+__________________________________ test_c025 ___________________________________
+
+runner = <click.testing.CliRunner object at 0x76a7e710ac00>
+
+    def test_c025(runner: CliRunner) -> None:
+    
+        @click.command()
+        @click.argument('mode', type=click.Choice(['alpha', 'beta']))
+        def cli(mode):
+            pass
+        assert click.shell_completion.get_completion_class('bash') is click.shell_completion.BashComplete
+        assert click.shell_completion.get_completion_class('zsh') is click.shell_completion.ZshComplete
+        assert click.shell_completion.get_completion_class('fish') is click.shell_completion.FishComplete
+        assert click.shell_completion.get_completion_class('powershell') is click.shell_completion.PowerShellComplete
+>       bash_res = runner.complete(cli, [], 'a', shell='bash')
+                   ^^^^^^^^^^^^^^^
+E       AttributeError: 'CliRunner' object has no attribute 'complete'
+
+tests/test_feature_composite_shell_completion_runner.py:393: AttributeError
+__________________________________ test_c028 ___________________________________
+
+runner = <click.testing.CliRunner object at 0x76a7e710af90>
+
+    def test_c028(runner: CliRunner) -> None:
+    
+        @click.command()
+        @click.option('--verbose', is_flag=True)
+        @click.option('-p', '--pair', type=(click.Choice(['a', 'b']), click.Choice(['1', '2'])))
+        @click.option('--tag', multiple=True)
+        def cli(verbose, pair, tag):
+            pass
+        with _tm.raises(107):
+            _tm.obs(108, (runner.complete(cli, [], '--v').values, runner.complete(cli, ['--verbose'], '--v').values))
+>       long_partial = runner.complete(cli, ['--pair', 'a'], '--').values
+                       ^^^^^^^^^^^^^^^
+E       AttributeError: 'CliRunner' object has no attribute 'complete'
+
+tests/test_feature_composite_shell_completion_runner.py:449: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_composite_shell_completion_runner.py::test_c013 - A...
+FAILED tests/test_feature_composite_shell_completion_runner.py::test_c014 - A...
+FAILED tests/test_feature_composite_shell_completion_runner.py::test_c015 - A...
+FAILED tests/test_feature_composite_shell_completion_runner.py::test_c016 - A...
+FAILED tests/test_feature_composite_shell_completion_runner.py::test_c017 - A...
+FAILED tests/test_feature_composite_shell_completion_runner.py::test_c018 - A...
+FAILED tests/test_feature_composite_shell_completion_runner.py::test_c019 - A...
+FAILED tests/test_feature_composite_shell_completion_runner.py::test_c020 - A...
+FAILED tests/test_feature_composite_shell_completion_runner.py::test_c021 - A...
+FAILED tests/test_feature_composite_shell_completion_runner.py::test_c022 - A...
+FAILED tests/test_feature_composite_shell_completion_runner.py::test_c023 - A...
+FAILED tests/test_feature_composite_shell_completion_runner.py::test_c024 - A...
+FAILED tests/test_feature_composite_shell_completion_runner.py::test_c025 - A...
+FAILED tests/test_feature_composite_shell_completion_runner.py::test_c028 - A...
+14 failed, 2450 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.15s
+feature tests passed: 0/30  regressions failed: 0/2434  canaries failed as required: 0/0
+reward: 0.0
+final reward: 0.0

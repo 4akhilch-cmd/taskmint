@@ -99,3 +99,22 @@ Update 22:15 IST (5 Dec):
   `NODE_PATH=C:/dev/innodata/deck/node_modules` (apply_theme). Render via PowerPoint COM export (soffice fails here).
 - Pending: seal check7, AG3 blind solve new-3 (cal/new-3), commit, final 29-task CI with 6 probes, import from
   a short path, merge, report, claims, rebuild deck, retake dashboard.png, VIDEO_SCRIPT.md.
+
+## Update 6 Dec ~11:30 (Claude 5h limit at 90%, resets ~14:30 IST)
+
+Committed ff63b97 (round 12 + to_info_dict spec fixes). Running now:
+- CI run 47615016756 (29 tasks, 6 probes). After: gh run download 47615016756 -D C:/ci/r7 (short path!),
+  python -m taskmint.import_ci C:/ci/r7, python -m taskmint validate --merge, report --no-matrix, claims,
+  pytest factory_tests, commit [skip ci].
+- logs/remutate-all.log: `python -m taskmint.remutate -j 3` on the 23 tasks without evidence/mutation (remutate is
+  now repo-generic, multi-feature-file, and skips a task whose feature tests fail unmutated). README glance said
+  "mean 0.16" because missing evidence counted as 0; check claims.mscore treats missing as "-" not 0.
+- AG3 (pid 39608): cal/new-4 = re-attempt of response-file + transactional after spec fix (not blind; same
+  conversation did new-3). Grade: blindkit grade C:/dev/innodata/cal/ntasks4 C:/dev/innodata/cal/new-4 new-4,
+  then mark not_blind in evidence/calibration/new-4.json and write a NOTE like new-2.
+- Main AG (pid 41928, Gemini 4 CARBON, fresh conversation): cal/new-5 = blind solve of 4 hard tasks
+  (collect-errors, help-theme, response-file, transactional). Grade with run name `carbon-1` so claims maps the
+  model: blindkit grade C:/dev/innodata/cal/ntasks5 C:/dev/innodata/cal/new-5 carbon-1.
+- AG2 (pid 7292): mock judge of a git-archive snapshot (C:/dev/innodata/judge) -> judge-out/JUDGE_REPORT.md.
+  Act on its top items.
+- Then: deck (NODE_PATH, make_data, build, PowerPoint COM export to render2), dashboard.png retake, VIDEO_SCRIPT.md.

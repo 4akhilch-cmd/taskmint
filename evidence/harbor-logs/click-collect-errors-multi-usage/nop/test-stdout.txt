@@ -7,7 +7,7 @@
 ........................................................................ [ 20%]
 ........................................................................ [ 23%]
 ........................................................................ [ 26%]
-FFFFF.FFFFFFFFFFF.FFFFFFFFFF............................................ [ 28%]
+FFFFF..FFFF.FFFFF.F.FFFFFFFF............................................ [ 28%]
 ........................................................................ [ 31%]
 ........................................................................ [ 34%]
 ........................................................................ [ 37%]
@@ -44,11 +44,13 @@ __________________________________ test_c001 ___________________________________
         def cmd(a, b):
             click.echo(f'{a}:{b}')
         ctx_default = click.Context(cmd, info_name='demo')
->       _tm.obs(0, (ctx_default.collect_errors, ctx_default.to_info_dict()))
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       AttributeError: 'Context' object has no attribute 'collect_errors'
+        with _tm.raises(0):
+            _tm.obs(1, (ctx_default.collect_errors, ctx_default.to_info_dict()))
+>       ctx_false = click.Context(cmd, info_name='demo', collect_errors=False)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Context.__init__() got an unexpected keyword argument 'collect_errors'
 
-tests/test_feature_collect_errors_multi_usage.py:17: AttributeError
+tests/test_feature_collect_errors_multi_usage.py:19: TypeError
 __________________________________ test_c002 ___________________________________
 
     def test_c002():
@@ -72,16 +74,24 @@ __________________________________ test_c002 ___________________________________
             click.echo(f"{ctx.collect_errors}|{'collect_errors' in ctx.to_info_dict()}")
         runner = CliRunner()
         r_ok = runner.invoke(cli, ['inherited'])
-        _tm.obs(5, (r_ok.exit_code, r_ok.output.strip()))
+        with _tm.raises(9):
+            _tm.obs(10, (r_ok.exit_code, r_ok.output.strip()))
         r_dis = runner.invoke(cli, ['disabled'])
-        _tm.obs(6, (r_dis.exit_code, r_dis.output.strip()))
-        with _tm.raises(7) as exc_inh:
-            cli.main(['inherited', '--a', 'x', '--b', 'y'], standalone_mode=False)
->       _tm.obs(8, (len(exc_inh.value.errors),))
-                        ^^^^^^^^^^^^^^^^^^^^
-E       AttributeError: 'TypeError' object has no attribute 'errors'
+        with _tm.raises(11):
+            _tm.obs(12, (r_dis.exit_code, r_dis.output.strip()))
+        with _tm.raises(13) as exc_inh:
+            _tm.obs(14, (cli.main(['inherited', '--a', 'x', '--b', 'y'], standalone_mode=False),))
+        with _tm.raises(15):
+            _tm.obs(16, (len(exc_inh.value.errors),))
+        with _tm.raises(17) as exc_dis:
+            _tm.obs(18, (cli.main(['disabled', '--a', 'x', '--b', 'y'], standalone_mode=False),))
+>       assert type(exc_dis.value) is click.BadParameter
+E       assert <class 'TypeError'> is <class 'click.exceptions.BadParameter'>
+E        +  where <class 'TypeError'> = type(TypeError("Context.__init__() got an unexpected keyword argument 'collect_errors'"))
+E        +    where TypeError("Context.__init__() got an unexpected keyword argument 'collect_errors'") = <__main__._Raises object at 0x70d240dd4e30>.value
+E        +  and   <class 'click.exceptions.BadParameter'> = click.BadParameter
 
-tests/test_feature_collect_errors_multi_usage.py:53: AttributeError
+tests/test_feature_collect_errors_multi_usage.py:62: AssertionError
 __________________________________ test_c003 ___________________________________
 
     def test_c003():
@@ -97,7 +107,7 @@ __________________________________ test_c003 ___________________________________
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: Context.__init__() got an unexpected keyword argument 'collect_errors'
 
-tests/test_feature_collect_errors_multi_usage.py:90: TypeError
+tests/test_feature_collect_errors_multi_usage.py:97: TypeError
 __________________________________ test_c004 ___________________________________
 
     def test_c004():
@@ -111,16 +121,17 @@ __________________________________ test_c004 ___________________________________
             click.echo(f'{host}:{port}:{flag}:{coords}')
         runner = CliRunner()
         ok = runner.invoke(cmd, ['--port', '8080', '--host', 'localhost', '--flag', '1', '2'])
-        _tm.obs(16, (ok.exit_code, ok.output.strip()))
-        with _tm.raises(17) as exc_nso:
-            cmd.main(['--host', 'h', '--nope'], standalone_mode=False)
+        with _tm.raises(29):
+            _tm.obs(30, (ok.exit_code, ok.output.strip()))
+        with _tm.raises(31) as exc_nso:
+            _tm.obs(32, (cmd.main(['--host', 'h', '--nope'], standalone_mode=False),))
 >       assert type(exc_nso.value) is click.NoSuchOption
 E       assert <class 'TypeError'> is <class 'click.exceptions.NoSuchOption'>
 E        +  where <class 'TypeError'> = type(TypeError("Context.__init__() got an unexpected keyword argument 'collect_errors'"))
-E        +    where TypeError("Context.__init__() got an unexpected keyword argument 'collect_errors'") = <__main__._Raises object at 0x74ce50b78320>.value
+E        +    where TypeError("Context.__init__() got an unexpected keyword argument 'collect_errors'") = <__main__._Raises object at 0x70d240dd63c0>.value
 E        +  and   <class 'click.exceptions.NoSuchOption'> = click.NoSuchOption
 
-tests/test_feature_collect_errors_multi_usage.py:109: AssertionError
+tests/test_feature_collect_errors_multi_usage.py:118: AssertionError
 __________________________________ test_c005 ___________________________________
 
     def test_c005():
@@ -131,56 +142,15 @@ __________________________________ test_c005 ___________________________________
         @click.option('--c', required=True)
         def cmd(a, b, c):
             pass
-        with _tm.raises(25) as exc_two:
-            cmd.main(['--a', 'bad1', '--c', 'ok', '--b', 'bad2'], standalone_mode=False)
+        with _tm.raises(46) as exc_two:
+            _tm.obs(47, (cmd.main(['--a', 'bad1', '--c', 'ok', '--b', 'bad2'], standalone_mode=False),))
         err = exc_two.value
 >       assert isinstance(err, click.UsageError)
 E       assert False
 E        +  where False = isinstance(TypeError("Context.__init__() got an unexpected keyword argument 'collect_errors'"), <class 'click.exceptions.UsageError'>)
 E        +    where <class 'click.exceptions.UsageError'> = click.UsageError
 
-tests/test_feature_collect_errors_multi_usage.py:141: AssertionError
-__________________________________ test_c007 ___________________________________
-
-    def test_c007():
-        ran = []
-    
-        def eager_exit(ctx, param, value):
-            if value:
-                ran.append('eager_exit')
-                click.echo('EAGER_DONE')
-                ctx.exit(0)
-    
-        def non_eager_cb(ctx, param, value):
-            ran.append('non_eager')
-            return value
-    
-        @click.command(context_settings={'collect_errors': True})
-        @click.option('--diag', is_flag=True, is_eager=True, expose_value=False, callback=eager_exit)
-        @click.option('--port', type=int, callback=non_eager_cb)
-        @click.option('--req', required=True)
-        def cli(port, req):
-            pass
-        runner = CliRunner()
-        res = runner.invoke(cli, ['--unknown', '--port', 'bad', '--diag', 'extra'])
-        _tm.obs(35, (ran, res.exit_code, res.output))
-    
-        def eager_fail(ctx, param, value):
-            if value:
-                raise click.BadParameter('eager boom', ctx=ctx, param=param)
-    
-        @click.command(context_settings={'collect_errors': True})
-        @click.option('--port', type=int)
-        @click.option('--check', is_flag=True, is_eager=True, callback=eager_fail)
-        def cli2(port, check):
-            pass
-        with _tm.raises(36) as exc:
-            cli2.main(['--port', 'bad', '--check'], standalone_mode=False)
->       _tm.obs(37, (len(exc.value.errors), exc.value.errors[0].format_message(), exc.value.errors[1].format_message()))
-                         ^^^^^^^^^^^^^^^^
-E       AttributeError: 'TypeError' object has no attribute 'errors'
-
-tests/test_feature_collect_errors_multi_usage.py:202: AttributeError
+tests/test_feature_collect_errors_multi_usage.py:150: AssertionError
 __________________________________ test_c008 ___________________________________
 
     def test_c008():
@@ -191,13 +161,13 @@ __________________________________ test_c008 ___________________________________
         @click.option('--pair', nargs=2, type=int)
         def cmd(port, flag, pair):
             pass
-        with _tm.raises(39) as exc:
-            cmd.main(['--prot', '--flag=1', '--pair', 'onlyone'], standalone_mode=False)
+        with _tm.raises(71) as exc:
+            _tm.obs(72, (cmd.main(['--prot', '--flag=1', '--pair', 'onlyone'], standalone_mode=False),))
 >       errs = exc.value.errors
                ^^^^^^^^^^^^^^^^
 E       AttributeError: 'TypeError' object has no attribute 'errors'
 
-tests/test_feature_collect_errors_multi_usage.py:215: AttributeError
+tests/test_feature_collect_errors_multi_usage.py:232: AttributeError
 __________________________________ test_c009 ___________________________________
 
     def test_c009():
@@ -218,13 +188,13 @@ __________________________________ test_c009 ___________________________________
         def cmd(v, p, q):
             pass
         observed.clear()
-        with _tm.raises(43) as exc1:
-            cmd.main(['-xvy'], standalone_mode=False)
+        with _tm.raises(78) as exc1:
+            _tm.obs(79, (cmd.main(['-xvy'], standalone_mode=False),))
 >       assert [type(e) for e in exc1.value.errors] == [click.NoSuchOption, click.NoSuchOption]
                                  ^^^^^^^^^^^^^^^^^
 E       AttributeError: 'TypeError' object has no attribute 'errors'
 
-tests/test_feature_collect_errors_multi_usage.py:244: AttributeError
+tests/test_feature_collect_errors_multi_usage.py:262: AttributeError
 __________________________________ test_c010 ___________________________________
 
     def test_c010():
@@ -235,13 +205,13 @@ __________________________________ test_c010 ___________________________________
         @click.argument('coords', nargs=2, type=int, required=True)
         def cmd(port, pair, coords):
             pass
-        with _tm.raises(53) as exc:
-            cmd.main(['1', '--port'], standalone_mode=False)
+        with _tm.raises(97) as exc:
+            _tm.obs(98, (cmd.main(['1', '--port'], standalone_mode=False),))
 >       errs = exc.value.errors
                ^^^^^^^^^^^^^^^^
 E       AttributeError: 'TypeError' object has no attribute 'errors'
 
-tests/test_feature_collect_errors_multi_usage.py:274: AttributeError
+tests/test_feature_collect_errors_multi_usage.py:296: AttributeError
 __________________________________ test_c011 ___________________________________
 
     def test_c011():
@@ -254,51 +224,18 @@ __________________________________ test_c011 ___________________________________
             click.echo(f'{host}:{port}:{list(rest)}')
         runner = CliRunner()
         ok = runner.invoke(cmd, ['--PORT', '80', '--HOST', 'box', '-xz', '--mystery', '--', '--literal'])
-        _tm.obs(56, (ok.exit_code, ok.output.strip()))
-        with _tm.raises(57) as exc:
-            cmd.main(['--PORT', 'bad', '--mystery', '--', '--literal'], standalone_mode=False)
+        with _tm.raises(102):
+            _tm.obs(103, (ok.exit_code, ok.output.strip()))
+        with _tm.raises(104) as exc:
+            _tm.obs(105, (cmd.main(['--PORT', 'bad', '--mystery', '--', '--literal'], standalone_mode=False),))
 >       assert [type(e) for e in exc.value.errors] == [click.BadParameter, click.MissingParameter]
                                  ^^^^^^^^^^^^^^^^
 E       AttributeError: 'TypeError' object has no attribute 'errors'
 
-tests/test_feature_collect_errors_multi_usage.py:295: AttributeError
-__________________________________ test_c012 ___________________________________
-
-    def test_c012():
-        cb_log = []
-    
-        def port_cb(ctx, param, value):
-            cb_log.append(('port', value))
-            if value is not None and value < 1024:
-                ctx.fail('port must be >= 1024')
-            return value
-    
-        def mode_cb(ctx, param, value):
-            cb_log.append(('mode', value))
-            if value == 'bad':
-                raise click.BadParameter('disallowed mode', ctx=ctx, param=param)
-            if value == 'crash':
-                raise RuntimeError('unexpected callback bug')
-            if value == 'abort':
-                raise click.Abort()
-            return value
-    
-        @click.command(context_settings={'collect_errors': True})
-        @click.option('--port', type=int, callback=port_cb)
-        @click.option('--mode', callback=mode_cb)
-        def cmd(port, mode):
-            pass
-        cb_log.clear()
-        with _tm.raises(62) as exc1:
-            cmd.main(['--port', 'abc', '--mode', 'bad'], standalone_mode=False)
->       _tm.obs(63, (cb_log, len(exc1.value.errors)))
-                                 ^^^^^^^^^^^^^^^^^
-E       AttributeError: 'TypeError' object has no attribute 'errors'
-
-tests/test_feature_collect_errors_multi_usage.py:337: AttributeError
+tests/test_feature_collect_errors_multi_usage.py:318: AttributeError
 __________________________________ test_c013 ___________________________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74ce565fbc20>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70d240dd5cd0>
 
     def test_c013(monkeypatch):
         snapshot = {}
@@ -315,13 +252,15 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74ce565fbc20>
         def feat_env(target, probe):
             pass
         monkeypatch.setenv('CLICK_COLLECT_BAD_NUM', 'not-an-int')
-        with _tm.raises(69) as exc1:
-            feat_env.main(['--unknown'], standalone_mode=False)
->       _tm.obs(70, (snapshot['val'],))
-                     ^^^^^^^^^^^^^^^
-E       KeyError: 'val'
+        with _tm.raises(126) as exc1:
+            _tm.obs(127, (feat_env.main(['--unknown'], standalone_mode=False),))
+        with _tm.raises(128):
+            _tm.obs(129, (snapshot['val'],))
+>       assert snapshot['src'] == ParameterSource.DEFAULT
+               ^^^^^^^^^^^^^^^
+E       KeyError: 'src'
 
-tests/test_feature_collect_errors_multi_usage.py:365: KeyError
+tests/test_feature_collect_errors_multi_usage.py:394: KeyError
 __________________________________ test_c014 ___________________________________
 
     def test_c014():
@@ -332,13 +271,13 @@ __________________________________ test_c014 ___________________________________
         @click.argument('vals', nargs=-1, type=int)
         def cmd(num, triple, vals):
             pass
-        with _tm.raises(81) as exc:
-            cmd.main(['--num', 'a', '--num', '10', '--num', 'b', '--triple', 't1', '5', 't3', 'v1', '9', 'v3'], standalone_mode=False)
+        with _tm.raises(149) as exc:
+            _tm.obs(150, (cmd.main(['--num', 'a', '--num', '10', '--num', 'b', '--triple', 't1', '5', 't3', 'v1', '9', 'v3'], standalone_mode=False),))
 >       errs = exc.value.errors
                ^^^^^^^^^^^^^^^^
 E       AttributeError: 'TypeError' object has no attribute 'errors'
 
-tests/test_feature_collect_errors_multi_usage.py:433: AttributeError
+tests/test_feature_collect_errors_multi_usage.py:467: AttributeError
 __________________________________ test_c015 ___________________________________
 
     def test_c015():
@@ -347,13 +286,13 @@ __________________________________ test_c015 ___________________________________
         @click.option('--item', type=click.Tuple([int, click.Choice(['a', 'b']), float]))
         def cmd(item):
             pass
-        with _tm.raises(88) as exc:
-            cmd.main(['--item', 'bad_int', 'z', 'bad_float'], standalone_mode=False)
+        with _tm.raises(162) as exc:
+            _tm.obs(163, (cmd.main(['--item', 'bad_int', 'z', 'bad_float'], standalone_mode=False),))
 >       errs = exc.value.errors
                ^^^^^^^^^^^^^^^^
 E       AttributeError: 'TypeError' object has no attribute 'errors'
 
-tests/test_feature_collect_errors_multi_usage.py:456: AttributeError
+tests/test_feature_collect_errors_multi_usage.py:493: AttributeError
 __________________________________ test_c016 ___________________________________
 
     def test_c016():
@@ -363,15 +302,15 @@ __________________________________ test_c016 ___________________________________
         @click.option('--token', prompt='Token', required=True)
         def cmd(pair, token):
             pass
-        with _tm.raises(96) as exc_single:
-            cmd.main(['--pair', 'bad', 'a', '--token', 'secret'], standalone_mode=False)
+        with _tm.raises(177) as exc_single:
+            _tm.obs(178, (cmd.main(['--pair', 'bad', 'a', '--token', 'secret'], standalone_mode=False),))
 >       assert type(exc_single.value) is click.BadParameter
 E       assert <class 'TypeError'> is <class 'click.exceptions.BadParameter'>
 E        +  where <class 'TypeError'> = type(TypeError("Context.__init__() got an unexpected keyword argument 'collect_errors'"))
-E        +    where TypeError("Context.__init__() got an unexpected keyword argument 'collect_errors'") = <__main__._Raises object at 0x74ce506d1af0>.value
+E        +    where TypeError("Context.__init__() got an unexpected keyword argument 'collect_errors'") = <__main__._Raises object at 0x70d240bf1c10>.value
 E        +  and   <class 'click.exceptions.BadParameter'> = click.BadParameter
 
-tests/test_feature_collect_errors_multi_usage.py:485: AssertionError
+tests/test_feature_collect_errors_multi_usage.py:525: AssertionError
 __________________________________ test_c017 ___________________________________
 
     def test_c017():
@@ -380,13 +319,29 @@ __________________________________ test_c017 ___________________________________
         @click.option('--port', type=int)
         def cmd(port):
             pass
-        with _tm.raises(100) as exc1:
-            cmd.main(['--port', 'bad', 'one'], standalone_mode=False)
->       _tm.obs(101, (len(exc1.value.errors), exc1.value.errors[1].format_message()))
-                          ^^^^^^^^^^^^^^^^^
+        with _tm.raises(184) as exc1:
+            _tm.obs(185, (cmd.main(['--port', 'bad', 'one'], standalone_mode=False),))
+        with _tm.raises(186):
+            _tm.obs(187, (len(exc1.value.errors), exc1.value.errors[1].format_message()))
+        with _tm.raises(188) as exc2:
+            _tm.obs(189, (cmd.main(['--port', 'bad', 'one', 'two'], standalone_mode=False),))
+        with _tm.raises(190):
+            _tm.obs(191, (len(exc2.value.errors), exc2.value.errors[1].format_message()))
+    
+        @click.command(context_settings={'collect_errors': True, 'allow_extra_args': True})
+        @click.option('--a', type=int)
+        @click.option('--b', type=int)
+        def allow_cmd(a, b):
+            pass
+        with _tm.raises(192) as exc3:
+            _tm.obs(193, (allow_cmd.main(['--a', 'bad1', '--b', 'bad2', 'extra1', 'extra2'], standalone_mode=False),))
+        with _tm.raises(194):
+            _tm.obs(195, (len(exc3.value.errors),))
+>       assert not any(('extra argument' in e.format_message() for e in exc3.value.errors))
+                                                                        ^^^^^^^^^^^^^^^^^
 E       AttributeError: 'TypeError' object has no attribute 'errors'
 
-tests/test_feature_collect_errors_multi_usage.py:500: AttributeError
+tests/test_feature_collect_errors_multi_usage.py:557: AttributeError
 __________________________________ test_c019 ___________________________________
 
     def test_c019():
@@ -400,7 +355,7 @@ __________________________________ test_c019 ___________________________________
 >       ctx = cmd.make_context('cmd', ['--unknown', '--port', 'bad', '--pair', 'x', 'y', 'extra'], resilient_parsing=True)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_collect_errors_multi_usage.py:549: 
+tests/test_feature_collect_errors_multi_usage.py:597: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <Command cmd>, info_name = 'cmd'
@@ -444,30 +399,13 @@ key = 'collect_errors', value = True
 E       TypeError: Context.__init__() got an unexpected keyword argument 'collect_errors'
 
 src/click/core.py:1361: TypeError
-__________________________________ test_c020 ___________________________________
-
-    def test_c020():
-    
-        @click.command(context_settings={'collect_errors': True})
-        @click.option('--port', type=int)
-        @click.option('--host', required=True)
-        @click.option('-v', is_flag=True)
-        def serve(port, host, v):
-            click.echo(f'{host}:{port}')
-        with _tm.raises(114) as exc:
-            serve.main(['-xvy', '--port', 'abc', 'extra'], standalone_mode=False)
->       _tm.obs(115, (len(exc.value.errors),))
-                          ^^^^^^^^^^^^^^^^
-E       AttributeError: 'TypeError' object has no attribute 'errors'
-
-tests/test_feature_collect_errors_multi_usage.py:566: AttributeError
 __________________________________ test_c021 ___________________________________
 
     def test_c021():
 >       assert click.MultiUsageError is click.exceptions.MultiUsageError
                ^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_collect_errors_multi_usage.py:573: 
+tests/test_feature_collect_errors_multi_usage.py:624: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'MultiUsageError'
@@ -555,7 +493,7 @@ __________________________________ test_c022 ___________________________________
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: Context.__init__() got an unexpected keyword argument 'collect_errors'
 
-tests/test_feature_collect_errors_multi_usage.py:609: TypeError
+tests/test_feature_collect_errors_multi_usage.py:662: TypeError
 __________________________________ test_c023 ___________________________________
 
     def test_c023():
@@ -571,13 +509,13 @@ __________________________________ test_c023 ___________________________________
         @click.option('--eager', is_flag=True, is_eager=True, callback=eager_err)
         def cmd(first, second, third, eager):
             pass
-        with _tm.raises(129) as exc:
-            cmd.main(['--third', 't1', 'bad_c', '--first', 'f1', 'extra_pos', '--bogus-a', '-xy', '--eager'], standalone_mode=False)
+        with _tm.raises(236) as exc:
+            _tm.obs(237, (cmd.main(['--third', 't1', 'bad_c', '--first', 'f1', 'extra_pos', '--bogus-a', '-xy', '--eager'], standalone_mode=False),))
 >       msgs = [e.format_message() for e in exc.value.errors]
                                             ^^^^^^^^^^^^^^^^
 E       AttributeError: 'TypeError' object has no attribute 'errors'
 
-tests/test_feature_collect_errors_multi_usage.py:639: AttributeError
+tests/test_feature_collect_errors_multi_usage.py:695: AttributeError
 __________________________________ test_c024 ___________________________________
 
     def test_c024():
@@ -589,13 +527,13 @@ __________________________________ test_c024 ___________________________________
         @click.option('--delta', required=True)
         def cmd(alpha, beta, gamma, delta):
             pass
-        with _tm.raises(132) as exc:
-            cmd.main(['--gamma', 'g_bad', '--alpha', 'a_bad', 'extra1', 'extra2'], standalone_mode=False)
+        with _tm.raises(241) as exc:
+            _tm.obs(242, (cmd.main(['--gamma', 'g_bad', '--alpha', 'a_bad', 'extra1', 'extra2'], standalone_mode=False),))
 >       msgs = [e.format_message() for e in exc.value.errors]
                                             ^^^^^^^^^^^^^^^^
 E       AttributeError: 'TypeError' object has no attribute 'errors'
 
-tests/test_feature_collect_errors_multi_usage.py:654: AttributeError
+tests/test_feature_collect_errors_multi_usage.py:711: AttributeError
 __________________________________ test_c025 ___________________________________
 
     def test_c025():
@@ -604,15 +542,15 @@ __________________________________ test_c025 ___________________________________
         @click.option('--port', type=int)
         def strict_cmd(port):
             pass
-        with _tm.raises(135) as exc_extra:
-            strict_cmd.main(['unexpected'], standalone_mode=False)
+        with _tm.raises(246) as exc_extra:
+            _tm.obs(247, (strict_cmd.main(['unexpected'], standalone_mode=False),))
 >       assert type(exc_extra.value) is click.UsageError
 E       assert <class 'TypeError'> is <class 'click.exceptions.UsageError'>
 E        +  where <class 'TypeError'> = type(TypeError("Context.__init__() got an unexpected keyword argument 'collect_errors'"))
-E        +    where TypeError("Context.__init__() got an unexpected keyword argument 'collect_errors'") = <__main__._Raises object at 0x74ce506d03b0>.value
+E        +    where TypeError("Context.__init__() got an unexpected keyword argument 'collect_errors'") = <__main__._Raises object at 0x70d240bf3b00>.value
 E        +  and   <class 'click.exceptions.UsageError'> = click.UsageError
 
-tests/test_feature_collect_errors_multi_usage.py:666: AssertionError
+tests/test_feature_collect_errors_multi_usage.py:724: AssertionError
 __________________________________ test_c026 ___________________________________
 
     def test_c026():
@@ -626,7 +564,7 @@ __________________________________ test_c026 ___________________________________
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: Context.__init__() got an unexpected keyword argument 'collect_errors'
 
-tests/test_feature_collect_errors_multi_usage.py:689: TypeError
+tests/test_feature_collect_errors_multi_usage.py:751: TypeError
 __________________________________ test_c027 ___________________________________
 
     def test_c027():
@@ -658,7 +596,7 @@ __________________________________ test_c027 ___________________________________
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: Context.__init__() got an unexpected keyword argument 'collect_errors'
 
-tests/test_feature_collect_errors_multi_usage.py:726: TypeError
+tests/test_feature_collect_errors_multi_usage.py:790: TypeError
 __________________________________ test_c028 ___________________________________
 
     def test_c028():
@@ -671,13 +609,15 @@ __________________________________ test_c028 ___________________________________
             click.echo(f'{port}|{secret}|{mode}')
         runner = CliRunner()
         res_prompt = runner.invoke(cmd, ['--port', '80', '--secret'], input='s3cr3t\n')
-        _tm.obs(152, (res_prompt.exit_code, res_prompt.output))
+        with _tm.raises(277):
+            _tm.obs(278, (res_prompt.exit_code, res_prompt.output))
         res_flag = runner.invoke(cmd, ['--mode'], input='')
-        _tm.obs(153, (res_flag.exit_code, res_flag.output.strip()))
+        with _tm.raises(279):
+            _tm.obs(280, (res_flag.exit_code, res_flag.output.strip()))
 >       ctx = cmd.make_context('cmd', ['--secret'], resilient_parsing=True)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_collect_errors_multi_usage.py:769: 
+tests/test_feature_collect_errors_multi_usage.py:836: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <Command cmd>, info_name = 'cmd', args = ['--secret'], parent = None
@@ -721,24 +661,21 @@ E       TypeError: Context.__init__() got an unexpected keyword argument 'collec
 
 src/click/core.py:1361: TypeError
 =========================== short test summary info ============================
-FAILED tests/test_feature_collect_errors_multi_usage.py::test_c001 - Attribut...
-FAILED tests/test_feature_collect_errors_multi_usage.py::test_c002 - Attribut...
+FAILED tests/test_feature_collect_errors_multi_usage.py::test_c001 - TypeErro...
+FAILED tests/test_feature_collect_errors_multi_usage.py::test_c002 - assert <...
 FAILED tests/test_feature_collect_errors_multi_usage.py::test_c003 - TypeErro...
 FAILED tests/test_feature_collect_errors_multi_usage.py::test_c004 - assert <...
 FAILED tests/test_feature_collect_errors_multi_usage.py::test_c005 - assert F...
-FAILED tests/test_feature_collect_errors_multi_usage.py::test_c007 - Attribut...
 FAILED tests/test_feature_collect_errors_multi_usage.py::test_c008 - Attribut...
 FAILED tests/test_feature_collect_errors_multi_usage.py::test_c009 - Attribut...
 FAILED tests/test_feature_collect_errors_multi_usage.py::test_c010 - Attribut...
 FAILED tests/test_feature_collect_errors_multi_usage.py::test_c011 - Attribut...
-FAILED tests/test_feature_collect_errors_multi_usage.py::test_c012 - Attribut...
 FAILED tests/test_feature_collect_errors_multi_usage.py::test_c013 - KeyError...
 FAILED tests/test_feature_collect_errors_multi_usage.py::test_c014 - Attribut...
 FAILED tests/test_feature_collect_errors_multi_usage.py::test_c015 - Attribut...
 FAILED tests/test_feature_collect_errors_multi_usage.py::test_c016 - assert <...
 FAILED tests/test_feature_collect_errors_multi_usage.py::test_c017 - Attribut...
 FAILED tests/test_feature_collect_errors_multi_usage.py::test_c019 - TypeErro...
-FAILED tests/test_feature_collect_errors_multi_usage.py::test_c020 - Attribut...
 FAILED tests/test_feature_collect_errors_multi_usage.py::test_c021 - Attribut...
 FAILED tests/test_feature_collect_errors_multi_usage.py::test_c022 - TypeErro...
 FAILED tests/test_feature_collect_errors_multi_usage.py::test_c023 - Attribut...
@@ -747,7 +684,7 @@ FAILED tests/test_feature_collect_errors_multi_usage.py::test_c025 - assert <...
 FAILED tests/test_feature_collect_errors_multi_usage.py::test_c026 - TypeErro...
 FAILED tests/test_feature_collect_errors_multi_usage.py::test_c027 - TypeErro...
 FAILED tests/test_feature_collect_errors_multi_usage.py::test_c028 - TypeErro...
-26 failed, 2436 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.36s
+23 failed, 2439 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.12s
 feature tests passed: 0/28  regressions failed: 0/2434  canaries failed as required: 0/0
 reward: 0.0
 final reward: 0.0

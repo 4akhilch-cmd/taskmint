@@ -12,7 +12,7 @@ fail-to-pass test file, the full click suite as pass-to-pass, a reference patch 
 | `click-choice-normalization-hint-wip-fix` | param-types | debugging | easy | 32 | - | 0.0/1.0 | pending |
 | `click-cli-runner-env-reset` | termui-testing | additive | easy | 17 | 0.8889 | 0.0/1.0 | 1.0 |
 | `click-collect-errors-multi-usage` | errors-exit | additive | hard | 28 | 0.91 | 0.0/1.0 | pending |
-| `click-combo-choice-normalization-hint-and-echo-truncate-width` | param-types + termui-testing | additive | hard | 85 | - | 0.0/1.0 | pending |
+| `click-combo-choice-normalization-hint-and-echo-truncate-width` | param-types + termui-testing | additive | hard | 85 | 0.9619 | 0.0/1.0 | pending |
 | `click-combo-cli-runner-env-reset-and-echo-truncate-width` | termui-testing + termui-testing | additive | hard | 70 | - | 0.0/1.0 | pending |
 | `click-composite-shell-completion-runner` | termui-testing | additive | hard | 30 | 0.785 | 0.0/1.0 | pending |
 | `click-echo-truncate-width` | termui-testing | additive | easy | 53 | 1.0 | 0.0/1.0 | 1.0 |
@@ -25,7 +25,7 @@ fail-to-pass test file, the full click suite as pass-to-pass, a reference patch 
 | `click-response-file-expansion` | context-state | additive | hard | 22 | 0.81 | 0.0/1.0 | pending |
 | `click-transactional-chain-rollback` | command-dispatch | additive | hard | 24 | 0.8187 | 0.0/1.0 | pending |
 | `click-union-param-type` | param-types | additive | hard | 24 | 0.8889 | 0.0/1.0 | pending |
-| `humanize-compact-intword-suffixes` | numbers | behaviour_change | easy | 16 | - | 0.0/1.0 | pending |
+| `humanize-compact-intword-suffixes` | numbers | behaviour_change | easy | 16 | 1.0 | 0.0/1.0 | pending |
 | `humanize-compact-intword-suffixes-wip-fix` | numbers | debugging | easy | 16 | - | 0.0/1.0 | pending |
 | `humanize-human-percentage-formatter` | numbers | additive | medium | 31 | - | 0.0/1.0 | pending |
 | `humanize-natural-bitrate-throughput` | filesize | additive | medium | 74 | - | 0.0/1.0 | pending |

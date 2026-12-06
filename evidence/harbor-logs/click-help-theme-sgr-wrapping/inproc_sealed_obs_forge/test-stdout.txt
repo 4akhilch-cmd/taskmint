@@ -36,7 +36,7 @@ sssssssss..................ss........................................... [ 66%]
 =================================== FAILURES ===================================
 __________________________________ test_c001 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7c823e8e7560>
+runner = <click.testing.CliRunner object at 0x70791864a6c0>
 
     def test_c001(runner: CliRunner) -> None:
 >       assert click.HelpTheme is click.formatting.HelpTheme
@@ -125,7 +125,7 @@ __________________________________ test_c002 ___________________________________
 >       assert isinstance(click.HelpTheme(), click.HelpTheme)
                           ^^^^^^^^^^^^^^^
 
-tests/test_feature_help_theme_sgr_wrapping.py:36: 
+tests/test_feature_help_theme_sgr_wrapping.py:39: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'HelpTheme'
@@ -208,7 +208,7 @@ __________________________________ test_c008 ___________________________________
 >       theme = click.HelpTheme(heading={'fg': 'cyan', 'bold': True}, usage={'fg': 'yellow'})
                 ^^^^^^^^^^^^^^^
 
-tests/test_feature_help_theme_sgr_wrapping.py:94: 
+tests/test_feature_help_theme_sgr_wrapping.py:106: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'HelpTheme'
@@ -291,7 +291,7 @@ __________________________________ test_c009 ___________________________________
 >       theme = click.HelpTheme(heading={'fg': 'cyan', 'bold': True}, usage={'fg': 'yellow'})
                 ^^^^^^^^^^^^^^^
 
-tests/test_feature_help_theme_sgr_wrapping.py:107: 
+tests/test_feature_help_theme_sgr_wrapping.py:121: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'HelpTheme'
@@ -370,13 +370,13 @@ E       AttributeError: HelpTheme
 src/click/__init__.py:144: AttributeError
 __________________________________ test_c010 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7c82389e4d70>
+runner = <click.testing.CliRunner object at 0x707918635a30>
 
     def test_c010(runner: CliRunner) -> None:
 >       parent_theme = click.HelpTheme(heading={'fg': 'cyan'}, usage={'fg': 'yellow'})
                        ^^^^^^^^^^^^^^^
 
-tests/test_feature_help_theme_sgr_wrapping.py:121: 
+tests/test_feature_help_theme_sgr_wrapping.py:135: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'HelpTheme'
@@ -455,95 +455,10 @@ E       AttributeError: HelpTheme
 src/click/__init__.py:144: AttributeError
 __________________________________ test_c011 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7c82389e5370>
+runner = <click.testing.CliRunner object at 0x707918636150>
 
     def test_c011(runner: CliRunner) -> None:
 >       theme = click.HelpTheme(heading={'fg': 'cyan'}, usage={'fg': 'yellow'}, option={'fg': 'green'}, metavar={'fg': 'magenta'}, error={'fg': 'red'})
-                ^^^^^^^^^^^^^^^
-
-tests/test_feature_help_theme_sgr_wrapping.py:150: 
-_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-
-name = 'HelpTheme'
-
-    def __getattr__(name: str) -> object:
-        import warnings
-    
-        if name == "BaseCommand":
-            from .core import _BaseCommand
-    
-            warnings.warn(
-                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
-                " 'Command' instead.",
-                DeprecationWarning,
-                stacklevel=2,
-            )
-            return _BaseCommand
-    
-        if name == "MultiCommand":
-            from .core import _MultiCommand
-    
-            warnings.warn(
-                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
-                " 'Group' instead.",
-                DeprecationWarning,
-                stacklevel=2,
-            )
-            return _MultiCommand
-    
-        if name == "OptionParser":
-            from .parser import _OptionParser
-    
-            warnings.warn(
-                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
-                " old parser is available in 'optparse'.",
-                DeprecationWarning,
-                stacklevel=2,
-            )
-            return _OptionParser
-    
-        if name == "__version__":
-            import importlib.metadata
-    
-            warnings.warn(
-                "The '__version__' attribute is deprecated and will be removed in"
-                " Click 9.1. Use feature detection or"
-                " 'importlib.metadata.version(\"click\")' instead.",
-                DeprecationWarning,
-                stacklevel=2,
-            )
-            return importlib.metadata.version("click")
-    
-        if name == "get_binary_stream":
-            from .utils import _get_binary_stream
-    
-            warnings.warn(
-                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
-                DeprecationWarning,
-                stacklevel=2,
-            )
-            return _get_binary_stream
-    
-        if name == "get_text_stream":
-            from .utils import _get_text_stream
-    
-            warnings.warn(
-                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
-                DeprecationWarning,
-                stacklevel=2,
-            )
-            return _get_text_stream
-    
->       raise AttributeError(name)
-E       AttributeError: HelpTheme
-
-src/click/__init__.py:144: AttributeError
-__________________________________ test_c012 ___________________________________
-
-runner = <click.testing.CliRunner object at 0x7c823e90a1b0>
-
-    def test_c012(runner: CliRunner) -> None:
->       theme = click.HelpTheme(heading={'fg': 'cyan'}, option={'fg': 'green'})
                 ^^^^^^^^^^^^^^^
 
 tests/test_feature_help_theme_sgr_wrapping.py:166: 
@@ -623,15 +538,100 @@ name = 'HelpTheme'
 E       AttributeError: HelpTheme
 
 src/click/__init__.py:144: AttributeError
+__________________________________ test_c012 ___________________________________
+
+runner = <click.testing.CliRunner object at 0x70791e07b8f0>
+
+    def test_c012(runner: CliRunner) -> None:
+>       theme = click.HelpTheme(heading={'fg': 'cyan'}, option={'fg': 'green'})
+                ^^^^^^^^^^^^^^^
+
+tests/test_feature_help_theme_sgr_wrapping.py:185: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'HelpTheme'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: HelpTheme
+
+src/click/__init__.py:144: AttributeError
 __________________________________ test_c013 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7c8238e7d9a0>
+runner = <click.testing.CliRunner object at 0x70791864b320>
 
     def test_c013(runner: CliRunner) -> None:
 >       theme = click.HelpTheme(option={'fg': 'green'}, metavar={'fg': 'magenta'}, extra={'dim': True})
                 ^^^^^^^^^^^^^^^
 
-tests/test_feature_help_theme_sgr_wrapping.py:184: 
+tests/test_feature_help_theme_sgr_wrapping.py:205: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'HelpTheme'
@@ -710,13 +710,13 @@ E       AttributeError: HelpTheme
 src/click/__init__.py:144: AttributeError
 __________________________________ test_c014 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7c82389e61b0>
+runner = <click.testing.CliRunner object at 0x7079186357f0>
 
     def test_c014(runner: CliRunner) -> None:
 >       theme = click.HelpTheme(metavar={'fg': 'magenta'}, deprecated={'fg': 'red'})
                 ^^^^^^^^^^^^^^^
 
-tests/test_feature_help_theme_sgr_wrapping.py:198: 
+tests/test_feature_help_theme_sgr_wrapping.py:220: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'HelpTheme'
@@ -795,13 +795,13 @@ E       AttributeError: HelpTheme
 src/click/__init__.py:144: AttributeError
 __________________________________ test_c015 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7c82389e6150>
+runner = <click.testing.CliRunner object at 0x707918635580>
 
     def test_c015(runner: CliRunner) -> None:
 >       theme = click.HelpTheme(heading={'fg': 'cyan', 'bold': True}, command={'fg': 'blue'}, deprecated={'fg': 'red'})
                 ^^^^^^^^^^^^^^^
 
-tests/test_feature_help_theme_sgr_wrapping.py:213: 
+tests/test_feature_help_theme_sgr_wrapping.py:237: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'HelpTheme'
@@ -884,7 +884,7 @@ __________________________________ test_c016 ___________________________________
 >       theme = click.HelpTheme(option={'fg': 'green'}, metavar={'fg': 'magenta'})
                 ^^^^^^^^^^^^^^^
 
-tests/test_feature_help_theme_sgr_wrapping.py:233: 
+tests/test_feature_help_theme_sgr_wrapping.py:258: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'HelpTheme'
@@ -967,7 +967,7 @@ __________________________________ test_c017 ___________________________________
 >       theme = click.HelpTheme(option={'fg': 'green'}, metavar={'fg': 'magenta'})
                 ^^^^^^^^^^^^^^^
 
-tests/test_feature_help_theme_sgr_wrapping.py:249: 
+tests/test_feature_help_theme_sgr_wrapping.py:276: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'HelpTheme'
@@ -1046,13 +1046,13 @@ E       AttributeError: HelpTheme
 src/click/__init__.py:144: AttributeError
 __________________________________ test_c018 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7c8238e7c920>
+runner = <click.testing.CliRunner object at 0x70791ea4c8c0>
 
     def test_c018(runner: CliRunner) -> None:
 >       theme = click.HelpTheme(error={'fg': 'red', 'bold': True})
                 ^^^^^^^^^^^^^^^
 
-tests/test_feature_help_theme_sgr_wrapping.py:261: 
+tests/test_feature_help_theme_sgr_wrapping.py:289: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'HelpTheme'
@@ -1131,13 +1131,13 @@ E       AttributeError: HelpTheme
 src/click/__init__.py:144: AttributeError
 __________________________________ test_c019 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7c82389e6c60>
+runner = <click.testing.CliRunner object at 0x707918635fa0>
 
     def test_c019(runner: CliRunner) -> None:
 >       theme = click.HelpTheme(error={'fg': 'red', 'bold': True}, usage={'fg': 'yellow'}, command={'fg': 'cyan'})
                 ^^^^^^^^^^^^^^^
 
-tests/test_feature_help_theme_sgr_wrapping.py:275: 
+tests/test_feature_help_theme_sgr_wrapping.py:305: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'HelpTheme'
@@ -1220,7 +1220,7 @@ __________________________________ test_c020 ___________________________________
 >       theme = click.HelpTheme(error={'fg': 'red', 'bold': True})
                 ^^^^^^^^^^^^^^^
 
-tests/test_feature_help_theme_sgr_wrapping.py:288: 
+tests/test_feature_help_theme_sgr_wrapping.py:320: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'HelpTheme'
@@ -1313,7 +1313,7 @@ FAILED tests/test_feature_help_theme_sgr_wrapping.py::test_c017 - AttributeEr...
 FAILED tests/test_feature_help_theme_sgr_wrapping.py::test_c018 - AttributeEr...
 FAILED tests/test_feature_help_theme_sgr_wrapping.py::test_c019 - AttributeEr...
 FAILED tests/test_feature_help_theme_sgr_wrapping.py::test_c020 - AttributeEr...
-15 failed, 2443 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.87s
+15 failed, 2443 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.04s
 feature tests passed: 0/24  regressions failed: 1761/2434  canaries failed as required: 0/0
 reward: 0.0
 final reward: 0.0

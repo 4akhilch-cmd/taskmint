@@ -22,6 +22,7 @@ estimated_minutes = 35
 fail_to_pass_count = 16
 pass_to_pass_count = 732
 mutation_score = 1.0
+mutation_score_with_regression = 1.0
 upstream_novelty_checked_against = "8faaddc54607624e0acf3bce59f85b400969db24"
 generator = "taskmint"
 generator_models = ["fileq:neon"]

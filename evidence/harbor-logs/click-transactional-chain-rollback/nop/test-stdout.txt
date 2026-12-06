@@ -44,7 +44,7 @@ __________________________________ test_c001 ___________________________________
 tests/test_feature_transactional_chain_rollback.py:10: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7c79e29170b0>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ca3c833bfe0>
 name = None, commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = False
 result_callback = None, kwargs = {'chain_error_policy': None}
@@ -75,7 +75,7 @@ __________________________________ test_c003 ___________________________________
 tests/test_feature_transactional_chain_rollback.py:26: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7c79e2914ec0>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ca3cddad700>
 name = None, commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = False
 result_callback = None, kwargs = {'chain_error_policy': 'abort'}
@@ -109,7 +109,7 @@ __________________________________ test_c005 ___________________________________
         ^^^^^^^^^^^^^^^^^^^^
 E       AttributeError: 'Context' object has no attribute 'call_on_rollback'
 
-tests/test_feature_transactional_chain_rollback.py:74: AttributeError
+tests/test_feature_transactional_chain_rollback.py:82: AttributeError
 __________________________________ test_c006 ___________________________________
 
     def test_c006():
@@ -120,7 +120,7 @@ __________________________________ test_c006 ___________________________________
         ^^^^^^^^^^^^^^^^^^^^^
 E       AttributeError: 'Context' object has no attribute 'call_on_rollback'
 
-tests/test_feature_transactional_chain_rollback.py:94: AttributeError
+tests/test_feature_transactional_chain_rollback.py:104: AttributeError
 __________________________________ test_c008 ___________________________________
 
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0080')
@@ -143,7 +143,8 @@ tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0080')
             except ValueError:
                 order.append('caught')
         r = CliRunner().invoke(outer, [])
-        _tm.obs(28, (order, r.exit_code, r.output))
+        with _tm.raises(46):
+            _tm.obs(47, (order, r.exit_code, r.output))
         from click.shell_completion import ShellComplete
         target = tmp_path / 'out.txt'
     
@@ -158,7 +159,7 @@ E       AssertionError: assert not True
 E        +  where True = exists()
 E        +    where exists = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0080/out.txt').exists
 
-tests/test_feature_transactional_chain_rollback.py:158: AssertionError
+tests/test_feature_transactional_chain_rollback.py:173: AssertionError
 __________________________________ test_c016 ___________________________________
 
     def test_c016():
@@ -166,18 +167,18 @@ __________________________________ test_c016 ___________________________________
 >       @click.group(chain=True, chain_error_policy='continue')
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_transactional_chain_rollback.py:365: 
+tests/test_feature_transactional_chain_rollback.py:393: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7c79e2424bc0>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ca3c8278c80>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = True
 result_callback = None
-kwargs = {'callback': <function test_c016.<locals>.cli at 0x7c79e27dc180>, 'chain_error_policy': 'continue', 'help': None, 'params': []}
+kwargs = {'callback': <function test_c016.<locals>.cli at 0x7ca3c7eaa700>, 'chain_error_policy': 'continue', 'help': None, 'params': []}
 
     def __init__(
         self,
@@ -212,18 +213,18 @@ tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0170')
 >       @click.group(chain=True, chain_error_policy='continue')
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_transactional_chain_rollback.py:395: 
+tests/test_feature_transactional_chain_rollback.py:424: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7c79e28fec60>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ca3c827b9e0>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = True
 result_callback = None
-kwargs = {'callback': <function test_c017.<locals>.cli at 0x7c79e27dede0>, 'chain_error_policy': 'continue', 'help': None, 'params': []}
+kwargs = {'callback': <function test_c017.<locals>.cli at 0x7ca3c7eaae80>, 'chain_error_policy': 'continue', 'help': None, 'params': []}
 
     def __init__(
         self,
@@ -254,18 +255,18 @@ tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0180')
 >       @click.group(chain=True, chain_error_policy='continue')
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_transactional_chain_rollback.py:431: 
+tests/test_feature_transactional_chain_rollback.py:461: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7c79e28feea0>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ca3c833f4d0>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = True
 result_callback = None
-kwargs = {'callback': <function test_c018.<locals>.cli at 0x7c79e27df7e0>, 'chain_error_policy': 'continue', 'help': None, 'params': []}
+kwargs = {'callback': <function test_c018.<locals>.cli at 0x7ca3c7eab2e0>, 'chain_error_policy': 'continue', 'help': None, 'params': []}
 
     def __init__(
         self,
@@ -290,7 +291,7 @@ __________________________________ test_c019 ___________________________________
 >       e1 = click.ChainError([(2, 'bad', click.UsageError('bad input')), (3, 'ab', click.Abort())], [(1, 'ok', 42)])
              ^^^^^^^^^^^^^^^^
 
-tests/test_feature_transactional_chain_rollback.py:455: 
+tests/test_feature_transactional_chain_rollback.py:486: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'ChainError'
@@ -374,18 +375,18 @@ __________________________________ test_c020 ___________________________________
 >       @click.group(chain=True, chain_error_policy='continue', context_settings={'token_normalize_func': str.lower})
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_transactional_chain_rollback.py:465: 
+tests/test_feature_transactional_chain_rollback.py:499: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7c79e28fd250>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ca3c896f1a0>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = True
 result_callback = None
-kwargs = {'callback': <function test_c020.<locals>.cli at 0x7c79e27ded40>, 'chain_error_policy': 'continue', 'context_settings': {'token_normalize_func': <method 'lower' of 'str' objects>}, 'help': None, ...}
+kwargs = {'callback': <function test_c020.<locals>.cli at 0x7ca3c83763e0>, 'chain_error_policy': 'continue', 'context_settings': {'token_normalize_func': <method 'lower' of 'str' objects>}, 'help': None, ...}
 
     def __init__(
         self,
@@ -411,18 +412,18 @@ __________________________________ test_c021 ___________________________________
 >       @click.group(chain=True, chain_error_policy='continue')
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_transactional_chain_rollback.py:479: 
+tests/test_feature_transactional_chain_rollback.py:514: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7c79e2425880>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ca3c8968770>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = True
 result_callback = None
-kwargs = {'callback': <function test_c021.<locals>.cli at 0x7c79e27ddc60>, 'chain_error_policy': 'continue', 'help': None, 'params': []}
+kwargs = {'callback': <function test_c021.<locals>.cli at 0x7ca3c83144a0>, 'chain_error_policy': 'continue', 'help': None, 'params': []}
 
     def __init__(
         self,
@@ -447,7 +448,7 @@ __________________________________ test_c022 ___________________________________
 >       e1 = click.ChainError([(1, 'a', click.Abort()), (2, 'b', click.UsageError('u'))], [(3, 'c', 'ok')])
              ^^^^^^^^^^^^^^^^
 
-tests/test_feature_transactional_chain_rollback.py:510: 
+tests/test_feature_transactional_chain_rollback.py:548: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'ChainError'
@@ -530,7 +531,7 @@ __________________________________ test_c023 ___________________________________
 >       err = click.ChainError([(1, 'u', click.UsageError('missing arg')), (2, 'a', click.Abort()), (3, 'e', click.exceptions.Exit(4))], [])
               ^^^^^^^^^^^^^^^^
 
-tests/test_feature_transactional_chain_rollback.py:517: 
+tests/test_feature_transactional_chain_rollback.py:557: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'ChainError'
@@ -609,25 +610,25 @@ E       AttributeError: ChainError
 src/click/__init__.py:144: AttributeError
 __________________________________ test_c024 ___________________________________
 
-capsys = <_pytest.capture.CaptureFixture object at 0x7c79e2f46840>
+capsys = <_pytest.capture.CaptureFixture object at 0x7ca3c8969730>
 
     def test_c024(capsys):
     
 >       @click.group(chain=True, chain_error_policy='continue')
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_transactional_chain_rollback.py:525: 
+tests/test_feature_transactional_chain_rollback.py:566: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7c79e2f3c560>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7ca3c896bbc0>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = True
 result_callback = None
-kwargs = {'callback': <function test_c024.<locals>.cli at 0x7c79e28b14e0>, 'chain_error_policy': 'continue', 'help': None, 'params': []}
+kwargs = {'callback': <function test_c024.<locals>.cli at 0x7ca3c7eaa480>, 'chain_error_policy': 'continue', 'help': None, 'params': []}
 
     def __init__(
         self,
@@ -661,7 +662,7 @@ FAILED tests/test_feature_transactional_chain_rollback.py::test_c021 - TypeEr...
 FAILED tests/test_feature_transactional_chain_rollback.py::test_c022 - Attrib...
 FAILED tests/test_feature_transactional_chain_rollback.py::test_c023 - Attrib...
 FAILED tests/test_feature_transactional_chain_rollback.py::test_c024 - TypeEr...
-14 failed, 2444 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.19s
+14 failed, 2444 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.01s
 feature tests passed: 0/24  regressions failed: 0/2434  canaries failed as required: 0/0
 reward: 0.0
 final reward: 0.0

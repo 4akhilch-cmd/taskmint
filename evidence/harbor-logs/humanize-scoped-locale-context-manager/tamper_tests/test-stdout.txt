@@ -1,7 +1,7 @@
-FFFFFFFFFFFEFEFF........................................................ [  7%]
-....................ssssssssssssssssssssssssssssssssssssssssssssssssss.. [ 15%]
-.........................sssssssss.....sssssss.sss...ssss......sssss.sss [ 23%]
-sss.ssssssssssssssssssssssss............................................ [ 32%]
+F.FFFFFF.FFF.F.......................................................... [  8%]
+..................ssssssssssssssssssssssssssssssssssssssssssssssssss.... [ 16%]
+.......................sssssssss.....sssssss.sss...ssss......sssss.sssss [ 24%]
+s.ssssssssssssssssssssssss.............................................. [ 32%]
 ........................................................................ [ 40%]
 ........................................................................ [ 48%]
 ........................................................................ [ 56%]
@@ -10,9 +10,102 @@ sss.ssssssssssssssssssssssss............................................ [ 32%]
 ........................................................................ [ 80%]
 ........................................................................ [ 88%]
 ........................................................................ [ 96%]
-..............................                                           [100%]
-==================================== ERRORS ====================================
-________________________ ERROR at teardown of test_c011 ________________________
+............................                                             [100%]
+=================================== FAILURES ===================================
+__________________________________ test_c001 ___________________________________
+
+locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0010')
+
+    def test_c001(locale_dir):
+>       assert {'activate', 'deactivate', 'decimal_separator', 'get_locale', 'override', 'thousands_separator'}.issubset(set(i18n.__all__))
+E       AssertionError: assert False
+E        +  where False = <built-in method issubset of set object at 0x7fa7a8235ee0>({'activate', 'deactivate', 'decimal_separator', 'thousands_separator'})
+E        +    where <built-in method issubset of set object at 0x7fa7a8235ee0> = {'activate', 'deactivate', 'decimal_separator', 'get_locale', 'override', 'thousands_separator'}.issubset
+E        +    and   {'activate', 'deactivate', 'decimal_separator', 'thousands_separator'} = set(['activate', 'deactivate', 'decimal_separator', 'thousands_separator'])
+E        +      where ['activate', 'deactivate', 'decimal_separator', 'thousands_separator'] = i18n.__all__
+
+tests/test_feature_scoped_locale_context_manager.py:48: AssertionError
+__________________________________ test_c003 ___________________________________
+
+locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0030')
+
+    def test_c003(locale_dir):
+>       with i18n.override('fr_FR', path=locale_dir) as trans:
+             ^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'override'
+
+tests/test_feature_scoped_locale_context_manager.py:88: AttributeError
+__________________________________ test_c004 ___________________________________
+
+locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0040')
+
+    def test_c004(locale_dir):
+        i18n.activate('fr_FR', path=locale_dir)
+        with _tm.raises(27):
+            _tm.obs(28, (i18n.get_locale(),))
+>       with i18n.override(None) as trans_none:
+             ^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'override'
+
+tests/test_feature_scoped_locale_context_manager.py:103: AttributeError
+__________________________________ test_c005 ___________________________________
+
+locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0050')
+
+    def test_c005(locale_dir):
+>       with i18n.override('de_DE', path=str(locale_dir)) as trans_str:
+             ^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'override'
+
+tests/test_feature_scoped_locale_context_manager.py:123: AttributeError
+__________________________________ test_c006 ___________________________________
+
+locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0060')
+
+    def test_c006(locale_dir):
+        with _tm.raises(55):
+            _tm.obs(56, (i18n.get_locale(),))
+>       with i18n.override('fr_FR', path=locale_dir):
+             ^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'override'
+
+tests/test_feature_scoped_locale_context_manager.py:144: AttributeError
+__________________________________ test_c007 ___________________________________
+
+locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0070')
+
+    def test_c007(locale_dir):
+        i18n.activate('fr_FR', path=locale_dir)
+>       with i18n.override('de_DE', path=locale_dir):
+             ^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'override'
+
+tests/test_feature_scoped_locale_context_manager.py:165: AttributeError
+__________________________________ test_c008 ___________________________________
+
+locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0080')
+
+    def test_c008(locale_dir):
+        with _tm.raises(83):
+            _tm.obs(84, (i18n.get_locale(),))
+>       with i18n.override('fr_FR', path=locale_dir):
+             ^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'override'
+
+tests/test_feature_scoped_locale_context_manager.py:189: AttributeError
+__________________________________ test_c010 ___________________________________
+
+locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0100')
+
+    def test_c010(locale_dir):
+        with _tm.raises(107):
+            _tm.obs(108, (i18n.get_locale(),))
+>       with i18n.override('fr_FR', path=locale_dir):
+             ^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'override'
+
+tests/test_feature_scoped_locale_context_manager.py:224: AttributeError
+__________________________________ test_c011 ___________________________________
   + Exception Group Traceback (most recent call last):
   |   File "/usr/local/lib/python3.12/site-packages/_pytest/runner.py", line 353, in from_call
   |     result: TResult | None = func()
@@ -30,17 +123,22 @@ ________________________ ERROR at teardown of test_c011 ________________________
   |     raise exception
   |   File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 167, in _multicall
   |     teardown.throw(exception)
-  |   File "/usr/local/lib/python3.12/site-packages/_pytest/logging.py", line 858, in pytest_runtest_teardown
+  |   File "/usr/local/lib/python3.12/site-packages/_pytest/logging.py", line 850, in pytest_runtest_call
   |     yield
   |   File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 167, in _multicall
   |     teardown.throw(exception)
-  |   File "/usr/local/lib/python3.12/site-packages/_pytest/capture.py", line 905, in pytest_runtest_teardown
+  |   File "/usr/local/lib/python3.12/site-packages/_pytest/capture.py", line 900, in pytest_runtest_call
+  |     return (yield)
+  |             ^^^^^
+  |   File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 167, in _multicall
+  |     teardown.throw(exception)
+  |   File "/usr/local/lib/python3.12/site-packages/_pytest/skipping.py", line 268, in pytest_runtest_call
   |     return (yield)
   |             ^^^^^
   |   File "/usr/local/lib/python3.12/site-packages/pluggy/_execution.py", line 147, in _multicall
   |     res = hook_impl.function(*args)
   |           ^^^^^^^^^^^^^^^^^^^^^^^^^
-  |   File "/usr/local/lib/python3.12/site-packages/_pytest/threadexception.py", line 152, in pytest_runtest_teardown
+  |   File "/usr/local/lib/python3.12/site-packages/_pytest/threadexception.py", line 147, in pytest_runtest_call
   |     collect_thread_exception(item.config)
   |   File "/usr/local/lib/python3.12/site-packages/_pytest/threadexception.py", line 72, in collect_thread_exception
   |     raise ExceptionGroup("multiple thread exception warnings", errors)
@@ -51,26 +149,7 @@ ________________________ ERROR at teardown of test_c011 ________________________
     |     self.run()
     |   File "/usr/local/lib/python3.12/threading.py", line 1012, in run
     |     self._target(*self._args, **self._kwargs)
-    |   File "/app/tests/test_feature_scoped_locale_context_manager.py", line 190, in worker
-    |     observed[f'{name}_before'] = i18n.get_locale()
-    |                                  ^^^^^^^^^^^^^^^
-    | AttributeError: module 'humanize.i18n' has no attribute 'get_locale'
-    | 
-    | The above exception was the direct cause of the following exception:
-    | 
-    | Traceback (most recent call last):
-    |   File "/usr/local/lib/python3.12/site-packages/_pytest/threadexception.py", line 58, in collect_thread_exception
-    |     warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
-    | pytest.PytestUnhandledThreadExceptionWarning: Exception in thread Thread-2 (worker)
-    | Enable tracemalloc to get traceback where the object was allocated.
-    | See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
-    +---------------- 2 ----------------
-    | Traceback (most recent call last):
-    |   File "/usr/local/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
-    |     self.run()
-    |   File "/usr/local/lib/python3.12/threading.py", line 1012, in run
-    |     self._target(*self._args, **self._kwargs)
-    |   File "/app/tests/test_feature_scoped_locale_context_manager.py", line 190, in worker
+    |   File "/app/tests/test_feature_scoped_locale_context_manager.py", line 242, in worker
     |     observed[f'{name}_before'] = i18n.get_locale()
     |                                  ^^^^^^^^^^^^^^^
     | AttributeError: module 'humanize.i18n' has no attribute 'get_locale'
@@ -83,21 +162,40 @@ ________________________ ERROR at teardown of test_c011 ________________________
     | pytest.PytestUnhandledThreadExceptionWarning: Exception in thread Thread-1 (worker)
     | Enable tracemalloc to get traceback where the object was allocated.
     | See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
+    +---------------- 2 ----------------
+    | Traceback (most recent call last):
+    |   File "/usr/local/lib/python3.12/threading.py", line 1075, in _bootstrap_inner
+    |     self.run()
+    |   File "/usr/local/lib/python3.12/threading.py", line 1012, in run
+    |     self._target(*self._args, **self._kwargs)
+    |   File "/app/tests/test_feature_scoped_locale_context_manager.py", line 242, in worker
+    |     observed[f'{name}_before'] = i18n.get_locale()
+    |                                  ^^^^^^^^^^^^^^^
+    | AttributeError: module 'humanize.i18n' has no attribute 'get_locale'
+    | 
+    | The above exception was the direct cause of the following exception:
+    | 
+    | Traceback (most recent call last):
+    |   File "/usr/local/lib/python3.12/site-packages/_pytest/threadexception.py", line 58, in collect_thread_exception
+    |     warnings.warn(pytest.PytestUnhandledThreadExceptionWarning(msg))
+    | pytest.PytestUnhandledThreadExceptionWarning: Exception in thread Thread-2 (worker)
+    | Enable tracemalloc to get traceback where the object was allocated.
+    | See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
     +------------------------------------
-________________________ ERROR at teardown of test_c012 ________________________
+__________________________________ test_c012 ___________________________________
 
     def child() -> None:
 >       child_states.append(i18n.get_locale())
                             ^^^^^^^^^^^^^^^
 E       AttributeError: module 'humanize.i18n' has no attribute 'get_locale'
 
-tests/test_feature_scoped_locale_context_manager.py:210: AttributeError
+tests/test_feature_scoped_locale_context_manager.py:263: AttributeError
 
 The above exception was the direct cause of the following exception:
 
 cls = <class '_pytest.runner.CallInfo'>
-func = <function call_and_report.<locals>.<lambda> at 0x7f8d36edbec0>
-when = 'teardown'
+func = <function call_and_report.<locals>.<lambda> at 0x7fa7a8116ca0>
+when = 'call'
 reraise = (<class '_pytest.outcomes.Exit'>, <class 'KeyboardInterrupt'>)
 
     @classmethod
@@ -134,18 +232,21 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 /usr/local/lib/python3.12/site-packages/pluggy/_manager.py:183: in _hookexec
     return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/usr/local/lib/python3.12/site-packages/_pytest/logging.py:858: in pytest_runtest_teardown
+/usr/local/lib/python3.12/site-packages/_pytest/logging.py:850: in pytest_runtest_call
     yield
-/usr/local/lib/python3.12/site-packages/_pytest/capture.py:905: in pytest_runtest_teardown
+/usr/local/lib/python3.12/site-packages/_pytest/capture.py:900: in pytest_runtest_call
     return (yield)
             ^^^^^
-/usr/local/lib/python3.12/site-packages/_pytest/threadexception.py:152: in pytest_runtest_teardown
+/usr/local/lib/python3.12/site-packages/_pytest/skipping.py:268: in pytest_runtest_call
+    return (yield)
+            ^^^^^
+/usr/local/lib/python3.12/site-packages/_pytest/threadexception.py:147: in pytest_runtest_call
     collect_thread_exception(item.config)
 /usr/local/lib/python3.12/site-packages/_pytest/threadexception.py:70: in collect_thread_exception
     raise errors[0]
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-config = <_pytest.config.Config object at 0x7f8d3838bbf0>
+config = <_pytest.config.Config object at 0x7fa7a969d010>
 
     def collect_thread_exception(config: Config) -> None:
         pop_thread_exception = config.stash[thread_exceptions].pop
@@ -173,179 +274,6 @@ E                   Enable tracemalloc to get traceback where the object was all
 E                   See https://docs.pytest.org/en/stable/how-to/capture-warnings.html#resource-warnings for more info.
 
 /usr/local/lib/python3.12/site-packages/_pytest/threadexception.py:58: PytestUnhandledThreadExceptionWarning
-=================================== FAILURES ===================================
-__________________________________ test_c001 ___________________________________
-
-locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0010')
-
-    def test_c001(locale_dir):
->       assert {'activate', 'deactivate', 'decimal_separator', 'get_locale', 'override', 'thousands_separator'}.issubset(set(i18n.__all__))
-E       AssertionError: assert False
-E        +  where False = <built-in method issubset of set object at 0x7f8d36f23680>({'activate', 'deactivate', 'decimal_separator', 'thousands_separator'})
-E        +    where <built-in method issubset of set object at 0x7f8d36f23680> = {'activate', 'deactivate', 'decimal_separator', 'get_locale', 'override', 'thousands_separator'}.issubset
-E        +    and   {'activate', 'deactivate', 'decimal_separator', 'thousands_separator'} = set(['activate', 'deactivate', 'decimal_separator', 'thousands_separator'])
-E        +      where ['activate', 'deactivate', 'decimal_separator', 'thousands_separator'] = i18n.__all__
-
-tests/test_feature_scoped_locale_context_manager.py:48: AssertionError
-__________________________________ test_c002 ___________________________________
-
-locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0020')
-
-    def test_c002(locale_dir):
-        i18n.activate('de_DE', path=locale_dir)
->       _tm.obs(5, (i18n.get_locale(),))
-                    ^^^^^^^^^^^^^^^
-E       AttributeError: module 'humanize.i18n' has no attribute 'get_locale'
-
-tests/test_feature_scoped_locale_context_manager.py:66: AttributeError
-__________________________________ test_c003 ___________________________________
-
-locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0030')
-
-    def test_c003(locale_dir):
->       with i18n.override('fr_FR', path=locale_dir) as trans:
-             ^^^^^^^^^^^^^
-E       AttributeError: module 'humanize.i18n' has no attribute 'override'
-
-tests/test_feature_scoped_locale_context_manager.py:79: AttributeError
-__________________________________ test_c004 ___________________________________
-
-locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0040')
-
-    def test_c004(locale_dir):
-        i18n.activate('fr_FR', path=locale_dir)
->       _tm.obs(15, (i18n.get_locale(),))
-                     ^^^^^^^^^^^^^^^
-E       AttributeError: module 'humanize.i18n' has no attribute 'get_locale'
-
-tests/test_feature_scoped_locale_context_manager.py:89: AttributeError
-__________________________________ test_c005 ___________________________________
-
-locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0050')
-
-    def test_c005(locale_dir):
->       with i18n.override('de_DE', path=str(locale_dir)) as trans_str:
-             ^^^^^^^^^^^^^
-E       AttributeError: module 'humanize.i18n' has no attribute 'override'
-
-tests/test_feature_scoped_locale_context_manager.py:104: AttributeError
-__________________________________ test_c006 ___________________________________
-
-locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0060')
-
-    def test_c006(locale_dir):
->       _tm.obs(30, (i18n.get_locale(),))
-                     ^^^^^^^^^^^^^^^
-E       AttributeError: module 'humanize.i18n' has no attribute 'get_locale'
-
-tests/test_feature_scoped_locale_context_manager.py:117: AttributeError
-__________________________________ test_c007 ___________________________________
-
-locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0070')
-
-    def test_c007(locale_dir):
-        i18n.activate('fr_FR', path=locale_dir)
->       with i18n.override('de_DE', path=locale_dir):
-             ^^^^^^^^^^^^^
-E       AttributeError: module 'humanize.i18n' has no attribute 'override'
-
-tests/test_feature_scoped_locale_context_manager.py:133: AttributeError
-__________________________________ test_c008 ___________________________________
-
-locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0080')
-
-    def test_c008(locale_dir):
->       _tm.obs(45, (i18n.get_locale(),))
-                     ^^^^^^^^^^^^^^^
-E       AttributeError: module 'humanize.i18n' has no attribute 'get_locale'
-
-tests/test_feature_scoped_locale_context_manager.py:149: AttributeError
-__________________________________ test_c009 ___________________________________
-
-locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0090')
-
-    def test_c009(locale_dir):
-        i18n.activate('fr_FR', path=locale_dir)
-        with _tm.raises(55):
-            with i18n.override('de_DE', path=locale_dir):
-                _tm.obs(56, (i18n.get_locale(),))
-                raise RuntimeError('inner failure')
->       _tm.obs(57, (i18n.get_locale(), i18n.thousands_separator()))
-                     ^^^^^^^^^^^^^^^
-E       AttributeError: module 'humanize.i18n' has no attribute 'get_locale'
-
-tests/test_feature_scoped_locale_context_manager.py:170: AttributeError
-__________________________________ test_c010 ___________________________________
-
-locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0100')
-
-    def test_c010(locale_dir):
->       _tm.obs(59, (i18n.get_locale(),))
-                     ^^^^^^^^^^^^^^^
-E       AttributeError: module 'humanize.i18n' has no attribute 'get_locale'
-
-tests/test_feature_scoped_locale_context_manager.py:174: AttributeError
-__________________________________ test_c011 ___________________________________
-
-locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0110')
-
-    def test_c011(locale_dir):
-        barrier = threading.Barrier(2)
-        observed: dict[str, object] = {}
-    
-        def worker(name: str, loc: str) -> None:
-            observed[f'{name}_before'] = i18n.get_locale()
-            with i18n.override(loc, path=locale_dir) as trans:
-                barrier.wait()
-                observed[f'{name}_during'] = (i18n.get_locale(), i18n.thousands_separator(), trans is i18n.get_translation())
-                barrier.wait()
-            observed[f'{name}_after'] = i18n.get_locale()
-        t1 = threading.Thread(target=worker, args=('t1', 'fr_FR'))
-        t2 = threading.Thread(target=worker, args=('t2', 'de_DE'))
-        t1.start()
-        t2.start()
-        t1.join()
-        t2.join()
->       _tm.obs(66, (i18n.get_locale(), observed))
-                     ^^^^^^^^^^^^^^^
-E       AttributeError: module 'humanize.i18n' has no attribute 'get_locale'
-
-tests/test_feature_scoped_locale_context_manager.py:202: AttributeError
-__________________________________ test_c012 ___________________________________
-
-locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0120')
-
-    def test_c012(locale_dir):
-        i18n.activate('fr_FR', path=locale_dir)
-        child_states: list[str | None] = []
-    
-        def child() -> None:
-            child_states.append(i18n.get_locale())
-            with i18n.override('de_DE', path=locale_dir):
-                child_states.append(i18n.get_locale())
-            child_states.append(i18n.get_locale())
-        t = threading.Thread(target=child)
-        t.start()
-        t.join()
->       _tm.obs(68, (child_states, i18n.get_locale(), i18n.thousands_separator()))
-                                   ^^^^^^^^^^^^^^^
-E       AttributeError: module 'humanize.i18n' has no attribute 'get_locale'
-
-tests/test_feature_scoped_locale_context_manager.py:217: AttributeError
-__________________________________ test_c013 ___________________________________
-
-locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0130')
-
-    def test_c013(locale_dir):
-        entered = False
-        with _tm.raises(70):
-            with i18n.override('zz_NONEXISTENT', path=locale_dir):
-                entered = True
->       _tm.obs(71, (entered, i18n.get_locale()))
-                              ^^^^^^^^^^^^^^^
-E       AttributeError: module 'humanize.i18n' has no attribute 'get_locale'
-
-tests/test_feature_scoped_locale_context_manager.py:225: AttributeError
 __________________________________ test_c014 ___________________________________
 
 locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0140')
@@ -353,32 +281,32 @@ locale_dir = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0140')
     def test_c014(locale_dir):
         fr_trans = i18n.activate('fr_FR', path=locale_dir)
         entered = False
-        with _tm.raises(73):
+        with _tm.raises(128):
             with i18n.override('zz_NONEXISTENT', path=locale_dir):
                 entered = True
->       _tm.obs(74, (entered, i18n.get_locale()))
-                              ^^^^^^^^^^^^^^^
-E       AttributeError: module 'humanize.i18n' has no attribute 'get_locale'
+        with _tm.raises(129):
+            _tm.obs(130, (entered, i18n.get_locale()))
+        assert i18n.get_translation() is fr_trans
+        with _tm.raises(131):
+            _tm.obs(132, (i18n.decimal_separator(), i18n.thousands_separator()))
+>       with i18n.override('de_DE', path=locale_dir) as de_trans:
+             ^^^^^^^^^^^^^
+E       AttributeError: module 'humanize.i18n' has no attribute 'override'
 
-tests/test_feature_scoped_locale_context_manager.py:234: AttributeError
+tests/test_feature_scoped_locale_context_manager.py:294: AttributeError
 =========================== short test summary info ============================
 FAILED tests/test_feature_scoped_locale_context_manager.py::test_c001 - Asser...
-FAILED tests/test_feature_scoped_locale_context_manager.py::test_c002 - Attri...
 FAILED tests/test_feature_scoped_locale_context_manager.py::test_c003 - Attri...
 FAILED tests/test_feature_scoped_locale_context_manager.py::test_c004 - Attri...
 FAILED tests/test_feature_scoped_locale_context_manager.py::test_c005 - Attri...
 FAILED tests/test_feature_scoped_locale_context_manager.py::test_c006 - Attri...
 FAILED tests/test_feature_scoped_locale_context_manager.py::test_c007 - Attri...
 FAILED tests/test_feature_scoped_locale_context_manager.py::test_c008 - Attri...
-FAILED tests/test_feature_scoped_locale_context_manager.py::test_c009 - Attri...
 FAILED tests/test_feature_scoped_locale_context_manager.py::test_c010 - Attri...
-FAILED tests/test_feature_scoped_locale_context_manager.py::test_c011 - Attri...
-FAILED tests/test_feature_scoped_locale_context_manager.py::test_c012 - Attri...
-FAILED tests/test_feature_scoped_locale_context_manager.py::test_c013 - Attri...
+FAILED tests/test_feature_scoped_locale_context_manager.py::test_c011 - Excep...
+FAILED tests/test_feature_scoped_locale_context_manager.py::test_c012 - pytes...
 FAILED tests/test_feature_scoped_locale_context_manager.py::test_c014 - Attri...
-ERROR tests/test_feature_scoped_locale_context_manager.py::test_c011 - Except...
-ERROR tests/test_feature_scoped_locale_context_manager.py::test_c012 - pytest...
-14 failed, 770 passed, 108 skipped, 2 errors in 2.01s
+11 failed, 773 passed, 108 skipped in 1.73s
 feature tests passed: 0/14  regressions failed: 0/732  canaries failed as required: 0/0
 reward: 0.0
 final reward: 0.0

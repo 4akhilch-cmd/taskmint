@@ -117,7 +117,7 @@ def build() -> dict[str, str]:
     leak_ok = sum((res[t].get("env_leak") or {}).get("ok") is True for t in tasks)
     f2p = sum((res[t].get("calibration") or {}).get("f2p", 0) for t in tasks)
     p2p = (res[tasks[0]].get("calibration") or {}).get("p2p") if tasks else 0
-    ms = [mscore(mut[t]) for t in tasks]
+    ms = [mscore(mut[t]) for t in tasks if mut[t]]  # a task without a mutation run is not a 0
     all_att = [r for t in tasks for _, r in att.get(t, [])]
     models = sorted({m for t in tasks for m, _ in att.get(t, [])})
 
@@ -138,7 +138,7 @@ def build() -> dict[str, str]:
         ("Environment leak", f"**{leak_ok}/{n}** agent images hold exactly one commit and no solution"),
         ("Hidden tests", f"**{f2p}** fail-to-pass, plus the repository's pass-to-pass regression suite on every task ("
          + ", ".join(f"{k}: **{v:,}**" for k, v in _p2p_by_repo(res, tasks).items()) + ")" if p2p else "-"),
-        ("Mutation score (feature tests alone)", f"**{min(ms):.2f}-{max(ms):.2f}** (mean {sum(ms)/len(ms):.2f})" if ms else "-"),
+        ("Mutation score (feature tests alone)", f"**{min(ms):.2f}-{max(ms):.2f}** (mean {sum(ms)/len(ms):.2f}, {len(ms)}/{len(tasks)} tasks measured)" if ms else "-"),
         ("Cross-task leakage", f"max off-diagonal **{ctm.get('max_off_diagonal', '-')}** (each reference solves only its own task)"),
         ("Independent solves", f"**{sum(r == 1.0 for r in all_att)}/{len(all_att)}** attempts at 1.0 across {len(models)} models ({', '.join(models)})"
          if all_att else "-"),
@@ -185,8 +185,8 @@ def build() -> dict[str, str]:
             m = re.search(r'^axis = "([^"]*)"', toml.read_text(encoding="utf-8"), re.M)
             axis = m.group(1) if m else ""
         trows.append(f"| `{t}` | {axis} | {(r.get('calibration') or {}).get('f2p', '-')} | "
-                     f"{mscore(mut[t]):.2f} | "
-                     f"{(r.get('nop') or {}).get('reward')} / {(r.get('oracle') or {}).get('reward')} | "
+                     + (f"{mscore(mut[t]):.2f} | " if mut[t] else "- | ")
+                     + f"{(r.get('nop') or {}).get('reward')} / {(r.get('oracle') or {}).get('reward')} | "
                      f"{sum(_held(v) for v in pr.values())}/{len(pr)} | {s}/{len(a)} | {difficulty(s, len(a))} |")
     per_task = "\n".join(trows)
 

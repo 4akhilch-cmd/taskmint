@@ -126,7 +126,7 @@ __________________________________ test_c002 ___________________________________
 >               click.UnionType(bad)
                 ^^^^^^^^^^^^^^^
 
-tests/test_feature_union_param_type.py:34: 
+tests/test_feature_union_param_type.py:37: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'UnionType'
@@ -211,24 +211,24 @@ __________________________________ test_c004 ___________________________________
                 ^^^^^^^^^^^^^^
 E       TypeError: unsupported operand type(s) for |: 'IntParamType' and 'Choice'
 
-tests/test_feature_union_param_type.py:50: TypeError
+tests/test_feature_union_param_type.py:53: TypeError
 __________________________________ test_c005 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7c930e2f0080>
+runner = <click.testing.CliRunner object at 0x79ba8f06cdd0>
 
     def test_c005(runner: CliRunner) -> None:
         ch = click.Choice(['auto'])
 >       assert click.types.convert_type(int | float).types == (click.INT, click.FLOAT)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_union_param_type.py:64: 
+tests/test_feature_union_param_type.py:69: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/types.py:1397: in convert_type
     return FuncParamType(guessed)
            ^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <click.types.FuncParamType object at 0x7c930e2f0110>, func = int | float
+self = <click.types.FuncParamType object at 0x79ba8f06ce60>, func = int | float
 
     def __init__(self, func: t.Callable[[_ValueT_contra], _ValueT_co]) -> None:
 >       self.name = func.__name__
@@ -244,27 +244,27 @@ __________________________________ test_c006 ___________________________________
                           ^^^^^^^^^^^^^^^
 E       TypeError: unsupported operand type(s) for |: 'IntParamType' and 'type'
 
-tests/test_feature_union_param_type.py:79: TypeError
+tests/test_feature_union_param_type.py:85: TypeError
 __________________________________ test_c007 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7c9313dda780>
+runner = <click.testing.CliRunner object at 0x79ba94ad61b0>
 
     def test_c007(runner: CliRunner) -> None:
 >       u = click.INT | click.Choice(['-auto', 'none'])
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: unsupported operand type(s) for |: 'IntParamType' and 'Choice'
 
-tests/test_feature_union_param_type.py:89: TypeError
+tests/test_feature_union_param_type.py:95: TypeError
 __________________________________ test_c008 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7c930e2f0140>
+runner = <click.testing.CliRunner object at 0x79ba8f06da60>
 
     def test_c008(runner: CliRunner) -> None:
 >       comp = click.Tuple([int, int]) | click.Tuple([str, float])
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: unsupported operand type(s) for |: 'Tuple' and 'Tuple'
 
-tests/test_feature_union_param_type.py:104: TypeError
+tests/test_feature_union_param_type.py:113: TypeError
 __________________________________ test_c009 ___________________________________
 
     def test_c009() -> None:
@@ -272,7 +272,7 @@ __________________________________ test_c009 ___________________________________
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: unsupported operand type(s) for |: 'Tuple' and 'Tuple'
 
-tests/test_feature_union_param_type.py:120: TypeError
+tests/test_feature_union_param_type.py:133: TypeError
 __________________________________ test_c010 ___________________________________
 
     def test_c010() -> None:
@@ -294,10 +294,10 @@ __________________________________ test_c010 ___________________________________
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: unsupported operand type(s) for |: 'RecordingType' and 'RecordingType'
 
-tests/test_feature_union_param_type.py:141: TypeError
+tests/test_feature_union_param_type.py:154: TypeError
 __________________________________ test_c011 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7c930e2f1b20>
+runner = <click.testing.CliRunner object at 0x79ba8f06eb10>
 
     def test_c011(runner: CliRunner) -> None:
     
@@ -306,10 +306,10 @@ runner = <click.testing.CliRunner object at 0x7c930e2f1b20>
                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: unsupported operand type(s) for |: 'IntRange' and 'Choice'
 
-tests/test_feature_union_param_type.py:165: TypeError
+tests/test_feature_union_param_type.py:180: TypeError
 __________________________________ test_c012 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7c930e2f2360>
+runner = <click.testing.CliRunner object at 0x79ba8f06f350>
 
     def test_c012(runner: CliRunner) -> None:
     
@@ -318,10 +318,10 @@ runner = <click.testing.CliRunner object at 0x7c930e2f2360>
                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: unsupported operand type(s) for |: 'IntParamType' and 'Choice'
 
-tests/test_feature_union_param_type.py:178: TypeError
+tests/test_feature_union_param_type.py:195: TypeError
 __________________________________ test_c013 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7c930e2f2ba0>
+runner = <click.testing.CliRunner object at 0x79ba8f06fc20>
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0130')
 
     def test_c013(runner: CliRunner, tmp_path) -> None:
@@ -347,10 +347,10 @@ tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0130')
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: unsupported operand type(s) for |: 'Tuple' and 'Tuple'
 
-tests/test_feature_union_param_type.py:210: TypeError
+tests/test_feature_union_param_type.py:230: TypeError
 __________________________________ test_c014 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7c930e2f3470>
+runner = <click.testing.CliRunner object at 0x79ba8ec704d0>
 
     def test_c014(runner: CliRunner) -> None:
         events: list[str] = []
@@ -388,10 +388,10 @@ runner = <click.testing.CliRunner object at 0x7c930e2f3470>
                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: unsupported operand type(s) for |: 'ResourceType' and 'ResourceType'
 
-tests/test_feature_union_param_type.py:251: TypeError
+tests/test_feature_union_param_type.py:272: TypeError
 __________________________________ test_c015 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7c930e2f3e90>
+runner = <click.testing.CliRunner object at 0x79ba8ec70d10>
 
     def test_c015(runner: CliRunner) -> None:
     
@@ -400,10 +400,10 @@ runner = <click.testing.CliRunner object at 0x7c930e2f3e90>
                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: unsupported operand type(s) for |: 'IntRange' and 'Choice'
 
-tests/test_feature_union_param_type.py:267: TypeError
+tests/test_feature_union_param_type.py:291: TypeError
 __________________________________ test_c016 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7c930de6c5f0>
+runner = <click.testing.CliRunner object at 0x79ba8ec714c0>
 
     def test_c016(runner: CliRunner) -> None:
     
@@ -412,7 +412,7 @@ runner = <click.testing.CliRunner object at 0x7c930de6c5f0>
                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: unsupported operand type(s) for |: 'IntRange' and 'Choice'
 
-tests/test_feature_union_param_type.py:283: TypeError
+tests/test_feature_union_param_type.py:309: TypeError
 __________________________________ test_c017 ___________________________________
 
     def test_c017() -> None:
@@ -427,10 +427,10 @@ __________________________________ test_c017 ___________________________________
                  ^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: unsupported operand type(s) for |: 'IntParamType' and 'Path'
 
-tests/test_feature_union_param_type.py:304: TypeError
+tests/test_feature_union_param_type.py:332: TypeError
 __________________________________ test_c018 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7c930e2f31d0>
+runner = <click.testing.CliRunner object at 0x79ba8f06f290>
 
     def test_c018(runner: CliRunner) -> None:
     
@@ -439,10 +439,10 @@ runner = <click.testing.CliRunner object at 0x7c930e2f31d0>
                                       ^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: unsupported operand type(s) for |: 'IntParamType' and 'Path'
 
-tests/test_feature_union_param_type.py:318: TypeError
+tests/test_feature_union_param_type.py:349: TypeError
 __________________________________ test_c019 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7c930e2f2bd0>
+runner = <click.testing.CliRunner object at 0x79ba8f06f860>
 
     def test_c019(runner: CliRunner) -> None:
     
@@ -451,7 +451,7 @@ runner = <click.testing.CliRunner object at 0x7c930e2f2bd0>
                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: unsupported operand type(s) for |: 'IntRange' and 'Choice'
 
-tests/test_feature_union_param_type.py:331: TypeError
+tests/test_feature_union_param_type.py:363: TypeError
 __________________________________ test_c021 ___________________________________
 
     def test_c021() -> None:
@@ -461,7 +461,7 @@ __________________________________ test_c021 ___________________________________
                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: unsupported operand type(s) for |: 'File' and 'Path'
 
-tests/test_feature_union_param_type.py:354: TypeError
+tests/test_feature_union_param_type.py:388: TypeError
 __________________________________ test_c022 ___________________________________
 
     def test_c022() -> None:
@@ -474,7 +474,7 @@ __________________________________ test_c022 ___________________________________
                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: unsupported operand type(s) for |: 'File' and 'Choice'
 
-tests/test_feature_union_param_type.py:386: TypeError
+tests/test_feature_union_param_type.py:422: TypeError
 __________________________________ test_c023 ___________________________________
 
     def test_c023() -> None:
@@ -482,7 +482,7 @@ __________________________________ test_c023 ___________________________________
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: unsupported operand type(s) for |: 'IntParamType' and 'Choice'
 
-tests/test_feature_union_param_type.py:395: TypeError
+tests/test_feature_union_param_type.py:432: TypeError
 __________________________________ test_c024 ___________________________________
 
     def test_c024() -> None:
@@ -492,7 +492,7 @@ __________________________________ test_c024 ___________________________________
                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: unsupported operand type(s) for |: 'IntParamType' and 'Choice'
 
-tests/test_feature_union_param_type.py:404: TypeError
+tests/test_feature_union_param_type.py:443: TypeError
 =========================== short test summary info ============================
 FAILED tests/test_feature_union_param_type.py::test_c001 - AttributeError: Un...
 FAILED tests/test_feature_union_param_type.py::test_c002 - AttributeError: Un...
@@ -516,7 +516,7 @@ FAILED tests/test_feature_union_param_type.py::test_c021 - TypeError: unsuppo...
 FAILED tests/test_feature_union_param_type.py::test_c022 - TypeError: unsuppo...
 FAILED tests/test_feature_union_param_type.py::test_c023 - TypeError: unsuppo...
 FAILED tests/test_feature_union_param_type.py::test_c024 - TypeError: unsuppo...
-22 failed, 2436 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.30s
+22 failed, 2436 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.77s
 feature tests passed: 0/24  regressions failed: 1761/2434  canaries failed as required: 0/0
 reward: 0.0
 final reward: 0.0

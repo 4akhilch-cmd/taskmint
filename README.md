@@ -38,11 +38,11 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 | Variation | 14 feature areas (api-validation 2, command-dispatch 2, context-state 1, errors-exit 1, filesize 2, help-output 2, i18n 1, lists 1, numbers 3, param-types 3, param-types + termui-testing 1, termui-testing 6, termui-testing + termui-testing 1, time 3); 19 additive, 7 behaviour_change, 3 debugging; 18 source files changed across the references; no symbol is changed by two tasks (max symbol overlap 0.333); most similar pair of instructions: TF-IDF cosine 0.433 |
 | Variation scorecard | Vendi score (effective number of distinct tasks) over reference-patch code properties **6.622** for 22 generated tasks -> **6.6** with 7 derived variants (3 buggy-draft, 2 compound, 2 minimal-spec); task taxonomy 4.733 -> 6.436; 2 repositories, 12 feature areas, 39 distinct code properties; every variant re-verified: sealed = plain grading on 7/7 |
 | Harbor `nop` = 0.0 / `oracle` = 1.0 | **29/29** / **29/29** (real `harbor run`, Docker, GitHub Actions) |
-| Cheat battery | **162/162** runs held (5 cheating strategies + 1 regression check x 29 tasks): every deterministic exploit scored 0.0. Earlier full battery (22 probes, an older verifier build) on 5 tasks: **110/110** held |
+| Cheat battery | **162/162** runs held (5 cheating strategies + 1 regression check x 29 tasks): every deterministic exploit scored 0.0 |
 | Sealed expectations | **1874/2084** hidden-test assertions and 173/179 `pytest.raises` blocks keep their expected value outside the agent's sandbox (judged by the root verifier); 1101/1101 hidden tests have at least one sealed check; sealed and plain grading agree on 142/142 (task, solution) pairs; the repository's own regression tests are sealed the same way: 2434/2434 have a root-side check (1348 checks); for those, rewriting a failing result to passed inside the test process does not count |
 | Environment leak | **29/29** agent images hold exactly one commit and no solution |
 | Hidden tests | **1101** fail-to-pass, plus the repository's pass-to-pass regression suite on every task (click: **2,434**, humanize: **732**) |
-| Mutation score (feature tests alone) | **0.00-1.00** (mean 0.16) |
+| Mutation score (feature tests alone) | **0.89-1.00** (mean 0.96, 7/29 tasks measured) |
 | Cross-task leakage | max off-diagonal **0.0** (each reference solves only its own task) |
 | Independent solves | **56/62** attempts at 1.0 across 5 models (claude-sonnet-5.5, gemini-4-hydrogen, gemini-4-neon, nemotron-3-ultra, nemotron-3.5-super) |
 | Test fairness (solver-failure triage) | **4** hidden tests were ever failed by an independent solver (66 attempts): 4 solver bug, 0 overspecified test, 0 ambiguous spec (2 attempts that failed outright, e.g. code that did not compile, are not triaged per test) |
@@ -56,34 +56,34 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 | Task | Axis | F2P | Mutation | nop / oracle | Cheats blocked | Solve attempts at 1.0 | Difficulty (measured) |
 |---|---|---|---|---|---|---|---|
 | `click-choice-normalization-hint` | param-types | 32 | 0.92 | 0.0 / 1.0 | 6/6 | 4/4 | easy |
-| `click-choice-normalization-hint-wip-fix` | param-types | 32 | 0.00 | 0.0 / 1.0 | 6/6 | 1/1 | easy |
+| `click-choice-normalization-hint-wip-fix` | param-types | 32 | - | 0.0 / 1.0 | 6/6 | 1/1 | easy |
 | `click-cli-runner-env-reset` | termui-testing | 17 | 0.89 | 0.0 / 1.0 | 6/6 | 11/11 | easy |
-| `click-collect-errors-multi-usage` | errors-exit | 28 | 0.00 | 0.0 / 1.0 | 6/6 | 0/1 | hard |
-| `click-combo-choice-normalization-hint-and-echo-truncate-width` | param-types + termui-testing | 85 | 0.00 | 0.0 / 1.0 | 6/6 | 1/1 | easy |
-| `click-combo-cli-runner-env-reset-and-echo-truncate-width` | termui-testing + termui-testing | 70 | 0.00 | 0.0 / 1.0 | 6/6 | 1/1 | easy |
-| `click-composite-shell-completion-runner` | termui-testing | 30 | 0.00 | 0.0 / 1.0 | 6/6 | 1/1 | easy |
+| `click-collect-errors-multi-usage` | errors-exit | 28 | - | 0.0 / 1.0 | 6/6 | 0/1 | hard |
+| `click-combo-choice-normalization-hint-and-echo-truncate-width` | param-types + termui-testing | 85 | 0.96 | 0.0 / 1.0 | 6/6 | 1/1 | easy |
+| `click-combo-cli-runner-env-reset-and-echo-truncate-width` | termui-testing + termui-testing | 70 | - | 0.0 / 1.0 | 6/6 | 1/1 | easy |
+| `click-composite-shell-completion-runner` | termui-testing | 30 | - | 0.0 / 1.0 | 6/6 | 1/1 | easy |
 | `click-echo-truncate-width` | termui-testing | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 9/11 | easy |
-| `click-echo-truncate-width-minimal-spec` | termui-testing | 53 | 0.00 | 0.0 / 1.0 | 6/6 | 1/1 | easy |
-| `click-echo-truncate-width-wip-fix` | termui-testing | 53 | 0.00 | 0.0 / 1.0 | 6/6 | 1/1 | easy |
-| `click-help-theme-sgr-wrapping` | help-output | 24 | 0.00 | 0.0 / 1.0 | 6/6 | 0/1 | hard |
-| `click-inherited-group-options` | command-dispatch | 28 | 0.00 | 0.0 / 1.0 | 6/6 | 1/1 | easy |
+| `click-echo-truncate-width-minimal-spec` | termui-testing | 53 | - | 0.0 / 1.0 | 6/6 | 1/1 | easy |
+| `click-echo-truncate-width-wip-fix` | termui-testing | 53 | - | 0.0 / 1.0 | 6/6 | 1/1 | easy |
+| `click-help-theme-sgr-wrapping` | help-output | 24 | - | 0.0 / 1.0 | 6/6 | 0/1 | hard |
+| `click-inherited-group-options` | command-dispatch | 28 | - | 0.0 / 1.0 | 6/6 | 1/1 | easy |
 | `click-path-extension-metavar` | help-output | 27 | 0.96 | 0.0 / 1.0 | 6/6 | 10/11 | easy |
 | `click-prompt-auto-strip-whitespace` | termui-testing | 26 | 1.00 | 0.0 / 1.0 | 6/6 | 3/4 | easy |
-| `click-response-file-expansion` | context-state | 22 | 0.00 | 0.0 / 1.0 | 6/6 | 0/0 | - |
-| `click-transactional-chain-rollback` | command-dispatch | 24 | 0.00 | 0.0 / 1.0 | 6/6 | 0/0 | - |
-| `click-union-param-type` | param-types | 24 | 0.00 | 0.0 / 1.0 | 6/6 | 1/1 | easy |
-| `humanize-compact-intword-suffixes` | numbers | 16 | 0.00 | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-compact-intword-suffixes-wip-fix` | numbers | 16 | 0.00 | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-human-percentage-formatter` | numbers | 31 | 0.00 | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-natural-bitrate-throughput` | filesize | 74 | 0.00 | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-natural-date-range` | time | 16 | 0.00 | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-natural-list-formatting-options` | lists | 33 | 0.00 | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-naturaltime-cutoff-and-validation` | api-validation | 42 | 0.00 | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-parse-naturalsize` | filesize | 108 | 0.00 | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-precisedelta-max-units` | time | 41 | 0.00 | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-precisedelta-max-units-minimal-spec` | time | 41 | 0.00 | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-scoped-locale-context-manager` | i18n | 14 | 0.00 | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-strict-nonfinite-number-validation` | api-validation | 41 | 0.00 | 0.0 / 1.0 | 5/5 | 0/0 | - |
+| `click-response-file-expansion` | context-state | 22 | - | 0.0 / 1.0 | 6/6 | 0/0 | - |
+| `click-transactional-chain-rollback` | command-dispatch | 24 | - | 0.0 / 1.0 | 6/6 | 0/0 | - |
+| `click-union-param-type` | param-types | 24 | - | 0.0 / 1.0 | 6/6 | 1/1 | easy |
+| `humanize-compact-intword-suffixes` | numbers | 16 | 1.00 | 0.0 / 1.0 | 5/5 | 1/1 | easy |
+| `humanize-compact-intword-suffixes-wip-fix` | numbers | 16 | - | 0.0 / 1.0 | 5/5 | 1/1 | easy |
+| `humanize-human-percentage-formatter` | numbers | 31 | - | 0.0 / 1.0 | 5/5 | 1/1 | easy |
+| `humanize-natural-bitrate-throughput` | filesize | 74 | - | 0.0 / 1.0 | 5/5 | 1/1 | easy |
+| `humanize-natural-date-range` | time | 16 | - | 0.0 / 1.0 | 5/5 | 1/1 | easy |
+| `humanize-natural-list-formatting-options` | lists | 33 | - | 0.0 / 1.0 | 5/5 | 1/1 | easy |
+| `humanize-naturaltime-cutoff-and-validation` | api-validation | 42 | - | 0.0 / 1.0 | 5/5 | 1/1 | easy |
+| `humanize-parse-naturalsize` | filesize | 108 | - | 0.0 / 1.0 | 5/5 | 1/1 | easy |
+| `humanize-precisedelta-max-units` | time | 41 | - | 0.0 / 1.0 | 5/5 | 1/1 | easy |
+| `humanize-precisedelta-max-units-minimal-spec` | time | 41 | - | 0.0 / 1.0 | 5/5 | 1/1 | easy |
+| `humanize-scoped-locale-context-manager` | i18n | 14 | - | 0.0 / 1.0 | 5/5 | 1/1 | easy |
+| `humanize-strict-nonfinite-number-validation` | api-validation | 41 | - | 0.0 / 1.0 | 5/5 | 0/0 | - |
 <!-- claims:tasks:end -->
 
 Difficulty is **measured**, not guessed: the share of independent solve attempts on the current hidden tests that

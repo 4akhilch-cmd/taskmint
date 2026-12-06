@@ -7,7 +7,7 @@
 ........................................................................ [ 20%]
 ........................................................................ [ 23%]
 ........................................................................ [ 26%]
-FFFFFFFFFFFFFFFFFFFFFFFFFFFF............................................ [ 28%]
+FFFFFFFFFFFFFFFFFFFF..FFFFFF............................................ [ 28%]
 ........................................................................ [ 31%]
 ........................................................................ [ 34%]
 ........................................................................ [ 37%]
@@ -43,7 +43,7 @@ __________________________________ test_c001 ___________________________________
 tests/test_feature_inherited_group_options.py:7: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537718c50>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a72ba2420>
 param_decls = ['--verbose'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -86,21 +86,21 @@ src/click/core.py:3004: TypeError
 __________________________________ test_c002 ___________________________________
 
     def test_c002():
-        with _tm.raises(3):
-            click.Option(['--version'], is_flag=True, is_eager=True, inherit=True)
+        with _tm.raises(5):
+            _tm.obs(6, (click.Option(['--version'], is_flag=True, is_eager=True, inherit=True),))
     
         @click.command()
 >       @click.option('--name', inherit=True, default='world')
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:18: 
+tests/test_feature_inherited_group_options.py:20: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d53d9f3050>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a72ba2d20>
 param_decls = ('--name',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -148,14 +148,14 @@ __________________________________ test_c003 ___________________________________
 >       @click.option('--env', default='dev', inherit=True)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:28: 
+tests/test_feature_inherited_group_options.py:31: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537718350>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a72ba3410>
 param_decls = ('--env',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -203,14 +203,14 @@ __________________________________ test_c004 ___________________________________
 >       @click.option('--env', default='dev', inherit=True)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:46: 
+tests/test_feature_inherited_group_options.py:50: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d5373241d0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a72ba5fd0>
 param_decls = ('--env',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -258,14 +258,14 @@ __________________________________ test_c005 ___________________________________
 >       @click.option('-f', '--format', 'fmt', default='text', inherit=True)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:64: 
+tests/test_feature_inherited_group_options.py:70: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537325dc0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a72ba6960>
 param_decls = ('-f', '--format', 'fmt'), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -313,14 +313,14 @@ __________________________________ test_c006 ___________________________________
 >       @click.option('--mode', default='root_def', inherit=True)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:84: 
+tests/test_feature_inherited_group_options.py:91: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537326630>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a72ba76e0>
 param_decls = ('--mode',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -369,14 +369,14 @@ __________________________________ test_c007 ___________________________________
 >       @click.option('--config', default='default.cfg', inherit=True)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:105: 
+tests/test_feature_inherited_group_options.py:113: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537718860>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a72ba00e0>
 param_decls = ('--config',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -424,14 +424,14 @@ __________________________________ test_c008 ___________________________________
 >       @click.option('--debug', is_flag=True, inherit=True)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:120: 
+tests/test_feature_inherited_group_options.py:129: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537325cd0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a72ba74a0>
 param_decls = ('--debug',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -481,14 +481,14 @@ __________________________________ test_c009 ___________________________________
 >       @click.option('--mode', default='a', inherit=True)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:136: 
+tests/test_feature_inherited_group_options.py:146: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d5373273e0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a72ba4e00>
 param_decls = ('--mode',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -536,14 +536,14 @@ __________________________________ test_c010 ___________________________________
 >       @click.option('--mode', default='dev', inherit=True)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:150: 
+tests/test_feature_inherited_group_options.py:161: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537327f80>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a72ba6c90>
 param_decls = ('--mode',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -591,14 +591,14 @@ __________________________________ test_c011 ___________________________________
 >       @click.option('-v', count=True, inherit=True)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:165: 
+tests/test_feature_inherited_group_options.py:177: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537716a20>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a72ba5b80>
 param_decls = ('-v',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = True
@@ -646,14 +646,14 @@ __________________________________ test_c012 ___________________________________
 >       @click.option('-v', '--verbose', count=True, inherit=True)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:184: 
+tests/test_feature_inherited_group_options.py:198: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537d52930>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a731e2870>
 param_decls = ('-v', '--verbose'), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = True
@@ -703,14 +703,14 @@ __________________________________ test_c013 ___________________________________
 >       @click.option('--mode', default='init', inherit=True)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:201: 
+tests/test_feature_inherited_group_options.py:216: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537d526c0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a731d8d10>
 param_decls = ('--mode',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -758,14 +758,14 @@ __________________________________ test_c014 ___________________________________
 >       @click.option('--mode', default='root', inherit=True)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:219: 
+tests/test_feature_inherited_group_options.py:235: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537d51310>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a731d8ec0>
 param_decls = ('--mode',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -818,20 +818,20 @@ __________________________________ test_c015 ___________________________________
 >       @click.option('--num', type=int, inherit=True, callback=cb)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:243: 
+tests/test_feature_inherited_group_options.py:260: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537d50590>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a731dbef0>
 param_decls = ('--num',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
 allow_from_autoenv = True, type = <class 'int'>, help = None, hidden = False
 show_choices = True, show_envvar = False, deprecated = False
-attrs = {'callback': <function test_c015.<locals>.cb at 0x75d5375d5da0>, 'inherit': True}
+attrs = {'callback': <function test_c015.<locals>.cb at 0x7f6a7281dd00>, 'inherit': True}
 
     def __init__(
         self,
@@ -874,14 +874,14 @@ __________________________________ test_c016 ___________________________________
 >       @click.option('--env', default='dev', inherit=True)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:262: 
+tests/test_feature_inherited_group_options.py:281: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537d50170>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a731dbe60>
 param_decls = ('--env',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -930,14 +930,14 @@ __________________________________ test_c017 ___________________________________
 >       @click.option('--root-hidden', inherit=True, hidden=True, help='Hidden.')
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:277: 
+tests/test_feature_inherited_group_options.py:297: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537d51a30>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a731dabd0>
 param_decls = ('--root-hidden',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -985,14 +985,14 @@ __________________________________ test_c018 ___________________________________
 >       @click.option('--fmt', inherit=True, help='Format.')
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:296: 
+tests/test_feature_inherited_group_options.py:317: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537d4a480>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a731dbfe0>
 param_decls = ('--fmt',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -1042,14 +1042,14 @@ __________________________________ test_c019 ___________________________________
 >       @click.option('-v', '--verbose', count=True, inherit=True)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:313: 
+tests/test_feature_inherited_group_options.py:335: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537d4a270>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a731d8560>
 param_decls = ('-v', '--verbose'), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = True
@@ -1098,14 +1098,14 @@ __________________________________ test_c020 ___________________________________
 >       @click.option('--format', type=click.Choice(['json', 'yaml']), inherit=True)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:328: 
+tests/test_feature_inherited_group_options.py:351: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537d51070>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a731d9880>
 param_decls = ('--format',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -1145,36 +1145,6 @@ attrs = {'inherit': True}
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit'
 
 src/click/core.py:3004: TypeError
-__________________________________ test_c021 ___________________________________
-
-    def test_c021():
-        cmd_root = click.Command('root')
-        cmd_mid = click.Command('mid')
-        cmd_leaf = click.Command('leaf')
-        root_ctx = click.Context(cmd_root)
-        root_ctx.params['a'] = 'from_root'
-        root_ctx.params['falsy_none'] = None
-        root_ctx.params['falsy_false'] = False
-        root_ctx.params['falsy_zero'] = 0
-        mid_ctx = click.Context(cmd_mid, parent=root_ctx)
-        mid_ctx.params['a'] = 'from_mid'
-        mid_ctx.params['falsy_none'] = None
-        leaf_ctx = click.Context(cmd_leaf, parent=mid_ctx)
->       _tm.obs(45, (leaf_ctx.get_inherited_param('a'), leaf_ctx.get_inherited_param('falsy_none', 'fallback'), leaf_ctx.get_inherited_param('falsy_false', True), leaf_ctx.get_inherited_param('falsy_zero', 99)))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       AttributeError: 'Context' object has no attribute 'get_inherited_param'
-
-tests/test_feature_inherited_group_options.py:352: AttributeError
-__________________________________ test_c022 ___________________________________
-
-    def test_c022():
-        root_ctx = click.Context(click.Command('root'))
-        child_ctx = click.Context(click.Command('child'), parent=root_ctx)
->       _tm.obs(47, (child_ctx.get_inherited_param('nope'), child_ctx.get_inherited_param('nope', 'default_val')))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       AttributeError: 'Context' object has no attribute 'get_inherited_param'
-
-tests/test_feature_inherited_group_options.py:358: AttributeError
 __________________________________ test_c023 ___________________________________
 
     def test_c023():
@@ -1189,14 +1159,14 @@ __________________________________ test_c023 ___________________________________
 >       @click.option('--flag', is_flag=True, inherit=True)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:370: 
+tests/test_feature_inherited_group_options.py:396: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537d4ab70>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a731d9700>
 param_decls = ('--flag',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -1244,14 +1214,14 @@ __________________________________ test_c024 ___________________________________
 >       @click.option('--color/--no-color', default=False, inherit=True)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:390: 
+tests/test_feature_inherited_group_options.py:417: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537d49d90>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a731d6d20>
 param_decls = ('--color/--no-color',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -1300,14 +1270,14 @@ __________________________________ test_c025 ___________________________________
 >       @click.option('-v', count=True, inherit=True)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:408: 
+tests/test_feature_inherited_group_options.py:437: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537d49cd0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a731d4830>
 param_decls = ('-v',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = True
@@ -1355,14 +1325,14 @@ __________________________________ test_c026 ___________________________________
 >       @click.option('--root-mode', 'mode', default='r', inherit=True, help='Root mode.')
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:430: 
+tests/test_feature_inherited_group_options.py:460: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537d4a8a0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a731d9640>
 param_decls = ('--root-mode', 'mode'), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -1410,14 +1380,14 @@ __________________________________ test_c027 ___________________________________
 >       @click.option('-f', '--format', 'parent_fmt', default='text', inherit=True, help='Fmt.')
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:446: 
+tests/test_feature_inherited_group_options.py:477: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537d486e0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a731d6480>
 param_decls = ('-f', '--format', 'parent_fmt'), show_default = None
 prompt = False, confirmation_prompt = False, prompt_required = True
 hide_input = False, is_flag = None, flag_value = Sentinel.UNSET
@@ -1486,14 +1456,14 @@ __________________________________ test_c028 ___________________________________
 >       @click.option('--flag', is_flag=True, inherit=True)
          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-tests/test_feature_inherited_group_options.py:483: 
+tests/test_feature_inherited_group_options.py:515: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
                    ^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x75d537d42630>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7f6a731d57f0>
 param_decls = ('--flag',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -1554,15 +1524,13 @@ FAILED tests/test_feature_inherited_group_options.py::test_c017 - TypeError: ...
 FAILED tests/test_feature_inherited_group_options.py::test_c018 - TypeError: ...
 FAILED tests/test_feature_inherited_group_options.py::test_c019 - TypeError: ...
 FAILED tests/test_feature_inherited_group_options.py::test_c020 - TypeError: ...
-FAILED tests/test_feature_inherited_group_options.py::test_c021 - AttributeEr...
-FAILED tests/test_feature_inherited_group_options.py::test_c022 - AttributeEr...
 FAILED tests/test_feature_inherited_group_options.py::test_c023 - TypeError: ...
 FAILED tests/test_feature_inherited_group_options.py::test_c024 - TypeError: ...
 FAILED tests/test_feature_inherited_group_options.py::test_c025 - TypeError: ...
 FAILED tests/test_feature_inherited_group_options.py::test_c026 - TypeError: ...
 FAILED tests/test_feature_inherited_group_options.py::test_c027 - TypeError: ...
 FAILED tests/test_feature_inherited_group_options.py::test_c028 - TypeError: ...
-28 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.63s
+26 failed, 2436 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.76s
 feature tests passed: 0/28  regressions failed: 0/2434  canaries failed as required: 0/0
 reward: 0.0
 final reward: 0.0

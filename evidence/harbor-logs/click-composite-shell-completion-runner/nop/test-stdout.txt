@@ -7,7 +7,7 @@
 ........................................................................ [ 20%]
 ........................................................................ [ 23%]
 ........................................................................ [ 26%]
-FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.......................................... [ 28%]
+............FFFFFFFFFFFFF..F............................................ [ 28%]
 ........................................................................ [ 31%]
 ........................................................................ [ 34%]
 ........................................................................ [ 37%]
@@ -34,218 +34,9 @@ sssssssssssssss..................ss..................................... [ 66%]
 ........................................................................ [ 98%]
 .........................................                                [100%]
 =================================== FAILURES ===================================
-__________________________________ test_c001 ___________________________________
-
-    def test_c001() -> None:
-    
-        @click.command()
-        def dummy():
-            pass
-        tup = click.Tuple([click.Choice(['alpha', 'beta']), click.Choice(['10', '20'])])
-        param = click.Option(['--pair'], type=tup)
-        with click.Context(dummy) as ctx:
->           _tm.obs(0, (ctx.completion_index, [i.value for i in tup.shell_complete(ctx, param, '')], [i.value for i in tup.shell_complete(ctx, param, 'a')]))
-                        ^^^^^^^^^^^^^^^^^^^^
-E           AttributeError: 'Context' object has no attribute 'completion_index'
-
-tests/test_feature_composite_shell_completion_runner.py:21: AttributeError
-__________________________________ test_c002 ___________________________________
-
-    def test_c002() -> None:
-    
-        @click.command()
-        def dummy():
-            pass
-        tup = click.Tuple([click.Choice(['a']), click.Choice(['b'])])
-        param = click.Option(['--pair'], type=tup)
-        with click.Context(dummy) as ctx:
->           _tm.obs(3, (ctx.completion_index, [i.value for i in tup.shell_complete(ctx, param, '')]))
-                        ^^^^^^^^^^^^^^^^^^^^
-E           AttributeError: 'Context' object has no attribute 'completion_index'
-
-tests/test_feature_composite_shell_completion_runner.py:34: AttributeError
-__________________________________ test_c003 ___________________________________
-
-runner = <click.testing.CliRunner object at 0x7a6eec2123c0>
-
-    def test_c003(runner: CliRunner) -> None:
-    
-        @click.command()
-        @click.option('--triple', type=(click.Choice(['r', 'w']), click.Choice(['json', 'yaml']), click.Choice(['fast', 'slow'])))
-        @click.argument('target', type=click.Choice(['dev', 'prod']))
-        def cli(triple, target):
-            pass
->       _tm.obs(8, (runner.complete(cli, ['--triple']).values, runner.complete(cli, ['--triple', 'r']).values, runner.complete(cli, ['--triple', 'r', 'json']).values, runner.complete(cli, ['--triple', 'r', 'json', 'fast']).values))
-                    ^^^^^^^^^^^^^^^
-E       AttributeError: 'CliRunner' object has no attribute 'complete'
-
-tests/test_feature_composite_shell_completion_runner.py:50: AttributeError
-__________________________________ test_c004 ___________________________________
-
-runner = <click.testing.CliRunner object at 0x7a6eec1fcda0>
-
-    def test_c004(runner: CliRunner) -> None:
-    
-        @click.command()
-        @click.option('--pair', type=(click.Choice(['read', 'write']), click.Choice(['json', 'yaml'])))
-        @click.option('--single', type=click.Choice(['s1', 's2']))
-        @click.argument('dest', type=click.Choice(['d1', 'd2']))
-        def cli(pair, single, dest):
-            pass
->       _tm.obs(10, (runner.complete(cli, [], '--pair=r').values, runner.complete(cli, ['--pair=read']).values, runner.complete(cli, ['--pair=read', 'json']).values, runner.complete(cli, ['--single=s1']).values, runner.complete(cli, [], '--single=s').values))
-                     ^^^^^^^^^^^^^^^
-E       AttributeError: 'CliRunner' object has no attribute 'complete'
-
-tests/test_feature_composite_shell_completion_runner.py:61: AttributeError
-__________________________________ test_c005 ___________________________________
-
-runner = <click.testing.CliRunner object at 0x7a6eec1ff8f0>
-
-    def test_c005(runner: CliRunner) -> None:
-    
-        @click.command()
-        @click.option('--pair', type=(click.Choice(['read', 'write']), click.Choice(['json', 'yaml'])), multiple=True)
-        @click.argument('dest', type=click.Choice(['dev', 'prod']))
-        def cli(pair, dest):
-            pass
->       _tm.obs(12, (runner.complete(cli, ['--pair', 'read', 'json', '--pair']).values, runner.complete(cli, ['--pair', 'read', 'json', '--pair', 'write']).values, runner.complete(cli, ['--pair', 'read', 'json', '--pair=write']).values, runner.complete(cli, ['--pair', 'read', 'json', '--pair=write', 'yaml']).values))
-                     ^^^^^^^^^^^^^^^
-E       AttributeError: 'CliRunner' object has no attribute 'complete'
-
-tests/test_feature_composite_shell_completion_runner.py:71: AttributeError
-__________________________________ test_c006 ___________________________________
-
-runner = <click.testing.CliRunner object at 0x7a6eec1fda60>
-
-    def test_c006(runner: CliRunner) -> None:
-    
-        @click.command()
-        @click.argument('first', type=(click.Choice(['dev', 'prod']), click.Choice(['us', 'eu'])))
-        @click.argument('second', type=click.Choice(['east', 'west']))
-        def cli(first, second):
-            pass
->       _tm.obs(14, (runner.complete(cli, []).values, runner.complete(cli, ['dev']).values, runner.complete(cli, ['invalid']).values, runner.complete(cli, ['dev', 'us']).values, runner.complete(cli, ['dev', 'us', 'east']).values))
-                     ^^^^^^^^^^^^^^^
-E       AttributeError: 'CliRunner' object has no attribute 'complete'
-
-tests/test_feature_composite_shell_completion_runner.py:81: AttributeError
-__________________________________ test_c007 ___________________________________
-
-runner = <click.testing.CliRunner object at 0x7a6eec1feba0>
-
-    def test_c007(runner: CliRunner) -> None:
-        seen: list[int] = []
-    
-        def complete_slot(ctx, param, incomplete):
-            seen.append(ctx.completion_index)
-            return [click.shell_completion.CompletionItem(f'idx{ctx.completion_index}')]
-    
-        @click.command()
-        @click.argument('items', nargs=-1, shell_complete=complete_slot)
-        def cli(items):
-            pass
->       _tm.obs(16, (runner.complete(cli, []).values, runner.complete(cli, ['a']).values, runner.complete(cli, ['a', 'b']).values, seen))
-                     ^^^^^^^^^^^^^^^
-E       AttributeError: 'CliRunner' object has no attribute 'complete'
-
-tests/test_feature_composite_shell_completion_runner.py:95: AttributeError
-__________________________________ test_c008 ___________________________________
-
-runner = <click.testing.CliRunner object at 0x7a6eec1fe2d0>
-
-    def test_c008(runner: CliRunner) -> None:
-        indices: list[int] = []
-    
-        def complete_arg(ctx, param, incomplete):
-            indices.append(ctx.completion_index)
-            return [click.shell_completion.CompletionItem('v1')]
-    
-        @click.command()
-        @click.argument('target', default='v1', envvar='TARGET_VAR', shell_complete=complete_arg)
-        def cli(target):
-            pass
->       _tm.obs(18, (runner.complete(cli, []).values, runner.complete(cli, [], env={'TARGET_VAR': 'v1'}).values, runner.complete(cli, [], default_map={'target': 'v1'}).values, indices, runner.complete(cli, ['v1']).values))
-                     ^^^^^^^^^^^^^^^
-E       AttributeError: 'CliRunner' object has no attribute 'complete'
-
-tests/test_feature_composite_shell_completion_runner.py:109: AttributeError
-__________________________________ test_c009 ___________________________________
-
-runner = <click.testing.CliRunner object at 0x7a6eec1ffb00>
-
-    def test_c009(runner: CliRunner) -> None:
-    
-        @click.command(context_settings={'token_normalize_func': str.lower})
-        @click.option('--verbose', is_flag=True)
-        @click.option('--flag/--no-flag', default=False)
-        @click.option('--pair', type=(click.Choice(['a', 'b']), click.Choice(['1', '2'])))
-        def cli(verbose, flag, pair):
-            pass
->       _tm.obs(20, (runner.complete(cli, [], '--VER').values, runner.complete(cli, [], '--NO-F').values, runner.complete(cli, ['--PAIR', 'a']).values))
-                     ^^^^^^^^^^^^^^^
-E       AttributeError: 'CliRunner' object has no attribute 'complete'
-
-tests/test_feature_composite_shell_completion_runner.py:120: AttributeError
-__________________________________ test_c010 ___________________________________
-
-runner = <click.testing.CliRunner object at 0x7a6eebdc67e0>
-
-    def test_c010(runner: CliRunner) -> None:
-    
-        @click.command(context_settings={'token_normalize_func': str.lower})
-        @click.option('--flag/--no-flag', default=False)
-        @click.option('--port', type=int)
-        @click.option('--tag', multiple=True)
-        def cli(flag, port, tag):
-            pass
->       _tm.obs(22, (runner.complete(cli, ['--flag'], '--f').values, runner.complete(cli, ['--flag'], '--n').values, runner.complete(cli, ['--no-flag'], '--f').values, runner.complete(cli, ['--NO-FLAG'], '--f').values, runner.complete(cli, ['--port=80'], '--p').values, runner.complete(cli, ['--PORT=80'], '--p').values, runner.complete(cli, ['--tag', 'x'], '--t').values))
-                     ^^^^^^^^^^^^^^^
-E       AttributeError: 'CliRunner' object has no attribute 'complete'
-
-tests/test_feature_composite_shell_completion_runner.py:131: AttributeError
-__________________________________ test_c011 ___________________________________
-
-runner = <click.testing.CliRunner object at 0x7a6eebdc6e40>
-
-    def test_c011(runner: CliRunner) -> None:
-    
-        @click.command()
-        @click.option('--opt', type=click.Choice(['o1']))
-        @click.argument('pair', type=(click.Choice(['-first', 'other']), click.Choice(['-second', 'two'])))
-        def cli(opt, pair):
-            pass
->       _tm.obs(24, (runner.complete(cli, ['--'], '-').values, runner.complete(cli, ['--', '-first'], '-').values, runner.complete(cli, ['--opt', '--'], '-').values))
-                     ^^^^^^^^^^^^^^^
-E       AttributeError: 'CliRunner' object has no attribute 'complete'
-
-tests/test_feature_composite_shell_completion_runner.py:141: AttributeError
-__________________________________ test_c012 ___________________________________
-
-runner = <click.testing.CliRunner object at 0x7a6eebdc7800>
-
-    def test_c012(runner: CliRunner) -> None:
-    
-        @click.group(chain=True)
-        def cli():
-            pass
-    
-        @cli.command()
-        @click.argument('pair', type=(click.Choice(['a', 'b']), click.Choice(['1', '2'])))
-        def first(pair):
-            pass
-    
-        @cli.command()
-        @click.argument('region', type=click.Choice(['us', 'eu']))
-        def second(region):
-            pass
->       _tm.obs(26, (runner.complete(cli, ['first']).values, runner.complete(cli, ['first', 'a']).values, runner.complete(cli, ['first', 'a', '1']).values, runner.complete(cli, ['first', 'a', '1', 'second']).values))
-                     ^^^^^^^^^^^^^^^
-E       AttributeError: 'CliRunner' object has no attribute 'complete'
-
-tests/test_feature_composite_shell_completion_runner.py:159: AttributeError
 __________________________________ test_c013 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7a6eebdc5400>
+runner = <click.testing.CliRunner object at 0x7ecb0e3bf9e0>
 
     def test_c013(runner: CliRunner) -> None:
     
@@ -257,10 +48,10 @@ runner = <click.testing.CliRunner object at 0x7a6eebdc5400>
               ^^^^^^^^^^^^^^^
 E       AttributeError: 'CliRunner' object has no attribute 'complete'
 
-tests/test_feature_composite_shell_completion_runner.py:168: AttributeError
+tests/test_feature_composite_shell_completion_runner.py:184: AttributeError
 __________________________________ test_c014 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7a6eebdc5d00>
+runner = <click.testing.CliRunner object at 0x7ecb0890c3e0>
 
     def test_c014(runner: CliRunner) -> None:
     
@@ -276,10 +67,10 @@ runner = <click.testing.CliRunner object at 0x7a6eebdc5d00>
               ^^^^^^^^^^^^^^^
 E       AttributeError: 'CliRunner' object has no attribute 'complete'
 
-tests/test_feature_composite_shell_completion_runner.py:183: AttributeError
+tests/test_feature_composite_shell_completion_runner.py:200: AttributeError
 __________________________________ test_c015 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7a6eec1ff170>
+runner = <click.testing.CliRunner object at 0x7ecb0ed6c440>
 
     def test_c015(runner: CliRunner) -> None:
     
@@ -293,10 +84,10 @@ runner = <click.testing.CliRunner object at 0x7a6eec1ff170>
                 ^^^^^^^^^^^^^^^
 E               AttributeError: 'CliRunner' object has no attribute 'complete'
 
-tests/test_feature_composite_shell_completion_runner.py:195: AttributeError
+tests/test_feature_composite_shell_completion_runner.py:213: AttributeError
 __________________________________ test_c016 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7a6eec1fe600>
+runner = <click.testing.CliRunner object at 0x7ecb0890e3c0>
 
     def test_c016(runner: CliRunner) -> None:
     
@@ -313,10 +104,10 @@ runner = <click.testing.CliRunner object at 0x7a6eec1fe600>
                   ^^^^^^^^^^^^^^^
 E           AttributeError: 'CliRunner' object has no attribute 'complete'
 
-tests/test_feature_composite_shell_completion_runner.py:214: AttributeError
+tests/test_feature_composite_shell_completion_runner.py:234: AttributeError
 __________________________________ test_c017 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7a6eec1fc7a0>
+runner = <click.testing.CliRunner object at 0x7ecb0890e4b0>
 
     def test_c017(runner: CliRunner) -> None:
     
@@ -331,10 +122,10 @@ runner = <click.testing.CliRunner object at 0x7a6eec1fc7a0>
               ^^^^^^^^^^^^^^^
 E       AttributeError: 'CliRunner' object has no attribute 'complete'
 
-tests/test_feature_composite_shell_completion_runner.py:227: AttributeError
+tests/test_feature_composite_shell_completion_runner.py:248: AttributeError
 __________________________________ test_c018 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7a6eec1fcaa0>
+runner = <click.testing.CliRunner object at 0x7ecb0890ee10>
 
     def test_c018(runner: CliRunner) -> None:
     
@@ -349,10 +140,10 @@ runner = <click.testing.CliRunner object at 0x7a6eec1fcaa0>
                ^^^^^^^^^^^^^^^
 E       AttributeError: 'CliRunner' object has no attribute 'complete'
 
-tests/test_feature_composite_shell_completion_runner.py:240: AttributeError
+tests/test_feature_composite_shell_completion_runner.py:262: AttributeError
 __________________________________ test_c019 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7a6eec1fd0d0>
+runner = <click.testing.CliRunner object at 0x7ecb0890fb00>
 
     def test_c019(runner: CliRunner) -> None:
     
@@ -370,10 +161,10 @@ runner = <click.testing.CliRunner object at 0x7a6eec1fd0d0>
                     ^^^^^^^^^^^^^^^
 E           AttributeError: 'CliRunner' object has no attribute 'complete'
 
-tests/test_feature_composite_shell_completion_runner.py:260: AttributeError
+tests/test_feature_composite_shell_completion_runner.py:285: AttributeError
 __________________________________ test_c020 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7a6eec2123c0>
+runner = <click.testing.CliRunner object at 0x7ecb084069f0>
 
     def test_c020(runner: CliRunner) -> None:
     
@@ -390,10 +181,10 @@ runner = <click.testing.CliRunner object at 0x7a6eec2123c0>
                   ^^^^^^^^^^^^^^^
 E           AttributeError: 'CliRunner' object has no attribute 'complete'
 
-tests/test_feature_composite_shell_completion_runner.py:277: AttributeError
+tests/test_feature_composite_shell_completion_runner.py:304: AttributeError
 __________________________________ test_c021 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7a6eebdc7bf0>
+runner = <click.testing.CliRunner object at 0x7ecb08407020>
 
     def test_c021(runner: CliRunner) -> None:
     
@@ -409,7 +200,7 @@ runner = <click.testing.CliRunner object at 0x7a6eebdc7bf0>
                   ^^^^^^^^^^^^^^^
 E           AttributeError: 'CliRunner' object has no attribute 'complete'
 
-tests/test_feature_composite_shell_completion_runner.py:291: AttributeError
+tests/test_feature_composite_shell_completion_runner.py:319: AttributeError
 __________________________________ test_c022 ___________________________________
 
     def test_c022() -> None:
@@ -428,10 +219,10 @@ __________________________________ test_c022 ___________________________________
                   ^^^^^^^^^^^^^^^
 E           AttributeError: 'CliRunner' object has no attribute 'complete'
 
-tests/test_feature_composite_shell_completion_runner.py:307: AttributeError
+tests/test_feature_composite_shell_completion_runner.py:336: AttributeError
 __________________________________ test_c023 ___________________________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a6eebdc5490>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ecb08405af0>
 
     def test_c023(monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.setenv('COMP_WORDS', 'pre_words')
@@ -456,10 +247,10 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7a6eebdc5490>
             ^^^^^^^^^^^^^^^
 E           AttributeError: 'CliRunner' object has no attribute 'complete'
 
-tests/test_feature_composite_shell_completion_runner.py:330: AttributeError
+tests/test_feature_composite_shell_completion_runner.py:360: AttributeError
 __________________________________ test_c024 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7a6eebdc6f90>
+runner = <click.testing.CliRunner object at 0x7ecb08405370>
 
     def test_c024(runner: CliRunner) -> None:
     
@@ -473,10 +264,10 @@ runner = <click.testing.CliRunner object at 0x7a6eebdc6f90>
               ^^^^^^^^^^^^^^^
 E       AttributeError: 'CliRunner' object has no attribute 'complete'
 
-tests/test_feature_composite_shell_completion_runner.py:345: AttributeError
+tests/test_feature_composite_shell_completion_runner.py:377: AttributeError
 __________________________________ test_c025 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7a6eebdc58b0>
+runner = <click.testing.CliRunner object at 0x7ecb08406900>
 
     def test_c025(runner: CliRunner) -> None:
     
@@ -492,47 +283,10 @@ runner = <click.testing.CliRunner object at 0x7a6eebdc58b0>
                    ^^^^^^^^^^^^^^^
 E       AttributeError: 'CliRunner' object has no attribute 'complete'
 
-tests/test_feature_composite_shell_completion_runner.py:360: AttributeError
-__________________________________ test_c026 ___________________________________
-
-runner = <click.testing.CliRunner object at 0x7a6eebdc7260>
-
-    def test_c026(runner: CliRunner) -> None:
-        seen: list[int] = []
-    
-        def record_slot(ctx, param, incomplete):
-            seen.append(ctx.completion_index)
-            return [click.shell_completion.CompletionItem(f'slot{ctx.completion_index}')]
-    
-        @click.command()
-        @click.argument('nums', type=int, nargs=-1, shell_complete=record_slot)
-        def var_int_cli(nums):
-            pass
->       _tm.obs(62, (runner.complete(var_int_cli, []).values, runner.complete(var_int_cli, ['not_an_int']).values, runner.complete(var_int_cli, ['not_an_int', 'also_bad']).values, seen))
-                     ^^^^^^^^^^^^^^^
-E       AttributeError: 'CliRunner' object has no attribute 'complete'
-
-tests/test_feature_composite_shell_completion_runner.py:379: AttributeError
-__________________________________ test_c027 ___________________________________
-
-runner = <click.testing.CliRunner object at 0x7a6eebdc5a90>
-
-    def test_c027(runner: CliRunner) -> None:
-    
-        @click.command()
-        @click.argument('head', type=int)
-        @click.argument('mid', type=(click.Choice(['x']), click.Choice(['y']), click.Choice(['z'])))
-        @click.argument('end', type=click.Choice(['finish']))
-        def cli(head, mid, end):
-            pass
->       _tm.obs(65, (runner.complete(cli, ['bad_int']).values, runner.complete(cli, ['10', 'x']).values, runner.complete(cli, ['10', 'x', 'y']).values, runner.complete(cli, ['10', 'x', 'y', 'z']).values))
-                     ^^^^^^^^^^^^^^^
-E       AttributeError: 'CliRunner' object has no attribute 'complete'
-
-tests/test_feature_composite_shell_completion_runner.py:397: AttributeError
+tests/test_feature_composite_shell_completion_runner.py:393: AttributeError
 __________________________________ test_c028 ___________________________________
 
-runner = <click.testing.CliRunner object at 0x7a6eebdc6600>
+runner = <click.testing.CliRunner object at 0x7ecb08406db0>
 
     def test_c028(runner: CliRunner) -> None:
     
@@ -542,68 +296,14 @@ runner = <click.testing.CliRunner object at 0x7a6eebdc6600>
         @click.option('--tag', multiple=True)
         def cli(verbose, pair, tag):
             pass
->       _tm.obs(67, (runner.complete(cli, [], '--v').values, runner.complete(cli, ['--verbose'], '--v').values))
-                     ^^^^^^^^^^^^^^^
+        with _tm.raises(107):
+            _tm.obs(108, (runner.complete(cli, [], '--v').values, runner.complete(cli, ['--verbose'], '--v').values))
+>       long_partial = runner.complete(cli, ['--pair', 'a'], '--').values
+                       ^^^^^^^^^^^^^^^
 E       AttributeError: 'CliRunner' object has no attribute 'complete'
 
-tests/test_feature_composite_shell_completion_runner.py:408: AttributeError
-__________________________________ test_c029 ___________________________________
-
-runner = <click.testing.CliRunner object at 0x7a6eebdc76b0>
-
-    def test_c029(runner: CliRunner) -> None:
-    
-        @click.group(chain=True)
-        def cli():
-            pass
-    
-        @cli.command()
-        @click.argument('triple', type=(click.Choice(['a']), click.Choice(['b']), click.Choice(['c'])))
-        def first(triple):
-            pass
-    
-        @cli.command()
-        @click.argument('dest', type=click.Choice(['done']))
-        def second(dest):
-            pass
->       _tm.obs(71, (runner.complete(cli, ['first']).values, runner.complete(cli, ['first', 'a']).values, runner.complete(cli, ['first', 'a', 'b']).values, runner.complete(cli, ['first', 'a', 'b', 'c']).values, runner.complete(cli, ['first', 'a', 'b', 'c', 'second']).values))
-                     ^^^^^^^^^^^^^^^
-E       AttributeError: 'CliRunner' object has no attribute 'complete'
-
-tests/test_feature_composite_shell_completion_runner.py:430: AttributeError
-__________________________________ test_c030 ___________________________________
-
-runner = <click.testing.CliRunner object at 0x7a6eec210740>
-
-    def test_c030(runner: CliRunner) -> None:
-    
-        @click.group()
-        @click.argument('triple', type=(click.Choice(['sub', 'alt']), click.Choice(['m1', 'm2']), click.Choice(['e1'])))
-        def grp(triple):
-            pass
-    
-        @grp.command()
-        @click.argument('leaf', type=click.Choice(['leaf_val']))
-        def sub(leaf):
-            pass
->       _tm.obs(73, (runner.complete(grp, []).values, runner.complete(grp, ['sub']).values, runner.complete(grp, ['sub', 'm1']).values, runner.complete(grp, ['sub', 'm1', 'e1']).values, runner.complete(grp, ['sub', 'm1', 'e1', 'sub']).values))
-                     ^^^^^^^^^^^^^^^
-E       AttributeError: 'CliRunner' object has no attribute 'complete'
-
-tests/test_feature_composite_shell_completion_runner.py:444: AttributeError
+tests/test_feature_composite_shell_completion_runner.py:449: AttributeError
 =========================== short test summary info ============================
-FAILED tests/test_feature_composite_shell_completion_runner.py::test_c001 - A...
-FAILED tests/test_feature_composite_shell_completion_runner.py::test_c002 - A...
-FAILED tests/test_feature_composite_shell_completion_runner.py::test_c003 - A...
-FAILED tests/test_feature_composite_shell_completion_runner.py::test_c004 - A...
-FAILED tests/test_feature_composite_shell_completion_runner.py::test_c005 - A...
-FAILED tests/test_feature_composite_shell_completion_runner.py::test_c006 - A...
-FAILED tests/test_feature_composite_shell_completion_runner.py::test_c007 - A...
-FAILED tests/test_feature_composite_shell_completion_runner.py::test_c008 - A...
-FAILED tests/test_feature_composite_shell_completion_runner.py::test_c009 - A...
-FAILED tests/test_feature_composite_shell_completion_runner.py::test_c010 - A...
-FAILED tests/test_feature_composite_shell_completion_runner.py::test_c011 - A...
-FAILED tests/test_feature_composite_shell_completion_runner.py::test_c012 - A...
 FAILED tests/test_feature_composite_shell_completion_runner.py::test_c013 - A...
 FAILED tests/test_feature_composite_shell_completion_runner.py::test_c014 - A...
 FAILED tests/test_feature_composite_shell_completion_runner.py::test_c015 - A...
@@ -617,12 +317,8 @@ FAILED tests/test_feature_composite_shell_completion_runner.py::test_c022 - A...
 FAILED tests/test_feature_composite_shell_completion_runner.py::test_c023 - A...
 FAILED tests/test_feature_composite_shell_completion_runner.py::test_c024 - A...
 FAILED tests/test_feature_composite_shell_completion_runner.py::test_c025 - A...
-FAILED tests/test_feature_composite_shell_completion_runner.py::test_c026 - A...
-FAILED tests/test_feature_composite_shell_completion_runner.py::test_c027 - A...
 FAILED tests/test_feature_composite_shell_completion_runner.py::test_c028 - A...
-FAILED tests/test_feature_composite_shell_completion_runner.py::test_c029 - A...
-FAILED tests/test_feature_composite_shell_completion_runner.py::test_c030 - A...
-30 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.26s
+14 failed, 2450 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.38s
 feature tests passed: 0/30  regressions failed: 0/2434  canaries failed as required: 0/0
 reward: 0.0
 final reward: 0.0

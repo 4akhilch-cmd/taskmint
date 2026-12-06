@@ -1,4 +1,4 @@
-FFFFFFFFFFFFFFFF........................................................ [  8%]
+F..F.........F.F........................................................ [  8%]
 ....................ssssssssssssssssssssssssssssssssssssssssssssssssssss [ 16%]
 sssssssssssssssssssssssssssssssssssssssssssssssssssssssss......sssssssss [ 24%]
 ssssssssssssssssssssssssssss............................................ [ 32%]
@@ -22,114 +22,16 @@ __________________________________ test_c001 ___________________________________
 E           TypeError: intword() got an unexpected keyword argument 'compact'
 
 tests/test_feature_compact_intword_suffixes.py:8: TypeError
-__________________________________ test_c002 ___________________________________
-
-    def test_c002():
-        assert humanize.intword is humanize.number.intword
->       _tm.obs(1, (humanize.intword(1500, compact=True, strip_zeros=False),))
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: intword() got an unexpected keyword argument 'compact'
-
-tests/test_feature_compact_intword_suffixes.py:14: TypeError
-__________________________________ test_c003 ___________________________________
-
-    def test_c003():
-        expected_suffixes = [(3, 'K'), (6, 'M'), (9, 'B'), (12, 'T'), (15, 'Qa'), (18, 'Qi'), (21, 'Sx'), (24, 'Sp'), (27, 'Oc'), (30, 'No'), (33, 'Dc')]
-        for exp, suffix in expected_suffixes:
->           _tm.obs(5, (humanize.intword(10 ** exp, compact=True), suffix, humanize.intword(25 * 10 ** (exp - 1), compact=True)))
-                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E           TypeError: intword() got an unexpected keyword argument 'compact'
-
-tests/test_feature_compact_intword_suffixes.py:24: TypeError
 __________________________________ test_c004 ___________________________________
 
     def test_c004():
->       _tm.obs(8, (humanize.intword(0, compact=True), humanize.intword(1, compact=True), humanize.intword(42, compact=True), humanize.intword(999, compact=True), humanize.intword(999.9, compact=True), humanize.intword('500', compact=True), humanize.intword(-1, compact=True), humanize.intword(-500, compact=True), humanize.intword(-999, compact=True)))
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        with _tm.raises(13):
+            _tm.obs(14, (humanize.intword(0, compact=True), humanize.intword(1, compact=True), humanize.intword(42, compact=True), humanize.intword(999, compact=True), humanize.intword(999.9, compact=True), humanize.intword('500', compact=True), humanize.intword(-1, compact=True), humanize.intword(-500, compact=True), humanize.intword(-999, compact=True)))
+>       res = humanize.intword(1000, compact=True)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: intword() got an unexpected keyword argument 'compact'
 
-tests/test_feature_compact_intword_suffixes.py:29: TypeError
-__________________________________ test_c005 ___________________________________
-
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0a49437770>
-
-    def test_c005(monkeypatch):
-        monkeypatch.setattr(humanize.i18n, 'decimal_separator', lambda: ',')
-        monkeypatch.setattr(humanize.number, 'decimal_separator', lambda: ',')
->       _tm.obs(11, (humanize.intword(1500000, compact=True), humanize.intword(-2300, compact=True), humanize.intword(1250, '%.2f', compact=True)))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: intword() got an unexpected keyword argument 'compact'
-
-tests/test_feature_compact_intword_suffixes.py:37: TypeError
-__________________________________ test_c006 ___________________________________
-
-    def test_c006():
->       _tm.obs(13, (humanize.intword(-1000, compact=True), humanize.intword(-1500, compact=True), humanize.intword(-2300000, compact=True), humanize.intword(-10 ** 9, compact=True), humanize.intword(-10 ** 33, compact=True), humanize.intword('-4500', compact=True)))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: intword() got an unexpected keyword argument 'compact'
-
-tests/test_feature_compact_intword_suffixes.py:41: TypeError
-__________________________________ test_c007 ___________________________________
-
-    def test_c007():
-        for val in (0, 0.0, -0.0, '0'):
->           _tm.obs(15, (humanize.intword(val, compact=True), humanize.intword(val, compact=True, strip_zeros=True)))
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E           TypeError: intword() got an unexpected keyword argument 'compact'
-
-tests/test_feature_compact_intword_suffixes.py:46: TypeError
-__________________________________ test_c008 ___________________________________
-
-    def test_c008():
->       _tm.obs(17, (humanize.intword(999950, compact=True), humanize.intword(999950, compact=True, strip_zeros=True), humanize.intword(-999950, compact=True), humanize.intword(-999950, compact=True, strip_zeros=True), humanize.intword(999950000, compact=True), humanize.intword(999995, '%.2f', compact=True), humanize.intword(999995, '%.2f', compact=True, strip_zeros=True), humanize.intword(10 ** 24 - 1, compact=True), humanize.intword(10 ** 33 - 1, compact=True)))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: intword() got an unexpected keyword argument 'compact'
-
-tests/test_feature_compact_intword_suffixes.py:50: TypeError
-__________________________________ test_c009 ___________________________________
-
-    def test_c009():
->       _tm.obs(19, (humanize.intword(999949, compact=True), humanize.intword(10 ** 36 - 1, compact=True), humanize.intword(10 ** 36 - 1, compact=True, strip_zeros=True)))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: intword() got an unexpected keyword argument 'compact'
-
-tests/test_feature_compact_intword_suffixes.py:54: TypeError
-__________________________________ test_c010 ___________________________________
-
-    def test_c010():
->       _tm.obs(21, (humanize.intword(2000000, strip_zeros=True), humanize.intword(1000000, strip_zeros=True), humanize.intword(1500000, '%.2f', strip_zeros=True), humanize.intword(1500, '%.2f', compact=True, strip_zeros=True), humanize.intword(2000, '%.3f', compact=True, strip_zeros=True), humanize.intword(1250, '%.3f', compact=True, strip_zeros=True), humanize.intword(-2000000, compact=True, strip_zeros=True)))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: intword() got an unexpected keyword argument 'strip_zeros'
-
-tests/test_feature_compact_intword_suffixes.py:58: TypeError
-__________________________________ test_c011 ___________________________________
-
-    def test_c011():
->       _tm.obs(23, (humanize.intword(10000, '%.0f', compact=True, strip_zeros=True), humanize.intword(10000, '%.1f', compact=True, strip_zeros=True), humanize.intword(100000, '%.2f', compact=True, strip_zeros=True), humanize.intword(10000000, '%.0f', strip_zeros=True), humanize.intword(100000000, '%.1f', strip_zeros=True), humanize.intword(10 ** 36, compact=True, strip_zeros=True)))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: intword() got an unexpected keyword argument 'compact'
-
-tests/test_feature_compact_intword_suffixes.py:62: TypeError
-__________________________________ test_c012 ___________________________________
-
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0a48f99130>
-
-    def test_c012(monkeypatch):
-        monkeypatch.setattr(humanize.i18n, 'decimal_separator', lambda: ',')
-        monkeypatch.setattr(humanize.number, 'decimal_separator', lambda: ',')
->       _tm.obs(25, (humanize.intword(2000000, compact=True, strip_zeros=True), humanize.intword(1500000, '%.2f', compact=True, strip_zeros=True), humanize.intword(10000, '%.1f', compact=True, strip_zeros=True), humanize.intword(2000000, strip_zeros=True), humanize.intword(1500000, '%.2f', strip_zeros=True)))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: intword() got an unexpected keyword argument 'compact'
-
-tests/test_feature_compact_intword_suffixes.py:68: TypeError
-__________________________________ test_c013 ___________________________________
-
-    def test_c013():
->       _tm.obs(27, (humanize.intword(10 ** 36, compact=True), humanize.intword(10 ** 36, compact=True, strip_zeros=True), humanize.intword(-10 ** 36, compact=True), humanize.intword(5 * 10 ** 39, compact=True), humanize.intword(5 * 10 ** 39, compact=True, strip_zeros=True)))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: intword() got an unexpected keyword argument 'compact'
-
-tests/test_feature_compact_intword_suffixes.py:72: TypeError
+tests/test_feature_compact_intword_suffixes.py:34: TypeError
 __________________________________ test_c014 ___________________________________
 
     def test_c014():
@@ -137,17 +39,7 @@ __________________________________ test_c014 ___________________________________
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: intword() got an unexpected keyword argument 'compact'
 
-tests/test_feature_compact_intword_suffixes.py:76: TypeError
-__________________________________ test_c015 ___________________________________
-
-    def test_c015():
-        for compact in (False, True):
-            for strip_zeros in (False, True):
->               _tm.obs(31, (humanize.intword(float('nan'), compact=compact, strip_zeros=strip_zeros), humanize.intword(float('inf'), compact=compact, strip_zeros=strip_zeros), humanize.intword(float('-inf'), compact=compact, strip_zeros=strip_zeros), humanize.intword('nan', compact=compact, strip_zeros=strip_zeros), humanize.intword('inf', compact=compact, strip_zeros=strip_zeros), humanize.intword('-inf', compact=compact, strip_zeros=strip_zeros)))
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E               TypeError: intword() got an unexpected keyword argument 'compact'
-
-tests/test_feature_compact_intword_suffixes.py:83: TypeError
+tests/test_feature_compact_intword_suffixes.py:90: TypeError
 __________________________________ test_c016 ___________________________________
 
     def test_c016():
@@ -156,25 +48,13 @@ __________________________________ test_c016 ___________________________________
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E           TypeError: intword() got an unexpected keyword argument 'compact'
 
-tests/test_feature_compact_intword_suffixes.py:88: TypeError
+tests/test_feature_compact_intword_suffixes.py:104: TypeError
 =========================== short test summary info ============================
 FAILED tests/test_feature_compact_intword_suffixes.py::test_c001 - TypeError:...
-FAILED tests/test_feature_compact_intword_suffixes.py::test_c002 - TypeError:...
-FAILED tests/test_feature_compact_intword_suffixes.py::test_c003 - TypeError:...
 FAILED tests/test_feature_compact_intword_suffixes.py::test_c004 - TypeError:...
-FAILED tests/test_feature_compact_intword_suffixes.py::test_c005 - TypeError:...
-FAILED tests/test_feature_compact_intword_suffixes.py::test_c006 - TypeError:...
-FAILED tests/test_feature_compact_intword_suffixes.py::test_c007 - TypeError:...
-FAILED tests/test_feature_compact_intword_suffixes.py::test_c008 - TypeError:...
-FAILED tests/test_feature_compact_intword_suffixes.py::test_c009 - TypeError:...
-FAILED tests/test_feature_compact_intword_suffixes.py::test_c010 - TypeError:...
-FAILED tests/test_feature_compact_intword_suffixes.py::test_c011 - TypeError:...
-FAILED tests/test_feature_compact_intword_suffixes.py::test_c012 - TypeError:...
-FAILED tests/test_feature_compact_intword_suffixes.py::test_c013 - TypeError:...
 FAILED tests/test_feature_compact_intword_suffixes.py::test_c014 - TypeError:...
-FAILED tests/test_feature_compact_intword_suffixes.py::test_c015 - TypeError:...
 FAILED tests/test_feature_compact_intword_suffixes.py::test_c016 - TypeError:...
-16 failed, 732 passed, 146 skipped in 1.79s
+4 failed, 744 passed, 146 skipped in 1.37s
 feature tests passed: 0/16  regressions failed: 0/732  canaries failed as required: 0/0
 reward: 0.0
 final reward: 0.0

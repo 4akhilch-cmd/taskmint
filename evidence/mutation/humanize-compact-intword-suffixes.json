@@ -1,0 +1,89 @@
+{
+ "feature_tests_only": {
+  "total": 49,
+  "killed": 49,
+  "score": 1.0,
+  "by_operator": {
+   "binop": {
+    "killed": 2,
+    "total": 2
+   },
+   "boolop": {
+    "killed": 2,
+    "total": 2
+   },
+   "cmp": {
+    "killed": 3,
+    "total": 3
+   },
+   "const": {
+    "killed": 28,
+    "total": 28
+   },
+   "drop_not": {
+    "killed": 1,
+    "total": 1
+   },
+   "drop_stmt": {
+    "killed": 9,
+    "total": 9
+   },
+   "negate": {
+    "killed": 3,
+    "total": 3
+   },
+   "return_none": {
+    "killed": 1,
+    "total": 1
+   }
+  },
+  "survivors": []
+ },
+ "with_module_regression_tests": {
+  "total": 49,
+  "killed": 49,
+  "score": 1.0,
+  "by_operator": {
+   "binop": {
+    "killed": 2,
+    "total": 2
+   },
+   "boolop": {
+    "killed": 2,
+    "total": 2
+   },
+   "cmp": {
+    "killed": 3,
+    "total": 3
+   },
+   "const": {
+    "killed": 28,
+    "total": 28
+   },
+   "drop_not": {
+    "killed": 1,
+    "total": 1
+   },
+   "drop_stmt": {
+    "killed": 9,
+    "total": 9
+   },
+   "negate": {
+    "killed": 3,
+    "total": 3
+   },
+   "return_none": {
+    "killed": 1,
+    "total": 1
+   }
+  },
+  "survivors": [],
+  "extra_tests": [
+   "tests/test_number.py"
+  ]
+ },
+ "score": 1.0,
+ "score_with_regression": 1.0,
+ "killed": 49,
+ "total": 49
+}

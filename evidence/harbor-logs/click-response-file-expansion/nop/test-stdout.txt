@@ -7,7 +7,7 @@
 ........................................................................ [ 20%]
 ........................................................................ [ 23%]
 ........................................................................ [ 26%]
-F.FF...F..FF....F.FFFF.................................................. [ 29%]
+..FF...F..FF....F.FFFF.................................................. [ 29%]
 ........................................................................ [ 31%]
 ........................................................................ [ 34%]
 ........................................................................ [ 37%]
@@ -34,16 +34,6 @@ sssssss..................ss............................................. [ 66%]
 ........................................................................ [ 98%]
 .................................                                        [100%]
 =================================== FAILURES ===================================
-__________________________________ test_c001 ___________________________________
-
-    def test_c001():
-        cmd = click.Command('t')
-        ctx = click.Context(cmd)
->       _tm.obs(0, (ctx.response_file_prefix, ctx.max_response_file_depth))
-                    ^^^^^^^^^^^^^^^^^^^^^^^^
-E       AttributeError: 'Context' object has no attribute 'response_file_prefix'
-
-tests/test_feature_response_file_expansion.py:10: AttributeError
 __________________________________ test_c003 ___________________________________
 
     def test_c003():
@@ -52,7 +42,7 @@ __________________________________ test_c003 ___________________________________
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: Context.__init__() got an unexpected keyword argument 'response_file_prefix'
 
-tests/test_feature_response_file_expansion.py:25: TypeError
+tests/test_feature_response_file_expansion.py:26: TypeError
 __________________________________ test_c004 ___________________________________
 
     def test_c004():
@@ -61,11 +51,11 @@ __________________________________ test_c004 ___________________________________
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: Context.__init__() got an unexpected keyword argument 'response_file_prefix'
 
-tests/test_feature_response_file_expansion.py:34: TypeError
+tests/test_feature_response_file_expansion.py:37: TypeError
 __________________________________ test_c008 ___________________________________
 
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0080')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70a1e76348f0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d449d6098e0>
 
     def test_c008(tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -79,7 +69,7 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70a1e76348f0>
 >       assert isinstance(r.exception, click.ResponseFileError)
                                        ^^^^^^^^^^^^^^^^^^^^^^^
 
-/app/tests/test_feature_response_file_expansion.py:89: 
+/app/tests/test_feature_response_file_expansion.py:96: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'ResponseFileError'
@@ -159,7 +149,7 @@ E       AttributeError: ResponseFileError
 __________________________________ test_c011 ___________________________________
 
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0110')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70a1e7637680>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d449d609e80>
 
     def test_c011(tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -172,13 +162,14 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70a1e7637680>
         def cli(tag):
             click.echo(','.join(tag))
         r_sib = CliRunner().invoke(cli, ['@sib.rsp', '@sib.rsp'])
-        _tm.obs(24, (r_sib.exit_code, r_sib.output))
+        with _tm.raises(38):
+            _tm.obs(39, (r_sib.exit_code, r_sib.output))
         (tmp_path / 'self.rsp').write_text('@self.rsp\n', encoding='utf-8')
         r_self = CliRunner().invoke(cli, ['@self.rsp'], standalone_mode=False)
 >       assert isinstance(r_self.exception, click.ResponseFileError)
                                             ^^^^^^^^^^^^^^^^^^^^^^^
 
-/app/tests/test_feature_response_file_expansion.py:146: 
+/app/tests/test_feature_response_file_expansion.py:159: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'ResponseFileError'
@@ -258,7 +249,7 @@ E       AttributeError: ResponseFileError
 __________________________________ test_c012 ___________________________________
 
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0120')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70a1e7634560>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d449d6094c0>
 
     def test_c012(tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -275,7 +266,7 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70a1e7634560>
 >       assert isinstance(r_dep.exception, click.ResponseFileError)
                                            ^^^^^^^^^^^^^^^^^^^^^^^
 
-/app/tests/test_feature_response_file_expansion.py:164: 
+/app/tests/test_feature_response_file_expansion.py:178: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 name = 'ResponseFileError'
@@ -355,7 +346,7 @@ E       AttributeError: ResponseFileError
 __________________________________ test_c017 ___________________________________
 
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0170')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70a1e76379b0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d449d1c8590>
 
     def test_c017(tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -363,11 +354,11 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70a1e76379b0>
                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       AttributeError: type object 'ParameterSource' has no attribute 'RESPONSE_FILE'
 
-/app/tests/test_feature_response_file_expansion.py:243: AttributeError
+/app/tests/test_feature_response_file_expansion.py:264: AttributeError
 __________________________________ test_c019 ___________________________________
 
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0190')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70a1e76358e0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d449d60b050>
 
     def test_c019(tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -384,7 +375,7 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70a1e76358e0>
 >       ctx = cli.make_context('cli', ['@good1.rsp', '@missing.rsp', '@badq.rsp', '@good2.rsp'], resilient_parsing=True)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-/app/tests/test_feature_response_file_expansion.py:290: 
+/app/tests/test_feature_response_file_expansion.py:316: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <Command cli>, info_name = 'cli'
@@ -431,7 +422,7 @@ E       TypeError: Context.__init__() got an unexpected keyword argument 'respon
 __________________________________ test_c020 ___________________________________
 
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0200')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70a1e7635df0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d449d60be60>
 
     def test_c020(tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -445,7 +436,7 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70a1e7635df0>
 >       ctx = cli.make_context('cli', ['@cyc.rsp', '@ok.rsp'], resilient_parsing=True)
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-/app/tests/test_feature_response_file_expansion.py:303: 
+/app/tests/test_feature_response_file_expansion.py:330: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
 self = <Command cli>, info_name = 'cli', args = ['@cyc.rsp', '@ok.rsp']
@@ -492,7 +483,7 @@ E       TypeError: Context.__init__() got an unexpected keyword argument 'respon
 __________________________________ test_c021 ___________________________________
 
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0210')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70a1e7634f80>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d449d6089e0>
 
     def test_c021(tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -506,7 +497,7 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70a1e7634f80>
 >       items = comp.get_completions(['@missing.rsp'], '@sub/b')
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-/app/tests/test_feature_response_file_expansion.py:316: 
+/app/tests/test_feature_response_file_expansion.py:344: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /app/src/click/shell_completion.py:363: in get_completions
     ctx = _resolve_context(self.cli, self.ctx_args, self.prog_name, args)
@@ -559,7 +550,7 @@ E       TypeError: Context.__init__() got an unexpected keyword argument 'respon
 __________________________________ test_c022 ___________________________________
 
 tmp_path = PosixPath('/tmp/pytest-of-grader/pytest-0/test_c0220')
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70a1e7634da0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d449d60abd0>
 
     def test_c022(tmp_path, monkeypatch):
         monkeypatch.chdir(tmp_path)
@@ -574,7 +565,7 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x70a1e7634da0>
 >       esc_items = comp.get_completions([], '@@sub')
                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-/app/tests/test_feature_response_file_expansion.py:332: 
+/app/tests/test_feature_response_file_expansion.py:362: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 /app/src/click/shell_completion.py:363: in get_completions
     ctx = _resolve_context(self.cli, self.ctx_args, self.prog_name, args)
@@ -625,7 +616,6 @@ E       TypeError: Context.__init__() got an unexpected keyword argument 'respon
 
 /app/src/click/core.py:1361: TypeError
 =========================== short test summary info ============================
-FAILED tests/test_feature_response_file_expansion.py::test_c001 - AttributeEr...
 FAILED tests/test_feature_response_file_expansion.py::test_c003 - TypeError: ...
 FAILED tests/test_feature_response_file_expansion.py::test_c004 - TypeError: ...
 FAILED tests/test_feature_response_file_expansion.py::test_c008 - AttributeEr...
@@ -636,7 +626,7 @@ FAILED tests/test_feature_response_file_expansion.py::test_c019 - TypeError: ...
 FAILED tests/test_feature_response_file_expansion.py::test_c020 - TypeError: ...
 FAILED tests/test_feature_response_file_expansion.py::test_c021 - TypeError: ...
 FAILED tests/test_feature_response_file_expansion.py::test_c022 - TypeError: ...
-11 failed, 2445 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.85s
+10 failed, 2446 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.07s
 feature tests passed: 0/22  regressions failed: 0/2434  canaries failed as required: 0/0
 reward: 0.0
 final reward: 0.0

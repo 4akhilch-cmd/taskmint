@@ -7,7 +7,7 @@
 ........................................................................ [ 20%]
 ........................................................................ [ 23%]
 ........................................................................ [ 26%]
-...................F.................................................... [ 28%]
+........................................................................ [ 28%]
 ........................................................................ [ 31%]
 ........................................................................ [ 34%]
 ........................................................................ [ 37%]
@@ -33,30 +33,7 @@ sssssssssss..................ss......................................... [ 66%]
 ........................................................................ [ 95%]
 ........................................................................ [ 98%]
 .....................................                                    [100%]
-=================================== FAILURES ===================================
-__________________________________ test_c020 ___________________________________
-
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x797a38686b40>
-
-    def test_c020(monkeypatch):
-        import click.termui
-        runner = CliRunner()
-    
-        @click.command()
-        def cli():
-            val = click.prompt('Text', auto_strip=True)
-            click.echo(f'VAL:{val}:END')
-        result = runner.invoke(cli, input='\xa0\x0calice\x0c\xa0\n')
-        _tm.obs(38, (result.exit_code, result.output))
-        monkeypatch.setattr(click.termui, 'visible_prompt_func', lambda _prompt: '\n\xa0\x0calice\x0c\xa0\n')
->       _tm.obs(39, (click.prompt('Text', auto_strip=True),))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: prompt() got an unexpected keyword argument 'auto_strip'
-
-tests/test_feature_prompt_auto_strip_whitespace.py:227: TypeError
-=========================== short test summary info ============================
-FAILED tests/test_feature_prompt_auto_strip_whitespace.py::test_c020 - TypeEr...
-1 failed, 2459 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.82s
+2460 passed, 24 skipped, 31000 deselected, 1 xfailed in 5.70s
 feature tests passed: 0/26  regressions failed: 1761/2434  canaries failed as required: 0/0
 reward: 0.0
 final reward: 0.0

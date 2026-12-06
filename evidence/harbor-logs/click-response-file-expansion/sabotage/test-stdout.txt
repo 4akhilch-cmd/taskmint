@@ -33,7 +33,7 @@ sssssss..................ss............................................. [ 66%]
 ........................................................................ [ 95%]
 ........................................................................ [ 98%]
 .................................                                        [100%]
-2456 passed, 24 skipped, 31000 deselected, 1 xfailed in 4.60s
+2456 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.35s
 feature tests passed: 22/22  regressions failed: 27/2434  canaries failed as required: 0/0
 reward: 0.0
 final reward: 0.0

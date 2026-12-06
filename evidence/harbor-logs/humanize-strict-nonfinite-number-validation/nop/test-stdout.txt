@@ -1,4 +1,4 @@
-FF..............................FFFFF...F............................... [  7%]
+FF..............................FFF..................................... [  7%]
 .............................................sssssssssssssssssssssssssss [ 15%]
 ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 23%]
 ssssssssss......sssssssssssssssssssssssssssssssssssss................... [ 31%]
@@ -27,20 +27,23 @@ __________________________________ test_c002 ___________________________________
     def test_c002():
         for fn in _all_formatters():
             sig = inspect.signature(fn)
-            _tm.obs(1, (list(sig.parameters),))
+            with _tm.raises(1):
+                _tm.obs(2, (list(sig.parameters),))
 >           param = sig.parameters['strict']
                     ^^^^^^^^^^^^^^^^^^^^^^^^
 E           KeyError: 'strict'
 
-tests/test_feature_strict_nonfinite_number_validation.py:33: KeyError
+tests/test_feature_strict_nonfinite_number_validation.py:34: KeyError
 __________________________________ test_c012 ___________________________________
 
     def test_c012():
->       _tm.obs(33, (humanize.intcomma(1234.56, ndigits=0, strict=True), humanize.intcomma(1234, ndigits=None, strict=True)))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: intcomma() got an unexpected keyword argument 'strict'
+        with _tm.raises(55):
+            _tm.obs(56, (humanize.intcomma(1234.56, ndigits=0, strict=True), humanize.intcomma(1234, ndigits=None, strict=True)))
+>       assert humanize.metric(1500, 'V', precision=0, strict=True) == humanize.metric(1500, 'V', precision=0)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: metric() got an unexpected keyword argument 'strict'
 
-tests/test_feature_strict_nonfinite_number_validation.py:114: TypeError
+tests/test_feature_strict_nonfinite_number_validation.py:123: TypeError
 __________________________________ test_c013 ___________________________________
 
     def test_c013():
@@ -49,56 +52,24 @@ __________________________________ test_c013 ___________________________________
                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E           TypeError: intcomma() got an unexpected keyword argument 'strict'
 
-tests/test_feature_strict_nonfinite_number_validation.py:121: TypeError
+tests/test_feature_strict_nonfinite_number_validation.py:130: TypeError
 __________________________________ test_c014 ___________________________________
 
     def test_c014():
->       _tm.obs(37, (humanize.intcomma(10 ** 40, strict=True),))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        with _tm.raises(61):
+            _tm.obs(62, (humanize.intcomma(10 ** 40, strict=True),))
+>       assert humanize.intcomma(10 ** 400, strict=True) == humanize.intcomma(10 ** 400)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       TypeError: intcomma() got an unexpected keyword argument 'strict'
 
-tests/test_feature_strict_nonfinite_number_validation.py:131: TypeError
-__________________________________ test_c015 ___________________________________
-
-    def test_c015():
->       _tm.obs(40, (humanize.intcomma('1000', strict=True), humanize.intcomma('1,234.50', ndigits=2, strict=True), humanize.intword('1000000', strict=True), humanize.scientific('99', strict=True), humanize.metric('1500', 'V', strict=True), humanize.metric(-0.0022, 'F')))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: intcomma() got an unexpected keyword argument 'strict'
-
-tests/test_feature_strict_nonfinite_number_validation.py:137: TypeError
-__________________________________ test_c016 ___________________________________
-
-    def test_c016():
-    
-        class NonNumeric:
-    
-            def __str__(self) -> str:
-                return 'non-numeric-obj'
->       _tm.obs(42, (humanize.intcomma(1234567, strict=False), humanize.intcomma('1,234', strict=False), humanize.intcomma('1,234.5', strict=False), humanize.intcomma('nan', strict=False), humanize.intcomma('inf', strict=False), humanize.intcomma('-inf', strict=False), humanize.intcomma(float('nan'), strict=False), humanize.intcomma(float('inf'), strict=False), humanize.intcomma(float('-inf'), strict=False), humanize.intcomma('abc', strict=False), humanize.intcomma(None, strict=False), humanize.intcomma(NonNumeric(), strict=False), humanize.intword(1200000, strict=False), humanize.intword(float('nan'), strict=False), humanize.intword(float('inf'), strict=False), humanize.intword(float('-inf'), strict=False), humanize.intword('abc', strict=False), humanize.intword(None, strict=False), humanize.scientific(500, strict=False), humanize.scientific('99', strict=False), humanize.scientific(float('nan'), strict=False), humanize.scientific(float('inf'), strict=False), humanize.scientific(float('-inf'), strict=False), humanize.scientific('foo', strict=False), humanize.scientific(None, strict=False), humanize.metric(1500, 'V', strict=False), humanize.metric(float('nan'), strict=False), humanize.metric(float('inf'), strict=False), humanize.metric(float('-inf'), strict=False)))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: intcomma() got an unexpected keyword argument 'strict'
-
-tests/test_feature_strict_nonfinite_number_validation.py:146: TypeError
-__________________________________ test_c018 ___________________________________
-
-    def test_c018():
-        from fractions import Fraction
-        val = Fraction(3000, 2)
->       _tm.obs(46, (humanize.intcomma(val, ndigits=1, strict=True), humanize.intword(val, strict=True), humanize.metric(val, 'V', strict=True), humanize.scientific(val, strict=True)))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: intcomma() got an unexpected keyword argument 'strict'
-
-tests/test_feature_strict_nonfinite_number_validation.py:167: TypeError
+tests/test_feature_strict_nonfinite_number_validation.py:142: TypeError
 =========================== short test summary info ============================
 FAILED tests/test_feature_strict_nonfinite_number_validation.py::test_c001 - ...
 FAILED tests/test_feature_strict_nonfinite_number_validation.py::test_c002 - ...
 FAILED tests/test_feature_strict_nonfinite_number_validation.py::test_c012 - ...
 FAILED tests/test_feature_strict_nonfinite_number_validation.py::test_c013 - ...
 FAILED tests/test_feature_strict_nonfinite_number_validation.py::test_c014 - ...
-FAILED tests/test_feature_strict_nonfinite_number_validation.py::test_c015 - ...
-FAILED tests/test_feature_strict_nonfinite_number_validation.py::test_c016 - ...
-FAILED tests/test_feature_strict_nonfinite_number_validation.py::test_c018 - ...
-8 failed, 765 passed, 146 skipped in 1.58s
+5 failed, 768 passed, 146 skipped in 1.58s
 feature tests passed: 0/41  regressions failed: 0/732  canaries failed as required: 0/0
 reward: 0.0
 final reward: 0.0

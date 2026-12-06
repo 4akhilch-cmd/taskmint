@@ -1,4 +1,4 @@
-FFFFFFFFFFFFF........................................................... [  7%]
+F....................................................................... [  7%]
 ...................................sssssssssssssssssssssssssssssssssssss [ 15%]
 ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 23%]
 ......sssssssssssssssssssssssssssssssssssss............................. [ 31%]
@@ -20,125 +20,9 @@ __________________________________ test_c001 ___________________________________
 E       AttributeError: module 'humanize' has no attribute 'percentage'
 
 tests/test_feature_human_percentage_formatter.py:14: AttributeError
-__________________________________ test_c002 ___________________________________
-
-    def test_c002() -> None:
->       _tm.obs(2, (humanize.percentage(12.34, from_ratio=False), humanize.percentage(100, from_ratio=False), humanize.percentage(Decimal('12.345'), from_ratio=False, precision=2), humanize.percentage(0.1234, precision=0), humanize.percentage(0.125, precision=0)))
-                    ^^^^^^^^^^^^^^^^^^^
-E       AttributeError: module 'humanize' has no attribute 'percentage'
-
-tests/test_feature_human_percentage_formatter.py:19: AttributeError
-__________________________________ test_c003 ___________________________________
-
-    def test_c003() -> None:
->       _tm.obs(4, (humanize.percentage(0.1235), humanize.percentage(0.1245), humanize.percentage(Decimal('0.1255'), precision=1), humanize.percentage(-0.1245), humanize.percentage(0.0005), humanize.percentage(0.0004)))
-                    ^^^^^^^^^^^^^^^^^^^
-E       AttributeError: module 'humanize' has no attribute 'percentage'
-
-tests/test_feature_human_percentage_formatter.py:23: AttributeError
-__________________________________ test_c004 ___________________________________
-
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dd4bb66e9c0>
-
-    def test_c004(monkeypatch: pytest.MonkeyPatch) -> None:
-        try:
-            _activate_locale(monkeypatch, 'fr_FR')
->           _tm.obs(6, (humanize.percentage(0.1234), humanize.percentage(12.34, from_ratio=False, precision=2), humanize.percentage(0.1234, precision=0)))
-                        ^^^^^^^^^^^^^^^^^^^
-E           AttributeError: module 'humanize' has no attribute 'percentage'
-
-tests/test_feature_human_percentage_formatter.py:29: AttributeError
-__________________________________ test_c005 ___________________________________
-
-    def test_c005() -> None:
->       _tm.obs(8, (humanize.percentage(0), humanize.percentage(0.0), humanize.percentage(-0.0), humanize.percentage(Decimal('0')), humanize.percentage(Decimal('-0')), humanize.percentage(0, precision=0), humanize.percentage(-0.0, strip_zeros=True), humanize.percentage(-0.0, precision=2)))
-                    ^^^^^^^^^^^^^^^^^^^
-E       AttributeError: module 'humanize' has no attribute 'percentage'
-
-tests/test_feature_human_percentage_formatter.py:35: AttributeError
-__________________________________ test_c006 ___________________________________
-
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dd4bb767ad0>
-
-    def test_c006(monkeypatch: pytest.MonkeyPatch) -> None:
->       _tm.obs(10, (humanize.percentage(-0.0001), humanize.percentage(0.0001), humanize.percentage(Decimal('-0.0004')), humanize.percentage(-0.0001, precision=0)))
-                     ^^^^^^^^^^^^^^^^^^^
-E       AttributeError: module 'humanize' has no attribute 'percentage'
-
-tests/test_feature_human_percentage_formatter.py:39: AttributeError
-__________________________________ test_c007 ___________________________________
-
-    def test_c007() -> None:
->       _tm.obs(13, (humanize.percentage(1.0, strip_zeros=True), humanize.percentage(0.5, strip_zeros=True), humanize.percentage(0.125, precision=2, strip_zeros=True), humanize.percentage(Decimal('0.1200'), precision=3, strip_zeros=True), humanize.percentage(-0.5, strip_zeros=True), humanize.percentage(0.123, precision=2, strip_zeros=True)))
-                     ^^^^^^^^^^^^^^^^^^^
-E       AttributeError: module 'humanize' has no attribute 'percentage'
-
-tests/test_feature_human_percentage_formatter.py:48: AttributeError
-__________________________________ test_c008 ___________________________________
-
-    def test_c008() -> None:
->       _tm.obs(15, (humanize.percentage(1.0, precision=1, strip_zeros=False), humanize.percentage(1.0, precision=3, strip_zeros=False), humanize.percentage(0.125, precision=2, strip_zeros=False)))
-                     ^^^^^^^^^^^^^^^^^^^
-E       AttributeError: module 'humanize' has no attribute 'percentage'
-
-tests/test_feature_human_percentage_formatter.py:52: AttributeError
-__________________________________ test_c009 ___________________________________
-
-    def test_c009() -> None:
->       _tm.obs(17, (humanize.percentage(0.0004, clamp_extremes=True), humanize.percentage(0.0008, clamp_extremes=True), humanize.percentage(0.001, clamp_extremes=True), humanize.percentage(4e-05, precision=2, clamp_extremes=True), humanize.percentage(0.004, precision=0, clamp_extremes=True), humanize.percentage(0.009, precision=0, clamp_extremes=True), humanize.percentage(0.01, precision=0, clamp_extremes=True)))
-                     ^^^^^^^^^^^^^^^^^^^
-E       AttributeError: module 'humanize' has no attribute 'percentage'
-
-tests/test_feature_human_percentage_formatter.py:56: AttributeError
-__________________________________ test_c010 ___________________________________
-
-    def test_c010() -> None:
->       _tm.obs(19, (humanize.percentage(0.9996, clamp_extremes=True), humanize.percentage(0.9995, clamp_extremes=True), humanize.percentage(0.9994, clamp_extremes=True), humanize.percentage(0.99996, precision=2, clamp_extremes=True), humanize.percentage(0.996, precision=0, clamp_extremes=True), humanize.percentage(0.994, precision=0, clamp_extremes=True)))
-                     ^^^^^^^^^^^^^^^^^^^
-E       AttributeError: module 'humanize' has no attribute 'percentage'
-
-tests/test_feature_human_percentage_formatter.py:60: AttributeError
-__________________________________ test_c011 ___________________________________
-
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7dd4bb66e270>
-
-    def test_c011(monkeypatch: pytest.MonkeyPatch) -> None:
->       _tm.obs(21, (humanize.percentage(0, clamp_extremes=True), humanize.percentage(1.0, clamp_extremes=True), humanize.percentage(100, from_ratio=False, clamp_extremes=True), humanize.percentage(1.05, clamp_extremes=True), humanize.percentage(-0.0004, clamp_extremes=True), humanize.percentage(-0.05, clamp_extremes=True)))
-                     ^^^^^^^^^^^^^^^^^^^
-E       AttributeError: module 'humanize' has no attribute 'percentage'
-
-tests/test_feature_human_percentage_formatter.py:64: AttributeError
-__________________________________ test_c012 ___________________________________
-
-    def test_c012() -> None:
->       _tm.obs(24, (humanize.percentage(0.05, signed=True), humanize.percentage(1.0, strip_zeros=True, signed=True), humanize.percentage(-0.05, signed=True), humanize.percentage(0, signed=True), humanize.percentage(-0.0, signed=True), humanize.percentage(0.0001, signed=True), humanize.percentage(-0.0001, signed=True)))
-                     ^^^^^^^^^^^^^^^^^^^
-E       AttributeError: module 'humanize' has no attribute 'percentage'
-
-tests/test_feature_human_percentage_formatter.py:73: AttributeError
-__________________________________ test_c013 ___________________________________
-
-    def test_c013() -> None:
->       _tm.obs(26, (humanize.percentage(0.0004, clamp_extremes=True, signed=True), humanize.percentage(0.9996, clamp_extremes=True, signed=True), humanize.percentage(1.0, clamp_extremes=True, signed=True), humanize.percentage(0.5, clamp_extremes=True, signed=True), humanize.percentage(0, clamp_extremes=True, signed=True)))
-                     ^^^^^^^^^^^^^^^^^^^
-E       AttributeError: module 'humanize' has no attribute 'percentage'
-
-tests/test_feature_human_percentage_formatter.py:77: AttributeError
 =========================== short test summary info ============================
 FAILED tests/test_feature_human_percentage_formatter.py::test_c001 - Attribut...
-FAILED tests/test_feature_human_percentage_formatter.py::test_c002 - Attribut...
-FAILED tests/test_feature_human_percentage_formatter.py::test_c003 - Attribut...
-FAILED tests/test_feature_human_percentage_formatter.py::test_c004 - Attribut...
-FAILED tests/test_feature_human_percentage_formatter.py::test_c005 - Attribut...
-FAILED tests/test_feature_human_percentage_formatter.py::test_c006 - Attribut...
-FAILED tests/test_feature_human_percentage_formatter.py::test_c007 - Attribut...
-FAILED tests/test_feature_human_percentage_formatter.py::test_c008 - Attribut...
-FAILED tests/test_feature_human_percentage_formatter.py::test_c009 - Attribut...
-FAILED tests/test_feature_human_percentage_formatter.py::test_c010 - Attribut...
-FAILED tests/test_feature_human_percentage_formatter.py::test_c011 - Attribut...
-FAILED tests/test_feature_human_percentage_formatter.py::test_c012 - Attribut...
-FAILED tests/test_feature_human_percentage_formatter.py::test_c013 - Attribut...
-13 failed, 750 passed, 146 skipped in 1.02s
+1 failed, 762 passed, 146 skipped in 1.76s
 feature tests passed: 0/31  regressions failed: 0/732  canaries failed as required: 0/0
 reward: 0.0
 final reward: 0.0

@@ -1,4 +1,4 @@
-FFFFF.......FFFFF....................................................... [  7%]
+FF.............F........................................................ [  7%]
 .....................................sssssssssssssssssssssssssssssssssss [ 15%]
 ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss [ 23%]
 ss......sssssssssssssssssssssssssssssssssssss........................... [ 31%]
@@ -34,102 +34,21 @@ E           assert 'conjunction' in mappingproxy(OrderedDict({'items': <Paramete
 E            +  where mappingproxy(OrderedDict({'items': <Parameter "items: 'Iterable[Any]'">})) = <Signature (items: 'Iterable[Any]') -> 'str'>.parameters
 
 tests/test_feature_natural_list_formatting_options.py:18: AssertionError
-__________________________________ test_c003 ___________________________________
-
-    def test_c003():
-    
-        class SinglePassIterable:
-    
-            def __init__(self, data):
-                self._data = data
-                self.iter_calls = 0
-    
-            def __iter__(self):
-                self.iter_calls += 1
-                return iter(self._data)
-    
-        class Label:
-    
-            def __init__(self, text):
-                self._text = text
-    
-            def __str__(self):
-                return self._text
-        single = SinglePassIterable([1, 2, Label('three')])
->       _tm.obs(3, (humanize.natural_list(single, oxford_comma=True), single.iter_calls))
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: natural_list() got an unexpected keyword argument 'oxford_comma'
-
-tests/test_feature_natural_list_formatting_options.py:46: TypeError
-__________________________________ test_c004 ___________________________________
-
-    def test_c004():
-        for empty in ([], (), (x for x in ())):
->           _tm.obs(6, (humanize.natural_list(empty, conjunction='or', oxford_comma=True, max_items=1, overflow_format='{count} others'),))
-                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E           TypeError: natural_list() got an unexpected keyword argument 'conjunction'
-
-tests/test_feature_natural_list_formatting_options.py:53: TypeError
-__________________________________ test_c005 ___________________________________
-
-    def test_c005():
->       _tm.obs(9, (humanize.natural_list(['a', 'b'], conjunction='or'), humanize.natural_list(['a', 'b', 'c'], conjunction='or'), humanize.natural_list(['a', 'b', 'c', 'd'], conjunction='nor'), humanize.natural_list(['a', 'b', 'c'], conjunction='&'), humanize.natural_list(['a', 'b', 'c'], conjunction=None)))
-                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: natural_list() got an unexpected keyword argument 'conjunction'
-
-tests/test_feature_natural_list_formatting_options.py:59: TypeError
-__________________________________ test_c007 ___________________________________
-
-    def test_c007():
->       _tm.obs(14, (humanize.natural_list(['a', 'b', 'c'], oxford_comma=True), humanize.natural_list(['a', 'b', 'c', 'd'], oxford_comma=True), humanize.natural_list(['a', 'b', 'c'], conjunction='or', oxford_comma=True), humanize.natural_list(['a', 'b', 'c'], oxford_comma=False)))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: natural_list() got an unexpected keyword argument 'oxford_comma'
-
-tests/test_feature_natural_list_formatting_options.py:71: TypeError
-__________________________________ test_c008 ___________________________________
-
-    def test_c008():
->       _tm.obs(16, (humanize.natural_list(['a', 'b'], oxford_comma=True), humanize.natural_list(['a', 'b'], conjunction='or', oxford_comma=True)))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: natural_list() got an unexpected keyword argument 'oxford_comma'
-
-tests/test_feature_natural_list_formatting_options.py:75: TypeError
-__________________________________ test_c009 ___________________________________
-
-    def test_c009():
->       _tm.obs(18, (humanize.natural_list(['a', 'b', 'c', 'd', 'e'], max_items=2), humanize.natural_list(['a', 'b', 'c', 'd', 'e'], max_items=3), humanize.natural_list(['a', 'b'], max_items=1), humanize.natural_list(['a', 'b', 'c', 'd', 'e'], max_items=2, overflow_format='{count} others'), humanize.natural_list(['a', 'b', 'c', 'd', 'e'], max_items=2, overflow_format='others')))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: natural_list() got an unexpected keyword argument 'max_items'
-
-tests/test_feature_natural_list_formatting_options.py:79: TypeError
 __________________________________ test_c010 ___________________________________
 
     def test_c010():
->       _tm.obs(20, (humanize.natural_list(['a', 'b', 'c', 'd', 'e'], max_items=2, oxford_comma=True), humanize.natural_list(['a', 'b', 'c'], max_items=1, oxford_comma=True)))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: natural_list() got an unexpected keyword argument 'max_items'
+        with _tm.raises(31):
+            _tm.obs(32, (humanize.natural_list(['a', 'b', 'c', 'd', 'e'], max_items=2, oxford_comma=True), humanize.natural_list(['a', 'b', 'c'], max_items=1, oxford_comma=True)))
+>       assert humanize.natural_list((x for x in ['Alice', 'Bob', 'Cara', 'Dan']), conjunction='or', oxford_comma=True, max_items=2, overflow_format='{count} others') == 'Alice, Bob, or 2 others'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: natural_list() got an unexpected keyword argument 'conjunction'
 
-tests/test_feature_natural_list_formatting_options.py:83: TypeError
-__________________________________ test_c011 ___________________________________
-
-    def test_c011():
->       _tm.obs(22, (humanize.natural_list(['a', 'b', 'c'], max_items=3), humanize.natural_list(['a', 'b', 'c'], max_items=5), humanize.natural_list(['a', 'b', 'c'], max_items=3, oxford_comma=True), humanize.natural_list(['a', 'b'], max_items=2)))
-                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E       TypeError: natural_list() got an unexpected keyword argument 'max_items'
-
-tests/test_feature_natural_list_formatting_options.py:88: TypeError
+tests/test_feature_natural_list_formatting_options.py:93: TypeError
 =========================== short test summary info ============================
 FAILED tests/test_feature_natural_list_formatting_options.py::test_c001 - Typ...
 FAILED tests/test_feature_natural_list_formatting_options.py::test_c002 - ass...
-FAILED tests/test_feature_natural_list_formatting_options.py::test_c003 - Typ...
-FAILED tests/test_feature_natural_list_formatting_options.py::test_c004 - Typ...
-FAILED tests/test_feature_natural_list_formatting_options.py::test_c005 - Typ...
-FAILED tests/test_feature_natural_list_formatting_options.py::test_c007 - Typ...
-FAILED tests/test_feature_natural_list_formatting_options.py::test_c008 - Typ...
-FAILED tests/test_feature_natural_list_formatting_options.py::test_c009 - Typ...
 FAILED tests/test_feature_natural_list_formatting_options.py::test_c010 - Typ...
-FAILED tests/test_feature_natural_list_formatting_options.py::test_c011 - Typ...
-10 failed, 755 passed, 146 skipped in 1.76s
+3 failed, 762 passed, 146 skipped in 0.97s
 feature tests passed: 0/33  regressions failed: 0/732  canaries failed as required: 0/0
 reward: 0.0
 final reward: 0.0

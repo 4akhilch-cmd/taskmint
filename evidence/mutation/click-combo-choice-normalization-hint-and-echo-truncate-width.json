@@ -1,0 +1,165 @@
+{
+ "feature_tests_only": {
+  "total": 105,
+  "killed": 101,
+  "score": 0.9619,
+  "by_operator": {
+   "binop": {
+    "killed": 12,
+    "total": 12
+   },
+   "boolop": {
+    "killed": 4,
+    "total": 4
+   },
+   "cmp": {
+    "killed": 8,
+    "total": 9
+   },
+   "const": {
+    "killed": 28,
+    "total": 29
+   },
+   "drop_not": {
+    "killed": 1,
+    "total": 1
+   },
+   "drop_raise": {
+    "killed": 1,
+    "total": 1
+   },
+   "drop_stmt": {
+    "killed": 34,
+    "total": 35
+   },
+   "negate": {
+    "killed": 8,
+    "total": 9
+   },
+   "return_none": {
+    "killed": 5,
+    "total": 5
+   }
+  },
+  "survivors": [
+   {
+    "file": "src/click/types.py",
+    "line": 344,
+    "operator": "negate",
+    "description": "negate condition",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/types.py",
+    "line": 344,
+    "operator": "cmp",
+    "description": "Lt -> GtE",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/types.py",
+    "line": 345,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/types.py",
+    "line": 347,
+    "operator": "const",
+    "description": "1 -> 2",
+    "killed": false,
+    "detail": "SURVIVED"
+   }
+  ]
+ },
+ "with_module_regression_tests": {
+  "total": 105,
+  "killed": 101,
+  "score": 0.9619,
+  "by_operator": {
+   "binop": {
+    "killed": 12,
+    "total": 12
+   },
+   "boolop": {
+    "killed": 4,
+    "total": 4
+   },
+   "cmp": {
+    "killed": 8,
+    "total": 9
+   },
+   "const": {
+    "killed": 28,
+    "total": 29
+   },
+   "drop_not": {
+    "killed": 1,
+    "total": 1
+   },
+   "drop_raise": {
+    "killed": 1,
+    "total": 1
+   },
+   "drop_stmt": {
+    "killed": 34,
+    "total": 35
+   },
+   "negate": {
+    "killed": 8,
+    "total": 9
+   },
+   "return_none": {
+    "killed": 5,
+    "total": 5
+   }
+  },
+  "survivors": [
+   {
+    "file": "src/click/types.py",
+    "line": 344,
+    "operator": "negate",
+    "description": "negate condition",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/types.py",
+    "line": 344,
+    "operator": "cmp",
+    "description": "Lt -> GtE",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/types.py",
+    "line": 345,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/types.py",
+    "line": 347,
+    "operator": "const",
+    "description": "1 -> 2",
+    "killed": false,
+    "detail": "SURVIVED"
+   }
+  ],
+  "extra_tests": [
+   "tests/test_termui.py",
+   "tests/test_types",
+   "tests/test_utils"
+  ]
+ },
+ "score": 0.9619,
+ "score_with_regression": 0.9619,
+ "killed": 101,
+ "total": 105
+}

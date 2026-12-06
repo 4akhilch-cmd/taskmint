@@ -11,7 +11,7 @@ ssssssssssssssssssssssssssss............................................ [ 32%]
 ........................................................................ [ 88%]
 ........................................................................ [ 96%]
 ..............................                                           [100%]
-748 passed, 146 skipped in 1.74s
+748 passed, 146 skipped in 1.29s
 feature tests passed: 16/16  regressions failed: 0/732  canaries failed as required: 0/0
 reward: 1.0
 final reward: 1.0
