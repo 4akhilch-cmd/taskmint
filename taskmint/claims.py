@@ -254,9 +254,9 @@ def _variation_row(tasks: list[str]) -> str:
         patch = (ROOT / "tasks" / t / "solution" / "solution.patch").read_text(encoding="utf-8")
         files |= set(re.findall(r"^\+\+\+ b/(\S+)", patch, re.M))
     div = _j(EV / "diversity.json", {}).get("max", {})
-    return (f"{len(axes)} feature areas ({', '.join(f'{a} {n}' for a, n in sorted(axes.items()))}); "
+    return (f"{len(axes)} feature areas (a two-feature task counts in each of its areas; {', '.join(f'{a} {n}' for a, n in sorted(axes.items()))}); "
             f"{', '.join(f'{n} {k}' for k, n in sorted(kinds.items()))}; {len(files)} source files changed across the "
-            f"references; no symbol is changed by two tasks (max symbol overlap {div.get('symbols_jaccard', '-')}); "
+            f"references; low symbol overlap between tasks (max symbol Jaccard {div.get('symbols_jaccard', '-')}); "
             f"most similar pair of instructions: TF-IDF cosine {div.get('instruction_tfidf_cosine', '-')}")
 
 

@@ -1731,7 +1731,7 @@
       <thead><tr><th></th><th class="col-center">tasks</th><th class="col-center">instructions<span class="th-exp">TF-IDF</span></th><th class="col-center">code changes<span class="th-exp">property tags</span></th><th class="col-center">taxonomy<span class="th-exp">repo · axis · type · kind</span></th><th class="col-center">axes</th></tr></thead>
       <tbody>${rowsFor.map(([k, label]) => { const r = sc[k]; return `<tr><td>${esc(label)}</td><td class="col-center mono">${esc(fmtInt(r.tasks))}</td><td class="col-center mono">${esc(fmtNum(r.vendi_instruction_tfidf, 1))}</td><td class="col-center mono">${esc(fmtNum(r.vendi_code_properties, 1))}</td><td class="col-center mono">${esc(fmtNum(r.vendi_taxonomy, 1))}</td><td class="col-center mono">${esc(fmtInt(r.axes))}</td></tr>`; }).join("")}</tbody>
     </table>
-    <p class="panel-note">Vendi score (Friedman &amp; Dieng, 2023): the effective number of distinct items under a similarity kernel. It runs from 1 (all tasks alike) to the number of tasks (all different). Variants reuse a parent's tests on purpose, so they are left out of the pairwise diversity and isolation checks below and counted here instead.</p>` : "";
+    <p class="panel-note">Vendi score (Friedman &amp; Dieng, 2023): the effective number of distinct items under a similarity kernel. It runs from 1 (all tasks alike) to the number of tasks (all different). Variants reuse a parent's tests on purpose, so they are left out of the pairwise diversity and isolation checks above and counted here instead.</p>` : "";
 
     el.innerHTML = `<div class="kind-grid">${cards}</div>${table}`;
     wireTaskLinks(el);
@@ -1938,7 +1938,9 @@
               `<tr><td>${isNum(s.line) ? `<button type="button" class="task-jump-btn" data-jump-diff-line="${s.line}" title="Jump to line ${s.line} in Reference Diff">${esc(s.file || DASH)}:${s.line} →</button>` : `<span class="mono">${esc(s.file || DASH)}</span>`}</td><td><span class="pill pill-warn">${esc(s.operator || DASH)}</span></td><td class="mono">${esc(s.description || DASH)}</td></tr>`
           )
           .join("")}</tbody></table></div>`
-      : `<p class="empty-note" style="color:var(--pass-text);font-weight:600;">Zero surviving mutants — 100% kill rate across all generated AST mutations.</p>`;
+      : isNum(m.total) && m.total > 0
+        ? `<p class="empty-note" style="color:var(--pass-text);font-weight:600;">No surviving mutants: all ${fmtInt(m.total)} AST mutations of the reference were caught.</p>`
+        : `<p class="empty-note">This task's per-mutant list was not re-run; its score (${esc(fmtPct(m.score, 1))}) is the factory's own mutation run, recorded in <code>task.toml</code>.</p>`;
 
     const wrong = Array.isArray(task.wrong_impls) ? task.wrong_impls : [];
     const wrongSection = wrong.length
@@ -2097,7 +2099,7 @@
     const kinds = ["greenfield", "buggy_draft", "compound", "minimal_spec"].filter((k) => TASKS.some((t) => (t.variant_kind || "greenfield") === k));
     const chip = (group, val, label, n) =>
       `<button type="button" class="filter-chip" aria-pressed="${taskFilter[group] === val}" data-filter-group="${group}" data-filter-val="${esc(val)}">${esc(label)} <span class="mono">${n}</span></button>`;
-    el.innerHTML = `<div class="filter-row"><span class="filter-label">Repository</span>${chip("repo", "", "all", TASKS.length)}${repos.map((r) => chip("repo", r, r, TASKS.filter((t) => t.repo === r).length)).join("")}</div>
+    el.innerHTML = (repos.length > 1 ? `<div class="filter-row"><span class="filter-label">Repository</span>${chip("repo", "", "all", TASKS.length)}${repos.map((r) => chip("repo", r, r, TASKS.filter((t) => t.repo === r).length)).join("")}</div>` : "") + `
       <div class="filter-row"><span class="filter-label">Kind</span>${chip("kind", "", "all", TASKS.length)}${kinds.map((k) => chip("kind", k, KIND_INFO[k].label, TASKS.filter((t) => (t.variant_kind || "greenfield") === k).length)).join("")}</div>`;
     el.querySelectorAll("[data-filter-group]").forEach((b) => b.addEventListener("click", () => {
       taskFilter[b.dataset.filterGroup] = b.dataset.filterVal;
@@ -2135,7 +2137,7 @@
             ${t.variant_kind && t.variant_kind !== "greenfield" ? `<span class="pill pill-variant">${esc(KIND_INFO[t.variant_kind] ? KIND_INFO[t.variant_kind].label : t.variant_kind)}</span>` : ""}
             <span class="pill">${esc(t.axis || DASH)}</span>
             ${kindPill(t.kind)}
-            ${diffPill(t.difficulty_measured || t.difficulty)}
+            ${diffPill(t.difficulty_measured && t.difficulty_measured !== "-" ? t.difficulty_measured : "uncalibrated")}
           </div>
           <div class="task-card-metrics">
             <div class="tcm-item"><span>F2P</span><strong>${esc(fmtInt(Array.isArray(t.f2p) ? t.f2p.length : null))}</strong></div>
@@ -2272,7 +2274,7 @@
       <section class="dossier-hero">
         <div class="dossier-hero-top">
           <div>
-            <div class="section-eyebrow">Task Dossier ${currentRoute.taskIdx + 1} / ${TASKS.length}${task.seed ? ` · Seed ${esc(task.seed)}` : ""}</div>
+            <div class="section-eyebrow">Task ${currentRoute.taskIdx + 1} of ${TASKS.length}${task.seed ? ` · Seed ${esc(task.seed)}` : ""}</div>
             <h1 class="dossier-title">${esc(task.title || DASH)}</h1>
             <div class="dossier-meta">
               <span>${esc(task.name || DASH)}</span>
@@ -2283,7 +2285,7 @@
           <div class="detail-badges">
             <span class="pill">${esc(task.axis || DASH)}</span>
             ${kindPill(task.kind)}
-            <span class="pill ${taskPassesGates(task) ? "pill-pass" : "pill-fail"}">${taskPassesGates(task) ? "All Harbor Gates Green" : "Gate Alert"}</span>
+            <span class="pill ${taskPassesGates(task) ? "pill-pass" : "pill-fail"}">${taskPassesGates(task) ? "Harbor: nop 0.0 · oracle 1.0" : "Gate alert"}</span>
           </div>
         </div>
 
@@ -2296,12 +2298,12 @@
           <div class="dossier-kpi">
             <div class="dossier-kpi-label">Independent Solves</div>
             <div class="dossier-kpi-val info">${solves.length ? `${exactSolves}/${solves.length}` : DASH}</div>
-            <div class="dossier-kpi-sub">${[...new Set(solves.map((s) => s.model))].length || 0} frontier models</div>
+            <div class="dossier-kpi-sub">${(() => { const n = new Set(solves.map((s) => s.model)).size; return n ? `${n} model${n === 1 ? "" : "s"}, instruction only` : "no solves yet"; })()}</div>
           </div>
           <div class="dossier-kpi">
             <div class="dossier-kpi-label">Mutation Score</div>
             <div class="dossier-kpi-val pass">${esc(fmtPct(m.score, 1))}</div>
-            <div class="dossier-kpi-sub">${fmtInt(m.killed)}/${fmtInt(m.total)} killed · ${survivors} survivors</div>
+            <div class="dossier-kpi-sub">${isNum(m.total) ? `${fmtInt(m.killed)}/${fmtInt(m.total)} killed · ${survivors} survivors` : "factory run (task.toml)"}</div>
           </div>
           <div class="dossier-kpi">
             <div class="dossier-kpi-label">Anti-Cheat Battery</div>
@@ -2492,11 +2494,11 @@
             <div class="ev-stat"><div class="ev-stat-k">Earlier solutions at 1.0</div><div class="ev-stat-v">${isNum(rg.previously_perfect) ? rg.previously_perfect : DASH}</div></div>
             <div class="ev-stat"><div class="ev-stat-k">Fail a strengthened test</div><div class="ev-stat-v warn">${isNum(rg.previously_perfect_now_failing) ? rg.previously_perfect_now_failing : DASH}</div></div>
             <div class="ev-stat"><div class="ev-stat-k">Solver failures triaged</div><div class="ev-stat-v">${isNum(fair.failed_hidden_tests) ? fair.failed_hidden_tests : DASH}</div></div>
-            <div class="ev-stat"><div class="ev-stat-k">Overspecified tests found</div><div class="ev-stat-v pass">${isNum(fs.overspecified_test) ? fs.overspecified_test : 0}</div></div>
+            <div class="ev-stat"><div class="ev-stat-k">Spec gaps found (fixed)</div><div class="ev-stat-v ${((fs.overspecified_test || 0) + (fs.ambiguous_spec || 0)) ? "warn" : "pass"}">${(fs.overspecified_test || 0) + (fs.ambiguous_spec || 0)}</div></div>
           </div>
           <p class="empty-note">After a review round added 13 hidden tests, every saved independent solution was re-run against the stronger tests. New failures:</p>
           <ul class="trust-list">${Object.entries(byTest).map(([t, n]) => `<li><code>${esc(t)}</code> <span class="muted">x${n}</span></li>`).join("") || "<li>none</li>"}</ul>
-          <p class="empty-note">Every other new test is passed by all 9 earlier solutions: the stronger tests do not demand anything the spec does not say.</p>
+          <p class="empty-note">Every other new test is passed by all ${isNum(rg.previously_perfect) ? rg.previously_perfect : DASH} earlier solutions that scored 1.0. Where triage found a spec gap, the spec was fixed and the test kept (<code>evidence/test_fairness.json</code>, <code>spec_fixes</code>).</p>
         </div>
       </div>`;
   }

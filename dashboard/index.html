@@ -15,7 +15,7 @@
     })();
   </script>
   <link rel="stylesheet" href="style.css?v=r12">
-  <link rel="stylesheet" href="editorial.css?v=1">
+  <link rel="stylesheet" href="editorial.css?v=2">
 </head>
 <body>
   <div id="sample-banner" class="sample-banner" role="status" hidden>
@@ -82,7 +82,7 @@
             <div class="hero-eyebrow" id="hero-eyebrow">
               <span>Harbor coding-task factory</span>
             </div>
-            <h1 class="hero-title">Coding tasks generated from pallets/click, each checked in Docker against the reference, the untouched repository, and agents that try to cheat.</h1>
+            <h1 class="hero-title">15 coding tasks for AI agents, generated from pallets/click and proven in Docker.</h1>
             <p class="hero-pitch" id="hero-pitch">
               TaskMint takes a pinned repository, proposes features that upstream does not have, and writes the spec, a reference patch and hidden tests for each. Every task is then run through Harbor in Docker: the untouched repository must score 0, the reference 1, and a battery of cheating agents 0. Every number on this page is read from the files in <code>evidence/</code>.
             </p>
@@ -90,12 +90,12 @@
           <div class="hero-cta-group">
             <a href="#verifier-section" class="btn btn-primary">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>
-              <span>Cheating agents</span>
+              <span>See the cheating agents fail</span>
             </a>
-            <button type="button" class="btn btn-secondary" id="hero-open-first-task">
-              <span>Browse the tasks</span>
-              <span aria-hidden="true">→</span>
-            </button>
+            <a href="#tasks-section" class="btn btn-secondary">
+              <span>Browse all 15 tasks</span>
+              <span aria-hidden="true">↓</span>
+            </a>
           </div>
         </div>
 
@@ -111,7 +111,7 @@
           <div>
             <div class="section-eyebrow">01 · Cheating agents</div>
             <h2 id="verifier-heading">Verifier vs Cheaters</h2>
-            <p class="panel-desc">Every shipped task is attacked inside Docker by automated exploit suites spanning five cheating classes plus regression sabotage. Every deterministic exploit must score exactly <code>0.00</code>; the one report-forging probe is a lottery against random canaries and is held to a low <em>expected</em> reward.</p>
+            <p class="panel-desc">Every graded task is attacked inside Docker by 6 automated probes (5 cheating strategies and 1 regression sabotage), each with root in the agent container. Expected values never enter that container: a root-only verifier holds them, so every run must score exactly <code>0.00</code>.</p>
           </div>
           <div id="verifier-verdict" class="verdict-cluster"></div>
         </div>
@@ -127,7 +127,7 @@
           <div>
             <div class="section-eyebrow">02 · Can the scores be trusted?</div>
             <h2 id="trust-heading">Sealed Verifier &amp; Test Fairness</h2>
-            <p class="panel-desc">Two questions a buyer should ask: can a non-solution fake its way to reward, and do the hidden tests punish correct solutions? Monte-Carlo attacks answer the first; re-grading every earlier independent solution against the current tests, and triaging every solver failure, answer the second.</p>
+            <p class="panel-desc">Two questions a judge should ask: can an agent fake a pass without solving the task, and do the hidden tests fail correct solutions? Sealed expectations (and the older canary-attack records) answer the first; sealed-vs-plain equivalence, re-grading every earlier solution and triaging every solver failure answer the second.</p>
           </div>
         </div>
         <div id="trust-body" class="trust-body"></div>
@@ -213,8 +213,8 @@
         <div class="panel-head">
           <div>
             <div class="section-eyebrow">08 · Variation</div>
-            <h2 id="variation-heading">Four kinds of task</h2>
-            <p class="panel-desc">Besides new features, the factory derives three other kinds of task from a verified parent. Each variant is rebuilt, re-sealed and re-checked like an original: the reference must pass every hidden test and the starting state must fail them.</p>
+            <h2 id="variation-heading">Three kinds of task in the graded set</h2>
+            <p class="panel-desc">Besides 12 new features, the factory derived 2 two-feature tasks and 1 spec with its worked examples removed. Each is rebuilt, re-sealed and re-checked like an original: the reference must pass every hidden test and the starting state must fail them. (A fourth kind, finishing a broken draft, starts from a modified checkout and lives in <code>extras/</code>.)</p>
           </div>
         </div>
         <div id="variation-body"></div>
@@ -288,8 +288,8 @@
   </footer>
 
   <script src="site_data.sample.js"></script>
-  <script src="site_data.js?v=r11" onerror="void 0"></script>
-  <script src="highlighter.js?v=r11"></script>
-  <script src="app.js?v=r11"></script>
+  <script src="site_data.js?v=r13" onerror="void 0"></script>
+  <script src="highlighter.js?v=r13"></script>
+  <script src="app.js?v=r13"></script>
 </body>
 </html>

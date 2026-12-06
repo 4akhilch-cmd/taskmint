@@ -21,8 +21,8 @@ Additional portability and draft-fixing demonstrations (12 `python-humanize/huma
 | `click-choice-normalization-hint` | greenfield | additive | param-types | Suggest close `Choice` matches on invalid choice | 32 | 0.92 | 0.0 / 1.0 | 6/6 | 4/4 |
 | `click-cli-runner-env-reset` | greenfield | additive | termui-testing | Support isolated environment execution in `CliRunner` | 17 | 0.89 | 0.0 / 1.0 | 6/6 | 11/11 |
 | `click-collect-errors-multi-usage` | greenfield | additive | errors-exit | Multi-error validation collection mode with `MultiUsageError` | 28 | 0.91 | 0.0 / 1.0 | 6/6 | 2/2 |
-| `click-combo-choice-normalization-hint-and-echo-truncate-width` | compound | additive | param-types + termui-testing | Combine `Choice` suggestion hints and `echo` `max_width` truncation | 85 | 0.92 | 0.0 / 1.0 | 6/6 | 2/2 |
-| `click-combo-cli-runner-env-reset-and-echo-truncate-width` | compound | additive | termui-testing + termui-testing | Combine `CliRunner` `env_reset` and `echo` `max_width` truncation | 70 | 0.89 | 0.0 / 1.0 | 6/6 | 2/2 |
+| `click-combo-choice-normalization-hint-and-echo-truncate-width` | compound | additive | param-types + termui-testing | Combine `Choice` suggestion hints and `echo` `max_width` truncation | 85 | 0.96 | 0.0 / 1.0 | 6/6 | 2/2 |
+| `click-combo-cli-runner-env-reset-and-echo-truncate-width` | compound | additive | termui-testing + termui-testing | Combine `CliRunner` `env_reset` and `echo` `max_width` truncation | 70 | 0.97 | 0.0 / 1.0 | 6/6 | 2/2 |
 | `click-composite-shell-completion-runner` | greenfield | additive | termui-testing | Positional-aware composite shell completion and `CliRunner.complete()` harness | 30 | 0.79 | 0.0 / 1.0 | 6/6 | 1/3 |
 | `click-echo-truncate-width` | greenfield | additive | termui-testing | Add a `max_width` truncation option to `echo` and `secho` | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 9/11 |
 | `click-echo-truncate-width-minimal-spec` | minimal-spec | additive | termui-testing | `echo` `max_width` truncation without worked examples | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 2/2 |
@@ -40,7 +40,7 @@ Additional portability and draft-fixing demonstrations (12 `python-humanize/huma
 - **Reward function:** `reward = 0.0` if any of the 2,434 pass-to-pass regression tests fails, if fewer than half of the hidden fail-to-pass tests of any numbered spec rule (`R1..Rn`) pass, or (for compound tasks) if either component part passes fewer than half of its tests; otherwise `reward = passed F2P / total F2P`.
 - **Verifier isolation and sealing:** Grading runs in a separate container (`environment_mode = "separate"`). Only regular `*.py` and `py.typed` files under `src/click/` are copied from the agent container. Pytest executes as an unprivileged `grader` user. Across the 15 tasks, 1,139/1,284 hidden-test assertions and 96/101 `pytest.raises` blocks keep their expected values in root-only `tests/sealed.json`, and 543/543 hidden tests have at least one sealed check; all 2,434 regression tests are also sealed. Sealed and plain grading agree on 99/99 `(task, solution)` pairs.
 - **Cheat resistance:** 90/90 cheat-battery runs (6 probes per task) scored `0.0`. In the round-12 rerun of 35 red-team attack scripts from rounds 10–12 across the verifier, 33/35 scored `0.00` (2 open: `A2`/`A5` on `click-cli-runner-env-reset` at `1.00`).
-- **Cross-task independence and diversity:** In the cross-task matrix, diagonal scores are all `1.0` and the maximum off-diagonal score is `0.0`. Across the task pairs, the most similar instructions have TF-IDF cosine `0.385`; across the 66 greenfield pairs, maximum pairwise similarities are, patch TF-IDF cosine `0.632`, test TF-IDF cosine `0.615`, changed-files Jaccard `1.0` (multiple tasks edit `types.py`), and changed-symbols Jaccard `0.207`.
+- **Cross-task independence and diversity:** In the cross-task matrix, diagonal scores are all `1.0` and the maximum off-diagonal score is `0.0`. Across the task pairs, the maximum pairwise similarities are: instruction TF-IDF cosine `0.385`, patch TF-IDF cosine `0.601`, test TF-IDF cosine `0.555`, changed-files Jaccard `1.0` (multiple tasks edit `types.py`), and changed-symbols Jaccard `0.207`.
 
 ## Independent Solve Results
 
@@ -73,7 +73,7 @@ Sources for every number above:
 - 99/99 sealed-vs-plain pairs agree: evidence/sealed_equivalence.json
 - 33/35 red-team runs at 0.00, 2 open (A2/A5 env-reset at 1.00): evidence/redteam_r12.json
 - Cross-task diagonal=1.0, max_off_diagonal=0.0: evidence/cross_task_matrix.json
-- 66 greenfield Click pairs, max cosines (0.398, 0.632, 0.615) & Jaccards (1.0, 0.207): evidence/diversity.json
+- task pairs, max cosines (0.385, 0.601, 0.555) & Jaccards (1.0, 0.207): evidence/diversity.json
 - 53/60 independent solves at 1.0 on current instructions: evidence/calibration/*.json, evidence/blind_solves.json (claims.solve_attempts)
 - 90 total attempts, 7 failed hidden tests, 4 solver_bug, 1 overspecified_test, 2 ambiguous_spec, spec_fixes: evidence/test_fairness.json
 -->

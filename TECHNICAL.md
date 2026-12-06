@@ -220,7 +220,7 @@ and the 6 attempts made against the old wording no longer count towards solve ra
 ### Failure analysis of the factory itself (5 Dec)
 
 The rejection log showed a pattern: **all 11 candidates whose first source file was `src/click/core.py` were
-rejected**, and no shipped task touches it. Cause: the implement and spec prompts had a 120k / 90k character
+rejected**, and at that point no shipped task touched it. Cause: the implement and spec prompts had a 120k / 90k character
 source budget, `core.py` is 149k, and `read_files` stopped at the first file that did not fit. So for every
 `core.py` idea the model was given *no source at all*, and its search/replace edits against code it had never
 seen failed (54 of the 70 edit errors in hard batch `h1` were "search text found 0 times").
@@ -235,6 +235,7 @@ Fix (`repo.read_files`, `stages.implement`):
 
 The same 10 hard candidates were re-run with `--candidates-from h1` (`work/runs/h2`). Regression tests:
 `factory_tests/test_sources.py`.
+After the fix, 7 of the 15 graded tasks change `src/click/core.py`.
 
 ## 6. Models and tools declared
 
@@ -270,7 +271,8 @@ No model output is trusted without execution: every claim a task makes is checke
   from the base checkout).
 - LLM-written specs can still carry ambiguity. The audit and blind solve reduce it but cannot prove its absence.
 - F2P/P2P are calibrated on Linux in Docker. Host (Windows) calibration is used only during generation.
-- Mutation survivors for every task are listed in `evidence/mutation/`. The echo reference patch was refactored
+- Mutation survivors are listed in `evidence/mutation/` for every task re-run by `taskmint.remutate`; the others
+  keep the factory's own mutation score in `task.toml`. The echo reference patch was refactored
   (duplicated truncation branch removed) which took its score from 0.82 to 1.0.
 - Variant tasks reuse a parent's hidden tests. A "fix a broken draft" task shows the whole reference minus one
   mutated decision in `git diff`; that is the task (debugging a near-finished change), and the draft must start
@@ -278,8 +280,8 @@ No model output is trusted without execution: every claim a task makes is checke
 - `mutation_score` counts mutants killed by the feature tests alone. `mutation_score_with_regression` also
   runs the changed module's existing test file, which the verifier runs too (any P2P failure scores 0).
 - Difficulty is measured with independent solve attempts, each a fresh agent given only `instruction.md`. Across
-  the 15 graded click tasks there are 54 attempts from 6 models (47 at 1.0): 4-11 per task on the five original
-  tasks, 1-2 on the newer ones (README, Independent solves).
+  the 15 graded click tasks there are 60 attempts from 6 models (53 at 1.0): 4-11 per task on the five original
+  tasks, 1-3 on the newer ones (README, Independent solves).
   Nearly every attempt reaches 1.0 on the first five tasks, so they measure *easy*. Hard mode (reference patch
   across two or more modules) produced the first partial solves; the set still has few attempts per hard task.
   Solve attempts were graded on the Windows host against the host baseline suite; Harbor's Linux verifier grades

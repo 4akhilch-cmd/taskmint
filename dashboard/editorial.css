@@ -206,3 +206,12 @@ table tbody tr:hover td { background: var(--surface-2); }
 .vm-family-icon { display: none; }
 .vm-family-name { font-family: var(--font-serif); font-size: 15px; font-weight: 600; }
 .vm-family-row td { background: var(--bg) !important; }
+
+/* syntax colours tuned for paper (the defaults were pastel-on-dark) */
+[data-theme="light"] {
+  --tok-kw: #7a2e8e; --tok-fn: #1f4f8f; --tok-call: #1f4f8f; --tok-str: #2f6b2f; --tok-num: #9a4b00;
+  --tok-com: #7a7466; --tok-dec: #a3305c; --tok-bi: #1f5a7a; --tok-type: #8a5a00; --tok-self: #a82d1e; --tok-op: #55524a;
+  --diff-add-bg: rgba(47, 107, 47, 0.09); --diff-add-ln: #2f6b2f;
+  --diff-del-bg: rgba(168, 45, 30, 0.08); --diff-del-ln: #a82d1e;
+  --diff-hunk-bg: rgba(43, 79, 124, 0.07); --diff-hunk-fg: #2b4f7c;
+}

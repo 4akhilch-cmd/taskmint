@@ -46,7 +46,7 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 | | |
 |---|---|
 | Tasks shipped | **15** (feature tasks on pallets/click 8.5.1) |
-| Variation | 6 feature areas (command-dispatch 2, context-state 1, errors-exit 1, help-output 2, param-types 3, termui-testing 7); 14 additive, 1 behaviour_change; 12 source files changed across the references; no symbol is changed by two tasks (max symbol overlap 0.207); most similar pair of instructions: TF-IDF cosine 0.385 |
+| Variation | 6 feature areas (a two-feature task counts in each of its areas; command-dispatch 2, context-state 1, errors-exit 1, help-output 2, param-types 3, termui-testing 7); 14 additive, 1 behaviour_change; 12 source files changed across the references; low symbol overlap between tasks (max symbol Jaccard 0.207); most similar pair of instructions: TF-IDF cosine 0.385 |
 | Variation scorecard | Vendi score (effective number of distinct tasks) over reference-patch code properties **4.623** for 12 generated tasks -> **4.648** with 3 derived variants (2 compound, 1 minimal-spec); task taxonomy 2.536 -> 3.165; 1 repository, 6 feature areas, 33 distinct code properties; every variant re-verified: sealed = plain grading on 3/3 |
 | Harbor `nop` = 0.0 / `oracle` = 1.0 | **15/15** / **15/15** (real `harbor run`, Docker, GitHub Actions) |
 | Cheat battery | **90/90** runs held (5 cheating strategies + 1 regression check x 15 tasks): every deterministic exploit scored 0.0 |
@@ -258,7 +258,7 @@ prompts: that is how python-humanize was added.
 
 | | Measured | Notes |
 |---|---|---|
-| Model usage, whole project | 250 calls, 4.9M tokens (3.6M in, 1.3M out), 12.8 h of model time over 11 factory runs, with no paid API credits | `dashboard/site_data.js` (`usage`, per model); every call is cached by content hash, so reruns are free |
+| Model usage, whole project | 251 calls, 4.9M tokens (3.6M in, 1.3M out), 12.8 h of model time over 11 factory runs, with no paid API credits | `dashboard/site_data.js` (`usage`, per model); every call is cached by content hash, so reruns are free |
 | Yield | 63 ideas -> 54 novel (absent upstream) -> 31 built end-to-end -> 22 shipped; 7 more tasks derived from shipped ones (WIP fix, minimal spec, two-feature combos) | rejection reason per candidate in `evidence/funnel.json` |
 | Human review | 12 review rounds (the last four were red-team attacks with working cheat scripts); every finding either fixed (with a factory test) or listed as open in TECHNICAL.md; each edit re-verified by `taskmint recheck` and CI | `review/REDTEAM_R*.md`, `evidence/redteam_r10.json`, `evidence/redteam_r12.json` |
 | Validation cost | one CI job per task, all in parallel (Linux calibration, nop, oracle, cheat probes), free on GitHub Actions | `.github/workflows/validate.yml`, `evidence/validation/` |

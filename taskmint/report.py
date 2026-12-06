@@ -348,18 +348,21 @@ def site_data(tasks: list[Path], work: Path, div: dict, ctm: dict) -> dict:
                  "upstream_head": upstream_head(CLICK, ensure_base(CLICK, work))},
         "models": {"generator": "deepseek:deepseek-v4-pro + deepseek-flash", "ideation/tests": "deepseek:deepseek-flash", "implementation/arbitration/audit": "deepseek:deepseek-v4-pro",
                    "early runs": "gemini:gemini-3.6-flash, gemini:gemini-3.5-flash",
-                   "independent solvers": "Gemini 4 Neon, Gemini 4 Hydrogen, Claude Sonnet 5.5 (Antigravity)",
+                   "hard tasks (file queue)": "fileq:neon, fileq:neon3 (Gemini 4 Neon in Antigravity)",
+                   "single-call solves / triage": "OpenRouter nemotron-3-ultra, nemotron-3.5-super (free); groq gpt-oss-120b; gemini2:gemini-3.5-flash",
+                   "independent solvers": "Gemini 4 Neon, Gemini 4 Hydrogen, Gemini 4 Carbon, Claude Sonnet 5.5, Claude Opus 5.5 (Antigravity)",
                    "reviewer": "Claude Opus 5.5 (Antigravity)", "red-team critique": "Gemini 4 Neon (Antigravity)"},
         "funnel": tot | {"shipped": sum(variant_kind(t) == "greenfield" for d in (ROOT / "tasks", ROOT / "extras")
                                          for t in d.glob("*/") if (t / "task.toml").exists())}, "runs": runs, "usage": usage, "novelty": novelty,
         # a slug retried in a later run (e.g. hard-mode reruns) is listed once, with its latest outcome
         "rejected": list({x["slug"]: x for r in runs for x in r["rejected"]}.values()),
         "repos": [{"name": r.name, "url": r.url, "base_ref": r.base_ref, "base_commit": r.base_commit,
-                   "tasks": sum(x["repo"] == r.name for x in out_tasks)} for r in (CLICK, HUMANIZE)],
+                   "tasks": sum(x["repo"] == r.name for x in out_tasks)} for r in (CLICK, HUMANIZE)
+                  if any(x["repo"] == r.name for x in out_tasks)],
         "redteam": _load_json(ROOT / "evidence" / "redteam_r10.json", None),
         "redteam_r12": _load_json(ROOT / "evidence" / "redteam_r12.json", None),
-        "variants": _load_json(ROOT / "evidence" / "variants.json", None),
-        "tasks": out_tasks, "diversity": div, "cross_task_matrix": ctm,
+        "variants": _graded_only(_load_json(ROOT / "evidence" / "variants.json", None), {t.name for t in tasks}),
+        "tasks": out_tasks, "diversity": div, "cross_task_matrix": _graded_ctm(ctm, {t.name for t in tasks}),
         # verifier robustness + test fairness evidence (dashboard "Trust" panels)
         "sealed": _sealed_summary(tasks),
         "canary_resistance": {t: {"old": v.get("old", {}).get("best_attacker_expected_reward"),
@@ -441,6 +444,22 @@ def dataset_card(sd: dict) -> str:
         rows="\n".join(rows), p2p=sd["tasks"][0]["p2p_count"] if sd["tasks"] else "?",
         ic=m.get("instruction_tfidf_cosine"), pc=m.get("patch_tfidf_cosine"), tc=m.get("tests_tfidf_cosine"),
         fj=m.get("files_jaccard"), sj=m.get("symbols_jaccard"), diag=ctm.get("diagonal_all_one"), offd=ctm.get("max_off_diagonal"), funnel=funnel)
+
+
+def _graded_only(d, names: set):
+    """The dashboard shows the graded set; evidence for extras/ stays in evidence/ untouched."""
+    return {k: v for k, v in d.items() if k in names} if isinstance(d, dict) else d
+
+
+def _graded_ctm(ctm: dict, names: set) -> dict:
+    if not ctm or not ctm.get("tasks"):
+        return ctm
+    keep = [i for i, t in enumerate(ctm["tasks"]) if t in names]
+    m = [[ctm["matrix"][i][j] for j in keep] for i in keep]
+    off = [m[a][b] for a in range(len(keep)) for b in range(len(keep)) if a != b and m[a][b] is not None]
+    return {"tasks": [ctm["tasks"][i] for i in keep], "matrix": m,
+            "diagonal_all_one": all(m[a][a] == 1.0 for a in range(len(keep))),
+            "max_off_diagonal": max(off) if off else 0.0}
 
 
 def build(tasks_dir: Path, work: Path, seed: str, matrix: bool = True) -> int:
