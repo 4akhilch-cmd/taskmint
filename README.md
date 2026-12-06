@@ -25,7 +25,7 @@ a modified checkout and are therefore outside Track 1's rules. They went through
 | **Accuracy & Validation (25)** | `15/15` Harbor `nop = 0.0` and `oracle = 1.0`; `15/15` single-commit clean images; `90/90` cheat-battery runs held (`6/6` probes per task); `99/99` sealed-vs-plain grading pairs match; `7` hidden tests ever failed by a solver were triaged: `4` solver bugs, `3` spec gaps (`1` overspecified, `2` ambiguous) fixed in the instruction, tests unchanged; mutation scores `0.79–1.00`. | [`evidence/validation_matrix.json`](evidence/validation_matrix.json), [`evidence/harbor-logs/`](evidence/harbor-logs/), [`evidence/sealed_equivalence.json`](evidence/sealed_equivalence.json), [`evidence/test_fairness.json`](evidence/test_fairness.json), [`evidence/mutation/`](evidence/mutation/) |
 | **Meaningful Variation (20)** | 15 clean-base Click tasks across 6 feature areas (`param-types`, `termui-testing`, `errors-exit`, `help-output`, `command-dispatch`, `context-state`), 3 task structures (12 greenfield, 2 compound, 1 minimal-spec), and 1 behaviour-change task; cross-task matrix diagonal `1.0`, max off-diagonal `0.0`; most similar instruction pair TF-IDF cosine `0.385`, max symbol Jaccard `0.207`. | [`DATASET_CARD.md`](DATASET_CARD.md), [`evidence/diversity.json`](evidence/diversity.json), [`evidence/cross_task_matrix.json`](evidence/cross_task_matrix.json), [`evidence/variants.json`](evidence/variants.json) |
 | **Originality & Engineering (15)** | Separate-container Harbor verifier with unprivileged `grader` user; AST-sealed expectations for both F2P (1,139/1,284 asserts, 96/101 `pytest.raises`, 543/543 tests) and P2P (2,434/2,434 Click tests); per-rule and per-part partial-credit floors; 12 red-team rounds (`33/35` round 10–12 attacks reduced to `0.00`, 2 open documented). | [`taskmint/seal.py`](taskmint/seal.py), [`taskmint/grader.py`](taskmint/grader.py), [`evidence/redteam_r10.json`](evidence/redteam_r10.json), [`evidence/redteam_r12.json`](evidence/redteam_r12.json), [`review/`](review/) |
-| **Practical Impact & Clarity (15)** | Machine-checked README tables (`taskmint.claims --check`); static HTML evidence dashboard (no install); full model/tool declaration and limitations in `TECHNICAL.md`; `50/56` independent solve attempts at `1.0` across 6 models; 14 extra portability/draft tasks in `extras/`. | [`dashboard/index.html`](dashboard/index.html), [`TECHNICAL.md`](TECHNICAL.md), [`DATASET_CARD.md`](DATASET_CARD.md), [`evidence/calibration/`](evidence/calibration/), [`evidence/blind_solves.json`](evidence/blind_solves.json) |
+| **Practical Impact & Clarity (15)** | Machine-checked README tables (`taskmint.claims --check`); static HTML evidence dashboard (no install); full model/tool declaration and limitations in `TECHNICAL.md`; `53/60` independent solve attempts at `1.0` across 6 models; 14 extra portability/draft tasks in `extras/`. | [`dashboard/index.html`](dashboard/index.html), [`TECHNICAL.md`](TECHNICAL.md), [`DATASET_CARD.md`](DATASET_CARD.md), [`evidence/calibration/`](evidence/calibration/), [`evidence/blind_solves.json`](evidence/blind_solves.json) |
 
 ## 60-second inspection path
 
@@ -55,9 +55,9 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 | Hidden tests | **543** fail-to-pass, plus the repository's pass-to-pass regression suite on every task (click: **2,434**) |
 | Mutation score (feature tests alone) | **0.79-1.00** (mean 0.90, 15/15 tasks measured; 5 from the factory's own mutation run in task.toml, the rest re-run by taskmint.remutate) |
 | Cross-task leakage | max off-diagonal **0.0** (each reference solves only its own task) |
-| Independent solves | **50/56** attempts at 1.0 across 6 models (claude-opus-5.5, claude-sonnet-5.5, gemini-4-hydrogen, gemini-4-neon, nemotron-3-ultra, nemotron-3.5-super) |
+| Independent solves | **53/60** attempts at 1.0 across 6 models (claude-opus-5.5, claude-sonnet-5.5, gemini-4-hydrogen, gemini-4-neon, nemotron-3-ultra, nemotron-3.5-super) |
 | Test fairness (solver-failure triage) | **7** hidden tests were ever failed by an independent solver (90 attempts): 4 solver bug, 1 overspecified test, 2 ambiguous spec (2 attempts that failed outright, e.g. code that did not compile, are not triaged per test) |
-| Discrimination | **1/13** tasks in the informative 30-70% solve band (solve rates 33%-100%); see Limitations |
+| Discrimination | **2/15** tasks in the informative 30-70% solve band (solve rates 33%-100%); see Limitations |
 | Selection funnel | 63 ideas -> 54 novel -> 31 attempted -> 13 passed every gate unattended -> 22 shipped after repair and review (whole factory, both repositories; the graded set here is the click tasks that start from the clean commit) |
 <!-- claims:glance:end -->
 
@@ -68,18 +68,18 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 |---|---|---|---|---|---|---|---|
 | `click-choice-normalization-hint` | param-types | 32 | 0.92 | 0.0 / 1.0 | 6/6 | 4/4 | easy |
 | `click-cli-runner-env-reset` | termui-testing | 17 | 0.89 | 0.0 / 1.0 | 6/6 | 11/11 | easy |
-| `click-collect-errors-multi-usage` | errors-exit | 28 | 0.91 | 0.0 / 1.0 | 6/6 | 1/1 | easy |
+| `click-collect-errors-multi-usage` | errors-exit | 28 | 0.91 | 0.0 / 1.0 | 6/6 | 2/2 | easy |
 | `click-combo-choice-normalization-hint-and-echo-truncate-width` | param-types + termui-testing | 85 | 0.96 | 0.0 / 1.0 | 6/6 | 2/2 | easy |
 | `click-combo-cli-runner-env-reset-and-echo-truncate-width` | termui-testing + termui-testing | 70 | 0.97 | 0.0 / 1.0 | 6/6 | 2/2 | easy |
 | `click-composite-shell-completion-runner` | termui-testing | 30 | 0.79 | 0.0 / 1.0 | 6/6 | 1/3 | medium |
 | `click-echo-truncate-width` | termui-testing | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 9/11 | easy |
 | `click-echo-truncate-width-minimal-spec` | termui-testing | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 2/2 | easy |
-| `click-help-theme-sgr-wrapping` | help-output | 24 | 0.83 | 0.0 / 1.0 | 6/6 | 1/1 | easy |
+| `click-help-theme-sgr-wrapping` | help-output | 24 | 0.83 | 0.0 / 1.0 | 6/6 | 1/2 | medium |
 | `click-inherited-group-options` | command-dispatch | 28 | 0.80 | 0.0 / 1.0 | 6/6 | 2/2 | easy |
 | `click-path-extension-metavar` | help-output | 27 | 0.96 | 0.0 / 1.0 | 6/6 | 10/11 | easy |
 | `click-prompt-auto-strip-whitespace` | termui-testing | 26 | 1.00 | 0.0 / 1.0 | 6/6 | 3/4 | easy |
-| `click-response-file-expansion` | context-state | 22 | 0.81 | 0.0 / 1.0 | 6/6 | 0/0 | - |
-| `click-transactional-chain-rollback` | command-dispatch | 24 | 0.82 | 0.0 / 1.0 | 6/6 | 0/0 | - |
+| `click-response-file-expansion` | context-state | 22 | 0.81 | 0.0 / 1.0 | 6/6 | 1/1 | easy |
+| `click-transactional-chain-rollback` | command-dispatch | 24 | 0.82 | 0.0 / 1.0 | 6/6 | 1/1 | easy |
 | `click-union-param-type` | param-types | 24 | 0.89 | 0.0 / 1.0 | 6/6 | 2/2 | easy |
 <!-- claims:tasks:end -->
 
