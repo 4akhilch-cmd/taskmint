@@ -1,0 +1,12 @@
+{
+ "patch_lines": 571,
+ "instruction_matches_current": true,
+ "graded_at_tasks_commit": "7591644",
+ "reward": 0.9643,
+ "f2p_passed": 27,
+ "f2p_total": 28,
+ "regressions": 0,
+ "failed_feature_tests": [
+  "tests/test_feature_collect_errors_multi_usage.py::test_r4_parser_recovery_unknown_fuzzy_and_bad_option_usage"
+ ]
+}

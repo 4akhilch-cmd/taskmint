@@ -12,7 +12,7 @@ def test_r1_accepts_auto_strip_param_true():
 
     result = runner.invoke(cli, input="  alice  \n")
     assert result.exit_code == 0
-    assert "VAL:alice:END" in result.output
+    assert result.output == 'Name:   alice  \nVAL:alice:END\n'
 
 
 def test_r1_accepts_auto_strip_param_false():
@@ -25,7 +25,7 @@ def test_r1_accepts_auto_strip_param_false():
 
     result = runner.invoke(cli, input="  alice  \n")
     assert result.exit_code == 0
-    assert "VAL:  alice  :END" in result.output
+    assert result.output == 'Name:   alice  \nVAL:  alice  :END\n'
 
 
 def test_r1_default_auto_strip_is_true():
@@ -38,7 +38,7 @@ def test_r1_default_auto_strip_is_true():
 
     result = runner.invoke(cli, input="  alice  \n")
     assert result.exit_code == 0
-    assert "VAL:alice:END" in result.output
+    assert result.output == 'Name:   alice  \nVAL:alice:END\n'
 
 
 def test_r2_auto_strip_true_strips_leading_trailing_whitespace():
@@ -51,7 +51,7 @@ def test_r2_auto_strip_true_strips_leading_trailing_whitespace():
 
     result = runner.invoke(cli, input=" \t hello world \t \n")
     assert result.exit_code == 0
-    assert "VAL:hello world:END" in result.output
+    assert result.output == 'Text:  \t hello world \t \nVAL:hello world:END\n'
 
 
 def test_r2_auto_strip_true_before_choice_conversion():
@@ -66,7 +66,7 @@ def test_r2_auto_strip_true_before_choice_conversion():
 
     result = runner.invoke(cli, input="  foo  \n")
     assert result.exit_code == 0
-    assert "VAL:foo:END" in result.output
+    assert result.output == 'Choice (foo, bar):   foo  \nVAL:foo:END\n'
 
 
 def test_r2_auto_strip_true_before_value_proc():
@@ -81,7 +81,7 @@ def test_r2_auto_strip_true_before_value_proc():
 
     result = runner.invoke(cli, input="  test  \n")
     assert result.exit_code == 0
-    assert "VAL:proc(test):END" in result.output
+    assert result.output == 'Value:   test  \nVAL:proc(test):END\n'
 
 
 def test_r3_auto_strip_false_preserves_whitespace():
@@ -94,7 +94,7 @@ def test_r3_auto_strip_false_preserves_whitespace():
 
     result = runner.invoke(cli, input=" \t hello \t \n")
     assert result.exit_code == 0
-    assert "VAL: \t hello \t :END" in result.output
+    assert result.output == 'Text:  \t hello \t \nVAL: \t hello \t :END\n'
 
 
 def test_r3_auto_strip_false_with_value_proc():
@@ -109,7 +109,7 @@ def test_r3_auto_strip_false_with_value_proc():
 
     result = runner.invoke(cli, input="  test  \n")
     assert result.exit_code == 0
-    assert "VAL:proc(  test  ):END" in result.output
+    assert result.output == 'Value:   test  \nVAL:proc(  test  ):END\n'
 
 
 def test_r3_auto_strip_false_fails_choice_match():
@@ -124,8 +124,7 @@ def test_r3_auto_strip_false_fails_choice_match():
 
     result = runner.invoke(cli, input="  foo  \nfoo\n")
     assert result.exit_code == 0
-    assert "Error: '  foo  ' is not one of 'foo', 'bar'." in result.output
-    assert "VAL:foo:END" in result.output
+    assert result.output == "Choice (foo, bar):   foo  \nError: '  foo  ' is not one of 'foo', 'bar'.\nChoice (foo, bar): foo\nVAL:foo:END\n"
 
 
 def test_r4_whitespace_only_returns_default():
@@ -138,7 +137,7 @@ def test_r4_whitespace_only_returns_default():
 
     result = runner.invoke(cli, input="   \n")
     assert result.exit_code == 0
-    assert "VAL:fallback:END" in result.output
+    assert result.output == 'Name [fallback]:    \nVAL:fallback:END\n'
 
 
 def test_r4_whitespace_only_without_default_reprompts():
@@ -151,7 +150,7 @@ def test_r4_whitespace_only_without_default_reprompts():
 
     result = runner.invoke(cli, input="   \nvalid_name\n")
     assert result.exit_code == 0
-    assert "VAL:valid_name:END" in result.output
+    assert result.output == 'Name:    \nName: valid_name\nVAL:valid_name:END\n'
 
 
 def test_r4_auto_strip_false_whitespace_only_keeps_spaces():
@@ -164,7 +163,7 @@ def test_r4_auto_strip_false_whitespace_only_keeps_spaces():
 
     result = runner.invoke(cli, input="   \n")
     assert result.exit_code == 0
-    assert "VAL:   :END" in result.output
+    assert result.output == 'Name [fallback]:    \nVAL:   :END\n'
 
 
 def test_r5_hide_input_omitted_preserves_but_explicit_true_strips():
@@ -178,7 +177,7 @@ def test_r5_hide_input_omitted_preserves_but_explicit_true_strips():
 
     result = runner.invoke(cli, input="  s1  \n  s2  \n")
     assert result.exit_code == 0, result.output
-    assert "A:  s1  :B:s2:END" in result.output
+    assert result.output == 'Secret: \nSecret2: \nA:  s1  :B:s2:END\n'
 
 
 def test_r5_explicit_none_behaves_like_omitted():
@@ -192,7 +191,7 @@ def test_r5_explicit_none_behaves_like_omitted():
 
     result = runner.invoke(cli, input="  n  \n  s  \n")
     assert result.exit_code == 0, result.output
-    assert "A:n:B:  s  :END" in result.output
+    assert result.output == 'Name:   n  \nSecret: \nA:n:B:  s  :END\n'
 
 
 def test_r5_hide_input_explicit_auto_strip_true():
@@ -205,7 +204,7 @@ def test_r5_hide_input_explicit_auto_strip_true():
 
     result = runner.invoke(cli, input="  my_secret  \n")
     assert result.exit_code == 0
-    assert "VAL:my_secret:END" in result.output
+    assert result.output == 'Secret: \nVAL:my_secret:END\n'
 
 
 def test_r5_hide_input_explicit_auto_strip_false():
@@ -218,7 +217,7 @@ def test_r5_hide_input_explicit_auto_strip_false():
 
     result = runner.invoke(cli, input="  my_secret  \n")
     assert result.exit_code == 0
-    assert "VAL:  my_secret  :END" in result.output
+    assert result.output == 'Secret: \nVAL:  my_secret  :END\n'
 
 
 def test_r6_confirmation_prompt_auto_strip_true_matches():
@@ -231,7 +230,7 @@ def test_r6_confirmation_prompt_auto_strip_true_matches():
 
     result = runner.invoke(cli, input="  secret123  \nsecret123  \n")
     assert result.exit_code == 0
-    assert "VAL:secret123:END" in result.output
+    assert result.output == 'Password:   secret123  \nRepeat for confirmation: secret123  \nVAL:secret123:END\n'
 
 
 def test_r6_confirmation_prompt_auto_strip_false_matches():
@@ -244,7 +243,7 @@ def test_r6_confirmation_prompt_auto_strip_false_matches():
 
     result = runner.invoke(cli, input="  secret123  \n  secret123  \n")
     assert result.exit_code == 0
-    assert "VAL:  secret123  :END" in result.output
+    assert result.output == 'Password:   secret123  \nRepeat for confirmation:   secret123  \nVAL:  secret123  :END\n'
 
 
 def test_r6_confirmation_prompt_mismatch_when_auto_strip_false():
@@ -259,8 +258,7 @@ def test_r6_confirmation_prompt_mismatch_when_auto_strip_false():
         cli, input="  secret123\nsecret123  \n  secret123\n  secret123\n"
     )
     assert result.exit_code == 0
-    assert "Error: The two entered values do not match." in result.output
-    assert "VAL:  secret123:END" in result.output
+    assert result.output == 'Password:   secret123\nRepeat for confirmation: secret123  \nError: The two entered values do not match.\nPassword:   secret123\nRepeat for confirmation:   secret123\nVAL:  secret123:END\n'
 
 
 def test_r2_auto_strip_strips_unicode_and_control_whitespace(monkeypatch):
@@ -275,7 +273,7 @@ def test_r2_auto_strip_strips_unicode_and_control_whitespace(monkeypatch):
 
     result = runner.invoke(cli, input="\u00a0\x0calice\x0c\u00a0\n")
     assert result.exit_code == 0, result.output
-    assert "VAL:alice:END" in result.output
+    assert result.output == 'Text: \xa0\x0calice\x0c\xa0\nVAL:alice:END\n'
 
     monkeypatch.setattr(
         click.termui,
@@ -295,11 +293,11 @@ def test_r4_default_value_not_stripped():
 
     result_ws = runner.invoke(cli, input=" \t\u00a0\x0c \n")
     assert result_ws.exit_code == 0, result_ws.output
-    assert "VAL:  fallback  :END" in result_ws.output
+    assert result_ws.output == 'Name [  fallback  ]:  \t\xa0\x0c \nVAL:  fallback  :END\n'
 
     result_empty = runner.invoke(cli, input="\n")
     assert result_empty.exit_code == 0, result_empty.output
-    assert "VAL:  fallback  :END" in result_empty.output
+    assert result_empty.output == 'Name [  fallback  ]: \nVAL:  fallback  :END\n'
 
 
 def test_r5_hide_input_confirmation_omitted_preserves_and_explicit_true_strips():
@@ -317,8 +315,7 @@ def test_r5_hide_input_confirmation_omitted_preserves_and_explicit_true_strips()
         cli, input="  s1  \ns1\n  s1  \n  s1  \n  s2  \ns2\n"
     )
     assert result.exit_code == 0, result.output
-    assert "Error: The two entered values do not match." in result.output
-    assert "A:  s1  :B:s2:END" in result.output
+    assert result.output == 'Secret: \nRepeat for confirmation: \nError: The two entered values do not match.\nSecret: \nRepeat for confirmation: \nSecret2: \nRepeat for confirmation: \nA:  s1  :B:s2:END\n'
 
 
 def test_r6_confirmation_strips_leading_whitespace():
@@ -331,8 +328,7 @@ def test_r6_confirmation_strips_leading_whitespace():
 
     result = runner.invoke(cli, input="secret\n   secret\n")
     assert result.exit_code == 0, result.output
-    assert "do not match" not in result.output
-    assert "VAL:secret:END" in result.output
+    assert result.output == 'Password: secret\nRepeat for confirmation:    secret\nVAL:secret:END\n'
 
 
 def test_r6_hidden_confirmation_stripped_when_explicitly_enabled():
@@ -345,8 +341,7 @@ def test_r6_hidden_confirmation_stripped_when_explicitly_enabled():
 
     result = runner.invoke(cli, input="s2\n  s2  \n")
     assert result.exit_code == 0, result.output
-    assert "do not match" not in result.output
-    assert "VAL:s2:END" in result.output
+    assert result.output == 'Secret: \nRepeat for confirmation: \nVAL:s2:END\n'
 
 
 def test_r6_whitespace_only_confirmation_is_empty_and_repeated():
@@ -359,8 +354,7 @@ def test_r6_whitespace_only_confirmation_is_empty_and_repeated():
 
     result = runner.invoke(cli, input="abc\n   \nabc\n")
     assert result.exit_code == 0, result.output
-    assert "do not match" not in result.output
-    assert "VAL:abc:END" in result.output
+    assert result.output == 'Password: abc\nRepeat for confirmation:    \nRepeat for confirmation: abc\nVAL:abc:END\n'
 
 
 def test_r6_default_confirmed_after_stripping():

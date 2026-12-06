@@ -1,0 +1,32 @@
+{
+ "humanize-compact-intword-suffixes": {
+  "patch_lines": 114,
+  "instruction_matches_current": true,
+  "graded_at_tasks_commit": "7591644",
+  "reward": 1.0,
+  "f2p_passed": 16,
+  "f2p_total": 16,
+  "regressions": 0,
+  "failed_feature_tests": []
+ },
+ "humanize-natural-list-formatting-options": {
+  "patch_lines": 101,
+  "instruction_matches_current": true,
+  "graded_at_tasks_commit": "7591644",
+  "reward": 1.0,
+  "f2p_passed": 33,
+  "f2p_total": 33,
+  "regressions": 0,
+  "failed_feature_tests": []
+ },
+ "humanize-precisedelta-max-units": {
+  "patch_lines": 256,
+  "instruction_matches_current": true,
+  "graded_at_tasks_commit": "7591644",
+  "reward": 1.0,
+  "f2p_passed": 41,
+  "f2p_total": 41,
+  "regressions": 0,
+  "failed_feature_tests": []
+ }
+}

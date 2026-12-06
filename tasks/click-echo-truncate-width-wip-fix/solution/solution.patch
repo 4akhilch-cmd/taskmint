@@ -1,0 +1,15 @@
+diff --git b/src/click/termui.py a/src/click/termui.py
+index 0f0ce4e..6df155c 100644
+--- b/src/click/termui.py
++++ a/src/click/termui.py
+@@ -815,7 +815,9 @@ def secho(
+     if message is not None and not isinstance(message, (bytes, bytearray)):
+         message = style(message, **styles)
+ 
+-    return None
++    return echo(
++        message, file=file, nl=nl, err=err, color=color, max_width=max_width
++    )
+ 
+ 
+ @t.overload

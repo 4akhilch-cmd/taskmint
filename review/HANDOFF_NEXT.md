@@ -58,3 +58,19 @@ Update 22:15 IST (5 Dec):
   click outputs byte-identical (factory tests 49 pass). Merge into main only after the hard runs finish.
 - Run hum1 (standard, fileq:neon) generating humanize tasks into taskmint-multi/work/hum-out (logs/hum1.log).
 - Then: seal build + check for humanize tasks, dispatch seal-p2p with repo=humanize, copy p2p, validation CI.
+
+## Update 6 Dec 00:55 (Claude)
+- Committed: seal improvements (baked literal calls, attribute chains, comprehensions) + 13 resealed tasks; seal check 85 pairs, 0 mismatches.
+- humanize P2P sealed on CI (run 47553021254): 732 tests, 492 with a root check; copied into the 4 humanize tasks (uncommitted).
+- blindkit is multi-repo (kits + grading per task repo).
+- NEW taskmint/variants.py (`python -m taskmint variants buggy-draft|compound|minimal-spec`), repo.reference_patch/start_patch
+  (buggy-draft tasks: environment/start.patch + solution/from_base.patch), report.scorecard (Vendi over 3 kernels),
+  claims row "Variation scorecard". Generation in progress: work/variants_run.sh -> logs/variants.log, evidence/variants.json.
+- seal: `_pad_shapes` makes every check on a runner result observe the same reads (R10-A5 tuple-shape leak on path).
+- prompt task: loose `"VAL:..:END" in result.output` checks rewritten to exact reference outputs (R10 P0) via
+  scratchpad exactify.py; reseal + equivalence running.
+- R10 rerun on the fixed verifier (review-pack-r10b/review/redteam10_scratch/rerun_attacks*.log): P5a, P5b 1.0 -> 0.0;
+  A4 forged lift 0; A3 0.97 -> 0.78; A5 choice 1.0 -> 0.81; still open before pad/exact: A5 path/prompt 1.0, A1 prompt 0.96,
+  path 0.63, env-reset A2 1.0 (in-process spoof, documented residual).
+- AG2 out of quota (Gemini + Claude) until ~02:19. AG3 was blocked by folder ACLs on cal/hard-1 (fixed with icacls) and is solving.
+- ag8r crashed at packaging (stale import mid-run); rerun ag8r2 in progress -> work/hard-out.

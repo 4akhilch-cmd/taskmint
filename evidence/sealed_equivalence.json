@@ -185,6 +185,34 @@
    "mismatches": []
   }
  ],
+ "click-combo-choice-normalization-hint-and-echo-truncate-width": [
+  {
+   "patch": "reference",
+   "plain_passed": 85,
+   "sealed_passed": 85,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  }
+ ],
+ "click-combo-cli-runner-env-reset-and-echo-truncate-width": [
+  {
+   "patch": "reference",
+   "plain_passed": 70,
+   "sealed_passed": 70,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  }
+ ],
  "click-composite-shell-completion-runner": [
   {
    "patch": "reference",
@@ -276,6 +304,20 @@
    "patch": "calibration\\sonnet-3",
    "plain_passed": 52,
    "sealed_passed": 52,
+   "mismatches": []
+  }
+ ],
+ "click-echo-truncate-width-minimal-spec": [
+  {
+   "patch": "reference",
+   "plain_passed": 53,
+   "sealed_passed": 53,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
    "mismatches": []
   }
  ],
@@ -508,6 +550,20 @@
   }
  ],
  "humanize-precisedelta-max-units": [
+  {
+   "patch": "reference",
+   "plain_passed": 41,
+   "sealed_passed": 41,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  }
+ ],
+ "humanize-precisedelta-max-units-minimal-spec": [
   {
    "patch": "reference",
    "plain_passed": 41,

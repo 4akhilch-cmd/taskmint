@@ -116,7 +116,7 @@ def test_c011(monkeypatch):
         click.echo('inside_cli')
     runner = CliRunner()
     result = runner.invoke(cli, env={'TEMP_CLI_VAR': 'temp_val'}, env_reset=True)
-    _tm.obs(18, (result.exit_code, result.output, os.environ))
+    _tm.obs(18, (os.environ, result.exit_code, result.output))
 
 def test_c012(monkeypatch):
     monkeypatch.setenv('CRASH_TEST_VAR', 'must_be_restored')
@@ -139,7 +139,7 @@ def test_c013(monkeypatch):
         os.environ['NEWLY_ADDED'] = 'added_inside_cli'
     runner = CliRunner()
     res = runner.invoke(cli, env_reset=True)
-    _tm.obs(21, (res.exit_code, os.environ))
+    _tm.obs(21, (os.environ, res.exit_code, res.output))
 
 def test_c014(monkeypatch):
     import sys
@@ -151,7 +151,7 @@ def test_c014(monkeypatch):
         os.environ['LEAK'] = 'x'
         sys.exit(3)
     res = CliRunner().invoke(cli, env={'CUSTOM_VAR': 'v'}, env_reset=True)
-    _tm.obs(22, (res.exit_code,))
+    _tm.obs(22, (res.exit_code, res.output))
     assert dict(os.environ) == before
     _tm.obs(23, ())
 

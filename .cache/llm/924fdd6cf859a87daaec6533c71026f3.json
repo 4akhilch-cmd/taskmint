@@ -1,0 +1,9 @@
+{
+ "model": "groq:openai/gpt-oss-120b",
+ "role": "fairness",
+ "text": "{\n  \"verdict\": \"solver_bug\",\n  \"rule\": \"R4\",\n  \"quote\": \"Parser errors\u2014`NoSuchOption` (including fuzzy suggestions), `BadOptionUsage` (missing option argument(s) or unexpected `=value` on a flag), and `BadArgumentUsage` (partially supplied fixed-`nargs` argument)\u2014are recorded in left-to-right `argv` order without aborting parsing of subsequent tokens.\",\n  \"explanation\": \"In `_OptionParser._process_long_opt`, when an option receives an explicit `=value` that is invalid for a flag, the code records a `BadOptionUsage` error and returns without consuming the attached value (lines handling `elif explicit_value is not None`). This leaves the value token in the argument stream, which later triggers an extra\u2011argument `UsageError`. The hidden test expects only three errors (NoSuchOption, BadOptionUsage for `--flag=1`, BadOptionUsage for `--pair`), but the implementation produces an additional error, violating the specification.\"\n}",
+ "prompt_tokens": 7409,
+ "output_tokens": 1792,
+ "seconds": 5.03,
+ "ts": 1796529835.8208473
+}

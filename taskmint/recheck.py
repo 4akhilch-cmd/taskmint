@@ -16,7 +16,7 @@ import re
 import time
 from pathlib import Path
 
-from .repo import CLICK, apply_patch, ensure_base, make_worktree, outcomes, upstream_head
+from .repo import CLICK, reference_patch, apply_patch, ensure_base, make_worktree, outcomes, upstream_head
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -33,7 +33,7 @@ def recheck(task: Path, work: Path) -> dict:
     def run(commit: str, name: str, patch: bool) -> tuple[dict, Path]:
         wt = make_worktree(base, work / "wt" / f"{slug}-re-{name}", commit)
         if patch:
-            apply_patch(wt, (task / "solution" / "solution.patch").read_text(encoding="utf-8"))
+            apply_patch(wt, reference_patch(task))
         (wt / rel).write_text(feat.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
         return outcomes(wt, cfg, [rel]), wt
 

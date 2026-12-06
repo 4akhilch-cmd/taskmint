@@ -1,0 +1,63 @@
+diff --git a/src/humanize/number.py b/src/humanize/number.py
+index e5a2612..f9396ac 100644
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -219,9 +219,17 @@ human_powers = (
+     NS_("decillion", "decillion"),
+     NS_("googol", "googol"),
+ )
++_COMPACT_POWERS = [10**x for x in (3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33)]
++_COMPACT_SUFFIXES = ("K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc")
+ 
+ 
+-def intword(value: NumberOrString, format: str = "%.1f") -> str:
++def intword(
++    value: NumberOrString,
++    format: str = "%.1f",
++    *,
++    compact: bool = False,
++    strip_zeros: bool = False,
++) -> str:
+     """Converts a large integer to a friendly text representation.
+ 
+     Works best for numbers over 1 million. For example, 1_000_000 becomes "1.0 million",
+@@ -274,16 +282,17 @@ def intword(value: NumberOrString, format: str = "%.1f") -> str:
+     if value < powers[0]:
+         return f"{negative_prefix}{value}"
+ 
+-    ordinal = bisect.bisect_right(powers, value)
+-    largest_ordinal = ordinal == len(powers)
++    active_powers = _COMPACT_POWERS if compact else powers
++    ordinal = bisect.bisect_right(active_powers, value)
++    largest_ordinal = ordinal == len(active_powers)
+ 
+     # Consider the biggest power of 10 that is smaller than value
+     ordinal -= 1
+-    power = powers[ordinal]
++    power = active_powers[ordinal]
+     chopped = value / power
+     rounded_value = float(format % chopped)
+ 
+-    if not largest_ordinal and rounded_value == powers[ordinal + 1] // power:
++    if not largest_ordinal and rounded_value == active_powers[ordinal + 1] // power:
+         # After rounding, we end up just at the next power. Compare against the
+         # integer ratio between the two powers instead of ``rounded_value * power``:
+         # for values above ~10**22 the latter is evaluated in floating point and
+@@ -292,10 +301,15 @@ def intword(value: NumberOrString, format: str = "%.1f") -> str:
+         ordinal += 1
+         rounded_value = 1.0
+ 
+-    singular, plural = human_powers[ordinal]
+-    unit = _ngettext(singular, plural, math.ceil(rounded_value))
+     decimal_sep = decimal_separator()
+     number = (format % rounded_value).replace(".", decimal_sep)
++    if strip_zeros and decimal_sep in number:
++        number = number.rstrip("0").rstrip(decimal_sep)
++    if compact:
++        return f"{negative_prefix}{number}{_COMPACT_SUFFIXES[ordinal]}"
++
++    singular, plural = human_powers[ordinal]
++    unit = _ngettext(singular, plural, math.ceil(rounded_value))
+     return f"{negative_prefix}{number} {unit}"
+ 
+ 

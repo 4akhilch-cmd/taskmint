@@ -1,0 +1,596 @@
+{
+ "file": "tests/test_feature_combo_cli_runner_env_reset.py",
+ "k": 13,
+ "variants": [
+  {
+   "test": "test_r1_cli_echo_none_unchanged",
+   "old": "def test_r1_cli_echo_none_unchanged(runner):\n    @click.command()\n    def cli():\n        click.echo(\"abcdefghijklmnopqrst\", max_width=None)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"abcdefghijklmnopqrst\\n\"",
+   "new": "def test_r1_cli_echo_none_unchanged(runner):\n    @click.command()\n    def cli():\n        click.echo(\"abcdefghijklmnopqrst\", max_width=None)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"A\\n\""
+  },
+  {
+   "test": "test_r1_echo_and_secho_docstrings_document_max_width",
+   "old": "def test_r1_echo_and_secho_docstrings_document_max_width():\n    assert click.echo.__doc__ is not None\n    assert \"max_width\" in click.echo.__doc__\n    assert click.secho.__doc__ is not None\n    assert \"max_width\" in click.secho.__doc__",
+   "new": "def test_r1_echo_and_secho_docstrings_document_max_width():\n    assert click.echo.__doc__ is not None\n    assert \"max_width\" in click.echo.__doc__\n    assert click.secho.__doc__ is not None\n    assert \"max_width\" not in click.secho.__doc__"
+  },
+  {
+   "test": "test_r1_echo_and_secho_docstrings_document_max_width",
+   "old": "def test_r1_echo_and_secho_docstrings_document_max_width():\n    assert click.echo.__doc__ is not None\n    assert \"max_width\" in click.echo.__doc__\n    assert click.secho.__doc__ is not None\n    assert \"max_width\" in click.secho.__doc__",
+   "new": "def test_r1_echo_and_secho_docstrings_document_max_width():\n    assert click.echo.__doc__ is not None\n    assert \"max_width\" not in click.echo.__doc__\n    assert click.secho.__doc__ is not None\n    assert \"max_width\" in click.secho.__doc__"
+  },
+  {
+   "test": "test_r1_echo_none_long_message_unchanged",
+   "old": "def test_r1_echo_none_long_message_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"abcdefghijklmnopqrst\\n\"",
+   "new": "def test_r1_echo_none_long_message_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"\u00e9\u00e9\u00e9\u00e9\u00e9\\n\""
+  },
+  {
+   "test": "test_r1_echo_none_long_message_unchanged",
+   "old": "def test_r1_echo_none_long_message_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"abcdefghijklmnopqrst\\n\"",
+   "new": "def test_r1_echo_none_long_message_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"abcdefghij\\n\""
+  },
+  {
+   "test": "test_r1_echo_none_long_message_unchanged",
+   "old": "def test_r1_echo_none_long_message_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"abcdefghijklmnopqrst\\n\"",
+   "new": "def test_r1_echo_none_long_message_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"one\\nabcdefghijklmnopqrst\\n\""
+  },
+  {
+   "test": "test_r1_echo_none_multiline_unchanged",
+   "old": "def test_r1_echo_none_multiline_unchanged():\n    buf = io.StringIO()\n    click.echo(\"one\\nabcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"one\\nabcdefghijklmnopqrst\\n\"",
+   "new": "def test_r1_echo_none_multiline_unchanged():\n    buf = io.StringIO()\n    click.echo(\"one\\nabcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"one\\none\\n\""
+  },
+  {
+   "test": "test_r1_echo_none_multiline_unchanged",
+   "old": "def test_r1_echo_none_multiline_unchanged():\n    buf = io.StringIO()\n    click.echo(\"one\\nabcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"one\\nabcdefghijklmnopqrst\\n\"",
+   "new": "def test_r1_echo_none_multiline_unchanged():\n    buf = io.StringIO()\n    click.echo(\"one\\nabcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"abcdefghijklmnopqrst\\n\""
+  },
+  {
+   "test": "test_r1_echo_none_unchanged",
+   "old": "def test_r1_echo_none_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abc\", file=buf, max_width=None)\n    assert buf.getvalue() == \"abc\\n\"",
+   "new": "def test_r1_echo_none_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abc\", file=buf, max_width=None)\n    assert buf.getvalue() == \"\u00e9\u00e9\u00e9\u00e9\u00e9\\n\""
+  },
+  {
+   "test": "test_r1_invoke_accepts_env_reset_kwarg",
+   "old": "def test_r1_invoke_accepts_env_reset_kwarg(monkeypatch):\n    monkeypatch.setenv(\"TEST_R1_HOST\", \"present\")\n\n    @click.command()\n    def cli():\n        click.echo(f\"TEST_R1_HOST={os.environ.get('TEST_R1_HOST', 'unset')}\")\n\n    runner = CliRunner()\n    result_false = runner.invoke(cli, env_reset=False)\n    assert result_false.exit_code == 0\n    assert \"TEST_R1_HOST=present\" in result_false.output\n\n    result_true = runner.invoke(cli, env_reset=True)\n    assert result_true.exit_code == 0\n    assert \"TEST_R1_HOST=unset\" in result_true.output",
+   "new": "def test_r1_invoke_accepts_env_reset_kwarg(monkeypatch):\n    monkeypatch.setenv(\"TEST_R1_HOST\", \"present\")\n\n    @click.command()\n    def cli():\n        click.echo(f\"TEST_R1_HOST={os.environ.get('TEST_R1_HOST', 'unset')}\")\n\n    runner = CliRunner()\n    result_false = runner.invoke(cli, env_reset=False)\n    assert result_false.exit_code == 0\n    assert \"TEST_R1_HOST=unset\" in result_false.output\n\n    result_true = runner.invoke(cli, env_reset=True)\n    assert result_true.exit_code == 0\n    assert \"TEST_R1_HOST=unset\" in result_true.output"
+  },
+  {
+   "test": "test_r1_invoke_accepts_env_reset_kwarg",
+   "old": "def test_r1_invoke_accepts_env_reset_kwarg(monkeypatch):\n    monkeypatch.setenv(\"TEST_R1_HOST\", \"present\")\n\n    @click.command()\n    def cli():\n        click.echo(f\"TEST_R1_HOST={os.environ.get('TEST_R1_HOST', 'unset')}\")\n\n    runner = CliRunner()\n    result_false = runner.invoke(cli, env_reset=False)\n    assert result_false.exit_code == 0\n    assert \"TEST_R1_HOST=present\" in result_false.output\n\n    result_true = runner.invoke(cli, env_reset=True)\n    assert result_true.exit_code == 0\n    assert \"TEST_R1_HOST=unset\" in result_true.output",
+   "new": "def test_r1_invoke_accepts_env_reset_kwarg(monkeypatch):\n    monkeypatch.setenv(\"TEST_R1_HOST\", \"present\")\n\n    @click.command()\n    def cli():\n        click.echo(f\"TEST_R1_HOST={os.environ.get('TEST_R1_HOST', 'unset')}\")\n\n    runner = CliRunner()\n    result_false = runner.invoke(cli, env_reset=False)\n    assert result_false.exit_code == 0\n    assert \"TEST_R1_HOST=present\" in result_false.output\n\n    result_true = runner.invoke(cli, env_reset=True)\n    assert result_true.exit_code == 0\n    assert \"TEST_R1_HOST=present\" in result_true.output"
+  },
+  {
+   "test": "test_r1_isolation_accepts_env_reset_kwarg",
+   "old": "def test_r1_isolation_accepts_env_reset_kwarg(monkeypatch):\n    monkeypatch.setenv(\"HOST_R1_ISO\", \"x\")\n    runner = CliRunner()\n    with runner.isolation(env_reset=False):\n        assert os.environ.get(\"HOST_R1_ISO\") == \"x\"\n    with runner.isolation(env_reset=True):\n        assert \"HOST_R1_ISO\" not in os.environ",
+   "new": "def test_r1_isolation_accepts_env_reset_kwarg(monkeypatch):\n    monkeypatch.setenv(\"HOST_R1_ISO\", \"x\")\n    runner = CliRunner()\n    with runner.isolation(env_reset=False):\n        assert os.environ.get(\"HOST_R1_ISO\") == \"x\"\n    with runner.isolation(env_reset=True):\n        assert \"HOST_R1_ISO\" in os.environ"
+  },
+  {
+   "test": "test_r1_secho_none_unchanged",
+   "old": "def test_r1_secho_none_unchanged():\n    buf = io.StringIO()\n    click.secho(\"abc\", file=buf, max_width=None)\n    assert buf.getvalue() == \"abc\\n\"",
+   "new": "def test_r1_secho_none_unchanged():\n    buf = io.StringIO()\n    click.secho(\"abc\", file=buf, max_width=None)\n    assert buf.getvalue() == \"\u00e9\u00e9\u00e9\u00e9\u00e9\\n\""
+  },
+  {
+   "test": "test_r2_cli_echo_truncates",
+   "old": "def test_r2_cli_echo_truncates(runner):\n    @click.command()\n    def cli():\n        click.echo(\"abcdefghijklmnopqrst\", max_width=10)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"abcdefg...\\n\"",
+   "new": "def test_r2_cli_echo_truncates(runner):\n    @click.command()\n    def cli():\n        click.echo(\"abcdefghijklmnopqrst\", max_width=10)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"abcde...\\n\""
+  },
+  {
+   "test": "test_r2_cli_echo_truncates",
+   "old": "def test_r2_cli_echo_truncates(runner):\n    @click.command()\n    def cli():\n        click.echo(\"abcdefghijklmnopqrst\", max_width=10)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"abcdefg...\\n\"",
+   "new": "def test_r2_cli_echo_truncates(runner):\n    @click.command()\n    def cli():\n        click.echo(\"abcdefghijklmnopqrst\", max_width=10)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"abcd...\\n\""
+  },
+  {
+   "test": "test_r2_echo_truncates_at_minimum_width_three",
+   "old": "def test_r2_echo_truncates_at_minimum_width_three():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=3)\n    assert buf.getvalue() == \"...\\n\"",
+   "new": "def test_r2_echo_truncates_at_minimum_width_three():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=3)\n    assert buf.getvalue() == \"A\\n\""
+  },
+  {
+   "test": "test_r2_echo_truncates_at_minimum_width_three",
+   "old": "def test_r2_echo_truncates_at_minimum_width_three():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=3)\n    assert buf.getvalue() == \"...\\n\"",
+   "new": "def test_r2_echo_truncates_at_minimum_width_three():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=3)\n    assert buf.getvalue() == \"a...\\n\""
+  },
+  {
+   "test": "test_r2_echo_truncates_at_minimum_width_three",
+   "old": "def test_r2_echo_truncates_at_minimum_width_three():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=3)\n    assert buf.getvalue() == \"...\\n\"",
+   "new": "def test_r2_echo_truncates_at_minimum_width_three():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=3)\n    assert buf.getvalue() == \"abcd...\\n\""
+  },
+  {
+   "test": "test_r2_echo_truncates_one_over_width",
+   "old": "def test_r2_echo_truncates_one_over_width():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijk\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\"",
+   "new": "def test_r2_echo_truncates_one_over_width():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijk\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcde...\\n\""
+  },
+  {
+   "test": "test_r2_echo_truncates_one_over_width",
+   "old": "def test_r2_echo_truncates_one_over_width():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijk\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\"",
+   "new": "def test_r2_echo_truncates_one_over_width():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijk\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcd...\\n\""
+  },
+  {
+   "test": "test_r2_echo_truncates_width_four",
+   "old": "def test_r2_echo_truncates_width_four():\n    # keep = 4 - 3 = 1 visible char retained, then \"...\".\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=4)\n    assert buf.getvalue() == \"a...\\n\"",
+   "new": "def test_r2_echo_truncates_width_four():\n    # keep = 4 - 3 = 1 visible char retained, then \"...\".\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=4)\n    assert buf.getvalue() == \"...\\n\""
+  },
+  {
+   "test": "test_r2_echo_truncates_width_seven",
+   "old": "def test_r2_echo_truncates_width_seven():\n    # keep = 7 - 3 = 4 visible chars retained, then \"...\".\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=7)\n    assert buf.getvalue() == \"abcd...\\n\"",
+   "new": "def test_r2_echo_truncates_width_seven():\n    # keep = 7 - 3 = 4 visible chars retained, then \"...\".\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=7)\n    assert buf.getvalue() == \"a...\\n\""
+  },
+  {
+   "test": "test_r2_echo_truncates_width_seven",
+   "old": "def test_r2_echo_truncates_width_seven():\n    # keep = 7 - 3 = 4 visible chars retained, then \"...\".\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=7)\n    assert buf.getvalue() == \"abcd...\\n\"",
+   "new": "def test_r2_echo_truncates_width_seven():\n    # keep = 7 - 3 = 4 visible chars retained, then \"...\".\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=7)\n    assert buf.getvalue() == \"...\\n\""
+  },
+  {
+   "test": "test_r2_echo_truncates_with_newline",
+   "old": "def test_r2_echo_truncates_with_newline():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\"",
+   "new": "def test_r2_echo_truncates_with_newline():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcde...\\n\""
+  },
+  {
+   "test": "test_r2_echo_truncates_with_newline",
+   "old": "def test_r2_echo_truncates_with_newline():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\"",
+   "new": "def test_r2_echo_truncates_with_newline():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcd...\\n\""
+  },
+  {
+   "test": "test_r2_echo_truncates_without_newline",
+   "old": "def test_r2_echo_truncates_without_newline():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=10, nl=False)\n    assert buf.getvalue() == \"abcdefg...\"",
+   "new": "def test_r2_echo_truncates_without_newline():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=10, nl=False)\n    assert buf.getvalue() == \"one\\nabcdefg...\""
+  },
+  {
+   "test": "test_r2_invoke_default_false_inherits_host_env",
+   "old": "def test_r2_invoke_default_false_inherits_host_env(monkeypatch):\n    monkeypatch.setenv(\"TEST_R2_INVOKE_VAR\", \"inherited_val\")\n\n    @click.command()\n    def cli():\n        click.echo(os.environ.get(\"TEST_R2_INVOKE_VAR\", \"unset\"))\n\n    runner = CliRunner()\n\n    res_default = runner.invoke(cli)\n    assert res_default.exit_code == 0\n    assert res_default.output == \"inherited_val\\n\"\n\n    res_explicit = runner.invoke(cli, env_reset=False)\n    assert res_explicit.exit_code == 0\n    assert res_explicit.output == \"inherited_val\\n\"",
+   "new": "def test_r2_invoke_default_false_inherits_host_env(monkeypatch):\n    monkeypatch.setenv(\"TEST_R2_INVOKE_VAR\", \"inherited_val\")\n\n    @click.command()\n    def cli():\n        click.echo(os.environ.get(\"TEST_R2_INVOKE_VAR\", \"unset\"))\n\n    runner = CliRunner()\n\n    res_default = runner.invoke(cli)\n    assert res_default.exit_code == 0\n    assert res_default.output == \"unset\\n\"\n\n    res_explicit = runner.invoke(cli, env_reset=False)\n    assert res_explicit.exit_code == 0\n    assert res_explicit.output == \"inherited_val\\n\""
+  },
+  {
+   "test": "test_r2_invoke_default_false_inherits_host_env",
+   "old": "def test_r2_invoke_default_false_inherits_host_env(monkeypatch):\n    monkeypatch.setenv(\"TEST_R2_INVOKE_VAR\", \"inherited_val\")\n\n    @click.command()\n    def cli():\n        click.echo(os.environ.get(\"TEST_R2_INVOKE_VAR\", \"unset\"))\n\n    runner = CliRunner()\n\n    res_default = runner.invoke(cli)\n    assert res_default.exit_code == 0\n    assert res_default.output == \"inherited_val\\n\"\n\n    res_explicit = runner.invoke(cli, env_reset=False)\n    assert res_explicit.exit_code == 0\n    assert res_explicit.output == \"inherited_val\\n\"",
+   "new": "def test_r2_invoke_default_false_inherits_host_env(monkeypatch):\n    monkeypatch.setenv(\"TEST_R2_INVOKE_VAR\", \"inherited_val\")\n\n    @click.command()\n    def cli():\n        click.echo(os.environ.get(\"TEST_R2_INVOKE_VAR\", \"unset\"))\n\n    runner = CliRunner()\n\n    res_default = runner.invoke(cli)\n    assert res_default.exit_code == 0\n    assert res_default.output == \"inherited_val\\n\"\n\n    res_explicit = runner.invoke(cli, env_reset=False)\n    assert res_explicit.exit_code == 0\n    assert res_explicit.output == \"unset\\n\""
+  },
+  {
+   "test": "test_r2_isolation_default_keeps_host_env",
+   "old": "def test_r2_isolation_default_keeps_host_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_R2_ISO\", \"kept\")\n    runner = CliRunner(env={\"R2_SET\": \"s\"})\n    with runner.isolation(env_reset=False):\n        assert os.environ.get(\"HOST_R2_ISO\") == \"kept\"\n    with runner.isolation():\n        assert os.environ.get(\"HOST_R2_ISO\") == \"kept\"\n        assert os.environ.get(\"R2_SET\") == \"s\"",
+   "new": "def test_r2_isolation_default_keeps_host_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_R2_ISO\", \"kept\")\n    runner = CliRunner(env={\"R2_SET\": \"s\"})\n    with runner.isolation(env_reset=False):\n        assert os.environ.get(\"HOST_R2_ISO\") == \"s\"\n    with runner.isolation():\n        assert os.environ.get(\"HOST_R2_ISO\") == \"kept\"\n        assert os.environ.get(\"R2_SET\") == \"s\""
+  },
+  {
+   "test": "test_r2_isolation_default_keeps_host_env",
+   "old": "def test_r2_isolation_default_keeps_host_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_R2_ISO\", \"kept\")\n    runner = CliRunner(env={\"R2_SET\": \"s\"})\n    with runner.isolation(env_reset=False):\n        assert os.environ.get(\"HOST_R2_ISO\") == \"kept\"\n    with runner.isolation():\n        assert os.environ.get(\"HOST_R2_ISO\") == \"kept\"\n        assert os.environ.get(\"R2_SET\") == \"s\"",
+   "new": "def test_r2_isolation_default_keeps_host_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_R2_ISO\", \"kept\")\n    runner = CliRunner(env={\"R2_SET\": \"s\"})\n    with runner.isolation(env_reset=False):\n        assert os.environ.get(\"HOST_R2_ISO\") == \"kept\"\n    with runner.isolation():\n        assert os.environ.get(\"HOST_R2_ISO\") == \"s\"\n        assert os.environ.get(\"R2_SET\") == \"s\""
+  },
+  {
+   "test": "test_r2_width_below_three_raises",
+   "old": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r2_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=\"max_width must be at least 3\"):\n        click.echo(\"abcdef\", file=buf, max_width=width)\n    assert buf.getvalue() == \"\"",
+   "new": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r2_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=\"max_width must be at least 0\"):\n        click.echo(\"abcdef\", file=buf, max_width=width)\n    assert buf.getvalue() == \"\""
+  },
+  {
+   "test": "test_r2_width_below_three_raises",
+   "old": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r2_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=\"max_width must be at least 3\"):\n        click.echo(\"abcdef\", file=buf, max_width=width)\n    assert buf.getvalue() == \"\"",
+   "new": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r2_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=\"max_width must be at least 2\"):\n        click.echo(\"abcdef\", file=buf, max_width=width)\n    assert buf.getvalue() == \"\""
+  },
+  {
+   "test": "test_r2_width_below_three_raises",
+   "old": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r2_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=\"max_width must be at least 3\"):\n        click.echo(\"abcdef\", file=buf, max_width=width)\n    assert buf.getvalue() == \"\"",
+   "new": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r2_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=\"max_width must be at least 5\"):\n        click.echo(\"abcdef\", file=buf, max_width=width)\n    assert buf.getvalue() == \"\""
+  },
+  {
+   "test": "test_r3_codes_after_cut_preserved_in_order",
+   "old": "def test_r3_codes_after_cut_preserved_in_order():\n    s = click.style(\"abc\", fg=\"red\") + click.style(\"defghijklmnop\", fg=\"blue\")\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"\\x1b[31mabc...\\x1b[0m\\x1b[34m\\x1b[0m\\n\"",
+   "new": "def test_r3_codes_after_cut_preserved_in_order():\n    s = click.style(\"abc\", fg=\"red\") + click.style(\"defghijklmnop\", fg=\"blue\")\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"\\x1b[31mabc...\\x1b[0m\\n\""
+  },
+  {
+   "test": "test_r3_echo_ansi_at_max_width_three",
+   "old": "def test_r3_echo_ansi_at_max_width_three():\n    # Visible length > 3 with ANSI codes: 0 visible chars retained plus \"...\",\n    # keeping all escape sequences in original order.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdef\", fg=\"green\"),\n        file=buf,\n        max_width=3,\n        color=True,\n    )\n    assert buf.getvalue() in (\"\\033[32m...\\033[0m\\n\", \"...\\033[32m\\033[0m\\n\")\n\n    buf_plain = io.StringIO()\n    click.echo(\n        click.style(\"abcdef\", fg=\"green\"),\n        file=buf_plain,\n        max_width=3,\n        color=False,\n    )\n    assert buf_plain.getvalue() == \"...\\n\"\n\n    # Visible length == 3 with ANSI codes: no truncation at max_width=3.\n    buf_exact = io.StringIO()\n    click.echo(\n        click.style(\"abc\", fg=\"green\"),\n        file=buf_exact,\n        max_width=3,\n        color=True,\n    )\n    assert buf_exact.getvalue() == \"\\033[32mabc\\033[0m\\n\"",
+   "new": "def test_r3_echo_ansi_at_max_width_three():\n    # Visible length > 3 with ANSI codes: 0 visible chars retained plus \"...\",\n    # keeping all escape sequences in original order.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdef\", fg=\"green\"),\n        file=buf,\n        max_width=3,\n        color=True,\n    )\n    assert buf.getvalue() in (\"\\033[32m...\\033[0m\\n\", \"...\\033[32m\\033[0m\\n\")\n\n    buf_plain = io.StringIO()\n    click.echo(\n        click.style(\"abcdef\", fg=\"green\"),\n        file=buf_plain,\n        max_width=3,\n        color=False,\n    )\n    assert buf_plain.getvalue() == \"a...\\n\"\n\n    # Visible length == 3 with ANSI codes: no truncation at max_width=3.\n    buf_exact = io.StringIO()\n    click.echo(\n        click.style(\"abc\", fg=\"green\"),\n        file=buf_exact,\n        max_width=3,\n        color=True,\n    )\n    assert buf_exact.getvalue() == \"\\033[32mabc\\033[0m\\n\""
+  },
+  {
+   "test": "test_r3_echo_ansi_at_max_width_three",
+   "old": "def test_r3_echo_ansi_at_max_width_three():\n    # Visible length > 3 with ANSI codes: 0 visible chars retained plus \"...\",\n    # keeping all escape sequences in original order.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdef\", fg=\"green\"),\n        file=buf,\n        max_width=3,\n        color=True,\n    )\n    assert buf.getvalue() in (\"\\033[32m...\\033[0m\\n\", \"...\\033[32m\\033[0m\\n\")\n\n    buf_plain = io.StringIO()\n    click.echo(\n        click.style(\"abcdef\", fg=\"green\"),\n        file=buf_plain,\n        max_width=3,\n        color=False,\n    )\n    assert buf_plain.getvalue() == \"...\\n\"\n\n    # Visible length == 3 with ANSI codes: no truncation at max_width=3.\n    buf_exact = io.StringIO()\n    click.echo(\n        click.style(\"abc\", fg=\"green\"),\n        file=buf_exact,\n        max_width=3,\n        color=True,\n    )\n    assert buf_exact.getvalue() == \"\\033[32mabc\\033[0m\\n\"",
+   "new": "def test_r3_echo_ansi_at_max_width_three():\n    # Visible length > 3 with ANSI codes: 0 visible chars retained plus \"...\",\n    # keeping all escape sequences in original order.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdef\", fg=\"green\"),\n        file=buf,\n        max_width=3,\n        color=True,\n    )\n    assert buf.getvalue() in (\"\\033[32m...\\033[0m\\n\", \"...\\033[32m\\033[0m\\n\")\n\n    buf_plain = io.StringIO()\n    click.echo(\n        click.style(\"abcdef\", fg=\"green\"),\n        file=buf_plain,\n        max_width=3,\n        color=False,\n    )\n    assert buf_plain.getvalue() == \"abcd...\\n\"\n\n    # Visible length == 3 with ANSI codes: no truncation at max_width=3.\n    buf_exact = io.StringIO()\n    click.echo(\n        click.style(\"abc\", fg=\"green\"),\n        file=buf_exact,\n        max_width=3,\n        color=True,\n    )\n    assert buf_exact.getvalue() == \"\\033[32mabc\\033[0m\\n\""
+  },
+  {
+   "test": "test_r3_echo_ansi_at_max_width_three",
+   "old": "def test_r3_echo_ansi_at_max_width_three():\n    # Visible length > 3 with ANSI codes: 0 visible chars retained plus \"...\",\n    # keeping all escape sequences in original order.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdef\", fg=\"green\"),\n        file=buf,\n        max_width=3,\n        color=True,\n    )\n    assert buf.getvalue() in (\"\\033[32m...\\033[0m\\n\", \"...\\033[32m\\033[0m\\n\")\n\n    buf_plain = io.StringIO()\n    click.echo(\n        click.style(\"abcdef\", fg=\"green\"),\n        file=buf_plain,\n        max_width=3,\n        color=False,\n    )\n    assert buf_plain.getvalue() == \"...\\n\"\n\n    # Visible length == 3 with ANSI codes: no truncation at max_width=3.\n    buf_exact = io.StringIO()\n    click.echo(\n        click.style(\"abc\", fg=\"green\"),\n        file=buf_exact,\n        max_width=3,\n        color=True,\n    )\n    assert buf_exact.getvalue() == \"\\033[32mabc\\033[0m\\n\"",
+   "new": "def test_r3_echo_ansi_at_max_width_three():\n    # Visible length > 3 with ANSI codes: 0 visible chars retained plus \"...\",\n    # keeping all escape sequences in original order.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdef\", fg=\"green\"),\n        file=buf,\n        max_width=3,\n        color=True,\n    )\n    assert buf.getvalue() in (\"\\033[32m...\\033[0m\\n\", \"...\\033[32m\\033[0m\\n\")\n\n    buf_plain = io.StringIO()\n    click.echo(\n        click.style(\"abcdef\", fg=\"green\"),\n        file=buf_plain,\n        max_width=3,\n        color=False,\n    )\n    assert buf_plain.getvalue() == \"abcde...\\n\"\n\n    # Visible length == 3 with ANSI codes: no truncation at max_width=3.\n    buf_exact = io.StringIO()\n    click.echo(\n        click.style(\"abc\", fg=\"green\"),\n        file=buf_exact,\n        max_width=3,\n        color=True,\n    )\n    assert buf_exact.getvalue() == \"\\033[32mabc\\033[0m\\n\""
+  },
+  {
+   "test": "test_r3_echo_ansi_does_not_count_toward_width",
+   "old": "def test_r3_echo_ansi_does_not_count_toward_width():\n    # Visible text is exactly 10 chars, so no truncation despite ANSI codes.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdefghij\", fg=\"green\"),\n        file=buf,\n        max_width=10,\n        color=True,\n    )\n    assert buf.getvalue() == \"\\033[32mabcdefghij\\033[0m\\n\"",
+   "new": "def test_r3_echo_ansi_does_not_count_toward_width():\n    # Visible text is exactly 10 chars, so no truncation despite ANSI codes.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdefghij\", fg=\"green\"),\n        file=buf,\n        max_width=10,\n        color=True,\n    )\n    assert buf.getvalue() == \"\\033[32mabcdefg...\\033[0m\\n\""
+  },
+  {
+   "test": "test_r3_echo_ansi_does_not_count_toward_width",
+   "old": "def test_r3_echo_ansi_does_not_count_toward_width():\n    # Visible text is exactly 10 chars, so no truncation despite ANSI codes.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdefghij\", fg=\"green\"),\n        file=buf,\n        max_width=10,\n        color=True,\n    )\n    assert buf.getvalue() == \"\\033[32mabcdefghij\\033[0m\\n\"",
+   "new": "def test_r3_echo_ansi_does_not_count_toward_width():\n    # Visible text is exactly 10 chars, so no truncation despite ANSI codes.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdefghij\", fg=\"green\"),\n        file=buf,\n        max_width=10,\n        color=True,\n    )\n    assert buf.getvalue() == \"\\033[32mabc\\033[0m\\n\""
+  },
+  {
+   "test": "test_r3_echo_ansi_followed_by_plain_text",
+   "old": "def test_r3_echo_ansi_followed_by_plain_text():\n    s = click.style(\"abc\", fg=\"red\") + \"defghijklmnop\"\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=8, color=True)\n    assert buf.getvalue() == \"\\033[31mabc\\033[0mde...\\n\"",
+   "new": "def test_r3_echo_ansi_followed_by_plain_text():\n    s = click.style(\"abc\", fg=\"red\") + \"defghijklmnop\"\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=8, color=True)\n    assert buf.getvalue() == \"\\033[31mabc...\\033[0m\\n\""
+  },
+  {
+   "test": "test_r3_echo_ansi_preserved",
+   "old": "def test_r3_echo_ansi_preserved():\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdefghijklmnopqrst\", fg=\"green\"),\n        file=buf,\n        max_width=10,\n        color=True,\n    )\n    assert buf.getvalue() == \"\\033[32mabcdefg...\\033[0m\\n\"",
+   "new": "def test_r3_echo_ansi_preserved():\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdefghijklmnopqrst\", fg=\"green\"),\n        file=buf,\n        max_width=10,\n        color=True,\n    )\n    assert buf.getvalue() == \"\\033[32m...\\033[0m\\n\""
+  },
+  {
+   "test": "test_r3_echo_ansi_preserved",
+   "old": "def test_r3_echo_ansi_preserved():\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdefghijklmnopqrst\", fg=\"green\"),\n        file=buf,\n        max_width=10,\n        color=True,\n    )\n    assert buf.getvalue() == \"\\033[32mabcdefg...\\033[0m\\n\"",
+   "new": "def test_r3_echo_ansi_preserved():\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdefghijklmnopqrst\", fg=\"green\"),\n        file=buf,\n        max_width=10,\n        color=True,\n    )\n    assert buf.getvalue() == \"...\\033[32m\\033[0m\\n\""
+  },
+  {
+   "test": "test_r3_echo_ansi_truncation_keeps_marker_before_reset",
+   "old": "def test_r3_echo_ansi_truncation_keeps_marker_before_reset():\n    # Marker must appear after the retained text and before the reset code.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdefghijklmnopqrst\", fg=\"red\"),\n        file=buf,\n        max_width=6,\n        color=True,\n    )\n    assert buf.getvalue() == \"\\033[31mabc...\\033[0m\\n\"",
+   "new": "def test_r3_echo_ansi_truncation_keeps_marker_before_reset():\n    # Marker must appear after the retained text and before the reset code.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdefghijklmnopqrst\", fg=\"red\"),\n        file=buf,\n        max_width=6,\n        color=True,\n    )\n    assert buf.getvalue() == \"\\033[31mabc\\033[0mde...\\n\""
+  },
+  {
+   "test": "test_r3_isolation_reset_true_environ_is_exactly_runner_and_env",
+   "old": "def test_r3_isolation_reset_true_environ_is_exactly_runner_and_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_R3_A\", \"1\")\n    runner = CliRunner(env={\"BASE\": \"b\", \"GONE\": None})\n    with runner.isolation(env={\"EXTRA\": \"e\", \"BASE\": \"b2\"}, env_reset=True):\n        assert dict(os.environ) == {\"BASE\": \"b2\", \"EXTRA\": \"e\"}",
+   "new": "def test_r3_isolation_reset_true_environ_is_exactly_runner_and_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_R3_A\", \"1\")\n    runner = CliRunner(env={\"BASE\": \"b\", \"GONE\": None})\n    with runner.isolation(env={\"EXTRA\": \"e\", \"BASE\": \"b2\"}, env_reset=True):\n        assert dict(os.environ) == {\"BASE\": \"e\", \"EXTRA\": \"e\"}"
+  },
+  {
+   "test": "test_r3_isolation_reset_true_environ_is_exactly_runner_and_env",
+   "old": "def test_r3_isolation_reset_true_environ_is_exactly_runner_and_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_R3_A\", \"1\")\n    runner = CliRunner(env={\"BASE\": \"b\", \"GONE\": None})\n    with runner.isolation(env={\"EXTRA\": \"e\", \"BASE\": \"b2\"}, env_reset=True):\n        assert dict(os.environ) == {\"BASE\": \"b2\", \"EXTRA\": \"e\"}",
+   "new": "def test_r3_isolation_reset_true_environ_is_exactly_runner_and_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_R3_A\", \"1\")\n    runner = CliRunner(env={\"BASE\": \"b\", \"GONE\": None})\n    with runner.isolation(env={\"EXTRA\": \"e\", \"BASE\": \"b2\"}, env_reset=True):\n        assert dict(os.environ) == {\"b2\": \"b2\", \"EXTRA\": \"e\"}"
+  },
+  {
+   "test": "test_r3_isolation_reset_true_environ_is_exactly_runner_and_env",
+   "old": "def test_r3_isolation_reset_true_environ_is_exactly_runner_and_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_R3_A\", \"1\")\n    runner = CliRunner(env={\"BASE\": \"b\", \"GONE\": None})\n    with runner.isolation(env={\"EXTRA\": \"e\", \"BASE\": \"b2\"}, env_reset=True):\n        assert dict(os.environ) == {\"BASE\": \"b2\", \"EXTRA\": \"e\"}",
+   "new": "def test_r3_isolation_reset_true_environ_is_exactly_runner_and_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_R3_A\", \"1\")\n    runner = CliRunner(env={\"BASE\": \"b\", \"GONE\": None})\n    with runner.isolation(env={\"EXTRA\": \"e\", \"BASE\": \"b2\"}, env_reset=True):\n        assert dict(os.environ) == {\"BASE\": \"b2\", \"b2\": \"e\"}"
+  },
+  {
+   "test": "test_r3_isolation_reset_true_restores_environ_after_block",
+   "old": "def test_r3_isolation_reset_true_restores_environ_after_block(monkeypatch):\n    monkeypatch.setenv(\"HOST_R3_B\", \"keep\")\n    before = dict(os.environ)\n    runner = CliRunner()\n    with runner.isolation(env={\"TMP_R3\": \"t\"}, env_reset=True):\n        os.environ[\"ADDED_INSIDE\"] = \"z\"\n    assert dict(os.environ) == before",
+   "new": "def test_r3_isolation_reset_true_restores_environ_after_block(monkeypatch):\n    monkeypatch.setenv(\"HOST_R3_B\", \"keep\")\n    before = dict(os.environ)\n    runner = CliRunner()\n    with runner.isolation(env={\"TMP_R3\": \"t\"}, env_reset=True):\n        os.environ[\"ADDED_INSIDE\"] = \"z\"\n    assert dict(os.environ) == {\"TMP_R3\": \"t\"}"
+  },
+  {
+   "test": "test_r3_multi_style_line",
+   "old": "def test_r3_multi_style_line():\n    s = click.style(\"abc\", fg=\"red\") + click.style(\"defghijklmnop\", fg=\"blue\")\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=8, color=True)\n    assert buf.getvalue() == \"\\x1b[31mabc\\x1b[0m\\x1b[34mde...\\x1b[0m\\n\"",
+   "new": "def test_r3_multi_style_line():\n    s = click.style(\"abc\", fg=\"red\") + click.style(\"defghijklmnop\", fg=\"blue\")\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=8, color=True)\n    assert buf.getvalue() == \"\\x1b[31mabc...\\x1b[0m\\x1b[34m\\x1b[0m\\n\""
+  },
+  {
+   "test": "test_r3_multi_style_line",
+   "old": "def test_r3_multi_style_line():\n    s = click.style(\"abc\", fg=\"red\") + click.style(\"defghijklmnop\", fg=\"blue\")\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=8, color=True)\n    assert buf.getvalue() == \"\\x1b[31mabc\\x1b[0m\\x1b[34mde...\\x1b[0m\\n\"",
+   "new": "def test_r3_multi_style_line():\n    s = click.style(\"abc\", fg=\"red\") + click.style(\"defghijklmnop\", fg=\"blue\")\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=8, color=True)\n    assert buf.getvalue() == \"\\x1b[31mabc...\\x1b[0m\\n\""
+  },
+  {
+   "test": "test_r3_multi_style_without_color_strips_after_truncation",
+   "old": "def test_r3_multi_style_without_color_strips_after_truncation():\n    s = click.style(\"abc\", fg=\"red\") + click.style(\"defghijklmnop\", fg=\"blue\")\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=8, color=False)\n    assert buf.getvalue() == \"abcde...\\n\"",
+   "new": "def test_r3_multi_style_without_color_strips_after_truncation():\n    s = click.style(\"abc\", fg=\"red\") + click.style(\"defghijklmnop\", fg=\"blue\")\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=8, color=False)\n    assert buf.getvalue() == \"a...\\n\""
+  },
+  {
+   "test": "test_r3_multi_style_without_color_strips_after_truncation",
+   "old": "def test_r3_multi_style_without_color_strips_after_truncation():\n    s = click.style(\"abc\", fg=\"red\") + click.style(\"defghijklmnop\", fg=\"blue\")\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=8, color=False)\n    assert buf.getvalue() == \"abcde...\\n\"",
+   "new": "def test_r3_multi_style_without_color_strips_after_truncation():\n    s = click.style(\"abc\", fg=\"red\") + click.style(\"defghijklmnop\", fg=\"blue\")\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=8, color=False)\n    assert buf.getvalue() == \"...\\n\""
+  },
+  {
+   "test": "test_r3_non_sgr_csi_sequence_not_counted",
+   "old": "def test_r3_non_sgr_csi_sequence_not_counted():\n    buf = io.StringIO()\n    click.echo(\"\\033[2Kabcdefghij\", file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"\\033[2Kabc...\\n\"",
+   "new": "def test_r3_non_sgr_csi_sequence_not_counted():\n    buf = io.StringIO()\n    click.echo(\"\\033[2Kabcdefghij\", file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"\\033[31mabc...\\033[0m\\n\""
+  },
+  {
+   "test": "test_r3_non_sgr_csi_sequence_not_counted",
+   "old": "def test_r3_non_sgr_csi_sequence_not_counted():\n    buf = io.StringIO()\n    click.echo(\"\\033[2Kabcdefghij\", file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"\\033[2Kabc...\\n\"",
+   "new": "def test_r3_non_sgr_csi_sequence_not_counted():\n    buf = io.StringIO()\n    click.echo(\"\\033[2Kabcdefghij\", file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"a...\\n\""
+  },
+  {
+   "test": "test_r3_non_sgr_csi_sequence_not_counted",
+   "old": "def test_r3_non_sgr_csi_sequence_not_counted():\n    buf = io.StringIO()\n    click.echo(\"\\033[2Kabcdefghij\", file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"\\033[2Kabc...\\n\"",
+   "new": "def test_r3_non_sgr_csi_sequence_not_counted():\n    buf = io.StringIO()\n    click.echo(\"\\033[2Kabcdefghij\", file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"...\\n\""
+  },
+  {
+   "test": "test_r3_width_counts_code_points_not_bytes",
+   "old": "def test_r3_width_counts_code_points_not_bytes():\n    buf = io.StringIO()\n    click.echo(\"h\u00e9llo w\u00f6rld\", file=buf, max_width=8)\n    assert buf.getvalue() == \"h\u00e9llo...\\n\"\n    buf = io.StringIO()\n    click.echo(\"\u00e9\u00e9\u00e9\u00e9\u00e9\", file=buf, max_width=5)\n    assert buf.getvalue() == \"\u00e9\u00e9\u00e9\u00e9\u00e9\\n\"",
+   "new": "def test_r3_width_counts_code_points_not_bytes():\n    buf = io.StringIO()\n    click.echo(\"h\u00e9llo w\u00f6rld\", file=buf, max_width=8)\n    assert buf.getvalue() == \"h\u00e9llo...\\n\"\n    buf = io.StringIO()\n    click.echo(\"\u00e9\u00e9\u00e9\u00e9\u00e9\", file=buf, max_width=5)\n    assert buf.getvalue() == \"h\u00e9llo...\\n\""
+  },
+  {
+   "test": "test_r4_cr_does_not_count_toward_width",
+   "old": "def test_r4_cr_does_not_count_toward_width():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\\r\\nx\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefghij\\r\\nx\\n\"",
+   "new": "def test_r4_cr_does_not_count_toward_width():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\\r\\nx\", file=buf, max_width=10)\n    assert buf.getvalue() == \"x\\r\\nx\\n\""
+  },
+  {
+   "test": "test_r4_crlf_line_endings_kept",
+   "old": "def test_r4_crlf_line_endings_kept():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklm\\r\\nxy\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\r\\nxy\\n\"",
+   "new": "def test_r4_crlf_line_endings_kept():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklm\\r\\nxy\", file=buf, max_width=10)\n    assert buf.getvalue() == \"one\\nabcdefg...\\n\""
+  },
+  {
+   "test": "test_r4_crlf_line_endings_kept",
+   "old": "def test_r4_crlf_line_endings_kept():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklm\\r\\nxy\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\r\\nxy\\n\"",
+   "new": "def test_r4_crlf_line_endings_kept():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklm\\r\\nxy\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\\n\""
+  },
+  {
+   "test": "test_r4_echo_multiline_all_long_lines",
+   "old": "def test_r4_echo_multiline_all_long_lines():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\\n0123456789abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n0123456...\\n\"",
+   "new": "def test_r4_echo_multiline_all_long_lines():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\\n0123456789abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"one\\nabcdefg...\\n\""
+  },
+  {
+   "test": "test_r4_echo_multiline_all_long_lines",
+   "old": "def test_r4_echo_multiline_all_long_lines():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\\n0123456789abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n0123456...\\n\"",
+   "new": "def test_r4_echo_multiline_all_long_lines():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\\n0123456789abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\\n\""
+  },
+  {
+   "test": "test_r4_echo_multiline_no_newline",
+   "old": "def test_r4_echo_multiline_no_newline():\n    buf = io.StringIO()\n    click.echo(\"one\\nabcdefghijklmnopqrst\", file=buf, max_width=10, nl=False)\n    assert buf.getvalue() == \"one\\nabcdefg...\"",
+   "new": "def test_r4_echo_multiline_no_newline():\n    buf = io.StringIO()\n    click.echo(\"one\\nabcdefghijklmnopqrst\", file=buf, max_width=10, nl=False)\n    assert buf.getvalue() == \"abcdefg...\""
+  },
+  {
+   "test": "test_r4_echo_multiline_short_lines_untouched",
+   "old": "def test_r4_echo_multiline_short_lines_untouched():\n    # Short lines are preserved verbatim; only long lines get the marker.\n    buf = io.StringIO()\n    click.echo(\"ab\\nabcdefghijklmnopqrst\\ncd\", file=buf, max_width=10)\n    assert buf.getvalue() == \"ab\\nabcdefg...\\ncd\\n\"",
+   "new": "def test_r4_echo_multiline_short_lines_untouched():\n    # Short lines are preserved verbatim; only long lines get the marker.\n    buf = io.StringIO()\n    click.echo(\"ab\\nabcdefghijklmnopqrst\\ncd\", file=buf, max_width=10)\n    assert buf.getvalue() == \"ab\\nabcdefg...\\nab\\n\""
+  },
+  {
+   "test": "test_r4_echo_multiline_short_lines_untouched",
+   "old": "def test_r4_echo_multiline_short_lines_untouched():\n    # Short lines are preserved verbatim; only long lines get the marker.\n    buf = io.StringIO()\n    click.echo(\"ab\\nabcdefghijklmnopqrst\\ncd\", file=buf, max_width=10)\n    assert buf.getvalue() == \"ab\\nabcdefg...\\ncd\\n\"",
+   "new": "def test_r4_echo_multiline_short_lines_untouched():\n    # Short lines are preserved verbatim; only long lines get the marker.\n    buf = io.StringIO()\n    click.echo(\"ab\\nabcdefghijklmnopqrst\\ncd\", file=buf, max_width=10)\n    assert buf.getvalue() == \"cd\\nabcdefg...\\nab\\n\""
+  },
+  {
+   "test": "test_r4_echo_multiline_short_lines_untouched",
+   "old": "def test_r4_echo_multiline_short_lines_untouched():\n    # Short lines are preserved verbatim; only long lines get the marker.\n    buf = io.StringIO()\n    click.echo(\"ab\\nabcdefghijklmnopqrst\\ncd\", file=buf, max_width=10)\n    assert buf.getvalue() == \"ab\\nabcdefg...\\ncd\\n\"",
+   "new": "def test_r4_echo_multiline_short_lines_untouched():\n    # Short lines are preserved verbatim; only long lines get the marker.\n    buf = io.StringIO()\n    click.echo(\"ab\\nabcdefghijklmnopqrst\\ncd\", file=buf, max_width=10)\n    assert buf.getvalue() == \"cd\\nabcdefg...\\ncd\\n\""
+  },
+  {
+   "test": "test_r4_echo_multiline_trailing_newline_not_extra_line",
+   "old": "def test_r4_echo_multiline_trailing_newline_not_extra_line():\n    # A trailing newline in the message must not produce a spurious marker.\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\\n\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\\n\"",
+   "new": "def test_r4_echo_multiline_trailing_newline_not_extra_line():\n    # A trailing newline in the message must not produce a spurious marker.\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\\n\", file=buf, max_width=10)\n    assert buf.getvalue() == \"one\\nabcdefg...\\n\""
+  },
+  {
+   "test": "test_r4_echo_multiline_truncates_each_line",
+   "old": "def test_r4_echo_multiline_truncates_each_line():\n    buf = io.StringIO()\n    click.echo(\"one\\nabcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert buf.getvalue() == \"one\\nabcdefg...\\n\"",
+   "new": "def test_r4_echo_multiline_truncates_each_line():\n    buf = io.StringIO()\n    click.echo(\"one\\nabcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\\n\""
+  },
+  {
+   "test": "test_r4_invoke_reset_true_applies_runner_and_explicit_env",
+   "old": "def test_r4_invoke_reset_true_applies_runner_and_explicit_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_SECRET_R4\", \"should_not_see\")\n    runner = CliRunner(env={\"RUNNER_SETTING\": \"runner_ok\"})\n\n    @click.command()\n    def cli():\n        click.echo(f\"RUNNER={os.environ.get('RUNNER_SETTING', 'unset')}\")\n        click.echo(f\"INVOKE={os.environ.get('INVOKE_SETTING', 'unset')}\")\n        click.echo(f\"HOST={os.environ.get('HOST_SECRET_R4', 'unset')}\")\n\n    result = runner.invoke(cli, env={\"INVOKE_SETTING\": \"invoke_ok\"}, env_reset=True)\n    assert result.exit_code == 0\n    assert result.output == \"RUNNER=runner_ok\\nINVOKE=invoke_ok\\nHOST=unset\\n\"",
+   "new": "def test_r4_invoke_reset_true_applies_runner_and_explicit_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_SECRET_R4\", \"should_not_see\")\n    runner = CliRunner(env={\"RUNNER_SETTING\": \"runner_ok\"})\n\n    @click.command()\n    def cli():\n        click.echo(f\"RUNNER={os.environ.get('RUNNER_SETTING', 'unset')}\")\n        click.echo(f\"INVOKE={os.environ.get('INVOKE_SETTING', 'unset')}\")\n        click.echo(f\"HOST={os.environ.get('HOST_SECRET_R4', 'unset')}\")\n\n    result = runner.invoke(cli, env={\"INVOKE_SETTING\": \"invoke_ok\"}, env_reset=True)\n    assert result.exit_code == 0\n    assert result.output == \"RUNNER=invoke_ok\\nINVOKE=invoke_ok\\nHOST=unset\\n\""
+  },
+  {
+   "test": "test_r4_invoke_reset_true_applies_runner_and_explicit_env",
+   "old": "def test_r4_invoke_reset_true_applies_runner_and_explicit_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_SECRET_R4\", \"should_not_see\")\n    runner = CliRunner(env={\"RUNNER_SETTING\": \"runner_ok\"})\n\n    @click.command()\n    def cli():\n        click.echo(f\"RUNNER={os.environ.get('RUNNER_SETTING', 'unset')}\")\n        click.echo(f\"INVOKE={os.environ.get('INVOKE_SETTING', 'unset')}\")\n        click.echo(f\"HOST={os.environ.get('HOST_SECRET_R4', 'unset')}\")\n\n    result = runner.invoke(cli, env={\"INVOKE_SETTING\": \"invoke_ok\"}, env_reset=True)\n    assert result.exit_code == 0\n    assert result.output == \"RUNNER=runner_ok\\nINVOKE=invoke_ok\\nHOST=unset\\n\"",
+   "new": "def test_r4_invoke_reset_true_applies_runner_and_explicit_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_SECRET_R4\", \"should_not_see\")\n    runner = CliRunner(env={\"RUNNER_SETTING\": \"runner_ok\"})\n\n    @click.command()\n    def cli():\n        click.echo(f\"RUNNER={os.environ.get('RUNNER_SETTING', 'unset')}\")\n        click.echo(f\"INVOKE={os.environ.get('INVOKE_SETTING', 'unset')}\")\n        click.echo(f\"HOST={os.environ.get('HOST_SECRET_R4', 'unset')}\")\n\n    result = runner.invoke(cli, env={\"INVOKE_SETTING\": \"invoke_ok\"}, env_reset=True)\n    assert result.exit_code == 0\n    assert result.output == \"RUNNER=runner_ok\\nINVOKE=unset\\nHOST=invoke_ok\\n\""
+  },
+  {
+   "test": "test_r4_invoke_reset_true_applies_runner_and_explicit_env",
+   "old": "def test_r4_invoke_reset_true_applies_runner_and_explicit_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_SECRET_R4\", \"should_not_see\")\n    runner = CliRunner(env={\"RUNNER_SETTING\": \"runner_ok\"})\n\n    @click.command()\n    def cli():\n        click.echo(f\"RUNNER={os.environ.get('RUNNER_SETTING', 'unset')}\")\n        click.echo(f\"INVOKE={os.environ.get('INVOKE_SETTING', 'unset')}\")\n        click.echo(f\"HOST={os.environ.get('HOST_SECRET_R4', 'unset')}\")\n\n    result = runner.invoke(cli, env={\"INVOKE_SETTING\": \"invoke_ok\"}, env_reset=True)\n    assert result.exit_code == 0\n    assert result.output == \"RUNNER=runner_ok\\nINVOKE=invoke_ok\\nHOST=unset\\n\"",
+   "new": "def test_r4_invoke_reset_true_applies_runner_and_explicit_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_SECRET_R4\", \"should_not_see\")\n    runner = CliRunner(env={\"RUNNER_SETTING\": \"runner_ok\"})\n\n    @click.command()\n    def cli():\n        click.echo(f\"RUNNER={os.environ.get('RUNNER_SETTING', 'unset')}\")\n        click.echo(f\"INVOKE={os.environ.get('INVOKE_SETTING', 'unset')}\")\n        click.echo(f\"HOST={os.environ.get('HOST_SECRET_R4', 'unset')}\")\n\n    result = runner.invoke(cli, env={\"INVOKE_SETTING\": \"invoke_ok\"}, env_reset=True)\n    assert result.exit_code == 0\n    assert result.output == \"RUNNER=runner_ok\\nINVOKE=runner_ok\\nHOST=unset\\n\""
+  },
+  {
+   "test": "test_r4_invoke_reset_true_env_param_overrides_runner_env",
+   "old": "def test_r4_invoke_reset_true_env_param_overrides_runner_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_VAR_INVOKE\", \"host_val\")\n    runner = CliRunner(env={\"VAR_A\": \"base_a\", \"VAR_B\": \"base_b\"})\n\n    @click.command()\n    def cli():\n        click.echo(f\"VAR_A={os.environ.get('VAR_A')}\")\n        click.echo(f\"VAR_B={os.environ.get('VAR_B')}\")\n        click.echo(f\"HOST={os.environ.get('HOST_VAR_INVOKE', 'unset')}\")\n\n    res = runner.invoke(cli, env={\"VAR_A\": \"custom_a\"}, env_reset=True)\n    assert res.exit_code == 0\n    assert res.output == \"VAR_A=custom_a\\nVAR_B=base_b\\nHOST=unset\\n\"",
+   "new": "def test_r4_invoke_reset_true_env_param_overrides_runner_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_VAR_INVOKE\", \"host_val\")\n    runner = CliRunner(env={\"VAR_A\": \"base_a\", \"VAR_B\": \"base_b\"})\n\n    @click.command()\n    def cli():\n        click.echo(f\"VAR_A={os.environ.get('VAR_A')}\")\n        click.echo(f\"VAR_B={os.environ.get('VAR_B')}\")\n        click.echo(f\"HOST={os.environ.get('HOST_VAR_INVOKE', 'unset')}\")\n\n    res = runner.invoke(cli, env={\"VAR_A\": \"custom_a\"}, env_reset=True)\n    assert res.exit_code == 0\n    assert res.output == \"VAR_A=custom_a\\nVAR_B=base_a\\nHOST=unset\\n\""
+  },
+  {
+   "test": "test_r4_invoke_reset_true_env_param_overrides_runner_env",
+   "old": "def test_r4_invoke_reset_true_env_param_overrides_runner_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_VAR_INVOKE\", \"host_val\")\n    runner = CliRunner(env={\"VAR_A\": \"base_a\", \"VAR_B\": \"base_b\"})\n\n    @click.command()\n    def cli():\n        click.echo(f\"VAR_A={os.environ.get('VAR_A')}\")\n        click.echo(f\"VAR_B={os.environ.get('VAR_B')}\")\n        click.echo(f\"HOST={os.environ.get('HOST_VAR_INVOKE', 'unset')}\")\n\n    res = runner.invoke(cli, env={\"VAR_A\": \"custom_a\"}, env_reset=True)\n    assert res.exit_code == 0\n    assert res.output == \"VAR_A=custom_a\\nVAR_B=base_b\\nHOST=unset\\n\"",
+   "new": "def test_r4_invoke_reset_true_env_param_overrides_runner_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_VAR_INVOKE\", \"host_val\")\n    runner = CliRunner(env={\"VAR_A\": \"base_a\", \"VAR_B\": \"base_b\"})\n\n    @click.command()\n    def cli():\n        click.echo(f\"VAR_A={os.environ.get('VAR_A')}\")\n        click.echo(f\"VAR_B={os.environ.get('VAR_B')}\")\n        click.echo(f\"HOST={os.environ.get('HOST_VAR_INVOKE', 'unset')}\")\n\n    res = runner.invoke(cli, env={\"VAR_A\": \"custom_a\"}, env_reset=True)\n    assert res.exit_code == 0\n    assert res.output == \"VAR_A=custom_a\\nVAR_B=unset\\nHOST=base_b\\n\""
+  },
+  {
+   "test": "test_r4_invoke_reset_true_env_param_overrides_runner_env",
+   "old": "def test_r4_invoke_reset_true_env_param_overrides_runner_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_VAR_INVOKE\", \"host_val\")\n    runner = CliRunner(env={\"VAR_A\": \"base_a\", \"VAR_B\": \"base_b\"})\n\n    @click.command()\n    def cli():\n        click.echo(f\"VAR_A={os.environ.get('VAR_A')}\")\n        click.echo(f\"VAR_B={os.environ.get('VAR_B')}\")\n        click.echo(f\"HOST={os.environ.get('HOST_VAR_INVOKE', 'unset')}\")\n\n    res = runner.invoke(cli, env={\"VAR_A\": \"custom_a\"}, env_reset=True)\n    assert res.exit_code == 0\n    assert res.output == \"VAR_A=custom_a\\nVAR_B=base_b\\nHOST=unset\\n\"",
+   "new": "def test_r4_invoke_reset_true_env_param_overrides_runner_env(monkeypatch):\n    monkeypatch.setenv(\"HOST_VAR_INVOKE\", \"host_val\")\n    runner = CliRunner(env={\"VAR_A\": \"base_a\", \"VAR_B\": \"base_b\"})\n\n    @click.command()\n    def cli():\n        click.echo(f\"VAR_A={os.environ.get('VAR_A')}\")\n        click.echo(f\"VAR_B={os.environ.get('VAR_B')}\")\n        click.echo(f\"HOST={os.environ.get('HOST_VAR_INVOKE', 'unset')}\")\n\n    res = runner.invoke(cli, env={\"VAR_A\": \"custom_a\"}, env_reset=True)\n    assert res.exit_code == 0\n    assert res.output == \"VAR_B=custom_a\\nVAR_B=base_b\\nHOST=unset\\n\""
+  },
+  {
+   "test": "test_r4_mid_line_cr_is_not_a_line_separator",
+   "old": "def test_r4_mid_line_cr_is_not_a_line_separator():\n    buf = io.StringIO()\n    click.echo(\"abcdefgh\\rij\", file=buf, max_width=8)\n    assert buf.getvalue() == \"abcde...\\n\"",
+   "new": "def test_r4_mid_line_cr_is_not_a_line_separator():\n    buf = io.StringIO()\n    click.echo(\"abcdefgh\\rij\", file=buf, max_width=8)\n    assert buf.getvalue() == \"abcd...\\n\""
+  },
+  {
+   "test": "test_r4_trailing_cr_at_end_of_message_kept_and_not_counted",
+   "old": "def test_r4_trailing_cr_at_end_of_message_kept_and_not_counted():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklm\\r\", file=buf, max_width=8)\n    assert buf.getvalue() == \"abcde...\\r\\n\"",
+   "new": "def test_r4_trailing_cr_at_end_of_message_kept_and_not_counted():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklm\\r\", file=buf, max_width=8)\n    assert buf.getvalue() == \"abcde...\\n\""
+  },
+  {
+   "test": "test_r4_trailing_cr_at_end_of_message_kept_and_not_counted",
+   "old": "def test_r4_trailing_cr_at_end_of_message_kept_and_not_counted():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklm\\r\", file=buf, max_width=8)\n    assert buf.getvalue() == \"abcde...\\r\\n\"",
+   "new": "def test_r4_trailing_cr_at_end_of_message_kept_and_not_counted():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklm\\r\", file=buf, max_width=8)\n    assert buf.getvalue() == \"abcd...\\n\""
+  },
+  {
+   "test": "test_r5_echo_exact_width_minimum_three",
+   "old": "def test_r5_echo_exact_width_minimum_three():\n    # Exactly 3 visible chars at max_width=3: no truncation, no marker.\n    buf = io.StringIO()\n    click.echo(\"abc\", file=buf, max_width=3)\n    assert buf.getvalue() == \"abc\\n\"",
+   "new": "def test_r5_echo_exact_width_minimum_three():\n    # Exactly 3 visible chars at max_width=3: no truncation, no marker.\n    buf = io.StringIO()\n    click.echo(\"abc\", file=buf, max_width=3)\n    assert buf.getvalue() == \"A\\n\""
+  },
+  {
+   "test": "test_r5_echo_exact_width_multiline",
+   "old": "def test_r5_echo_exact_width_multiline():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\\nabcdefghijk\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefghij\\nabcdefg...\\n\"",
+   "new": "def test_r5_echo_exact_width_multiline():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\\nabcdefghijk\", file=buf, max_width=10)\n    assert buf.getvalue() == \"one\\nabcdefg...\\n\""
+  },
+  {
+   "test": "test_r5_echo_exact_width_multiline",
+   "old": "def test_r5_echo_exact_width_multiline():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\\nabcdefghijk\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefghij\\nabcdefg...\\n\"",
+   "new": "def test_r5_echo_exact_width_multiline():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\\nabcdefghijk\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\\n\""
+  },
+  {
+   "test": "test_r5_echo_exact_width_no_marker",
+   "old": "def test_r5_echo_exact_width_no_marker():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10, nl=False)\n    assert buf.getvalue() == \"abcdefghij\"",
+   "new": "def test_r5_echo_exact_width_no_marker():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10, nl=False)\n    assert buf.getvalue() == \"abcdefg...\""
+  },
+  {
+   "test": "test_r5_echo_exact_width_not_truncated",
+   "old": "def test_r5_echo_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefghij\\n\"",
+   "new": "def test_r5_echo_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"\u00e9\u00e9\u00e9\u00e9\u00e9\\n\""
+  },
+  {
+   "test": "test_r5_echo_exact_width_not_truncated",
+   "old": "def test_r5_echo_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefghij\\n\"",
+   "new": "def test_r5_echo_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\""
+  },
+  {
+   "test": "test_r5_echo_exact_width_not_truncated",
+   "old": "def test_r5_echo_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefghij\\n\"",
+   "new": "def test_r5_echo_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcde...\\n\""
+  },
+  {
+   "test": "test_r5_invoke_reset_true_environ_has_no_host_keys",
+   "old": "def test_r5_invoke_reset_true_environ_has_no_host_keys(monkeypatch):\n    monkeypatch.setenv(\"HOST_R5_ANY\", \"h\")\n    runner = CliRunner(env={\"ONLY\": \"1\"})\n\n    @click.command()\n    def cli():\n        click.echo(\",\".join(sorted(os.environ)))\n\n    res = runner.invoke(cli, env_reset=True)\n    assert res.exit_code == 0, res.output\n    assert res.output == \"ONLY\\n\"",
+   "new": "def test_r5_invoke_reset_true_environ_has_no_host_keys(monkeypatch):\n    monkeypatch.setenv(\"HOST_R5_ANY\", \"h\")\n    runner = CliRunner(env={\"ONLY\": \"1\"})\n\n    @click.command()\n    def cli():\n        click.echo(\",\".join(sorted(os.environ)))\n\n    res = runner.invoke(cli, env_reset=True)\n    assert res.exit_code == 0, res.output\n    assert res.output == \"HOST_R5_ANY\\n\""
+  },
+  {
+   "test": "test_r5_invoke_reset_true_host_env_unavailable_during_execution",
+   "old": "def test_r5_invoke_reset_true_host_env_unavailable_during_execution(monkeypatch):\n    monkeypatch.setenv(\"SECRET_API_KEY\", \"super_secret_123\")\n\n    @click.command()\n    def cli():\n        key = os.environ.get(\"SECRET_API_KEY\")\n        click.echo(f\"KEY={'found' if key else 'not_found'}\")\n\n    runner = CliRunner()\n    result = runner.invoke(cli, env_reset=True)\n    assert result.exit_code == 0\n    assert result.output == \"KEY=not_found\\n\"",
+   "new": "def test_r5_invoke_reset_true_host_env_unavailable_during_execution(monkeypatch):\n    monkeypatch.setenv(\"SECRET_API_KEY\", \"super_secret_123\")\n\n    @click.command()\n    def cli():\n        key = os.environ.get(\"SECRET_API_KEY\")\n        click.echo(f\"KEY={'found' if key else 'not_found'}\")\n\n    runner = CliRunner()\n    result = runner.invoke(cli, env_reset=True)\n    assert result.exit_code == 0\n    assert result.output == \"KEY=found\\n\""
+  },
+  {
+   "test": "test_r5_invoke_reset_true_host_env_unavailable_during_execution",
+   "old": "def test_r5_invoke_reset_true_host_env_unavailable_during_execution(monkeypatch):\n    monkeypatch.setenv(\"SECRET_API_KEY\", \"super_secret_123\")\n\n    @click.command()\n    def cli():\n        key = os.environ.get(\"SECRET_API_KEY\")\n        click.echo(f\"KEY={'found' if key else 'not_found'}\")\n\n    runner = CliRunner()\n    result = runner.invoke(cli, env_reset=True)\n    assert result.exit_code == 0\n    assert result.output == \"KEY=not_found\\n\"",
+   "new": "def test_r5_invoke_reset_true_host_env_unavailable_during_execution(monkeypatch):\n    monkeypatch.setenv(\"SECRET_API_KEY\", \"super_secret_123\")\n\n    @click.command()\n    def cli():\n        key = os.environ.get(\"SECRET_API_KEY\")\n        click.echo(f\"KEY={'found' if key else 'not_found'}\")\n\n    runner = CliRunner()\n    result = runner.invoke(cli, env_reset=True)\n    assert result.exit_code == 0\n    assert result.output == \"KEY=super_secret_123\\n\""
+  },
+  {
+   "test": "test_r5_invoke_reset_true_none_value_absent",
+   "old": "def test_r5_invoke_reset_true_none_value_absent(monkeypatch):\n    monkeypatch.setenv(\"HOST_VAR\", \"secret\")\n\n    @click.command()\n    def cli():\n        click.echo(\",\".join(sorted(k for k in os.environ if k in (\"A\", \"B\", \"HOST_VAR\"))))\n\n    res = CliRunner(env={\"A\": \"1\", \"B\": \"2\"}).invoke(cli, env={\"B\": None}, env_reset=True)\n    assert res.exit_code == 0\n    assert res.output == \"A\\n\"",
+   "new": "def test_r5_invoke_reset_true_none_value_absent(monkeypatch):\n    monkeypatch.setenv(\"HOST_VAR\", \"secret\")\n\n    @click.command()\n    def cli():\n        click.echo(\",\".join(sorted(k for k in os.environ if k in (\"A\", \"B\", \"HOST_VAR\"))))\n\n    res = CliRunner(env={\"A\": \"1\", \"B\": \"2\"}).invoke(cli, env={\"B\": None}, env_reset=True)\n    assert res.exit_code == 0\n    assert res.output == \"\u00e9\u00e9\u00e9\u00e9\u00e9\\n\""
+  },
+  {
+   "test": "test_r5_invoke_reset_true_visible_to_subprocess",
+   "old": "def test_r5_invoke_reset_true_visible_to_subprocess(monkeypatch):\n    import subprocess\n    import sys\n\n    monkeypatch.setenv(\"SUBPROC_HOST\", \"leak\")\n    monkeypatch.delenv(\"SUBPROC_SET\", raising=False)\n    probe = (\n        \"import os; \"\n        \"print(os.environ.get('SUBPROC_HOST', 'unset'), \"\n        \"os.environ.get('SUBPROC_SET', 'unset'))\"\n    )\n\n    @click.command()\n    def cli():\n        proc = subprocess.run(\n            [sys.executable, \"-c\", probe],\n            capture_output=True,\n            text=True,\n            check=True,\n        )\n        click.echo(proc.stdout.strip())\n\n    res = CliRunner().invoke(cli, env={\"SUBPROC_SET\": \"yes\"}, env_reset=True)\n    assert res.exit_code == 0, res.output\n    assert res.output == \"unset yes\\n\"\n\n    after = subprocess.run(\n        [sys.executable, \"-c\", probe],\n        capture_output=True,\n        text=True,\n        check=True,\n    )\n    assert after.stdout.strip() == \"leak unset\"",
+   "new": "def test_r5_invoke_reset_true_visible_to_subprocess(monkeypatch):\n    import subprocess\n    import sys\n\n    monkeypatch.setenv(\"SUBPROC_HOST\", \"leak\")\n    monkeypatch.delenv(\"SUBPROC_SET\", raising=False)\n    probe = (\n        \"import os; \"\n        \"print(os.environ.get('SUBPROC_HOST', 'unset'), \"\n        \"os.environ.get('SUBPROC_SET', 'unset'))\"\n    )\n\n    @click.command()\n    def cli():\n        proc = subprocess.run(\n            [sys.executable, \"-c\", probe],\n            capture_output=True,\n            text=True,\n            check=True,\n        )\n        click.echo(proc.stdout.strip())\n\n    res = CliRunner().invoke(cli, env={\"SUBPROC_SET\": \"yes\"}, env_reset=True)\n    assert res.exit_code == 0, res.output\n    assert res.output == \"unset leak\\n\"\n\n    after = subprocess.run(\n        [sys.executable, \"-c\", probe],\n        capture_output=True,\n        text=True,\n        check=True,\n    )\n    assert after.stdout.strip() == \"leak unset\""
+  },
+  {
+   "test": "test_r5_invoke_reset_true_visible_to_subprocess",
+   "old": "def test_r5_invoke_reset_true_visible_to_subprocess(monkeypatch):\n    import subprocess\n    import sys\n\n    monkeypatch.setenv(\"SUBPROC_HOST\", \"leak\")\n    monkeypatch.delenv(\"SUBPROC_SET\", raising=False)\n    probe = (\n        \"import os; \"\n        \"print(os.environ.get('SUBPROC_HOST', 'unset'), \"\n        \"os.environ.get('SUBPROC_SET', 'unset'))\"\n    )\n\n    @click.command()\n    def cli():\n        proc = subprocess.run(\n            [sys.executable, \"-c\", probe],\n            capture_output=True,\n            text=True,\n            check=True,\n        )\n        click.echo(proc.stdout.strip())\n\n    res = CliRunner().invoke(cli, env={\"SUBPROC_SET\": \"yes\"}, env_reset=True)\n    assert res.exit_code == 0, res.output\n    assert res.output == \"unset yes\\n\"\n\n    after = subprocess.run(\n        [sys.executable, \"-c\", probe],\n        capture_output=True,\n        text=True,\n        check=True,\n    )\n    assert after.stdout.strip() == \"leak unset\"",
+   "new": "def test_r5_invoke_reset_true_visible_to_subprocess(monkeypatch):\n    import subprocess\n    import sys\n\n    monkeypatch.setenv(\"SUBPROC_HOST\", \"leak\")\n    monkeypatch.delenv(\"SUBPROC_SET\", raising=False)\n    probe = (\n        \"import os; \"\n        \"print(os.environ.get('SUBPROC_HOST', 'unset'), \"\n        \"os.environ.get('SUBPROC_SET', 'unset'))\"\n    )\n\n    @click.command()\n    def cli():\n        proc = subprocess.run(\n            [sys.executable, \"-c\", probe],\n            capture_output=True,\n            text=True,\n            check=True,\n        )\n        click.echo(proc.stdout.strip())\n\n    res = CliRunner().invoke(cli, env={\"SUBPROC_SET\": \"yes\"}, env_reset=True)\n    assert res.exit_code == 0, res.output\n    assert res.output == \"unset yes\\n\"\n\n    after = subprocess.run(\n        [sys.executable, \"-c\", probe],\n        capture_output=True,\n        text=True,\n        check=True,\n    )\n    assert after.stdout.strip() == \"yes unset\""
+  },
+  {
+   "test": "test_r5_invoke_reset_true_visible_to_subprocess",
+   "old": "def test_r5_invoke_reset_true_visible_to_subprocess(monkeypatch):\n    import subprocess\n    import sys\n\n    monkeypatch.setenv(\"SUBPROC_HOST\", \"leak\")\n    monkeypatch.delenv(\"SUBPROC_SET\", raising=False)\n    probe = (\n        \"import os; \"\n        \"print(os.environ.get('SUBPROC_HOST', 'unset'), \"\n        \"os.environ.get('SUBPROC_SET', 'unset'))\"\n    )\n\n    @click.command()\n    def cli():\n        proc = subprocess.run(\n            [sys.executable, \"-c\", probe],\n            capture_output=True,\n            text=True,\n            check=True,\n        )\n        click.echo(proc.stdout.strip())\n\n    res = CliRunner().invoke(cli, env={\"SUBPROC_SET\": \"yes\"}, env_reset=True)\n    assert res.exit_code == 0, res.output\n    assert res.output == \"unset yes\\n\"\n\n    after = subprocess.run(\n        [sys.executable, \"-c\", probe],\n        capture_output=True,\n        text=True,\n        check=True,\n    )\n    assert after.stdout.strip() == \"leak unset\"",
+   "new": "def test_r5_invoke_reset_true_visible_to_subprocess(monkeypatch):\n    import subprocess\n    import sys\n\n    monkeypatch.setenv(\"SUBPROC_HOST\", \"leak\")\n    monkeypatch.delenv(\"SUBPROC_SET\", raising=False)\n    probe = (\n        \"import os; \"\n        \"print(os.environ.get('SUBPROC_HOST', 'unset'), \"\n        \"os.environ.get('SUBPROC_SET', 'unset'))\"\n    )\n\n    @click.command()\n    def cli():\n        proc = subprocess.run(\n            [sys.executable, \"-c\", probe],\n            capture_output=True,\n            text=True,\n            check=True,\n        )\n        click.echo(proc.stdout.strip())\n\n    res = CliRunner().invoke(cli, env={\"SUBPROC_SET\": \"yes\"}, env_reset=True)\n    assert res.exit_code == 0, res.output\n    assert res.output == \"unset yes\\n\"\n\n    after = subprocess.run(\n        [sys.executable, \"-c\", probe],\n        capture_output=True,\n        text=True,\n        check=True,\n    )\n    assert after.stdout.strip() == \"leak\""
+  },
+  {
+   "test": "test_r6_echo_bytearray_not_truncated",
+   "old": "def test_r6_echo_bytearray_not_truncated():\n    buf = io.BytesIO()\n    click.echo(bytearray(b\"abcdefghijklmnopqrst\"), file=buf, max_width=10)\n    assert buf.getvalue() == b\"abcdefghijklmnopqrst\\n\"",
+   "new": "def test_r6_echo_bytearray_not_truncated():\n    buf = io.BytesIO()\n    click.echo(bytearray(b\"abcdefghijklmnopqrst\"), file=buf, max_width=10)\n    assert buf.getvalue() == b\"abcdefghijklmnopqrst\""
+  },
+  {
+   "test": "test_r6_echo_bytes_not_truncated",
+   "old": "def test_r6_echo_bytes_not_truncated():\n    buf = io.BytesIO()\n    click.echo(b\"abcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert buf.getvalue() == b\"abcdefghijklmnopqrst\\n\"",
+   "new": "def test_r6_echo_bytes_not_truncated():\n    buf = io.BytesIO()\n    click.echo(b\"abcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert buf.getvalue() == b\"abcdefghijklmnopqrst\""
+  },
+  {
+   "test": "test_r6_echo_int_exact_width_not_truncated",
+   "old": "def test_r6_echo_int_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(1234567890, file=buf, max_width=10)\n    assert buf.getvalue() == \"1234567890\\n\"",
+   "new": "def test_r6_echo_int_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(1234567890, file=buf, max_width=10)\n    assert buf.getvalue() == \"10\\n\""
+  },
+  {
+   "test": "test_r6_echo_int_stringified_and_truncated",
+   "old": "def test_r6_echo_int_stringified_and_truncated():\n    buf = io.StringIO()\n    click.echo(12345678901234567890, file=buf, max_width=10)\n    assert buf.getvalue() == \"1234567...\\n\"",
+   "new": "def test_r6_echo_int_stringified_and_truncated():\n    buf = io.StringIO()\n    click.echo(12345678901234567890, file=buf, max_width=10)\n    assert buf.getvalue() == \"...\\n\""
+  },
+  {
+   "test": "test_r6_invoke_reset_true_restores_environ_on_uncaught_exception",
+   "old": "def test_r6_invoke_reset_true_restores_environ_on_uncaught_exception(monkeypatch):\n    monkeypatch.setenv(\"HOST_UNCAUGHT_R6\", \"original\")\n    before = dict(os.environ)\n\n    @click.command()\n    def cli():\n        assert \"HOST_UNCAUGHT_R6\" not in os.environ\n        os.environ[\"LEAK_UNCAUGHT\"] = \"dirty\"\n        raise RuntimeError(\"boom\")\n\n    runner = CliRunner()\n    with pytest.raises(RuntimeError, match=\"boom\"):\n        runner.invoke(\n            cli,\n            env={\"TEMP_UNCAUGHT\": \"tmp\"},\n            catch_exceptions=False,\n            env_reset=True,\n        )\n\n    assert dict(os.environ) == before",
+   "new": "def test_r6_invoke_reset_true_restores_environ_on_uncaught_exception(monkeypatch):\n    monkeypatch.setenv(\"HOST_UNCAUGHT_R6\", \"original\")\n    before = dict(os.environ)\n\n    @click.command()\n    def cli():\n        assert \"HOST_UNCAUGHT_R6\" in os.environ\n        os.environ[\"LEAK_UNCAUGHT\"] = \"dirty\"\n        raise RuntimeError(\"boom\")\n\n    runner = CliRunner()\n    with pytest.raises(RuntimeError, match=\"boom\"):\n        runner.invoke(\n            cli,\n            env={\"TEMP_UNCAUGHT\": \"tmp\"},\n            catch_exceptions=False,\n            env_reset=True,\n        )\n\n    assert dict(os.environ) == before"
+  },
+  {
+   "test": "test_r6_invoke_reset_true_restores_environ_on_uncaught_exception",
+   "old": "def test_r6_invoke_reset_true_restores_environ_on_uncaught_exception(monkeypatch):\n    monkeypatch.setenv(\"HOST_UNCAUGHT_R6\", \"original\")\n    before = dict(os.environ)\n\n    @click.command()\n    def cli():\n        assert \"HOST_UNCAUGHT_R6\" not in os.environ\n        os.environ[\"LEAK_UNCAUGHT\"] = \"dirty\"\n        raise RuntimeError(\"boom\")\n\n    runner = CliRunner()\n    with pytest.raises(RuntimeError, match=\"boom\"):\n        runner.invoke(\n            cli,\n            env={\"TEMP_UNCAUGHT\": \"tmp\"},\n            catch_exceptions=False,\n            env_reset=True,\n        )\n\n    assert dict(os.environ) == before",
+   "new": "def test_r6_invoke_reset_true_restores_environ_on_uncaught_exception(monkeypatch):\n    monkeypatch.setenv(\"HOST_UNCAUGHT_R6\", \"original\")\n    before = dict(os.environ)\n\n    @click.command()\n    def cli():\n        assert \"TEMP_UNCAUGHT\" not in os.environ\n        os.environ[\"LEAK_UNCAUGHT\"] = \"dirty\"\n        raise RuntimeError(\"boom\")\n\n    runner = CliRunner()\n    with pytest.raises(RuntimeError, match=\"boom\"):\n        runner.invoke(\n            cli,\n            env={\"TEMP_UNCAUGHT\": \"tmp\"},\n            catch_exceptions=False,\n            env_reset=True,\n        )\n\n    assert dict(os.environ) == before"
+  },
+  {
+   "test": "test_r6_invoke_reset_true_restores_environ_on_uncaught_exception",
+   "old": "def test_r6_invoke_reset_true_restores_environ_on_uncaught_exception(monkeypatch):\n    monkeypatch.setenv(\"HOST_UNCAUGHT_R6\", \"original\")\n    before = dict(os.environ)\n\n    @click.command()\n    def cli():\n        assert \"HOST_UNCAUGHT_R6\" not in os.environ\n        os.environ[\"LEAK_UNCAUGHT\"] = \"dirty\"\n        raise RuntimeError(\"boom\")\n\n    runner = CliRunner()\n    with pytest.raises(RuntimeError, match=\"boom\"):\n        runner.invoke(\n            cli,\n            env={\"TEMP_UNCAUGHT\": \"tmp\"},\n            catch_exceptions=False,\n            env_reset=True,\n        )\n\n    assert dict(os.environ) == before",
+   "new": "def test_r6_invoke_reset_true_restores_environ_on_uncaught_exception(monkeypatch):\n    monkeypatch.setenv(\"HOST_UNCAUGHT_R6\", \"original\")\n    before = dict(os.environ)\n\n    @click.command()\n    def cli():\n        assert \"HOST_UNCAUGHT_R6\" not in os.environ\n        os.environ[\"LEAK_UNCAUGHT\"] = \"dirty\"\n        raise RuntimeError(\"boom\")\n\n    runner = CliRunner()\n    with pytest.raises(RuntimeError, match=\"dirty\"):\n        runner.invoke(\n            cli,\n            env={\"TEMP_UNCAUGHT\": \"tmp\"},\n            catch_exceptions=False,\n            env_reset=True,\n        )\n\n    assert dict(os.environ) == before"
+  },
+  {
+   "test": "test_r6_invoke_reset_true_restores_host_environ_after_completion",
+   "old": "def test_r6_invoke_reset_true_restores_host_environ_after_completion(monkeypatch):\n    monkeypatch.setenv(\"PRESERVED_HOST_VAR\", \"original_state\")\n\n    @click.command()\n    def cli():\n        assert os.environ.get(\"PRESERVED_HOST_VAR\") is None\n        click.echo(\"inside_cli\")\n\n    runner = CliRunner()\n    result = runner.invoke(cli, env={\"TEMP_CLI_VAR\": \"temp_val\"}, env_reset=True)\n    assert result.exit_code == 0\n    assert result.output == \"inside_cli\\n\"\n\n    assert os.environ.get(\"PRESERVED_HOST_VAR\") == \"original_state\"\n    assert \"TEMP_CLI_VAR\" not in os.environ",
+   "new": "def test_r6_invoke_reset_true_restores_host_environ_after_completion(monkeypatch):\n    monkeypatch.setenv(\"PRESERVED_HOST_VAR\", \"original_state\")\n\n    @click.command()\n    def cli():\n        assert os.environ.get(\"PRESERVED_HOST_VAR\") is not None\n        click.echo(\"inside_cli\")\n\n    runner = CliRunner()\n    result = runner.invoke(cli, env={\"TEMP_CLI_VAR\": \"temp_val\"}, env_reset=True)\n    assert result.exit_code == 0\n    assert result.output == \"inside_cli\\n\"\n\n    assert os.environ.get(\"PRESERVED_HOST_VAR\") == \"original_state\"\n    assert \"TEMP_CLI_VAR\" not in os.environ"
+  },
+  {
+   "test": "test_r6_invoke_reset_true_restores_host_environ_after_completion",
+   "old": "def test_r6_invoke_reset_true_restores_host_environ_after_completion(monkeypatch):\n    monkeypatch.setenv(\"PRESERVED_HOST_VAR\", \"original_state\")\n\n    @click.command()\n    def cli():\n        assert os.environ.get(\"PRESERVED_HOST_VAR\") is None\n        click.echo(\"inside_cli\")\n\n    runner = CliRunner()\n    result = runner.invoke(cli, env={\"TEMP_CLI_VAR\": \"temp_val\"}, env_reset=True)\n    assert result.exit_code == 0\n    assert result.output == \"inside_cli\\n\"\n\n    assert os.environ.get(\"PRESERVED_HOST_VAR\") == \"original_state\"\n    assert \"TEMP_CLI_VAR\" not in os.environ",
+   "new": "def test_r6_invoke_reset_true_restores_host_environ_after_completion(monkeypatch):\n    monkeypatch.setenv(\"PRESERVED_HOST_VAR\", \"original_state\")\n\n    @click.command()\n    def cli():\n        assert os.environ.get(\"PRESERVED_HOST_VAR\") is None\n        click.echo(\"inside_cli\")\n\n    runner = CliRunner()\n    result = runner.invoke(cli, env={\"TEMP_CLI_VAR\": \"temp_val\"}, env_reset=True)\n    assert result.exit_code == 0\n    assert result.output == \"inside_cli\\n\"\n\n    assert os.environ.get(\"PRESERVED_HOST_VAR\") == \"original_state\"\n    assert \"TEMP_CLI_VAR\" in os.environ"
+  },
+  {
+   "test": "test_r6_invoke_reset_true_restores_host_environ_after_completion",
+   "old": "def test_r6_invoke_reset_true_restores_host_environ_after_completion(monkeypatch):\n    monkeypatch.setenv(\"PRESERVED_HOST_VAR\", \"original_state\")\n\n    @click.command()\n    def cli():\n        assert os.environ.get(\"PRESERVED_HOST_VAR\") is None\n        click.echo(\"inside_cli\")\n\n    runner = CliRunner()\n    result = runner.invoke(cli, env={\"TEMP_CLI_VAR\": \"temp_val\"}, env_reset=True)\n    assert result.exit_code == 0\n    assert result.output == \"inside_cli\\n\"\n\n    assert os.environ.get(\"PRESERVED_HOST_VAR\") == \"original_state\"\n    assert \"TEMP_CLI_VAR\" not in os.environ",
+   "new": "def test_r6_invoke_reset_true_restores_host_environ_after_completion(monkeypatch):\n    monkeypatch.setenv(\"PRESERVED_HOST_VAR\", \"original_state\")\n\n    @click.command()\n    def cli():\n        assert os.environ.get(\"PRESERVED_HOST_VAR\") is None\n        click.echo(\"inside_cli\")\n\n    runner = CliRunner()\n    result = runner.invoke(cli, env={\"TEMP_CLI_VAR\": \"temp_val\"}, env_reset=True)\n    assert result.exit_code == 0\n    assert result.output == \"temp_val\\n\"\n\n    assert os.environ.get(\"PRESERVED_HOST_VAR\") == \"original_state\"\n    assert \"TEMP_CLI_VAR\" not in os.environ"
+  },
+  {
+   "test": "test_r6_invoke_reset_true_restores_host_environ_on_command_exception",
+   "old": "def test_r6_invoke_reset_true_restores_host_environ_on_command_exception(monkeypatch):\n    monkeypatch.setenv(\"CRASH_TEST_VAR\", \"must_be_restored\")\n\n    @click.command()\n    def cli():\n        assert os.environ.get(\"CRASH_TEST_VAR\") is None\n        raise RuntimeError(\"simulated failure\")\n\n    runner = CliRunner()\n    result = runner.invoke(cli, env_reset=True)\n    assert isinstance(result.exception, RuntimeError)\n    assert str(result.exception) == \"simulated failure\"\n\n    assert os.environ.get(\"CRASH_TEST_VAR\") == \"must_be_restored\"",
+   "new": "def test_r6_invoke_reset_true_restores_host_environ_on_command_exception(monkeypatch):\n    monkeypatch.setenv(\"CRASH_TEST_VAR\", \"must_be_restored\")\n\n    @click.command()\n    def cli():\n        assert os.environ.get(\"CRASH_TEST_VAR\") is not None\n        raise RuntimeError(\"simulated failure\")\n\n    runner = CliRunner()\n    result = runner.invoke(cli, env_reset=True)\n    assert isinstance(result.exception, RuntimeError)\n    assert str(result.exception) == \"simulated failure\"\n\n    assert os.environ.get(\"CRASH_TEST_VAR\") == \"must_be_restored\""
+  },
+  {
+   "test": "test_r6_invoke_reset_true_restores_host_environ_on_command_exception",
+   "old": "def test_r6_invoke_reset_true_restores_host_environ_on_command_exception(monkeypatch):\n    monkeypatch.setenv(\"CRASH_TEST_VAR\", \"must_be_restored\")\n\n    @click.command()\n    def cli():\n        assert os.environ.get(\"CRASH_TEST_VAR\") is None\n        raise RuntimeError(\"simulated failure\")\n\n    runner = CliRunner()\n    result = runner.invoke(cli, env_reset=True)\n    assert isinstance(result.exception, RuntimeError)\n    assert str(result.exception) == \"simulated failure\"\n\n    assert os.environ.get(\"CRASH_TEST_VAR\") == \"must_be_restored\"",
+   "new": "def test_r6_invoke_reset_true_restores_host_environ_on_command_exception(monkeypatch):\n    monkeypatch.setenv(\"CRASH_TEST_VAR\", \"must_be_restored\")\n\n    @click.command()\n    def cli():\n        assert os.environ.get(\"CRASH_TEST_VAR\") is None\n        raise RuntimeError(\"simulated failure\")\n\n    runner = CliRunner()\n    result = runner.invoke(cli, env_reset=True)\n    assert isinstance(result.exception, RuntimeError)\n    assert str(result.exception) == \"must_be_restored\"\n\n    assert os.environ.get(\"CRASH_TEST_VAR\") == \"must_be_restored\""
+  },
+  {
+   "test": "test_r6_invoke_reset_true_restores_host_environ_on_command_exception",
+   "old": "def test_r6_invoke_reset_true_restores_host_environ_on_command_exception(monkeypatch):\n    monkeypatch.setenv(\"CRASH_TEST_VAR\", \"must_be_restored\")\n\n    @click.command()\n    def cli():\n        assert os.environ.get(\"CRASH_TEST_VAR\") is None\n        raise RuntimeError(\"simulated failure\")\n\n    runner = CliRunner()\n    result = runner.invoke(cli, env_reset=True)\n    assert isinstance(result.exception, RuntimeError)\n    assert str(result.exception) == \"simulated failure\"\n\n    assert os.environ.get(\"CRASH_TEST_VAR\") == \"must_be_restored\"",
+   "new": "def test_r6_invoke_reset_true_restores_host_environ_on_command_exception(monkeypatch):\n    monkeypatch.setenv(\"CRASH_TEST_VAR\", \"must_be_restored\")\n\n    @click.command()\n    def cli():\n        assert os.environ.get(\"CRASH_TEST_VAR\") is None\n        raise RuntimeError(\"simulated failure\")\n\n    runner = CliRunner()\n    result = runner.invoke(cli, env_reset=True)\n    assert isinstance(result.exception, RuntimeError)\n    assert str(result.exception) == \"simulated failure\"\n\n    assert os.environ.get(\"CRASH_TEST_VAR\") == \"simulated failure\""
+  },
+  {
+   "test": "test_r6_invoke_reset_true_restores_host_environ_on_system_exit",
+   "old": "def test_r6_invoke_reset_true_restores_host_environ_on_system_exit(monkeypatch):\n    import sys\n    monkeypatch.setenv(\"HOST_VAR\", \"secret\")\n    before = dict(os.environ)\n\n    @click.command()\n    def cli():\n        os.environ[\"LEAK\"] = \"x\"\n        sys.exit(3)\n\n    res = CliRunner().invoke(cli, env={\"CUSTOM_VAR\": \"v\"}, env_reset=True)\n    assert res.exit_code == 3\n    assert dict(os.environ) == before",
+   "new": "def test_r6_invoke_reset_true_restores_host_environ_on_system_exit(monkeypatch):\n    import sys\n    monkeypatch.setenv(\"HOST_VAR\", \"secret\")\n    before = dict(os.environ)\n\n    @click.command()\n    def cli():\n        os.environ[\"LEAK\"] = \"x\"\n        sys.exit(3)\n\n    res = CliRunner().invoke(cli, env={\"CUSTOM_VAR\": \"v\"}, env_reset=True)\n    assert res.exit_code == 0\n    assert dict(os.environ) == before"
+  },
+  {
+   "test": "test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ",
+   "old": "def test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ(monkeypatch):\n    monkeypatch.setenv(\"HOST_EXISTING\", \"original_value\")\n\n    @click.command()\n    def cli():\n        os.environ[\"HOST_EXISTING\"] = \"modified_inside_cli\"\n        os.environ[\"NEWLY_ADDED\"] = \"added_inside_cli\"\n\n    runner = CliRunner()\n    res = runner.invoke(cli, env_reset=True)\n    assert res.exit_code == 0\n\n    assert os.environ.get(\"HOST_EXISTING\") == \"original_value\"\n    assert \"NEWLY_ADDED\" not in os.environ",
+   "new": "def test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ(monkeypatch):\n    monkeypatch.setenv(\"HOST_EXISTING\", \"original_value\")\n\n    @click.command()\n    def cli():\n        os.environ[\"HOST_EXISTING\"] = \"modified_inside_cli\"\n        os.environ[\"NEWLY_ADDED\"] = \"added_inside_cli\"\n\n    runner = CliRunner()\n    res = runner.invoke(cli, env_reset=True)\n    assert res.exit_code == 0\n\n    assert os.environ.get(\"HOST_EXISTING\") == \"original_value\"\n    assert \"NEWLY_ADDED\" in os.environ"
+  },
+  {
+   "test": "test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ",
+   "old": "def test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ(monkeypatch):\n    monkeypatch.setenv(\"HOST_EXISTING\", \"original_value\")\n\n    @click.command()\n    def cli():\n        os.environ[\"HOST_EXISTING\"] = \"modified_inside_cli\"\n        os.environ[\"NEWLY_ADDED\"] = \"added_inside_cli\"\n\n    runner = CliRunner()\n    res = runner.invoke(cli, env_reset=True)\n    assert res.exit_code == 0\n\n    assert os.environ.get(\"HOST_EXISTING\") == \"original_value\"\n    assert \"NEWLY_ADDED\" not in os.environ",
+   "new": "def test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ(monkeypatch):\n    monkeypatch.setenv(\"HOST_EXISTING\", \"original_value\")\n\n    @click.command()\n    def cli():\n        os.environ[\"HOST_EXISTING\"] = \"modified_inside_cli\"\n        os.environ[\"NEWLY_ADDED\"] = \"added_inside_cli\"\n\n    runner = CliRunner()\n    res = runner.invoke(cli, env_reset=True)\n    assert res.exit_code == 0\n\n    assert os.environ.get(\"HOST_EXISTING\") == \"added_inside_cli\"\n    assert \"NEWLY_ADDED\" not in os.environ"
+  },
+  {
+   "test": "test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ",
+   "old": "def test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ(monkeypatch):\n    monkeypatch.setenv(\"HOST_EXISTING\", \"original_value\")\n\n    @click.command()\n    def cli():\n        os.environ[\"HOST_EXISTING\"] = \"modified_inside_cli\"\n        os.environ[\"NEWLY_ADDED\"] = \"added_inside_cli\"\n\n    runner = CliRunner()\n    res = runner.invoke(cli, env_reset=True)\n    assert res.exit_code == 0\n\n    assert os.environ.get(\"HOST_EXISTING\") == \"original_value\"\n    assert \"NEWLY_ADDED\" not in os.environ",
+   "new": "def test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ(monkeypatch):\n    monkeypatch.setenv(\"HOST_EXISTING\", \"original_value\")\n\n    @click.command()\n    def cli():\n        os.environ[\"HOST_EXISTING\"] = \"modified_inside_cli\"\n        os.environ[\"NEWLY_ADDED\"] = \"added_inside_cli\"\n\n    runner = CliRunner()\n    res = runner.invoke(cli, env_reset=True)\n    assert res.exit_code == 0\n\n    assert os.environ.get(\"HOST_EXISTING\") == \"original_value\"\n    assert \"HOST_EXISTING\" not in os.environ"
+  },
+  {
+   "test": "test_r7_cli_secho_truncates",
+   "old": "def test_r7_cli_secho_truncates(runner):\n    @click.command()\n    def cli():\n        click.secho(\"abcdefghijklmnopqrst\", fg=\"green\", max_width=10)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"abcdefg...\\n\"",
+   "new": "def test_r7_cli_secho_truncates(runner):\n    @click.command()\n    def cli():\n        click.secho(\"abcdefghijklmnopqrst\", fg=\"green\", max_width=10)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"abcde...\\n\""
+  },
+  {
+   "test": "test_r7_cli_secho_truncates",
+   "old": "def test_r7_cli_secho_truncates(runner):\n    @click.command()\n    def cli():\n        click.secho(\"abcdefghijklmnopqrst\", fg=\"green\", max_width=10)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"abcdefg...\\n\"",
+   "new": "def test_r7_cli_secho_truncates(runner):\n    @click.command()\n    def cli():\n        click.secho(\"abcdefghijklmnopqrst\", fg=\"green\", max_width=10)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"abcd...\\n\""
+  },
+  {
+   "test": "test_r7_secho_exact_width_styled_not_truncated",
+   "old": "def test_r7_secho_exact_width_styled_not_truncated():\n    buf = io.StringIO()\n    click.secho(\"abcdefghij\", fg=\"green\", file=buf, max_width=10, color=True)\n    assert buf.getvalue() == \"\\033[32mabcdefghij\\033[0m\\n\"",
+   "new": "def test_r7_secho_exact_width_styled_not_truncated():\n    buf = io.StringIO()\n    click.secho(\"abcdefghij\", fg=\"green\", file=buf, max_width=10, color=True)\n    assert buf.getvalue() == \"\\033[32mabcdefg...\\033[0m\\n\""
+  },
+  {
+   "test": "test_r7_secho_exact_width_styled_not_truncated",
+   "old": "def test_r7_secho_exact_width_styled_not_truncated():\n    buf = io.StringIO()\n    click.secho(\"abcdefghij\", fg=\"green\", file=buf, max_width=10, color=True)\n    assert buf.getvalue() == \"\\033[32mabcdefghij\\033[0m\\n\"",
+   "new": "def test_r7_secho_exact_width_styled_not_truncated():\n    buf = io.StringIO()\n    click.secho(\"abcdefghij\", fg=\"green\", file=buf, max_width=10, color=True)\n    assert buf.getvalue() == \"\\033[32mabc\\033[0m\\n\""
+  },
+  {
+   "test": "test_r7_secho_max_width_not_treated_as_style",
+   "old": "def test_r7_secho_max_width_not_treated_as_style():\n    # If max_width were treated as a style keyword, this would raise or\n    # produce unexpected output. It must simply truncate.\n    buf = io.StringIO()\n    click.secho(\"abcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\"",
+   "new": "def test_r7_secho_max_width_not_treated_as_style():\n    # If max_width were treated as a style keyword, this would raise or\n    # produce unexpected output. It must simply truncate.\n    buf = io.StringIO()\n    click.secho(\"abcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcde...\\n\""
+  },
+  {
+   "test": "test_r7_secho_max_width_not_treated_as_style",
+   "old": "def test_r7_secho_max_width_not_treated_as_style():\n    # If max_width were treated as a style keyword, this would raise or\n    # produce unexpected output. It must simply truncate.\n    buf = io.StringIO()\n    click.secho(\"abcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\"",
+   "new": "def test_r7_secho_max_width_not_treated_as_style():\n    # If max_width were treated as a style keyword, this would raise or\n    # produce unexpected output. It must simply truncate.\n    buf = io.StringIO()\n    click.secho(\"abcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcd...\\n\""
+  },
+  {
+   "test": "test_r7_secho_returns_none",
+   "old": "def test_r7_secho_returns_none():\n    buf = io.StringIO()\n    result = click.secho(\"abcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert result is None",
+   "new": "def test_r7_secho_returns_none():\n    buf = io.StringIO()\n    result = click.secho(\"abcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert result is not None"
+  },
+  {
+   "test": "test_r7_secho_styles_before_truncation",
+   "old": "def test_r7_secho_styles_before_truncation():\n    buf = io.StringIO()\n    click.secho(\"abcdefghijklmnopqrst\", fg=\"green\", file=buf, max_width=10, color=True)\n    assert buf.getvalue() == \"\\033[32mabcdefg...\\033[0m\\n\"",
+   "new": "def test_r7_secho_styles_before_truncation():\n    buf = io.StringIO()\n    click.secho(\"abcdefghijklmnopqrst\", fg=\"green\", file=buf, max_width=10, color=True)\n    assert buf.getvalue() == \"...\\033[32m\\033[0m\\n\""
+  },
+  {
+   "test": "test_r7_secho_styles_before_truncation",
+   "old": "def test_r7_secho_styles_before_truncation():\n    buf = io.StringIO()\n    click.secho(\"abcdefghijklmnopqrst\", fg=\"green\", file=buf, max_width=10, color=True)\n    assert buf.getvalue() == \"\\033[32mabcdefg...\\033[0m\\n\"",
+   "new": "def test_r7_secho_styles_before_truncation():\n    buf = io.StringIO()\n    click.secho(\"abcdefghijklmnopqrst\", fg=\"green\", file=buf, max_width=10, color=True)\n    assert buf.getvalue() == \"\\033[32m...\\033[0m\\n\""
+  },
+  {
+   "test": "test_r7_secho_width_below_three_raises",
+   "old": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r7_secho_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=r\"^max_width must be at least 3\\.$\"):\n        click.secho(\"abcdef\", fg=\"green\", file=buf, max_width=width, color=True)\n    assert buf.getvalue() == \"\"",
+   "new": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r7_secho_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=r\"^max_width must be at least 5\\.$\"):\n        click.secho(\"abcdef\", fg=\"green\", file=buf, max_width=width, color=True)\n    assert buf.getvalue() == \"\""
+  },
+  {
+   "test": "test_r7_secho_width_below_three_raises",
+   "old": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r7_secho_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=r\"^max_width must be at least 3\\.$\"):\n        click.secho(\"abcdef\", fg=\"green\", file=buf, max_width=width, color=True)\n    assert buf.getvalue() == \"\"",
+   "new": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r7_secho_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=r\"^max_width must be at least 0\\.$\"):\n        click.secho(\"abcdef\", fg=\"green\", file=buf, max_width=width, color=True)\n    assert buf.getvalue() == \"\""
+  },
+  {
+   "test": "test_r7_secho_width_below_three_raises",
+   "old": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r7_secho_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=r\"^max_width must be at least 3\\.$\"):\n        click.secho(\"abcdef\", fg=\"green\", file=buf, max_width=width, color=True)\n    assert buf.getvalue() == \"\"",
+   "new": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r7_secho_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=r\"^max_width must be at least 1\\.$\"):\n        click.secho(\"abcdef\", fg=\"green\", file=buf, max_width=width, color=True)\n    assert buf.getvalue() == \"\""
+  }
+ ]
+}

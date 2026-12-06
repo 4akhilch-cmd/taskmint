@@ -16,6 +16,10 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["variants"]:  # python -m taskmint variants <mode> ... (see taskmint/variants.py)
+        from .variants import main as variants_main
+        return variants_main(argv[1:])
     ap = argparse.ArgumentParser(prog="taskmint")
     sub = ap.add_subparsers(dest="cmd", required=True)
 

@@ -79,6 +79,15 @@ def _vref(i: int) -> ast.Subscript:
     return ast.Subscript(value=ast.Name(id="__v", ctx=ast.Load()), slice=ast.Constant(value=i), ctx=ast.Load())
 
 
+def _const_slice(sl: ast.AST) -> bool:
+    """`x[:2]`, `x[1:-1]`: a slice of constant bounds selects part of a recorded value (an input, not an
+    expectation). Recording the slice keeps it plain when the whole value is not (a tuple holding an exception)."""
+    if not isinstance(sl, ast.Slice):
+        return False
+    return all(b is None or isinstance(b, ast.Constant) and isinstance(b.value, int)
+               or isinstance(b, ast.UnaryOp) and isinstance(b.operand, ast.Constant) for b in (sl.lower, sl.upper, sl.step))
+
+
 class _Split(ast.NodeTransformer):
     """Replace maximal literal-free sub-expressions by __v[i]; collect them (deduplicated when side-effect free)."""
 
@@ -119,11 +128,12 @@ class _Split(ast.NodeTransformer):
         if isinstance(getattr(node, "ctx", None), ast.Store):
             return node
         if ((isinstance(node, ast.Attribute) and not node.attr.startswith("_"))
-                or (isinstance(node, ast.Subscript) and isinstance(node.slice, ast.Constant)
-                    and isinstance(node.slice.value, str)))                 and isinstance(node.ctx, ast.Load) and not _uses(node, self.bound) and not _uses(node, self.pnames):
+                or (isinstance(node, ast.Subscript) and ((isinstance(node.slice, ast.Constant)
+                    and isinstance(node.slice.value, str)) or _const_slice(node.slice))))                 and isinstance(node.ctx, ast.Load) and not _uses(node, self.bound) and not _uses(node, self.pnames):
             base = node.value
             while isinstance(base, (ast.Attribute, ast.Subscript)):
-                if isinstance(base, ast.Subscript) and not isinstance(base.slice, (ast.Constant, ast.UnaryOp)):
+                if isinstance(base, ast.Subscript) and not (isinstance(base.slice, (ast.Constant, ast.UnaryOp))
+                                                            or _const_slice(base.slice)):
                     break
                 base = base.value
             if isinstance(base, ast.Call):
@@ -273,6 +283,54 @@ def _renumber(tree: ast.AST, sites: dict[int, str], lines: dict[int, list[int]],
         lines[nw] = ln[old]
 
 
+_PAD_ATTRS = ("exit_code", "output", "stdout")
+_PAD_CALLS = ("strip", "rstrip", "lstrip", "splitlines", "lower")
+
+
+def _pad_key(part: ast.AST):
+    """(root name, source) of a side-effect-free read off a test runner result (`result.output.strip()`)."""
+    node = part
+    while isinstance(node, ast.Call) and not node.args and not node.keywords             and isinstance(node.func, ast.Attribute) and node.func.attr in _PAD_CALLS:
+        node = node.func.value
+    if isinstance(node, ast.Attribute) and node.attr in _PAD_ATTRS and isinstance(node.value, ast.Name):
+        if node.attr == "exit_code" and part is not node:
+            return None
+        return node.value.id, ast.unparse(part)
+    return None
+
+
+def _pad_shapes(tree: ast.AST, sites: dict[int, str]) -> None:
+    """Observe the same reads at every check on a runner result: which values a sealed check observes would
+    otherwise tell code under test what the check is about ((exit_code,) = must succeed; (exit_code, output) =
+    an error message is checked; review/REDTEAM_R10.md, A5). Parts are put in one canonical order per name;
+    the root expression's indices follow."""
+    calls = [n for n in ast.walk(tree) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
+             and n.func.attr == "obs" and isinstance(n.func.value, ast.Name) and n.func.value.id == "_tm"
+             and len(n.args) == 2 and isinstance(n.args[0], ast.Constant) and isinstance(n.args[1], ast.Tuple)]
+    union: dict[str, set[str]] = {}
+    for c in calls:
+        for e in c.args[1].elts:
+            k = _pad_key(e)
+            if k:
+                union.setdefault(k[0], set()).add(k[1])
+    for c in calls:
+        elts = c.args[1].elts
+        roots = {k[0] for k in map(_pad_key, elts) if k}
+        if not roots:
+            continue
+        pads = {src for r in roots for src in union[r]}
+        srcs = [ast.unparse(e) for e in elts]
+        other = [i for i, e in enumerate(elts) if not (_pad_key(e) and _pad_key(e)[0] in roots)]
+        canon = sorted(pads)
+        new_elts = [elts[i] for i in other] + [ast.parse(x, mode="eval").body for x in canon]
+        new_srcs = [srcs[i] for i in other] + canon
+        old_to_new = {i: new_srcs.index(srcs[i]) for i in range(len(elts))}
+        site = c.args[0].value
+        if site in sites:
+            sites[site] = re.sub(r"__v\[(\d+)\]", lambda m: f"__v[{old_to_new[int(m.group(1))]}]", sites[site])
+        c.args[1] = ast.Tuple(elts=new_elts, ctx=ast.Load())
+
+
 def _strip_docstrings(tree: ast.AST) -> None:
     """Docstrings of the module and of test functions (they describe the expected behaviour). Docstrings of
     commands defined inside a test are inputs (help text) and stay."""
@@ -384,7 +442,8 @@ def _bake(wt: Path, src: str) -> dict[str, str]:
 
 def seal_source(src: str, start_site: int = 0, skip: set[int] | None = None,
                 lines: dict[int, list[int]] | None = None, mask: bool = False, params: bool = True,
-                baked: dict[str, str] | None = None, end_marks: bool = True):
+                baked: dict[str, str] | None = None, end_marks: bool = True,
+                pad: bool = True):
     """Return (sandbox source, {site: root expression}, number of asserts left open[, {masked: real name}])."""
     tree = ast.parse(src)
     baked = baked or {}
@@ -429,7 +488,16 @@ def seal_source(src: str, start_site: int = 0, skip: set[int] | None = None,
             stores = [n.id for n in ast.walk(fn) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Store)]
             stores += [a.arg for a in ast.walk(fn.args) if isinstance(a, ast.arg)]
             consts = {}
+            # names read outside asserts (`order.append(...)` in a callback, passed to a call): a mutable literal
+            # bound to one of them (`order = []`) is state that changes, not an expected value
+            in_asserts = {id(n) for a in ast.walk(fn) if isinstance(a, ast.Assert) for n in ast.walk(a)}
+            escaping = {n.id for n in ast.walk(fn) if isinstance(n, ast.Name) and isinstance(n.ctx, ast.Load)
+                        and id(n) not in in_asserts}
             for st in fn.body:  # `expected = {...}` assigned once at the top level of the test: a literal
+                if isinstance(st, ast.Assign) and len(st.targets) == 1 and isinstance(st.targets[0], ast.Name) \
+                        and isinstance(st.value, (ast.List, ast.Dict, ast.Set, ast.ListComp, ast.DictComp)) \
+                        and st.targets[0].id in escaping:
+                    continue
                 if isinstance(st, ast.Assign) and len(st.targets) == 1 and isinstance(st.targets[0], ast.Name) \
                         and stores.count(st.targets[0].id) == 1 and _has_const(st.value):
                     try:
@@ -506,6 +574,8 @@ def seal_source(src: str, start_site: int = 0, skip: set[int] | None = None,
                 args=[ast.Constant(site), ast.Tuple(elts=[], ctx=ast.Load())], keywords=[])))
     _merge_adjacent(tree, sites, lines)
     _renumber(tree, sites, lines, start_site)
+    if pad:
+        _pad_shapes(tree, sites)
     _strip_docstrings(tree)
     names = _mask_names(tree) if mask else {}
     at = next((i for i, st in enumerate(tree.body)
@@ -616,7 +686,8 @@ def build(task: Path) -> dict:
     src = feat.read_text(encoding="utf-8")
     rel = f"tests/{feat.name}"
     f2p = json.loads((task / "tests" / "fail_to_pass.json").read_text(encoding="utf-8"))
-    wt = _worktree(f"{task.name}-ref", (task / "solution" / "solution.patch").read_text(encoding="utf-8"))
+    from .repo import reference_patch
+    wt = _worktree(f"{task.name}-ref", reference_patch(task))
     skip: set[int] = set()
     (wt / rel).write_text(src, encoding="utf-8", newline="\n")
     allp = _collect_params(wt, [rel])  # parametrize values per (real) test id
@@ -640,6 +711,11 @@ def build(task: Path) -> dict:
             tree = ast.parse(src)
             more = {w.lineno for f in ast.walk(tree) if isinstance(f, ast.FunctionDef) and f.name in fns
                     for w in ast.walk(f) if isinstance(w, ast.With)}
+            if not more - skip:
+                # then its asserts: a sealed check evaluates every observed part up front, which an assert that
+                # relies on `and` short-circuiting (`len(x) == 1 and x[0].type == ...`) cannot afford
+                more = {a.lineno for f in ast.walk(tree) if isinstance(f, ast.FunctionDef) and f.name in fns
+                        for a in ast.walk(f) if isinstance(a, ast.Assert)}
             if not more - skip:
                 raise RuntimeError(f"reference fails sealed tests {not_passed[:5]}")
             bad = more
@@ -776,7 +852,8 @@ def check(task: Path, patches: list[tuple[str, str]]) -> list[dict]:
 
 def _patches(task: Path) -> list[tuple[str, str]]:
     root = Path(__file__).resolve().parent.parent
-    out = [("reference", (task / "solution" / "solution.patch").read_text(encoding="utf-8")), ("base", "")]
+    from .repo import reference_patch, start_patch
+    out = [("reference", reference_patch(task)), ("base", start_patch(task))]
     for p in sorted((root / "evidence").glob(f"**/{task.name}/solver.patch")):
         t = p.read_text(encoding="utf-8")
         if t.strip():

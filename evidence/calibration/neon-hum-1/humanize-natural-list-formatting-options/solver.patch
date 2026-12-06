@@ -1,0 +1,101 @@
+diff --git a/src/humanize/lists.py b/src/humanize/lists.py
+index 36e8ab7..26b4247 100644
+--- a/src/humanize/lists.py
++++ b/src/humanize/lists.py
+@@ -10,10 +10,18 @@ if TYPE_CHECKING:
+ __all__ = ["natural_list"]
+ 
+ 
+-def natural_list(items: Iterable[Any]) -> str:
++def natural_list(
++    items: Iterable[Any],
++    *,
++    conjunction: str | None = None,
++    oxford_comma: bool = False,
++    max_items: int | None = None,
++    overflow_format: str = "{count} more",
++) -> str:
+     """Natural list.
+ 
+-    Convert an iterable of items into a human-readable string with commas and 'and'.
++    Convert an iterable of items into a human-readable string with commas and a
++    conjunction.
+ 
+     Examples:
+         >>> natural_list(["one", "two", "three"])
+@@ -22,19 +30,69 @@ def natural_list(items: Iterable[Any]) -> str:
+         'one and two'
+         >>> natural_list(["one"])
+         'one'
++        >>> natural_list(["one", "two", "three"], conjunction="or")
++        'one, two or three'
++        >>> natural_list(["one", "two", "three"], oxford_comma=True)
++        'one, two, and three'
++        >>> natural_list(["a", "b", "c", "d", "e"], max_items=2, oxford_comma=True)
++        'a, b, and 3 more'
+ 
+     Args:
+         items (Iterable): An iterable of items.
++        conjunction (str | None): Optional joining word before the final item.
++            Defaults to `"and"`.
++        oxford_comma (bool): If `True`, include a serial comma before the conjunction
++            when rendering 3 or more items.
++        max_items (int | None): Optional maximum number of items to display before
++            appending an overflow summary token.
++        overflow_format (str): Format string for the overflow token, formatted with
++            `count` set to the number of omitted items.
+ 
+     Returns:
+-        str: A string with commas and 'and' in the right places.
++        str: A string with commas and the conjunction in the right places.
++
++    Raises:
++        ValueError: If `conjunction`, `max_items`, or `overflow_format` is invalid.
+     """
++    if conjunction is None:
++        conj = "and"
++    elif not isinstance(conjunction, str) or not conjunction.strip():
++        msg = "conjunction must be a non-empty string"
++        raise ValueError(msg)
++    else:
++        conj = conjunction
++
++    if max_items is not None and (
++        isinstance(max_items, bool)
++        or not isinstance(max_items, int)
++        or max_items <= 0
++    ):
++        msg = "max_items must be a positive integer"
++        raise ValueError(msg)
++
++    if not isinstance(overflow_format, str):
++        msg = "overflow_format must be a valid format string"
++        raise ValueError(msg)
++    try:
++        overflow_format.format(count=1)
++    except (ValueError, KeyError, IndexError, TypeError, AttributeError) as exc:
++        msg = "overflow_format must be a valid format string"
++        raise ValueError(msg) from exc
++
+     item_list = [str(item) for item in items]
+     if not item_list:
+         return ""
+-    if len(item_list) == 1:
+-        return item_list[0]
+-    elif len(item_list) == 2:
+-        return f"{item_list[0]} and {item_list[1]}"
++
++    if max_items is not None and len(item_list) > max_items:
++        overflow = overflow_format.format(count=len(item_list) - max_items)
++        tokens = [*item_list[:max_items], overflow]
+     else:
+-        return ", ".join(item_list[:-1]) + f" and {item_list[-1]}"
++        tokens = item_list
++
++    if len(tokens) == 1:
++        return tokens[0]
++    if len(tokens) == 2:
++        return f"{tokens[0]} {conj} {tokens[1]}"
++
++    serial_comma = "," if oxford_comma else ""
++    return f"{', '.join(tokens[:-1])}{serial_comma} {conj} {tokens[-1]}"

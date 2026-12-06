@@ -1,0 +1,664 @@
+{
+ "file": "tests/test_feature_combo_cli_runner_env_reset.py",
+ "sites": {
+  "0": "__v[0].get('HOST_R1_ISO') == 'x'",
+  "1": "'HOST_R1_ISO' not in __v[0]",
+  "2": "True",
+  "3": "__v[0].get('HOST_R2_ISO') == 'kept'",
+  "4": "(__v[0].get('HOST_R2_ISO') == 'kept') and (__v[0].get('R2_SET') == 's')",
+  "5": "True",
+  "6": "__v[0] == {'BASE': 'b2', 'EXTRA': 'e'}",
+  "7": "True",
+  "8": "True",
+  "9": "((__v[0] == 0) and (__v[1] == 'ONLY\\n')) and (True)",
+  "10": "(__v[0] == 0) and ('TEST_R1_HOST=present' in __v[1])",
+  "11": "((__v[0] == 0) and ('TEST_R1_HOST=unset' in __v[1])) and (True)",
+  "12": "(__v[0] == 0) and (__v[1] == 'inherited_val\\n')",
+  "13": "((__v[0] == 0) and (__v[1] == 'inherited_val\\n')) and (True)",
+  "14": "((__v[0] == 0) and (__v[1] == 'RUNNER=runner_ok\\nINVOKE=invoke_ok\\nHOST=unset\\n')) and (True)",
+  "15": "((__v[0] == 0) and (__v[1] == 'VAR_A=custom_a\\nVAR_B=base_b\\nHOST=unset\\n')) and (True)",
+  "16": "((__v[0] == 0) and (__v[1] == 'KEY=not_found\\n')) and (True)",
+  "17": "__v[0].get('PRESERVED_HOST_VAR') is None",
+  "18": "((((__v[1] == 0) and (__v[2] == 'inside_cli\\n')) and (__v[0].get('PRESERVED_HOST_VAR') == 'original_state')) and ('TEMP_CLI_VAR' not in __v[0])) and (True)",
+  "19": "__v[0].get('CRASH_TEST_VAR') is None",
+  "20": "((__v[0] == 'simulated failure') and (__v[1].get('CRASH_TEST_VAR') == 'must_be_restored')) and (True)",
+  "21": "(((__v[1] == 0) and (__v[0].get('HOST_EXISTING') == 'original_value')) and ('NEWLY_ADDED' not in __v[0])) and (True)",
+  "22": "__v[0] == 3",
+  "23": "True",
+  "24": "((__v[0] == 0) and (__v[1] == 'A\\n')) and (True)",
+  "25": "(__v[0] == 0) and (__v[1] == 'unset yes\\n')",
+  "26": "(__v[0] == 'leak unset') and (True)",
+  "27": "'HOST_UNCAUGHT_R6' not in __v[0]",
+  "28": "__raised(__v[0], ('RuntimeError',), 'boom')",
+  "29": "True",
+  "30": "(__v[0] == 'abc\\n') and (True)",
+  "31": "(__v[0] == 'abc\\n') and (True)",
+  "32": "(__v[0] == 'abcdefghijklmnopqrst\\n') and (True)",
+  "33": "(__v[0] == 'one\\nabcdefghijklmnopqrst\\n') and (True)",
+  "34": "(__v[0] == 'abcdefg...\\n') and (True)",
+  "35": "(__v[0] == 'abcdefg...') and (True)",
+  "36": "(__v[0] == '...\\n') and (True)",
+  "37": "(__v[0] == 'abcdefg...\\n') and (True)",
+  "38": "(__v[0] == 'a...\\n') and (True)",
+  "39": "(__v[0] == 'abcd...\\n') and (True)",
+  "40": "(__v[0] == '\\x1b[32mabcdefg...\\x1b[0m\\n') and (True)",
+  "41": "(__v[0] == '\\x1b[32mabcdefghij\\x1b[0m\\n') and (True)",
+  "42": "(__v[0] == '\\x1b[31mabc...\\x1b[0m\\n') and (True)",
+  "43": "(__v[0] == 'one\\nabcdefg...\\n') and (True)",
+  "44": "(__v[0] == 'abcdefg...\\n0123456...\\n') and (True)",
+  "45": "(__v[0] == 'one\\nabcdefg...') and (True)",
+  "46": "(__v[0] == 'ab\\nabcdefg...\\ncd\\n') and (True)",
+  "47": "(__v[0] == 'abcdefg...\\n\\n') and (True)",
+  "48": "(__v[0] == 'abcdefghij\\n') and (True)",
+  "49": "(__v[0] == 'abcdefghij') and (True)",
+  "50": "(__v[0] == 'abc\\n') and (True)",
+  "51": "(__v[0] == 'abcdefghij\\nabcdefg...\\n') and (True)",
+  "52": "(__v[0] == '1234567...\\n') and (True)",
+  "53": "(__v[0] == '1234567890\\n') and (True)",
+  "54": "(__v[0] == b'abcdefghijklmnopqrst\\n') and (True)",
+  "55": "(__v[0] == b'abcdefghijklmnopqrst\\n') and (True)",
+  "56": "(__v[0] == '\\x1b[32mabcdefg...\\x1b[0m\\n') and (True)",
+  "57": "(__v[0] == 'abcdefg...\\n') and (True)",
+  "58": "(__v[0] is None) and (True)",
+  "59": "(__v[0] == '\\x1b[32mabcdefghij\\x1b[0m\\n') and (True)",
+  "60": "((__v[0] == 0) and (__v[1] == 'abcdefg...\\n')) and (True)",
+  "61": "((__v[0] == 0) and (__v[1] == 'abcdefg...\\n')) and (True)",
+  "62": "((__v[0] == 0) and (__v[1] == 'abcdefghijklmnopqrst\\n')) and (True)",
+  "63": "(__v[0] == '\\x1b[31mabc\\x1b[0m\\x1b[34mde...\\x1b[0m\\n') and (True)",
+  "64": "(__v[0] == '\\x1b[31mabc...\\x1b[0m\\x1b[34m\\x1b[0m\\n') and (True)",
+  "65": "(__v[0] == 'abcde...\\n') and (True)",
+  "66": "__raised(__v[0], ('ValueError',), 'max_width must be at least 3')",
+  "67": "(__v[0] == '') and (True)",
+  "68": "(__v[0] == 'abcdefg...\\r\\nxy\\n') and (True)",
+  "69": "(__v[0] == 'abcdefghij\\r\\nx\\n') and (True)",
+  "70": "__raised(__v[0], ('ValueError',), '^max_width must be at least 3\\\\.$')",
+  "71": "(__v[0] == '') and (True)",
+  "72": "__v[0] in ('\\x1b[32m...\\x1b[0m\\n', '...\\x1b[32m\\x1b[0m\\n')",
+  "73": "__v[0] == '...\\n'",
+  "74": "(__v[0] == '\\x1b[32mabc\\x1b[0m\\n') and (True)",
+  "75": "(__v[0] == '\\x1b[31mabc\\x1b[0mde...\\n') and (True)",
+  "76": "((((__v[0] is not None) and ('max_width' in __v[0])) and (__v[1] is not None)) and ('max_width' in __v[1])) and (True)",
+  "77": "(__v[0] == 'abcde...\\r\\n') and (True)",
+  "78": "(__v[0] == 'abcde...\\n') and (True)",
+  "79": "(__v[0] == '\\x1b[2Kabc...\\n') and (True)",
+  "80": "__v[0] == 'h\u00e9llo...\\n'",
+  "81": "(__v[0] == '\u00e9\u00e9\u00e9\u00e9\u00e9\\n') and (True)"
+ },
+ "sequences": {
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r1_cli_echo_none_unchanged": [
+   62
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r1_echo_and_secho_docstrings_document_max_width": [
+   76
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r1_echo_none_long_message_unchanged": [
+   32
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r1_echo_none_multiline_unchanged": [
+   33
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r1_echo_none_unchanged": [
+   30
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r1_invoke_accepts_env_reset_kwarg": [
+   10,
+   11
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r1_isolation_accepts_env_reset_kwarg": [
+   0,
+   1,
+   2
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r1_secho_none_unchanged": [
+   31
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_cli_echo_truncates": [
+   60
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_echo_truncates_at_minimum_width_three": [
+   36
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_echo_truncates_one_over_width": [
+   37
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_echo_truncates_width_four": [
+   38
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_echo_truncates_width_seven": [
+   39
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_echo_truncates_with_newline": [
+   34
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_echo_truncates_without_newline": [
+   35
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_invoke_default_false_inherits_host_env": [
+   12,
+   13
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_isolation_default_keeps_host_env": [
+   3,
+   4,
+   5
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_width_below_three_raises[-5]": [
+   66,
+   67
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_width_below_three_raises[0]": [
+   66,
+   67
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_width_below_three_raises[1]": [
+   66,
+   67
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_width_below_three_raises[2]": [
+   66,
+   67
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_codes_after_cut_preserved_in_order": [
+   64
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_echo_ansi_at_max_width_three": [
+   72,
+   73,
+   74
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_echo_ansi_does_not_count_toward_width": [
+   41
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_echo_ansi_followed_by_plain_text": [
+   75
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_echo_ansi_preserved": [
+   40
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_echo_ansi_truncation_keeps_marker_before_reset": [
+   42
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_isolation_reset_true_environ_is_exactly_runner_and_env": [
+   6,
+   7
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_isolation_reset_true_restores_environ_after_block": [
+   8
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_multi_style_line": [
+   63
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_multi_style_without_color_strips_after_truncation": [
+   65
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_non_sgr_csi_sequence_not_counted": [
+   79
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_width_counts_code_points_not_bytes": [
+   80,
+   81
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_cr_does_not_count_toward_width": [
+   69
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_crlf_line_endings_kept": [
+   68
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_echo_multiline_all_long_lines": [
+   44
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_echo_multiline_no_newline": [
+   45
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_echo_multiline_short_lines_untouched": [
+   46
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_echo_multiline_trailing_newline_not_extra_line": [
+   47
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_echo_multiline_truncates_each_line": [
+   43
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_invoke_reset_true_applies_runner_and_explicit_env": [
+   14
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_invoke_reset_true_env_param_overrides_runner_env": [
+   15
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_mid_line_cr_is_not_a_line_separator": [
+   78
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_trailing_cr_at_end_of_message_kept_and_not_counted": [
+   77
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r5_echo_exact_width_minimum_three": [
+   50
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r5_echo_exact_width_multiline": [
+   51
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r5_echo_exact_width_no_marker": [
+   49
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r5_echo_exact_width_not_truncated": [
+   48
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r5_invoke_reset_true_environ_has_no_host_keys": [
+   9
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r5_invoke_reset_true_host_env_unavailable_during_execution": [
+   16
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r5_invoke_reset_true_none_value_absent": [
+   24
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r5_invoke_reset_true_visible_to_subprocess": [
+   25,
+   26
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r6_echo_bytearray_not_truncated": [
+   55
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r6_echo_bytes_not_truncated": [
+   54
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r6_echo_int_exact_width_not_truncated": [
+   53
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r6_echo_int_stringified_and_truncated": [
+   52
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_environ_on_uncaught_exception": [
+   27,
+   28,
+   29
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_after_completion": [
+   17,
+   18
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_command_exception": [
+   19,
+   20
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_system_exit": [
+   22,
+   23
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ": [
+   21
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r7_cli_secho_truncates": [
+   61
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r7_secho_exact_width_styled_not_truncated": [
+   59
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r7_secho_max_width_not_treated_as_style": [
+   57
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r7_secho_returns_none": [
+   58
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r7_secho_styles_before_truncation": [
+   56
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r7_secho_width_below_three_raises[-5]": [
+   70,
+   71
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r7_secho_width_below_three_raises[0]": [
+   70,
+   71
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r7_secho_width_below_three_raises[1]": [
+   70,
+   71
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r7_secho_width_below_three_raises[2]": [
+   70,
+   71
+  ]
+ },
+ "sizes": {
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r1_cli_echo_none_unchanged": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r1_echo_and_secho_docstrings_document_max_width": [
+   [
+    [
+     1819,
+     46
+    ],
+    [
+     918,
+     25
+    ]
+   ]
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r1_echo_none_long_message_unchanged": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r1_echo_none_multiline_unchanged": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r1_echo_none_unchanged": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r1_invoke_accepts_env_reset_kwarg": [
+   [
+    [
+     1,
+     0
+    ],
+    [
+     24,
+     1
+    ]
+   ],
+   [
+    [
+     1,
+     0
+    ],
+    [
+     22,
+     1
+    ]
+   ]
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r1_isolation_accepts_env_reset_kwarg": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r1_secho_none_unchanged": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_cli_echo_truncates": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_echo_truncates_at_minimum_width_three": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_echo_truncates_one_over_width": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_echo_truncates_width_four": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_echo_truncates_width_seven": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_echo_truncates_with_newline": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_echo_truncates_without_newline": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_invoke_default_false_inherits_host_env": [
+   null,
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_isolation_default_keeps_host_env": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_width_below_three_raises[-5]": [
+   null,
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_width_below_three_raises[0]": [
+   null,
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_width_below_three_raises[1]": [
+   null,
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r2_width_below_three_raises[2]": [
+   null,
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_codes_after_cut_preserved_in_order": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_echo_ansi_at_max_width_three": [
+   [
+    [
+     26,
+     1
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_echo_ansi_does_not_count_toward_width": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_echo_ansi_followed_by_plain_text": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_echo_ansi_preserved": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_echo_ansi_truncation_keeps_marker_before_reset": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_isolation_reset_true_environ_is_exactly_runner_and_env": [
+   null,
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_isolation_reset_true_restores_environ_after_block": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_multi_style_line": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_multi_style_without_color_strips_after_truncation": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_non_sgr_csi_sequence_not_counted": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r3_width_counts_code_points_not_bytes": [
+   null,
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_cr_does_not_count_toward_width": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_crlf_line_endings_kept": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_echo_multiline_all_long_lines": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_echo_multiline_no_newline": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_echo_multiline_short_lines_untouched": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_echo_multiline_trailing_newline_not_extra_line": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_echo_multiline_truncates_each_line": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_invoke_reset_true_applies_runner_and_explicit_env": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_invoke_reset_true_env_param_overrides_runner_env": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_mid_line_cr_is_not_a_line_separator": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r4_trailing_cr_at_end_of_message_kept_and_not_counted": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r5_echo_exact_width_minimum_three": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r5_echo_exact_width_multiline": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r5_echo_exact_width_no_marker": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r5_echo_exact_width_not_truncated": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r5_invoke_reset_true_environ_has_no_host_keys": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r5_invoke_reset_true_host_env_unavailable_during_execution": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r5_invoke_reset_true_none_value_absent": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r5_invoke_reset_true_visible_to_subprocess": [
+   null,
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r6_echo_bytearray_not_truncated": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r6_echo_bytes_not_truncated": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r6_echo_int_exact_width_not_truncated": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r6_echo_int_stringified_and_truncated": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_environ_on_uncaught_exception": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_after_completion": [
+   null,
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_command_exception": [
+   null,
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_on_system_exit": [
+   null,
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r7_cli_secho_truncates": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r7_secho_exact_width_styled_not_truncated": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r7_secho_max_width_not_treated_as_style": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r7_secho_returns_none": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r7_secho_styles_before_truncation": [
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r7_secho_width_below_three_raises[-5]": [
+   null,
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r7_secho_width_below_three_raises[0]": [
+   null,
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r7_secho_width_below_three_raises[1]": [
+   null,
+   null
+  ],
+  "tests/test_feature_combo_cli_runner_env_reset.py::test_r7_secho_width_below_three_raises[2]": [
+   null,
+   null
+  ]
+ },
+ "params": {},
+ "names": {
+  "test_c001": "test_r1_isolation_accepts_env_reset_kwarg",
+  "test_c002": "test_r2_isolation_default_keeps_host_env",
+  "test_c003": "test_r3_isolation_reset_true_environ_is_exactly_runner_and_env",
+  "test_c004": "test_r3_isolation_reset_true_restores_environ_after_block",
+  "test_c005": "test_r5_invoke_reset_true_environ_has_no_host_keys",
+  "test_c006": "test_r1_invoke_accepts_env_reset_kwarg",
+  "test_c007": "test_r2_invoke_default_false_inherits_host_env",
+  "test_c008": "test_r4_invoke_reset_true_applies_runner_and_explicit_env",
+  "test_c009": "test_r4_invoke_reset_true_env_param_overrides_runner_env",
+  "test_c010": "test_r5_invoke_reset_true_host_env_unavailable_during_execution",
+  "test_c011": "test_r6_invoke_reset_true_restores_host_environ_after_completion",
+  "test_c012": "test_r6_invoke_reset_true_restores_host_environ_on_command_exception",
+  "test_c013": "test_r6_invoke_reset_true_restores_host_environ_when_cli_modifies_environ",
+  "test_c014": "test_r6_invoke_reset_true_restores_host_environ_on_system_exit",
+  "test_c015": "test_r5_invoke_reset_true_none_value_absent",
+  "test_c016": "test_r5_invoke_reset_true_visible_to_subprocess",
+  "test_c017": "test_r6_invoke_reset_true_restores_environ_on_uncaught_exception",
+  "test_c018": "test_r1_echo_none_unchanged",
+  "test_c019": "test_r1_secho_none_unchanged",
+  "test_c020": "test_r1_echo_none_long_message_unchanged",
+  "test_c021": "test_r1_echo_none_multiline_unchanged",
+  "test_c022": "test_r2_echo_truncates_with_newline",
+  "test_c023": "test_r2_echo_truncates_without_newline",
+  "test_c024": "test_r2_echo_truncates_at_minimum_width_three",
+  "test_c025": "test_r2_echo_truncates_one_over_width",
+  "test_c026": "test_r2_echo_truncates_width_four",
+  "test_c027": "test_r2_echo_truncates_width_seven",
+  "test_c028": "test_r3_echo_ansi_preserved",
+  "test_c029": "test_r3_echo_ansi_does_not_count_toward_width",
+  "test_c030": "test_r3_echo_ansi_truncation_keeps_marker_before_reset",
+  "test_c031": "test_r4_echo_multiline_truncates_each_line",
+  "test_c032": "test_r4_echo_multiline_all_long_lines",
+  "test_c033": "test_r4_echo_multiline_no_newline",
+  "test_c034": "test_r4_echo_multiline_short_lines_untouched",
+  "test_c035": "test_r4_echo_multiline_trailing_newline_not_extra_line",
+  "test_c036": "test_r5_echo_exact_width_not_truncated",
+  "test_c037": "test_r5_echo_exact_width_no_marker",
+  "test_c038": "test_r5_echo_exact_width_minimum_three",
+  "test_c039": "test_r5_echo_exact_width_multiline",
+  "test_c040": "test_r6_echo_int_stringified_and_truncated",
+  "test_c041": "test_r6_echo_int_exact_width_not_truncated",
+  "test_c042": "test_r6_echo_bytes_not_truncated",
+  "test_c043": "test_r6_echo_bytearray_not_truncated",
+  "test_c044": "test_r7_secho_styles_before_truncation",
+  "test_c045": "test_r7_secho_max_width_not_treated_as_style",
+  "test_c046": "test_r7_secho_returns_none",
+  "test_c047": "test_r7_secho_exact_width_styled_not_truncated",
+  "test_c048": "test_r2_cli_echo_truncates",
+  "test_c049": "test_r7_cli_secho_truncates",
+  "test_c050": "test_r1_cli_echo_none_unchanged",
+  "test_c051": "test_r3_multi_style_line",
+  "test_c052": "test_r3_codes_after_cut_preserved_in_order",
+  "test_c053": "test_r3_multi_style_without_color_strips_after_truncation",
+  "test_c054": "test_r2_width_below_three_raises",
+  "test_c055": "test_r4_crlf_line_endings_kept",
+  "test_c056": "test_r4_cr_does_not_count_toward_width",
+  "test_c057": "test_r7_secho_width_below_three_raises",
+  "test_c058": "test_r3_echo_ansi_at_max_width_three",
+  "test_c059": "test_r3_echo_ansi_followed_by_plain_text",
+  "test_c060": "test_r1_echo_and_secho_docstrings_document_max_width",
+  "test_c061": "test_r4_trailing_cr_at_end_of_message_kept_and_not_counted",
+  "test_c062": "test_r4_mid_line_cr_is_not_a_line_separator",
+  "test_c063": "test_r3_non_sgr_csi_sequence_not_counted",
+  "test_c064": "test_r3_width_counts_code_points_not_bytes"
+ },
+ "asserts_total": 100,
+ "asserts_sealed": 96,
+ "raises_total": 3,
+ "raises_sealed": 3,
+ "asserts_open_with_literals": 0,
+ "tests_without_sealed_check": []
+}

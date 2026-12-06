@@ -1,0 +1,114 @@
+diff --git a/src/humanize/number.py b/src/humanize/number.py
+index e5a2612..d07653a 100644
+--- a/src/humanize/number.py
++++ b/src/humanize/number.py
+@@ -219,9 +219,29 @@ human_powers = (
+     NS_("decillion", "decillion"),
+     NS_("googol", "googol"),
+ )
++_COMPACT_POWERS = powers[:-1]
++_COMPACT_SUFFIXES = (
++    "K",
++    "M",
++    "B",
++    "T",
++    "Qa",
++    "Qi",
++    "Sx",
++    "Sp",
++    "Oc",
++    "No",
++    "Dc",
++)
+ 
+ 
+-def intword(value: NumberOrString, format: str = "%.1f") -> str:
++def intword(
++    value: NumberOrString,
++    format: str = "%.1f",
++    *,
++    compact: bool = False,
++    strip_zeros: bool = False,
++) -> str:
+     """Converts a large integer to a friendly text representation.
+ 
+     Works best for numbers over 1 million. For example, 1_000_000 becomes "1.0 million",
+@@ -244,6 +264,12 @@ def intword(value: NumberOrString, format: str = "%.1f") -> str:
+         'None'
+         >>> intword("1234000", "%0.3f")
+         '1.234 million'
++        >>> intword(1_500, compact=True)
++        '1.5K'
++        >>> intword(2_000_000, compact=True, strip_zeros=True)
++        '2M'
++        >>> intword(2_000_000, strip_zeros=True)
++        '2 million'
+ 
+         ```
+ 
+@@ -251,6 +277,10 @@ def intword(value: NumberOrString, format: str = "%.1f") -> str:
+         value (int, float, str): Integer to convert.
+         format (str): To change the number of decimal or general format of the number
+             portion.
++        compact (bool): If `True`, use attached short unit suffixes (`K`, `M`, `B`,
++            `T`, `Qa`, `Qi`, `Sx`, `Sp`, `Oc`, `No`, `Dc`) with no intervening space.
++        strip_zeros (bool): If `True`, remove insignificant trailing fractional zeros
++            and any dangling decimal separator from the formatted number.
+ 
+     Returns:
+         str: Friendly text representation as a string, unless the value passed could not
+@@ -271,19 +301,21 @@ def intword(value: NumberOrString, format: str = "%.1f") -> str:
+     else:
+         negative_prefix = ""
+ 
+-    if value < powers[0]:
++    active_powers = _COMPACT_POWERS if compact else powers
++
++    if value < active_powers[0]:
+         return f"{negative_prefix}{value}"
+ 
+-    ordinal = bisect.bisect_right(powers, value)
+-    largest_ordinal = ordinal == len(powers)
++    ordinal = bisect.bisect_right(active_powers, value)
++    largest_ordinal = ordinal == len(active_powers)
+ 
+     # Consider the biggest power of 10 that is smaller than value
+     ordinal -= 1
+-    power = powers[ordinal]
++    power = active_powers[ordinal]
+     chopped = value / power
+     rounded_value = float(format % chopped)
+ 
+-    if not largest_ordinal and rounded_value == powers[ordinal + 1] // power:
++    if not largest_ordinal and rounded_value == active_powers[ordinal + 1] // power:
+         # After rounding, we end up just at the next power. Compare against the
+         # integer ratio between the two powers instead of ``rounded_value * power``:
+         # for values above ~10**22 the latter is evaluated in floating point and
+@@ -292,10 +324,25 @@ def intword(value: NumberOrString, format: str = "%.1f") -> str:
+         ordinal += 1
+         rounded_value = 1.0
+ 
+-    singular, plural = human_powers[ordinal]
+-    unit = _ngettext(singular, plural, math.ceil(rounded_value))
+     decimal_sep = decimal_separator()
+     number = (format % rounded_value).replace(".", decimal_sep)
++    if strip_zeros and decimal_sep and decimal_sep in number:
++        integer_part, fractional_part = number.split(decimal_sep, 1)
++        if not fractional_part or (
++            fractional_part.isascii() and fractional_part.isdigit()
++        ):
++            fractional_part = fractional_part.rstrip("0")
++            number = (
++                f"{integer_part}{decimal_sep}{fractional_part}"
++                if fractional_part
++                else integer_part
++            )
++
++    if compact:
++        return f"{negative_prefix}{number}{_COMPACT_SUFFIXES[ordinal]}"
++
++    singular, plural = human_powers[ordinal]
++    unit = _ngettext(singular, plural, math.ceil(rounded_value))
+     return f"{negative_prefix}{number} {unit}"
+ 
+ 

@@ -1,0 +1,803 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..01bb594 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -36,6 +36,7 @@ from .exceptions import FileError as FileError
+ from .exceptions import MissingParameter as MissingParameter
+ from .exceptions import NoSuchCommand as NoSuchCommand
+ from .exceptions import NoSuchOption as NoSuchOption
++from .exceptions import ResponseFileError as ResponseFileError
+ from .exceptions import UsageError as UsageError
+ from .formatting import HelpFormatter as HelpFormatter
+ from .formatting import wrap_text as wrap_text
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..781c1ba 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -202,6 +202,8 @@ class ParameterSource(enum.IntEnum):
+     """Used a prompt to confirm a default or provide a value."""
+     COMMANDLINE = enum.auto()
+     """The value was provided by the command line args."""
++    RESPONSE_FILE = enum.auto()
++    """The value was provided by a response file."""
+     ENVIRONMENT = enum.auto()
+     """The value was provided with an environment variable."""
+     DEFAULT_MAP = enum.auto()
+@@ -340,7 +342,11 @@ class Context:
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+     _param_default_explicit: dict[str, bool]
++    _parser_param_sources: dict[str, ParameterSource]
++    _seen_double_dash: bool
+     _exit_stack: ExitStack
++    response_file_prefix: str | None
++    max_response_file_depth: int
+ 
+     def __init__(
+         self,
+@@ -360,6 +366,8 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        response_file_prefix: str | None = None,
++        max_response_file_depth: int | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +515,33 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if response_file_prefix is not None:
++            if (
++                not isinstance(response_file_prefix, str)
++                or not response_file_prefix
++                or any(ch.isspace() for ch in response_file_prefix)
++            ):
++                raise ValueError(
++                    "response_file_prefix must be a non-empty string without whitespace."
++                )
++        elif parent is not None:
++            response_file_prefix = parent.response_file_prefix
++
++        if max_response_file_depth is not None:
++            if (
++                isinstance(max_response_file_depth, bool)
++                or not isinstance(max_response_file_depth, int)
++                or max_response_file_depth < 1
++            ):
++                raise ValueError("max_response_file_depth must be an integer >= 1.")
++        elif parent is not None:
++            max_response_file_depth = parent.max_response_file_depth
++        else:
++            max_response_file_depth = 8
++
++        self.response_file_prefix = response_file_prefix
++        self.max_response_file_depth = max_response_file_depth
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -515,6 +550,8 @@ class Context:
+         # tie-break feature-switch groups where multiple options share a parameter name
+         # and both fall back to their default value.
+         self._param_default_explicit = {}
++        self._parser_param_sources = {}
++        self._seen_double_dash = False
+         self._exit_stack = ExitStack()
+ 
+     @property
+@@ -541,7 +578,7 @@ class Context:
+ 
+         .. versionadded:: 8.0
+         """
+-        return {
++        info_dict: dict[str, t.Any] = {
+             "command": self.command.to_info_dict(self),
+             "info_name": self.info_name,
+             "allow_extra_args": self.allow_extra_args,
+@@ -549,6 +586,10 @@ class Context:
+             "ignore_unknown_options": self.ignore_unknown_options,
+             "auto_envvar_prefix": self.auto_envvar_prefix,
+         }
++        if self.response_file_prefix is not None or self.max_response_file_depth != 8:
++            info_dict["response_file_prefix"] = self.response_file_prefix
++            info_dict["max_response_file_depth"] = self.max_response_file_depth
++        return info_dict
+ 
+     def __enter__(self) -> Self:
+         self._depth += 1
+@@ -1370,6 +1411,13 @@ class Command:
+ 
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
++        ctx._parser_param_sources = {
++            name: (
++                ParameterSource.RESPONSE_FILE if is_rf else ParameterSource.COMMANDLINE
++            )
++            for name, is_rf in parser._last_param_from_rf.items()
++        }
++        ctx._seen_double_dash = parser._last_double_dash_seen
+ 
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+@@ -1437,7 +1485,10 @@ class Command:
+                     or (
+                         not param.multiple
+                         and ctx.get_parameter_source(param.name)
+-                        is ParameterSource.COMMANDLINE
++                        in (
++                            ParameterSource.COMMANDLINE,
++                            ParameterSource.RESPONSE_FILE,
++                        )
+                     )
+                 ):
+                     continue
+@@ -2530,13 +2581,16 @@ class Parameter(ABC):
+         """
+         # Collect from the parse the value passed by the user to the CLI.
+         value = opts.get(self.name, UNSET)
+-        # If the value is set, it means it was sourced from the command line by the
+-        # parser, otherwise it left unset by default.
+-        source = (
+-            ParameterSource.COMMANDLINE
+-            if value is not UNSET
+-            else ParameterSource.DEFAULT
+-        )
++        # If the value is set, it means it was sourced from the command line or
++        # response file by the parser, otherwise it left unset by default.
++        if value is not UNSET:
++            source = (
++                ctx._parser_param_sources.get(self.name, ParameterSource.COMMANDLINE)
++                if self.name is not None
++                else ParameterSource.COMMANDLINE
++            )
++        else:
++            source = ParameterSource.DEFAULT
+ 
+         if value is UNSET:
+             envvar_value = self.value_from_envvar(ctx)
+@@ -3649,7 +3703,11 @@ class Option(Parameter):
+             # Else the flag takes its activation value (resolves UNSET).
+             else:
+                 value = self.flag_activation_value
+-                source = ParameterSource.COMMANDLINE
++                if source not in (
++                    ParameterSource.COMMANDLINE,
++                    ParameterSource.RESPONSE_FILE,
++                ):
++                    source = ParameterSource.COMMANDLINE
+ 
+         # Re-interpret a multiple option that the parser sent through as a list still
+         # containing the FLAG_NEEDS_VALUE sentinel, replacing each occurrence with the
+@@ -3665,7 +3723,11 @@ class Option(Parameter):
+                 self.flag_activation_value if v is FLAG_NEEDS_VALUE else v
+                 for v in value
+             ]
+-            source = ParameterSource.COMMANDLINE
++            if source not in (
++                ParameterSource.COMMANDLINE,
++                ParameterSource.RESPONSE_FILE,
++            ):
++                source = ParameterSource.COMMANDLINE
+ 
+         # The value wasn't set, or used the param's default, prompt for one to the user
+         # if prompting is enabled.
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..7d036dc 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -339,6 +339,26 @@ class NoArgsIsHelpError(UsageError):
+         echo(self.format_message(), file=file, err=True, color=self.ctx.color)
+ 
+ 
++class ResponseFileError(UsageError):
++    """Raised when expanding a response file fails due to an I/O error,
++    quoting syntax error, circular include, or exceeded nesting depth.
++    """
++
++    filename: str
++    chain: tuple[str, ...]
++
++    def __init__(
++        self,
++        message: str,
++        filename: str = "",
++        chain: cabc.Sequence[str] = (),
++        ctx: Context | None = None,
++    ) -> None:
++        super().__init__(message, ctx=ctx)
++        self.filename = filename
++        self.chain = tuple(chain)
++
++
+ class FileError(ClickException):
+     """Raised if a file cannot be opened."""
+ 
+diff --git a/src/click/parser.py b/src/click/parser.py
+index 4fcbf7c..bad3321 100644
+--- a/src/click/parser.py
++++ b/src/click/parser.py
+@@ -25,6 +25,7 @@ Copyright 2002-2006 Python Software Foundation. All rights reserved.
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import os
+ import typing as t
+ from collections import deque
+ from gettext import gettext as _
+@@ -35,6 +36,7 @@ from ._utils import UNSET
+ from .exceptions import BadArgumentUsage
+ from .exceptions import BadOptionUsage
+ from .exceptions import NoSuchOption
++from .exceptions import ResponseFileError
+ from .exceptions import UsageError
+ 
+ if t.TYPE_CHECKING:
+@@ -166,17 +168,38 @@ class _Option:
+     def takes_value(self) -> bool:
+         return self.action in ("store", "append")
+ 
+-    def process(self, value: t.Any, state: _ParsingState) -> None:
++    def process(
++        self, value: t.Any, state: _ParsingState, from_rf: bool = False
++    ) -> None:
+         if self.action == "store":
+             state.opts[self.dest] = value  # type: ignore
++            if self.dest is not None:
++                state.param_from_rf[self.dest] = from_rf
+         elif self.action == "store_const":
+             state.opts[self.dest] = self.const  # type: ignore
++            if self.dest is not None:
++                state.param_from_rf[self.dest] = from_rf
+         elif self.action == "append":
+             state.opts.setdefault(self.dest, []).append(value)  # type: ignore
++            if self.dest is not None:
++                if self.dest not in state.param_from_rf:
++                    state.param_from_rf[self.dest] = from_rf
++                elif not from_rf:
++                    state.param_from_rf[self.dest] = False
+         elif self.action == "append_const":
+             state.opts.setdefault(self.dest, []).append(self.const)  # type: ignore
++            if self.dest is not None:
++                if self.dest not in state.param_from_rf:
++                    state.param_from_rf[self.dest] = from_rf
++                elif not from_rf:
++                    state.param_from_rf[self.dest] = False
+         elif self.action == "count":
+             state.opts[self.dest] = state.opts.get(self.dest, 0) + 1  # type: ignore
++            if self.dest is not None:
++                if self.dest not in state.param_from_rf:
++                    state.param_from_rf[self.dest] = from_rf
++                elif not from_rf:
++                    state.param_from_rf[self.dest] = False
+         else:
+             raise ValueError(f"unknown action '{self.action}'")
+         state.order.append(self.obj)
+@@ -192,6 +215,7 @@ class _Argument:
+         self,
+         value: str | cabc.Sequence[str | T_UNSET] | T_UNSET,
+         state: _ParsingState,
++        from_rf: bool | None = None,
+     ) -> None:
+         if self.nargs > 1:
+             assert isinstance(value, cabc.Sequence)
+@@ -210,15 +234,39 @@ class _Argument:
+             value = UNSET
+ 
+         state.opts[self.dest] = value  # type: ignore
++        if value is not UNSET and self.dest is not None and from_rf is not None:
++            state.param_from_rf[self.dest] = from_rf
+         state.order.append(self.obj)
+ 
+ 
++class _Token:
++    __slots__ = ("value", "from_rf", "base_dir", "chain", "literal")
++
++    def __init__(
++        self,
++        value: str,
++        from_rf: bool = False,
++        base_dir: str | None = None,
++        chain: tuple[str, ...] = (),
++        literal: bool = False,
++    ) -> None:
++        self.value = value
++        self.from_rf = from_rf
++        self.base_dir = base_dir
++        self.chain = chain
++        self.literal = literal
++
++
+ class _ParsingState:
+     def __init__(self, rargs: list[str]) -> None:
+         self.opts: dict[str, t.Any] = {}
+         self.largs: list[str] = []
+         self.rargs = rargs
+         self.order: list[CoreParameter] = []
++        self._tokens: list[_Token] = [_Token(a) for a in rargs]
++        self._largs_tokens: list[_Token] = []
++        self._double_dash_seen: bool = False
++        self.param_from_rf: dict[str, bool] = {}
+ 
+ 
+ class _OptionParser:
+@@ -261,6 +309,8 @@ class _OptionParser:
+         self._long_opt: dict[str, _Option] = {}
+         self._opt_prefixes = {"-", "--"}
+         self._args: list[_Argument] = []
++        self._last_param_from_rf: dict[str, bool] = {}
++        self._last_double_dash_seen: bool = False
+ 
+     def add_option(
+         self,
+@@ -311,33 +361,214 @@ class _OptionParser:
+         except UsageError:
+             if self.ctx is None or not self.ctx.resilient_parsing:
+                 raise
++        finally:
++            self._last_param_from_rf = dict(state.param_from_rf)
++            self._last_double_dash_seen = state._double_dash_seen
+         return state.opts, state.largs, state.order
+ 
++    def _pop_next_token(
++        self, state: _ParsingState, *, allow_double_dash: bool = True
++    ) -> _Token | None:
++        prefix = self.ctx.response_file_prefix if self.ctx is not None else None
++        max_depth = self.ctx.max_response_file_depth if self.ctx is not None else 8
++        resilient = self.ctx.resilient_parsing if self.ctx is not None else False
++
++        while state._tokens:
++            tok = state._tokens.pop(0)
++            if state._double_dash_seen or tok.literal:
++                return tok
++
++            if allow_double_dash and tok.value == "--":
++                state._double_dash_seen = True
++                return tok
++
++            if prefix is None:
++                return tok
++
++            if tok.value == prefix:
++                return tok
++
++            if tok.value.startswith(prefix + prefix):
++                return _Token(
++                    tok.value[len(prefix) :],
++                    from_rf=tok.from_rf,
++                    base_dir=tok.base_dir,
++                    chain=tok.chain,
++                    literal=True,
++                )
++
++            if tok.value.startswith(prefix):
++                raw_path = tok.value[len(prefix) :]
++                if os.path.isabs(raw_path) or tok.base_dir is None:
++                    target_path = raw_path
++                else:
++                    target_path = os.path.join(tok.base_dir, raw_path)
++
++                canon = os.path.realpath(target_path)
++                new_chain = (*tok.chain, canon)
++
++                if canon in tok.chain:
++                    err = ResponseFileError(
++                        f"Circular response file include detected: {' -> '.join(new_chain)}",
++                        filename=target_path,
++                        chain=new_chain,
++                        ctx=self.ctx,
++                    )
++                    if resilient:
++                        continue
++                    raise err
++
++                if len(new_chain) > max_depth:
++                    err = ResponseFileError(
++                        f"Maximum response file depth ({max_depth}) exceeded while"
++                        f" including {target_path!r}.",
++                        filename=target_path,
++                        chain=new_chain,
++                        ctx=self.ctx,
++                    )
++                    if resilient:
++                        continue
++                    raise err
++
++                try:
++                    with open(target_path, encoding="utf-8") as fh:
++                        lines = fh.readlines()
++                except OSError as exc:
++                    reason = exc.strerror or str(exc)
++                    err = ResponseFileError(
++                        f"Could not read response file {target_path!r}: {reason}",
++                        filename=target_path,
++                        chain=new_chain,
++                        ctx=self.ctx,
++                    )
++                    if resilient:
++                        continue
++                    raise err from exc
++                except UnicodeDecodeError as exc:
++                    err = ResponseFileError(
++                        f"Could not read response file {target_path!r}: {exc}",
++                        filename=target_path,
++                        chain=new_chain,
++                        ctx=self.ctx,
++                    )
++                    if resilient:
++                        continue
++                    raise err from exc
++
++                import shlex
++
++                child_dir = os.path.dirname(os.path.abspath(target_path))
++                expanded: list[_Token] = []
++                syntax_failed = False
++                for line in lines:
++                    stripped = line.lstrip()
++                    if not stripped or stripped.startswith("#"):
++                        continue
++                    try:
++                        parts = shlex.split(line, comments=False, posix=True)
++                    except ValueError as exc:
++                        err = ResponseFileError(
++                            f"Invalid syntax in response file {target_path!r}: {exc}",
++                            filename=target_path,
++                            chain=new_chain,
++                            ctx=self.ctx,
++                        )
++                        if resilient:
++                            syntax_failed = True
++                            break
++                        raise err from exc
++                    for part in parts:
++                        expanded.append(
++                            _Token(
++                                part,
++                                from_rf=True,
++                                base_dir=child_dir,
++                                chain=new_chain,
++                                literal=False,
++                            )
++                        )
++                if syntax_failed:
++                    continue
++                state._tokens[0:0] = expanded
++                continue
++
++            return tok
++
++        return None
++
++    def _peek_next_token(
++        self, state: _ParsingState, *, allow_double_dash: bool = False
++    ) -> _Token | None:
++        tok = self._pop_next_token(state, allow_double_dash=allow_double_dash)
++        if tok is not None:
++            pushed = _Token(
++                tok.value,
++                from_rf=tok.from_rf,
++                base_dir=tok.base_dir,
++                chain=tok.chain,
++                literal=True,
++            )
++            state._tokens.insert(0, pushed)
++            return pushed
++        return None
++
+     def _process_args_for_args(self, state: _ParsingState) -> None:
+-        pargs, args = _unpack_args(
+-            state.largs + state.rargs, [x.nargs for x in self._args]
++        all_tokens = state._largs_tokens + state._tokens
++        pargs, rem_tokens = _unpack_args(
++            t.cast("cabc.Sequence[str]", all_tokens), [x.nargs for x in self._args]
+         )
+ 
+         for idx, arg in enumerate(self._args):
+-            arg.process(pargs[idx], state)
++            raw = pargs[idx]
++            if isinstance(raw, _Token):
++                arg.process(raw.value, state, from_rf=raw.from_rf)
++            elif isinstance(raw, tuple):
++                vals: list[str | T_UNSET] = []
++                tok_rfs: list[bool] = []
++                for item in raw:
++                    if isinstance(item, _Token):
++                        vals.append(item.value)
++                        tok_rfs.append(item.from_rf)
++                    else:
++                        vals.append(item)
++                from_rf = all(tok_rfs) if tok_rfs else None
++                arg.process(tuple(vals), state, from_rf=from_rf)
++            else:
++                arg.process(raw, state, from_rf=None)
+ 
+-        state.largs = args
++        state.largs = [
++            tok.value if isinstance(tok, _Token) else tok for tok in rem_tokens
++        ]
+         state.rargs = []
++        state._largs_tokens = []
++        state._tokens = []
+ 
+     def _process_args_for_options(self, state: _ParsingState) -> None:
+-        while state.rargs:
+-            arg = state.rargs.pop(0)
++        while True:
++            tok = self._pop_next_token(state, allow_double_dash=True)
++            if tok is None:
++                return
++            arg = tok.value
+             arglen = len(arg)
+             # Double dashes always handled explicitly regardless of what
+             # prefixes are valid.
+-            if arg == "--":
++            if arg == "--" and not tok.literal:
+                 return
+             elif arg[:1] in self._opt_prefixes and arglen > 1:
+-                self._process_opts(arg, state)
++                self._process_opts(arg, state, tok)
+             elif self.allow_interspersed_args:
+-                state.largs.append(arg)
++                state._largs_tokens.append(tok)
+             else:
+-                state.rargs.insert(0, arg)
++                state._tokens.insert(
++                    0,
++                    _Token(
++                        tok.value,
++                        from_rf=tok.from_rf,
++                        base_dir=tok.base_dir,
++                        chain=tok.chain,
++                        literal=True,
++                    ),
++                )
+                 return
+ 
+         # Say this is the original argument list:
+@@ -361,21 +592,35 @@ class _OptionParser:
+         # not a very interesting subset!
+ 
+     def _match_long_opt(
+-        self, opt: str, explicit_value: str | None, state: _ParsingState
++        self,
++        opt: str,
++        explicit_value: str | None,
++        state: _ParsingState,
++        flag_tok: _Token,
+     ) -> None:
+         if opt not in self._long_opt:
+             raise NoSuchOption(opt, possibilities=self._long_opt, ctx=self.ctx)
+ 
+         option = self._long_opt[opt]
++        val_from_rf = True
+         if option.takes_value:
+-            # At this point it's safe to modify rargs by injecting the
++            # At this point it's safe to modify tokens by injecting the
+             # explicit value, because no exception is raised in this
+             # branch.  This means that the inserted value will be fully
+             # consumed.
+             if explicit_value is not None:
+-                state.rargs.insert(0, explicit_value)
++                state._tokens.insert(
++                    0,
++                    _Token(
++                        explicit_value,
++                        from_rf=flag_tok.from_rf,
++                        base_dir=flag_tok.base_dir,
++                        chain=flag_tok.chain,
++                        literal=True,
++                    ),
++                )
+ 
+-            value = self._get_value_from_state(opt, option, state)
++            value, val_from_rf = self._get_value_from_state(opt, option, state)
+ 
+         elif explicit_value is not None:
+             raise BadOptionUsage(
+@@ -385,9 +630,11 @@ class _OptionParser:
+         else:
+             value = UNSET
+ 
+-        option.process(value, state)
++        option.process(value, state, from_rf=flag_tok.from_rf and val_from_rf)
+ 
+-    def _match_short_opt(self, arg: str, state: _ParsingState) -> None:
++    def _match_short_opt(
++        self, arg: str, state: _ParsingState, flag_tok: _Token
++    ) -> None:
+         stop = False
+         i = 1
+         prefix = arg[0]
+@@ -403,19 +650,29 @@ class _OptionParser:
+                     unknown_options.append(ch)
+                     continue
+                 raise NoSuchOption(opt, ctx=self.ctx)
++            val_from_rf = True
+             if option.takes_value:
+                 # Any characters left in arg?  Pretend they're the
+                 # next arg, and stop consuming characters of arg.
+                 if i < len(arg):
+-                    state.rargs.insert(0, arg[i:])
++                    state._tokens.insert(
++                        0,
++                        _Token(
++                            arg[i:],
++                            from_rf=flag_tok.from_rf,
++                            base_dir=flag_tok.base_dir,
++                            chain=flag_tok.chain,
++                            literal=True,
++                        ),
++                    )
+                     stop = True
+ 
+-                value = self._get_value_from_state(opt, option, state)
++                value, val_from_rf = self._get_value_from_state(opt, option, state)
+ 
+             else:
+                 value = UNSET
+ 
+-            option.process(value, state)
++            option.process(value, state, from_rf=flag_tok.from_rf and val_from_rf)
+ 
+             if stop:
+                 break
+@@ -425,20 +682,28 @@ class _OptionParser:
+         # to the state as new large.  This way there is basic combinatorics
+         # that can be achieved while still ignoring unknown arguments.
+         if self.ignore_unknown_options and unknown_options:
+-            state.largs.append(f"{prefix}{''.join(unknown_options)}")
++            state._largs_tokens.append(
++                _Token(
++                    f"{prefix}{''.join(unknown_options)}",
++                    from_rf=flag_tok.from_rf,
++                    base_dir=flag_tok.base_dir,
++                    chain=flag_tok.chain,
++                    literal=True,
++                )
++            )
+ 
+     def _get_value_from_state(
+         self, option_name: str, option: _Option, state: _ParsingState
+-    ) -> str | cabc.Sequence[str] | T_UNSET | T_FLAG_NEEDS_VALUE:
++    ) -> tuple[str | cabc.Sequence[str] | T_UNSET | T_FLAG_NEEDS_VALUE, bool]:
+         nargs = option.nargs
+ 
+         value: str | cabc.Sequence[str] | T_UNSET | T_FLAG_NEEDS_VALUE
+ 
+-        if len(state.rargs) < nargs:
+-            if option.obj._flag_needs_value:
+-                # Option allows omitting the value.
+-                value = FLAG_NEEDS_VALUE
+-            else:
++        if nargs == 1:
++            next_tok = self._peek_next_token(state, allow_double_dash=False)
++            if next_tok is None:
++                if option.obj._flag_needs_value:
++                    return FLAG_NEEDS_VALUE, True
+                 raise BadOptionUsage(
+                     option_name,
+                     ngettext(
+@@ -447,9 +712,7 @@ class _OptionParser:
+                         nargs,
+                     ).format(name=option_name, nargs=nargs),
+                 )
+-        elif nargs == 1:
+-            next_rarg = state.rargs[0]
+-
++            next_rarg = next_tok.value
+             if (
+                 option.obj._flag_needs_value
+                 and isinstance(next_rarg, str)
+@@ -458,16 +721,34 @@ class _OptionParser:
+             ):
+                 # The next arg looks like the start of an option, don't
+                 # use it as the value if omitting the value is allowed.
+-                value = FLAG_NEEDS_VALUE
+-            else:
+-                value = state.rargs.pop(0)
+-        else:
+-            value = tuple(state.rargs[:nargs])
+-            del state.rargs[:nargs]
++                return FLAG_NEEDS_VALUE, True
++            consumed = state._tokens.pop(0)
++            return consumed.value, consumed.from_rf
++
++        collected: list[_Token] = []
++        for _idx in range(nargs):
++            tok = self._pop_next_token(state, allow_double_dash=False)
++            if tok is None:
++                # Put back any already-collected tokens if flag_needs_value
++                if option.obj._flag_needs_value:
++                    state._tokens[0:0] = collected
++                    return FLAG_NEEDS_VALUE, True
++                raise BadOptionUsage(
++                    option_name,
++                    ngettext(
++                        "Option {name!r} requires an argument.",
++                        "Option {name!r} requires {nargs} arguments.",
++                        nargs,
++                    ).format(name=option_name, nargs=nargs),
++                )
++            collected.append(tok)
+ 
+-        return value
++        value = tuple(t_item.value for t_item in collected)
++        return value, all(t_item.from_rf for t_item in collected)
+ 
+-    def _process_opts(self, arg: str, state: _ParsingState) -> None:
++    def _process_opts(
++        self, arg: str, state: _ParsingState, flag_tok: _Token
++    ) -> None:
+         explicit_value = None
+         # Long option handling happens in two parts.  The first part is
+         # supporting explicitly attached values.  In any case, we will try
+@@ -482,7 +763,7 @@ class _OptionParser:
+         # the long option matching code.  Note that this allows options
+         # like "-foo" to be matched as long options.
+         try:
+-            self._match_long_opt(norm_long_opt, explicit_value, state)
++            self._match_long_opt(norm_long_opt, explicit_value, state, flag_tok)
+         except NoSuchOption:
+             # At this point the long option matching failed, and we need
+             # to try with short options.  However there is a special rule
+@@ -491,13 +772,13 @@ class _OptionParser:
+             # short option code and will instead raise the no option
+             # error.
+             if arg[:2] not in self._opt_prefixes:
+-                self._match_short_opt(arg, state)
++                self._match_short_opt(arg, state, flag_tok)
+                 return
+ 
+             if not self.ignore_unknown_options:
+                 raise
+ 
+-            state.largs.append(arg)
++            state._largs_tokens.append(flag_tok)
+ 
+ 
+ def __getattr__(name: str) -> object:
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..85319ae 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -361,6 +361,15 @@ class ShellComplete:
+         :param incomplete: Value being completed. May be empty.
+         """
+         ctx = _resolve_context(self.cli, self.ctx_args, self.prog_name, args)
++        prefix = ctx.response_file_prefix
++        if (
++            prefix is not None
++            and not ctx._seen_double_dash
++            and "--" not in args
++            and incomplete.startswith(prefix)
++            and not incomplete.startswith(prefix + prefix)
++        ):
++            return [CompletionItem(incomplete[len(prefix) :], type="file")]
+         obj, incomplete = _resolve_incomplete(ctx, args, incomplete)
+         return obj.shell_complete(ctx, incomplete)
+ 
+@@ -645,7 +654,8 @@ def _is_incomplete_argument(ctx: Context, param: Parameter) -> bool:
+     value = ctx.params.get(param.name)
+     return (
+         param.nargs == -1
+-        or ctx.get_parameter_source(param.name) is not ParameterSource.COMMANDLINE
++        or ctx.get_parameter_source(param.name)
++        not in (ParameterSource.COMMANDLINE, ParameterSource.RESPONSE_FILE)
+         or (
+             param.nargs > 1
+             and isinstance(value, (tuple, list))
+@@ -774,7 +784,11 @@ def _resolve_incomplete(
+     # even if they start with the option character. If it hasn't been
+     # given and the incomplete arg looks like an option, the current
+     # command will provide option name completions.
+-    if "--" not in args and _start_of_option(ctx, incomplete):
++    if (
++        "--" not in args
++        and not ctx._seen_double_dash
++        and _start_of_option(ctx, incomplete)
++    ):
+         return ctx.command, incomplete
+ 
+     params = ctx.command.get_params(ctx)

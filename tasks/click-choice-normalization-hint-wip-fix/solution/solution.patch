@@ -1,0 +1,13 @@
+diff --git b/src/click/types.py a/src/click/types.py
+index a6a3fab..ea681a8 100644
+--- b/src/click/types.py
++++ a/src/click/types.py
+@@ -344,7 +344,7 @@ def _levenshtein_edit_distance(s: str, t: str) -> int:
+     if len(s) < len(t):
+         s, t = t, s
+ 
+-    pass
++    previous = list(range(len(t) + 1))
+ 
+     for i, s_char in enumerate(s, 1):
+         current = [i]

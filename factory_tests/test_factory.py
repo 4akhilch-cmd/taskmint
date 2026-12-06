@@ -384,3 +384,55 @@ def test_r10_verifier_fixes():
     sealed = {"sites": {"0": "True"}, "sequences": {}}
     assert judge({"t::x": "passed"}, {"t::x": [[0, []]]}, sealed)["t::x"] == "failed"
     assert judge({"t::y": "passed"}, {}, sealed)["t::y"] == "passed"
+
+
+def test_variant_helpers_and_vendi():
+    """taskmint/variants.py building blocks and report.vendi (no pytest runs: fast)."""
+    from taskmint.report import code_properties, vendi
+    from taskmint.variants import _renumber, _toml_set, hard_gate, merge_tests, strip_examples
+    md = "# T\n\n## Requirements\n- **R1.** a\n\n## Examples\n\n```python\nx\n```\n\n## Constraints\n- c\n"
+    assert strip_examples(md) == "# T\n\n## Requirements\n- **R1.** a\n\n## Constraints\n- c\n"
+    assert _renumber("**R1.** see R2", 5) == "**R6.** see R7"
+    toml = '[task]\nname = "x"\n\n[metadata]\nrepo = "r"\n\n[verifier]\nt = 1\n'
+    out = _toml_set(_toml_set(toml, "variant_kind", "compound"), "repo", "s")
+    assert 'variant_kind = "compound"\n\n[verifier]' in out and 'repo = "s"' in out
+    merged = merge_tests("from __future__ import annotations\nimport x\ndef test_a(): pass\n",
+                         "from __future__ import annotations\nimport x\ndef test_b(): pass\n")
+    assert merged.startswith("from __future__ import annotations\n") and merged.count("__future__") == 1
+    with pytest.raises(RuntimeError, match="same top-level names"):
+        merge_tests("def helper(): pass\n", "def helper(): pass\n")
+    assert vendi([[1.0, 1.0], [1.0, 1.0]]) == 1.0 and vendi([[1.0, 0.0], [0.0, 1.0]]) == 2.0
+    patch = "+++ b/src/click/a.py\n+for x in y:\n+    raise E\n+++ b/src/click/b.py\n+def f(): pass\n"
+    assert {"MULTI_FILE", "MOD_a", "MOD_b", "HAS_LOOP", "HAS_EXCEPTION", "HAS_DEF"} <= code_properties(patch)
+    assert not hard_gate(patch)
+
+
+def test_variants_are_recorded_and_verified():
+    """Every variant task in tasks/ names its parents, exists in evidence/variants.json, and its sealed grading
+    agreed with plain pytest on every checked patch."""
+    import re
+    ev = json.loads((ROOT / "evidence" / "variants.json").read_text()) if (ROOT / "evidence" / "variants.json").exists() else {}
+    for t in TASKS:
+        toml = (t / "task.toml").read_text(encoding="utf-8")
+        m = re.search(r'^variant_kind = "(.*)"', toml, re.M)
+        if not m:
+            continue
+        assert t.name in ev, t.name
+        rec = ev[t.name]
+        assert rec["seal_check_mismatches"] == 0 and rec["tests_without_sealed_check"] == 0, t.name
+        assert all((ROOT / "tasks" / p).exists() for p in rec["parents"]), t.name
+        if m.group(1) == "buggy_draft":
+            assert (t / "environment" / "start.patch").exists() and (t / "solution" / "from_base.patch").exists()
+            assert 0 < rec["failing_at_start"] < rec["feature_tests"]
+
+
+def test_seal_pads_runner_result_shapes():
+    """review/REDTEAM_R10.md A5: which values a sealed check observes must not reveal what it checks."""
+    from taskmint.seal import seal_source
+    src = ("def test_a(runner, cli):\n    r = runner.invoke(cli, ['x'])\n    assert r.exit_code == 0\n\n"
+           "def test_b(runner, cli):\n    r = runner.invoke(cli, ['y'])\n    assert r.exit_code == 2\n"
+           "    assert 'bad' in r.output\n    assert r.output.strip().endswith('!')\n")
+    out, sites, _ = seal_source(src, end_marks=False)
+    shapes = {ln.split(",", 1)[1] for ln in out.splitlines() if "_tm.obs(" in ln}
+    assert len(shapes) == 1, shapes
+    assert any("'bad' in __v[" in e for e in sites.values())

@@ -1,0 +1,264 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..0b38770 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -65,6 +65,7 @@ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
+ from .types import Tuple as Tuple
++from .types import UnionType as UnionType
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+ from .utils import echo as echo
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..7ffc6c0 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -3497,6 +3497,15 @@ class Option(Parameter):
+ 
+             if range_str:
+                 extra["range"] = range_str
++        elif isinstance(self.type, types.UnionType):
++            ranges: list[str] = []
++            for ty in self.type.types:
++                if isinstance(ty, types._NumberRangeBase):
++                    range_str = ty._describe_range()
++                    if range_str:
++                        ranges.append(range_str)
++            if ranges:
++                extra["range"] = " | ".join(dict.fromkeys(ranges))
+ 
+         if self.required:
+             extra["required"] = "required"
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..708fc58 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -114,8 +114,25 @@ def _build_prompt(
+     type: object | None = None,
+ ) -> str:
+     prompt = text
+-    if type is not None and show_choices and isinstance(type, Choice):
+-        prompt += f" ({', '.join(map(str, type.choices))})"
++    if type is not None and show_choices:
++        if isinstance(type, Choice):
++            prompt += f" ({', '.join(map(str, type.choices))})"
++        else:
++            from .types import _is_python_union
++            from .types import UnionType
++
++            resolved_type = convert_type(type) if _is_python_union(type) else type
++            if isinstance(resolved_type, UnionType):
++                choices = list(
++                    dict.fromkeys(
++                        str(c)
++                        for ty in resolved_type.types
++                        if isinstance(ty, Choice)
++                        for c in ty.choices
++                    )
++                )
++                if choices:
++                    prompt += f" ({', '.join(choices)})"
+     default_preview = ""
+     if show_default:
+         if isinstance(show_default, str):
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..6960c50 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -6,8 +6,10 @@ import enum
+ import os
+ import stat
+ import sys
++import types as pytypes
+ import typing as t
+ import uuid
++from contextlib import ExitStack
+ from datetime import datetime
+ from gettext import gettext as _
+ from gettext import ngettext
+@@ -140,6 +142,16 @@ class ParamType(t.Generic[_ValueT_co, _InputT_contra], abc.ABC):
+ 
+         return {"param_type": param_type, "name": name}
+ 
++    def __or__(self, other: t.Any) -> UnionType:
++        if not _is_supported_union_operand(other):
++            return NotImplemented
++        return UnionType([self, other])
++
++    def __ror__(self, other: t.Any) -> UnionType:
++        if not _is_supported_union_operand(other):
++            return NotImplemented
++        return UnionType([other, self])
++
+     @t.overload
+     def __call__(
+         self,
+@@ -1308,6 +1320,157 @@ class Tuple(CompositeParamType[tuple[t.Any, ...]]):
+         )
+ 
+ 
++_NONE_TYPE: t.Final[type[None]] = type(None)
++
++
++def _is_python_union(ty: t.Any) -> bool:
++    return isinstance(ty, pytypes.UnionType) or t.get_origin(ty) is t.Union
++
++
++def _is_supported_union_operand(other: t.Any) -> bool:
++    return (
++        other is None
++        or isinstance(other, (ParamType, type, tuple))
++        or _is_python_union(other)
++        or callable(other)
++    )
++
++
++def _flatten_union_members(members: cabc.Iterable[t.Any]) -> list[ParamType[t.Any]]:
++    result: list[ParamType[t.Any]] = []
++    for item in members:
++        if item is None or item is _NONE_TYPE:
++            raise TypeError(
++                "UnionType does not accept None or NoneType;"
++                " use required=False or default=None instead."
++            )
++        if isinstance(item, UnionType):
++            result.extend(item.types)
++        elif _is_python_union(item):
++            result.extend(_flatten_union_members(t.get_args(item)))
++        else:
++            converted = convert_type(item)
++            if isinstance(converted, UnionType):
++                result.extend(converted.types)
++            else:
++                result.append(converted)
++    return result
++
++
++class UnionType(ParamType[t.Any]):
++    """A disjunctive parameter type that attempts member :class:`ParamType`s in
++    declaration order and returns the first successful conversion.
++    """
++
++    types: tuple[ParamType[t.Any], ...]
++
++    def __init__(
++        self,
++        types: cabc.Sequence[t.Any],
++        name: str | None = None,
++    ) -> None:
++        flat = _flatten_union_members(types)
++        if len(flat) < 2:
++            raise TypeError("UnionType requires at least two types.")
++
++        arities = {ty.arity for ty in flat}
++        if len(arities) > 1:
++            raise TypeError("All UnionType members must have the same arity.")
++
++        self.types = tuple(flat)
++        self.name = (
++            name
++            if name is not None
++            else "|".join(dict.fromkeys(ty.name for ty in self.types))
++        )
++
++    @property
++    def arity(self) -> int:  # type: ignore[override]
++        return self.types[0].arity
++
++    @property
++    def is_composite(self) -> bool:  # type: ignore[override]
++        return self.arity > 1
++
++    @property
++    def envvar_list_splitter(self) -> str | None:  # type: ignore[override]
++        for ty in self.types:
++            if ty.envvar_list_splitter is not None:
++                return ty.envvar_list_splitter
++        return None
++
++    def split_envvar_value(self, rv: str) -> cabc.Sequence[str]:
++        return (rv or "").split(self.envvar_list_splitter)
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str:
++        parts: list[str] = []
++        for ty in self.types:
++            mv = ty.get_metavar(param=param, ctx=ctx)
++            if mv is None:
++                mv = ty.name.upper()
++            parts.append(mv)
++        return "|".join(dict.fromkeys(parts))
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.Any:
++        messages: list[str] = []
++
++        for ty in self.types:
++            if ctx is not None:
++                parent_stack = ctx._exit_stack
++                branch_stack = ExitStack()
++                ctx._exit_stack = branch_stack
++                try:
++                    result = ty(value, param, ctx)
++                except BadParameter as err:
++                    ctx._exit_stack = parent_stack
++                    branch_stack.close()
++                    messages.append(err.message)
++                except BaseException:
++                    ctx._exit_stack = parent_stack
++                    branch_stack.close()
++                    raise
++                else:
++                    ctx._exit_stack = parent_stack
++                    parent_stack.push(branch_stack.pop_all())
++                    return result
++            else:
++                try:
++                    return ty(value, param, ctx)
++                except BadParameter as err:
++                    messages.append(err.message)
++
++        self.fail("; ".join(messages), param=param, ctx=ctx)
++
++    def shell_complete(
++        self, ctx: Context, param: Parameter, incomplete: str
++    ) -> list[CompletionItem]:
++        plain_items: list[CompletionItem] = []
++        other_items: list[CompletionItem] = []
++        seen: set[tuple[str, t.Any]] = set()
++
++        for ty in self.types:
++            for item in ty.shell_complete(ctx, param, incomplete):
++                key = (item.type, item.value)
++                if key in seen:
++                    continue
++                seen.add(key)
++                if item.type == "plain":
++                    plain_items.append(item)
++                else:
++                    other_items.append(item)
++
++        return plain_items + other_items
++
++    def to_info_dict(self) -> dict[str, t.Any]:  # type: ignore[override]
++        return {
++            "param_type": "UnionType",
++            "name": self.name,
++            "types": [ty.to_info_dict() for ty in self.types],
++        }
++
++
+ def _guess_type(
+     ty: type[t.Any] | ParamType[t.Any] | None,
+     default: t.Any | None,
+@@ -1363,6 +1526,9 @@ def convert_type(
+     guessed = _guess_type(ty, default)
+     is_guessed = guessed is not ty
+ 
++    if _is_python_union(guessed):
++        return UnionType(t.get_args(guessed))
++
+     if isinstance(guessed, tuple):
+         return Tuple(guessed)
+ 

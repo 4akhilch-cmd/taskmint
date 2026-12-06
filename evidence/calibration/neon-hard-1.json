@@ -1,0 +1,46 @@
+{
+ "click-collect-errors-multi-usage": {
+  "patch_lines": 571,
+  "instruction_matches_current": true,
+  "graded_at_tasks_commit": "7591644",
+  "reward": 0.9643,
+  "f2p_passed": 27,
+  "f2p_total": 28,
+  "regressions": 0,
+  "failed_feature_tests": [
+   "tests/test_feature_collect_errors_multi_usage.py::test_r4_parser_recovery_unknown_fuzzy_and_bad_option_usage"
+  ]
+ },
+ "click-composite-shell-completion-runner": {
+  "patch_lines": 522,
+  "instruction_matches_current": true,
+  "graded_at_tasks_commit": "7591644",
+  "reward": 1.0,
+  "f2p_passed": 30,
+  "f2p_total": 30,
+  "regressions": 0,
+  "failed_feature_tests": []
+ },
+ "click-help-theme-sgr-wrapping": {
+  "patch_lines": 768,
+  "instruction_matches_current": true,
+  "graded_at_tasks_commit": "7591644",
+  "reward": 0.9583,
+  "f2p_passed": 23,
+  "f2p_total": 24,
+  "regressions": 0,
+  "failed_feature_tests": [
+   "tests/test_feature_help_theme_sgr_wrapping.py::test_r10_long_word_breaking_with_mid_word_style_changes"
+  ]
+ },
+ "click-union-param-type": {
+  "patch_lines": 264,
+  "instruction_matches_current": true,
+  "graded_at_tasks_commit": "7591644",
+  "reward": 1.0,
+  "f2p_passed": 24,
+  "f2p_total": 24,
+  "regressions": 0,
+  "failed_feature_tests": []
+ }
+}

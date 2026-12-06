@@ -1,0 +1,12 @@
+{
+ "patch_lines": 768,
+ "instruction_matches_current": true,
+ "graded_at_tasks_commit": "7591644",
+ "reward": 0.9583,
+ "f2p_passed": 23,
+ "f2p_total": 24,
+ "regressions": 0,
+ "failed_feature_tests": [
+  "tests/test_feature_help_theme_sgr_wrapping.py::test_r10_long_word_breaking_with_mid_word_style_changes"
+ ]
+}

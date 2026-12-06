@@ -1,0 +1,263 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..6df155c 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -783,6 +783,7 @@ def secho(
+     nl: bool = True,
+     err: bool = False,
+     color: bool | None = None,
++    max_width: int | None = None,
+     **styles: t.Any,
+ ) -> None:
+     """This function combines :func:`echo` and :func:`style` into one
+@@ -799,6 +800,12 @@ def secho(
+     style. If you want to style bytes that represent text, call
+     :meth:`bytes.decode` first.
+ 
++    :param max_width: The maximum visible width after truncation, forwarded
++        to :func:`echo`. Styles are applied before truncation.
++
++    .. versionchanged:: 8.6.0
++        Added the ``max_width`` parameter.
++
+     .. versionchanged:: 8.0
+         A non-string ``message`` is converted to a string. Bytes are
+         passed through without style applied.
+@@ -808,7 +815,9 @@ def secho(
+     if message is not None and not isinstance(message, (bytes, bytearray)):
+         message = style(message, **styles)
+ 
+-    return echo(message, file=file, nl=nl, err=err, color=color)
++    return echo(
++        message, file=file, nl=nl, err=err, color=color, max_width=max_width
++    )
+ 
+ 
+ @t.overload
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..cd4c127 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -400,6 +400,7 @@ class CliRunner:
+         input: str | bytes | t.IO[t.Any] | None = None,
+         env: cabc.Mapping[str, str | None] | None = None,
+         color: bool = False,
++        env_reset: bool = False,
+     ) -> cabc.Generator[tuple[io.BytesIO, io.BytesIO, io.BytesIO]]:
+         """A context manager that sets up the isolation for invoking of a
+         command line tool.  This sets up `<stdin>` with the given input data
+@@ -413,6 +414,12 @@ class CliRunner:
+         :param env: the environment overrides as dictionary.
+         :param color: whether the output should contain color codes. The
+                       application can still override this explicitly.
++        :param env_reset: start from an empty ``os.environ`` that holds only
++                          ``self.env`` and ``env``; the original environment
++                          is restored afterwards.
++
++        .. versionchanged:: 8.6.0
++            Added the ``env_reset`` parameter.
+ 
+         .. versionadded:: 8.2
+             An additional output stream is returned, which is a mix of
+@@ -560,27 +567,38 @@ class CliRunner:
+ 
+         pdb.Pdb.__init__ = _patched_pdb_init  # type: ignore[assignment]
+ 
++        old_os_environ = dict(os.environ)
+         old_env = {}
+         try:
+-            for key, value in env.items():
+-                old_env[key] = os.environ.get(key)
+-                if value is None:
+-                    try:
+-                        del os.environ[key]
+-                    except Exception:
+-                        pass
+-                else:
+-                    os.environ[key] = value
++            if env_reset:
++                os.environ.clear()
++                for key, value in env.items():
++                    if value is not None:
++                        os.environ[key] = value
++            else:
++                for key, value in env.items():
++                    old_env[key] = os.environ.get(key)
++                    if value is None:
++                        try:
++                            del os.environ[key]
++                        except Exception:
++                            pass
++                    else:
++                        os.environ[key] = value
+             yield (stream_mixer.stdout, stream_mixer.stderr, stream_mixer.output)
+         finally:
+-            for key, value in old_env.items():
+-                if value is None:
+-                    try:
+-                        del os.environ[key]
+-                    except Exception:
+-                        pass
+-                else:
+-                    os.environ[key] = value
++            if env_reset:
++                os.environ.clear()
++                os.environ.update(old_os_environ)
++            else:
++                for key, value in old_env.items():
++                    if value is None:
++                        try:
++                            del os.environ[key]
++                        except Exception:
++                            pass
++                    else:
++                        os.environ[key] = value
+             sys.stdout = old_stdout
+             sys.stderr = old_stderr
+             sys.stdin = old_stdin
+@@ -600,6 +618,7 @@ class CliRunner:
+         env: cabc.Mapping[str, str | None] | None = None,
+         catch_exceptions: bool | None = None,
+         color: bool = False,
++        env_reset: bool = False,
+         **extra: t.Any,
+     ) -> Result:
+         """Invokes a command in an isolated environment.  The arguments are
+@@ -620,6 +639,8 @@ class CliRunner:
+                                  ``SystemExit``. If :data:`None`, the value
+                                  from :class:`CliRunner` is used.
+         :param extra: the keyword arguments to pass to :meth:`main`.
++        :param env_reset: run with an isolated environment, see
++                          :meth:`isolation`.
+         :param color: whether the output should contain color codes. The
+                       application can still override this explicitly.
+ 
+@@ -662,7 +683,9 @@ class CliRunner:
+             except OSError:
+                 cap_out = cap_err = None
+ 
+-        with self.isolation(input=input, env=env, color=color) as outstreams:
++        with self.isolation(
++            input=input, env=env, color=color, env_reset=env_reset
++        ) as outstreams:
+             # Point the captured streams' fileno() at the saved (original)
+             # fd so that C-level consumers like faulthandler keep working
+             # while fd 1/2 are redirected to the capture tmpfile.
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..1acd7b0 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -17,6 +17,7 @@ from ._compat import binary_streams
+ from ._compat import open_stream
+ from ._compat import should_strip_ansi
+ from ._compat import strip_ansi
++from ._compat import term_len
+ from ._compat import text_streams
+ from ._compat import WIN
+ from .globals import resolve_color_default
+@@ -237,12 +238,71 @@ class _KeepOpenFile:
+         return iter(self._file)
+ 
+ 
++_ANSI_RE = re.compile(r"\033\[[;?0-9]*[a-zA-Z]")
++
++
++def _truncate_line(line: str, max_width: int) -> str:
++    """Truncate one line to the visible width ``max_width``.
++
++    ANSI escape sequences do not count toward the width and are kept before
++    and after the retained text.
++
++    :meta private:
++    """
++    keep = max_width - 3
++    result: list[str] = []
++    visible = 0
++    truncated = False
++
++    def take(segment: str) -> None:
++        nonlocal visible, truncated
++        if not segment or truncated:
++            return
++        if visible + len(segment) < keep:
++            result.append(segment)
++            visible += len(segment)
++        else:
++            result.append(segment[: keep - visible])
++            result.append("...")
++            truncated = True
++
++    pos = 0
++    for match in _ANSI_RE.finditer(line):
++        take(line[pos : match.start()])
++        result.append(match.group(0))
++        pos = match.end()
++    take(line[pos:])
++
++    return "".join(result)
++
++
++def _truncate_echo_text(text: str, max_width: int) -> str:
++    """Truncate each line in a string independently.
++
++    :meta private:
++    """
++    lines = []
++
++    for line in text.split("\n"):
++        # A carriage return that ends a line belongs to the line ending.
++        cr = "\r" if line.endswith("\r") else ""
++        body = line[: len(line) - len(cr)]
++
++        if term_len(body) > max_width:
++            body = _truncate_line(body, max_width)
++
++        lines.append(body + cr)
++
++    return "\n".join(lines)
++
++
+ def echo(
+     message: object = None,
+     file: t.IO[t.Any] | None = None,
+     nl: bool = True,
+     err: bool = False,
+     color: bool | None = None,
++    max_width: int | None = None,
+ ) -> None:
+     """Print a message and newline to stdout or a file. This should be
+     used instead of :func:`print` because it provides better support
+@@ -266,6 +326,13 @@ def echo(
+     :param color: Force showing or hiding colors and other styles. By
+         default Click will remove color if the output does not look like
+         an interactive terminal.
++    :param max_width: The maximum visible width after truncation. If given,
++        lines longer than this width are truncated and end with ``...``.
++        ANSI escape sequences do not count. ``None`` disables truncation.
++        Must be at least 3.
++
++    .. versionchanged:: 8.6.0
++        Added the ``max_width`` parameter.
+ 
+     .. versionchanged:: 8.5.0
+         Colorama is no longer used for color on Windows.
+@@ -284,6 +351,9 @@ def echo(
+     .. versionchanged:: 2.0
+         Support colors on Windows if colorama is installed.
+     """
++    if max_width is not None and max_width < 3:
++        raise ValueError("max_width must be at least 3.")
++
+     if file is None:
+         if err:
+             file = _default_text_stderr()
+@@ -303,6 +373,9 @@ def echo(
+         case _:
+             out = str(message)
+ 
++    if max_width is not None and isinstance(out, str):
++        out = _truncate_echo_text(out, max_width)
++
+     if nl:
+         if isinstance(out, str):
+             out += "\n"

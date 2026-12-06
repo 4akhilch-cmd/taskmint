@@ -1,0 +1,256 @@
+diff --git a/src/humanize/time.py b/src/humanize/time.py
+index ea91b88..5494cae 100644
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -473,98 +473,21 @@ def _suppress_lower_units(min_unit: Unit, suppress: Iterable[Unit]) -> set[Unit]
+     return suppress
+ 
+ 
+-def precisedelta(
+-    value: dt.timedelta | float | None,
+-    minimum_unit: str = "seconds",
+-    suppress: Iterable[str] = (),
+-    format: str = "%0.2f",
+-) -> str:
+-    """Return a precise representation of a timedelta or number of seconds.
+-
+-    ```pycon
+-    >>> import datetime as dt
+-    >>> from humanize.time import precisedelta
+-
+-    >>> delta = dt.timedelta(seconds=3633, days=2, microseconds=123000)
+-    >>> precisedelta(delta)
+-    '2 days, 1 hour and 33.12 seconds'
+-
+-    ```
+-
+-    A custom `format` can be specified to control how the fractional part
+-    is represented:
+-
+-    ```pycon
+-    >>> precisedelta(delta, format="%0.4f")
+-    '2 days, 1 hour and 33.1230 seconds'
+-
+-    ```
+-
+-    Instead, the `minimum_unit` can be changed to have a better resolution;
+-    the function will still readjust the unit to use the greatest of the
+-    units that does not lose precision.
+-
+-    For example setting microseconds but still representing the date with milliseconds:
+-
+-    ```pycon
+-    >>> precisedelta(delta, minimum_unit="microseconds")
+-    '2 days, 1 hour, 33 seconds and 123 milliseconds'
+-
+-    ```
+-
+-    If desired, some units can be suppressed: you will not see them represented and the
+-    time of the other units will be adjusted to keep representing the same timedelta:
+-
+-    ```pycon
+-    >>> precisedelta(delta, suppress=['days'])
+-    '49 hours and 33.12 seconds'
+-
+-    ```
+-
+-    Note that microseconds precision is lost if the seconds and all
+-    the units below are suppressed:
+-
+-    ```pycon
+-    >>> delta = dt.timedelta(seconds=90, microseconds=100)
+-    >>> precisedelta(delta, suppress=['seconds', 'milliseconds', 'microseconds'])
+-    '1.50 minutes'
+-
+-    ```
+-
+-    If the delta is too small to be represented with the minimum unit,
+-    a value of zero will be returned:
+-
+-    ```pycon
+-    >>> delta = dt.timedelta(seconds=1)
+-    >>> precisedelta(delta, minimum_unit="minutes")
+-    '0.02 minutes'
+-
+-    >>> delta = dt.timedelta(seconds=0.1)
+-    >>> precisedelta(delta, minimum_unit="minutes")
+-    '0 minutes'
+-
+-    ```
+-    """
+-    date, delta = _date_and_delta(value, precise=True)
+-    if date is None:
+-        return str(value)
+-
+-    suppress_set = {Unit[s.upper()] for s in suppress}
+-
+-    # Find a suitable minimum unit (it can be greater than the one that the
+-    # user gave us, if that one is suppressed).
+-    min_unit = Unit[minimum_unit.upper()]
+-    min_unit = _suitable_minimum_unit(min_unit, suppress_set)
+-    del minimum_unit
+-
++def _decompose_delta(
++    delta: dt.timedelta,
++    min_unit: Unit,
++    base_suppress_set: set[Unit],
++    format: str,
++) -> list[tuple[str, str, float]]:
++    """Decompose a timedelta into unit values down to `min_unit`."""
+     # Expand the suppressed units list/set to include all the units
+     # that are below the minimum unit
+-    suppress_set = _suppress_lower_units(min_unit, suppress_set)
++    suppress_set = _suppress_lower_units(min_unit, base_suppress_set)
+ 
+     # handy aliases
+-    days = delta.days
+-    secs = delta.seconds
+-    usecs = delta.microseconds
++    days: float = delta.days
++    secs: float = delta.seconds
++    usecs: float = delta.microseconds
+ 
+     MILLISECONDS = Unit.MILLISECONDS
+     SECONDS = Unit.SECONDS
+@@ -638,7 +561,7 @@ def precisedelta(
+         months -= 12
+         years += 1
+ 
+-    fmts = [
++    return [
+         ("%d year", "%d years", years),
+         ("%d month", "%d months", months),
+         ("%d day", "%d days", days),
+@@ -649,6 +572,123 @@ def precisedelta(
+         ("%d microsecond", "%d microseconds", usecs),
+     ]
+ 
++
++def precisedelta(
++    value: dt.timedelta | float | None,
++    minimum_unit: str = "seconds",
++    suppress: Iterable[str] = (),
++    format: str = "%0.2f",
++    *,
++    max_units: int | None = None,
++) -> str:
++    """Return a precise representation of a timedelta or number of seconds.
++
++    ```pycon
++    >>> import datetime as dt
++    >>> from humanize.time import precisedelta
++
++    >>> delta = dt.timedelta(seconds=3633, days=2, microseconds=123000)
++    >>> precisedelta(delta)
++    '2 days, 1 hour and 33.12 seconds'
++
++    ```
++
++    A custom `format` can be specified to control how the fractional part
++    is represented:
++
++    ```pycon
++    >>> precisedelta(delta, format="%0.4f")
++    '2 days, 1 hour and 33.1230 seconds'
++
++    ```
++
++    Instead, the `minimum_unit` can be changed to have a better resolution;
++    the function will still readjust the unit to use the greatest of the
++    units that does not lose precision.
++
++    For example setting microseconds but still representing the date with milliseconds:
++
++    ```pycon
++    >>> precisedelta(delta, minimum_unit="microseconds")
++    '2 days, 1 hour, 33 seconds and 123 milliseconds'
++
++    ```
++
++    If desired, some units can be suppressed: you will not see them represented and the
++    time of the other units will be adjusted to keep representing the same timedelta:
++
++    ```pycon
++    >>> precisedelta(delta, suppress=['days'])
++    '49 hours and 33.12 seconds'
++
++    ```
++
++    Note that microseconds precision is lost if the seconds and all
++    the units below are suppressed:
++
++    ```pycon
++    >>> delta = dt.timedelta(seconds=90, microseconds=100)
++    >>> precisedelta(delta, suppress=['seconds', 'milliseconds', 'microseconds'])
++    '1.50 minutes'
++
++    ```
++
++    If the delta is too small to be represented with the minimum unit,
++    a value of zero will be returned:
++
++    ```pycon
++    >>> delta = dt.timedelta(seconds=1)
++    >>> precisedelta(delta, minimum_unit="minutes")
++    '0.02 minutes'
++
++    >>> delta = dt.timedelta(seconds=0.1)
++    >>> precisedelta(delta, minimum_unit="minutes")
++    '0 minutes'
++
++    ```
++
++    `max_units` can be specified to cap the output to the top *N* most significant
++    non-zero units, folding smaller omitted units into the last kept unit:
++
++    ```pycon
++    >>> delta = dt.timedelta(days=2, hours=1, minutes=30, seconds=30)
++    >>> precisedelta(delta, max_units=2)
++    '2 days and 1.51 hours'
++
++    ```
++    """
++    if max_units is not None and (
++        isinstance(max_units, bool)
++        or not isinstance(max_units, int)
++        or max_units <= 0
++    ):
++        msg = "max_units must be a positive integer"
++        raise ValueError(msg)
++
++    date, delta = _date_and_delta(value, precise=True)
++    if date is None:
++        return str(value)
++
++    suppress_set = {Unit[s.upper()] for s in suppress}
++
++    # Find a suitable minimum unit (it can be greater than the one that the
++    # user gave us, if that one is suppressed).
++    min_unit = Unit[minimum_unit.upper()]
++    min_unit = _suitable_minimum_unit(min_unit, suppress_set)
++    del minimum_unit
++
++    fmts = _decompose_delta(delta, min_unit, suppress_set, format)
++
++    if max_units is not None:
++        non_zero_units = [
++            unit
++            for unit, (_, _, fmt_value) in zip(reversed(Unit), fmts)
++            if unit >= min_unit and fmt_value > 0
++        ]
++        if len(non_zero_units) > max_units:
++            min_unit = non_zero_units[max_units - 1]
++            fmts = _decompose_delta(delta, min_unit, suppress_set, format)
++
+     import math
+ 
+     texts: list[str] = []
+@@ -659,7 +699,7 @@ def precisedelta(
+             fmt_txt = _ngettext(singular_txt, plural_txt, _fmt_value)
+             if unit == min_unit and math.modf(fmt_value)[0] > 0:
+                 fmt_txt = fmt_txt.replace("%d", format)
+-            elif unit == YEARS:
++            elif unit == Unit.YEARS:
+                 if math.modf(fmt_value)[0] == 0:
+                     fmt_value = int(fmt_value)
+                 fmt_txt = fmt_txt.replace("%d", "%s")

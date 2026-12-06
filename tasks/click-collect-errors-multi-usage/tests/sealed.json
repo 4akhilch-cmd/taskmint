@@ -33,7 +33,7 @@
   "29": "(__v[0] == 0) and ('Usage:' in __v[1])",
   "30": "(__v[0] == 0) and ('2.5.0' in __v[1])",
   "31": "((__v[0] == 0) and ('Usage:' in __v[1])) and (True)",
-  "32": "(__v[0] == 0) and ('EAGER_DONE' in __v[1])",
+  "32": "((__v[1] == 0) and ('EAGER_DONE' in __v[2])) and (__v[0] == ['eager_exit'])",
   "33": "__raised(__v[0], ('MultiUsageError',), None)",
   "34": "(((__v[0] == 2) and ('eager boom' in __v[1])) and ('--port' in __v[2])) and (True)",
   "35": "__raised(__v[0], ('MultiUsageError',), None)",
@@ -41,11 +41,11 @@
   "37": "__raised(__v[0], ('MultiUsageError',), None)",
   "38": "True",
   "39": "__raised(__v[0], ('MultiUsageError',), None)",
-  "40": "__v[0] == ['-x', '-y']",
+  "40": "(__v[0] == ['-x', '-y']) and (__v[1] is True)",
   "41": "__raised(__v[0], ('MultiUsageError',), None)",
-  "42": "__v[0] == ['-x', '-z']",
+  "42": "((__v[0] == ['-x', '-z']) and (__v[1] is True)) and (__v[2] == 8080)",
   "43": "__raised(__v[0], ('MultiUsageError',), None)",
-  "44": "__v[0] == ['-x', '-z']",
+  "44": "(__v[0] == ['-x', '-z']) and (__v[1] == 9090)",
   "45": "__raised(__v[0], ('MultiUsageError',), None)",
   "46": "(__v[0] == '-x') and (__v[1] == '-p')",
   "47": "__raised(__v[0], ('MultiUsageError',), None)",
@@ -59,97 +59,103 @@
   "55": "__v[0] == 2",
   "56": "('Got unexpected extra argument (--not-an-option)' in __v[0]) and (True)",
   "57": "__raised(__v[0], ('MultiUsageError',), None)",
-  "58": "__v[0] == 2",
+  "58": "(__v[0] == [('mode', 'bad')]) and (__v[1] == 2)",
   "59": "__raised(__v[0], ('MultiUsageError',), None)",
-  "60": "((__v[0] == 2) and ('port must be >= 1024' in __v[1])) and ('disallowed mode' in __v[2])",
+  "60": "(((__v[0] == [('port', 80), ('mode', 'bad')]) and (__v[1] == 2)) and ('port must be >= 1024' in __v[2])) and ('disallowed mode' in __v[3])",
   "61": "__raised(__v[0], ('RuntimeError',), 'unexpected callback bug')",
   "62": "__raised(__v[0], ('Abort',), None)",
   "63": "True",
   "64": "__raised(__v[0], ('MultiUsageError',), None)",
-  "65": "__raised(__v[0], ('MultiUsageError',), None)",
-  "66": "__raised(__v[0], ('MultiUsageError',), None)",
+  "65": "__v[0] == 10",
+  "66": "__v[0] == 2",
   "67": "__raised(__v[0], ('MultiUsageError',), None)",
-  "68": "(__v[0] == 2) and (True)",
-  "69": "__raised(__v[0], ('MultiUsageError',), None)",
-  "70": "__v[0] == 6",
-  "71": "(((((\"'--num'\" in __v[0] and \"'a'\" in __v[0]) and (\"'--num'\" in __v[1] and \"'b'\" in __v[1])) and (\"'--triple'\" in __v[2][2] and \"'t1'\" in __v[2][2])) and (\"'--triple'\" in __v[2][3] and \"'t3'\" in __v[2][3])) and ('VALS' in __v[2][4] and \"'v1'\" in __v[2][4] and (__v[3] == 'vals'))) and ('VALS' in __v[2][5] and \"'v3'\" in __v[2][5] and (__v[4] == 'vals'))",
-  "72": "(__v[0] is not None) and (__v[1] is not None)",
-  "73": "__raised(__v[0], ('BadParameter',), None)",
-  "74": "__raised(__v[0], ('BadParameter',), None)",
-  "75": "True",
-  "76": "__raised(__v[0], ('MultiUsageError',), None)",
-  "77": "(((__v[0] == 3) and (\"'bad_int'\" in __v[1])) and (\"'z'\" in __v[2])) and (\"'bad_float'\" in __v[3])",
-  "78": "__v[0] is not None and __v[1] is not None",
+  "68": "__v[0] == 'fast'",
+  "69": "__v[0] == 2",
+  "70": "__raised(__v[0], ('MultiUsageError',), None)",
+  "71": "__v[0] == 42",
+  "72": "__v[0] == 2",
+  "73": "__raised(__v[0], ('MultiUsageError',), None)",
+  "74": "((__v[0] is None) and (__v[1] == 2)) and (True)",
+  "75": "__raised(__v[0], ('MultiUsageError',), None)",
+  "76": "__v[0] == 6",
+  "77": "(((((\"'--num'\" in __v[0] and \"'a'\" in __v[0]) and (\"'--num'\" in __v[1] and \"'b'\" in __v[1])) and (\"'--triple'\" in __v[2][2] and \"'t1'\" in __v[2][2])) and (\"'--triple'\" in __v[2][3] and \"'t3'\" in __v[2][3])) and ('VALS' in __v[2][4] and \"'v1'\" in __v[2][4] and (__v[3] == 'vals'))) and ('VALS' in __v[2][5] and \"'v3'\" in __v[2][5] and (__v[4] == 'vals'))",
+  "78": "(__v[0] is not None) and (__v[1] is not None)",
   "79": "__raised(__v[0], ('BadParameter',), None)",
   "80": "__raised(__v[0], ('BadParameter',), None)",
-  "81": "'3 values' in __v[0]",
-  "82": "__raised(__v[0], ('BadParameter',), None)",
-  "83": "True",
-  "84": "__raised(__v[0], ('BadParameter',), None)",
-  "85": "__raised(__v[0], ('MultiUsageError',), None)",
-  "86": "((((__v[0] == 3) and (\"'bad1'\" in __v[1])) and (\"'z1'\" in __v[2])) and (\"'z2'\" in __v[3][2])) and (True)",
-  "87": "__raised(__v[0], ('MultiUsageError',), None)",
-  "88": "(__v[0] == 2) and (__v[1] == 'Got unexpected extra argument (one)')",
-  "89": "__raised(__v[0], ('MultiUsageError',), None)",
-  "90": "(__v[0] == 2) and (__v[1] == 'Got unexpected extra arguments (one two)')",
+  "81": "True",
+  "82": "__raised(__v[0], ('MultiUsageError',), None)",
+  "83": "(((__v[0] == 3) and (\"'bad_int'\" in __v[1])) and (\"'z'\" in __v[2])) and (\"'bad_float'\" in __v[3])",
+  "84": "__v[0] is not None and __v[1] is not None",
+  "85": "__raised(__v[0], ('BadParameter',), None)",
+  "86": "__raised(__v[0], ('BadParameter',), None)",
+  "87": "'3 values' in __v[0]",
+  "88": "__raised(__v[0], ('BadParameter',), None)",
+  "89": "True",
+  "90": "__raised(__v[0], ('BadParameter',), None)",
   "91": "__raised(__v[0], ('MultiUsageError',), None)",
-  "92": "__v[0] == 2",
-  "93": "True",
-  "94": "(__v[0] == 0) and ('443|sec1|opt2' in __v[1])",
-  "95": "(((((__v[0] == 2) and ('ReqToken' not in __v[1])) and ('OptToken' not in __v[1])) and ('Error: Multiple usage errors (2):' in __v[1])) and (\"  - Missing option '--req-tok'.\" in __v[1])) and ('--opt-tok' not in __v[1])",
-  "96": "(((((__v[0] == 2) and ('ReqToken' not in __v[1])) and ('OptToken' not in __v[1])) and ('Error: Multiple usage errors (2):' in __v[1])) and (\"  - No such option '--unknown'.\" in __v[1])) and (\"  - Missing option '--req-tok'.\" in __v[1])",
-  "97": "((__v[0] == 2) and ('Secret' not in __v[1])) and (True)",
-  "98": "((__v[0] is True) and (__v[1] is True)) and (__v[2] is None)",
-  "99": "__raised(__v[0], ('MultiUsageError',), None)",
-  "100": "__v[0] == 5",
-  "101": "((((((((__v[0] == 2) and (__v[1].count('Usage:') == 1)) and ('Error: Multiple usage errors (5):' in __v[1])) and (\"  - No such option '-x'.\" in __v[1])) and (\"  - No such option '-y'.\" in __v[1])) and (\"  - Invalid value for '--port': 'abc' is not a valid integer.\" in __v[1])) and (\"  - Missing option '--host'.\" in __v[1])) and ('  - Got unexpected extra argument (extra)' in __v[1])) and (True)",
-  "102": "__v[0] == 2",
-  "103": "__raised(__v[0], ('ValueError',), '^MultiUsageError requires at least one error\\\\.$')",
-  "104": "__raised(__v[0], ('ValueError',), '^MultiUsageError requires at least one error\\\\.$')",
-  "105": "__raised(__v[0], ('TypeError',), None)",
-  "106": "__raised(__v[0], ('TypeError',), None)",
-  "107": "(__v[0] is None) and (True)",
-  "108": "__v[0] == 'Multiple usage errors (2):\\n  - alpha problem\\n  - beta problem'",
-  "109": "((__v[0].count('Usage: demo') == 1) and (__v[0].count(\"Try 'demo --help' for help.\") == 1)) and (f\"Error: {'Multiple usage errors (2):\\n  - alpha problem\\n  - beta problem'}\\n\" in __v[0])",
-  "110": "(__v[0] == 'Error: Multiple usage errors (2):\\n  - only one\\n  - only two\\n') and (True)",
-  "111": "__raised(__v[0], ('MultiUsageError',), None)",
-  "112": "((((((((((__v[0] == 9) and ('--bogus-a' in __v[1])) and (\"'-x'\" in __v[2])) and (\"'-y'\" in __v[3][2])) and ('eager failure' in __v[3][3])) and (\"'t1'\" in __v[3][4])) and (\"'bad_c'\" in __v[3][5])) and (\"'f1'\" in __v[3][6])) and (\"Missing option '--second'.\" in __v[3][7])) and (__v[3][8] == 'Got unexpected extra argument (extra_pos)')) and (True)",
-  "113": "__raised(__v[0], ('MultiUsageError',), None)",
-  "114": "((((((__v[0] == 5) and (\"'--gamma'\" in __v[1])) and (\"'--alpha'\" in __v[2])) and (\"Missing option '--beta'.\" in __v[3][2])) and (\"Missing option '--delta'.\" in __v[3][3])) and (__v[3][4] == 'Got unexpected extra arguments (extra1 extra2)')) and (True)",
-  "115": "__raised(__v[0], ('UsageError',), None)",
-  "116": "__v[0] == 'Got unexpected extra argument (unexpected)'",
-  "117": "((__v[0] == 0) and (__v[1] == 'old=d\\n')) and (__v[2] == '')",
-  "118": "((__v[0] == 0) and (__v[1] == 'old=m\\n')) and (__v[2] == '')",
-  "119": "(((__v[0] == 0) and (__v[1] == 'old=x\\n')) and (__v[2] == \"\\x1b[31mDeprecationWarning: The option 'old' is deprecated.\\x1b[0m\\n\")) and (True)",
-  "120": "__raised(__v[0], ('MultiUsageError',), None)",
-  "121": "__raised(__v[0], ('MissingParameter',), None)",
-  "122": "__v[0] is not None and __v[1] == 'port'",
-  "123": "(((__v[0] == []) and (__v[1] == 8080)) and (__v[2] == 'localhost')) and (True)",
-  "124": "__raised(__v[0], ('MultiUsageError',), None)",
-  "125": "\"'--vals'\" in __v[0]",
-  "126": "__raised(__v[0], ('BadParameter',), None)",
-  "127": "__raised(__v[0], ('MultiUsageError',), None)",
-  "128": "__raised(__v[0], ('BadParameter',), None)",
-  "129": "True",
-  "130": "((__v[0] == 0) and ('Secret:' in __v[1])) and ('80|s3cr3t|None' in __v[1])",
-  "131": "(__v[0] == 0) and (__v[1] == 'None|None|auto')",
-  "132": "(__v[0] is None) and (True)"
+  "92": "((((__v[0] == 3) and (\"'bad1'\" in __v[1])) and (\"'z1'\" in __v[2])) and (\"'z2'\" in __v[3][2])) and (True)",
+  "93": "__raised(__v[0], ('MultiUsageError',), None)",
+  "94": "(__v[0] == 2) and (__v[1] == 'Got unexpected extra argument (one)')",
+  "95": "__raised(__v[0], ('MultiUsageError',), None)",
+  "96": "(__v[0] == 2) and (__v[1] == 'Got unexpected extra arguments (one two)')",
+  "97": "__raised(__v[0], ('MultiUsageError',), None)",
+  "98": "__v[0] == 2",
+  "99": "True",
+  "100": "(__v[0] == 0) and ('443|sec1|opt2' in __v[1])",
+  "101": "(((((__v[0] == 2) and ('ReqToken' not in __v[1])) and ('OptToken' not in __v[1])) and ('Error: Multiple usage errors (2):' in __v[1])) and (\"  - Missing option '--req-tok'.\" in __v[1])) and ('--opt-tok' not in __v[1])",
+  "102": "(((((__v[0] == 2) and ('ReqToken' not in __v[1])) and ('OptToken' not in __v[1])) and ('Error: Multiple usage errors (2):' in __v[1])) and (\"  - No such option '--unknown'.\" in __v[1])) and (\"  - Missing option '--req-tok'.\" in __v[1])",
+  "103": "((__v[0] == 2) and ('Secret' not in __v[1])) and (True)",
+  "104": "((__v[0] is True) and (__v[1] is True)) and (__v[2] is None)",
+  "105": "__raised(__v[0], ('MultiUsageError',), None)",
+  "106": "__v[0] == 5",
+  "107": "((((((((__v[0] == 2) and (__v[1].count('Usage:') == 1)) and ('Error: Multiple usage errors (5):' in __v[1])) and (\"  - No such option '-x'.\" in __v[1])) and (\"  - No such option '-y'.\" in __v[1])) and (\"  - Invalid value for '--port': 'abc' is not a valid integer.\" in __v[1])) and (\"  - Missing option '--host'.\" in __v[1])) and ('  - Got unexpected extra argument (extra)' in __v[1])) and (True)",
+  "108": "__v[0] == 2",
+  "109": "__raised(__v[0], ('ValueError',), '^MultiUsageError requires at least one error\\\\.$')",
+  "110": "__raised(__v[0], ('ValueError',), '^MultiUsageError requires at least one error\\\\.$')",
+  "111": "__raised(__v[0], ('TypeError',), None)",
+  "112": "__raised(__v[0], ('TypeError',), None)",
+  "113": "(__v[0] is None) and (True)",
+  "114": "__v[0] == 'Multiple usage errors (2):\\n  - alpha problem\\n  - beta problem'",
+  "115": "((__v[0].count('Usage: demo') == 1) and (__v[0].count(\"Try 'demo --help' for help.\") == 1)) and (f\"Error: {'Multiple usage errors (2):\\n  - alpha problem\\n  - beta problem'}\\n\" in __v[0])",
+  "116": "(__v[0] == 'Error: Multiple usage errors (2):\\n  - only one\\n  - only two\\n') and (True)",
+  "117": "__raised(__v[0], ('MultiUsageError',), None)",
+  "118": "((((((((((__v[0] == 9) and ('--bogus-a' in __v[1])) and (\"'-x'\" in __v[2])) and (\"'-y'\" in __v[3][2])) and ('eager failure' in __v[3][3])) and (\"'t1'\" in __v[3][4])) and (\"'bad_c'\" in __v[3][5])) and (\"'f1'\" in __v[3][6])) and (\"Missing option '--second'.\" in __v[3][7])) and (__v[3][8] == 'Got unexpected extra argument (extra_pos)')) and (True)",
+  "119": "__raised(__v[0], ('MultiUsageError',), None)",
+  "120": "((((((__v[0] == 5) and (\"'--gamma'\" in __v[1])) and (\"'--alpha'\" in __v[2])) and (\"Missing option '--beta'.\" in __v[3][2])) and (\"Missing option '--delta'.\" in __v[3][3])) and (__v[3][4] == 'Got unexpected extra arguments (extra1 extra2)')) and (True)",
+  "121": "__raised(__v[0], ('UsageError',), None)",
+  "122": "__v[0] == 'Got unexpected extra argument (unexpected)'",
+  "123": "((__v[1] == 0) and (__v[2] == 'old=d\\n')) and (__v[0] == '')",
+  "124": "((__v[1] == 0) and (__v[2] == 'old=m\\n')) and (__v[0] == '')",
+  "125": "(((__v[1] == 0) and (__v[2] == 'old=x\\n')) and (__v[0] == \"\\x1b[31mDeprecationWarning: The option 'old' is deprecated.\\x1b[0m\\n\")) and (True)",
+  "126": "__raised(__v[0], ('MultiUsageError',), None)",
+  "127": "__raised(__v[0], ('MissingParameter',), None)",
+  "128": "__v[0] is not None and __v[1] == 'port'",
+  "129": "(((__v[0] == []) and (__v[1] == 8080)) and (__v[2] == 'localhost')) and (True)",
+  "130": "__raised(__v[0], ('MultiUsageError',), None)",
+  "131": "\"'--vals'\" in __v[0]",
+  "132": "__raised(__v[0], ('BadParameter',), None)",
+  "133": "__raised(__v[0], ('MultiUsageError',), None)",
+  "134": "__raised(__v[0], ('BadParameter',), None)",
+  "135": "True",
+  "136": "((__v[0] == 0) and ('Secret:' in __v[1])) and ('80|s3cr3t|None' in __v[1])",
+  "137": "(__v[0] == 0) and (__v[1] == 'None|None|auto')",
+  "138": "(__v[0] is None) and (True)"
  },
  "sequences": {
   "tests/test_feature_collect_errors_multi_usage.py::test_r10_invocation_order_and_uninvoked_declaration_order": [
-   113,
-   114
+   119,
+   120
   ],
   "tests/test_feature_collect_errors_multi_usage.py::test_r10_three_phase_ordering_parser_param_extra": [
-   111,
-   112
+   117,
+   118
   ],
   "tests/test_feature_collect_errors_multi_usage.py::test_r1_collect_errors_false_preserves_extra_args_and_deprecated": [
-   115,
-   116,
-   117,
-   118,
-   119
+   121,
+   122,
+   123,
+   124,
+   125
   ],
   "tests/test_feature_collect_errors_multi_usage.py::test_r1_direct_child_context_inheritance_and_override": [
    14
@@ -180,10 +186,10 @@
    28
   ],
   "tests/test_feature_collect_errors_multi_usage.py::test_r2_reused_context_parse_args_resets_collected_state": [
-   120,
-   121,
-   122,
-   123
+   126,
+   127,
+   128,
+   129
   ],
   "tests/test_feature_collect_errors_multi_usage.py::test_r2_zero_errors_and_single_error_passthrough": [
    15,
@@ -241,7 +247,13 @@
    65,
    66,
    67,
-   68
+   68,
+   69,
+   70,
+   71,
+   72,
+   73,
+   74
   ],
   "tests/test_feature_collect_errors_multi_usage.py::test_r5_type_failure_skips_callback_and_callback_errors_collect": [
    57,
@@ -253,84 +265,84 @@
    63
   ],
   "tests/test_feature_collect_errors_multi_usage.py::test_r6_custom_param_type_binds_ctx_and_param_and_direct_single_error": [
-   124,
-   125,
-   126,
-   127,
-   128,
-   129
+   130,
+   131,
+   132,
+   133,
+   134,
+   135
   ],
   "tests/test_feature_collect_errors_multi_usage.py::test_r6_multiple_and_nargs_collect_every_failing_token": [
-   69,
-   70,
-   71,
-   72,
-   72,
-   72,
-   72,
-   72,
-   72,
-   73,
-   74,
-   75
-  ],
-  "tests/test_feature_collect_errors_multi_usage.py::test_r6_multiple_tuple_occurrence_then_slot_order": [
-   84,
-   85,
-   86
-  ],
-  "tests/test_feature_collect_errors_multi_usage.py::test_r6_tuple_per_slot_collection_and_wrong_length": [
+   75,
    76,
    77,
    78,
    78,
    78,
+   78,
+   78,
+   78,
    79,
    80,
-   81,
-   82,
-   83
+   81
   ],
-  "tests/test_feature_collect_errors_multi_usage.py::test_r7_extra_arguments_singular_plural_and_allow_extra": [
-   87,
-   88,
-   89,
+  "tests/test_feature_collect_errors_multi_usage.py::test_r6_multiple_tuple_occurrence_then_slot_order": [
    90,
    91,
-   92,
-   93
+   92
   ],
-  "tests/test_feature_collect_errors_multi_usage.py::test_r7_flag_value_prompt_required_false_normal_and_resilient": [
-   130,
-   131,
-   132
+  "tests/test_feature_collect_errors_multi_usage.py::test_r6_tuple_per_slot_collection_and_wrong_length": [
+   82,
+   83,
+   84,
+   84,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89
   ],
-  "tests/test_feature_collect_errors_multi_usage.py::test_r7_prompt_suppression_after_error_and_normal_prompt_without_errors": [
+  "tests/test_feature_collect_errors_multi_usage.py::test_r7_extra_arguments_singular_plural_and_allow_extra": [
+   93,
    94,
    95,
    96,
-   97
+   97,
+   98,
+   99
+  ],
+  "tests/test_feature_collect_errors_multi_usage.py::test_r7_flag_value_prompt_required_false_normal_and_resilient": [
+   136,
+   137,
+   138
+  ],
+  "tests/test_feature_collect_errors_multi_usage.py::test_r7_prompt_suppression_after_error_and_normal_prompt_without_errors": [
+   100,
+   101,
+   102,
+   103
   ],
   "tests/test_feature_collect_errors_multi_usage.py::test_r8_resilient_parsing_and_shell_complete": [
-   98
+   104
   ],
   "tests/test_feature_collect_errors_multi_usage.py::test_r8_standalone_mode_false_and_true": [
-   99,
-   100,
-   101
-  ],
-  "tests/test_feature_collect_errors_multi_usage.py::test_r9_multi_usage_error_format_message_and_show": [
-   108,
-   109,
-   110
-  ],
-  "tests/test_feature_collect_errors_multi_usage.py::test_r9_multi_usage_error_validation_and_attributes": [
-   102,
-   103,
-   104,
    105,
    106,
    107
+  ],
+  "tests/test_feature_collect_errors_multi_usage.py::test_r9_multi_usage_error_format_message_and_show": [
+   114,
+   115,
+   116
+  ],
+  "tests/test_feature_collect_errors_multi_usage.py::test_r9_multi_usage_error_validation_and_attributes": [
+   108,
+   109,
+   110,
+   111,
+   112,
+   113
   ]
  },
  "sizes": {
@@ -430,6 +442,10 @@
   ],
   "tests/test_feature_collect_errors_multi_usage.py::test_r3_custom_eager_option_short_circuit_and_eager_error": [
    [
+    [
+     14,
+     0
+    ],
     [
      1,
      0
@@ -548,6 +564,12 @@
    null,
    null,
    null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
    null
   ],
   "tests/test_feature_collect_errors_multi_usage.py::test_r5_type_failure_skips_callback_and_callback_errors_collect": [
@@ -555,6 +577,10 @@
    null,
    null,
    [
+    [
+     49,
+     0
+    ],
     [
      1,
      0
@@ -800,9 +826,9 @@
   "test_c028": "test_r7_flag_value_prompt_required_false_normal_and_resilient"
  },
  "asserts_total": 225,
- "asserts_sealed": 148,
+ "asserts_sealed": 162,
  "raises_total": 60,
  "raises_sealed": 60,
- "asserts_open_with_literals": 21,
+ "asserts_open_with_literals": 7,
  "tests_without_sealed_check": []
 }

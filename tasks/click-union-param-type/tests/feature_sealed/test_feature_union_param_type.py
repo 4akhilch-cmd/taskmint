@@ -207,7 +207,7 @@ def test_c013(runner: CliRunner, tmp_path) -> None:
     sample = tmp_path / 'a.txt'
     sample.write_text('hi', encoding='utf-8')
     res = runner.invoke(run, ['--target', str(sample), 'not-an-int'])
-    _tm.obs(32, (res.exit_code, closed_before_second_branch, res.output, str(sample)))
+    _tm.obs(32, (closed_before_second_branch, str(sample), res.exit_code, res.output))
 
 def test_c014(runner: CliRunner) -> None:
     events: list[str] = []
@@ -245,7 +245,7 @@ def test_c014(runner: CliRunner) -> None:
     def sub(v):
         events.append(f'body:{v}')
     res = runner.invoke(grp, ['sub', '--v', 'x'])
-    _tm.obs(33, (res.exit_code, events))
+    _tm.obs(33, (events, res.exit_code, res.output))
     events.clear()
     with click.Context(sub) as ctx:
         ctx.call_on_close(lambda: events.append('pre_existing'))

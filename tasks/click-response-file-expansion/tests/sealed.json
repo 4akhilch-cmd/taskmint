@@ -1,0 +1,257 @@
+{
+ "file": "tests/test_feature_response_file_expansion.py",
+ "sites": {
+  "0": "((__v[0] is None) and (__v[1] == 8)) and (True)",
+  "1": "__raised(__v[0], ('ValueError',), '^response_file_prefix must be a non-empty string without whitespace\\\\.$')",
+  "2": "__raised(__v[0], ('ValueError',), '^max_response_file_depth must be an integer >= 1\\\\.$')",
+  "3": "True",
+  "4": "(__v[0] == '@') and (__v[1] == 3)",
+  "5": "((__v[0] == '+') and (__v[1] == 8)) and (True)",
+  "6": "((__v[0] == '@') and (__v[1] == 4)) and (True)",
+  "7": "((__v[0] == 0) and (__v[1] == 'fromfile|@inline|@ @lit @nested\\n')) and (True)",
+  "8": "((__v[0] == 0) and (__v[1] == 'expanded @a.rsp @@lit @missing.rsp\\n')) and (True)",
+  "9": "((__v[0] == 0) and (__v[1] == 'hello world|#ff0000|single quoted\\n')) and (True)",
+  "10": "__v[0] == 'bad.rsp'",
+  "11": "__v[0].startswith(\"Invalid syntax in response file 'bad.rsp': \")",
+  "12": "(__v[0] == 2) and (True)",
+  "13": "((__v[0] == 0) and (__v[1] == 'right_sub\\n')) and (True)",
+  "14": "((__v[0] == 0) and (__v[1] == 'from_abs\\n')) and (True)",
+  "15": "(__v[0] == 0) and (__v[1] == 'x,x\\n')",
+  "16": "(__v[0] == f'Circular response file include detected: {__v[1]} -> {__v[1]}') and (True)",
+  "17": "'Maximum response file depth (2) exceeded while including' in __v[0]",
+  "18": "__v[0].startswith(\"Could not read response file 'missing.rsp': \")",
+  "19": "(__v[0].startswith(\"Could not read response file 'bad_utf8.rsp': \")) and (True)",
+  "20": "((__v[0] == 0) and (__v[1] == 'in|@inner_after @@in @outer_after @@out @cli_after @@cli\\n')) and (True)",
+  "21": "((__v[0] == 0) and (__v[1] == 'False|--flag --flag\\n')) and (True)",
+  "22": "((__v[0] == 0) and (__v[1] == 'verbose=True\\n@not-expanded one two\\n')) and (True)",
+  "23": "((__v[0] == 0) and (__v[1] == 'first:1\\nsecond:2\\n')) and (True)",
+  "24": "__v[0] == 0 and __v[1] == 'rf:RESPONSE_FILE\\n'",
+  "25": "__v[0] == 0 and __v[1] == 'rf:RESPONSE_FILE\\n'",
+  "26": "(__v[0] == 0 and __v[1] == 'cli:COMMANDLINE\\n') and (True)",
+  "27": "(__v[0] == 0) and (__v[1] == \"['a']:RESPONSE_FILE|1:RESPONSE_FILE|['arg1']:RESPONSE_FILE\\n\")",
+  "28": "((__v[0] == 0) and (__v[1] == \"['a', 'b']:COMMANDLINE|2:COMMANDLINE|['arg1', 'arg2']:COMMANDLINE\\n\")) and (True)",
+  "29": "(((__v[0] == '1') and (__v[1] is None)) and (__v[2] == '3')) and (True)",
+  "30": "(__v[0] == 'yes') and (True)",
+  "31": "((__v[0] == 1) and (__v[1] == 'file')) and (__v[2] == 'sub/b')",
+  "32": "(((__v[0] == 1) and (__v[1] == 'file')) and (__v[2] == '')) and (True)",
+  "33": "True"
+ },
+ "sequences": {
+  "tests/test_feature_response_file_expansion.py::test_r10_resilient_parsing_skips_cycle_and_depth_errors": [
+   30
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r10_resilient_parsing_skips_missing_and_invalid_files": [
+   29
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r11_shell_completion_disabled_for_escape_and_after_double_dash": [
+   33
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r11_shell_completion_file_item_and_resilient_args": [
+   31,
+   32
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r1_default_opt_in_and_attributes": [
+   0
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r1_invalid_prefix_and_depth_raise_value_error": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   3
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r2_child_context_inherits_and_overrides": [
+   4,
+   5
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r2_to_info_dict_includes_response_file_settings": [
+   6
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r3_double_dash_stops_expansion_and_unescaping": [
+   8
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r3_prefix_expand_escape_bare_and_inline": [
+   7
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r4_posix_quoting_comments_blank_lines_and_inline_hash": [
+   9
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r4_unclosed_quote_raises_response_file_error": [
+   10,
+   11,
+   12
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r5_absolute_nested_include_used_as_is": [
+   14
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r5_relative_nested_include_resolves_against_parent_dir": [
+   13
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r6_cycle_detection_and_siblings_allowed": [
+   15,
+   16
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r6_depth_limit_and_missing_or_invalid_utf8_file": [
+   17,
+   18,
+   19
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r7_double_dash_inside_response_file_stops_parent_and_cli": [
+   20
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r7_double_dash_inside_response_file_treats_later_flags_as_args": [
+   21
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r8_chained_group_expands_each_subcommand_independently": [
+   23
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r8_group_stops_at_subcommand_and_delegates_with_override": [
+   22
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r9_multiple_count_arguments_and_token_normalize": [
+   27,
+   28
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r9_parameter_source_ordering_and_scalar_precedence": [
+   24,
+   25,
+   26
+  ]
+ },
+ "sizes": {
+  "tests/test_feature_response_file_expansion.py::test_r10_resilient_parsing_skips_cycle_and_depth_errors": [
+   null
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r10_resilient_parsing_skips_missing_and_invalid_files": [
+   null
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r11_shell_completion_disabled_for_escape_and_after_double_dash": [
+   null
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r11_shell_completion_file_item_and_resilient_args": [
+   null,
+   null
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r1_default_opt_in_and_attributes": [
+   null
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r1_invalid_prefix_and_depth_raise_value_error": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r2_child_context_inherits_and_overrides": [
+   null,
+   null
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r2_to_info_dict_includes_response_file_settings": [
+   null
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r3_double_dash_stops_expansion_and_unescaping": [
+   null
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r3_prefix_expand_escape_bare_and_inline": [
+   null
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r4_posix_quoting_comments_blank_lines_and_inline_hash": [
+   null
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r4_unclosed_quote_raises_response_file_error": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r5_absolute_nested_include_used_as_is": [
+   null
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r5_relative_nested_include_resolves_against_parent_dir": [
+   null
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r6_cycle_detection_and_siblings_allowed": [
+   null,
+   null
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r6_depth_limit_and_missing_or_invalid_utf8_file": [
+   [
+    [
+     67,
+     0
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r7_double_dash_inside_response_file_stops_parent_and_cli": [
+   null
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r7_double_dash_inside_response_file_treats_later_flags_as_args": [
+   null
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r8_chained_group_expands_each_subcommand_independently": [
+   null
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r8_group_stops_at_subcommand_and_delegates_with_override": [
+   null
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r9_multiple_count_arguments_and_token_normalize": [
+   null,
+   null
+  ],
+  "tests/test_feature_response_file_expansion.py::test_r9_parameter_source_ordering_and_scalar_precedence": [
+   null,
+   null,
+   null
+  ]
+ },
+ "params": {},
+ "names": {
+  "test_c001": "test_r1_default_opt_in_and_attributes",
+  "test_c002": "test_r1_invalid_prefix_and_depth_raise_value_error",
+  "test_c003": "test_r2_child_context_inherits_and_overrides",
+  "test_c004": "test_r2_to_info_dict_includes_response_file_settings",
+  "test_c005": "test_r3_prefix_expand_escape_bare_and_inline",
+  "test_c006": "test_r3_double_dash_stops_expansion_and_unescaping",
+  "test_c007": "test_r4_posix_quoting_comments_blank_lines_and_inline_hash",
+  "test_c008": "test_r4_unclosed_quote_raises_response_file_error",
+  "test_c009": "test_r5_relative_nested_include_resolves_against_parent_dir",
+  "test_c010": "test_r5_absolute_nested_include_used_as_is",
+  "test_c011": "test_r6_cycle_detection_and_siblings_allowed",
+  "test_c012": "test_r6_depth_limit_and_missing_or_invalid_utf8_file",
+  "test_c013": "test_r7_double_dash_inside_response_file_stops_parent_and_cli",
+  "test_c014": "test_r7_double_dash_inside_response_file_treats_later_flags_as_args",
+  "test_c015": "test_r8_group_stops_at_subcommand_and_delegates_with_override",
+  "test_c016": "test_r8_chained_group_expands_each_subcommand_independently",
+  "test_c017": "test_r9_parameter_source_ordering_and_scalar_precedence",
+  "test_c018": "test_r9_multiple_count_arguments_and_token_normalize",
+  "test_c019": "test_r10_resilient_parsing_skips_missing_and_invalid_files",
+  "test_c020": "test_r10_resilient_parsing_skips_cycle_and_depth_errors",
+  "test_c021": "test_r11_shell_completion_file_item_and_resilient_args",
+  "test_c022": "test_r11_shell_completion_disabled_for_escape_and_after_double_dash"
+ },
+ "asserts_total": 64,
+ "asserts_sealed": 52,
+ "raises_total": 2,
+ "raises_sealed": 2,
+ "asserts_open_with_literals": 4,
+ "tests_without_sealed_check": []
+}

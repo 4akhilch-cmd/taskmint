@@ -22,7 +22,8 @@ ROOT = Path(__file__).resolve().parent.parent
 def remutate(task: Path, work: Path) -> dict:
     base = ensure_base(CLICK, work)
     wt = make_worktree(base, work / "wt" / f"{task.name}-mut", CLICK.base_commit)
-    patch = (task / "solution" / "solution.patch").read_text(encoding="utf-8")
+    from .repo import reference_patch
+    patch = reference_patch(task)
     apply_patch(wt, patch)
     feat = next((task / "tests" / "feature").glob("*.py"))
     rel = f"tests/{feat.name}"

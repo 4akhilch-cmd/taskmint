@@ -76,10 +76,97 @@ def diversity(tasks: list[Path]) -> dict:
     return {"pairs": pairs, "max": agg}
 
 
+def variant_kind(task: Path) -> str:
+    """task.toml [metadata] variant_kind; tasks generated from scratch are "greenfield"."""
+    m = re.search(r'^variant_kind = "(.*)"', (task / "task.toml").read_text(encoding="utf-8"), re.M)
+    return m.group(1) if m else "greenfield"
+
+
+_PROPS = {
+    "HAS_CLASS": r"^\s*class\s+\w+", "HAS_DEF": r"^\s*def\s+\w+", "HAS_LOOP": r"^\s*(for\s+.+\bin\b|while\s+)",
+    "HAS_EXCEPTION": r"^\s*(try\s*:|except\b|raise\b)", "HAS_IF_ELSE": r"^\s*(else\s*:|elif\s+)",
+    "HAS_COMPREHENSION": r"[\[{(].+\bfor\b.+\bin\b", "HAS_LAMBDA": r"\blambda\b", "HAS_DECORATOR": r"^\s*@\w+",
+    "HAS_CONTEXT_MANAGER": r"^\s*(async\s+)?with\s+", "HAS_GENERATOR": r"\byield\b",
+    "HAS_IMPORT": r"^\s*(import\s+|from\s+\S+\s+import\b)", "HAS_REGEX": r"\bre\.(compile|sub|match|search|split)\b",
+    "HAS_DATACLASS": r"@(dataclasses\.)?dataclass", "HAS_TYPE_CHECK": r"\bisinstance\(", "HAS_FORMAT": r"\bf[\"']",
+    "HAS_RECURSION_GUARD": r"\bdepth\b|\brecurs", "HAS_ENV": r"\bos\.environ\b", "HAS_IO": r"\b(write|flush|readline)\(",
+}
+
+
+def code_properties(patch: str) -> set[str]:
+    """SWE-smith style CodeProperty tags of a reference patch's added lines, plus touched modules."""
+    by_file: dict[str, list[str]] = {}
+    cur = None
+    for ln in patch.splitlines():
+        if ln.startswith("+++ "):
+            cur = ln[6:] if ln.startswith("+++ b/") else None
+        elif cur and ln.startswith("+") and not ln.startswith("+++"):
+            by_file.setdefault(cur, []).append(ln[1:])
+    props = {"MULTI_FILE" if len(by_file) > 1 else "SINGLE_FILE"}
+    for f, lines in by_file.items():
+        props.add("MOD_" + Path(f).stem)
+        for ln in lines:
+            props |= {k for k, rx in _PROPS.items() if re.search(rx, ln)}
+    added = sum(len(v) for v in by_file.values())
+    props.add("SIZE_S" if added < 60 else "SIZE_M" if added < 150 else "SIZE_L")
+    return props
+
+
+def vendi(K: list[list[float]]) -> float:
+    """Vendi score (Friedman & Dieng 2023): exp of the entropy of the eigenvalues of K/n, for a similarity kernel K
+    with unit diagonal. 1 = all items identical; n = all items orthogonal ("effective number of distinct tasks")."""
+    import numpy as np
+    n = len(K)
+    if not n:
+        return 0.0
+    w = np.linalg.eigvalsh(np.asarray(K, dtype=float) / n)
+    w = w[w > 1e-12]
+    return round(float(np.exp(-np.sum(w * np.log(w)))), 3)
+
+
+def _set_kernel(sets: list[set]) -> list[list[float]]:
+    return [[len(a & b) / math.sqrt(len(a) * len(b)) if a and b else float(a == b) for b in sets] for a in sets]
+
+
+def scorecard(tasks: list[Path]) -> dict:
+    """Variation scorecard: Vendi scores over three kernels (instruction TF-IDF, reference-patch CodeProperty tags,
+    task taxonomy: repository / axis / task type / variant kind), for the greenfield tasks and for all tasks."""
+    from .repo import reference_patch, repo_for_task
+
+    def meta(t: Path, key: str) -> str:
+        m = re.search(rf'^{key} = "(.*)"', (t / "task.toml").read_text(encoding="utf-8"), re.M)
+        return m.group(1) if m else ""
+
+    rows = []
+    for t in tasks:
+        kind = variant_kind(t)
+        rows.append({"task": t.name, "repo": repo_for_task(t).name, "axis": meta(t, "axis"),
+                     "task_type": meta(t, "task_type"), "variant_kind": kind,
+                     "props": sorted(code_properties(reference_patch(t))),
+                     "instruction": (t / "instruction.md").read_text(encoding="utf-8")})
+
+    def scores(rs: list[dict]) -> dict:
+        vi = _tfidf([r["instruction"] for r in rs])
+        k_instr = [[_cos_d(a, b) if a and b else 0.0 for b in vi] for a in vi]
+        k_code = _set_kernel([set(r["props"]) for r in rs])
+        tax = [{"repo:" + r["repo"], *("axis:" + a.strip() for a in r["axis"].split("+")), "type:" + r["task_type"],
+                "kind:" + r["variant_kind"]} for r in rs]
+        k_tax = _set_kernel(tax)
+        return {"tasks": len(rs), "vendi_instruction_tfidf": vendi(k_instr), "vendi_code_properties": vendi(k_code),
+                "vendi_taxonomy": vendi(k_tax),
+                "repos": sorted({r["repo"] for r in rs}), "variant_kinds": sorted({r["variant_kind"] for r in rs}),
+                "axes": len({a.strip() for r in rs for a in r["axis"].split("+") if a.strip()}),
+                "distinct_code_properties": len({p for r in rs for p in r["props"]})}
+
+    green = [r for r in rows if r["variant_kind"] == "greenfield"]
+    return {"greenfield": scores(green), "all": scores(rows),
+            "per_task": [{k: r[k] for k in ("task", "repo", "axis", "task_type", "variant_kind", "props")} for r in rows]}
+
+
 def cross_task_matrix(tasks: list[Path], work: Path) -> dict:
     """Apply solution i, run feature tests of task j (host). Diagonal must be 1.0; off-diagonal
     shows behavioural independence (a solution for one task does not solve another)."""
-    from .repo import ensure_base, make_worktree, outcomes, apply_patch, reset_clean, repo_for_task
+    from .repo import ensure_base, make_worktree, outcomes, apply_patch, reset_clean, repo_for_task, reference_patch
     names = [t.name for t in tasks]
     m = []
     for ti in tasks:
@@ -87,7 +174,7 @@ def cross_task_matrix(tasks: list[Path], work: Path) -> dict:
         base = ensure_base(cfg, work)
         wt = make_worktree(base, work / ("wt-matrix" if cfg.name == "click" else f"wt-matrix-{cfg.name}"), cfg.base_commit)
         reset_clean(wt)
-        apply_patch(wt, (ti / "solution" / "solution.patch").read_text(encoding="utf-8"))
+        apply_patch(wt, reference_patch(ti))
         row = []
         for tj in tasks:
             if repo_for_task(tj).name != cfg.name:
@@ -350,10 +437,14 @@ def build(tasks_dir: Path, work: Path, seed: str, matrix: bool = True) -> int:
     tasks = sorted(p for p in tasks_dir.iterdir() if (p / "task.toml").exists())
     ev = ROOT / "evidence"
     ev.mkdir(exist_ok=True)
-    div = diversity(tasks)
+    # pairwise distances and the cross-task matrix compare independently generated tasks; variants are derived
+    # from them on purpose (same tests, merged patches) and are measured by the scorecard instead
+    originals = [t for t in tasks if variant_kind(t) == "greenfield"]
+    div = diversity(originals)
+    div["scorecard"] = scorecard(tasks)
     (ev / "diversity.json").write_text(json.dumps(div, indent=1))
     if matrix:
-        ctm = cross_task_matrix(tasks, work)
+        ctm = cross_task_matrix(originals, work)
         (ev / "cross_task_matrix.json").write_text(json.dumps(ctm, indent=1))
     else:
         ctm = _load_json(ev / "cross_task_matrix.json", {})

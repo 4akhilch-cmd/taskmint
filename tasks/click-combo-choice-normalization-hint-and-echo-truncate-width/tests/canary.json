@@ -1,0 +1,826 @@
+{
+ "file": "tests/test_feature_combo_choice_normalization_hint.py",
+ "k": 16,
+ "variants": [
+  {
+   "test": "test_r1_cli_echo_none_unchanged",
+   "old": "def test_r1_cli_echo_none_unchanged(runner):\n    @click.command()\n    def cli():\n        click.echo(\"abcdefghijklmnopqrst\", max_width=None)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"abcdefghijklmnopqrst\\n\"",
+   "new": "def test_r1_cli_echo_none_unchanged(runner):\n    @click.command()\n    def cli():\n        click.echo(\"abcdefghijklmnopqrst\", max_width=None)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 2\n    assert result.output == \"abcdefghijklmnopqrst\\n\""
+  },
+  {
+   "test": "test_r1_default_suggest_false_attribute",
+   "old": "def test_r1_default_suggest_false_attribute():\n    choice = click.Choice(['foo', 'bar'])\n    assert choice.suggest is False",
+   "new": "def test_r1_default_suggest_false_attribute():\n    choice = click.Choice(['foo', 'bar'])\n    assert choice.suggest is True"
+  },
+  {
+   "test": "test_r1_echo_and_secho_docstrings_document_max_width",
+   "old": "def test_r1_echo_and_secho_docstrings_document_max_width():\n    assert click.echo.__doc__ is not None\n    assert \"max_width\" in click.echo.__doc__\n    assert click.secho.__doc__ is not None\n    assert \"max_width\" in click.secho.__doc__",
+   "new": "def test_r1_echo_and_secho_docstrings_document_max_width():\n    assert click.echo.__doc__ is not None\n    assert \"max_width\" in click.echo.__doc__\n    assert click.secho.__doc__ is not None\n    assert \"max_width\" not in click.secho.__doc__"
+  },
+  {
+   "test": "test_r1_echo_and_secho_docstrings_document_max_width",
+   "old": "def test_r1_echo_and_secho_docstrings_document_max_width():\n    assert click.echo.__doc__ is not None\n    assert \"max_width\" in click.echo.__doc__\n    assert click.secho.__doc__ is not None\n    assert \"max_width\" in click.secho.__doc__",
+   "new": "def test_r1_echo_and_secho_docstrings_document_max_width():\n    assert click.echo.__doc__ is not None\n    assert \"max_width\" not in click.echo.__doc__\n    assert click.secho.__doc__ is not None\n    assert \"max_width\" in click.secho.__doc__"
+  },
+  {
+   "test": "test_r1_echo_none_long_message_unchanged",
+   "old": "def test_r1_echo_none_long_message_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"abcdefghijklmnopqrst\\n\"",
+   "new": "def test_r1_echo_none_long_message_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"\u00e9\u00e9\u00e9\u00e9\u00e9\\n\""
+  },
+  {
+   "test": "test_r1_echo_none_long_message_unchanged",
+   "old": "def test_r1_echo_none_long_message_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"abcdefghijklmnopqrst\\n\"",
+   "new": "def test_r1_echo_none_long_message_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"abcdefghij\\n\""
+  },
+  {
+   "test": "test_r1_echo_none_long_message_unchanged",
+   "old": "def test_r1_echo_none_long_message_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"abcdefghijklmnopqrst\\n\"",
+   "new": "def test_r1_echo_none_long_message_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"one\\nabcdefghijklmnopqrst\\n\""
+  },
+  {
+   "test": "test_r1_echo_none_multiline_unchanged",
+   "old": "def test_r1_echo_none_multiline_unchanged():\n    buf = io.StringIO()\n    click.echo(\"one\\nabcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"one\\nabcdefghijklmnopqrst\\n\"",
+   "new": "def test_r1_echo_none_multiline_unchanged():\n    buf = io.StringIO()\n    click.echo(\"one\\nabcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"one\\none\\n\""
+  },
+  {
+   "test": "test_r1_echo_none_multiline_unchanged",
+   "old": "def test_r1_echo_none_multiline_unchanged():\n    buf = io.StringIO()\n    click.echo(\"one\\nabcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"one\\nabcdefghijklmnopqrst\\n\"",
+   "new": "def test_r1_echo_none_multiline_unchanged():\n    buf = io.StringIO()\n    click.echo(\"one\\nabcdefghijklmnopqrst\", file=buf, max_width=None)\n    assert buf.getvalue() == \"abcdefghijklmnopqrst\\n\""
+  },
+  {
+   "test": "test_r1_echo_none_unchanged",
+   "old": "def test_r1_echo_none_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abc\", file=buf, max_width=None)\n    assert buf.getvalue() == \"abc\\n\"",
+   "new": "def test_r1_echo_none_unchanged():\n    buf = io.StringIO()\n    click.echo(\"abc\", file=buf, max_width=None)\n    assert buf.getvalue() == \"\u00e9\u00e9\u00e9\u00e9\u00e9\\n\""
+  },
+  {
+   "test": "test_r1_explicit_false_message_unchanged",
+   "old": "def test_r1_explicit_false_message_unchanged():\n    choice = click.Choice(['foo', 'bar'], suggest=False)\n    assert choice.get_invalid_choice_message('baz', ctx=None) == (\n        \"'baz' is not one of 'foo', 'bar'.\"\n    )",
+   "new": "def test_r1_explicit_false_message_unchanged():\n    choice = click.Choice(['foo', 'bar'], suggest=False)\n    assert choice.get_invalid_choice_message('baz', ctx=None) == (\n        \"'baz' is not one of 'foo', 'baz'.\"\n    )"
+  },
+  {
+   "test": "test_r1_explicit_false_message_unchanged",
+   "old": "def test_r1_explicit_false_message_unchanged():\n    choice = click.Choice(['foo', 'bar'], suggest=False)\n    assert choice.get_invalid_choice_message('baz', ctx=None) == (\n        \"'baz' is not one of 'foo', 'bar'.\"\n    )",
+   "new": "def test_r1_explicit_false_message_unchanged():\n    choice = click.Choice(['foo', 'bar'], suggest=False)\n    assert choice.get_invalid_choice_message('baz', ctx=None) == (\n        \"'foo' is not one of 'foo', 'bar'.\"\n    )"
+  },
+  {
+   "test": "test_r1_explicit_false_message_unchanged",
+   "old": "def test_r1_explicit_false_message_unchanged():\n    choice = click.Choice(['foo', 'bar'], suggest=False)\n    assert choice.get_invalid_choice_message('baz', ctx=None) == (\n        \"'baz' is not one of 'foo', 'bar'.\"\n    )",
+   "new": "def test_r1_explicit_false_message_unchanged():\n    choice = click.Choice(['foo', 'bar'], suggest=False)\n    assert choice.get_invalid_choice_message('baz', ctx=None) == (\n        \"'baz' is not one of 'bar', 'foo'.\"\n    )"
+  },
+  {
+   "test": "test_r1_false_cli_message_unchanged",
+   "old": "def test_r1_false_cli_message_unchanged():\n    @click.command()\n    @click.option('--env', type=click.Choice(['develop', 'deploy'], suggest=False))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['--env', 'develp'])\n    assert result.exit_code == 2\n    assert \"'develp' is not one of 'develop', 'deploy'.\" in result.output\n    assert 'Did you mean' not in result.output",
+   "new": "def test_r1_false_cli_message_unchanged():\n    @click.command()\n    @click.option('--env', type=click.Choice(['develop', 'deploy'], suggest=False))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['--env', 'develp'])\n    assert result.exit_code == 2\n    assert \"'develp' is not one of 'deploy', 'develop'.\" in result.output\n    assert 'Did you mean' not in result.output"
+  },
+  {
+   "test": "test_r1_false_cli_message_unchanged",
+   "old": "def test_r1_false_cli_message_unchanged():\n    @click.command()\n    @click.option('--env', type=click.Choice(['develop', 'deploy'], suggest=False))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['--env', 'develp'])\n    assert result.exit_code == 2\n    assert \"'develp' is not one of 'develop', 'deploy'.\" in result.output\n    assert 'Did you mean' not in result.output",
+   "new": "def test_r1_false_cli_message_unchanged():\n    @click.command()\n    @click.option('--env', type=click.Choice(['develop', 'deploy'], suggest=False))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['--env', 'develp'])\n    assert result.exit_code == 2\n    assert \"'develop' is not one of 'develp', 'deploy'.\" in result.output\n    assert 'Did you mean' not in result.output"
+  },
+  {
+   "test": "test_r1_false_cli_message_unchanged",
+   "old": "def test_r1_false_cli_message_unchanged():\n    @click.command()\n    @click.option('--env', type=click.Choice(['develop', 'deploy'], suggest=False))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['--env', 'develp'])\n    assert result.exit_code == 2\n    assert \"'develp' is not one of 'develop', 'deploy'.\" in result.output\n    assert 'Did you mean' not in result.output",
+   "new": "def test_r1_false_cli_message_unchanged():\n    @click.command()\n    @click.option('--env', type=click.Choice(['develop', 'deploy'], suggest=False))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['--env', 'develp'])\n    assert result.exit_code == 2\n    assert \"'deploy' is not one of 'develop', 'develp'.\" in result.output\n    assert 'Did you mean' not in result.output"
+  },
+  {
+   "test": "test_r1_false_no_suggestion_even_for_close_match",
+   "old": "def test_r1_false_no_suggestion_even_for_close_match():\n    choice = click.Choice(['develop', 'deploy'], suggest=False)\n    msg = choice.get_invalid_choice_message('develp', ctx=None)\n    assert msg == \"'develp' is not one of 'develop', 'deploy'.\"\n    assert 'Did you mean' not in msg",
+   "new": "def test_r1_false_no_suggestion_even_for_close_match():\n    choice = click.Choice(['develop', 'deploy'], suggest=False)\n    msg = choice.get_invalid_choice_message('develp', ctx=None)\n    assert msg == \"'develp' is not one of 'develop', 'develp'.\"\n    assert 'Did you mean' not in msg"
+  },
+  {
+   "test": "test_r1_false_no_suggestion_even_for_close_match",
+   "old": "def test_r1_false_no_suggestion_even_for_close_match():\n    choice = click.Choice(['develop', 'deploy'], suggest=False)\n    msg = choice.get_invalid_choice_message('develp', ctx=None)\n    assert msg == \"'develp' is not one of 'develop', 'deploy'.\"\n    assert 'Did you mean' not in msg",
+   "new": "def test_r1_false_no_suggestion_even_for_close_match():\n    choice = click.Choice(['develop', 'deploy'], suggest=False)\n    msg = choice.get_invalid_choice_message('develp', ctx=None)\n    assert msg == \"'develp' is not one of 'deploy', 'develop'.\"\n    assert 'Did you mean' not in msg"
+  },
+  {
+   "test": "test_r1_false_no_suggestion_even_for_close_match",
+   "old": "def test_r1_false_no_suggestion_even_for_close_match():\n    choice = click.Choice(['develop', 'deploy'], suggest=False)\n    msg = choice.get_invalid_choice_message('develp', ctx=None)\n    assert msg == \"'develp' is not one of 'develop', 'deploy'.\"\n    assert 'Did you mean' not in msg",
+   "new": "def test_r1_false_no_suggestion_even_for_close_match():\n    choice = click.Choice(['develop', 'deploy'], suggest=False)\n    msg = choice.get_invalid_choice_message('develp', ctx=None)\n    assert msg == \"'develop' is not one of 'develp', 'deploy'.\"\n    assert 'Did you mean' not in msg"
+  },
+  {
+   "test": "test_r1_secho_none_unchanged",
+   "old": "def test_r1_secho_none_unchanged():\n    buf = io.StringIO()\n    click.secho(\"abc\", file=buf, max_width=None)\n    assert buf.getvalue() == \"abc\\n\"",
+   "new": "def test_r1_secho_none_unchanged():\n    buf = io.StringIO()\n    click.secho(\"abc\", file=buf, max_width=None)\n    assert buf.getvalue() == \"\u00e9\u00e9\u00e9\u00e9\u00e9\\n\""
+  },
+  {
+   "test": "test_r1_to_info_dict_unchanged",
+   "old": "def test_r1_to_info_dict_unchanged():\n    expected = {\n        'param_type': 'Choice',\n        'name': 'choice',\n        'choices': ('develop', 'deploy'),\n        'case_sensitive': True,\n    }\n    assert click.Choice(['develop', 'deploy']).to_info_dict() == expected\n    assert click.Choice(['develop', 'deploy'], suggest=False).to_info_dict() == expected\n    assert click.Choice(['develop', 'deploy'], suggest=True).to_info_dict() == expected",
+   "new": "def test_r1_to_info_dict_unchanged():\n    expected = {\n        'param_type': 'deploy',\n        'name': 'choice',\n        'choices': ('develop', 'deploy'),\n        'case_sensitive': True,\n    }\n    assert click.Choice(['develop', 'deploy']).to_info_dict() == expected\n    assert click.Choice(['develop', 'deploy'], suggest=False).to_info_dict() == expected\n    assert click.Choice(['develop', 'deploy'], suggest=True).to_info_dict() == expected"
+  },
+  {
+   "test": "test_r1_to_info_dict_unchanged",
+   "old": "def test_r1_to_info_dict_unchanged():\n    expected = {\n        'param_type': 'Choice',\n        'name': 'choice',\n        'choices': ('develop', 'deploy'),\n        'case_sensitive': True,\n    }\n    assert click.Choice(['develop', 'deploy']).to_info_dict() == expected\n    assert click.Choice(['develop', 'deploy'], suggest=False).to_info_dict() == expected\n    assert click.Choice(['develop', 'deploy'], suggest=True).to_info_dict() == expected",
+   "new": "def test_r1_to_info_dict_unchanged():\n    expected = {\n        'param_type': 'Choice',\n        'name': 'Choice',\n        'choices': ('develop', 'deploy'),\n        'case_sensitive': True,\n    }\n    assert click.Choice(['develop', 'deploy']).to_info_dict() == expected\n    assert click.Choice(['develop', 'deploy'], suggest=False).to_info_dict() == expected\n    assert click.Choice(['develop', 'deploy'], suggest=True).to_info_dict() == expected"
+  },
+  {
+   "test": "test_r1_to_info_dict_unchanged",
+   "old": "def test_r1_to_info_dict_unchanged():\n    expected = {\n        'param_type': 'Choice',\n        'name': 'choice',\n        'choices': ('develop', 'deploy'),\n        'case_sensitive': True,\n    }\n    assert click.Choice(['develop', 'deploy']).to_info_dict() == expected\n    assert click.Choice(['develop', 'deploy'], suggest=False).to_info_dict() == expected\n    assert click.Choice(['develop', 'deploy'], suggest=True).to_info_dict() == expected",
+   "new": "def test_r1_to_info_dict_unchanged():\n    expected = {\n        'param_type': 'Choice',\n        'name': 'choice',\n        'develop': ('develop', 'deploy'),\n        'case_sensitive': True,\n    }\n    assert click.Choice(['develop', 'deploy']).to_info_dict() == expected\n    assert click.Choice(['develop', 'deploy'], suggest=False).to_info_dict() == expected\n    assert click.Choice(['develop', 'deploy'], suggest=True).to_info_dict() == expected"
+  },
+  {
+   "test": "test_r2_cli_echo_truncates",
+   "old": "def test_r2_cli_echo_truncates(runner):\n    @click.command()\n    def cli():\n        click.echo(\"abcdefghijklmnopqrst\", max_width=10)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"abcdefg...\\n\"",
+   "new": "def test_r2_cli_echo_truncates(runner):\n    @click.command()\n    def cli():\n        click.echo(\"abcdefghijklmnopqrst\", max_width=10)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"abcde...\\n\""
+  },
+  {
+   "test": "test_r2_cli_echo_truncates",
+   "old": "def test_r2_cli_echo_truncates(runner):\n    @click.command()\n    def cli():\n        click.echo(\"abcdefghijklmnopqrst\", max_width=10)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"abcdefg...\\n\"",
+   "new": "def test_r2_cli_echo_truncates(runner):\n    @click.command()\n    def cli():\n        click.echo(\"abcdefghijklmnopqrst\", max_width=10)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 2\n    assert result.output == \"abcdefg...\\n\""
+  },
+  {
+   "test": "test_r2_echo_truncates_at_minimum_width_three",
+   "old": "def test_r2_echo_truncates_at_minimum_width_three():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=3)\n    assert buf.getvalue() == \"...\\n\"",
+   "new": "def test_r2_echo_truncates_at_minimum_width_three():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=3)\n    assert buf.getvalue() == \"a...\\n\""
+  },
+  {
+   "test": "test_r2_echo_truncates_at_minimum_width_three",
+   "old": "def test_r2_echo_truncates_at_minimum_width_three():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=3)\n    assert buf.getvalue() == \"...\\n\"",
+   "new": "def test_r2_echo_truncates_at_minimum_width_three():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=3)\n    assert buf.getvalue() == \"abcde...\\n\""
+  },
+  {
+   "test": "test_r2_echo_truncates_at_minimum_width_three",
+   "old": "def test_r2_echo_truncates_at_minimum_width_three():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=3)\n    assert buf.getvalue() == \"...\\n\"",
+   "new": "def test_r2_echo_truncates_at_minimum_width_three():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=3)\n    assert buf.getvalue() == \"abcdefg...\\n\""
+  },
+  {
+   "test": "test_r2_echo_truncates_one_over_width",
+   "old": "def test_r2_echo_truncates_one_over_width():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijk\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\"",
+   "new": "def test_r2_echo_truncates_one_over_width():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijk\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcde...\\n\""
+  },
+  {
+   "test": "test_r2_echo_truncates_width_four",
+   "old": "def test_r2_echo_truncates_width_four():\n    # keep = 4 - 3 = 1 visible char retained, then \"...\".\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=4)\n    assert buf.getvalue() == \"a...\\n\"",
+   "new": "def test_r2_echo_truncates_width_four():\n    # keep = 4 - 3 = 1 visible char retained, then \"...\".\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=4)\n    assert buf.getvalue() == \"...\\n\""
+  },
+  {
+   "test": "test_r2_echo_truncates_width_seven",
+   "old": "def test_r2_echo_truncates_width_seven():\n    # keep = 7 - 3 = 4 visible chars retained, then \"...\".\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=7)\n    assert buf.getvalue() == \"abcd...\\n\"",
+   "new": "def test_r2_echo_truncates_width_seven():\n    # keep = 7 - 3 = 4 visible chars retained, then \"...\".\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=7)\n    assert buf.getvalue() == \"a...\\n\""
+  },
+  {
+   "test": "test_r2_echo_truncates_width_seven",
+   "old": "def test_r2_echo_truncates_width_seven():\n    # keep = 7 - 3 = 4 visible chars retained, then \"...\".\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=7)\n    assert buf.getvalue() == \"abcd...\\n\"",
+   "new": "def test_r2_echo_truncates_width_seven():\n    # keep = 7 - 3 = 4 visible chars retained, then \"...\".\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=7)\n    assert buf.getvalue() == \"...\\n\""
+  },
+  {
+   "test": "test_r2_echo_truncates_with_newline",
+   "old": "def test_r2_echo_truncates_with_newline():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\"",
+   "new": "def test_r2_echo_truncates_with_newline():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcde...\\n\""
+  },
+  {
+   "test": "test_r2_echo_truncates_without_newline",
+   "old": "def test_r2_echo_truncates_without_newline():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=10, nl=False)\n    assert buf.getvalue() == \"abcdefg...\"",
+   "new": "def test_r2_echo_truncates_without_newline():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\", file=buf, max_width=10, nl=False)\n    assert buf.getvalue() == \"one\\nabcdefg...\""
+  },
+  {
+   "test": "test_r2_single_deletion_suggests",
+   "old": "def test_r2_single_deletion_suggests():\n    choice = click.Choice(['bar', 'foo'], suggest=True)\n    assert choice.get_invalid_choice_message('fo', ctx=None) == (\n        \"'fo' is not one of 'bar', 'foo'. Did you mean 'foo'?\"\n    )",
+   "new": "def test_r2_single_deletion_suggests():\n    choice = click.Choice(['bar', 'foo'], suggest=True)\n    assert choice.get_invalid_choice_message('fo', ctx=None) == (\n        \"'fo' is not one of 'foo', 'bar'. Did you mean 'bar'?\"\n    )"
+  },
+  {
+   "test": "test_r2_single_deletion_suggests",
+   "old": "def test_r2_single_deletion_suggests():\n    choice = click.Choice(['bar', 'foo'], suggest=True)\n    assert choice.get_invalid_choice_message('fo', ctx=None) == (\n        \"'fo' is not one of 'bar', 'foo'. Did you mean 'foo'?\"\n    )",
+   "new": "def test_r2_single_deletion_suggests():\n    choice = click.Choice(['bar', 'foo'], suggest=True)\n    assert choice.get_invalid_choice_message('fo', ctx=None) == (\n        \"'bar' is not one of 'fo', 'foo'. Did you mean 'foo'?\"\n    )"
+  },
+  {
+   "test": "test_r2_single_deletion_suggests",
+   "old": "def test_r2_single_deletion_suggests():\n    choice = click.Choice(['bar', 'foo'], suggest=True)\n    assert choice.get_invalid_choice_message('fo', ctx=None) == (\n        \"'fo' is not one of 'bar', 'foo'. Did you mean 'foo'?\"\n    )",
+   "new": "def test_r2_single_deletion_suggests():\n    choice = click.Choice(['bar', 'foo'], suggest=True)\n    assert choice.get_invalid_choice_message('fo', ctx=None) == (\n        \"'fo' is not one of 'bar', 'foo'. Did you mean 'bar'?\"\n    )"
+  },
+  {
+   "test": "test_r2_single_insertion_suggests",
+   "old": "def test_r2_single_insertion_suggests():\n    choice = click.Choice(['bar', 'foo'], suggest=True)\n    assert choice.get_invalid_choice_message('fooo', ctx=None) == (\n        \"'fooo' is not one of 'bar', 'foo'. Did you mean 'foo'?\"\n    )",
+   "new": "def test_r2_single_insertion_suggests():\n    choice = click.Choice(['bar', 'foo'], suggest=True)\n    assert choice.get_invalid_choice_message('fooo', ctx=None) == (\n        \"'fooo' is not one of 'bar', 'foo'. Did you mean 'bar'?\"\n    )"
+  },
+  {
+   "test": "test_r2_single_insertion_suggests",
+   "old": "def test_r2_single_insertion_suggests():\n    choice = click.Choice(['bar', 'foo'], suggest=True)\n    assert choice.get_invalid_choice_message('fooo', ctx=None) == (\n        \"'fooo' is not one of 'bar', 'foo'. Did you mean 'foo'?\"\n    )",
+   "new": "def test_r2_single_insertion_suggests():\n    choice = click.Choice(['bar', 'foo'], suggest=True)\n    assert choice.get_invalid_choice_message('fooo', ctx=None) == (\n        \"'fooo' is not one of 'foo', 'bar'. Did you mean 'bar'?\"\n    )"
+  },
+  {
+   "test": "test_r2_single_insertion_suggests",
+   "old": "def test_r2_single_insertion_suggests():\n    choice = click.Choice(['bar', 'foo'], suggest=True)\n    assert choice.get_invalid_choice_message('fooo', ctx=None) == (\n        \"'fooo' is not one of 'bar', 'foo'. Did you mean 'foo'?\"\n    )",
+   "new": "def test_r2_single_insertion_suggests():\n    choice = click.Choice(['bar', 'foo'], suggest=True)\n    assert choice.get_invalid_choice_message('fooo', ctx=None) == (\n        \"'bar' is not one of 'fooo', 'foo'. Did you mean 'foo'?\"\n    )"
+  },
+  {
+   "test": "test_r2_single_substitution_suggests",
+   "old": "def test_r2_single_substitution_suggests():\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    assert choice.get_invalid_choice_message('devalop', ctx=None) == (\n        \"'devalop' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"\n    )",
+   "new": "def test_r2_single_substitution_suggests():\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    assert choice.get_invalid_choice_message('devalop', ctx=None) == (\n        \"'devalop' is not one of 'devalop', 'deploy'. Did you mean 'develop'?\"\n    )"
+  },
+  {
+   "test": "test_r2_single_substitution_suggests",
+   "old": "def test_r2_single_substitution_suggests():\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    assert choice.get_invalid_choice_message('devalop', ctx=None) == (\n        \"'devalop' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"\n    )",
+   "new": "def test_r2_single_substitution_suggests():\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    assert choice.get_invalid_choice_message('devalop', ctx=None) == (\n        \"'deploy' is not one of 'develop', 'devalop'. Did you mean 'develop'?\"\n    )"
+  },
+  {
+   "test": "test_r2_single_substitution_suggests",
+   "old": "def test_r2_single_substitution_suggests():\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    assert choice.get_invalid_choice_message('devalop', ctx=None) == (\n        \"'devalop' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"\n    )",
+   "new": "def test_r2_single_substitution_suggests():\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    assert choice.get_invalid_choice_message('devalop', ctx=None) == (\n        \"'devalop' is not one of 'develop', 'deploy'. Did you mean 'devalop'?\"\n    )"
+  },
+  {
+   "test": "test_r2_transposition_not_used",
+   "old": "def test_r2_transposition_not_used():\n    choice = click.Choice(['abc', 'acb'], suggest=True)\n    msg = choice.get_invalid_choice_message('bac', ctx=None)\n    assert msg == \"'bac' is not one of 'abc', 'acb'.\"",
+   "new": "def test_r2_transposition_not_used():\n    choice = click.Choice(['abc', 'acb'], suggest=True)\n    msg = choice.get_invalid_choice_message('bac', ctx=None)\n    assert msg == \"'bac' is not one of 'bac', 'acb'.\""
+  },
+  {
+   "test": "test_r2_transposition_not_used",
+   "old": "def test_r2_transposition_not_used():\n    choice = click.Choice(['abc', 'acb'], suggest=True)\n    msg = choice.get_invalid_choice_message('bac', ctx=None)\n    assert msg == \"'bac' is not one of 'abc', 'acb'.\"",
+   "new": "def test_r2_transposition_not_used():\n    choice = click.Choice(['abc', 'acb'], suggest=True)\n    msg = choice.get_invalid_choice_message('bac', ctx=None)\n    assert msg == \"'abc' is not one of 'abc', 'acb'.\""
+  },
+  {
+   "test": "test_r2_transposition_not_used",
+   "old": "def test_r2_transposition_not_used():\n    choice = click.Choice(['abc', 'acb'], suggest=True)\n    msg = choice.get_invalid_choice_message('bac', ctx=None)\n    assert msg == \"'bac' is not one of 'abc', 'acb'.\"",
+   "new": "def test_r2_transposition_not_used():\n    choice = click.Choice(['abc', 'acb'], suggest=True)\n    msg = choice.get_invalid_choice_message('bac', ctx=None)\n    assert msg == \"'abc' is not one of 'bac', 'acb'.\""
+  },
+  {
+   "test": "test_r2_width_below_three_raises",
+   "old": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r2_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=\"max_width must be at least 3\"):\n        click.echo(\"abcdef\", file=buf, max_width=width)\n    assert buf.getvalue() == \"\"",
+   "new": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r2_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=\"max_width must be at least 0\"):\n        click.echo(\"abcdef\", file=buf, max_width=width)\n    assert buf.getvalue() == \"\""
+  },
+  {
+   "test": "test_r2_width_below_three_raises",
+   "old": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r2_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=\"max_width must be at least 3\"):\n        click.echo(\"abcdef\", file=buf, max_width=width)\n    assert buf.getvalue() == \"\"",
+   "new": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r2_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=\"max_width must be at least 2\"):\n        click.echo(\"abcdef\", file=buf, max_width=width)\n    assert buf.getvalue() == \"\""
+  },
+  {
+   "test": "test_r2_width_below_three_raises",
+   "old": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r2_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=\"max_width must be at least 3\"):\n        click.echo(\"abcdef\", file=buf, max_width=width)\n    assert buf.getvalue() == \"\"",
+   "new": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r2_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=\"max_width must be at least 5\"):\n        click.echo(\"abcdef\", file=buf, max_width=width)\n    assert buf.getvalue() == \"\""
+  },
+  {
+   "test": "test_r3_codes_after_cut_preserved_in_order",
+   "old": "def test_r3_codes_after_cut_preserved_in_order():\n    s = click.style(\"abc\", fg=\"red\") + click.style(\"defghijklmnop\", fg=\"blue\")\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"\\x1b[31mabc...\\x1b[0m\\x1b[34m\\x1b[0m\\n\"",
+   "new": "def test_r3_codes_after_cut_preserved_in_order():\n    s = click.style(\"abc\", fg=\"red\") + click.style(\"defghijklmnop\", fg=\"blue\")\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"\\x1b[31mabc...\\x1b[0m\\n\""
+  },
+  {
+   "test": "test_r3_distance_one_beats_distance_two",
+   "old": "def test_r3_distance_one_beats_distance_two():\n    # both choices are within 2, but only 'staging' has the minimal distance (1 vs 2)\n    choice = click.Choice(['stage', 'staging'], suggest=True)\n    assert choice.get_invalid_choice_message('stagng', ctx=None) == (\n        \"'stagng' is not one of 'stage', 'staging'. Did you mean 'staging'?\"\n    )",
+   "new": "def test_r3_distance_one_beats_distance_two():\n    # both choices are within 2, but only 'staging' has the minimal distance (1 vs 2)\n    choice = click.Choice(['stage', 'staging'], suggest=True)\n    assert choice.get_invalid_choice_message('stagng', ctx=None) == (\n        \"'stage' is not one of 'stagng', 'staging'. Did you mean 'staging'?\"\n    )"
+  },
+  {
+   "test": "test_r3_distance_one_beats_distance_two",
+   "old": "def test_r3_distance_one_beats_distance_two():\n    # both choices are within 2, but only 'staging' has the minimal distance (1 vs 2)\n    choice = click.Choice(['stage', 'staging'], suggest=True)\n    assert choice.get_invalid_choice_message('stagng', ctx=None) == (\n        \"'stagng' is not one of 'stage', 'staging'. Did you mean 'staging'?\"\n    )",
+   "new": "def test_r3_distance_one_beats_distance_two():\n    # both choices are within 2, but only 'staging' has the minimal distance (1 vs 2)\n    choice = click.Choice(['stage', 'staging'], suggest=True)\n    assert choice.get_invalid_choice_message('stagng', ctx=None) == (\n        \"'stagng' is not one of 'stagng', 'staging'. Did you mean 'staging'?\"\n    )"
+  },
+  {
+   "test": "test_r3_distance_one_beats_distance_two",
+   "old": "def test_r3_distance_one_beats_distance_two():\n    # both choices are within 2, but only 'staging' has the minimal distance (1 vs 2)\n    choice = click.Choice(['stage', 'staging'], suggest=True)\n    assert choice.get_invalid_choice_message('stagng', ctx=None) == (\n        \"'stagng' is not one of 'stage', 'staging'. Did you mean 'staging'?\"\n    )",
+   "new": "def test_r3_distance_one_beats_distance_two():\n    # both choices are within 2, but only 'staging' has the minimal distance (1 vs 2)\n    choice = click.Choice(['stage', 'staging'], suggest=True)\n    assert choice.get_invalid_choice_message('stagng', ctx=None) == (\n        \"'stage' is not one of 'stage', 'staging'. Did you mean 'staging'?\"\n    )"
+  },
+  {
+   "test": "test_r3_distance_one_insertion_suggestion",
+   "old": "def test_r3_distance_one_insertion_suggestion():\n    choice = click.Choice(['alpha', 'beta'], suggest=True)\n    assert choice.get_invalid_choice_message('alpa', ctx=None) == (\n        \"'alpa' is not one of 'alpha', 'beta'. Did you mean 'alpha'?\"\n    )",
+   "new": "def test_r3_distance_one_insertion_suggestion():\n    choice = click.Choice(['alpha', 'beta'], suggest=True)\n    assert choice.get_invalid_choice_message('alpa', ctx=None) == (\n        \"'alpa' is not one of 'alpha', 'alpa'. Did you mean 'alpha'?\"\n    )"
+  },
+  {
+   "test": "test_r3_distance_one_insertion_suggestion",
+   "old": "def test_r3_distance_one_insertion_suggestion():\n    choice = click.Choice(['alpha', 'beta'], suggest=True)\n    assert choice.get_invalid_choice_message('alpa', ctx=None) == (\n        \"'alpa' is not one of 'alpha', 'beta'. Did you mean 'alpha'?\"\n    )",
+   "new": "def test_r3_distance_one_insertion_suggestion():\n    choice = click.Choice(['alpha', 'beta'], suggest=True)\n    assert choice.get_invalid_choice_message('alpa', ctx=None) == (\n        \"'beta' is not one of 'alpha', 'beta'. Did you mean 'alpha'?\"\n    )"
+  },
+  {
+   "test": "test_r3_distance_one_insertion_suggestion",
+   "old": "def test_r3_distance_one_insertion_suggestion():\n    choice = click.Choice(['alpha', 'beta'], suggest=True)\n    assert choice.get_invalid_choice_message('alpa', ctx=None) == (\n        \"'alpa' is not one of 'alpha', 'beta'. Did you mean 'alpha'?\"\n    )",
+   "new": "def test_r3_distance_one_insertion_suggestion():\n    choice = click.Choice(['alpha', 'beta'], suggest=True)\n    assert choice.get_invalid_choice_message('alpa', ctx=None) == (\n        \"'beta' is not one of 'alpha', 'alpa'. Did you mean 'alpha'?\"\n    )"
+  },
+  {
+   "test": "test_r3_distance_one_suggestion",
+   "old": "def test_r3_distance_one_suggestion():\n    choice = click.Choice(['beta', 'alpha'], suggest=True)\n    assert choice.get_invalid_choice_message('alph', ctx=None) == (\n        \"'alph' is not one of 'beta', 'alpha'. Did you mean 'alpha'?\"\n    )",
+   "new": "def test_r3_distance_one_suggestion():\n    choice = click.Choice(['beta', 'alpha'], suggest=True)\n    assert choice.get_invalid_choice_message('alph', ctx=None) == (\n        \"'alph' is not one of 'alph', 'alpha'. Did you mean 'alpha'?\"\n    )"
+  },
+  {
+   "test": "test_r3_distance_one_suggestion",
+   "old": "def test_r3_distance_one_suggestion():\n    choice = click.Choice(['beta', 'alpha'], suggest=True)\n    assert choice.get_invalid_choice_message('alph', ctx=None) == (\n        \"'alph' is not one of 'beta', 'alpha'. Did you mean 'alpha'?\"\n    )",
+   "new": "def test_r3_distance_one_suggestion():\n    choice = click.Choice(['beta', 'alpha'], suggest=True)\n    assert choice.get_invalid_choice_message('alph', ctx=None) == (\n        \"'beta' is not one of 'alph', 'alpha'. Did you mean 'alpha'?\"\n    )"
+  },
+  {
+   "test": "test_r3_distance_one_suggestion",
+   "old": "def test_r3_distance_one_suggestion():\n    choice = click.Choice(['beta', 'alpha'], suggest=True)\n    assert choice.get_invalid_choice_message('alph', ctx=None) == (\n        \"'alph' is not one of 'beta', 'alpha'. Did you mean 'alpha'?\"\n    )",
+   "new": "def test_r3_distance_one_suggestion():\n    choice = click.Choice(['beta', 'alpha'], suggest=True)\n    assert choice.get_invalid_choice_message('alph', ctx=None) == (\n        \"'beta' is not one of 'beta', 'alpha'. Did you mean 'alpha'?\"\n    )"
+  },
+  {
+   "test": "test_r3_echo_ansi_at_max_width_three",
+   "old": "def test_r3_echo_ansi_at_max_width_three():\n    # Visible length > 3 with ANSI codes: 0 visible chars retained plus \"...\",\n    # keeping all escape sequences in original order.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdef\", fg=\"green\"),\n        file=buf,\n        max_width=3,\n        color=True,\n    )\n    assert buf.getvalue() in (\"\\033[32m...\\033[0m\\n\", \"...\\033[32m\\033[0m\\n\")\n\n    buf_plain = io.StringIO()\n    click.echo(\n        click.style(\"abcdef\", fg=\"green\"),\n        file=buf_plain,\n        max_width=3,\n        color=False,\n    )\n    assert buf_plain.getvalue() == \"...\\n\"\n\n    # Visible length == 3 with ANSI codes: no truncation at max_width=3.\n    buf_exact = io.StringIO()\n    click.echo(\n        click.style(\"abc\", fg=\"green\"),\n        file=buf_exact,\n        max_width=3,\n        color=True,\n    )\n    assert buf_exact.getvalue() == \"\\033[32mabc\\033[0m\\n\"",
+   "new": "def test_r3_echo_ansi_at_max_width_three():\n    # Visible length > 3 with ANSI codes: 0 visible chars retained plus \"...\",\n    # keeping all escape sequences in original order.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdef\", fg=\"green\"),\n        file=buf,\n        max_width=3,\n        color=True,\n    )\n    assert buf.getvalue() in (\"\\033[32m...\\033[0m\\n\", \"...\\033[32m\\033[0m\\n\")\n\n    buf_plain = io.StringIO()\n    click.echo(\n        click.style(\"abcdef\", fg=\"green\"),\n        file=buf_plain,\n        max_width=3,\n        color=False,\n    )\n    assert buf_plain.getvalue() == \"a...\\n\"\n\n    # Visible length == 3 with ANSI codes: no truncation at max_width=3.\n    buf_exact = io.StringIO()\n    click.echo(\n        click.style(\"abc\", fg=\"green\"),\n        file=buf_exact,\n        max_width=3,\n        color=True,\n    )\n    assert buf_exact.getvalue() == \"\\033[32mabc\\033[0m\\n\""
+  },
+  {
+   "test": "test_r3_echo_ansi_at_max_width_three",
+   "old": "def test_r3_echo_ansi_at_max_width_three():\n    # Visible length > 3 with ANSI codes: 0 visible chars retained plus \"...\",\n    # keeping all escape sequences in original order.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdef\", fg=\"green\"),\n        file=buf,\n        max_width=3,\n        color=True,\n    )\n    assert buf.getvalue() in (\"\\033[32m...\\033[0m\\n\", \"...\\033[32m\\033[0m\\n\")\n\n    buf_plain = io.StringIO()\n    click.echo(\n        click.style(\"abcdef\", fg=\"green\"),\n        file=buf_plain,\n        max_width=3,\n        color=False,\n    )\n    assert buf_plain.getvalue() == \"...\\n\"\n\n    # Visible length == 3 with ANSI codes: no truncation at max_width=3.\n    buf_exact = io.StringIO()\n    click.echo(\n        click.style(\"abc\", fg=\"green\"),\n        file=buf_exact,\n        max_width=3,\n        color=True,\n    )\n    assert buf_exact.getvalue() == \"\\033[32mabc\\033[0m\\n\"",
+   "new": "def test_r3_echo_ansi_at_max_width_three():\n    # Visible length > 3 with ANSI codes: 0 visible chars retained plus \"...\",\n    # keeping all escape sequences in original order.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdef\", fg=\"green\"),\n        file=buf,\n        max_width=3,\n        color=True,\n    )\n    assert buf.getvalue() in (\"\\033[32m...\\033[0m\\n\", \"...\\033[32m\\033[0m\\n\")\n\n    buf_plain = io.StringIO()\n    click.echo(\n        click.style(\"abcdef\", fg=\"green\"),\n        file=buf_plain,\n        max_width=3,\n        color=False,\n    )\n    assert buf_plain.getvalue() == \"abcde...\\n\"\n\n    # Visible length == 3 with ANSI codes: no truncation at max_width=3.\n    buf_exact = io.StringIO()\n    click.echo(\n        click.style(\"abc\", fg=\"green\"),\n        file=buf_exact,\n        max_width=3,\n        color=True,\n    )\n    assert buf_exact.getvalue() == \"\\033[32mabc\\033[0m\\n\""
+  },
+  {
+   "test": "test_r3_echo_ansi_does_not_count_toward_width",
+   "old": "def test_r3_echo_ansi_does_not_count_toward_width():\n    # Visible text is exactly 10 chars, so no truncation despite ANSI codes.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdefghij\", fg=\"green\"),\n        file=buf,\n        max_width=10,\n        color=True,\n    )\n    assert buf.getvalue() == \"\\033[32mabcdefghij\\033[0m\\n\"",
+   "new": "def test_r3_echo_ansi_does_not_count_toward_width():\n    # Visible text is exactly 10 chars, so no truncation despite ANSI codes.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdefghij\", fg=\"green\"),\n        file=buf,\n        max_width=10,\n        color=True,\n    )\n    assert buf.getvalue() == \"\\033[32mabcdefg...\\033[0m\\n\""
+  },
+  {
+   "test": "test_r3_echo_ansi_does_not_count_toward_width",
+   "old": "def test_r3_echo_ansi_does_not_count_toward_width():\n    # Visible text is exactly 10 chars, so no truncation despite ANSI codes.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdefghij\", fg=\"green\"),\n        file=buf,\n        max_width=10,\n        color=True,\n    )\n    assert buf.getvalue() == \"\\033[32mabcdefghij\\033[0m\\n\"",
+   "new": "def test_r3_echo_ansi_does_not_count_toward_width():\n    # Visible text is exactly 10 chars, so no truncation despite ANSI codes.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdefghij\", fg=\"green\"),\n        file=buf,\n        max_width=10,\n        color=True,\n    )\n    assert buf.getvalue() == \"\\033[32mabc\\033[0m\\n\""
+  },
+  {
+   "test": "test_r3_echo_ansi_followed_by_plain_text",
+   "old": "def test_r3_echo_ansi_followed_by_plain_text():\n    s = click.style(\"abc\", fg=\"red\") + \"defghijklmnop\"\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=8, color=True)\n    assert buf.getvalue() == \"\\033[31mabc\\033[0mde...\\n\"",
+   "new": "def test_r3_echo_ansi_followed_by_plain_text():\n    s = click.style(\"abc\", fg=\"red\") + \"defghijklmnop\"\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=8, color=True)\n    assert buf.getvalue() == \"\\033[31mabc...\\033[0m\\n\""
+  },
+  {
+   "test": "test_r3_echo_ansi_preserved",
+   "old": "def test_r3_echo_ansi_preserved():\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdefghijklmnopqrst\", fg=\"green\"),\n        file=buf,\n        max_width=10,\n        color=True,\n    )\n    assert buf.getvalue() == \"\\033[32mabcdefg...\\033[0m\\n\"",
+   "new": "def test_r3_echo_ansi_preserved():\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdefghijklmnopqrst\", fg=\"green\"),\n        file=buf,\n        max_width=10,\n        color=True,\n    )\n    assert buf.getvalue() == \"\\033[32m...\\033[0m\\n\""
+  },
+  {
+   "test": "test_r3_echo_ansi_preserved",
+   "old": "def test_r3_echo_ansi_preserved():\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdefghijklmnopqrst\", fg=\"green\"),\n        file=buf,\n        max_width=10,\n        color=True,\n    )\n    assert buf.getvalue() == \"\\033[32mabcdefg...\\033[0m\\n\"",
+   "new": "def test_r3_echo_ansi_preserved():\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdefghijklmnopqrst\", fg=\"green\"),\n        file=buf,\n        max_width=10,\n        color=True,\n    )\n    assert buf.getvalue() == \"...\\033[32m\\033[0m\\n\""
+  },
+  {
+   "test": "test_r3_echo_ansi_truncation_keeps_marker_before_reset",
+   "old": "def test_r3_echo_ansi_truncation_keeps_marker_before_reset():\n    # Marker must appear after the retained text and before the reset code.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdefghijklmnopqrst\", fg=\"red\"),\n        file=buf,\n        max_width=6,\n        color=True,\n    )\n    assert buf.getvalue() == \"\\033[31mabc...\\033[0m\\n\"",
+   "new": "def test_r3_echo_ansi_truncation_keeps_marker_before_reset():\n    # Marker must appear after the retained text and before the reset code.\n    buf = io.StringIO()\n    click.echo(\n        click.style(\"abcdefghijklmnopqrst\", fg=\"red\"),\n        file=buf,\n        max_width=6,\n        color=True,\n    )\n    assert buf.getvalue() == \"\\033[31mabc\\033[0mde...\\n\""
+  },
+  {
+   "test": "test_r3_multi_style_line",
+   "old": "def test_r3_multi_style_line():\n    s = click.style(\"abc\", fg=\"red\") + click.style(\"defghijklmnop\", fg=\"blue\")\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=8, color=True)\n    assert buf.getvalue() == \"\\x1b[31mabc\\x1b[0m\\x1b[34mde...\\x1b[0m\\n\"",
+   "new": "def test_r3_multi_style_line():\n    s = click.style(\"abc\", fg=\"red\") + click.style(\"defghijklmnop\", fg=\"blue\")\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=8, color=True)\n    assert buf.getvalue() == \"\\x1b[31mabc...\\x1b[0m\\x1b[34m\\x1b[0m\\n\""
+  },
+  {
+   "test": "test_r3_multi_style_line",
+   "old": "def test_r3_multi_style_line():\n    s = click.style(\"abc\", fg=\"red\") + click.style(\"defghijklmnop\", fg=\"blue\")\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=8, color=True)\n    assert buf.getvalue() == \"\\x1b[31mabc\\x1b[0m\\x1b[34mde...\\x1b[0m\\n\"",
+   "new": "def test_r3_multi_style_line():\n    s = click.style(\"abc\", fg=\"red\") + click.style(\"defghijklmnop\", fg=\"blue\")\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=8, color=True)\n    assert buf.getvalue() == \"\\x1b[31mabc...\\x1b[0m\\n\""
+  },
+  {
+   "test": "test_r3_multi_style_without_color_strips_after_truncation",
+   "old": "def test_r3_multi_style_without_color_strips_after_truncation():\n    s = click.style(\"abc\", fg=\"red\") + click.style(\"defghijklmnop\", fg=\"blue\")\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=8, color=False)\n    assert buf.getvalue() == \"abcde...\\n\"",
+   "new": "def test_r3_multi_style_without_color_strips_after_truncation():\n    s = click.style(\"abc\", fg=\"red\") + click.style(\"defghijklmnop\", fg=\"blue\")\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=8, color=False)\n    assert buf.getvalue() == \"a...\\n\""
+  },
+  {
+   "test": "test_r3_multi_style_without_color_strips_after_truncation",
+   "old": "def test_r3_multi_style_without_color_strips_after_truncation():\n    s = click.style(\"abc\", fg=\"red\") + click.style(\"defghijklmnop\", fg=\"blue\")\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=8, color=False)\n    assert buf.getvalue() == \"abcde...\\n\"",
+   "new": "def test_r3_multi_style_without_color_strips_after_truncation():\n    s = click.style(\"abc\", fg=\"red\") + click.style(\"defghijklmnop\", fg=\"blue\")\n    buf = io.StringIO()\n    click.echo(s, file=buf, max_width=8, color=False)\n    assert buf.getvalue() == \"...\\n\""
+  },
+  {
+   "test": "test_r3_non_sgr_csi_sequence_not_counted",
+   "old": "def test_r3_non_sgr_csi_sequence_not_counted():\n    buf = io.StringIO()\n    click.echo(\"\\033[2Kabcdefghij\", file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"\\033[2Kabc...\\n\"",
+   "new": "def test_r3_non_sgr_csi_sequence_not_counted():\n    buf = io.StringIO()\n    click.echo(\"\\033[2Kabcdefghij\", file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"\\033[31mabc...\\033[0m\\n\""
+  },
+  {
+   "test": "test_r3_non_sgr_csi_sequence_not_counted",
+   "old": "def test_r3_non_sgr_csi_sequence_not_counted():\n    buf = io.StringIO()\n    click.echo(\"\\033[2Kabcdefghij\", file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"\\033[2Kabc...\\n\"",
+   "new": "def test_r3_non_sgr_csi_sequence_not_counted():\n    buf = io.StringIO()\n    click.echo(\"\\033[2Kabcdefghij\", file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"a...\\n\""
+  },
+  {
+   "test": "test_r3_non_sgr_csi_sequence_not_counted",
+   "old": "def test_r3_non_sgr_csi_sequence_not_counted():\n    buf = io.StringIO()\n    click.echo(\"\\033[2Kabcdefghij\", file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"\\033[2Kabc...\\n\"",
+   "new": "def test_r3_non_sgr_csi_sequence_not_counted():\n    buf = io.StringIO()\n    click.echo(\"\\033[2Kabcdefghij\", file=buf, max_width=6, color=True)\n    assert buf.getvalue() == \"...\\n\""
+  },
+  {
+   "test": "test_r3_single_choice_distance_one",
+   "old": "def test_r3_single_choice_distance_one():\n    choice = click.Choice(['hello'], suggest=True)\n    assert choice.get_invalid_choice_message('hxllo', ctx=None) == (\n        \"'hxllo' is not 'hello'. Did you mean 'hello'?\"\n    )",
+   "new": "def test_r3_single_choice_distance_one():\n    choice = click.Choice(['hello'], suggest=True)\n    assert choice.get_invalid_choice_message('hxllo', ctx=None) == (\n        \"'hello' is not 'hello'. Did you mean 'hello'?\"\n    )"
+  },
+  {
+   "test": "test_r3_single_choice_distance_one",
+   "old": "def test_r3_single_choice_distance_one():\n    choice = click.Choice(['hello'], suggest=True)\n    assert choice.get_invalid_choice_message('hxllo', ctx=None) == (\n        \"'hxllo' is not 'hello'. Did you mean 'hello'?\"\n    )",
+   "new": "def test_r3_single_choice_distance_one():\n    choice = click.Choice(['hello'], suggest=True)\n    assert choice.get_invalid_choice_message('hxllo', ctx=None) == (\n        \"'hxllo' is not 'hello'. Did you mean 'hxllo'?\"\n    )"
+  },
+  {
+   "test": "test_r3_single_choice_distance_one",
+   "old": "def test_r3_single_choice_distance_one():\n    choice = click.Choice(['hello'], suggest=True)\n    assert choice.get_invalid_choice_message('hxllo', ctx=None) == (\n        \"'hxllo' is not 'hello'. Did you mean 'hello'?\"\n    )",
+   "new": "def test_r3_single_choice_distance_one():\n    choice = click.Choice(['hello'], suggest=True)\n    assert choice.get_invalid_choice_message('hxllo', ctx=None) == (\n        \"'hxllo' is not 'hxllo'. Did you mean 'hello'?\"\n    )"
+  },
+  {
+   "test": "test_r3_suggest_attribute_true",
+   "old": "def test_r3_suggest_attribute_true():\n    choice = click.Choice(['foo'], suggest=True)\n    assert choice.suggest is True",
+   "new": "def test_r3_suggest_attribute_true():\n    choice = click.Choice(['foo'], suggest=True)\n    assert choice.suggest is False"
+  },
+  {
+   "test": "test_r3_suggestion_rendered_with_repr",
+   "old": "def test_r3_suggestion_rendered_with_repr():\n    choice = click.Choice([\"it's\", 'xyz'], suggest=True)\n    assert choice.get_invalid_choice_message('its', ctx=None) == (\n        \"\"\"'its' is not one of \"it's\", 'xyz'. Did you mean \"it's\"?\"\"\"\n    )",
+   "new": "def test_r3_suggestion_rendered_with_repr():\n    choice = click.Choice([\"it's\", 'xyz'], suggest=True)\n    assert choice.get_invalid_choice_message('its', ctx=None) == (\n        \"\"\"'xyz' is not one of \"it's\", 'its'. Did you mean \"it's\"?\"\"\"\n    )"
+  },
+  {
+   "test": "test_r3_suggestion_rendered_with_repr",
+   "old": "def test_r3_suggestion_rendered_with_repr():\n    choice = click.Choice([\"it's\", 'xyz'], suggest=True)\n    assert choice.get_invalid_choice_message('its', ctx=None) == (\n        \"\"\"'its' is not one of \"it's\", 'xyz'. Did you mean \"it's\"?\"\"\"\n    )",
+   "new": "def test_r3_suggestion_rendered_with_repr():\n    choice = click.Choice([\"it's\", 'xyz'], suggest=True)\n    assert choice.get_invalid_choice_message('its', ctx=None) == (\n        \"\"\"'xyz' is not one of \"it's\", 'xyz'. Did you mean \"it's\"?\"\"\"\n    )"
+  },
+  {
+   "test": "test_r3_suggestion_rendered_with_repr",
+   "old": "def test_r3_suggestion_rendered_with_repr():\n    choice = click.Choice([\"it's\", 'xyz'], suggest=True)\n    assert choice.get_invalid_choice_message('its', ctx=None) == (\n        \"\"\"'its' is not one of \"it's\", 'xyz'. Did you mean \"it's\"?\"\"\"\n    )",
+   "new": "def test_r3_suggestion_rendered_with_repr():\n    choice = click.Choice([\"it's\", 'xyz'], suggest=True)\n    assert choice.get_invalid_choice_message('its', ctx=None) == (\n        \"\"\"'its' is not one of \"it's\", 'its'. Did you mean \"it's\"?\"\"\"\n    )"
+  },
+  {
+   "test": "test_r3_suggestion_suffix_uses_gettext",
+   "old": "def test_r3_suggestion_suffix_uses_gettext(monkeypatch):\n    import gettext\n    import click.types\n\n    calls: list[str] = []\n\n    def fake_gettext(message: str) -> str:\n        calls.append(message)\n        return f'[i18n]{message}'\n\n    monkeypatch.setattr(click.types, '_', fake_gettext)\n    monkeypatch.setattr(gettext, 'gettext', fake_gettext)\n\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    msg = choice.get_invalid_choice_message('develp', ctx=None)\n\n    assert '[i18n]' in msg\n    assert \"Did you mean 'develop'?\" in msg\n    assert any('Did you mean' in c and 'develop' not in c for c in calls)",
+   "new": "def test_r3_suggestion_suffix_uses_gettext(monkeypatch):\n    import gettext\n    import click.types\n\n    calls: list[str] = []\n\n    def fake_gettext(message: str) -> str:\n        calls.append(message)\n        return f'[i18n]{message}'\n\n    monkeypatch.setattr(click.types, '_', fake_gettext)\n    monkeypatch.setattr(gettext, 'gettext', fake_gettext)\n\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    msg = choice.get_invalid_choice_message('develp', ctx=None)\n\n    assert '[i18n]' in msg\n    assert \"Did you mean 'gettext'?\" in msg\n    assert any('Did you mean' in c and 'develop' not in c for c in calls)"
+  },
+  {
+   "test": "test_r3_suggestion_suffix_uses_gettext",
+   "old": "def test_r3_suggestion_suffix_uses_gettext(monkeypatch):\n    import gettext\n    import click.types\n\n    calls: list[str] = []\n\n    def fake_gettext(message: str) -> str:\n        calls.append(message)\n        return f'[i18n]{message}'\n\n    monkeypatch.setattr(click.types, '_', fake_gettext)\n    monkeypatch.setattr(gettext, 'gettext', fake_gettext)\n\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    msg = choice.get_invalid_choice_message('develp', ctx=None)\n\n    assert '[i18n]' in msg\n    assert \"Did you mean 'develop'?\" in msg\n    assert any('Did you mean' in c and 'develop' not in c for c in calls)",
+   "new": "def test_r3_suggestion_suffix_uses_gettext(monkeypatch):\n    import gettext\n    import click.types\n\n    calls: list[str] = []\n\n    def fake_gettext(message: str) -> str:\n        calls.append(message)\n        return f'[i18n]{message}'\n\n    monkeypatch.setattr(click.types, '_', fake_gettext)\n    monkeypatch.setattr(gettext, 'gettext', fake_gettext)\n\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    msg = choice.get_invalid_choice_message('develp', ctx=None)\n\n    assert '[i18n]' in msg\n    assert \"Did you mean 'deploy'?\" in msg\n    assert any('Did you mean' in c and 'develop' not in c for c in calls)"
+  },
+  {
+   "test": "test_r3_suggestion_suffix_uses_gettext",
+   "old": "def test_r3_suggestion_suffix_uses_gettext(monkeypatch):\n    import gettext\n    import click.types\n\n    calls: list[str] = []\n\n    def fake_gettext(message: str) -> str:\n        calls.append(message)\n        return f'[i18n]{message}'\n\n    monkeypatch.setattr(click.types, '_', fake_gettext)\n    monkeypatch.setattr(gettext, 'gettext', fake_gettext)\n\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    msg = choice.get_invalid_choice_message('develp', ctx=None)\n\n    assert '[i18n]' in msg\n    assert \"Did you mean 'develop'?\" in msg\n    assert any('Did you mean' in c and 'develop' not in c for c in calls)",
+   "new": "def test_r3_suggestion_suffix_uses_gettext(monkeypatch):\n    import gettext\n    import click.types\n\n    calls: list[str] = []\n\n    def fake_gettext(message: str) -> str:\n        calls.append(message)\n        return f'[i18n]{message}'\n\n    monkeypatch.setattr(click.types, '_', fake_gettext)\n    monkeypatch.setattr(gettext, 'gettext', fake_gettext)\n\n    choice = click.Choice(['develop', 'deploy'], suggest=True)\n    msg = choice.get_invalid_choice_message('develp', ctx=None)\n\n    assert '[i18n]' in msg\n    assert \"Did you mean 'develp'?\" in msg\n    assert any('Did you mean' in c and 'develop' not in c for c in calls)"
+  },
+  {
+   "test": "test_r3_true_distance_two_suggests",
+   "old": "def test_r3_true_distance_two_suggests():\n    # 'alxa' -> 'alpha': substitute x->p, insert h = 2; 'alxa' -> 'omega' is farther\n    choice = click.Choice(['omega', 'alpha'], suggest=True)\n    assert choice.get_invalid_choice_message('alxa', ctx=None) == (\n        \"'alxa' is not one of 'omega', 'alpha'. Did you mean 'alpha'?\"\n    )",
+   "new": "def test_r3_true_distance_two_suggests():\n    # 'alxa' -> 'alpha': substitute x->p, insert h = 2; 'alxa' -> 'omega' is farther\n    choice = click.Choice(['omega', 'alpha'], suggest=True)\n    assert choice.get_invalid_choice_message('alxa', ctx=None) == (\n        \"'omega' is not one of 'alxa', 'alpha'. Did you mean 'alpha'?\"\n    )"
+  },
+  {
+   "test": "test_r3_true_distance_two_suggests",
+   "old": "def test_r3_true_distance_two_suggests():\n    # 'alxa' -> 'alpha': substitute x->p, insert h = 2; 'alxa' -> 'omega' is farther\n    choice = click.Choice(['omega', 'alpha'], suggest=True)\n    assert choice.get_invalid_choice_message('alxa', ctx=None) == (\n        \"'alxa' is not one of 'omega', 'alpha'. Did you mean 'alpha'?\"\n    )",
+   "new": "def test_r3_true_distance_two_suggests():\n    # 'alxa' -> 'alpha': substitute x->p, insert h = 2; 'alxa' -> 'omega' is farther\n    choice = click.Choice(['omega', 'alpha'], suggest=True)\n    assert choice.get_invalid_choice_message('alxa', ctx=None) == (\n        \"'alxa' is not one of 'omega', 'alpha'. Did you mean 'omega'?\"\n    )"
+  },
+  {
+   "test": "test_r3_true_distance_two_suggests",
+   "old": "def test_r3_true_distance_two_suggests():\n    # 'alxa' -> 'alpha': substitute x->p, insert h = 2; 'alxa' -> 'omega' is farther\n    choice = click.Choice(['omega', 'alpha'], suggest=True)\n    assert choice.get_invalid_choice_message('alxa', ctx=None) == (\n        \"'alxa' is not one of 'omega', 'alpha'. Did you mean 'alpha'?\"\n    )",
+   "new": "def test_r3_true_distance_two_suggests():\n    # 'alxa' -> 'alpha': substitute x->p, insert h = 2; 'alxa' -> 'omega' is farther\n    choice = click.Choice(['omega', 'alpha'], suggest=True)\n    assert choice.get_invalid_choice_message('alxa', ctx=None) == (\n        \"'alxa' is not one of 'alpha', 'omega'. Did you mean 'omega'?\"\n    )"
+  },
+  {
+   "test": "test_r3_unique_minimum_among_multiple",
+   "old": "def test_r3_unique_minimum_among_multiple():\n    choice = click.Choice(['destroy', 'deploy', 'develop'], suggest=True)\n    assert choice.get_invalid_choice_message('develp', ctx=None) == (\n        \"'develp' is not one of 'destroy', 'deploy', 'develop'. \"\n        \"Did you mean 'develop'?\"\n    )",
+   "new": "def test_r3_unique_minimum_among_multiple():\n    choice = click.Choice(['destroy', 'deploy', 'develop'], suggest=True)\n    assert choice.get_invalid_choice_message('develp', ctx=None) == (\n        \"'develp' is not one of 'develop', 'deploy', 'destroy'. Did you mean 'destroy'?\"\n    )"
+  },
+  {
+   "test": "test_r3_unique_minimum_among_multiple",
+   "old": "def test_r3_unique_minimum_among_multiple():\n    choice = click.Choice(['destroy', 'deploy', 'develop'], suggest=True)\n    assert choice.get_invalid_choice_message('develp', ctx=None) == (\n        \"'develp' is not one of 'destroy', 'deploy', 'develop'. \"\n        \"Did you mean 'develop'?\"\n    )",
+   "new": "def test_r3_unique_minimum_among_multiple():\n    choice = click.Choice(['destroy', 'deploy', 'develop'], suggest=True)\n    assert choice.get_invalid_choice_message('develp', ctx=None) == (\n        \"'deploy' is not one of 'destroy', 'develp', 'develop'. Did you mean 'develop'?\"\n    )"
+  },
+  {
+   "test": "test_r3_unique_minimum_among_multiple",
+   "old": "def test_r3_unique_minimum_among_multiple():\n    choice = click.Choice(['destroy', 'deploy', 'develop'], suggest=True)\n    assert choice.get_invalid_choice_message('develp', ctx=None) == (\n        \"'develp' is not one of 'destroy', 'deploy', 'develop'. \"\n        \"Did you mean 'develop'?\"\n    )",
+   "new": "def test_r3_unique_minimum_among_multiple():\n    choice = click.Choice(['destroy', 'deploy', 'develop'], suggest=True)\n    assert choice.get_invalid_choice_message('develp', ctx=None) == (\n        \"'develp' is not one of 'deploy', 'destroy', 'develop'. Did you mean 'develop'?\"\n    )"
+  },
+  {
+   "test": "test_r3_unique_minimum_at_two_with_runner_up_at_three",
+   "old": "def test_r3_unique_minimum_at_two_with_runner_up_at_three():\n    # 'abcdxy' -> 'abcdef' = 2, 'abcdxy' -> 'abxxxx' = 3\n    choice = click.Choice(['abcdef', 'abxxxx'], suggest=True)\n    assert choice.get_invalid_choice_message('abcdxy', ctx=None) == (\n        \"'abcdxy' is not one of 'abcdef', 'abxxxx'. Did you mean 'abcdef'?\"\n    )",
+   "new": "def test_r3_unique_minimum_at_two_with_runner_up_at_three():\n    # 'abcdxy' -> 'abcdef' = 2, 'abcdxy' -> 'abxxxx' = 3\n    choice = click.Choice(['abcdef', 'abxxxx'], suggest=True)\n    assert choice.get_invalid_choice_message('abcdxy', ctx=None) == (\n        \"'abcdef' is not one of 'abcdxy', 'abxxxx'. Did you mean 'abcdxy'?\"\n    )"
+  },
+  {
+   "test": "test_r3_unique_minimum_at_two_with_runner_up_at_three",
+   "old": "def test_r3_unique_minimum_at_two_with_runner_up_at_three():\n    # 'abcdxy' -> 'abcdef' = 2, 'abcdxy' -> 'abxxxx' = 3\n    choice = click.Choice(['abcdef', 'abxxxx'], suggest=True)\n    assert choice.get_invalid_choice_message('abcdxy', ctx=None) == (\n        \"'abcdxy' is not one of 'abcdef', 'abxxxx'. Did you mean 'abcdef'?\"\n    )",
+   "new": "def test_r3_unique_minimum_at_two_with_runner_up_at_three():\n    # 'abcdxy' -> 'abcdef' = 2, 'abcdxy' -> 'abxxxx' = 3\n    choice = click.Choice(['abcdef', 'abxxxx'], suggest=True)\n    assert choice.get_invalid_choice_message('abcdxy', ctx=None) == (\n        \"'abcdxy' is not one of 'abcdef', 'abxxxx'. Did you mean 'abcdxy'?\"\n    )"
+  },
+  {
+   "test": "test_r3_unique_minimum_at_two_with_runner_up_at_three",
+   "old": "def test_r3_unique_minimum_at_two_with_runner_up_at_three():\n    # 'abcdxy' -> 'abcdef' = 2, 'abcdxy' -> 'abxxxx' = 3\n    choice = click.Choice(['abcdef', 'abxxxx'], suggest=True)\n    assert choice.get_invalid_choice_message('abcdxy', ctx=None) == (\n        \"'abcdxy' is not one of 'abcdef', 'abxxxx'. Did you mean 'abcdef'?\"\n    )",
+   "new": "def test_r3_unique_minimum_at_two_with_runner_up_at_three():\n    # 'abcdxy' -> 'abcdef' = 2, 'abcdxy' -> 'abxxxx' = 3\n    choice = click.Choice(['abcdef', 'abxxxx'], suggest=True)\n    assert choice.get_invalid_choice_message('abcdxy', ctx=None) == (\n        \"'abxxxx' is not one of 'abcdef', 'abcdxy'. Did you mean 'abcdef'?\"\n    )"
+  },
+  {
+   "test": "test_r3_width_counts_code_points_not_bytes",
+   "old": "def test_r3_width_counts_code_points_not_bytes():\n    buf = io.StringIO()\n    click.echo(\"h\u00e9llo w\u00f6rld\", file=buf, max_width=8)\n    assert buf.getvalue() == \"h\u00e9llo...\\n\"\n    buf = io.StringIO()\n    click.echo(\"\u00e9\u00e9\u00e9\u00e9\u00e9\", file=buf, max_width=5)\n    assert buf.getvalue() == \"\u00e9\u00e9\u00e9\u00e9\u00e9\\n\"",
+   "new": "def test_r3_width_counts_code_points_not_bytes():\n    buf = io.StringIO()\n    click.echo(\"h\u00e9llo w\u00f6rld\", file=buf, max_width=8)\n    assert buf.getvalue() == \"h\u00e9llo...\\n\"\n    buf = io.StringIO()\n    click.echo(\"\u00e9\u00e9\u00e9\u00e9\u00e9\", file=buf, max_width=5)\n    assert buf.getvalue() == \"h\u00e9llo...\\n\""
+  },
+  {
+   "test": "test_r4_cr_does_not_count_toward_width",
+   "old": "def test_r4_cr_does_not_count_toward_width():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\\r\\nx\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefghij\\r\\nx\\n\"",
+   "new": "def test_r4_cr_does_not_count_toward_width():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\\r\\nx\", file=buf, max_width=10)\n    assert buf.getvalue() == \"x\\r\\nx\\n\""
+  },
+  {
+   "test": "test_r4_crlf_line_endings_kept",
+   "old": "def test_r4_crlf_line_endings_kept():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklm\\r\\nxy\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\r\\nxy\\n\"",
+   "new": "def test_r4_crlf_line_endings_kept():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklm\\r\\nxy\", file=buf, max_width=10)\n    assert buf.getvalue() == \"one\\nabcdefg...\\n\""
+  },
+  {
+   "test": "test_r4_crlf_line_endings_kept",
+   "old": "def test_r4_crlf_line_endings_kept():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklm\\r\\nxy\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\r\\nxy\\n\"",
+   "new": "def test_r4_crlf_line_endings_kept():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklm\\r\\nxy\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\\n\""
+  },
+  {
+   "test": "test_r4_duplicate_normalized_choices_count_once",
+   "old": "def test_r4_duplicate_normalized_choices_count_once():\n    choice = click.Choice(['a', 'A'], case_sensitive=False, suggest=True)\n    msg = choice.get_invalid_choice_message('b', ctx=None)\n    assert msg.endswith(\" Did you mean 'a'?\")",
+   "new": "def test_r4_duplicate_normalized_choices_count_once():\n    choice = click.Choice(['a', 'A'], case_sensitive=False, suggest=True)\n    msg = choice.get_invalid_choice_message('b', ctx=None)\n    assert msg.endswith(\" Did you mean 'b'?\")"
+  },
+  {
+   "test": "test_r4_duplicate_normalized_choices_count_once",
+   "old": "def test_r4_duplicate_normalized_choices_count_once():\n    choice = click.Choice(['a', 'A'], case_sensitive=False, suggest=True)\n    msg = choice.get_invalid_choice_message('b', ctx=None)\n    assert msg.endswith(\" Did you mean 'a'?\")",
+   "new": "def test_r4_duplicate_normalized_choices_count_once():\n    choice = click.Choice(['a', 'A'], case_sensitive=False, suggest=True)\n    msg = choice.get_invalid_choice_message('b', ctx=None)\n    assert msg.endswith(\" Did you mean 'A'?\")"
+  },
+  {
+   "test": "test_r4_duplicate_normalized_choices_count_once",
+   "old": "def test_r4_duplicate_normalized_choices_count_once():\n    choice = click.Choice(['a', 'A'], case_sensitive=False, suggest=True)\n    msg = choice.get_invalid_choice_message('b', ctx=None)\n    assert msg.endswith(\" Did you mean 'a'?\")",
+   "new": "def test_r4_duplicate_normalized_choices_count_once():\n    choice = click.Choice(['a', 'A'], case_sensitive=False, suggest=True)\n    msg = choice.get_invalid_choice_message('b', ctx=None)\n    assert msg.endswith('Did you mean')"
+  },
+  {
+   "test": "test_r4_echo_multiline_all_long_lines",
+   "old": "def test_r4_echo_multiline_all_long_lines():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\\n0123456789abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n0123456...\\n\"",
+   "new": "def test_r4_echo_multiline_all_long_lines():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\\n0123456789abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"one\\nabcdefg...\\n\""
+  },
+  {
+   "test": "test_r4_echo_multiline_all_long_lines",
+   "old": "def test_r4_echo_multiline_all_long_lines():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\\n0123456789abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n0123456...\\n\"",
+   "new": "def test_r4_echo_multiline_all_long_lines():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\\n0123456789abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\\n\""
+  },
+  {
+   "test": "test_r4_echo_multiline_no_newline",
+   "old": "def test_r4_echo_multiline_no_newline():\n    buf = io.StringIO()\n    click.echo(\"one\\nabcdefghijklmnopqrst\", file=buf, max_width=10, nl=False)\n    assert buf.getvalue() == \"one\\nabcdefg...\"",
+   "new": "def test_r4_echo_multiline_no_newline():\n    buf = io.StringIO()\n    click.echo(\"one\\nabcdefghijklmnopqrst\", file=buf, max_width=10, nl=False)\n    assert buf.getvalue() == \"abcdefg...\""
+  },
+  {
+   "test": "test_r4_echo_multiline_short_lines_untouched",
+   "old": "def test_r4_echo_multiline_short_lines_untouched():\n    # Short lines are preserved verbatim; only long lines get the marker.\n    buf = io.StringIO()\n    click.echo(\"ab\\nabcdefghijklmnopqrst\\ncd\", file=buf, max_width=10)\n    assert buf.getvalue() == \"ab\\nabcdefg...\\ncd\\n\"",
+   "new": "def test_r4_echo_multiline_short_lines_untouched():\n    # Short lines are preserved verbatim; only long lines get the marker.\n    buf = io.StringIO()\n    click.echo(\"ab\\nabcdefghijklmnopqrst\\ncd\", file=buf, max_width=10)\n    assert buf.getvalue() == \"ab\\nabcdefg...\\nab\\n\""
+  },
+  {
+   "test": "test_r4_echo_multiline_short_lines_untouched",
+   "old": "def test_r4_echo_multiline_short_lines_untouched():\n    # Short lines are preserved verbatim; only long lines get the marker.\n    buf = io.StringIO()\n    click.echo(\"ab\\nabcdefghijklmnopqrst\\ncd\", file=buf, max_width=10)\n    assert buf.getvalue() == \"ab\\nabcdefg...\\ncd\\n\"",
+   "new": "def test_r4_echo_multiline_short_lines_untouched():\n    # Short lines are preserved verbatim; only long lines get the marker.\n    buf = io.StringIO()\n    click.echo(\"ab\\nabcdefghijklmnopqrst\\ncd\", file=buf, max_width=10)\n    assert buf.getvalue() == \"cd\\nabcdefg...\\nab\\n\""
+  },
+  {
+   "test": "test_r4_echo_multiline_short_lines_untouched",
+   "old": "def test_r4_echo_multiline_short_lines_untouched():\n    # Short lines are preserved verbatim; only long lines get the marker.\n    buf = io.StringIO()\n    click.echo(\"ab\\nabcdefghijklmnopqrst\\ncd\", file=buf, max_width=10)\n    assert buf.getvalue() == \"ab\\nabcdefg...\\ncd\\n\"",
+   "new": "def test_r4_echo_multiline_short_lines_untouched():\n    # Short lines are preserved verbatim; only long lines get the marker.\n    buf = io.StringIO()\n    click.echo(\"ab\\nabcdefghijklmnopqrst\\ncd\", file=buf, max_width=10)\n    assert buf.getvalue() == \"cd\\nabcdefg...\\ncd\\n\""
+  },
+  {
+   "test": "test_r4_echo_multiline_trailing_newline_not_extra_line",
+   "old": "def test_r4_echo_multiline_trailing_newline_not_extra_line():\n    # A trailing newline in the message must not produce a spurious marker.\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\\n\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\\n\"",
+   "new": "def test_r4_echo_multiline_trailing_newline_not_extra_line():\n    # A trailing newline in the message must not produce a spurious marker.\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklmnopqrst\\n\", file=buf, max_width=10)\n    assert buf.getvalue() == \"one\\nabcdefg...\\n\""
+  },
+  {
+   "test": "test_r4_echo_multiline_truncates_each_line",
+   "old": "def test_r4_echo_multiline_truncates_each_line():\n    buf = io.StringIO()\n    click.echo(\"one\\nabcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert buf.getvalue() == \"one\\nabcdefg...\\n\"",
+   "new": "def test_r4_echo_multiline_truncates_each_line():\n    buf = io.StringIO()\n    click.echo(\"one\\nabcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\\n\""
+  },
+  {
+   "test": "test_r4_mid_line_cr_is_not_a_line_separator",
+   "old": "def test_r4_mid_line_cr_is_not_a_line_separator():\n    buf = io.StringIO()\n    click.echo(\"abcdefgh\\rij\", file=buf, max_width=8)\n    assert buf.getvalue() == \"abcde...\\n\"",
+   "new": "def test_r4_mid_line_cr_is_not_a_line_separator():\n    buf = io.StringIO()\n    click.echo(\"abcdefgh\\rij\", file=buf, max_width=8)\n    assert buf.getvalue() == \"a...\\n\""
+  },
+  {
+   "test": "test_r4_mid_line_cr_is_not_a_line_separator",
+   "old": "def test_r4_mid_line_cr_is_not_a_line_separator():\n    buf = io.StringIO()\n    click.echo(\"abcdefgh\\rij\", file=buf, max_width=8)\n    assert buf.getvalue() == \"abcde...\\n\"",
+   "new": "def test_r4_mid_line_cr_is_not_a_line_separator():\n    buf = io.StringIO()\n    click.echo(\"abcdefgh\\rij\", file=buf, max_width=8)\n    assert buf.getvalue() == \"...\\n\""
+  },
+  {
+   "test": "test_r4_mid_line_cr_is_not_a_line_separator",
+   "old": "def test_r4_mid_line_cr_is_not_a_line_separator():\n    buf = io.StringIO()\n    click.echo(\"abcdefgh\\rij\", file=buf, max_width=8)\n    assert buf.getvalue() == \"abcde...\\n\"",
+   "new": "def test_r4_mid_line_cr_is_not_a_line_separator():\n    buf = io.StringIO()\n    click.echo(\"abcdefgh\\rij\", file=buf, max_width=8)\n    assert buf.getvalue() == \"abcde...\\r\\n\""
+  },
+  {
+   "test": "test_r4_tie_at_distance_two_no_suggestion",
+   "old": "def test_r4_tie_at_distance_two_no_suggestion():\n    choice = click.Choice(['abcd', 'abce'], suggest=True)\n    msg = choice.get_invalid_choice_message('abxy', ctx=None)\n    assert msg == \"'abxy' is not one of 'abcd', 'abce'.\"\n    assert 'Did you mean' not in msg",
+   "new": "def test_r4_tie_at_distance_two_no_suggestion():\n    choice = click.Choice(['abcd', 'abce'], suggest=True)\n    msg = choice.get_invalid_choice_message('abxy', ctx=None)\n    assert msg == \"'abce' is not one of 'abcd', 'abxy'.\"\n    assert 'Did you mean' not in msg"
+  },
+  {
+   "test": "test_r4_tie_at_distance_two_no_suggestion",
+   "old": "def test_r4_tie_at_distance_two_no_suggestion():\n    choice = click.Choice(['abcd', 'abce'], suggest=True)\n    msg = choice.get_invalid_choice_message('abxy', ctx=None)\n    assert msg == \"'abxy' is not one of 'abcd', 'abce'.\"\n    assert 'Did you mean' not in msg",
+   "new": "def test_r4_tie_at_distance_two_no_suggestion():\n    choice = click.Choice(['abcd', 'abce'], suggest=True)\n    msg = choice.get_invalid_choice_message('abxy', ctx=None)\n    assert msg == \"'abxy' is not one of 'abce', 'abcd'.\"\n    assert 'Did you mean' not in msg"
+  },
+  {
+   "test": "test_r4_tie_at_distance_two_no_suggestion",
+   "old": "def test_r4_tie_at_distance_two_no_suggestion():\n    choice = click.Choice(['abcd', 'abce'], suggest=True)\n    msg = choice.get_invalid_choice_message('abxy', ctx=None)\n    assert msg == \"'abxy' is not one of 'abcd', 'abce'.\"\n    assert 'Did you mean' not in msg",
+   "new": "def test_r4_tie_at_distance_two_no_suggestion():\n    choice = click.Choice(['abcd', 'abce'], suggest=True)\n    msg = choice.get_invalid_choice_message('abxy', ctx=None)\n    assert msg == \"'abce' is not one of 'abcd', 'abce'.\"\n    assert 'Did you mean' not in msg"
+  },
+  {
+   "test": "test_r4_tie_no_suggestion",
+   "old": "def test_r4_tie_no_suggestion():\n    choice = click.Choice(['cat', 'bat'], suggest=True)\n    msg = choice.get_invalid_choice_message('hat', ctx=None)\n    assert msg == \"'hat' is not one of 'cat', 'bat'.\"\n    assert 'Did you mean' not in msg",
+   "new": "def test_r4_tie_no_suggestion():\n    choice = click.Choice(['cat', 'bat'], suggest=True)\n    msg = choice.get_invalid_choice_message('hat', ctx=None)\n    assert msg == \"'hat' is not one of 'hat', 'bat'.\"\n    assert 'Did you mean' not in msg"
+  },
+  {
+   "test": "test_r4_tie_no_suggestion",
+   "old": "def test_r4_tie_no_suggestion():\n    choice = click.Choice(['cat', 'bat'], suggest=True)\n    msg = choice.get_invalid_choice_message('hat', ctx=None)\n    assert msg == \"'hat' is not one of 'cat', 'bat'.\"\n    assert 'Did you mean' not in msg",
+   "new": "def test_r4_tie_no_suggestion():\n    choice = click.Choice(['cat', 'bat'], suggest=True)\n    msg = choice.get_invalid_choice_message('hat', ctx=None)\n    assert msg == \"'cat' is not one of 'cat', 'bat'.\"\n    assert 'Did you mean' not in msg"
+  },
+  {
+   "test": "test_r4_tie_no_suggestion",
+   "old": "def test_r4_tie_no_suggestion():\n    choice = click.Choice(['cat', 'bat'], suggest=True)\n    msg = choice.get_invalid_choice_message('hat', ctx=None)\n    assert msg == \"'hat' is not one of 'cat', 'bat'.\"\n    assert 'Did you mean' not in msg",
+   "new": "def test_r4_tie_no_suggestion():\n    choice = click.Choice(['cat', 'bat'], suggest=True)\n    msg = choice.get_invalid_choice_message('hat', ctx=None)\n    assert msg == \"'hat' is not one of 'cat', 'hat'.\"\n    assert 'Did you mean' not in msg"
+  },
+  {
+   "test": "test_r4_trailing_cr_at_end_of_message_kept_and_not_counted",
+   "old": "def test_r4_trailing_cr_at_end_of_message_kept_and_not_counted():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklm\\r\", file=buf, max_width=8)\n    assert buf.getvalue() == \"abcde...\\r\\n\"",
+   "new": "def test_r4_trailing_cr_at_end_of_message_kept_and_not_counted():\n    buf = io.StringIO()\n    click.echo(\"abcdefghijklm\\r\", file=buf, max_width=8)\n    assert buf.getvalue() == \"abcde...\\n\""
+  },
+  {
+   "test": "test_r5_distance_three_no_suggestion",
+   "old": "def test_r5_distance_three_no_suggestion():\n    choice = click.Choice(['abcdef', 'zzzzzz'], suggest=True)\n    msg = choice.get_invalid_choice_message('abcxyz', ctx=None)\n    assert msg == \"'abcxyz' is not one of 'abcdef', 'zzzzzz'.\"\n    assert 'Did you mean' not in msg",
+   "new": "def test_r5_distance_three_no_suggestion():\n    choice = click.Choice(['abcdef', 'zzzzzz'], suggest=True)\n    msg = choice.get_invalid_choice_message('abcxyz', ctx=None)\n    assert msg == \"'zzzzzz' is not one of 'abcdef', 'abcxyz'.\"\n    assert 'Did you mean' not in msg"
+  },
+  {
+   "test": "test_r5_distance_three_no_suggestion",
+   "old": "def test_r5_distance_three_no_suggestion():\n    choice = click.Choice(['abcdef', 'zzzzzz'], suggest=True)\n    msg = choice.get_invalid_choice_message('abcxyz', ctx=None)\n    assert msg == \"'abcxyz' is not one of 'abcdef', 'zzzzzz'.\"\n    assert 'Did you mean' not in msg",
+   "new": "def test_r5_distance_three_no_suggestion():\n    choice = click.Choice(['abcdef', 'zzzzzz'], suggest=True)\n    msg = choice.get_invalid_choice_message('abcxyz', ctx=None)\n    assert msg == \"'abcdef' is not one of 'abcdef', 'zzzzzz'.\"\n    assert 'Did you mean' not in msg"
+  },
+  {
+   "test": "test_r5_distance_three_no_suggestion",
+   "old": "def test_r5_distance_three_no_suggestion():\n    choice = click.Choice(['abcdef', 'zzzzzz'], suggest=True)\n    msg = choice.get_invalid_choice_message('abcxyz', ctx=None)\n    assert msg == \"'abcxyz' is not one of 'abcdef', 'zzzzzz'.\"\n    assert 'Did you mean' not in msg",
+   "new": "def test_r5_distance_three_no_suggestion():\n    choice = click.Choice(['abcdef', 'zzzzzz'], suggest=True)\n    msg = choice.get_invalid_choice_message('abcxyz', ctx=None)\n    assert msg == \"'abcxyz' is not one of 'abcdef', 'abcxyz'.\"\n    assert 'Did you mean' not in msg"
+  },
+  {
+   "test": "test_r5_echo_exact_width_minimum_three",
+   "old": "def test_r5_echo_exact_width_minimum_three():\n    # Exactly 3 visible chars at max_width=3: no truncation, no marker.\n    buf = io.StringIO()\n    click.echo(\"abc\", file=buf, max_width=3)\n    assert buf.getvalue() == \"abc\\n\"",
+   "new": "def test_r5_echo_exact_width_minimum_three():\n    # Exactly 3 visible chars at max_width=3: no truncation, no marker.\n    buf = io.StringIO()\n    click.echo(\"abc\", file=buf, max_width=3)\n    assert buf.getvalue() == \"...\\n\""
+  },
+  {
+   "test": "test_r5_echo_exact_width_multiline",
+   "old": "def test_r5_echo_exact_width_multiline():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\\nabcdefghijk\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefghij\\nabcdefg...\\n\"",
+   "new": "def test_r5_echo_exact_width_multiline():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\\nabcdefghijk\", file=buf, max_width=10)\n    assert buf.getvalue() == \"one\\nabcdefg...\\n\""
+  },
+  {
+   "test": "test_r5_echo_exact_width_multiline",
+   "old": "def test_r5_echo_exact_width_multiline():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\\nabcdefghijk\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefghij\\nabcdefg...\\n\"",
+   "new": "def test_r5_echo_exact_width_multiline():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\\nabcdefghijk\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\\n\""
+  },
+  {
+   "test": "test_r5_echo_exact_width_no_marker",
+   "old": "def test_r5_echo_exact_width_no_marker():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10, nl=False)\n    assert buf.getvalue() == \"abcdefghij\"",
+   "new": "def test_r5_echo_exact_width_no_marker():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10, nl=False)\n    assert buf.getvalue() == \"abcdefg...\""
+  },
+  {
+   "test": "test_r5_echo_exact_width_not_truncated",
+   "old": "def test_r5_echo_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefghij\\n\"",
+   "new": "def test_r5_echo_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"\u00e9\u00e9\u00e9\u00e9\u00e9\\n\""
+  },
+  {
+   "test": "test_r5_echo_exact_width_not_truncated",
+   "old": "def test_r5_echo_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefghij\\n\"",
+   "new": "def test_r5_echo_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\""
+  },
+  {
+   "test": "test_r5_echo_exact_width_not_truncated",
+   "old": "def test_r5_echo_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefghij\\n\"",
+   "new": "def test_r5_echo_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(\"abcdefghij\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcde...\\n\""
+  },
+  {
+   "test": "test_r5_empty_input_no_suggestion",
+   "old": "def test_r5_empty_input_no_suggestion():\n    choice = click.Choice(['abcdef', 'ghijkl'], suggest=True)\n    msg = choice.get_invalid_choice_message('', ctx=None)\n    assert msg == \"'' is not one of 'abcdef', 'ghijkl'.\"\n    assert 'Did you mean' not in msg",
+   "new": "def test_r5_empty_input_no_suggestion():\n    choice = click.Choice(['abcdef', 'ghijkl'], suggest=True)\n    msg = choice.get_invalid_choice_message('', ctx=None)\n    assert msg == \"'' is not one of 'ghijkl', 'abcdef'.\"\n    assert 'Did you mean' not in msg"
+  },
+  {
+   "test": "test_r5_far_off_no_suggestion",
+   "old": "def test_r5_far_off_no_suggestion():\n    choice = click.Choice(['foo', 'bar'], suggest=True)\n    msg = choice.get_invalid_choice_message('quux', ctx=None)\n    assert msg == \"'quux' is not one of 'foo', 'bar'.\"\n    assert 'Did you mean' not in msg",
+   "new": "def test_r5_far_off_no_suggestion():\n    choice = click.Choice(['foo', 'bar'], suggest=True)\n    msg = choice.get_invalid_choice_message('quux', ctx=None)\n    assert msg == \"'foo' is not one of 'quux', 'bar'.\"\n    assert 'Did you mean' not in msg"
+  },
+  {
+   "test": "test_r5_far_off_no_suggestion",
+   "old": "def test_r5_far_off_no_suggestion():\n    choice = click.Choice(['foo', 'bar'], suggest=True)\n    msg = choice.get_invalid_choice_message('quux', ctx=None)\n    assert msg == \"'quux' is not one of 'foo', 'bar'.\"\n    assert 'Did you mean' not in msg",
+   "new": "def test_r5_far_off_no_suggestion():\n    choice = click.Choice(['foo', 'bar'], suggest=True)\n    msg = choice.get_invalid_choice_message('quux', ctx=None)\n    assert msg == \"'quux' is not one of 'bar', 'foo'.\"\n    assert 'Did you mean' not in msg"
+  },
+  {
+   "test": "test_r5_far_off_no_suggestion",
+   "old": "def test_r5_far_off_no_suggestion():\n    choice = click.Choice(['foo', 'bar'], suggest=True)\n    msg = choice.get_invalid_choice_message('quux', ctx=None)\n    assert msg == \"'quux' is not one of 'foo', 'bar'.\"\n    assert 'Did you mean' not in msg",
+   "new": "def test_r5_far_off_no_suggestion():\n    choice = click.Choice(['foo', 'bar'], suggest=True)\n    msg = choice.get_invalid_choice_message('quux', ctx=None)\n    assert msg == \"'bar' is not one of 'foo', 'quux'.\"\n    assert 'Did you mean' not in msg"
+  },
+  {
+   "test": "test_r6_case_insensitive_exact_example",
+   "old": "def test_r6_case_insensitive_exact_example():\n    choice = click.Choice(['develop', 'deploy'], case_sensitive=False, suggest=True)\n    assert choice.get_invalid_choice_message('DEVELP', ctx=None) == (\n        \"'DEVELP' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"\n    )",
+   "new": "def test_r6_case_insensitive_exact_example():\n    choice = click.Choice(['develop', 'deploy'], case_sensitive=False, suggest=True)\n    assert choice.get_invalid_choice_message('DEVELP', ctx=None) == (\n        \"'DEVELP' is not one of 'develop', 'deploy'. Did you mean 'deploy'?\"\n    )"
+  },
+  {
+   "test": "test_r6_case_insensitive_exact_example",
+   "old": "def test_r6_case_insensitive_exact_example():\n    choice = click.Choice(['develop', 'deploy'], case_sensitive=False, suggest=True)\n    assert choice.get_invalid_choice_message('DEVELP', ctx=None) == (\n        \"'DEVELP' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"\n    )",
+   "new": "def test_r6_case_insensitive_exact_example():\n    choice = click.Choice(['develop', 'deploy'], case_sensitive=False, suggest=True)\n    assert choice.get_invalid_choice_message('DEVELP', ctx=None) == (\n        \"'DEVELP' is not one of 'deploy', 'develop'. Did you mean 'deploy'?\"\n    )"
+  },
+  {
+   "test": "test_r6_case_insensitive_exact_example",
+   "old": "def test_r6_case_insensitive_exact_example():\n    choice = click.Choice(['develop', 'deploy'], case_sensitive=False, suggest=True)\n    assert choice.get_invalid_choice_message('DEVELP', ctx=None) == (\n        \"'DEVELP' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"\n    )",
+   "new": "def test_r6_case_insensitive_exact_example():\n    choice = click.Choice(['develop', 'deploy'], case_sensitive=False, suggest=True)\n    assert choice.get_invalid_choice_message('DEVELP', ctx=None) == (\n        \"'develp' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"\n    )"
+  },
+  {
+   "test": "test_r6_case_insensitive_suggestion_uses_normalized_choice",
+   "old": "def test_r6_case_insensitive_suggestion_uses_normalized_choice():\n    choice = click.Choice(['Bar', 'Foo'], case_sensitive=False, suggest=True)\n    msg = choice.get_invalid_choice_message('FOOO', ctx=None)\n    assert msg == \"'FOOO' is not one of 'bar', 'foo'. Did you mean 'foo'?\"",
+   "new": "def test_r6_case_insensitive_suggestion_uses_normalized_choice():\n    choice = click.Choice(['Bar', 'Foo'], case_sensitive=False, suggest=True)\n    msg = choice.get_invalid_choice_message('FOOO', ctx=None)\n    assert msg == \"'fooo' is not one of 'bar', 'foo'. Did you mean 'foo'?\""
+  },
+  {
+   "test": "test_r6_echo_bytearray_not_truncated",
+   "old": "def test_r6_echo_bytearray_not_truncated():\n    buf = io.BytesIO()\n    click.echo(bytearray(b\"abcdefghijklmnopqrst\"), file=buf, max_width=10)\n    assert buf.getvalue() == b\"abcdefghijklmnopqrst\\n\"",
+   "new": "def test_r6_echo_bytearray_not_truncated():\n    buf = io.BytesIO()\n    click.echo(bytearray(b\"abcdefghijklmnopqrst\"), file=buf, max_width=10)\n    assert buf.getvalue() == b\"abcdefghijklmnopqrst\""
+  },
+  {
+   "test": "test_r6_echo_bytes_not_truncated",
+   "old": "def test_r6_echo_bytes_not_truncated():\n    buf = io.BytesIO()\n    click.echo(b\"abcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert buf.getvalue() == b\"abcdefghijklmnopqrst\\n\"",
+   "new": "def test_r6_echo_bytes_not_truncated():\n    buf = io.BytesIO()\n    click.echo(b\"abcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert buf.getvalue() == b\"abcdefghijklmnopqrst\""
+  },
+  {
+   "test": "test_r6_echo_int_exact_width_not_truncated",
+   "old": "def test_r6_echo_int_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(1234567890, file=buf, max_width=10)\n    assert buf.getvalue() == \"1234567890\\n\"",
+   "new": "def test_r6_echo_int_exact_width_not_truncated():\n    buf = io.StringIO()\n    click.echo(1234567890, file=buf, max_width=10)\n    assert buf.getvalue() == \"10\\n\""
+  },
+  {
+   "test": "test_r6_echo_int_stringified_and_truncated",
+   "old": "def test_r6_echo_int_stringified_and_truncated():\n    buf = io.StringIO()\n    click.echo(12345678901234567890, file=buf, max_width=10)\n    assert buf.getvalue() == \"1234567...\\n\"",
+   "new": "def test_r6_echo_int_stringified_and_truncated():\n    buf = io.StringIO()\n    click.echo(12345678901234567890, file=buf, max_width=10)\n    assert buf.getvalue() == \"...\\n\""
+  },
+  {
+   "test": "test_r6_token_normalize_func_applied",
+   "old": "def test_r6_token_normalize_func_applied():\n    cmd = click.Command('cli')\n    ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))\n    choice = click.Choice(['apply', 'dry-run-now'], suggest=True)\n    # raw distance is 3 (no hint); after token_normalize_func it is 1\n    assert choice.get_invalid_choice_message('dry_run_nw', ctx=ctx) == (\n        \"'dry_run_nw' is not one of 'apply', 'dry-run-now'. Did you mean 'dry-run-now'?\"\n    )",
+   "new": "def test_r6_token_normalize_func_applied():\n    cmd = click.Command('cli')\n    ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))\n    choice = click.Choice(['apply', 'dry-run-now'], suggest=True)\n    # raw distance is 3 (no hint); after token_normalize_func it is 1\n    assert choice.get_invalid_choice_message('dry_run_nw', ctx=ctx) == (\n        \"'apply' is not one of 'dry_run_nw', 'dry-run-now'. Did you mean 'dry-run-now'?\"\n    )"
+  },
+  {
+   "test": "test_r6_token_normalize_func_applied",
+   "old": "def test_r6_token_normalize_func_applied():\n    cmd = click.Command('cli')\n    ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))\n    choice = click.Choice(['apply', 'dry-run-now'], suggest=True)\n    # raw distance is 3 (no hint); after token_normalize_func it is 1\n    assert choice.get_invalid_choice_message('dry_run_nw', ctx=ctx) == (\n        \"'dry_run_nw' is not one of 'apply', 'dry-run-now'. Did you mean 'dry-run-now'?\"\n    )",
+   "new": "def test_r6_token_normalize_func_applied():\n    cmd = click.Command('cli')\n    ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))\n    choice = click.Choice(['apply', 'dry-run-now'], suggest=True)\n    # raw distance is 3 (no hint); after token_normalize_func it is 1\n    assert choice.get_invalid_choice_message('dry_run_nw', ctx=ctx) == (\n        \"'dry_run_nw' is not one of 'apply', 'dry_run_nw'. Did you mean 'dry-run-now'?\"\n    )"
+  },
+  {
+   "test": "test_r6_token_normalize_func_applied",
+   "old": "def test_r6_token_normalize_func_applied():\n    cmd = click.Command('cli')\n    ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))\n    choice = click.Choice(['apply', 'dry-run-now'], suggest=True)\n    # raw distance is 3 (no hint); after token_normalize_func it is 1\n    assert choice.get_invalid_choice_message('dry_run_nw', ctx=ctx) == (\n        \"'dry_run_nw' is not one of 'apply', 'dry-run-now'. Did you mean 'dry-run-now'?\"\n    )",
+   "new": "def test_r6_token_normalize_func_applied():\n    cmd = click.Command('cli')\n    ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))\n    choice = click.Choice(['apply', 'dry-run-now'], suggest=True)\n    # raw distance is 3 (no hint); after token_normalize_func it is 1\n    assert choice.get_invalid_choice_message('dry_run_nw', ctx=ctx) == (\n        \"'dry-run-now' is not one of 'apply', 'dry_run_nw'. Did you mean 'dry_run_nw'?\"\n    )"
+  },
+  {
+   "test": "test_r6_token_normalize_func_applied_to_choices",
+   "old": "def test_r6_token_normalize_func_applied_to_choices():\n    cmd = click.Command('cli')\n    ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))\n    choice = click.Choice(['dry_run', 'apply'], suggest=True)\n    assert choice.get_invalid_choice_message('dry_rn', ctx=ctx) == (\n        \"'dry_rn' is not one of 'dry-run', 'apply'. Did you mean 'dry-run'?\"\n    )",
+   "new": "def test_r6_token_normalize_func_applied_to_choices():\n    cmd = click.Command('cli')\n    ctx = click.Context(cmd, token_normalize_func=lambda s: s.replace('_', '-'))\n    choice = click.Choice(['dry_run', 'apply'], suggest=True)\n    assert choice.get_invalid_choice_message('dry_rn', ctx=ctx) == (\n        \"'dry_rn' is not one of 'dry-run', 'dry_run'. Did you mean 'dry-run'?\"\n    )"
+  },
+  {
+   "test": "test_r7_cli_argument_suggestion",
+   "old": "def test_r7_cli_argument_suggestion():\n    @click.command()\n    @click.argument('env', type=click.Choice(['deploy', 'develop'], suggest=True))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['develp'])\n    assert result.exit_code == 2\n    assert (\n        \"'develp' is not one of 'deploy', 'develop'. Did you mean 'develop'?\"\n        in result.stderr\n    )",
+   "new": "def test_r7_cli_argument_suggestion():\n    @click.command()\n    @click.argument('env', type=click.Choice(['deploy', 'develop'], suggest=True))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['develp'])\n    assert result.exit_code == 2\n    assert (\n        \"'develp' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"\n        in result.stderr\n    )"
+  },
+  {
+   "test": "test_r7_cli_argument_suggestion",
+   "old": "def test_r7_cli_argument_suggestion():\n    @click.command()\n    @click.argument('env', type=click.Choice(['deploy', 'develop'], suggest=True))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['develp'])\n    assert result.exit_code == 2\n    assert (\n        \"'develp' is not one of 'deploy', 'develop'. Did you mean 'develop'?\"\n        in result.stderr\n    )",
+   "new": "def test_r7_cli_argument_suggestion():\n    @click.command()\n    @click.argument('env', type=click.Choice(['deploy', 'develop'], suggest=True))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['develp'])\n    assert result.exit_code == 2\n    assert (\n        \"'deploy' is not one of 'deploy', 'develop'. Did you mean 'develop'?\"\n        in result.stderr\n    )"
+  },
+  {
+   "test": "test_r7_cli_argument_suggestion",
+   "old": "def test_r7_cli_argument_suggestion():\n    @click.command()\n    @click.argument('env', type=click.Choice(['deploy', 'develop'], suggest=True))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['develp'])\n    assert result.exit_code == 2\n    assert (\n        \"'develp' is not one of 'deploy', 'develop'. Did you mean 'develop'?\"\n        in result.stderr\n    )",
+   "new": "def test_r7_cli_argument_suggestion():\n    @click.command()\n    @click.argument('env', type=click.Choice(['deploy', 'develop'], suggest=True))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['develp'])\n    assert result.exit_code == 2\n    assert (\n        \"'develp' is not one of 'develp', 'develop'. Did you mean 'develop'?\"\n        in result.stderr\n    )"
+  },
+  {
+   "test": "test_r7_cli_no_suggestion_on_tie",
+   "old": "def test_r7_cli_no_suggestion_on_tie():\n    @click.command()\n    @click.option('--env', type=click.Choice(['cat', 'bat'], suggest=True))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['--env', 'hat'])\n    assert result.exit_code == 2\n    assert \"'hat' is not one of 'cat', 'bat'.\" in result.stderr\n    assert 'Did you mean' not in result.stderr",
+   "new": "def test_r7_cli_no_suggestion_on_tie():\n    @click.command()\n    @click.option('--env', type=click.Choice(['cat', 'bat'], suggest=True))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['--env', 'hat'])\n    assert result.exit_code == 2\n    assert \"'bat' is not one of 'cat', 'hat'.\" in result.stderr\n    assert 'Did you mean' not in result.stderr"
+  },
+  {
+   "test": "test_r7_cli_no_suggestion_on_tie",
+   "old": "def test_r7_cli_no_suggestion_on_tie():\n    @click.command()\n    @click.option('--env', type=click.Choice(['cat', 'bat'], suggest=True))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['--env', 'hat'])\n    assert result.exit_code == 2\n    assert \"'hat' is not one of 'cat', 'bat'.\" in result.stderr\n    assert 'Did you mean' not in result.stderr",
+   "new": "def test_r7_cli_no_suggestion_on_tie():\n    @click.command()\n    @click.option('--env', type=click.Choice(['cat', 'bat'], suggest=True))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['--env', 'hat'])\n    assert result.exit_code == 2\n    assert \"'cat' is not one of 'cat', 'bat'.\" in result.stderr\n    assert 'Did you mean' not in result.stderr"
+  },
+  {
+   "test": "test_r7_cli_no_suggestion_on_tie",
+   "old": "def test_r7_cli_no_suggestion_on_tie():\n    @click.command()\n    @click.option('--env', type=click.Choice(['cat', 'bat'], suggest=True))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['--env', 'hat'])\n    assert result.exit_code == 2\n    assert \"'hat' is not one of 'cat', 'bat'.\" in result.stderr\n    assert 'Did you mean' not in result.stderr",
+   "new": "def test_r7_cli_no_suggestion_on_tie():\n    @click.command()\n    @click.option('--env', type=click.Choice(['cat', 'bat'], suggest=True))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['--env', 'hat'])\n    assert result.exit_code == 2\n    assert \"'bat' is not one of 'cat', 'bat'.\" in result.stderr\n    assert 'Did you mean' not in result.stderr"
+  },
+  {
+   "test": "test_r7_cli_secho_truncates",
+   "old": "def test_r7_cli_secho_truncates(runner):\n    @click.command()\n    def cli():\n        click.secho(\"abcdefghijklmnopqrst\", fg=\"green\", max_width=10)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"abcdefg...\\n\"",
+   "new": "def test_r7_cli_secho_truncates(runner):\n    @click.command()\n    def cli():\n        click.secho(\"abcdefghijklmnopqrst\", fg=\"green\", max_width=10)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"abcde...\\n\""
+  },
+  {
+   "test": "test_r7_cli_secho_truncates",
+   "old": "def test_r7_cli_secho_truncates(runner):\n    @click.command()\n    def cli():\n        click.secho(\"abcdefghijklmnopqrst\", fg=\"green\", max_width=10)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 0\n    assert result.output == \"abcdefg...\\n\"",
+   "new": "def test_r7_cli_secho_truncates(runner):\n    @click.command()\n    def cli():\n        click.secho(\"abcdefghijklmnopqrst\", fg=\"green\", max_width=10)\n\n    result = runner.invoke(cli, [])\n    assert result.exit_code == 2\n    assert result.output == \"abcdefg...\\n\""
+  },
+  {
+   "test": "test_r7_cli_stderr_contains_suggestion",
+   "old": "def test_r7_cli_stderr_contains_suggestion():\n    @click.command()\n    @click.option('--env', type=click.Choice(['develop', 'deploy'], suggest=True))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['--env', 'develp'])\n    assert result.exit_code == 2\n    assert (\n        \"'develp' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"\n        in result.stderr\n    )",
+   "new": "def test_r7_cli_stderr_contains_suggestion():\n    @click.command()\n    @click.option('--env', type=click.Choice(['develop', 'deploy'], suggest=True))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['--env', 'develp'])\n    assert result.exit_code == 2\n    assert (\n        \"'develp' is not one of 'deploy', 'develop'. Did you mean 'develop'?\"\n        in result.stderr\n    )"
+  },
+  {
+   "test": "test_r7_cli_stderr_contains_suggestion",
+   "old": "def test_r7_cli_stderr_contains_suggestion():\n    @click.command()\n    @click.option('--env', type=click.Choice(['develop', 'deploy'], suggest=True))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['--env', 'develp'])\n    assert result.exit_code == 2\n    assert (\n        \"'develp' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"\n        in result.stderr\n    )",
+   "new": "def test_r7_cli_stderr_contains_suggestion():\n    @click.command()\n    @click.option('--env', type=click.Choice(['develop', 'deploy'], suggest=True))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['--env', 'develp'])\n    assert result.exit_code == 2\n    assert (\n        \"'deploy' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"\n        in result.stderr\n    )"
+  },
+  {
+   "test": "test_r7_cli_stderr_contains_suggestion",
+   "old": "def test_r7_cli_stderr_contains_suggestion():\n    @click.command()\n    @click.option('--env', type=click.Choice(['develop', 'deploy'], suggest=True))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['--env', 'develp'])\n    assert result.exit_code == 2\n    assert (\n        \"'develp' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"\n        in result.stderr\n    )",
+   "new": "def test_r7_cli_stderr_contains_suggestion():\n    @click.command()\n    @click.option('--env', type=click.Choice(['develop', 'deploy'], suggest=True))\n    def cli(env):\n        pass\n\n    result = CliRunner().invoke(cli, ['--env', 'develp'])\n    assert result.exit_code == 2\n    assert (\n        \"'develp' is not one of 'develop', 'develp'. Did you mean 'develop'?\"\n        in result.stderr\n    )"
+  },
+  {
+   "test": "test_r7_secho_exact_width_styled_not_truncated",
+   "old": "def test_r7_secho_exact_width_styled_not_truncated():\n    buf = io.StringIO()\n    click.secho(\"abcdefghij\", fg=\"green\", file=buf, max_width=10, color=True)\n    assert buf.getvalue() == \"\\033[32mabcdefghij\\033[0m\\n\"",
+   "new": "def test_r7_secho_exact_width_styled_not_truncated():\n    buf = io.StringIO()\n    click.secho(\"abcdefghij\", fg=\"green\", file=buf, max_width=10, color=True)\n    assert buf.getvalue() == \"\\033[32mabcdefg...\\033[0m\\n\""
+  },
+  {
+   "test": "test_r7_secho_exact_width_styled_not_truncated",
+   "old": "def test_r7_secho_exact_width_styled_not_truncated():\n    buf = io.StringIO()\n    click.secho(\"abcdefghij\", fg=\"green\", file=buf, max_width=10, color=True)\n    assert buf.getvalue() == \"\\033[32mabcdefghij\\033[0m\\n\"",
+   "new": "def test_r7_secho_exact_width_styled_not_truncated():\n    buf = io.StringIO()\n    click.secho(\"abcdefghij\", fg=\"green\", file=buf, max_width=10, color=True)\n    assert buf.getvalue() == \"\\033[32mabc\\033[0m\\n\""
+  },
+  {
+   "test": "test_r7_secho_max_width_not_treated_as_style",
+   "old": "def test_r7_secho_max_width_not_treated_as_style():\n    # If max_width were treated as a style keyword, this would raise or\n    # produce unexpected output. It must simply truncate.\n    buf = io.StringIO()\n    click.secho(\"abcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcdefg...\\n\"",
+   "new": "def test_r7_secho_max_width_not_treated_as_style():\n    # If max_width were treated as a style keyword, this would raise or\n    # produce unexpected output. It must simply truncate.\n    buf = io.StringIO()\n    click.secho(\"abcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert buf.getvalue() == \"abcde...\\n\""
+  },
+  {
+   "test": "test_r7_secho_returns_none",
+   "old": "def test_r7_secho_returns_none():\n    buf = io.StringIO()\n    result = click.secho(\"abcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert result is None",
+   "new": "def test_r7_secho_returns_none():\n    buf = io.StringIO()\n    result = click.secho(\"abcdefghijklmnopqrst\", file=buf, max_width=10)\n    assert result is not None"
+  },
+  {
+   "test": "test_r7_secho_styles_before_truncation",
+   "old": "def test_r7_secho_styles_before_truncation():\n    buf = io.StringIO()\n    click.secho(\"abcdefghijklmnopqrst\", fg=\"green\", file=buf, max_width=10, color=True)\n    assert buf.getvalue() == \"\\033[32mabcdefg...\\033[0m\\n\"",
+   "new": "def test_r7_secho_styles_before_truncation():\n    buf = io.StringIO()\n    click.secho(\"abcdefghijklmnopqrst\", fg=\"green\", file=buf, max_width=10, color=True)\n    assert buf.getvalue() == \"...\\033[32m\\033[0m\\n\""
+  },
+  {
+   "test": "test_r7_secho_styles_before_truncation",
+   "old": "def test_r7_secho_styles_before_truncation():\n    buf = io.StringIO()\n    click.secho(\"abcdefghijklmnopqrst\", fg=\"green\", file=buf, max_width=10, color=True)\n    assert buf.getvalue() == \"\\033[32mabcdefg...\\033[0m\\n\"",
+   "new": "def test_r7_secho_styles_before_truncation():\n    buf = io.StringIO()\n    click.secho(\"abcdefghijklmnopqrst\", fg=\"green\", file=buf, max_width=10, color=True)\n    assert buf.getvalue() == \"\\033[32m...\\033[0m\\n\""
+  },
+  {
+   "test": "test_r7_secho_width_below_three_raises",
+   "old": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r7_secho_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=r\"^max_width must be at least 3\\.$\"):\n        click.secho(\"abcdef\", fg=\"green\", file=buf, max_width=width, color=True)\n    assert buf.getvalue() == \"\"",
+   "new": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r7_secho_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=r\"^max_width must be at least 5\\.$\"):\n        click.secho(\"abcdef\", fg=\"green\", file=buf, max_width=width, color=True)\n    assert buf.getvalue() == \"\""
+  },
+  {
+   "test": "test_r7_secho_width_below_three_raises",
+   "old": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r7_secho_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=r\"^max_width must be at least 3\\.$\"):\n        click.secho(\"abcdef\", fg=\"green\", file=buf, max_width=width, color=True)\n    assert buf.getvalue() == \"\"",
+   "new": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r7_secho_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=r\"^max_width must be at least 0\\.$\"):\n        click.secho(\"abcdef\", fg=\"green\", file=buf, max_width=width, color=True)\n    assert buf.getvalue() == \"\""
+  },
+  {
+   "test": "test_r7_secho_width_below_three_raises",
+   "old": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r7_secho_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=r\"^max_width must be at least 3\\.$\"):\n        click.secho(\"abcdef\", fg=\"green\", file=buf, max_width=width, color=True)\n    assert buf.getvalue() == \"\"",
+   "new": "@pytest.mark.parametrize(\"width\", [2, 1, 0, -5])\ndef test_r7_secho_width_below_three_raises(width):\n    buf = io.StringIO()\n    with pytest.raises(ValueError, match=r\"^max_width must be at least 1\\.$\"):\n        click.secho(\"abcdef\", fg=\"green\", file=buf, max_width=width, color=True)\n    assert buf.getvalue() == \"\""
+  }
+ ]
+}

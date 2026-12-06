@@ -19,7 +19,7 @@ import io
 from pathlib import Path
 
 from .grader import compute_reward
-from .repo import apply_patch, ensure_base, git, make_worktree, outcomes, repo_for_task, reset_clean
+from .repo import apply_patch, ensure_base, git, make_worktree, outcomes, repo_for_task, reset_clean, start_patch
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -45,6 +45,8 @@ def make(tasks_dir: Path, kits: Path) -> None:
         git(["config", "core.autocrlf", "false"], d)
         git(["add", "-A"], d)
         git(["-c", "user.email=kit@x", "-c", "user.name=kit", "commit", "-qm", "base"], d)
+        if start_patch(t):  # buggy-draft variant: the colleague's WIP, uncommitted (as in the task image)
+            apply_patch(d, start_patch(t))
         print("kit", d)
 
 

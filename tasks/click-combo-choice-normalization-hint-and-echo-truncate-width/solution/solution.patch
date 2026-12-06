@@ -1,0 +1,247 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..6df155c 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -783,6 +783,7 @@ def secho(
+     nl: bool = True,
+     err: bool = False,
+     color: bool | None = None,
++    max_width: int | None = None,
+     **styles: t.Any,
+ ) -> None:
+     """This function combines :func:`echo` and :func:`style` into one
+@@ -799,6 +800,12 @@ def secho(
+     style. If you want to style bytes that represent text, call
+     :meth:`bytes.decode` first.
+ 
++    :param max_width: The maximum visible width after truncation, forwarded
++        to :func:`echo`. Styles are applied before truncation.
++
++    .. versionchanged:: 8.6.0
++        Added the ``max_width`` parameter.
++
+     .. versionchanged:: 8.0
+         A non-string ``message`` is converted to a string. Bytes are
+         passed through without style applied.
+@@ -808,7 +815,9 @@ def secho(
+     if message is not None and not isinstance(message, (bytes, bytearray)):
+         message = style(message, **styles)
+ 
+-    return echo(message, file=file, nl=nl, err=err, color=color)
++    return echo(
++        message, file=file, nl=nl, err=err, color=color, max_width=max_width
++    )
+ 
+ 
+ @t.overload
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..ea681a8 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -339,6 +339,30 @@ else:
+         case_sensitive: bool
+ 
+ 
++def _levenshtein_edit_distance(s: str, t: str) -> int:
++    """Compute the Levenshtein edit distance between two strings."""
++    if len(s) < len(t):
++        s, t = t, s
++
++    previous = list(range(len(t) + 1))
++
++    for i, s_char in enumerate(s, 1):
++        current = [i]
++
++        for j, t_char in enumerate(t, 1):
++            current.append(
++                min(
++                    previous[j] + 1,
++                    current[j - 1] + 1,
++                    previous[j - 1] + (s_char != t_char),
++                )
++            )
++
++        previous = current
++
++    return previous[-1]
++
++
+ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+     """The choice type allows a value to be checked against a fixed set
+     of supported values.
+@@ -371,12 +395,17 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     choices: tuple[_ValueT_co, ...]
+     case_sensitive: bool
++    suggest: bool
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: cabc.Iterable[_ValueT_co],
++        case_sensitive: bool = True,
++        suggest: bool = False,
+     ) -> None:
+         self.choices = tuple(choices)
+         self.case_sensitive = case_sensitive
++        self.suggest = suggest
+ 
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+         return {
+@@ -481,14 +510,36 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         :param value: The invalid value.
+ 
+         .. versionadded:: 8.2
++        .. versionchanged:: 8.6.0
++            Added the ``suggest`` parameter to suggest a close match.
+         """
+-        choices_str = ", ".join(map(repr, self._normalized_mapping(ctx=ctx).values()))
+-        return ngettext(
++        normalized_mapping = self._normalized_mapping(ctx=ctx)
++        choices_str = ", ".join(map(repr, normalized_mapping.values()))
++        message = ngettext(
+             "{value!r} is not {choice}.",
+             "{value!r} is not one of {choices}.",
+             len(self.choices),
+         ).format(value=value, choice=choices_str, choices=choices_str)
+ 
++        if self.suggest:
++            normed_value = self.normalize_choice(choice=value, ctx=ctx)
++            candidates = list(dict.fromkeys(normalized_mapping.values()))
++            distances = [
++                _levenshtein_edit_distance(normed_value, normalized)
++                for normalized in candidates
++            ]
++
++            if distances:
++                min_distance = min(distances)
++
++                if min_distance <= 2 and distances.count(min_distance) == 1:
++                    suggested = candidates[distances.index(min_distance)]
++                    message += " " + _("Did you mean {choice!r}?").format(
++                        choice=suggested
++                    )
++
++        return message
++
+     def __repr__(self) -> str:
+         return _("Choice({choices})").format(choices=list(self.choices))
+ 
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..1acd7b0 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -17,6 +17,7 @@ from ._compat import binary_streams
+ from ._compat import open_stream
+ from ._compat import should_strip_ansi
+ from ._compat import strip_ansi
++from ._compat import term_len
+ from ._compat import text_streams
+ from ._compat import WIN
+ from .globals import resolve_color_default
+@@ -237,12 +238,71 @@ class _KeepOpenFile:
+         return iter(self._file)
+ 
+ 
++_ANSI_RE = re.compile(r"\033\[[;?0-9]*[a-zA-Z]")
++
++
++def _truncate_line(line: str, max_width: int) -> str:
++    """Truncate one line to the visible width ``max_width``.
++
++    ANSI escape sequences do not count toward the width and are kept before
++    and after the retained text.
++
++    :meta private:
++    """
++    keep = max_width - 3
++    result: list[str] = []
++    visible = 0
++    truncated = False
++
++    def take(segment: str) -> None:
++        nonlocal visible, truncated
++        if not segment or truncated:
++            return
++        if visible + len(segment) < keep:
++            result.append(segment)
++            visible += len(segment)
++        else:
++            result.append(segment[: keep - visible])
++            result.append("...")
++            truncated = True
++
++    pos = 0
++    for match in _ANSI_RE.finditer(line):
++        take(line[pos : match.start()])
++        result.append(match.group(0))
++        pos = match.end()
++    take(line[pos:])
++
++    return "".join(result)
++
++
++def _truncate_echo_text(text: str, max_width: int) -> str:
++    """Truncate each line in a string independently.
++
++    :meta private:
++    """
++    lines = []
++
++    for line in text.split("\n"):
++        # A carriage return that ends a line belongs to the line ending.
++        cr = "\r" if line.endswith("\r") else ""
++        body = line[: len(line) - len(cr)]
++
++        if term_len(body) > max_width:
++            body = _truncate_line(body, max_width)
++
++        lines.append(body + cr)
++
++    return "\n".join(lines)
++
++
+ def echo(
+     message: object = None,
+     file: t.IO[t.Any] | None = None,
+     nl: bool = True,
+     err: bool = False,
+     color: bool | None = None,
++    max_width: int | None = None,
+ ) -> None:
+     """Print a message and newline to stdout or a file. This should be
+     used instead of :func:`print` because it provides better support
+@@ -266,6 +326,13 @@ def echo(
+     :param color: Force showing or hiding colors and other styles. By
+         default Click will remove color if the output does not look like
+         an interactive terminal.
++    :param max_width: The maximum visible width after truncation. If given,
++        lines longer than this width are truncated and end with ``...``.
++        ANSI escape sequences do not count. ``None`` disables truncation.
++        Must be at least 3.
++
++    .. versionchanged:: 8.6.0
++        Added the ``max_width`` parameter.
+ 
+     .. versionchanged:: 8.5.0
+         Colorama is no longer used for color on Windows.
+@@ -284,6 +351,9 @@ def echo(
+     .. versionchanged:: 2.0
+         Support colors on Windows if colorama is installed.
+     """
++    if max_width is not None and max_width < 3:
++        raise ValueError("max_width must be at least 3.")
++
+     if file is None:
+         if err:
+             file = _default_text_stderr()
+@@ -303,6 +373,9 @@ def echo(
+         case _:
+             out = str(message)
+ 
++    if max_width is not None and isinstance(out, str):
++        out = _truncate_echo_text(out, max_width)
++
+     if nl:
+         if isinstance(out, str):
+             out += "\n"

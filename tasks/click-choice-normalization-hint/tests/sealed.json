@@ -18,9 +18,9 @@
   "14": "((__v[0] == \"'quux' is not one of 'foo', 'bar'.\") and ('Did you mean' not in __v[0])) and (True)",
   "15": "(__v[0] == \"'DEVELP' is not one of 'develop', 'deploy'. Did you mean 'develop'?\") and (True)",
   "16": "(__v[0] == \"'FOOO' is not one of 'bar', 'foo'. Did you mean 'foo'?\") and (True)",
-  "17": "((__v[0] == 2) and (\"'develp' is not one of 'develop', 'deploy'. Did you mean 'develop'?\" in __v[1])) and (True)",
-  "18": "(((__v[0] == 2) and (\"'hat' is not one of 'cat', 'bat'.\" in __v[1])) and ('Did you mean' not in __v[1])) and (True)",
-  "19": "((__v[0] == 2) and (\"'develp' is not one of 'deploy', 'develop'. Did you mean 'develop'?\" in __v[1])) and (True)",
+  "17": "((__v[1] == 2) and (\"'develp' is not one of 'develop', 'deploy'. Did you mean 'develop'?\" in __v[0])) and (True)",
+  "18": "(((__v[1] == 2) and (\"'hat' is not one of 'cat', 'bat'.\" in __v[0])) and ('Did you mean' not in __v[0])) and (True)",
+  "19": "((__v[1] == 2) and (\"'develp' is not one of 'deploy', 'develop'. Did you mean 'develop'?\" in __v[0])) and (True)",
   "20": "(__v[0] is True) and (True)",
   "21": "((__v[0] == \"'' is not one of 'abcdef', 'ghijkl'.\") and ('Did you mean' not in __v[0])) and (True)",
   "22": "(__v[0] == \"'hxllo' is not 'hello'. Did you mean 'hello'?\") and (True)",
@@ -241,6 +241,10 @@
   "tests/test_feature_choice_normalization_hint.py::test_r7_cli_argument_suggestion": [
    [
     [
+     185,
+     4
+    ],
+    [
      1,
      0
     ],
@@ -253,6 +257,10 @@
   "tests/test_feature_choice_normalization_hint.py::test_r7_cli_no_suggestion_on_tie": [
    [
     [
+     123,
+     4
+    ],
+    [
      1,
      0
     ],
@@ -264,6 +272,10 @@
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r7_cli_stderr_contains_suggestion": [
    [
+    [
+     157,
+     4
+    ],
     [
      1,
      0

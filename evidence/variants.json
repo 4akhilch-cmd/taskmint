@@ -1,0 +1,211 @@
+{
+ "click-echo-truncate-width-minimal-spec": {
+  "mode": "minimal-spec",
+  "parents": [
+   "click-echo-truncate-width"
+  ],
+  "words": [
+   575,
+   545
+  ],
+  "code_blocks": [
+   1,
+   0
+  ],
+  "sealed_asserts": "56/56",
+  "tests_without_sealed_check": 0,
+  "seal_check_mismatches": 0,
+  "seal_check": {
+   "reference": [
+    53,
+    53
+   ],
+   "base": [
+    0,
+    0
+   ]
+  }
+ },
+ "click-echo-truncate-width-wip-fix": {
+  "mode": "buggy-draft",
+  "parents": [
+   "click-echo-truncate-width"
+  ],
+  "mutant": "src/click/termui.py:818 return_none",
+  "mutant_description": "return value -> None",
+  "mutants_tried": 1,
+  "feature_tests": 53,
+  "failing_at_start": 9,
+  "start_pass_rate": 0.83,
+  "sealed_asserts": "56/56",
+  "tests_without_sealed_check": 0,
+  "seal_check_mismatches": 0,
+  "seal_check": {
+   "reference": [
+    53,
+    53
+   ],
+   "base": [
+    44,
+    44
+   ]
+  },
+  "start_state_check": [
+   44,
+   44
+  ]
+ },
+ "click-combo-choice-normalization-hint-and-echo-truncate-width": {
+  "mode": "compound",
+  "parents": [
+   "click-choice-normalization-hint",
+   "click-echo-truncate-width"
+  ],
+  "tests": 85,
+  "base_passed": 0,
+  "a_alone_passed": 32,
+  "b_alone_passed": 53,
+  "both_passed": 85,
+  "a_tests_pass_with_a_alone": true,
+  "oracle": 1.0,
+  "files": [
+   "src/click/termui.py",
+   "src/click/types.py",
+   "src/click/utils.py"
+  ],
+  "added_code_lines": 104,
+  "passes_hard_gate": true,
+  "sealed_asserts": "104/104",
+  "tests_without_sealed_check": 0,
+  "seal_check_mismatches": 0,
+  "seal_check": {
+   "reference": [
+    85,
+    85
+   ],
+   "base": [
+    0,
+    0
+   ]
+  }
+ },
+ "click-choice-normalization-hint-wip-fix": {
+  "mode": "buggy-draft",
+  "parents": [
+   "click-choice-normalization-hint"
+  ],
+  "mutant": "src/click/types.py:347 drop_stmt",
+  "mutant_description": "statement -> pass",
+  "mutants_tried": 4,
+  "feature_tests": 32,
+  "failing_at_start": 25,
+  "start_pass_rate": 0.219,
+  "sealed_asserts": "48/48",
+  "tests_without_sealed_check": 0,
+  "seal_check_mismatches": 0,
+  "seal_check": {
+   "reference": [
+    32,
+    32
+   ],
+   "base": [
+    7,
+    7
+   ]
+  },
+  "start_state_check": [
+   7,
+   7
+  ]
+ },
+ "humanize-precisedelta-max-units-minimal-spec": {
+  "mode": "minimal-spec",
+  "parents": [
+   "humanize-precisedelta-max-units"
+  ],
+  "words": [
+   621,
+   537
+  ],
+  "code_blocks": [
+   2,
+   1
+  ],
+  "sealed_asserts": "51/57",
+  "tests_without_sealed_check": 0,
+  "seal_check_mismatches": 0,
+  "seal_check": {
+   "reference": [
+    41,
+    41
+   ],
+   "base": [
+    0,
+    0
+   ]
+  }
+ },
+ "click-combo-cli-runner-env-reset-and-echo-truncate-width": {
+  "mode": "compound",
+  "parents": [
+   "click-cli-runner-env-reset",
+   "click-echo-truncate-width"
+  ],
+  "tests": 70,
+  "base_passed": 0,
+  "a_alone_passed": 17,
+  "b_alone_passed": 53,
+  "both_passed": 70,
+  "a_tests_pass_with_a_alone": true,
+  "oracle": 1.0,
+  "files": [
+   "src/click/termui.py",
+   "src/click/testing.py",
+   "src/click/utils.py"
+  ],
+  "added_code_lines": 101,
+  "passes_hard_gate": true,
+  "sealed_asserts": "96/100",
+  "tests_without_sealed_check": 0,
+  "seal_check_mismatches": 0,
+  "seal_check": {
+   "reference": [
+    70,
+    70
+   ],
+   "base": [
+    0,
+    0
+   ]
+  }
+ },
+ "humanize-compact-intword-suffixes-wip-fix": {
+  "mode": "buggy-draft",
+  "parents": [
+   "humanize-compact-intword-suffixes"
+  ],
+  "mutant": "src/humanize/number.py:222 drop_stmt",
+  "mutant_description": "statement -> pass",
+  "mutants_tried": 1,
+  "feature_tests": 16,
+  "failing_at_start": 12,
+  "start_pass_rate": 0.25,
+  "sealed_asserts": "73/79",
+  "tests_without_sealed_check": 0,
+  "seal_check_mismatches": 0,
+  "seal_check": {
+   "reference": [
+    16,
+    16
+   ],
+   "base": [
+    4,
+    4
+   ]
+  },
+  "start_state_check": [
+   4,
+   4
+  ]
+ }
+}

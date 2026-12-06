@@ -157,7 +157,7 @@ def test_c013(runner: CliRunner) -> None:
         pass
     res = runner.complete(cli, [], 'd')
     assert isinstance(res, click.testing.CompletionResult)
-    _tm.obs(18, (res.shell, res.formatted, res.exit_code, res.values, len(res.items), res.items[0].value))
+    _tm.obs(18, (res.shell, res.formatted, res.values, len(res.items), res.items[0].value, res.exit_code))
 
 def test_c014(runner: CliRunner) -> None:
 
@@ -170,7 +170,7 @@ def test_c014(runner: CliRunner) -> None:
     def cli(skip, item):
         pass
     res = runner.complete(cli, "--skip 'a b'", 'xy', obj='CTX')
-    _tm.obs(19, (res.exit_code, res.formatted, res.values))
+    _tm.obs(19, (res.formatted, res.values, res.exit_code))
 
 def test_c015(runner: CliRunner) -> None:
 
@@ -200,7 +200,7 @@ def test_c016(runner: CliRunner) -> None:
         pass
     for sh in ('bash', 'zsh', 'fish', 'powershell'):
         res = runner.complete(cli, ['same'], 'same', shell=sh)
-        _tm.obs(23, (res.exit_code, res.values))
+        _tm.obs(23, (res.values, res.exit_code))
     _tm.obs(24, ())
 
 def test_c017(runner: CliRunner) -> None:
@@ -213,7 +213,7 @@ def test_c017(runner: CliRunner) -> None:
     def cli(item):
         pass
     zsh = runner.complete(cli, [], '', shell='zsh')
-    _tm.obs(25, (zsh.exit_code, [(i.value, i.help) for i in zsh.items]))
+    _tm.obs(25, ([(i.value, i.help) for i in zsh.items], zsh.exit_code))
 
 def test_c018(runner: CliRunner) -> None:
 
@@ -244,9 +244,9 @@ def test_c019(runner: CliRunner) -> None:
         pass
     for sh in ('bash', 'zsh', 'fish', 'powershell'):
         empty = runner.complete(empty_cli, [], 'zzz', shell=sh)
-        _tm.obs(29, (empty.exit_code, empty.items, empty.values))
+        _tm.obs(29, (empty.items, empty.values, empty.exit_code))
         fres = runner.complete(file_cli, [], '', shell=sh)
-        _tm.obs(30, (fres.exit_code, [(i.type, i.value) for i in fres.items]))
+        _tm.obs(30, ([(i.type, i.value) for i in fres.items], fres.exit_code))
     _tm.obs(31, ())
 
 def test_c020(runner: CliRunner) -> None:
@@ -261,7 +261,7 @@ def test_c020(runner: CliRunner) -> None:
         pass
     for sh in ('bash', 'zsh', 'fish', 'powershell'):
         res = runner.complete(cli, ['my file'], 'hello world', shell=sh)
-        _tm.obs(32, (res.exit_code, res.values))
+        _tm.obs(32, (res.values, res.exit_code))
     _tm.obs(33, ())
 
 def test_c021(runner: CliRunner) -> None:
@@ -275,7 +275,7 @@ def test_c021(runner: CliRunner) -> None:
         pass
     for sh in ('bash', 'zsh', 'fish', 'powershell'):
         res = runner.complete(cli, ['--pair', 'val with space'], 'part two', shell=sh)
-        _tm.obs(34, (res.exit_code, res.values))
+        _tm.obs(34, (res.values, res.exit_code))
     _tm.obs(35, ())
 
 def test_c022() -> None:

@@ -90,7 +90,7 @@ def test_c018():
     def cli(env):
         pass
     result = CliRunner().invoke(cli, ['--env', 'develp'])
-    _tm.obs(17, (result.exit_code, result.stderr))
+    _tm.obs(17, (result.stderr, result.exit_code, result.output))
 
 def test_c019():
 
@@ -99,7 +99,7 @@ def test_c019():
     def cli(env):
         pass
     result = CliRunner().invoke(cli, ['--env', 'hat'])
-    _tm.obs(18, (result.exit_code, result.stderr))
+    _tm.obs(18, (result.stderr, result.exit_code, result.output))
 
 def test_c020():
 
@@ -108,7 +108,7 @@ def test_c020():
     def cli(env):
         pass
     result = CliRunner().invoke(cli, ['develp'])
-    _tm.obs(19, (result.exit_code, result.stderr))
+    _tm.obs(19, (result.stderr, result.exit_code, result.output))
 
 def test_c021():
     choice = click.Choice(['foo'], suggest=True)

@@ -1,0 +1,218 @@
+diff --git a/src/humanize/time.py b/src/humanize/time.py
+index ea91b88..49d4cb4 100644
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -478,6 +478,8 @@ def precisedelta(
+     minimum_unit: str = "seconds",
+     suppress: Iterable[str] = (),
+     format: str = "%0.2f",
++    *,
++    max_units: int | None = None,
+ ) -> str:
+     """Return a precise representation of a timedelta or number of seconds.
+ 
+@@ -545,27 +547,24 @@ def precisedelta(
+ 
+     ```
+     """
++    if max_units is not None and (
++        isinstance(max_units, bool) or not isinstance(max_units, int) or max_units <= 0
++    ):
++        msg = "max_units must be a positive integer"
++        raise ValueError(msg)
++
+     date, delta = _date_and_delta(value, precise=True)
+     if date is None:
+         return str(value)
+ 
+-    suppress_set = {Unit[s.upper()] for s in suppress}
++    orig_suppress_set = {Unit[s.upper()] for s in suppress}
+ 
+     # Find a suitable minimum unit (it can be greater than the one that the
+     # user gave us, if that one is suppressed).
+     min_unit = Unit[minimum_unit.upper()]
+-    min_unit = _suitable_minimum_unit(min_unit, suppress_set)
++    min_unit = _suitable_minimum_unit(min_unit, orig_suppress_set)
+     del minimum_unit
+ 
+-    # Expand the suppressed units list/set to include all the units
+-    # that are below the minimum unit
+-    suppress_set = _suppress_lower_units(min_unit, suppress_set)
+-
+-    # handy aliases
+-    days = delta.days
+-    secs = delta.seconds
+-    usecs = delta.microseconds
+-
+     MILLISECONDS = Unit.MILLISECONDS
+     SECONDS = Unit.SECONDS
+     MINUTES = Unit.MINUTES
+@@ -574,69 +573,96 @@ def precisedelta(
+     MONTHS = Unit.MONTHS
+     YEARS = Unit.YEARS
+ 
+-    # Given DAYS compute YEARS and the remainder of DAYS as follows:
+-    #   if YEARS is the minimum unit, we cannot use DAYS so
+-    #   we will use a float for YEARS and 0 for DAYS:
+-    #       years, days = years/days, 0
+-    #
+-    #   if YEARS is suppressed, use DAYS:
+-    #       years, days = 0, days
+-    #
+-    #   otherwise:
+-    #       years, days = divmod(years, days)
+-    #
+-    # The same applies for months, hours, minutes and milliseconds below
+-    years, days = _quotient_and_remainder(
+-        days, 365, YEARS, min_unit, suppress_set, format
+-    )
+-    months, days = _quotient_and_remainder(
+-        days, 30.5, MONTHS, min_unit, suppress_set, format
+-    )
+-
+-    secs = days * 24 * 3600 + secs
+-    days, secs = _quotient_and_remainder(
+-        secs, 24 * 3600, DAYS, min_unit, suppress_set, format
+-    )
+-
+-    hours, secs = _quotient_and_remainder(
+-        secs, 3600, HOURS, min_unit, suppress_set, format
+-    )
+-    minutes, secs = _quotient_and_remainder(
+-        secs, 60, MINUTES, min_unit, suppress_set, format
+-    )
+-
+-    usecs = secs * 1e6 + usecs
+-    secs, usecs = _quotient_and_remainder(
+-        usecs, 1e6, SECONDS, min_unit, suppress_set, format
+-    )
+-
+-    msecs, usecs = _quotient_and_remainder(
+-        usecs, 1000, MILLISECONDS, min_unit, suppress_set, format
+-    )
+-
+-    # Due to rounding, it could be that a unit is high enough to be promoted to a higher
+-    # unit. Example: 59.9 minutes was rounded to 60 minutes, and thus it should become 0
+-    # minutes and one hour more.
+-    if msecs >= 1_000 and SECONDS not in suppress_set:
+-        msecs -= 1_000
+-        secs += 1
+-    if secs >= 60 and MINUTES not in suppress_set:
+-        secs -= 60
+-        minutes += 1
+-    if minutes >= 60 and HOURS not in suppress_set:
+-        minutes -= 60
+-        hours += 1
+-    if hours >= 24 and DAYS not in suppress_set:
+-        hours -= 24
+-        days += 1
+-    # When adjusting we should not deal anymore with fractional days as all rounding has
+-    # been already made. We promote 31 days to an extra month.
+-    if days >= 31 and MONTHS not in suppress_set:
+-        days -= 31
+-        months += 1
+-    if months >= 12 and YEARS not in suppress_set:
+-        months -= 12
+-        years += 1
++    def _decompose(
++        eff_min_unit: Unit, eff_suppress: set[Unit]
++    ) -> tuple[float, float, float, float, float, float, float, float]:
++        days = delta.days
++        secs = delta.seconds
++        usecs = delta.microseconds
++
++        # Given DAYS compute YEARS and the remainder of DAYS as follows:
++        #   if YEARS is the minimum unit, we cannot use DAYS so
++        #   we will use a float for YEARS and 0 for DAYS:
++        #       years, days = years/days, 0
++        #
++        #   if YEARS is suppressed, use DAYS:
++        #       years, days = 0, days
++        #
++        #   otherwise:
++        #       years, days = divmod(years, days)
++        #
++        # The same applies for months, hours, minutes and milliseconds below
++        years, days = _quotient_and_remainder(
++            days, 365, YEARS, eff_min_unit, eff_suppress, format
++        )
++        months, days = _quotient_and_remainder(
++            days, 30.5, MONTHS, eff_min_unit, eff_suppress, format
++        )
++
++        secs = days * 24 * 3600 + secs
++        days, secs = _quotient_and_remainder(
++            secs, 24 * 3600, DAYS, eff_min_unit, eff_suppress, format
++        )
++
++        hours, secs = _quotient_and_remainder(
++            secs, 3600, HOURS, eff_min_unit, eff_suppress, format
++        )
++        minutes, secs = _quotient_and_remainder(
++            secs, 60, MINUTES, eff_min_unit, eff_suppress, format
++        )
++
++        usecs = secs * 1e6 + usecs
++        secs, usecs = _quotient_and_remainder(
++            usecs, 1e6, SECONDS, eff_min_unit, eff_suppress, format
++        )
++
++        msecs, usecs = _quotient_and_remainder(
++            usecs, 1000, MILLISECONDS, eff_min_unit, eff_suppress, format
++        )
++
++        # Due to rounding, it could be that a unit is high enough to be promoted to a
++        # higher unit. Example: 59.9 minutes was rounded to 60 minutes, and thus it
++        # should become 0 minutes and one hour more.
++        if msecs >= 1_000 and SECONDS not in eff_suppress:
++            msecs -= 1_000
++            secs += 1
++        if secs >= 60 and MINUTES not in eff_suppress:
++            secs -= 60
++            minutes += 1
++        if minutes >= 60 and HOURS not in eff_suppress:
++            minutes -= 60
++            hours += 1
++        if hours >= 24 and DAYS not in eff_suppress:
++            hours -= 24
++            days += 1
++        # When adjusting we should not deal anymore with fractional days as all rounding
++        # has been already made. We promote 31 days to an extra month.
++        if days >= 31 and MONTHS not in eff_suppress:
++            days -= 31
++            months += 1
++        if months >= 12 and YEARS not in eff_suppress:
++            months -= 12
++            years += 1
++
++        return years, months, days, hours, minutes, secs, msecs, usecs
++
++    # Expand the suppressed units list/set to include all the units
++    # that are below the minimum unit
++    suppress_set = _suppress_lower_units(min_unit, orig_suppress_set)
++    values = _decompose(min_unit, suppress_set)
++
++    if max_units is not None:
++        nonzero_units = [
++            unit
++            for unit, val in zip(reversed(Unit), values)
++            if unit >= min_unit and val > 0
++        ]
++        if len(nonzero_units) > max_units:
++            min_unit = nonzero_units[max_units - 1]
++            suppress_set = _suppress_lower_units(min_unit, orig_suppress_set)
++            values = _decompose(min_unit, suppress_set)
++
++    years, months, days, hours, minutes, secs, msecs, usecs = values
+ 
+     fmts = [
+         ("%d year", "%d years", years),
+@@ -664,6 +690,8 @@ def precisedelta(
+                     fmt_value = int(fmt_value)
+                 fmt_txt = fmt_txt.replace("%d", "%s")
+                 texts.append(fmt_txt % intcomma(fmt_value))
++                if max_units is not None and unit == min_unit:
++                    break
+                 continue
+ 
+             texts.append(fmt_txt % fmt_value)

@@ -382,3 +382,19 @@ def focused_view(rel: str, body: str, budget: int, focus: str) -> str:
             f"omitted bodies are marked; to change an omitted function, replace its whole def line(s) "
             f"or add new code next to shown text) =====\n")
     return head + text + "\n"
+
+
+def reference_patch(task: Path) -> str:
+    """The reference implementation as a diff from the clean base commit.
+
+    Usually solution/solution.patch. A task that starts from a work-in-progress state (variant_kind =
+    "buggy_draft") builds its image from base + environment/start.patch; its solution.patch then goes from that
+    state to the reference, and solution/from_base.patch is the whole reference diff from base."""
+    full = Path(task) / "solution" / "from_base.patch"
+    return (full if full.exists() else Path(task) / "solution" / "solution.patch").read_text(encoding="utf-8")
+
+
+def start_patch(task: Path) -> str:
+    """What the task's image adds to the base commit before the agent starts ('' for a greenfield task)."""
+    p = Path(task) / "environment" / "start.patch"
+    return p.read_text(encoding="utf-8") if p.exists() else ""

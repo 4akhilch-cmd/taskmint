@@ -1327,7 +1327,8 @@ def build(task: Path) -> dict:
     wt = make_worktree(base, root / "work" / ("wt-canary" if cfg.name == "click" else f"wt-canary-{cfg.name}"),
                        cfg.base_commit)
     reset_clean(wt)
-    apply_patch(wt, (task / "solution" / "solution.patch").read_text(encoding="utf-8"))
+    from .repo import reference_patch
+    apply_patch(wt, reference_patch(task))
     rel = f"tests/{VALIDATION_FILE}"
     (wt / rel).write_text(validation_module(text, cands), encoding="utf-8", newline="\n")
     o = outcomes(wt, cfg, [rel])

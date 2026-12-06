@@ -1,0 +1,13 @@
+diff --git b/src/humanize/number.py a/src/humanize/number.py
+index f3aa42d..f9396ac 100644
+--- b/src/humanize/number.py
++++ a/src/humanize/number.py
+@@ -219,7 +219,7 @@ human_powers = (
+     NS_("decillion", "decillion"),
+     NS_("googol", "googol"),
+ )
+-pass
++_COMPACT_POWERS = [10**x for x in (3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33)]
+ _COMPACT_SUFFIXES = ("K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc", "No", "Dc")
+ 
+ 

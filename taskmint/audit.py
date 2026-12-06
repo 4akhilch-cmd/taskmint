@@ -47,7 +47,8 @@ def audit_task(task_dir: Path, st: Settings, work: Path, rounds: int = 2) -> dic
     state_file = next((work / "runs").glob(f"*/tasks/{slug}/state.json"), None)
     t = TaskState(**json.loads(state_file.read_text(encoding="utf-8"))) if state_file else TaskState(slug=slug, candidate={})
     t.instruction = (task_dir / "instruction.md").read_text(encoding="utf-8")
-    t.patch = (task_dir / "solution" / "solution.patch").read_text(encoding="utf-8")
+    from .repo import reference_patch
+    t.patch = reference_patch(task_dir)
     t.tests = next((task_dir / "tests" / "feature").glob("*.py")).read_text(encoding="utf-8")
     record: dict = {"task": task_dir.name, "rounds": []}
 

@@ -27,9 +27,10 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 |---|---|
 | Tasks shipped | **5** (feature tasks on pallets/click 8.5.1) |
 | Variation | 3 feature areas (help-output 1, param-types 1, termui-testing 3); 4 additive, 1 behaviour_change; 4 source files changed across the references; no symbol is changed by two tasks (max symbol overlap 0.0); most similar pair of instructions: TF-IDF cosine 0.256 |
+| Variation scorecard | - |
 | Harbor `nop` = 0.0 / `oracle` = 1.0 | **5/5** / **5/5** (real `harbor run`, Docker, GitHub Actions) |
 | Cheat battery | **110/110** runs held (21 cheating strategies + 1 regression check x 5 tasks): every deterministic exploit scored 0.0; the report-forging probe's expected reward is also **0.00** |
-| Sealed expectations | **263/271** hidden-test assertions and 3/3 `pytest.raises` blocks keep their expected value outside the agent's sandbox (judged by the root verifier); 155/155 hidden tests have at least one sealed check; sealed and plain grading agree on 69/69 (task, solution) pairs; the repository's own regression tests are sealed the same way: 2324/2434 have a root-side check (940 checks); for those, rewriting a failing result to passed inside the test process does not count |
+| Sealed expectations | **257/265** hidden-test assertions and 3/3 `pytest.raises` blocks keep their expected value outside the agent's sandbox (judged by the root verifier); 155/155 hidden tests have at least one sealed check; sealed and plain grading agree on 69/69 (task, solution) pairs; the repository's own regression tests are sealed the same way: 2324/2434 have a root-side check (940 checks); for those, rewriting a failing result to passed inside the test process does not count |
 | Environment leak | **5/5** agent images hold exactly one commit and no solution |
 | Hidden tests | **155** fail-to-pass, plus **2,434** pass-to-pass regression tests per task |
 | Mutation score (feature tests alone) | **0.89-1.00** (mean 0.95) |

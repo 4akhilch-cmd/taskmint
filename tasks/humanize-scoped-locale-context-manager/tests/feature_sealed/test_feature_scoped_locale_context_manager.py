@@ -54,123 +54,123 @@ def test_c001(locale_dir):
     t = threading.Thread(target=check_fresh)
     t.start()
     t.join()
-    assert seen == [None]
+    _tm.obs(1, (seen,))
     i18n.activate('fr_FR', path=locale_dir)
-    _tm.obs(1, (i18n.get_locale(),))
-    i18n.deactivate()
     _tm.obs(2, (i18n.get_locale(),))
+    i18n.deactivate()
+    _tm.obs(3, (i18n.get_locale(),))
 
 def test_c002(locale_dir):
     i18n.activate('de_DE', path=locale_dir)
-    _tm.obs(3, (i18n.get_locale(),))
-    i18n.activate('en')
     _tm.obs(4, (i18n.get_locale(),))
-    i18n.activate('fr_FR', path=locale_dir)
+    i18n.activate('en')
     _tm.obs(5, (i18n.get_locale(),))
-    i18n.activate('en_US')
+    i18n.activate('fr_FR', path=locale_dir)
     _tm.obs(6, (i18n.get_locale(),))
+    i18n.activate('en_US')
+    _tm.obs(7, (i18n.get_locale(),))
     i18n.activate('fr_FR', path=locale_dir)
     i18n.activate(None)
-    _tm.obs(7, (i18n.get_locale(),))
+    _tm.obs(8, (i18n.get_locale(),))
 
 def test_c003(locale_dir):
     with i18n.override('fr_FR', path=locale_dir) as trans:
-        _tm.obs(8, (i18n.get_locale(),))
+        _tm.obs(9, (i18n.get_locale(),))
         assert trans is i18n.get_translation()
         assert isinstance(trans, gettext.GNUTranslations)
-        _tm.obs(9, (i18n.decimal_separator(), i18n.thousands_separator(), humanize.intcomma(1000)))
-    _tm.obs(10, (i18n.get_locale(),))
+        _tm.obs(10, (i18n.decimal_separator(), i18n.thousands_separator(), humanize.intcomma(1000)))
+    _tm.obs(11, (i18n.get_locale(),))
 
 def test_c004(locale_dir):
     i18n.activate('fr_FR', path=locale_dir)
-    _tm.obs(11, (i18n.get_locale(),))
+    _tm.obs(12, (i18n.get_locale(),))
     with i18n.override(None) as trans_none:
-        _tm.obs(12, (i18n.get_locale(),))
+        _tm.obs(13, (i18n.get_locale(),))
         assert trans_none is i18n.get_translation()
         assert isinstance(trans_none, gettext.NullTranslations)
-        _tm.obs(13, (i18n.decimal_separator(), i18n.thousands_separator(), humanize.intcomma(1000)))
-    _tm.obs(14, (i18n.get_locale(),))
+        _tm.obs(14, (i18n.decimal_separator(), i18n.thousands_separator(), humanize.intcomma(1000)))
+    _tm.obs(15, (i18n.get_locale(),))
     with i18n.override('en_GB') as trans_en:
-        _tm.obs(15, (i18n.get_locale(),))
+        _tm.obs(16, (i18n.get_locale(),))
         assert trans_en is i18n.get_translation()
-        _tm.obs(16, (i18n.decimal_separator(), i18n.thousands_separator()))
-    _tm.obs(17, (i18n.get_locale(),))
+        _tm.obs(17, (i18n.decimal_separator(), i18n.thousands_separator()))
+    _tm.obs(18, (i18n.get_locale(),))
 
 def test_c005(locale_dir):
     with i18n.override('de_DE', path=str(locale_dir)) as trans_str:
-        _tm.obs(18, (i18n.get_locale(),))
+        _tm.obs(19, (i18n.get_locale(),))
         assert trans_str is i18n.get_translation()
-        _tm.obs(19, (i18n.thousands_separator(),))
-    _tm.obs(20, (i18n.get_locale(),))
+        _tm.obs(20, (i18n.thousands_separator(),))
+    _tm.obs(21, (i18n.get_locale(),))
     with i18n.override('it_IT', path=locale_dir) as trans_path:
-        _tm.obs(21, (i18n.get_locale(),))
+        _tm.obs(22, (i18n.get_locale(),))
         assert trans_path is i18n.get_translation()
-        _tm.obs(22, (i18n.thousands_separator(),))
-    _tm.obs(23, (i18n.get_locale(),))
+        _tm.obs(23, (i18n.thousands_separator(),))
+    _tm.obs(24, (i18n.get_locale(),))
 
 def test_c006(locale_dir):
-    _tm.obs(24, (i18n.get_locale(),))
+    _tm.obs(25, (i18n.get_locale(),))
     with i18n.override('fr_FR', path=locale_dir):
-        _tm.obs(25, (i18n.get_locale(),))
-    _tm.obs(26, (i18n.get_locale(), i18n.decimal_separator()))
+        _tm.obs(26, (i18n.get_locale(),))
+    _tm.obs(27, (i18n.get_locale(), i18n.decimal_separator()))
     fr_trans = i18n.activate('fr_FR', path=locale_dir)
     with i18n.override('de_DE', path=locale_dir) as de_trans:
-        _tm.obs(27, (i18n.get_locale(),))
+        _tm.obs(28, (i18n.get_locale(),))
         assert i18n.get_translation() is de_trans
-        _tm.obs(28, (i18n.thousands_separator(),))
-    _tm.obs(29, (i18n.get_locale(),))
+        _tm.obs(29, (i18n.thousands_separator(),))
+    _tm.obs(30, (i18n.get_locale(),))
     assert i18n.get_translation() is fr_trans
-    _tm.obs(30, (i18n.thousands_separator(),))
+    _tm.obs(31, (i18n.thousands_separator(),))
 
 def test_c007(locale_dir):
     i18n.activate('fr_FR', path=locale_dir)
     with i18n.override('de_DE', path=locale_dir):
         i18n.deactivate()
-        _tm.obs(31, (i18n.get_locale(),))
-    _tm.obs(32, (i18n.get_locale(),))
+        _tm.obs(32, (i18n.get_locale(),))
+    _tm.obs(33, (i18n.get_locale(),))
     with i18n.override('de_DE', path=locale_dir):
         i18n.activate('it_IT', path=locale_dir)
-        _tm.obs(33, (i18n.get_locale(),))
-    _tm.obs(34, (i18n.get_locale(),))
+        _tm.obs(34, (i18n.get_locale(),))
+    _tm.obs(35, (i18n.get_locale(),))
     i18n.deactivate()
     with i18n.override('de_DE', path=locale_dir):
         i18n.activate('fr_FR', path=locale_dir)
-        _tm.obs(35, (i18n.get_locale(),))
-    _tm.obs(36, (i18n.get_locale(),))
+        _tm.obs(36, (i18n.get_locale(),))
+    _tm.obs(37, (i18n.get_locale(),))
 
 def test_c008(locale_dir):
-    _tm.obs(37, (i18n.get_locale(),))
+    _tm.obs(38, (i18n.get_locale(),))
     with i18n.override('fr_FR', path=locale_dir):
-        _tm.obs(38, (i18n.get_locale(), i18n.thousands_separator()))
+        _tm.obs(39, (i18n.get_locale(), i18n.thousands_separator()))
         with i18n.override('de_DE', path=locale_dir):
-            _tm.obs(39, (i18n.get_locale(), i18n.thousands_separator()))
+            _tm.obs(40, (i18n.get_locale(), i18n.thousands_separator()))
             with i18n.override(None):
-                _tm.obs(40, (i18n.get_locale(), i18n.thousands_separator()))
+                _tm.obs(41, (i18n.get_locale(), i18n.thousands_separator()))
                 with i18n.override('it_IT', path=locale_dir):
-                    _tm.obs(41, (i18n.get_locale(), i18n.thousands_separator()))
-                _tm.obs(42, (i18n.get_locale(),))
-            _tm.obs(43, (i18n.get_locale(), i18n.thousands_separator()))
-        _tm.obs(44, (i18n.get_locale(), i18n.thousands_separator()))
-    _tm.obs(45, (i18n.get_locale(),))
+                    _tm.obs(42, (i18n.get_locale(), i18n.thousands_separator()))
+                _tm.obs(43, (i18n.get_locale(),))
+            _tm.obs(44, (i18n.get_locale(), i18n.thousands_separator()))
+        _tm.obs(45, (i18n.get_locale(), i18n.thousands_separator()))
+    _tm.obs(46, (i18n.get_locale(),))
 
 def test_c009(locale_dir):
     i18n.activate('fr_FR', path=locale_dir)
-    with _tm.raises(46):
+    with _tm.raises(47):
         with i18n.override('de_DE', path=locale_dir):
-            _tm.obs(47, (i18n.get_locale(),))
+            _tm.obs(48, (i18n.get_locale(),))
             raise RuntimeError('inner failure')
-    _tm.obs(48, (i18n.get_locale(), i18n.thousands_separator()))
+    _tm.obs(49, (i18n.get_locale(), i18n.thousands_separator()))
 
 def test_c010(locale_dir):
-    _tm.obs(49, (i18n.get_locale(),))
+    _tm.obs(50, (i18n.get_locale(),))
     with i18n.override('fr_FR', path=locale_dir):
-        _tm.obs(50, (i18n.get_locale(),))
-        with _tm.raises(51):
+        _tm.obs(51, (i18n.get_locale(),))
+        with _tm.raises(52):
             with i18n.override('de_DE', path=locale_dir):
-                _tm.obs(52, (i18n.get_locale(),))
+                _tm.obs(53, (i18n.get_locale(),))
                 raise KeyError('missing')
-        _tm.obs(53, (i18n.get_locale(), i18n.thousands_separator()))
-    _tm.obs(54, (i18n.get_locale(),))
+        _tm.obs(54, (i18n.get_locale(), i18n.thousands_separator()))
+    _tm.obs(55, (i18n.get_locale(),))
 
 def test_c011(locale_dir):
     barrier = threading.Barrier(2)
@@ -189,7 +189,7 @@ def test_c011(locale_dir):
     t2.start()
     t1.join()
     t2.join()
-    _tm.obs(55, (i18n.get_locale(), observed))
+    _tm.obs(56, (i18n.get_locale(), observed))
 
 def test_c012(locale_dir):
     i18n.activate('fr_FR', path=locale_dir)
@@ -203,28 +203,28 @@ def test_c012(locale_dir):
     t = threading.Thread(target=child)
     t.start()
     t.join()
-    _tm.obs(56, (child_states, i18n.get_locale(), i18n.thousands_separator()))
+    _tm.obs(57, (child_states, i18n.get_locale(), i18n.thousands_separator()))
 
 def test_c013(locale_dir):
     entered = False
-    with _tm.raises(57):
+    with _tm.raises(58):
         with i18n.override('zz_NONEXISTENT', path=locale_dir):
             entered = True
-    _tm.obs(58, (entered, i18n.get_locale()))
+    _tm.obs(59, (entered, i18n.get_locale()))
 
 def test_c014(locale_dir):
     fr_trans = i18n.activate('fr_FR', path=locale_dir)
     entered = False
-    with _tm.raises(59):
+    with _tm.raises(60):
         with i18n.override('zz_NONEXISTENT', path=locale_dir):
             entered = True
-    _tm.obs(60, (entered, i18n.get_locale()))
+    _tm.obs(61, (entered, i18n.get_locale()))
     assert i18n.get_translation() is fr_trans
-    _tm.obs(61, (i18n.decimal_separator(), i18n.thousands_separator()))
+    _tm.obs(62, (i18n.decimal_separator(), i18n.thousands_separator()))
     with i18n.override('de_DE', path=locale_dir) as de_trans:
-        with _tm.raises(62):
+        with _tm.raises(63):
             with i18n.override('zz_NONEXISTENT', path=locale_dir):
                 entered = True
-        _tm.obs(63, (entered, i18n.get_locale()))
+        _tm.obs(64, (entered, i18n.get_locale()))
         assert i18n.get_translation() is de_trans
-    _tm.obs(64, (i18n.get_locale(),))
+    _tm.obs(65, (i18n.get_locale(),))

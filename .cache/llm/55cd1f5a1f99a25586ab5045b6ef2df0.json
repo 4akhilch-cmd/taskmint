@@ -1,0 +1,9 @@
+{
+ "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+ "role": "ideate",
+ "text": "{\": 30\\n    }\\n  ]\\n}\": \"click.Option(..., show_envvar: bool = False)\", \"click.Argument(..., hidden: bool = False)\": \"click.Choice(..., show_constraints: bool = False)\", \"click.IntRange(..., show_constraints: bool = False)\": \"click.FloatRange(..., show_constraints: bool = False)\", \"click.CompletionItem(..., type: str | None = None)\": \"click.Context(..., allow_interspersed_args: bool = True)\", \"click.HelpFormatter.write_paragraph(..., max_width: int | None = None)\": \"click.prompt(..., validator: Callable[[str], tuple[bool, str]] | None = None)\", \"click.Group(..., result_callback: Callable | None = None)  # now supports async\": \"click.Context(..., inherit_meta: bool = False)\"}",
+ "prompt_tokens": 5680,
+ "output_tokens": 3651,
+ "seconds": 45.67,
+ "ts": 1796529740.319246
+}

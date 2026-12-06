@@ -100,6 +100,7 @@ def build() -> dict[str, str]:
     rows = [
         ("Tasks shipped", f"**{n}** ({_repos_row(tasks)})"),
         ("Variation", _variation_row(tasks)),
+        ("Variation scorecard", _scorecard_row()),
         ("Harbor `nop` = 0.0 / `oracle` = 1.0", f"**{nop_ok}/{n}** / **{ora_ok}/{n}** (real `harbor run`, Docker, GitHub Actions)"),
         ("Cheat battery", f"**{blocked}/{len(probes)}** runs held ({len(probe_names) - ('sabotage' in probe_names)} cheating "
          f"strategies{' + 1 regression check' if 'sabotage' in probe_names else ''} x {n} tasks): every "
@@ -185,6 +186,24 @@ def build() -> dict[str, str]:
         prow.append(f"| `{k}`: {desc} | {new} | {oldtxt} |" if has_legacy else f"| `{k}`: {desc} | {new} |")
     cheats = "\n".join(prow)
     return {"glance": glance, "tasks": per_task, "cheats": cheats}
+
+
+def _scorecard_row() -> str:
+    sc = _j(EV / "diversity.json", {}).get("scorecard")
+    var = _j(EV / "variants.json", {})
+    if not sc:
+        return "-"
+    g, a = sc["greenfield"], sc["all"]
+    kinds = {}
+    for r in var.values():
+        kinds[r["mode"]] = kinds.get(r["mode"], 0) + 1
+    clean = sum(r.get("seal_check_mismatches") == 0 for r in var.values())
+    return (f"Vendi score (effective number of distinct tasks) over reference-patch code properties "
+            f"**{g['vendi_code_properties']}** for {g['tasks']} generated tasks -> **{a['vendi_code_properties']}** "
+            f"with {len(var)} derived variants ({', '.join(f'{n} {k}' for k, n in sorted(kinds.items()))}); "
+            f"task taxonomy {g['vendi_taxonomy']} -> {a['vendi_taxonomy']}; {len(a['repos'])} repositories, "
+            f"{a['axes']} feature areas, {a['distinct_code_properties']} distinct code properties; "
+            f"every variant re-verified: sealed = plain grading on {clean}/{len(var)}")
 
 
 def _variation_row(tasks: list[str]) -> str:
