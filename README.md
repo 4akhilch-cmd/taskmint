@@ -17,6 +17,8 @@ battery of cheating agents with root in their container.
 
 ![TaskMint results and difficulty ladder](docs/demo.gif)
 
+**Walkthrough video (5 min):** https://youtu.be/b-r6zbdutd8
+
 **Live evidence dashboard:** https://4akhilch-cmd.github.io/taskmint/dashboard/ (every number is read from `evidence/`). Slides: [`docs/deck/TaskMint_Innodata_Track1.pdf`](docs/deck/TaskMint_Innodata_Track1.pdf) (13 slides, also `.pptx`).
 
 **Graded submission:** the 15 task packages in [`tasks/`](tasks/), all on pallets/click 8.5.1 at
