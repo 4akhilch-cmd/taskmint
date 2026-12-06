@@ -128,3 +128,15 @@ Committed ff63b97 (round 12 + to_info_dict spec fixes). Running now:
   judge-out/DATASET_CARD.md, TECHNICAL_FIXES.md, README_TOP.md for the 15-task framing: apply them.
 - remutate running sequentially (logs/remutate-all2.log); humanize/wip entries will fail harmlessly (moved).
 - Still to do: apply AG2 docs, deck (make_data reads tasks/ -> 15), dashboard.png, VIDEO_SCRIPT (15 tasks), DATASET_CARD.
+
+## 15:20 update (6 Dec)
+- Fairness triage round 2 (cal/triage-8/TRIAGE.md): 3 spec gaps (collect-errors R4, R6; help-theme R10) fixed in
+  instruction.md (tests unchanged). evidence/test_fairness.json now 7 failed tests: 4 solver_bug, 1 overspecified,
+  2 ambiguous, plus `spec_fixes`. 6 attempts on the old wording marked instruction_matches_current=false.
+- claims: compound axes counted per area (6 areas); mutation falls back to task.toml mutation_score (5 tasks).
+- Prose refresh script: scratchpad drift.py (re-run after new grades, then claims --check).
+- In flight: AG3 Opus -> cal/new-9 (6 tasks, grade name opus-1, add "opus" -> claude-opus-5.5 in claims map);
+  AG3 Neon -> cal/new-10 (collect-errors, help-theme; grade name new-10);
+  AG2 Hydrogen -> cal/sonnet-5 kit (4 tasks; grade name hydrogen-4, AG2 Claude quota is exhausted).
+  AG agents must use terminal commands for file IO (no project folder -> per-file approval prompts).
+- VIDEO_SCRIPT.md replaced by the 15-task version (old one kept as VIDEO_SCRIPT.old29.md). Deck rebuilt (render4).
