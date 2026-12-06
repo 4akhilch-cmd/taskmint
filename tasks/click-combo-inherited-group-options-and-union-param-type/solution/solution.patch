@@ -1,0 +1,750 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..0b38770 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -65,6 +65,7 @@ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
+ from .types import Tuple as Tuple
++from .types import UnionType as UnionType
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+ from .utils import echo as echo
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..613ecd8 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -35,6 +35,7 @@ from .formatting import HelpFormatter
+ from .formatting import join_options
+ from .globals import pop_context
+ from .globals import push_context
++from .parser import _normalize_opt
+ from .parser import _OptionParser
+ from .parser import _split_opt
+ from .termui import confirm
+@@ -340,6 +341,7 @@ class Context:
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+     _param_default_explicit: dict[str, bool]
++    _prebuilt_sub: t.Any
+     _exit_stack: ExitStack
+ 
+     def __init__(
+@@ -515,6 +517,7 @@ class Context:
+         # tie-break feature-switch groups where multiple options share a parameter name
+         # and both fall back to their default value.
+         self._param_default_explicit = {}
++        self._prebuilt_sub = None
+         self._exit_stack = ExitStack()
+ 
+     @property
+@@ -715,6 +718,21 @@ class Context:
+ 
+         return exit_result
+ 
++    def _checkpoint_resources(self) -> ExitStack:
++        prev = self._exit_stack
++        self._exit_stack = ExitStack()
++        return prev
++
++    def _rollback_resources(self, prev: ExitStack) -> None:
++        branch_stack = self._exit_stack
++        self._exit_stack = prev
++        branch_stack.close()
++
++    def _commit_resources(self, prev: ExitStack) -> None:
++        branch_stack = self._exit_stack
++        self._exit_stack = prev
++        self._exit_stack.push(branch_stack)
++
+     @property
+     def command_path(self) -> str:
+         """The computed command path.  This is used for the ``usage``
+@@ -956,6 +974,18 @@ class Context:
+         """
+         return self._parameter_source.get(name)
+ 
++    def get_inherited_param(self, name: str, default: t.Any = None) -> t.Any:
++        """Walk from this context upward through parent contexts to the root
++        and return the first ``params[name]`` where ``name`` is present, or
++        ``default`` if no context in the chain contains ``name``.
++        """
++        cur: Context | None = self
++        while cur is not None:
++            if name in cur.params:
++                return cur.params[name]
++            cur = cur.parent
++        return default
++
+ 
+ class Command:
+     """Commands are the basic building block of command line interfaces in
+@@ -1229,6 +1259,9 @@ class Command:
+         parser = _OptionParser(ctx)
+         for param in self.get_params(ctx):
+             param.add_to_parser(parser, ctx)
++        for anc_ctx, param in _get_inherited_options(ctx):
++            dest_key = f"\x00inherited:{id(anc_ctx)}:{param.name}"
++            param._add_to_parser_with_dest(parser, ctx, dest_key)
+         return parser
+ 
+     def get_help(self, ctx: Context) -> str:
+@@ -1305,6 +1338,16 @@ class Command:
+             with formatter.section(_("Options")):
+                 formatter.write_dl(opts)
+ 
++        inherited_opts = []
++        for anc_ctx, param in _get_inherited_options(ctx):
++            rv = param.get_help_record(anc_ctx)
++            if rv is not None:
++                inherited_opts.append(rv)
++
++        if inherited_opts:
++            with formatter.section(_("Inherited Options")):
++                formatter.write_dl(inherited_opts)
++
+     def format_arguments(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes all arguments into the formatter, if at least one is documented.
+ 
+@@ -1374,6 +1417,16 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        for anc_ctx, param in _get_inherited_options(ctx):
++            dest_key = f"\x00inherited:{id(anc_ctx)}:{param.name}"
++            if dest_key not in opts:
++                continue
++            raw_val = opts[dest_key]
++            with anc_ctx.scope(cleanup=False):
++                _apply_inherited_option(
++                    anc_ctx, param, raw_val, resilient=ctx.resilient_parsing
++                )
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -1448,6 +1501,22 @@ class Command:
+                     if name.startswith(incomplete)
+                 )
+ 
++            for anc_ctx, param in _get_inherited_options(ctx):
++                if param.hidden or (
++                    not param.multiple
++                    and not param.count
++                    and param.name is not None
++                    and anc_ctx.get_parameter_source(param.name)
++                    is ParameterSource.COMMANDLINE
++                ):
++                    continue
++
++                results.extend(
++                    CompletionItem(name, help=param.help)
++                    for name in [*param.opts, *param.secondary_opts]
++                    if name.startswith(incomplete)
++                )
++
+         while ctx.parent is not None:
+             ctx = ctx.parent
+ 
+@@ -2023,7 +2092,7 @@ class Group(Command):
+                 value = ctx.invoke(self._result_callback, value, **ctx.params)
+             return value
+ 
+-        if not ctx._protected_args:
++        if not ctx._protected_args and ctx._prebuilt_sub is None:
+             if self.invoke_without_command:
+                 # No subcommand was invoked, so the result callback is
+                 # invoked with the group return value for regular
+@@ -2045,11 +2114,21 @@ class Group(Command):
+             # Make sure the context is entered so we do not clean up
+             # resources until the result processor has worked.
+             with ctx:
+-                cmd_name, cmd, args = self.resolve_command(ctx, args)
+-                assert cmd is not None
+-                ctx.invoked_subcommand = cmd_name
+-                super().invoke(ctx)
+-                sub_ctx = cmd.make_context(cmd_name, args, parent=ctx)
++                if ctx._prebuilt_sub is not None:
++                    cmd_name, sub_ctx = ctx._prebuilt_sub
++                    ctx._prebuilt_sub = None
++                    ctx.invoked_subcommand = cmd_name
++                    super().invoke(ctx)
++                elif _has_inherited_options(ctx):
++                    cmd_name, sub_ctx = _prebuild_subcontexts(self, ctx, args)
++                    ctx.invoked_subcommand = cmd_name
++                    super().invoke(ctx)
++                else:
++                    cmd_name, cmd, args = self.resolve_command(ctx, args)
++                    assert cmd is not None
++                    ctx.invoked_subcommand = cmd_name
++                    super().invoke(ctx)
++                    sub_ctx = cmd.make_context(cmd_name, args, parent=ctx)
+                 with sub_ctx:
+                     return _process_result(sub_ctx.command.invoke(sub_ctx))
+ 
+@@ -2060,24 +2139,32 @@ class Group(Command):
+         # but nothing else.
+         with ctx:
+             ctx.invoked_subcommand = "*" if args else None
+-            super().invoke(ctx)
+-
+-            # Otherwise we make every single context and invoke them in a
+-            # chain.  In that case the return value to the result processor
+-            # is the list of all invoked subcommand's results.
+-            contexts = []
+-            while args:
+-                cmd_name, cmd, args = self.resolve_command(ctx, args)
+-                assert cmd is not None
+-                sub_ctx = cmd.make_context(
+-                    cmd_name,
+-                    args,
+-                    parent=ctx,
+-                    allow_extra_args=True,
+-                    allow_interspersed_args=False,
+-                )
+-                contexts.append(sub_ctx)
+-                args, sub_ctx.args = sub_ctx.args, []
++            if ctx._prebuilt_sub is not None:
++                contexts = ctx._prebuilt_sub
++                ctx._prebuilt_sub = None
++                super().invoke(ctx)
++            elif _has_inherited_options(ctx):
++                contexts = _prebuild_chain_subcontexts(self, ctx, args)
++                super().invoke(ctx)
++            else:
++                super().invoke(ctx)
++
++                # Otherwise we make every single context and invoke them in a
++                # chain.  In that case the return value to the result processor
++                # is the list of all invoked subcommand's results.
++                contexts = []
++                while args:
++                    cmd_name, cmd, args = self.resolve_command(ctx, args)
++                    assert cmd is not None
++                    sub_ctx = cmd.make_context(
++                        cmd_name,
++                        args,
++                        parent=ctx,
++                        allow_extra_args=True,
++                        allow_interspersed_args=False,
++                    )
++                    contexts.append(sub_ctx)
++                    args, sub_ctx.args = sub_ctx.args, []
+ 
+             rv = []
+             for sub_ctx in contexts:
+@@ -2999,6 +3086,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        inherit: bool = False,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3141,9 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        if inherit and self.is_eager:
++            raise TypeError("Inherited options cannot be eager.")
++        self.inherit = inherit
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3217,6 +3308,8 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++        if self.inherit:
++            info_dict["inherit"] = True
+         return info_dict
+ 
+     def get_default(
+@@ -3323,6 +3416,11 @@ class Option(Parameter):
+         return name, opts, secondary_opts
+ 
+     def add_to_parser(self, parser: _OptionParser, ctx: Context) -> None:
++        self._add_to_parser_with_dest(parser, ctx, self.name)
++
++    def _add_to_parser_with_dest(
++        self, parser: _OptionParser, ctx: Context, dest: str | None
++    ) -> None:
+         if self.multiple:
+             action = "append"
+         elif self.count:
+@@ -3335,12 +3433,12 @@ class Option(Parameter):
+ 
+             if self.is_bool_flag and self.secondary_opts:
+                 parser.add_option(
+-                    obj=self, opts=self.opts, dest=self.name, action=action, const=True
++                    obj=self, opts=self.opts, dest=dest, action=action, const=True
+                 )
+                 parser.add_option(
+                     obj=self,
+                     opts=self.secondary_opts,
+-                    dest=self.name,
++                    dest=dest,
+                     action=action,
+                     const=False,
+                 )
+@@ -3348,7 +3446,7 @@ class Option(Parameter):
+                 parser.add_option(
+                     obj=self,
+                     opts=self.opts,
+-                    dest=self.name,
++                    dest=dest,
+                     action=action,
+                     # ``flag_activation_value`` resolves UNSET to the right parser-store
+                     # constant (``True`` for bool flags) so the raw :attr:`flag_value`
+@@ -3359,7 +3457,7 @@ class Option(Parameter):
+             parser.add_option(
+                 obj=self,
+                 opts=self.opts,
+-                dest=self.name,
++                dest=dest,
+                 action=action,
+                 nargs=self.nargs,
+             )
+@@ -3497,6 +3595,16 @@ class Option(Parameter):
+ 
+             if range_str:
+                 extra["range"] = range_str
++        elif isinstance(self.type, types.UnionType):
++            ranges = [
++                r
++                for ty in self.type.types
++                if isinstance(ty, types._NumberRangeBase)
++                and (r := ty._describe_range())
++            ]
++            ranges = list(dict.fromkeys(ranges))
++            if ranges:
++                extra["range"] = " | ".join(ranges)
+ 
+         if self.required:
+             extra["required"] = "required"
+@@ -3801,6 +3909,158 @@ class Argument(Parameter):
+         parser.add_argument(dest=self.name, nargs=self.nargs, obj=self)
+ 
+ 
++def _get_inherited_options(ctx: Context) -> list[tuple[Context, Option]]:
++    """Collect active (non-shadowed) inherited options from ancestor contexts,
++    ordered from nearest ancestor to root while preserving declaration order
++    within each ancestor.
++    """
++    if ctx.parent is None:
++        return []
++
++    shadowed_names: set[str] = set()
++    shadowed_flags: set[str] = set()
++
++    for param in ctx.command.get_params(ctx):
++        if isinstance(param, Option):
++            if param.name is not None:
++                shadowed_names.add(param.name)
++            for flag in (*param.opts, *param.secondary_opts):
++                shadowed_flags.add(_normalize_opt(flag, ctx))
++
++    result: list[tuple[Context, Option]] = []
++    anc: Context | None = ctx.parent
++    while anc is not None:
++        anc_opts = [p for p in anc.command.get_params(anc) if isinstance(p, Option)]
++        for opt in anc_opts:
++            norm_flags = [
++                _normalize_opt(flag, ctx)
++                for flag in (*opt.opts, *opt.secondary_opts)
++            ]
++            if opt.inherit:
++                is_shadowed = (
++                    opt.name is not None and opt.name in shadowed_names
++                ) or any(f in shadowed_flags for f in norm_flags)
++                if not is_shadowed:
++                    result.append((anc, opt))
++            if opt.name is not None:
++                shadowed_names.add(opt.name)
++            shadowed_flags.update(norm_flags)
++        anc = anc.parent
++
++    return result
++
++
++def _has_inherited_options(ctx: Context) -> bool:
++    """Return True if ``ctx`` or any of its ancestors defines an Option with
++    ``inherit=True``.
++    """
++    cur: Context | None = ctx
++    while cur is not None:
++        for param in cur.command.get_params(cur):
++            if isinstance(param, Option) and param.inherit:
++                return True
++        cur = cur.parent
++    return False
++
++
++def _prebuild_subcontexts(
++    group: Group, ctx: Context, args: list[str]
++) -> tuple[str | None, Context]:
++    cmd_name, cmd, rest = group.resolve_command(ctx, args)
++    assert cmd is not None
++    sub_ctx = cmd.make_context(cmd_name, rest, parent=ctx)
++    if isinstance(cmd, Group) and sub_ctx._protected_args:
++        sub_args = [*sub_ctx._protected_args, *sub_ctx.args]
++        sub_ctx.args = []
++        sub_ctx._protected_args = []
++        if cmd.chain:
++            sub_ctx._prebuilt_sub = _prebuild_chain_subcontexts(cmd, sub_ctx, sub_args)
++        else:
++            sub_ctx._prebuilt_sub = _prebuild_subcontexts(cmd, sub_ctx, sub_args)
++    return cmd_name, sub_ctx
++
++
++def _prebuild_chain_subcontexts(
++    group: Group, ctx: Context, args: list[str]
++) -> list[Context]:
++    contexts: list[Context] = []
++    while args:
++        cmd_name, cmd, args = group.resolve_command(ctx, args)
++        assert cmd is not None
++        sub_ctx = cmd.make_context(
++            cmd_name,
++            args,
++            parent=ctx,
++            allow_extra_args=True,
++            allow_interspersed_args=False,
++        )
++        contexts.append(sub_ctx)
++        args, sub_ctx.args = sub_ctx.args, []
++    return contexts
++
++
++def _apply_inherited_option(
++    anc_ctx: Context, param: Option, raw_val: t.Any, resilient: bool = False
++) -> None:
++    prev_source = (
++        anc_ctx.get_parameter_source(param.name) if param.name is not None else None
++    )
++    if param.count:
++        if prev_source is ParameterSource.COMMANDLINE:
++            merged: t.Any = (anc_ctx.params.get(param.name) or 0) + raw_val
++        else:
++            merged = raw_val
++        try:
++            value = param.process_value(anc_ctx, merged)
++        except Exception:
++            if not resilient:
++                raise
++            value = merged
++    elif param.multiple:
++        if isinstance(raw_val, list) and any(v is FLAG_NEEDS_VALUE for v in raw_val):
++            raw_val = [
++                param.flag_activation_value if v is FLAG_NEEDS_VALUE else v
++                for v in raw_val
++            ]
++        try:
++            converted = param.type_cast_value(anc_ctx, raw_val)
++        except Exception:
++            if not resilient:
++                raise
++            converted = ()
++        if prev_source is ParameterSource.COMMANDLINE:
++            prev_val = anc_ctx.params.get(param.name)
++            if isinstance(prev_val, (tuple, list)):
++                merged = tuple(prev_val) + tuple(converted)
++            else:
++                merged = tuple(converted)
++        else:
++            merged = tuple(converted)
++        try:
++            if param.callback is not None and not resilient:
++                value = param.callback(anc_ctx, param, merged)
++            else:
++                value = merged
++        except Exception:
++            if not resilient:
++                raise
++            value = merged
++    else:
++        if raw_val is FLAG_NEEDS_VALUE:
++            raw_val = param.flag_activation_value
++        try:
++            value = param.process_value(anc_ctx, raw_val)
++        except Exception:
++            if not resilient:
++                raise
++            value = raw_val
++
++    if param.name is not None:
++        if param.expose_value:
++            anc_ctx.params[param.name] = value
++        anc_ctx.set_parameter_source(param.name, ParameterSource.COMMANDLINE)
++
++
+ def __getattr__(name: str) -> object:
+     import warnings
+ 
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..dccc6a8 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -785,6 +785,12 @@ def _resolve_incomplete(
+         if _is_incomplete_option(ctx, args, param):
+             return param, incomplete
+ 
++    from .core import _get_inherited_options
++
++    for _anc_ctx, param in _get_inherited_options(ctx):
++        if _is_incomplete_option(ctx, args, param):
++            return param, incomplete
++
+     # It's not an option name or value. The first argument without a
+     # parsed value will provide value completions.
+     for param in params:
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..2dbd1a4 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -18,9 +18,11 @@ from ._compat import strip_ansi
+ from .exceptions import Abort
+ from .exceptions import UsageError
+ from .globals import resolve_color_default
++from .types import _is_python_union
+ from .types import Choice
+ from .types import convert_type
+ from .types import ParamType
++from .types import UnionType
+ from .utils import _LazyFile
+ from .utils import echo
+ 
+@@ -114,8 +116,20 @@ def _build_prompt(
+     type: object | None = None,
+ ) -> str:
+     prompt = text
+-    if type is not None and show_choices and isinstance(type, Choice):
+-        prompt += f" ({', '.join(map(str, type.choices))})"
++    if type is not None and show_choices:
++        if isinstance(type, Choice):
++            prompt += f" ({', '.join(map(str, type.choices))})"
++        elif isinstance(type, UnionType):
++            choices = list(
++                dict.fromkeys(
++                    str(c)
++                    for member in type.types
++                    if isinstance(member, Choice)
++                    for c in member.choices
++                )
++            )
++            if choices:
++                prompt += f" ({', '.join(choices)})"
+     default_preview = ""
+     if show_default:
+         if isinstance(show_default, str):
+@@ -244,11 +258,15 @@ def prompt(
+                 echo(None, err=err)
+             raise Abort() from None
+ 
++    prompt_type: object | None = type
+     if value_proc is None:
+         value_proc = convert_type(type, default)
++        prompt_type = value_proc
++    elif _is_python_union(type):
++        prompt_type = convert_type(type, default)
+ 
+     prompt = _build_prompt(
+-        text, prompt_suffix, show_default, default, show_choices, type
++        text, prompt_suffix, show_default, default, show_choices, prompt_type
+     )
+ 
+     if confirmation_prompt:
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..7486095 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -6,6 +6,7 @@ import enum
+ import os
+ import stat
+ import sys
++import types as _pytypes
+ import typing as t
+ import uuid
+ from datetime import datetime
+@@ -238,6 +239,16 @@ class ParamType(t.Generic[_ValueT_co, _InputT_contra], abc.ABC):
+         """
+         return []
+ 
++    def __or__(self, other: t.Any) -> UnionType:
++        if not _is_valid_union_operand(other):
++            return NotImplemented
++        return UnionType([self, other])
++
++    def __ror__(self, other: t.Any) -> UnionType:
++        if not _is_valid_union_operand(other):
++            return NotImplemented
++        return UnionType([other, self])
++
+ 
+ class CompositeParamType(ParamType[_ValueT_co]):
+     is_composite: t.ClassVar[bool] = True
+@@ -1308,6 +1319,154 @@ class Tuple(CompositeParamType[tuple[t.Any, ...]]):
+         )
+ 
+ 
++def _is_python_union(ty: t.Any) -> bool:
++    return isinstance(ty, _pytypes.UnionType) or t.get_origin(ty) is t.Union
++
++
++def _is_valid_union_operand(other: t.Any) -> bool:
++    if other is None or other is type(None):
++        return True
++    if isinstance(other, (ParamType, type, tuple)):
++        return True
++    if _is_python_union(other):
++        return True
++    return callable(other)
++
++
++class UnionTypeInfoDict(ParamTypeInfoDict):
++    types: cabc.Sequence[ParamTypeInfoDict]
++
++
++class UnionType(ParamType[t.Any]):
++    """A disjunctive parameter type that accepts values matching any of
++    several member :class:`ParamType` instances, tried in declaration
++    order.
++
++    :param types: Sequence of member types, :class:`ParamType`
++        instances, tuples of types, or union expressions.
++    :param name: Optional explicit name for the union type.
++    """
++
++    def __init__(
++        self,
++        types: cabc.Sequence[t.Any],
++        name: str | None = None,
++    ) -> None:
++        flat: list[ParamType[t.Any]] = []
++
++        def _collect(item: t.Any) -> None:
++            if item is None or item is type(None):
++                raise TypeError(
++                    "UnionType does not accept None or NoneType;"
++                    " use required=False or default=None instead."
++                )
++            if isinstance(item, UnionType):
++                flat.extend(item.types)
++                return
++            if _is_python_union(item):
++                for arg in t.get_args(item):
++                    _collect(arg)
++                return
++            flat.append(convert_type(item))
++
++        for item in types:
++            _collect(item)
++
++        if len(flat) < 2:
++            raise TypeError("UnionType requires at least two types.")
++
++        arities = {ty.arity for ty in flat}
++        if len(arities) != 1:
++            raise TypeError("All UnionType members must have the same arity.")
++
++        self.types: tuple[ParamType[t.Any], ...] = tuple(flat)
++        self._arity: int = flat[0].arity
++        self._name: str | None = name
++
++    @property
++    def name(self) -> str:  # type: ignore[override]
++        if self._name is not None:
++            return self._name
++        return "|".join(dict.fromkeys(ty.name for ty in self.types))
++
++    @property
++    def arity(self) -> int:  # type: ignore[override]
++        return self._arity
++
++    @property
++    def is_composite(self) -> bool:  # type: ignore[override]
++        return self._arity > 1
++
++    @property
++    def envvar_list_splitter(self) -> str | None:  # type: ignore[override]
++        for ty in self.types:
++            if ty.envvar_list_splitter is not None:
++                return ty.envvar_list_splitter
++        return None
++
++    def to_info_dict(self) -> UnionTypeInfoDict:
++        return {
++            "types": [ty.to_info_dict() for ty in self.types],
++            **super().to_info_dict(),
++        }
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str:
++        parts: list[str] = []
++        for ty in self.types:
++            mv = ty.get_metavar(param=param, ctx=ctx)
++            if mv is None:
++                mv = ty.name.upper()
++            parts.append(mv)
++        return "|".join(dict.fromkeys(parts))
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.Any:
++        errors: list[str] = []
++
++        for ty in self.types:
++            checkpoint = ctx._checkpoint_resources() if ctx is not None else None
++            try:
++                result = ty.convert(value, param, ctx)
++            except BadParameter as e:
++                if ctx is not None and checkpoint is not None:
++                    ctx._rollback_resources(checkpoint)
++                errors.append(e.message)
++            except BaseException:
++                if ctx is not None and checkpoint is not None:
++                    ctx._rollback_resources(checkpoint)
++                raise
++            else:
++                if ctx is not None and checkpoint is not None:
++                    ctx._commit_resources(checkpoint)
++                return result
++
++        self.fail("; ".join(errors), param=param, ctx=ctx)
++
++    def shell_complete(
++        self, ctx: Context, param: Parameter, incomplete: str
++    ) -> list[CompletionItem]:
++        plain: list[CompletionItem] = []
++        other: list[CompletionItem] = []
++        seen: set[tuple[str, t.Any]] = set()
++
++        for ty in self.types:
++            for item in ty.shell_complete(ctx, param, incomplete):
++                key = (item.type, item.value)
++                if key in seen:
++                    continue
++                seen.add(key)
++                if item.type == "plain":
++                    plain.append(item)
++                else:
++                    other.append(item)
++
++        return plain + other
++
++    def __repr__(self) -> str:
++        return f"UnionType({list(self.types)!r})"
++
++
+ def _guess_type(
+     ty: type[t.Any] | ParamType[t.Any] | None,
+     default: t.Any | None,
+@@ -1363,6 +1522,9 @@ def convert_type(
+     guessed = _guess_type(ty, default)
+     is_guessed = guessed is not ty
+ 
++    if _is_python_union(guessed):
++        return UnionType(t.get_args(guessed))
++
+     if isinstance(guessed, tuple):
+         return Tuple(guessed)
+ 

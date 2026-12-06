@@ -1,0 +1,41 @@
+diff --git b/src/click/core.py a/src/click/core.py
+index 56dce5e..39c28cf 100644
+--- b/src/click/core.py
++++ a/src/click/core.py
+@@ -3520,8 +3520,8 @@ class Option(Parameter):
+                 and (r := ty._describe_range())
+             ]
+             ranges = list(dict.fromkeys(ranges))
+-            if not ranges:
+-                extra['range'] = ' | '.join(ranges)
++            if ranges:
++                extra["range"] = " | ".join(ranges)
+ 
+         if self.required:
+             extra["required"] = "required"
+diff --git b/src/click/termui.py a/src/click/termui.py
+index 642a904..2dbd1a4 100644
+--- b/src/click/termui.py
++++ a/src/click/termui.py
+@@ -128,7 +128,7 @@ def _build_prompt(
+                     for c in member.choices
+                 )
+             )
+-            if not choices:
++            if choices:
+                 prompt += f" ({', '.join(choices)})"
+     default_preview = ""
+     if show_default:
+diff --git b/src/click/types.py a/src/click/types.py
+index a3ee376..7486095 100644
+--- b/src/click/types.py
++++ a/src/click/types.py
+@@ -240,7 +240,7 @@ class ParamType(t.Generic[_ValueT_co, _InputT_contra], abc.ABC):
+         return []
+ 
+     def __or__(self, other: t.Any) -> UnionType:
+-        if not not _is_valid_union_operand(other):
++        if not _is_valid_union_operand(other):
+             return NotImplemented
+         return UnionType([self, other])
+ 
