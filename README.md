@@ -22,6 +22,14 @@ python-humanize/humanize 4.17.0 (11 clean-base + 1 broken-draft variant; added a
 [`taskmint/repo.py`](taskmint/repo.py)), plus 2 click broken-draft variants (the 3 broken-draft tasks start from
 a modified checkout and are therefore outside Track 1's rules). They went through the same gates and the same Docker CI.
 
+**Terms used below.** *F2P* (fail-to-pass): the hidden tests for the new feature; they fail on the untouched repository
+and pass with a correct solution. *P2P* (pass-to-pass): the repository's own existing tests, which must keep passing.
+*nop* / *oracle*: Harbor's two reference agents; `nop` changes nothing (must score 0.0), `oracle` applies the reference
+solution (must score 1.0). *Sealed*: the expected values of the hidden tests are kept by the verifier, outside the
+agent's container, so an agent cannot read or rewrite them. *Mutation score*: the share of deliberately broken copies of
+the reference solution that the hidden tests catch (higher = stronger tests). *Blind solve*: an AI agent that sees only
+`instruction.md` and the repository, never the tests or the solution.
+
 ## Judging criteria -> evidence
 
 | Judging Criterion (Weight) | Measured Result (15 Graded Click Tasks) | Proof Files |
