@@ -628,6 +628,10 @@ def validate_task(task: Path, out_root: Path, probes: bool = True, legacy: bool 
                 body = body.replace("src/click", cfg.src_dir)
                 desc = desc.replace("src/click", cfg.src_dir)
             r = harbor_run(_probe_task(task, name, body, scratch), "oracle", out / name)
+            if r["reward"] is None:  # Harbor wrote no reward at all (infrastructure error): retry once, keep the record
+                first = r
+                r = harbor_run(_probe_task(task, name, body, scratch), "oracle", out / name)
+                r["retried_after"] = {k: first[k] for k in ("reward", "exit_code", "seconds")}
             r["description"] = desc
             res["probes"][name] = r
             if legacy:
