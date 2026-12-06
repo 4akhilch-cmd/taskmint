@@ -46,7 +46,7 @@ def solve_attempts() -> dict[str, list[tuple[str, float]]]:
     for f in sorted((EV / "calibration").glob("*.json")):
         model = {"neon": "gemini-4-neon", "hydrogen": "gemini-4-hydrogen", "sonnet": "claude-sonnet-5.5",
             "flash": "gemini-3.5-flash", "nemotron": "nemotron-3-ultra", "nsuper": "nemotron-3.5-super", "carbon": "gemini-4-carbon",
-            "var": "gemini-4-neon", "new": "gemini-4-neon"}.get(
+            "var": "gemini-4-neon", "new": "gemini-4-neon", "opus": "claude-opus-5.5"}.get(
             f.stem.split("-")[0], f.stem)
         for task, r in json.loads(f.read_text(encoding="utf-8")).items():
             if r.get("instruction_matches_current", True) and r.get("reward") is not None and not r.get("not_blind"):
