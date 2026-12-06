@@ -591,3 +591,17 @@ def test_partial_credit_needs_half_of_every_rule():
     assert compute_reward(f2p, [], only_errors)[0] == 0.0
     most = {**only_errors, f2p[8]: "passed"}
     assert compute_reward(f2p, [], most)[0] == 0.9
+
+
+def test_requirement_coverage_maps_two_feature_parts_onto_their_groups(tmp_path):
+    import json
+    from taskmint.recheck import requirement_coverage
+    (tmp_path / "tests").mkdir()
+    (tmp_path / "instruction.md").write_text(
+        "# T\n\n## Part 1: A\n- **R1.** a\n- **R2.** b\n\n## Part 2: B\n- **R3.** c\n- **R4.** d\n", encoding="utf-8")
+    a = ["t.py::test_r1_x", "t.py::test_r2_x"]
+    b = ["t.py::test_r1_y", "t.py::test_r2_y", "t.py::test_r2_z"]
+    (tmp_path / "tests" / "f2p_groups.json").write_text(json.dumps({"a": a, "b": b}), encoding="utf-8")
+    assert requirement_coverage(tmp_path, a + b) == {"R1": 1, "R2": 1, "R3": 1, "R4": 2}
+    (tmp_path / "tests" / "f2p_groups.json").unlink()  # plain task: names map directly
+    assert requirement_coverage(tmp_path, a)["R3"] == 0
