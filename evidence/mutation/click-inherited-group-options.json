@@ -364,8 +364,376 @@
    }
   ]
  },
+ "with_module_regression_tests": {
+  "total": 200,
+  "killed": 160,
+  "score": 0.8,
+  "by_operator": {
+   "binop": {
+    "killed": 2,
+    "total": 2
+   },
+   "boolop": {
+    "killed": 8,
+    "total": 11
+   },
+   "cmp": {
+    "killed": 26,
+    "total": 29
+   },
+   "const": {
+    "killed": 14,
+    "total": 19
+   },
+   "drop_not": {
+    "killed": 5,
+    "total": 9
+   },
+   "drop_raise": {
+    "killed": 2,
+    "total": 5
+   },
+   "drop_stmt": {
+    "killed": 62,
+    "total": 77
+   },
+   "negate": {
+    "killed": 34,
+    "total": 40
+   },
+   "return_none": {
+    "killed": 7,
+    "total": 8
+   }
+  },
+  "survivors": [
+   {
+    "file": "src/click/core.py",
+    "line": 1410,
+    "operator": "const",
+    "description": "False -> True",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 2104,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 2129,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 2149,
+    "operator": "const",
+    "description": "False -> True",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 2152,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3920,
+    "operator": "negate",
+    "description": "negate condition",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3920,
+    "operator": "cmp",
+    "description": "IsNot -> Is",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3921,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3935,
+    "operator": "negate",
+    "description": "negate condition",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3935,
+    "operator": "boolop",
+    "description": "And -> Or",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3938,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3938,
+    "operator": "const",
+    "description": "False -> True",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3947,
+    "operator": "boolop",
+    "description": "And -> Or",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3949,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3950,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3973,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3978,
+    "operator": "const",
+    "description": "False -> True",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3985,
+    "operator": "const",
+    "description": "0 -> 1",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3991,
+    "operator": "negate",
+    "description": "negate condition",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3991,
+    "operator": "drop_not",
+    "description": "remove `not`",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3992,
+    "operator": "drop_raise",
+    "description": "raise -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3993,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3995,
+    "operator": "negate",
+    "description": "negate condition",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3995,
+    "operator": "boolop",
+    "description": "And -> Or",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3995,
+    "operator": "cmp",
+    "description": "Is -> IsNot",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3996,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3997,
+    "operator": "cmp",
+    "description": "Is -> IsNot",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 4003,
+    "operator": "negate",
+    "description": "negate condition",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 4003,
+    "operator": "drop_not",
+    "description": "remove `not`",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 4004,
+    "operator": "drop_raise",
+    "description": "raise -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 4005,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 4011,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 4015,
+    "operator": "drop_not",
+    "description": "remove `not`",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 4016,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 4020,
+    "operator": "negate",
+    "description": "negate condition",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 4020,
+    "operator": "drop_not",
+    "description": "remove `not`",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 4021,
+    "operator": "drop_raise",
+    "description": "raise -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 4022,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 4025,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 4031,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   }
+  ],
+  "extra_tests": [
+   "tests/test_shell_completion.py"
+  ]
+ },
  "score": 0.8,
+ "score_with_regression": 0.8,
  "killed": 160,
- "total": 200,
- "source": "the factory's own mutation run for this task (exported from its run state; matches task.toml mutation_score)"
+ "total": 200
 }

@@ -37,6 +37,10 @@ def mscore(m: dict) -> float:
     return float((m.get("feature_tests_only") or {}).get("score", m.get("score", 0)) or 0)
 
 
+def _mut_total(m: dict) -> int:
+    return int((m.get("feature_tests_only") or {}).get("total", m.get("total", 0)) or 0)
+
+
 def solve_attempts() -> dict[str, list[tuple[str, float]]]:
     """task -> [(model, reward)] from the blind solve and every calibration run."""
     out: dict[str, list[tuple[str, float]]] = {}
@@ -124,6 +128,7 @@ def build() -> dict[str, str]:
     p2p = (res[tasks[0]].get("calibration") or {}).get("p2p") if tasks else 0
     ms = [mscore(mut[t]) for t in tasks if mut[t]]  # a task without a mutation run is not a 0
     n_toml = sum(1 for t in tasks if mut[t].get("from_task_toml"))
+    n_capped = sum(1 for t in tasks if _mut_total(mut[t]) == 200)
     all_att = [r for t in tasks for _, r in att.get(t, [])]
     models = sorted({m for t in tasks for m, _ in att.get(t, [])})
 
@@ -145,6 +150,7 @@ def build() -> dict[str, str]:
         ("Hidden tests", f"**{f2p}** fail-to-pass, plus the repository's pass-to-pass regression suite on every task ("
          + ", ".join(f"{k}: **{v:,}**" for k, v in _p2p_by_repo(res, tasks).items()) + ")" if p2p else "-"),
         ("Mutation score (feature tests alone)", (f"**{min(ms):.2f}-{max(ms):.2f}** (mean {sum(ms)/len(ms):.2f}, {len(ms)}/{len(tasks)} tasks measured"
+         + (f"; {n_capped} tasks hit the 200-mutant cap" if n_capped else "")
          + (f"; {n_toml} from the factory's own mutation run in task.toml, the rest re-run by taskmint.remutate" if n_toml else "")
          + ")") if ms else "-"),
         ("Cross-task leakage", f"max off-diagonal **{ctm.get('max_off_diagonal', '-')}** (each reference solves only its own task)"),
@@ -170,7 +176,7 @@ def build() -> dict[str, str]:
         rows.append(("Test fairness (solver-failure triage)",
                      f"**{fair['failed_hidden_tests']}** hidden test{'' if fair['failed_hidden_tests'] == 1 else 's'} "
                      f"{'was' if fair['failed_hidden_tests'] == 1 else 'were'} ever failed by an independent solver "
-                     f"({fair['solve_attempts']} attempts): {s.get('solver_bug', 0)} solver bug, "
+                     f"({fair['solve_attempts']} total attempts, including historical pre-spec-fix and extras runs; "                     f"{len(all_att)} on current graded Click instructions): {s.get('solver_bug', 0)} solver bug, "
                      f"{s.get('overspecified_test', 0)} overspecified test, {s.get('ambiguous_spec', 0)} ambiguous spec"
                      + (f", {s['untriaged']} untriaged" if s.get("untriaged") else "")
                      + (f" ({len(fair['outright_failures'])} attempts that failed outright, e.g. code that did not "
@@ -199,10 +205,14 @@ def build() -> dict[str, str]:
         if toml.exists():
             m = re.search(r'^axis = "([^"]*)"', toml.read_text(encoding="utf-8"), re.M)
             axis = m.group(1) if m else ""
+        cap_mark = "*" if _mut_total(mut[t]) == 200 else ""
         trows.append(f"| `{t}` | {axis} | {(r.get('calibration') or {}).get('f2p', '-')} | "
-                     + (f"{mscore(mut[t]):.2f} | " if mut[t] else "- | ")
+                     + (f"{mscore(mut[t]):.2f}{cap_mark} | " if mut[t] else "- | ")
                      + f"{(r.get('nop') or {}).get('reward')} / {(r.get('oracle') or {}).get('reward')} | "
                      f"{sum(_held(v) for v in pr.values())}/{len(pr)} | {s}/{len(a)} | {difficulty(s, len(a))} |")
+    if n_capped:
+        trows.append("")
+        trows.append(f"*Mutation testing is capped at 200 mutants per task; {n_capped} hard tasks hit this cap (`evidence/mutation/*.json`).")
     per_task = "\n".join(trows)
 
     has_legacy = bool(legacy)
@@ -300,6 +310,37 @@ def render(text: str, blocks: dict[str, str]) -> str:
     return text
 
 
+def check_dataset_card() -> list[str]:
+    """Verify key headline numbers in DATASET_CARD.md match evidence/."""
+    dc_path = ROOT / "DATASET_CARD.md"
+    if not dc_path.exists():
+        return []
+    text = dc_path.read_text(encoding="utf-8")
+    vm = _j(EV / "validation_matrix.json", {"results": []})
+    res = {r["task"]: r for r in vm["results"]}
+    tasks = sorted(t for t in res if (ROOT / "tasks" / t).is_dir())
+    n = len(tasks)
+    f2p = sum((res[t].get("calibration") or {}).get("f2p", 0) for t in tasks)
+    att = solve_attempts()
+    all_att = [r for t in tasks for _, r in att.get(t, [])]
+    solves_str = f"{sum(r == 1.0 for r in all_att)}/{len(all_att)}"
+    eq = _j(EV / "sealed_equivalence.json", {})
+    rows = [r for t in tasks for r in (eq.get(t) or [])]
+    pairs_str = f"{len(rows) - sum(bool(r.get('mismatches')) for r in rows)}/{len(rows)}"
+    errs: list[str] = []
+    for label, needle in [
+        ("graded task count", f"{n} feature-development tasks"),
+        ("F2P total", f"({f2p} total across the {n} tasks)"),
+        ("independent solves", f"{solves_str} independent solve attempts"),
+        ("sealed equivalence", f"agree on {pairs_str} `(task, solution)` pairs"),
+    ]:
+        if needle not in text:
+            errs.append(f"DATASET_CARD.md missing expected {label}: {needle!r}")
+    if ":**  (" in text:
+        errs.append("DATASET_CARD.md contains a dangling empty bullet (`:**  (`)")
+    return errs
+
+
 def main() -> int:
     readme = ROOT / "README.md"
     cur = readme.read_text(encoding="utf-8")
@@ -308,7 +349,12 @@ def main() -> int:
         if new != cur:
             print("README.md numbers are stale: run `python -m taskmint.claims`")
             return 1
-        print("README.md numbers match evidence/")
+        dc_errs = check_dataset_card()
+        if dc_errs:
+            for e in dc_errs:
+                print(e)
+            return 1
+        print("README.md and DATASET_CARD.md numbers match evidence/")
         return 0
     readme.write_text(new, encoding="utf-8", newline="\n")
     print("README.md claims blocks regenerated")

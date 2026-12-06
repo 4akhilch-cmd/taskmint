@@ -348,8 +348,354 @@
    }
   ]
  },
+ "with_module_regression_tests": {
+  "total": 200,
+  "killed": 163,
+  "score": 0.815,
+  "by_operator": {
+   "binop": {
+    "killed": 1,
+    "total": 1
+   },
+   "boolop": {
+    "killed": 6,
+    "total": 9
+   },
+   "cmp": {
+    "killed": 24,
+    "total": 31
+   },
+   "const": {
+    "killed": 34,
+    "total": 45
+   },
+   "drop_not": {
+    "killed": 6,
+    "total": 7
+   },
+   "drop_raise": {
+    "killed": 6,
+    "total": 6
+   },
+   "drop_stmt": {
+    "killed": 49,
+    "total": 57
+   },
+   "negate": {
+    "killed": 32,
+    "total": 38
+   },
+   "return_none": {
+    "killed": 5,
+    "total": 6
+   }
+  },
+  "survivors": [
+   {
+    "file": "src/click/core.py",
+    "line": 206,
+    "operator": "const",
+    "description": "'The value was provid' -> 'XX'",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 553,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 554,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 554,
+    "operator": "const",
+    "description": "False -> True",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 589,
+    "operator": "boolop",
+    "description": "Or -> And",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 589,
+    "operator": "cmp",
+    "description": "IsNot -> Is",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 589,
+    "operator": "cmp",
+    "description": "NotEq -> Eq",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 589,
+    "operator": "const",
+    "description": "8 -> 9",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3706,
+    "operator": "negate",
+    "description": "negate condition",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3706,
+    "operator": "cmp",
+    "description": "NotIn -> In",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3710,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3726,
+    "operator": "negate",
+    "description": "negate condition",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3726,
+    "operator": "cmp",
+    "description": "NotIn -> In",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3730,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 172,
+    "operator": "const",
+    "description": "False -> True",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 180,
+    "operator": "negate",
+    "description": "negate condition",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 180,
+    "operator": "cmp",
+    "description": "IsNot -> Is",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 181,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 191,
+    "operator": "negate",
+    "description": "negate condition",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 191,
+    "operator": "cmp",
+    "description": "IsNot -> Is",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 192,
+    "operator": "negate",
+    "description": "negate condition",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 192,
+    "operator": "cmp",
+    "description": "NotIn -> In",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 193,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 194,
+    "operator": "negate",
+    "description": "negate condition",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 194,
+    "operator": "drop_not",
+    "description": "remove `not`",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 195,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 195,
+    "operator": "const",
+    "description": "False -> True",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 237,
+    "operator": "boolop",
+    "description": "And -> Or",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 243,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 313,
+    "operator": "const",
+    "description": "False -> True",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 370,
+    "operator": "const",
+    "description": "True -> False",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 373,
+    "operator": "const",
+    "description": "8 -> 9",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 374,
+    "operator": "const",
+    "description": "False -> True",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 383,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 397,
+    "operator": "const",
+    "description": "True -> False",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 424,
+    "operator": "const",
+    "description": "'.' -> 'XX'",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 437,
+    "operator": "boolop",
+    "description": "Or -> And",
+    "killed": false,
+    "detail": "SURVIVED"
+   }
+  ],
+  "extra_tests": [
+   "tests/test_exceptions",
+   "tests/test_parser.py",
+   "tests/test_shell_completion.py"
+  ]
+ },
  "score": 0.81,
+ "score_with_regression": 0.815,
  "killed": 162,
- "total": 200,
- "source": "the factory's own mutation run for this task (exported from its run state; matches task.toml mutation_score)"
+ "total": 200
 }

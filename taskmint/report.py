@@ -380,6 +380,7 @@ def site_data(tasks: list[Path], work: Path, div: dict, ctm: dict) -> dict:
         "fairness": _load_json(ROOT / "evidence" / "test_fairness.json", {}),
         "demand": {t: {"best": v["best"], "hits": [{k: h[k] for k in ("url", "title", "grade", "year", "kind")} for h in v["hits"]]}
                    for t, v in _load_json(ROOT / "evidence" / "upstream_demand.json", {}).get("tasks", {}).items()},
+        "demand_summary": _load_json(ROOT / "evidence" / "upstream_demand.json", {}).get("summary", {}),
         "regrade": {k: v for k, v in _load_json(ROOT / "evidence" / "regrade.json", {}).items() if k != "rows"}
                    | {"caught": [{"run": r["run"], "task": r["task"], "failed_tests": r.get("failed_tests", [])}
                                  for r in _load_json(ROOT / "evidence" / "regrade.json", {}).get("rows", [])

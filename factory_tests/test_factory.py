@@ -173,6 +173,7 @@ def test_difficulty_thresholds(solved, total, label):
 def test_readme_numbers_match_evidence():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert claims.render(readme, claims.build()) == readme, "run `python -m taskmint.claims`"
+    assert not claims.check_dataset_card(), "; ".join(claims.check_dataset_card())
 
 
 # --- provider failover ----------------------------------------------------------------------

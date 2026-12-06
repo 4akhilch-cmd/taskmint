@@ -172,8 +172,153 @@
    }
   ]
  },
+ "with_module_regression_tests": {
+  "total": 144,
+  "killed": 132,
+  "score": 0.9167,
+  "by_operator": {
+   "binop": {
+    "killed": 1,
+    "total": 1
+   },
+   "boolop": {
+    "killed": 5,
+    "total": 8
+   },
+   "cmp": {
+    "killed": 19,
+    "total": 21
+   },
+   "const": {
+    "killed": 22,
+    "total": 25
+   },
+   "drop_not": {
+    "killed": 2,
+    "total": 2
+   },
+   "drop_raise": {
+    "killed": 4,
+    "total": 4
+   },
+   "drop_stmt": {
+    "killed": 33,
+    "total": 35
+   },
+   "negate": {
+    "killed": 25,
+    "total": 26
+   },
+   "return_none": {
+    "killed": 21,
+    "total": 22
+   }
+  },
+  "survivors": [
+   {
+    "file": "src/click/termui.py",
+    "line": 265,
+    "operator": "negate",
+    "description": "negate condition",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/termui.py",
+    "line": 266,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/types.py",
+    "line": 1383,
+    "operator": "const",
+    "description": "0 -> 1",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/types.py",
+    "line": 1405,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/types.py",
+    "line": 1432,
+    "operator": "boolop",
+    "description": "And -> Or",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/types.py",
+    "line": 1436,
+    "operator": "boolop",
+    "description": "And -> Or",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/types.py",
+    "line": 1436,
+    "operator": "cmp",
+    "description": "IsNot -> Is",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/types.py",
+    "line": 1436,
+    "operator": "cmp",
+    "description": "IsNot -> Is",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/types.py",
+    "line": 1437,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/types.py",
+    "line": 1440,
+    "operator": "boolop",
+    "description": "And -> Or",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/types.py",
+    "line": 1467,
+    "operator": "const",
+    "description": "'UnionType(' -> 'XX'",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/types.py",
+    "line": 1467,
+    "operator": "const",
+    "description": "')' -> 'XX'",
+    "killed": false,
+    "detail": "SURVIVED"
+   }
+  ],
+  "extra_tests": [
+   "tests/test_termui.py",
+   "tests/test_types"
+  ]
+ },
  "score": 0.8889,
+ "score_with_regression": 0.9167,
  "killed": 128,
- "total": 144,
- "source": "the factory's own mutation run for this task (exported from its run state; matches task.toml mutation_score)"
+ "total": 144
 }

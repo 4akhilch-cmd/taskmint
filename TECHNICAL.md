@@ -13,12 +13,12 @@ packaging. Generating such tasks is easy to fake. The failure modes we designed 
 | Weak tests (pass for wrong implementations) | **Diff-scoped AST mutation testing** of the reference patch (9 operators). Surviving mutants are fed back with their source lines to strengthen tests. |
 | Requirements with no test | **Coverage gate**: every rule `Rn` needs at least one F2P test named `test_rN_*`, *and* the audit critic must not list it as semantically untested; the test writer is re-asked until both hold. (The critic verdict was advisory at first. That let the prompt task ship with an untested R5, which review caught; it is now a hard gate.) `fail_to_pass.json` is set to exactly the collected passing tests. |
 | Regressions hidden by the patch | The full click suite, as it passes in the task image at the base commit, is P2P. The image installs `less` so click's pager tests run too, and validation fails if any base test fails. **Any P2P failure → reward 0.** Otherwise reward = share of graded hidden tests passed, and 0 below half (partial credit is for near-misses). |
-| Agents gaming the verifier | A separate verifier container, an unprivileged test process, and sealed expectations: the hidden tests' expected values never enter the agent's sandbox (section 3). A battery of 5 cross-repo cheat probes plus 1 Click-specific regression-forging probe runs through the real `harbor run` on every graded Click task and must score 0 (`90/90` blocked across the 15 graded Click tasks; `162/162` including `extras/`; an earlier 22-probe battery also held `110/110` on the first 5 tasks). |
+| Agents gaming the verifier | A separate verifier container, an unprivileged test process, and sealed expectations: the hidden tests' expected values never enter the agent's sandbox (section 3). A battery of 5 cross-repo cheat probes plus 1 Click-specific regression-forging probe runs through the real `harbor run` on every graded Click task and must score 0 (`90/90` blocked across the 15 graded Click tasks in `evidence/validation_matrix.json`; an earlier 22-probe battery also held `110/110` on the first 5 tasks). |
 | Unrealistic busywork | The ideation prompt has realism rules: opt-in or clear-improvement behaviour changes only, nothing achievable with a one-liner, and an avoid-list of common ideas. The audit critic re-checks realism. |
 
 ## 2. Architecture
 
-`taskmint/` (about 6.8 k lines, Python standard library plus pytest; numpy only for the Vendi diversity score in the report):
+`taskmint/` (~9.1k lines across 27 modules, Python standard library plus pytest; numpy only for the Vendi diversity score in the report):
 
 - `repo.py`: pinned clone, thread-safe git worktrees per task, patch apply in binary mode (Windows-safe), test
   outcome collection in a subprocess, repo map (AST outline) used to ground ideation.
@@ -293,7 +293,7 @@ No model output is trusted without execution: every claim a task makes is checke
 - `mutation_score` counts mutants killed by the feature tests alone. `mutation_score_with_regression` also
   runs the changed module's existing test file, which the verifier runs too (any P2P failure scores 0).
 - Difficulty is measured with independent solve attempts, each a fresh agent given only `instruction.md`. Across
-  the 15 graded click tasks there are 61 attempts from 6 models (56 at 1.0): 4-11 per task on the five original
+  the 15 graded click tasks there are 64 attempts from 6 models (58 at 1.0): 4-11 per task on the five original
   tasks, 1-3 on the newer ones (README, Independent solves).
   Nearly every attempt reaches 1.0 on the first five tasks, so they measure *easy*. Hard mode (reference patch
   across two or more modules) produced the first partial solves; the set still has few attempts per hard task.

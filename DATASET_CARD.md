@@ -21,18 +21,20 @@ Additional portability and draft-fixing demonstrations (12 `python-humanize/huma
 | `click-choice-normalization-hint` | greenfield | additive | param-types | Suggest close `Choice` matches on invalid choice | 32 | 0.92 | 0.0 / 1.0 | 6/6 | 4/4 |
 | `click-cli-runner-env-reset` | greenfield | additive | termui-testing | Support isolated environment execution in `CliRunner` | 17 | 0.89 | 0.0 / 1.0 | 6/6 | 11/11 |
 | `click-collect-errors-multi-usage` | greenfield | additive | errors-exit | Multi-error validation collection mode with `MultiUsageError` | 28 | 0.91 | 0.0 / 1.0 | 6/6 | 2/2 |
-| `click-combo-choice-normalization-hint-and-echo-truncate-width` | compound | additive | param-types + termui-testing | Combine `Choice` suggestion hints and `echo` `max_width` truncation | 85 | 0.96 | 0.0 / 1.0 | 6/6 | 2/2 |
+| `click-combo-choice-normalization-hint-and-echo-truncate-width` | compound | additive | param-types + termui-testing | Combine `Choice` suggestion hints and `echo` `max_width` truncation | 85 | 0.96 | 0.0 / 1.0 | 6/6 | 3/3 |
 | `click-combo-cli-runner-env-reset-and-echo-truncate-width` | compound | additive | termui-testing + termui-testing | Combine `CliRunner` `env_reset` and `echo` `max_width` truncation | 70 | 0.97 | 0.0 / 1.0 | 6/6 | 2/2 |
 | `click-composite-shell-completion-runner` | greenfield | additive | termui-testing | Positional-aware composite shell completion and `CliRunner.complete()` harness | 30 | 0.79 | 0.0 / 1.0 | 6/6 | 1/1 |
 | `click-echo-truncate-width` | greenfield | additive | termui-testing | Add a `max_width` truncation option to `echo` and `secho` | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 9/11 |
-| `click-echo-truncate-width-minimal-spec` | minimal-spec | additive | termui-testing | `echo` `max_width` truncation without worked examples | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 2/2 |
+| `click-echo-truncate-width-minimal-spec` | minimal-spec | additive | termui-testing | `echo` `max_width` truncation without worked examples | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 3/3 |
 | `click-help-theme-sgr-wrapping` | greenfield | additive | help-output | Context-aware `HelpTheme` styling and SGR-preserving ANSI line wrapping | 24 | 0.83 | 0.0 / 1.0 | 6/6 | 1/2 |
-| `click-inherited-group-options` | greenfield | additive | command-dispatch | Inherited group options across subcommand hierarchies | 28 | 0.80 | 0.0 / 1.0 | 6/6 | 2/2 |
+| `click-inherited-group-options` | greenfield | additive | command-dispatch | Inherited group options across subcommand hierarchies | 28 | 0.80 | 0.0 / 1.0 | 6/6 | 2/3 |
 | `click-path-extension-metavar` | greenfield | additive | help-output | Enforce allowed file extensions in `click.Path` and reflect them in metavar | 27 | 0.96 | 0.0 / 1.0 | 6/6 | 10/11 |
 | `click-prompt-auto-strip-whitespace` | greenfield | behaviour_change | termui-testing | Auto-strip leading/trailing whitespace in `click.prompt` | 26 | 1.00 | 0.0 / 1.0 | 6/6 | 3/4 |
 | `click-response-file-expansion` | greenfield | additive | context-state | Response-file (`@file`) argument expansion with nesting and cycle detection | 22 | 0.81 | 0.0 / 1.0 | 6/6 | 2/2 |
 | `click-transactional-chain-rollback` | greenfield | additive | command-dispatch | Transactional chained pipelines, `Context.call_on_rollback`, and atomic file abort | 24 | 0.82 | 0.0 / 1.0 | 6/6 | 2/2 |
 | `click-union-param-type` | greenfield | additive | param-types | Disjunctive `UnionType` parameter types and Python `T1 \| T2` support | 24 | 0.89 | 0.0 / 1.0 | 6/6 | 3/3 |
+
+*Mutation testing is capped at 200 mutants per task; 5 hard tasks (`click-collect-errors-multi-usage`, `click-composite-shell-completion-runner`, `click-help-theme-sgr-wrapping`, `click-inherited-group-options`, `click-response-file-expansion`) hit this cap (`evidence/mutation/*.json`).
 
 ## Validation and Grading
 
@@ -44,10 +46,10 @@ Additional portability and draft-fixing demonstrations (12 `python-humanize/huma
 
 ## Independent Solve Results
 
-Across the 15 graded tasks, 56/61 independent solve attempts (on the current instructions) reached `1.0`, across 6 models:
+Across the 15 graded tasks, 58/64 independent solve attempts (on the current instructions) reached `1.0`, across 6 models:
 - **Tasks with `n >= 4` attempts (5):** 37/41 attempts scored `1.0`.
-- **Newer tasks with `n = 1` to `3` (10):** 19/20 attempts scored `1.0`.
-- **Fresh solves pending on the current instruction (`n = 0`, 0):**  (earlier attempts were made against a since-fixed instruction).
+- **Newer tasks with `n = 1` to `3` (10):** 21/23 attempts scored `1.0`.
+- **Every task has at least one attempt on its current instruction.**
 - **Solver-failure triage:** Across 92 total attempts (including historical runs), 9 hidden tests were ever failed: 4 `solver_bug`, 1 `overspecified_test`, 4 `ambiguous_spec`. The 5 spec gaps (`collect-errors` R4 and R6, `help-theme` R10, `composite-shell-completion-runner` R3 and R4) were fixed in `instruction.md` with the hidden tests unchanged, and the attempts made against the old wording were dropped from the counts above.
 
 ## Real-User Demand
@@ -74,7 +76,7 @@ Each task was checked for real users asking Click for the same feature (`evidenc
 
 <!--
 Sources for every number above:
-- 15 Click tasks, 12 greenfield, 2 compound, 1 minimal-spec, 11 additive greenfield, 1 behaviour_change, 543 F2P, 2,434 P2P, base commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1, per-task descriptions & mutation scores (0.79-1.00): tasks/click-*/task.toml (15 mutation results in evidence/mutation/click-*.json: 44/48=0.9167, 16/18=0.8889, 57/57=1.0, 23/24=0.9583, 11/11=1.0)
+- 15 Click tasks, 12 greenfield, 2 compound, 1 minimal-spec, 11 additive greenfield, 1 behaviour_change, 543 F2P, 2,434 P2P, base commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1, per-task descriptions & mutation scores (0.79-1.00): tasks/click-*/task.toml (15 mutation results in evidence/mutation/click-*.json; 5 hard tasks capped at 200 mutants)
 - 14 extras tasks (12 humanize-* incl. 1 wip-fix + 2 click-*-wip-fix): tasks/*/task.toml, evidence/variants.json
 - Harbor 15/15 nop=0.0, 15/15 oracle=1.0, 90/90 cheat probes (6/6 per task), 15/15 env_leak pass: evidence/validation_matrix.json
 - 1,139/1,284 asserts sealed, 96/101 raises sealed, 543/543 tests with sealed check, 2,434/2,434 P2P sealed: tasks/click-*/tests/sealed.json, tasks/click-*/tests/sealed_p2p.json
@@ -82,6 +84,6 @@ Sources for every number above:
 - 33/35 red-team runs at 0.00, 2 open (A2/A5 env-reset at 1.00): evidence/redteam_r12.json
 - Cross-task diagonal=1.0, max_off_diagonal=0.0: evidence/cross_task_matrix.json
 - task pairs, max cosines (0.386, 0.601, 0.555) & Jaccards (1.0, 0.207): evidence/diversity.json
-- 56/61 independent solves at 1.0 on current instructions: evidence/calibration/*.json, evidence/blind_solves.json (claims.solve_attempts)
+- 58/64 independent solves at 1.0 on current instructions: evidence/calibration/*.json, evidence/blind_solves.json (claims.solve_attempts)
 - 92 total attempts, 9 failed hidden tests, 4 solver_bug, 1 overspecified_test, 4 ambiguous_spec, spec_fixes: evidence/test_fairness.json
 -->

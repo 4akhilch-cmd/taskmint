@@ -20,7 +20,7 @@
     "evidence/calibration/hydrogen-1/click-choice-normalization-hint/solver.patch",
     "evidence/calibration/hydrogen-2/click-choice-normalization-hint/solver.patch"
    ],
-   "solve_attempts_total": 90,
+   "solve_attempts_total": 92,
    "triage": {
     "verdict": "solver_bug",
     "rule": "R5",
@@ -40,7 +40,7 @@
     "evidence/calibration/neon-hard-1/click-collect-errors-multi-usage/solver.patch",
     "evidence/calibration/new-8/click-collect-errors-multi-usage/solver.patch"
    ],
-   "solve_attempts_total": 90,
+   "solve_attempts_total": 92,
    "triage": {
     "verdict": "ambiguous_spec",
     "rule": "R4",
@@ -68,7 +68,7 @@
     "evidence/calibration/nemotron-1/click-echo-truncate-width/solver.patch",
     "evidence/calibration/nsuper-1/click-echo-truncate-width/solver.patch"
    ],
-   "solve_attempts_total": 90,
+   "solve_attempts_total": 92,
    "triage": {
     "verdict": "solver_bug",
     "rule": "R3",
@@ -88,7 +88,7 @@
     "evidence/calibration/neon-hard-1/click-help-theme-sgr-wrapping/solver.patch",
     "evidence/calibration/new-8/click-help-theme-sgr-wrapping/solver.patch"
    ],
-   "solve_attempts_total": 90,
+   "solve_attempts_total": 92,
    "triage": {
     "verdict": "ambiguous_spec",
     "rule": "R10",
@@ -121,7 +121,7 @@
     "explanation": "The solver pushed the cluster tail '1' back onto rargs and did not discard it after BadOptionUsage, producing a spurious extra-argument error; argv had no positional argument.",
     "judge": "antigravity:gemini-4-neon (TRIAGE brief, reviewed by hand)"
    },
-   "solve_attempts_total": 90
+   "solve_attempts_total": 92
   },
   {
    "task": "click-collect-errors-multi-usage",
@@ -140,7 +140,7 @@
     "spec_fix": "R6 now states the direct-call contract (one failure -> that BadParameter; two or more -> MultiUsageError, with binding rules). The test was kept, the spec was fixed.",
     "judge": "antigravity:gemini-4-neon (TRIAGE brief, reviewed by hand)"
    },
-   "solve_attempts_total": 90
+   "solve_attempts_total": 92
   },
   {
    "task": "click-help-theme-sgr-wrapping",
@@ -160,7 +160,7 @@
     "explanation": "The solver did not carry SGR state across paragraphs, so the style was not closed before the blank line nor reopened after the indent of the second paragraph. Also failed by hydrogen-4 on the current instruction; kept as solver_bug: R2's first bullet applies to every line break with active SGR state, and a paragraph separator is a line break; the separate empty-line bullet only says the blank line itself carries no codes. new-10 (Gemini 4 Neon) passed it.",
     "judge": "antigravity:gemini-4-neon (TRIAGE brief, reviewed by hand)"
    },
-   "solve_attempts_total": 90
+   "solve_attempts_total": 92
   },
   {
    "task": "click-composite-shell-completion-runner",
@@ -177,7 +177,8 @@
     "quote": "Arguments populated only from `default`, `default_map`, or `envvar` (not `ParameterSource.COMMANDLINE`) remain eligible for completion at `completion_index = 0`.",
     "explanation": "Two assertions fail. The first (nargs=1 argument set by an eager callback, then an unknown option) is a solver bug: base Click already skips COMMANDLINE-sourced arguments and the spec says to preserve existing behaviour. The second (nargs=2 argument holding a callback-written partial tuple) needs completion_index = len(value) when positional parsing never ran; base Click treats such a tuple as incomplete, but the spec never said which slot index to report. gemini-4-neon (neon-hard-1) inferred it and scored 1.0, so this is borderline; recorded as ambiguous_spec and R3 now states the fallback.",
     "judge": "antigravity:gemini-4-neon (TRIAGE brief, reviewed by hand); full trace in evidence/calibration/opus-1/click-composite-shell-completion-runner/TRIAGE.md"
-   }
+   },
+   "solve_attempts_total": 92
   },
   {
    "task": "click-composite-shell-completion-runner",
@@ -194,7 +195,8 @@
     "quote": "Any non-`multiple` option already supplied on the command line—via primary spelling, secondary spelling (e.g. `--no-flag` for `--flag/--no-flag`), inline `--opt=val`, or a normalized spelling—has all of its spellings suppressed from further option completions",
     "explanation": "After `--pair a` (one of two values) the test expects `--pair` to be suppressed. The solver kept Click's own rule (suppress when the parameter source is COMMANDLINE), which is not set while the option is still missing values. The spec lists spellings but never says whether a partly supplied option counts, so both readings are defensible. The solver's notes flagged R4 as the ambiguous sentence. R4 now says a partly supplied option counts.",
     "judge": "hand triage (traced by running the failing test against the solver's patch)"
-   }
+   },
+   "solve_attempts_total": 92
   }
  ],
  "note": "only near-misses (attempts scoring above 0) are triaged per test; attempts that failed outright are listed in outright_failures; when a verdict is ambiguous_spec or overspecified_test the instruction is fixed (the hidden test is kept), and solve attempts made against the old instruction stop counting for that task",

@@ -18,9 +18,9 @@ battery of cheating agents with root in their container.
 12 generated features, 2 two-feature tasks and 1 spec with its worked examples removed.
 
 **Not graded, kept as evidence that the factory generalises** ([`extras/`](extras/README.md), 14 tasks): 12 on
-python-humanize/humanize 4.17.0 (a second repository, added as one `RepoConfig` entry in
-[`taskmint/repo.py`](taskmint/repo.py)), and 3 "finish a broken draft" tasks (2 click, 1 humanize), which start from
-a modified checkout and are therefore outside Track 1's rules. They went through the same gates and the same Docker CI.
+python-humanize/humanize 4.17.0 (11 clean-base + 1 broken-draft variant; added as one `RepoConfig` entry in
+[`taskmint/repo.py`](taskmint/repo.py)), plus 2 click broken-draft variants (the 3 broken-draft tasks start from
+a modified checkout and are therefore outside Track 1's rules). They went through the same gates and the same Docker CI.
 
 ## Judging criteria -> evidence
 
@@ -28,9 +28,9 @@ a modified checkout and are therefore outside Track 1's rules. They went through
 |---|---|---|
 | **Working Implementation (25)** | End-to-end Harbor 0.25 pipeline (`ideate` -> `spec` -> `reference` -> `tests` -> `mutation` -> `package` -> `seal` -> `validate`); CI validation matrix in Docker; content-addressed LLM replay cache (250+ cached calls); 100 factory unit tests. | [`taskmint/`](taskmint/), [`factory_tests/`](factory_tests/), [`.github/workflows/validate.yml`](.github/workflows/validate.yml), [`evidence/funnel.json`](evidence/funnel.json) |
 | **Accuracy & Validation (25)** | `15/15` Harbor `nop = 0.0` and `oracle = 1.0`; `15/15` single-commit clean images; `90/90` cheat-battery runs held (`6/6` probes per task); `99/99` sealed-vs-plain grading pairs match; `9` hidden tests ever failed by a solver were triaged: `4` solver bugs, `5` spec gaps (`1` overspecified, `4` ambiguous) fixed in the instruction, tests unchanged; mutation scores `0.79–1.00`. | [`evidence/validation_matrix.json`](evidence/validation_matrix.json), [`evidence/harbor-logs/`](evidence/harbor-logs/), [`evidence/sealed_equivalence.json`](evidence/sealed_equivalence.json), [`evidence/test_fairness.json`](evidence/test_fairness.json), [`evidence/mutation/`](evidence/mutation/) |
-| **Meaningful Variation (20)** | 15 clean-base Click tasks across 6 feature areas (`param-types`, `termui-testing`, `errors-exit`, `help-output`, `command-dispatch`, `context-state`), 3 task structures (12 greenfield, 2 compound, 1 minimal-spec), and 1 behaviour-change task; cross-task matrix diagonal `1.0`, max off-diagonal `0.0`; most similar instruction pair TF-IDF cosine `0.386`, max symbol Jaccard `0.207`. | [`DATASET_CARD.md`](DATASET_CARD.md), [`evidence/diversity.json`](evidence/diversity.json), [`evidence/cross_task_matrix.json`](evidence/cross_task_matrix.json), [`evidence/variants.json`](evidence/variants.json) |
-| **Originality & Engineering (15)** | Separate-container Harbor verifier with unprivileged `grader` user; AST-sealed expectations for both F2P (1,139/1,284 asserts, 96/101 `pytest.raises`, 543/543 tests) and P2P (2,434/2,434 Click tests); per-rule and per-part partial-credit floors; 12 red-team rounds (`33/35` round 10–12 attacks reduced to `0.00`, 2 open documented). | [`taskmint/seal.py`](taskmint/seal.py), [`taskmint/grader.py`](taskmint/grader.py), [`evidence/redteam_r10.json`](evidence/redteam_r10.json), [`evidence/redteam_r12.json`](evidence/redteam_r12.json), [`review/`](review/) |
-| **Practical Impact & Clarity (15)** | Machine-checked README tables (`taskmint.claims --check`); static HTML evidence dashboard (no install); full model/tool declaration and limitations in `TECHNICAL.md`; `56/61` independent solve attempts at `1.0` across 6 models; 14 extra portability/draft tasks in `extras/`. | [`dashboard/index.html`](dashboard/index.html), [`TECHNICAL.md`](TECHNICAL.md), [`DATASET_CARD.md`](DATASET_CARD.md), [`evidence/calibration/`](evidence/calibration/), [`evidence/blind_solves.json`](evidence/blind_solves.json) |
+| **Meaningful Variation (20)** | 15 clean-base Click tasks across 6 feature areas (`param-types`, `termui-testing`, `errors-exit`, `help-output`, `command-dispatch`, `context-state`), 3 task structures (12 greenfield, 2 compound, 1 minimal-spec), and 1 behaviour-change task; cross-task matrix (12 greenfield Click + 10 greenfield Humanize tasks; variants excluded by design) diagonal `1.0`, max off-diagonal `0.0`; most similar instruction pair TF-IDF cosine `0.386`, max symbol Jaccard `0.207`. | [`DATASET_CARD.md`](DATASET_CARD.md), [`evidence/diversity.json`](evidence/diversity.json), [`evidence/cross_task_matrix.json`](evidence/cross_task_matrix.json), [`evidence/variants.json`](evidence/variants.json) |
+| **Originality & Engineering (15)** | Separate-container Harbor verifier with unprivileged `grader` user; AST-sealed expectations for both F2P (1,139/1,284 asserts, 96/101 `pytest.raises`, 543/543 tests) and P2P (2,434/2,434 Click tests); per-rule and per-part partial-credit floors; 12 red-team rounds (`19/21` graded-Click attacks reduced to `0.00`, 2 open documented; `33/35` across graded + `extras/`). | [`taskmint/seal.py`](taskmint/seal.py), [`taskmint/grader.py`](taskmint/grader.py), [`evidence/redteam_r10.json`](evidence/redteam_r10.json), [`evidence/redteam_r12.json`](evidence/redteam_r12.json), [`review/`](review/) |
+| **Practical Impact & Clarity (15)** | Machine-checked README tables (`taskmint.claims --check`); static HTML evidence dashboard (no install); full model/tool declaration and limitations in `TECHNICAL.md`; `58/64` independent solve attempts at `1.0` across 6 models; 14 extra portability/draft tasks in `extras/`. | [`dashboard/index.html`](dashboard/index.html), [`TECHNICAL.md`](TECHNICAL.md), [`DATASET_CARD.md`](DATASET_CARD.md), [`evidence/calibration/`](evidence/calibration/), [`evidence/blind_solves.json`](evidence/blind_solves.json) |
 
 ## 60-second inspection path
 
@@ -62,13 +62,13 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 | Sealed expectations | **1139/1284** hidden-test assertions and 96/101 `pytest.raises` blocks keep their expected value outside the agent's sandbox (judged by the root verifier); 543/543 hidden tests have at least one sealed check; sealed and plain grading agree on 99/99 (task, solution) pairs; the repository's own regression tests are sealed the same way: 2434/2434 have a root-side check (1348 checks); for those, rewriting a failing result to passed inside the test process does not count |
 | Environment leak | **15/15** agent images hold exactly one commit and no solution |
 | Hidden tests | **543** fail-to-pass, plus the repository's pass-to-pass regression suite on every task (click: **2,434**) |
-| Mutation score (feature tests alone) | **0.79-1.00** (mean 0.90, 15/15 tasks measured) |
+| Mutation score (feature tests alone) | **0.79-1.00** (mean 0.90, 15/15 tasks measured; 5 tasks hit the 200-mutant cap) |
 | Cross-task leakage | max off-diagonal **0.0** (each reference solves only its own task) |
-| Independent solves | **56/61** attempts at 1.0 across 6 models (claude-opus-5.5, claude-sonnet-5.5, gemini-4-hydrogen, gemini-4-neon, nemotron-3-ultra, nemotron-3.5-super) |
+| Independent solves | **58/64** attempts at 1.0 across 6 models (claude-opus-5.5, claude-sonnet-5.5, gemini-4-hydrogen, gemini-4-neon, nemotron-3-ultra, nemotron-3.5-super) |
 | Requirement coverage | **142/142** spec rules have at least one graded `test_rN_*` hidden test (min 1 per rule) |
 | Real-user demand | **13/15** tasks match feature requests real users filed on pallets/click (6 the same feature, 7 an adjacent one; 1 weak, 1 none found; every link checked against the GitHub API) |
-| Test fairness (solver-failure triage) | **9** hidden tests were ever failed by an independent solver (92 attempts): 4 solver bug, 1 overspecified test, 4 ambiguous spec (2 attempts that failed outright, e.g. code that did not compile, are not triaged per test) |
-| Discrimination | **1/15** tasks in the informative 30-70% solve band (solve rates 50%-100%); see Limitations |
+| Test fairness (solver-failure triage) | **9** hidden tests were ever failed by an independent solver (92 total attempts, including historical pre-spec-fix and extras runs; 64 on current graded Click instructions): 4 solver bug, 1 overspecified test, 4 ambiguous spec (2 attempts that failed outright, e.g. code that did not compile, are not triaged per test) |
+| Discrimination | **2/15** tasks in the informative 30-70% solve band (solve rates 50%-100%); see Limitations |
 | Selection funnel | 63 ideas -> 54 novel -> 31 attempted -> 13 passed every gate unattended -> 22 shipped after repair and review (whole factory, both repositories; the graded set here is the click tasks that start from the clean commit) |
 <!-- claims:glance:end -->
 
@@ -79,19 +79,21 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 |---|---|---|---|---|---|---|---|
 | `click-choice-normalization-hint` | param-types | 32 | 0.92 | 0.0 / 1.0 | 6/6 | 4/4 | easy |
 | `click-cli-runner-env-reset` | termui-testing | 17 | 0.89 | 0.0 / 1.0 | 6/6 | 11/11 | easy |
-| `click-collect-errors-multi-usage` | errors-exit | 28 | 0.91 | 0.0 / 1.0 | 6/6 | 2/2 | easy |
-| `click-combo-choice-normalization-hint-and-echo-truncate-width` | param-types + termui-testing | 85 | 0.96 | 0.0 / 1.0 | 6/6 | 2/2 | easy |
+| `click-collect-errors-multi-usage` | errors-exit | 28 | 0.91* | 0.0 / 1.0 | 6/6 | 2/2 | easy |
+| `click-combo-choice-normalization-hint-and-echo-truncate-width` | param-types + termui-testing | 85 | 0.96 | 0.0 / 1.0 | 6/6 | 3/3 | easy |
 | `click-combo-cli-runner-env-reset-and-echo-truncate-width` | termui-testing + termui-testing | 70 | 0.97 | 0.0 / 1.0 | 6/6 | 2/2 | easy |
-| `click-composite-shell-completion-runner` | termui-testing | 30 | 0.79 | 0.0 / 1.0 | 6/6 | 1/1 | easy |
+| `click-composite-shell-completion-runner` | termui-testing | 30 | 0.79* | 0.0 / 1.0 | 6/6 | 1/1 | easy |
 | `click-echo-truncate-width` | termui-testing | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 9/11 | easy |
-| `click-echo-truncate-width-minimal-spec` | termui-testing | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 2/2 | easy |
-| `click-help-theme-sgr-wrapping` | help-output | 24 | 0.83 | 0.0 / 1.0 | 6/6 | 1/2 | medium |
-| `click-inherited-group-options` | command-dispatch | 28 | 0.80 | 0.0 / 1.0 | 6/6 | 2/2 | easy |
+| `click-echo-truncate-width-minimal-spec` | termui-testing | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 3/3 | easy |
+| `click-help-theme-sgr-wrapping` | help-output | 24 | 0.83* | 0.0 / 1.0 | 6/6 | 1/2 | medium |
+| `click-inherited-group-options` | command-dispatch | 28 | 0.80* | 0.0 / 1.0 | 6/6 | 2/3 | easy |
 | `click-path-extension-metavar` | help-output | 27 | 0.96 | 0.0 / 1.0 | 6/6 | 10/11 | easy |
 | `click-prompt-auto-strip-whitespace` | termui-testing | 26 | 1.00 | 0.0 / 1.0 | 6/6 | 3/4 | easy |
-| `click-response-file-expansion` | context-state | 22 | 0.81 | 0.0 / 1.0 | 6/6 | 2/2 | easy |
+| `click-response-file-expansion` | context-state | 22 | 0.81* | 0.0 / 1.0 | 6/6 | 2/2 | easy |
 | `click-transactional-chain-rollback` | command-dispatch | 24 | 0.82 | 0.0 / 1.0 | 6/6 | 2/2 | easy |
 | `click-union-param-type` | param-types | 24 | 0.89 | 0.0 / 1.0 | 6/6 | 3/3 | easy |
+
+*Mutation testing is capped at 200 mutants per task; 5 hard tasks hit this cap (`evidence/mutation/*.json`).
 <!-- claims:tasks:end -->
 
 Difficulty is **measured**, not guessed: the share of independent solve attempts on the current hidden tests that
@@ -270,7 +272,7 @@ prompts: that is how python-humanize was added.
 | | Measured | Notes |
 |---|---|---|
 | Model usage, whole project | 251 calls, 4.9M tokens (3.6M in, 1.3M out), 12.8 h of model time over 11 factory runs, with no paid API credits | `dashboard/site_data.js` (`usage`, per model); every call is cached by content hash, so reruns are free |
-| Yield | 63 ideas -> 54 novel (absent upstream) -> 31 built end-to-end -> 22 shipped; 7 more tasks derived from shipped ones (WIP fix, minimal spec, two-feature combos) | rejection reason per candidate in `evidence/funnel.json` |
+| Yield | 63 ideas -> 54 novel (absent upstream) -> 31 attempted -> 13 passed every gate unattended -> 22 shipped after repair/review (12 graded Click + 10 Humanize); 7 more derived variants (3 graded Click, 4 in `extras/`) | rejection reason per candidate in `evidence/funnel.json` |
 | Human review | 12 review rounds (the last four were red-team attacks with working cheat scripts); every finding either fixed (with a factory test) or listed as open in TECHNICAL.md; each edit re-verified by `taskmint recheck` and CI | `review/REDTEAM_R*.md`, `evidence/redteam_r10.json`, `evidence/redteam_r12.json` |
 | Validation cost | one CI job per task, all in parallel (Linux calibration, nop, oracle, cheat probes), free on GitHub Actions | `.github/workflows/validate.yml`, `evidence/validation_matrix.json`, `evidence/harbor-logs/` |
 | Difficulty | the five original click tasks are easy: 37/41 solves across five models. Hard mode (reference patch >= 60 lines or >= 40 across 2 files) shipped 7 click tasks; their solve counts are still small (see the per-task table); solver misses on them exposed 5 spec gaps, now fixed | per-attempt results in `evidence/blind_solves.json` and `evidence/calibration/` |
