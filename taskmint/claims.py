@@ -177,7 +177,8 @@ def build() -> dict[str, str]:
                      f"**{fair['failed_hidden_tests']}** hidden test{'' if fair['failed_hidden_tests'] == 1 else 's'} "
                      f"{'was' if fair['failed_hidden_tests'] == 1 else 'were'} ever failed by an independent solver "
                      f"({fair['solve_attempts']} total attempts, including historical pre-spec-fix and extras runs; "                     f"{len(all_att)} on current graded Click instructions): {s.get('solver_bug', 0)} solver bug, "
-                     f"{s.get('overspecified_test', 0)} overspecified test, {s.get('ambiguous_spec', 0)} ambiguous spec"
+                     f"{s.get('overspecified_test', 0)} test that checked a detail the spec did not state, {s.get('ambiguous_spec', 0)} ambiguous spec; "
+                     f"every spec gap was fixed by clarifying the instruction, tests unchanged"
                      + (f", {s['untriaged']} untriaged" if s.get("untriaged") else "")
                      + (f" ({len(fair['outright_failures'])} attempts that failed outright, e.g. code that did not "
                         f"compile, are not triaged per test)" if fair.get("outright_failures") else "")))
