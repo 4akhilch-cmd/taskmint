@@ -206,16 +206,19 @@ gates. Examples of real defects this loop caught, which no execution-based gate 
 Every hidden test that any independent solver failed is collected by `python -m taskmint.fairness` with the
 solver's diff, the test source and the spec. A judge model then classifies it as `solver_bug`,
 `overspecified_test` (the test checks something the spec never states) or `ambiguous_spec`. Anything but
-`solver_bug` is a defect to fix. Over 90 solve attempts 7 hidden tests were ever failed (`evidence/test_fairness.json`):
-4 `solver_bug`, 1 `overspecified_test`, 2 `ambiguous_spec`. Example solver bug: on `choice`,
+`solver_bug` is a defect to fix. Over 90 solve attempts 8 hidden tests were ever failed (`evidence/test_fairness.json`):
+4 `solver_bug`, 1 `overspecified_test`, 3 `ambiguous_spec`. Example solver bug: on `choice`,
 `test_r5_distance_three_no_suggestion` failed because the solver accepted ties at distance 3, which R5 forbids.
-The three spec gaps came from the hard tasks and were found when a second solver missed the same tests a first
+Three of the four spec gaps came from the hard tasks and were found when a second solver missed the same tests a first
 solver had missed (an earlier automatic judge had called them solver bugs; a re-triage with the full spec, test and
 diff disagreed, and a hand check agreed with the re-triage): `collect-errors` R4 never said whether a `nargs > 1`
 option that records `BadOptionUsage` still consumes its partial values, R6 never stated what a direct
 `type_cast_value` / `Tuple.convert` call raises, and `help-theme` R10 never said where a reset that sits exactly
-at a cut point goes. Each was fixed by adding one sentence to `instruction.md`; the hidden tests did not change,
-and the 6 attempts made against the old wording no longer count towards solve rates.
+at a cut point goes. A fourth came from Claude Opus 5.5 on `composite-shell-completion-runner`: R3 never said
+which slot index to report for a `nargs = 2` argument holding a callback-written partial tuple when an unknown
+option stops positional parsing (one Gemini solver had inferred it, so it is borderline). Each was fixed by adding
+one sentence to `instruction.md`; the hidden tests did not change, and the 9 attempts made against the old
+wording no longer count towards solve rates.
 
 ### Failure analysis of the factory itself (5 Dec)
 
@@ -280,8 +283,8 @@ No model output is trusted without execution: every claim a task makes is checke
 - `mutation_score` counts mutants killed by the feature tests alone. `mutation_score_with_regression` also
   runs the changed module's existing test file, which the verifier runs too (any P2P failure scores 0).
 - Difficulty is measured with independent solve attempts, each a fresh agent given only `instruction.md`. Across
-  the 15 graded click tasks there are 60 attempts from 6 models (53 at 1.0): 4-11 per task on the five original
-  tasks, 1-3 on the newer ones (README, Independent solves).
+  the 15 graded click tasks there are 57 attempts from 6 models (52 at 1.0): 4-11 per task on the five original
+  tasks, 0-2 on the newer ones (README, Independent solves).
   Nearly every attempt reaches 1.0 on the first five tasks, so they measure *easy*. Hard mode (reference patch
   across two or more modules) produced the first partial solves; the set still has few attempts per hard task.
   Solve attempts were graded on the Windows host against the host baseline suite; Harbor's Linux verifier grades
