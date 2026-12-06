@@ -236,7 +236,15 @@ def build() -> dict[str, str]:
         oldtxt = ("-" if not old else ("**rewarded " + str(max(old)) + "**" if max(old) > 0 else "blocked"))
         prow.append(f"| `{k}`: {desc} | {new} | {oldtxt} |" if has_legacy else f"| `{k}`: {desc} | {new} |")
     cheats = "\n".join(prow)
-    return {"glance": glance, "tasks": per_task, "cheats": cheats}
+    lad = _j(EV / "difficulty_ladder.json", {}).get("summary", {})
+    banner = (f"> **{n} Harbor tasks** on pallets/click · **{nop_ok}/{n}** untouched repo 0.0 and **{ora_ok}/{n}** reference 1.0 "
+              f"in real Docker runs · **{blocked}/{len(probes)}** cheating-agent runs held · **{f2p}** hidden tests + "
+              f"{p2p:,} regression tests per task · tests catch **{sum(ms) / len(ms):.0%}** of planted bugs · "
+              + (f"IDE agents solve **{lad['agent_solved']}/{lad['agent_attempts']}** blind attempts, single-shot API "
+                 f"models **{lad['single_shot_solved']}/{lad['single_shot_attempts']}** ([difficulty ladder](#difficulty-ladder-ide-agents-vs-single-shot-models))"
+                 if lad.get("single_shot_attempts") else
+                 f"**{sum(r == 1.0 for r in all_att)}/{len(all_att)}** blind solves at 1.0 across {len(models)} models"))
+    return {"glance": glance, "tasks": per_task, "cheats": cheats, "banner": banner}
 
 
 def _scorecard_row() -> str:

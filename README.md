@@ -11,6 +11,10 @@ solution, hidden fail-to-pass tests and the repository's full pass-to-pass regre
 the hidden tests' expected values out of the agent's reach, and every task is attacked in real Harbor runs by a
 battery of cheating agents with root in their container.
 
+<!-- claims:banner:start -->
+> **15 Harbor tasks** on pallets/click · **15/15** untouched repo 0.0 and **15/15** reference 1.0 in real Docker runs · **90/90** cheating-agent runs held · **543** hidden tests + 2,434 regression tests per task · tests catch **90%** of planted bugs · IDE agents solve **53/54** blind attempts, single-shot API models **6/10** ([difficulty ladder](#difficulty-ladder-ide-agents-vs-single-shot-models))
+<!-- claims:banner:end -->
+
 **Live evidence dashboard:** https://4akhilch-cmd.github.io/taskmint/dashboard/ (every number is read from `evidence/`). Slides: [`docs/deck/TaskMint_Innodata_Track1.pdf`](docs/deck/TaskMint_Innodata_Track1.pdf) (13 slides, also `.pptx`).
 
 **Graded submission:** the 15 task packages in [`tasks/`](tasks/), all on pallets/click 8.5.1 at
