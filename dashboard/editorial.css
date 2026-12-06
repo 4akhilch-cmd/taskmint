@@ -788,3 +788,431 @@ html, body {
     font-size: 22px;
   }
 }
+
+/* ==========================================================================
+   Phase 2: Below-hero sections & dedicated task pages (#task/<name>)
+   Same 3-colour palette, IBM Plex Sans 400/700 only, zero gradients,
+   no decorative tiles/ornaments, consistent headings, generous spacing,
+   scannable tables (right-aligned numbers, mono IDs).
+   ========================================================================== */
+
+/* ---------- 1. Eliminate ALL gradients everywhere ---------- */
+*, *::before, *::after {
+  background-image: none !important;
+}
+.legend-bar {
+  background: var(--border-strong) !important;
+  height: 6px;
+  border-radius: 1px;
+  position: relative;
+}
+
+/* ---------- 2. Strict IBM Plex Sans 400 / 700 weights everywhere ---------- */
+main, main *, footer, footer *, #task-page-view, #task-page-view * {
+  font-family: var(--font-sans);
+}
+main code, main pre, main .mono, main .div-slug-cell, main .task-slug,
+main .vm-task-head-btn, main .pipeline-step-num, main .section-eyebrow,
+#task-page-view code, #task-page-view pre, #task-page-view .mono,
+footer .mono {
+  font-family: var(--font-mono) !important;
+}
+
+/* Normalize all intermediate/extra weights (500, 600, 650, 750, 800) to 400 or 700 */
+main, main p, main li, main td, main span, main div, main button, main a,
+#task-page-view, #task-page-view p, #task-page-view li, #task-page-view td,
+#task-page-view span, #task-page-view div, #task-page-view button, #task-page-view a {
+  font-weight: 400;
+}
+main h1, main h2, main h3, main h4, main strong, main b, main th,
+main .section-eyebrow, main .v-stat-val, main .ev-stat-v, main .verdict-seal-big,
+main .verdict-seal-meta strong, main .stage-ev-title, main .sub-card-title,
+main .sub-head, main .detail-title, main .task-card-title, main .div-stat-label,
+main .vm-family-name, main .filter-chip.is-active, main .tab-btn.is-active,
+main .btn, main .task-open-page-btn, main .pipeline-step-name,
+#task-page-view h1, #task-page-view h2, #task-page-view h3, #task-page-view h4,
+#task-page-view strong, #task-page-view b, #task-page-view th,
+#task-page-view .dossier-title, #task-page-view .dossier-kpi-val,
+#task-page-view .dossier-kpi-label, #task-page-view .tab-btn.is-active,
+#task-page-view .btn, #task-page-view .task-switcher-btn.is-active,
+footer .footer-brand {
+  font-weight: 700 !important;
+}
+
+/* ---------- 3. Consistent section headings & generous spacing ---------- */
+.main-content {
+  padding-top: 12px;
+  padding-bottom: 64px;
+}
+.panel {
+  padding: 48px 0 54px;
+  border-top: 1px solid var(--border);
+}
+.panel:first-child {
+  border-top: none;
+  padding-top: 40px;
+}
+.panel-centrepiece {
+  border-top: none;
+}
+.panel-head {
+  margin-bottom: 26px;
+  align-items: flex-end;
+}
+.section-eyebrow {
+  font-size: 11px !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase;
+  color: var(--text-muted) !important;
+  margin-bottom: 6px;
+}
+.panel-head h2 {
+  font-size: clamp(22px, 2.1vw, 28px) !important;
+  font-weight: 700 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--text) !important;
+  margin: 0;
+}
+.panel-desc {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-top: 10px;
+  max-width: 780px;
+}
+
+/* ---------- 4. Quiet three-colour discipline & strip decorative UI ---------- */
+/* Verdict seal: clean hairline readout, accent on the single key figure */
+.verdict-seal {
+  background: transparent !important;
+  border: none !important;
+  border-left: 2px solid var(--accent-signal) !important;
+  border-radius: 0 !important;
+  padding: 2px 0 2px 14px !important;
+  gap: 12px;
+}
+.verdict-seal-big {
+  font-family: var(--font-mono) !important;
+  font-size: 26px !important;
+  color: var(--text) !important;
+}
+.verdict-seal-meta strong {
+  color: var(--text) !important;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+}
+.verdict-seal-meta span {
+  color: var(--text-muted) !important;
+}
+
+/* Stat strips (Verifier, Trust, Diversity): clean unboxed hairline columns */
+.verifier-hero-strip, .ev-stat-row, .diversity-max-grid {
+  gap: 16px 24px;
+  margin-bottom: 24px;
+}
+.v-stat, .ev-stat, .div-stat {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  padding: 14px 0 4px !important;
+}
+.v-stat-label, .ev-stat-k, .div-stat-label {
+  font-size: 11px !important;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted) !important;
+}
+.v-stat-val, .ev-stat-v, .ev-stat-v.pass, .ev-stat-v.info,
+.v-stat-val.pass, .v-stat-val.info, .div-stat-val {
+  font-family: var(--font-mono) !important;
+  font-size: 24px !important;
+  font-variant-numeric: tabular-nums;
+  color: var(--text) !important;
+  margin-top: 6px;
+}
+.v-stat-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Sub-cards, pipeline steps, task cards: flat neutral, hairline border, no glow */
+.sub-card, .pipeline-step, .task-card, .probe-inspector, .kind-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.task-card.is-selected, .pipeline-step.is-active {
+  border-color: var(--text) !important;
+  background: var(--surface-2) !important;
+}
+.pipeline-step-num {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  color: var(--text-muted) !important;
+  font-size: 11px !important;
+}
+.pipeline-step-icon, .shield-icon {
+  display: none !important;
+}
+
+/* Monochrome quiet chips/pills/buttons below hero (accent stays rare) */
+.pill, .filter-chip, .task-open-page-btn {
+  background: transparent !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--text-secondary) !important;
+  border-radius: 2px !important;
+}
+.pill.fail {
+  color: var(--fail-text) !important;
+  border-color: var(--fail-border) !important;
+}
+.filter-chip:hover, .task-open-page-btn:hover {
+  border-color: var(--text) !important;
+  color: var(--text) !important;
+  background: var(--surface-2) !important;
+}
+.filter-chip.is-active {
+  background: var(--text) !important;
+  border-color: var(--text) !important;
+  color: var(--bg) !important;
+}
+
+/* Tabs: crisp underline instead of heavy pills */
+.tab-btn {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  padding: 8px 12px !important;
+  color: var(--text-muted) !important;
+}
+.tab-btn:hover {
+  color: var(--text) !important;
+}
+.tab-btn.is-active {
+  color: var(--text) !important;
+  border-bottom-color: var(--accent-signal) !important;
+}
+
+/* ---------- 5. Tables: easy to scan (right-aligned numbers, mono IDs) ---------- */
+.table-wrap, .verifier-table-wrap, .matrix-wrap {
+  border: 1px solid var(--border) !important;
+  border-radius: 2px !important;
+  background: var(--surface) !important;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+table thead th {
+  background: var(--bg-elevated) !important;
+  color: var(--text) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase;
+  padding: 11px 14px !important;
+  border-bottom: 1.5px solid var(--text) !important;
+  white-space: nowrap;
+}
+table tbody td {
+  padding: 10px 14px !important;
+  font-size: 13px;
+  line-height: 1.45;
+  border-bottom: 1px solid var(--border) !important;
+  color: var(--text);
+  vertical-align: middle;
+}
+table tbody tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* Right-align numeric columns with tabular numerals */
+.data-table th.col-center,
+.data-table td.col-center,
+.data-table th.num,
+.data-table td.num,
+.data-table td.mono:not(:first-child):not(.div-slug-cell) {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono) !important;
+}
+/* Keep verifier matrix check badges centered for crisp grid scanning */
+.verifier-matrix th.col-task,
+.verifier-matrix td.vm-cell {
+  text-align: center !important;
+}
+/* Monospace left-aligned IDs / task slugs */
+.div-slug-cell,
+.data-table td:first-child.mono,
+.data-table td:first-child code,
+.vm-probe-name code {
+  font-family: var(--font-mono) !important;
+  font-size: 12.5px;
+  text-align: left !important;
+}
+.cell-badge {
+  background: transparent !important;
+  border: 1px solid var(--border) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 11.5px !important;
+  font-variant-numeric: tabular-nums;
+}
+.cell-badge.pass {
+  color: var(--pass-text) !important;
+  border-color: var(--pass-border) !important;
+}
+.cell-badge.fail {
+  color: var(--fail-text) !important;
+  border-color: var(--fail-border) !important;
+}
+
+/* ---------- 6. Dedicated Task Pages (#task/<name>) ---------- */
+.task-page-bar {
+  background: var(--bg-elevated) !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 10px 0;
+}
+.task-page-bar-inner {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.task-switcher-btn {
+  font-family: var(--font-mono) !important;
+  font-size: 11.5px !important;
+  background: transparent !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 2px !important;
+  color: var(--text-secondary) !important;
+  padding: 4px 8px !important;
+}
+.task-switcher-btn:hover {
+  border-color: var(--text) !important;
+  color: var(--text) !important;
+}
+.task-switcher-btn.is-active {
+  background: var(--text) !important;
+  border-color: var(--text) !important;
+  color: var(--bg) !important;
+}
+.task-page-main {
+  padding: 32px 24px 72px;
+  gap: 28px;
+}
+
+/* Dossier header mirrors the deep hero aesthetic */
+.dossier-hero {
+  background: var(--hero-bg) !important;
+  color: var(--hero-text) !important;
+  border: none !important;
+  border-radius: 2px !important;
+  padding: 28px 30px !important;
+}
+.dossier-hero .dossier-title {
+  color: var(--hero-text) !important;
+  font-size: clamp(22px, 2.4vw, 30px) !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.02em !important;
+  margin-top: 8px;
+}
+.dossier-hero .dossier-meta,
+.dossier-hero .dossier-meta span,
+.dossier-hero .dossier-kpi-label,
+.dossier-hero .dossier-kpi-sub {
+  color: var(--hero-text-muted) !important;
+}
+.dossier-hero .pill {
+  border-color: var(--hero-border-strong) !important;
+  color: var(--hero-text-secondary) !important;
+}
+.dossier-kpi-row {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--hero-border);
+  gap: 16px 24px;
+}
+.dossier-kpi {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+.dossier-kpi-val,
+.dossier-kpi-val.pass,
+.dossier-kpi-val.info,
+.dossier-kpi-val.warn {
+  color: var(--hero-text) !important;
+  font-size: 22px !important;
+  font-variant-numeric: tabular-nums;
+}
+.dossier-kpi:nth-child(2) .dossier-kpi-val.pass {
+  color: var(--accent-signal) !important;
+}
+.dossier-demand {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hero-border);
+  color: var(--hero-text-secondary) !important;
+}
+.dossier-demand a {
+  color: var(--hero-text) !important;
+}
+.dossier-demand .muted {
+  color: var(--hero-text-muted) !important;
+}
+
+/* Task page body content & mobile safety */
+#task-page-view .detail-body,
+#task-page-view .dossier-section,
+#task-page-view pre,
+#task-page-view .code-block,
+#task-page-view .diff-view {
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+#task-page-view h2 {
+  font-size: 18px !important;
+  margin-top: 24px;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+#task-page-view h3 {
+  font-size: 15px !important;
+  margin-top: 18px;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+@media (max-width: 600px) {
+  .panel {
+    padding: 28px 0 32px;
+  }
+  .task-page-main {
+    padding: 18px 14px 48px;
+  }
+  .dossier-hero {
+    padding: 20px 18px !important;
+  }
+  .task-page-switcher {
+    max-width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+  }
+}
+
+/* Phase 2 final polish: compact table fit in 2-col trust-grid + strict 400/700 weight audit */
+.trust-grid table th, .trust-grid table td,
+.compact-table th, .compact-table td {
+  padding: 8px 10px !important;
+  font-size: 12px !important;
+  white-space: normal !important;
+}
+main *:not(h1):not(h2):not(h3):not(h4):not(strong):not(b):not(th):not(.section-eyebrow):not(.v-stat-val):not(.ev-stat-v):not(.verdict-seal-big):not(.stage-ev-title):not(.sub-card-title):not(.sub-head):not(.detail-title):not(.task-card-title):not(.div-stat-label):not(.vm-family-name):not(.btn):not(.task-open-page-btn):not(.pipeline-step-name):not(.is-active):not(.dossier-title):not(.dossier-kpi-val):not(.dossier-kpi-label),
+footer *:not(.footer-brand) {
+  font-weight: 400 !important;
+}
