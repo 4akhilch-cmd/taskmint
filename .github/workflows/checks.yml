@@ -2,7 +2,7 @@ name: factory-checks
 
 # Fast checks on every push: factory unit tests, shipped packages hardened and complete,
 # README numbers in sync with evidence/ (python -m taskmint.claims --check).
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 
 jobs:
   checks:
@@ -12,10 +12,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install "pytest==9.0.2" "numpy"
+      - run: pip install -r requirements.txt
       - run: python -m pytest factory_tests -q -p no:cacheprovider
       - run: python -m taskmint.claims --check
       # Harbor's own static checks, every rule enabled. root-agent is ignored on purpose: the cheat battery runs
       # the agent as root to show the separate verifier holds even against a root agent.
       - run: pip install "harbor==0.25.0"
       - run: harbor lint --extend-select ALL --ignore root-agent tasks/*
+
+  # The README's judge path, verbatim: build the factory image and run its checks inside it.
+  docker-quickstart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t taskmint . && docker run --rm taskmint make check
