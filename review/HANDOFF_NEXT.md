@@ -140,3 +140,13 @@ Committed ff63b97 (round 12 + to_info_dict spec fixes). Running now:
   AG2 Hydrogen -> cal/sonnet-5 kit (4 tasks; grade name hydrogen-4, AG2 Claude quota is exhausted).
   AG agents must use terminal commands for file IO (no project folder -> per-file approval prompts).
 - VIDEO_SCRIPT.md replaced by the 15-task version (old one kept as VIDEO_SCRIPT.old29.md). Deck rebuilt (render4).
+
+## 15:45 update
+- Dashboard: AG3 review fixes applied (honest mutation empty state, "Task N of 15", Harbor nop/oracle label, model count,
+  spec-gap card, single-repo filter hidden, "uncalibrated" difficulty, shorter hero H1 + CTAs, canary copy, three graded
+  kinds, aligned main content). Live on Pages.
+- Opus-1 composite failure triaged (AG3): `ambiguous_spec` (R3). One sentence added to R3; 3 old attempts superseded.
+  Fresh blind solve running: cal/new-11 (AG3 Neon, composite + union). Grade with
+  `python -m taskmint.blindkit grade ../cal/ntasks12 ../cal/new-11 new-11`, then drift.py, claims, report, deck.
+- funnel.json local paths scrubbed; report.py now scrubs them on every regen.
+- Waiting: judge-out/IMPROVE_AG2.md (AG2 Carbon).
