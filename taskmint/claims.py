@@ -158,6 +158,12 @@ def build() -> dict[str, str]:
         uncovered = sum(1 for r in reqs for c in r.values() if c == 0)
         rows.append(("Requirement coverage", f"**{rules - uncovered}/{rules}** spec rules have at least one graded "
                      f"`test_rN_*` hidden test (min {min(c for r in reqs for c in r.values())} per rule)"))
+    dem = _j(EV / "upstream_demand.json")
+    if dem and set(dem.get("tasks", {})) >= set(tasks):
+        g = {k: sum(1 for t in tasks if dem["tasks"][t]["best"] == k) for k in ("same", "related", "weak", "none")}
+        rows.append(("Real-user demand", f"**{g['same'] + g['related']}/{n}** tasks match feature requests real users filed "
+                     f"on pallets/click ({g['same']} the same feature, {g['related']} an adjacent one; {g['weak']} weak, "
+                     f"{g['none']} none found; every link checked against the GitHub API)"))
     fair = _j(EV / "test_fairness.json")
     if fair:
         s = fair["summary"]

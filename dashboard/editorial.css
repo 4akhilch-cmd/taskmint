@@ -227,3 +227,7 @@ main.container.main-content { padding-left: 24px; padding-right: 24px; }
 .dossier-title { font-family: var(--font-serif); font-weight: 600; letter-spacing: -0.01em; }
 .kpi-grid .kpi-card:first-child { border-left: none; }
 @media (max-width: 1260px) { .topbar-link { display: none; } }
+
+.dossier-demand{margin-top:10px;font-size:13px;line-height:1.6}
+.dossier-demand a{font-family:var(--font-mono,monospace)}
+.dossier-demand .muted{color:var(--ink-3,#6b6b6b)}

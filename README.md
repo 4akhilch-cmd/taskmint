@@ -65,6 +65,7 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 | Cross-task leakage | max off-diagonal **0.0** (each reference solves only its own task) |
 | Independent solves | **53/58** attempts at 1.0 across 6 models (claude-opus-5.5, claude-sonnet-5.5, gemini-4-hydrogen, gemini-4-neon, nemotron-3-ultra, nemotron-3.5-super) |
 | Requirement coverage | **142/142** spec rules have at least one graded `test_rN_*` hidden test (min 1 per rule) |
+| Real-user demand | **13/15** tasks match feature requests real users filed on pallets/click (6 the same feature, 7 an adjacent one; 1 weak, 1 none found; every link checked against the GitHub API) |
 | Test fairness (solver-failure triage) | **9** hidden tests were ever failed by an independent solver (92 attempts): 4 solver bug, 1 overspecified test, 4 ambiguous spec (2 attempts that failed outright, e.g. code that did not compile, are not triaged per test) |
 | Discrimination | **1/14** tasks in the informative 30-70% solve band (solve rates 50%-100%); see Limitations |
 | Selection funnel | 63 ideas -> 54 novel -> 31 attempted -> 13 passed every gate unattended -> 22 shipped after repair and review (whole factory, both repositories; the graded set here is the click tasks that start from the clean commit) |
@@ -281,7 +282,7 @@ Why generated feature tasks rather than mined pull requests:
 | Verifier | usually the agent's own container | separate container, unprivileged test process, expected values sealed from the agent |
 | Spec | the original issue text | numbered rules R1..Rn, every rule covered by graded tests, solver-failure triage |
 | Test strength | whatever the PR shipped | mutation-tested against the reference diff (scores in the table above) |
-| Realism | real bugs | needs an audit for realism; one task is flagged `behaviour_change` |
+| Realism | real bugs | features real users asked for and Click never merged: 13/15 tasks match a filed request (`evidence/upstream_demand.json`), 1 has none |
 
 ## Quick start
 

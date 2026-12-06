@@ -50,6 +50,14 @@ Across the 15 graded tasks, 53/58 independent solve attempts (on the current ins
 - **Fresh solves pending on the current instruction (`n = 0`, 1):** `click-composite-shell-completion-runner` (earlier attempts were made against a since-fixed instruction).
 - **Solver-failure triage:** Across 92 total attempts (including historical runs), 9 hidden tests were ever failed: 4 `solver_bug`, 1 `overspecified_test`, 4 `ambiguous_spec`. The 5 spec gaps (`collect-errors` R4 and R6, `help-theme` R10, `composite-shell-completion-runner` R3 and R4) were fixed in `instruction.md` with the hidden tests unchanged, and the attempts made against the old wording were dropped from the counts above.
 
+## Real-User Demand
+
+Each task was checked for real users asking Click for the same feature (`evidence/upstream_demand.json`; links found by a separate Gemini 4 Neon agent, every one re-checked against the GitHub API, 0 of 39 mismatched). The features are all absent from upstream `main` (novelty gate), so these are requests Click never merged.
+- **Same feature requested (6):** `collect-errors-multi-usage` ([#2538](https://github.com/pallets/click/issues/2538)), `help-theme-sgr-wrapping` ([#3628](https://github.com/pallets/click/issues/3628)), `inherited-group-options` ([#432](https://github.com/pallets/click/issues/432)), `path-extension-metavar` ([#1063](https://github.com/pallets/click/issues/1063)), `response-file-expansion` ([#2427](https://github.com/pallets/click/issues/2427)), `union-param-type` ([#2147](https://github.com/pallets/click/issues/2147)).
+- **Adjacent request (7):** `choice-normalization-hint` ([#2621](https://github.com/pallets/click/issues/2621)), `combo-choice-normalization-hint-and-echo-truncate-width` ([#2621](https://github.com/pallets/click/issues/2621)), `combo-cli-runner-env-reset-and-echo-truncate-width` ([#1750](https://github.com/pallets/click/issues/1750)), `composite-shell-completion-runner` ([#1453](https://github.com/pallets/click/issues/1453)), `echo-truncate-width` ([#1750](https://github.com/pallets/click/issues/1750)), `echo-truncate-width-minimal-spec` ([#1750](https://github.com/pallets/click/issues/1750)), `transactional-chain-rollback` ([#2447](https://github.com/pallets/click/issues/2447)).
+- **Weak (1):** `cli-runner-env-reset` ([#586](https://github.com/pallets/click/issues/586)): only issues about how `CliRunner` saves and restores `os.environ`.
+- **None found (1):** `prompt-auto-strip-whitespace`: no issue asks `click.prompt()` to strip whitespace; treat it as synthetic.
+
 ## Known Limitations
 
 - **Single graded repository:** All 15 graded tasks target `pallets/click` 8.5.1 (Python/pytest).

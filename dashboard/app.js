@@ -2279,6 +2279,10 @@
               ${task.mechanism ? `<span>· ${esc(task.mechanism)}</span>` : ""}
               ${isNum(task.estimated_minutes) ? `<span>· Est. ${task.estimated_minutes} min</span>` : ""}
             </div>
+            ${(() => { const d = (DATA.demand || {})[task.name]; if (!d) return "";
+              const lab = { same: "Asked for by real users", related: "Related user request", weak: "Only loosely related issues", none: "No user request found (synthetic)" }[d.best] || "";
+              const h = (d.hits || [])[0];
+              return `<div class="dossier-demand"><span class="pill ${d.best === "same" ? "pill-pass" : d.best === "related" ? "pill-info" : ""}">${esc(lab)}</span>${h ? ` <a href="${esc(h.url)}" target="_blank" rel="noopener">pallets/click#${esc(h.url.split("/").pop())}</a> <span class="muted">${esc(h.title)} (${esc(h.year)})</span>` : ""}${(d.hits || []).length > 1 ? ` <span class="muted">+${d.hits.length - 1} more in <code>evidence/upstream_demand.json</code></span>` : ""}</div>`; })()}
           </div>
           <div class="detail-badges">
             <span class="pill">${esc(task.axis || DASH)}</span>

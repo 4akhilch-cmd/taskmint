@@ -1,0 +1,556 @@
+{
+ "method": "For each graded task, a separate Gemini 4 Neon agent (Antigravity) searched pallets/click issues, pull requests and discussions and Stack Overflow for real users asking for the feature, keeping at most 3 hits per task and grading each: same = asks for this behaviour, related = asks for an adjacent capability, weak = touches the same code. Every link was then re-fetched from the GitHub API (title, state, year, issue vs PR) and 4 'same' grades were read by hand; 0 of 39 links mismatched. A hit does not mean the task copies the request: the novelty gate checks each feature is absent from the base commit and from upstream main, so these are requests Click never merged.",
+ "verified_with": "GitHub REST API repos/pallets/click/issues/<n>, 2026-12-06",
+ "summary": {
+  "same": 6,
+  "related": 7,
+  "weak": 1,
+  "none": 1,
+  "tasks": 15,
+  "links": 39
+ },
+ "tasks": {
+  "click-choice-normalization-hint": {
+   "best": "related",
+   "hits": [
+    {
+     "url": "https://github.com/pallets/click/issues/2621",
+     "title": "Allow customizing fail message for invalid choice in `click.types.Choice`",
+     "state": "closed",
+     "year": 2023,
+     "kind": "issue",
+     "grade": "related",
+     "why": "Asks to make `Choice` invalid-value error messages customizable so mistyped choice inputs (such as `maine::toast` vs `maine::goat`) can surface targeted hints.",
+     "comments": 0,
+     "reactions": 0,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/3107",
+     "title": "Suggest `Did you mean` for misspelled commands",
+     "state": "closed",
+     "year": 2025,
+     "kind": "issue",
+     "grade": "related",
+     "why": "Requests `Did you mean` close-match suggestions on mistyped subcommand names, addressing the same typo-suggestion UX problem for commands rather than `Choice` values.",
+     "comments": 11,
+     "reactions": 2,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/1446",
+     "title": "Use difflib for potential suggestions in cli error messages",
+     "state": "closed",
+     "year": 2019,
+     "kind": "issue",
+     "grade": "related",
+     "why": "Requests edit-distance close matching (`difflib.get_close_matches`) for Click typo suggestions in CLI error messages instead of prefix-only matching.",
+     "comments": 1,
+     "reactions": 0,
+     "verified": true
+    }
+   ]
+  },
+  "click-cli-runner-env-reset": {
+   "best": "weak",
+   "hits": [
+    {
+     "url": "https://github.com/pallets/click/issues/586",
+     "title": "testing.CliRunner.isolation(): Potential bug while trying to store the old process environment",
+     "state": "closed",
+     "year": 2016,
+     "kind": "issue",
+     "grade": "weak",
+     "why": "Concerns how `CliRunner.isolation()` snapshots and restores `os.environ` around test runs, without asking for an `env_reset` flag to strip inherited host variables.",
+     "comments": 1,
+     "reactions": 0,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/1533",
+     "title": "[Testing] Passing env through invoke() does not work",
+     "state": "closed",
+     "year": 2020,
+     "kind": "issue",
+     "grade": "weak",
+     "why": "Discusses host `os.environ` state leaking into CLI configuration during `CliRunner.invoke(..., env=...)` tests rather than requesting full environment clearing.",
+     "comments": 8,
+     "reactions": 0,
+     "verified": true
+    }
+   ]
+  },
+  "click-collect-errors-multi-usage": {
+   "best": "same",
+   "hits": [
+    {
+     "url": "https://github.com/pallets/click/issues/2538",
+     "title": "Report all validation errors rather than the first one encountered",
+     "state": "closed",
+     "year": 2023,
+     "kind": "issue",
+     "grade": "same",
+     "why": "Explicitly asks Click to collect and report all parameter validation errors from an invocation at once instead of aborting on the first error encountered.",
+     "comments": 4,
+     "reactions": 0,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/1175",
+     "title": "Show all missing args",
+     "state": "closed",
+     "year": 2018,
+     "kind": "issue",
+     "grade": "related",
+     "why": "Requests reporting all missing required options together in a single error message (like `argparse`) rather than stopping at the first missing parameter.",
+     "comments": 1,
+     "reactions": 0,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/1369",
+     "title": "Prioritizing full parameter validation before prompting",
+     "state": "closed",
+     "year": 2019,
+     "kind": "issue",
+     "grade": "weak",
+     "why": "Asks Click to validate all non-prompt CLI parameters up front before prompting rather than failing piecemeal after user interaction.",
+     "comments": 3,
+     "reactions": 3,
+     "verified": true
+    }
+   ]
+  },
+  "click-combo-choice-normalization-hint-and-echo-truncate-width": {
+   "best": "related",
+   "hits": [
+    {
+     "url": "https://github.com/pallets/click/issues/2621",
+     "title": "Allow customizing fail message for invalid choice in `click.types.Choice`",
+     "state": "closed",
+     "year": 2023,
+     "kind": "issue",
+     "grade": "related",
+     "why": "Relates to the `Choice` half of this two-feature task by requesting richer invalid-choice failure messages when users mistype a valid choice.",
+     "comments": 0,
+     "reactions": 0,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/1750",
+     "title": "Ability to wrap lines when directly calling 'echo'",
+     "state": "closed",
+     "year": 2021,
+     "kind": "issue",
+     "grade": "related",
+     "why": "Relates to the `echo` half of this two-feature task by asking for a maximum line-width option directly on `click.echo()`, though via wrapping rather than ellipsis truncation.",
+     "comments": 1,
+     "reactions": 0,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/3107",
+     "title": "Suggest `Did you mean` for misspelled commands",
+     "state": "closed",
+     "year": 2025,
+     "kind": "issue",
+     "grade": "weak",
+     "why": "Relates to the typo-hint half of this combo task by asking for `Did you mean` close-match suggestions on mistyped subcommands.",
+     "comments": 11,
+     "reactions": 2,
+     "verified": true
+    }
+   ]
+  },
+  "click-combo-cli-runner-env-reset-and-echo-truncate-width": {
+   "best": "related",
+   "hits": [
+    {
+     "url": "https://github.com/pallets/click/issues/1750",
+     "title": "Ability to wrap lines when directly calling 'echo'",
+     "state": "closed",
+     "year": 2021,
+     "kind": "issue",
+     "grade": "related",
+     "why": "Relates to the `echo` half of this two-feature task by asking for a maximum width parameter on `click.echo()`, though for line wrapping rather than `...` truncation.",
+     "comments": 1,
+     "reactions": 0,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/586",
+     "title": "testing.CliRunner.isolation(): Potential bug while trying to store the old process environment",
+     "state": "closed",
+     "year": 2016,
+     "kind": "issue",
+     "grade": "weak",
+     "why": "Touches `os.environ` backup and restoration inside `CliRunner.isolation()` for the `CliRunner` half of this combo task, without requesting host environment clearing.",
+     "comments": 1,
+     "reactions": 0,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/1533",
+     "title": "[Testing] Passing env through invoke() does not work",
+     "state": "closed",
+     "year": 2020,
+     "kind": "issue",
+     "grade": "weak",
+     "why": "Involves isolating CLI tests from host `os.environ` state when passing `env` to `CliRunner.invoke()`.",
+     "comments": 8,
+     "reactions": 0,
+     "verified": true
+    }
+   ]
+  },
+  "click-composite-shell-completion-runner": {
+   "best": "related",
+   "hits": [
+    {
+     "url": "https://github.com/pallets/click/issues/1453",
+     "title": "is there a nice way to test click auto-completion functions?",
+     "state": "closed",
+     "year": 2020,
+     "kind": "issue",
+     "grade": "related",
+     "why": "Asks for a clean built-in way to test Click shell completion functions in unit tests, directly motivating a `CliRunner` completion helper.",
+     "comments": 5,
+     "reactions": 0,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/2917",
+     "title": "Add e2e completion testing",
+     "state": "open",
+     "year": 2025,
+     "kind": "issue",
+     "grade": "related",
+     "why": "Requests an end-to-end completion testing harness to verify shell completions across real shell protocols.",
+     "comments": 4,
+     "reactions": 0,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/2597",
+     "title": "ctx.params does not include partial tuples",
+     "state": "closed",
+     "year": 2023,
+     "kind": "issue",
+     "grade": "related",
+     "why": "Reports that shell completion on composite `type=(str, str)` tuple options lacks visibility into partially entered positional tuple slots.",
+     "comments": 2,
+     "reactions": 0,
+     "verified": true
+    }
+   ]
+  },
+  "click-echo-truncate-width-minimal-spec": {
+   "best": "related",
+   "hits": [
+    {
+     "url": "https://github.com/pallets/click/issues/1750",
+     "title": "Ability to wrap lines when directly calling 'echo'",
+     "state": "closed",
+     "year": 2021,
+     "kind": "issue",
+     "grade": "related",
+     "why": "Requests adding a maximum line-width parameter directly to `click.echo()`, though to wrap long lines rather than truncate them with `...`.",
+     "comments": 1,
+     "reactions": 0,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/3176",
+     "title": "Enhancement: Make shell completion descriptions use terminal width instead of fixed 45-character limit",
+     "state": "closed",
+     "year": 2025,
+     "kind": "issue",
+     "grade": "weak",
+     "why": "Concerns terminal-width `...` truncation in Click output, but for `get_short_help_str()` completion descriptions rather than `click.echo()`.",
+     "comments": 1,
+     "reactions": 0,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/1165",
+     "title": "Add a way to disable short_help truncation",
+     "state": "closed",
+     "year": 2018,
+     "kind": "issue",
+     "grade": "weak",
+     "why": "Discusses Click's built-in `...` width truncation behavior on `short_help` lines rather than general `click.echo()` output.",
+     "comments": 1,
+     "reactions": 0,
+     "verified": true
+    }
+   ]
+  },
+  "click-echo-truncate-width": {
+   "best": "related",
+   "hits": [
+    {
+     "url": "https://github.com/pallets/click/issues/1750",
+     "title": "Ability to wrap lines when directly calling 'echo'",
+     "state": "closed",
+     "year": 2021,
+     "kind": "issue",
+     "grade": "related",
+     "why": "Requests adding a maximum line-width parameter directly to `click.echo()`, though to wrap long lines rather than truncate them with `...`.",
+     "comments": 1,
+     "reactions": 0,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/3176",
+     "title": "Enhancement: Make shell completion descriptions use terminal width instead of fixed 45-character limit",
+     "state": "closed",
+     "year": 2025,
+     "kind": "issue",
+     "grade": "weak",
+     "why": "Concerns terminal-width `...` truncation in Click output, but for `get_short_help_str()` completion descriptions rather than `click.echo()`.",
+     "comments": 1,
+     "reactions": 0,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/1165",
+     "title": "Add a way to disable short_help truncation",
+     "state": "closed",
+     "year": 2018,
+     "kind": "issue",
+     "grade": "weak",
+     "why": "Discusses Click's built-in `...` width truncation behavior on `short_help` lines rather than general `click.echo()` output.",
+     "comments": 1,
+     "reactions": 0,
+     "verified": true
+    }
+   ]
+  },
+  "click-help-theme-sgr-wrapping": {
+   "best": "same",
+   "hits": [
+    {
+     "url": "https://github.com/pallets/click/issues/3628",
+     "title": "Native colorized help text",
+     "state": "closed",
+     "year": 2026,
+     "kind": "issue",
+     "grade": "same",
+     "why": "Explicitly requests native colorized and themed `--help` output in Click to replace unmaintained third-party `click-help-colors` subclasses.",
+     "comments": 2,
+     "reactions": 0,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/pull/3420",
+     "title": "Make `TextWrapper` ANSI-aware",
+     "state": "closed",
+     "year": 2026,
+     "kind": "pr",
+     "grade": "same",
+     "why": "Directly implements ANSI-escape-aware line wrapping in `click.formatting.TextWrapper` and `wrap_text` so styled help text wraps cleanly at visible width.",
+     "comments": 3,
+     "reactions": 1,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/269",
+     "title": "Help colors",
+     "state": "closed",
+     "year": 2014,
+     "kind": "issue",
+     "grade": "same",
+     "why": "Original user feature request for built-in color styling of headings, options, and commands in Click help pages.",
+     "comments": 6,
+     "reactions": 1,
+     "verified": true
+    }
+   ]
+  },
+  "click-inherited-group-options": {
+   "best": "same",
+   "hits": [
+    {
+     "url": "https://github.com/pallets/click/issues/432",
+     "title": "Support for common options, or option inheritance",
+     "state": "closed",
+     "year": 2015,
+     "kind": "issue",
+     "grade": "same",
+     "why": "Directly requests option inheritance so shared parent options propagate to subcommands without repeating decorators on every command.",
+     "comments": 2,
+     "reactions": 0,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/1104",
+     "title": "Common options for all subcommands ",
+     "state": "closed",
+     "year": 2018,
+     "kind": "issue",
+     "grade": "same",
+     "why": "Asks to declare a shared option once on a parent `Group` and still accept it after any subcommand on the command line.",
+     "comments": 2,
+     "reactions": 1,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/pull/1222",
+     "title": "Loose ordering of options around groups and commands",
+     "state": "closed",
+     "year": 2019,
+     "kind": "pr",
+     "grade": "same",
+     "why": "Proposes built-in support allowing parent group options (such as `--verbose`) to be passed after subcommands without duplicating them.",
+     "comments": 3,
+     "reactions": 0,
+     "verified": true
+    }
+   ]
+  },
+  "click-path-extension-metavar": {
+   "best": "same",
+   "hits": [
+    {
+     "url": "https://github.com/pallets/click/issues/1063",
+     "title": "Add option to restrict Files/Paths to specific filetypes",
+     "state": "closed",
+     "year": 2018,
+     "kind": "issue",
+     "grade": "same",
+     "why": "Explicitly asks for a built-in `click.Path` / `click.File` option to validate and restrict inputs to allowed file extensions.",
+     "comments": 3,
+     "reactions": 0,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/2664",
+     "title": "Filter file/path completions by file suffix",
+     "state": "closed",
+     "year": 2024,
+     "kind": "issue",
+     "grade": "related",
+     "why": "Proposes adding a `suffix` parameter on `click.Path` and `click.File` to declare supported file extensions for completion filtering.",
+     "comments": 2,
+     "reactions": 0,
+     "verified": true
+    }
+   ]
+  },
+  "click-prompt-auto-strip-whitespace": {
+   "best": "none",
+   "hits": []
+  },
+  "click-response-file-expansion": {
+   "best": "same",
+   "hits": [
+    {
+     "url": "https://github.com/pallets/click/issues/2427",
+     "title": "Request for general mechanism to support long command lines that overflow platform max length",
+     "state": "closed",
+     "year": 2023,
+     "kind": "issue",
+     "grade": "same",
+     "why": "Explicitly asks Click for an `argparse` `fromfile_prefix_chars` (`@file`) response-file mechanism to expand CLI arguments from a text file.",
+     "comments": 2,
+     "reactions": 0,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/1753",
+     "title": "Config file support",
+     "state": "closed",
+     "year": 2021,
+     "kind": "issue",
+     "grade": "related",
+     "why": "Requests built-in support for passing a parameter file to Click when invocations have too many options to manage cleanly on the command line.",
+     "comments": 1,
+     "reactions": 0,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/971",
+     "title": "Specify option defaults in configuration file with command line overrides",
+     "state": "closed",
+     "year": 2018,
+     "kind": "issue",
+     "grade": "related",
+     "why": "Asks to load shared CLI options from a file while letting explicit command-line flags override file-supplied values.",
+     "comments": 6,
+     "reactions": 0,
+     "verified": true
+    }
+   ]
+  },
+  "click-transactional-chain-rollback": {
+   "best": "related",
+   "hits": [
+    {
+     "url": "https://github.com/pallets/click/issues/2447",
+     "title": "Exception information isn't passed through to context.with_resource managed resources",
+     "state": "closed",
+     "year": 2023,
+     "kind": "issue",
+     "grade": "related",
+     "why": "Reports that `Context` teardown does not distinguish command failure from success when closing resources, preventing transactional rollback on error.",
+     "comments": 2,
+     "reactions": 1,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/678",
+     "title": "Unexpected exceptions with Context.call_on_close()",
+     "state": "closed",
+     "year": 2016,
+     "kind": "issue",
+     "grade": "weak",
+     "why": "Concerns how `Context.call_on_close()` cleanup callbacks interact with exceptions during Click command exit.",
+     "comments": 4,
+     "reactions": 0,
+     "verified": true
+    }
+   ]
+  },
+  "click-union-param-type": {
+   "best": "same",
+   "hits": [
+    {
+     "url": "https://github.com/pallets/click/issues/2147",
+     "title": "Support union types",
+     "state": "closed",
+     "year": 2021,
+     "kind": "issue",
+     "grade": "same",
+     "why": "Explicitly asks for built-in union parameter types so an option or argument can accept values of multiple types.",
+     "comments": 2,
+     "reactions": 0,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/1729",
+     "title": "Multiple types",
+     "state": "closed",
+     "year": 2020,
+     "kind": "issue",
+     "grade": "same",
+     "why": "Directly proposes `click.Union(...)` / `Union[type1, type2]` parameter types for arguments accepting either a `Path` or a `str`.",
+     "comments": 1,
+     "reactions": 0,
+     "verified": true
+    },
+    {
+     "url": "https://github.com/pallets/click/issues/1398",
+     "title": "Options and Arguments should support multiple types",
+     "state": "closed",
+     "year": 2019,
+     "kind": "issue",
+     "grade": "same",
+     "why": "Requests a built-in disjunctive parameter type (`click.Either(str, float)`) to avoid writing custom `ParamType` subclasses.",
+     "comments": 2,
+     "reactions": 0,
+     "verified": true
+    }
+   ]
+  }
+ }
+}
