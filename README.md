@@ -11,7 +11,7 @@ solution, hidden fail-to-pass tests and the repository's full pass-to-pass regre
 the hidden tests' expected values out of the agent's reach, and every task is attacked in real Harbor runs by a
 battery of cheating agents with root in their container.
 
-**Live evidence dashboard:** https://4akhilch-cmd.github.io/taskmint/dashboard/ (every number is read from `evidence/`).
+**Live evidence dashboard:** https://4akhilch-cmd.github.io/taskmint/dashboard/ (every number is read from `evidence/`). Slides: [`docs/deck/TaskMint_Innodata_Track1.pdf`](docs/deck/TaskMint_Innodata_Track1.pdf) (13 slides, also `.pptx`).
 
 **Graded submission:** the 15 task packages in [`tasks/`](tasks/), all on pallets/click 8.5.1 at
 `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (BSD-3-Clause), all new-feature tasks that start from that clean commit:
