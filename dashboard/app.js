@@ -2135,7 +2135,7 @@
             ${t.variant_kind && t.variant_kind !== "greenfield" ? `<span class="pill pill-variant">${esc(KIND_INFO[t.variant_kind] ? KIND_INFO[t.variant_kind].label : t.variant_kind)}</span>` : ""}
             <span class="pill">${esc(t.axis || DASH)}</span>
             ${kindPill(t.kind)}
-            ${diffPill(t.difficulty_measured && t.difficulty_measured !== "-" ? t.difficulty_measured : "uncalibrated")}
+            ${diffPill(t.difficulty_measured && t.difficulty_measured !== "-" ? t.difficulty_measured : "uncalibrated")}${(Array.isArray(t.solves) && t.solves.length && t.solves.length < 3) ? `<span class="task-sub-meta" title="fewer than 3 independent attempts: preliminary">n=${t.solves.length}, preliminary</span>` : ""}
           </div>
           <div class="task-card-metrics">
             <div class="tcm-item"><span>F2P</span><strong>${esc(fmtInt(Array.isArray(t.f2p) ? t.f2p.length : null))}</strong></div>
