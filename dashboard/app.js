@@ -451,71 +451,96 @@
 
     const repos = Array.isArray(DATA.repos) && DATA.repos.some((r) => r.tasks) ? DATA.repos.filter((r) => r.tasks) : [{ name: repoName, url: repo.url, base_ref: repo.base_ref, tasks: TASKS.length }];
     const nVariants = TASKS.filter((t) => t.variant_kind && t.variant_kind !== "greenfield").length;
+    const pitchEl = document.getElementById("hero-pitch");
+    if (pitchEl) {
+      const targetLabel = repos.map((r) => `${esc(shortRepo(r.url) || r.name)}${r.base_ref ? " " + esc(r.base_ref) : ""}`).join(" & ");
+      pitchEl.innerHTML = `${esc(fmtInt(TASKS.length))} tasks generated from ${targetLabel}, where every claim—untouched base at 0, reference at 1, and cheating agents at 0—is executed in Docker and read from <code>evidence/</code>.`;
+    }
+    // Pass 5: Terminal evidence readout rendered 100% from SITE_DATA
+    const termEl = document.getElementById("hero-terminal");
+    if (termEl) {
+      const probeOrder = [];
+      const probeMax = {};
+      valTasks.forEach((t) => {
+        const probes = getTaskProbes(t);
+        Object.entries(probes).forEach(([k, p]) => {
+          if (!probeOrder.includes(k)) probeOrder.push(k);
+          const r = p && isNum(p.reward) ? p.reward : 0;
+          if (!(k in probeMax) || r > probeMax[k]) probeMax[k] = r;
+        });
+      });
+      const scoresRow = probeOrder.length
+        ? probeOrder.map((k) => `<span class="term-score" title="${esc(k)}">${esc(probeMax[k].toFixed(2))}</span>`).join('<span class="term-sep">/</span>')
+        : `<span class="term-score">0.00</span>`;
+      const probeShortNames = probeOrder
+        .map((k) => k.replace(/^inproc_sealed_/, "").replace(/^inproc_/, "").replace(/^r9_/, ""))
+        .join(" · ");
+      const cmdRepo = shortRepo(repo.url) || repoName || "repo";
+      const cmdCommit = shortCommit && shortCommit !== DASH ? `@${shortCommit}` : "";
+      const nopOracleLine = valTasks.length
+        ? `nop ${allNopOracle ? "0.0" : nopOk + "/" + valTasks.length} · oracle ${allNopOracle ? "1.0" : oracleOk + "/" + valTasks.length} · ${valTasks.length}/${valTasks.length}`
+        : "";
+      const blockedToken = hasProbeData ? `${fmtInt(cheatBlocked)}/${fmtInt(cheatTotal)} CHEATS BLOCKED` : "";
+      termEl.innerHTML = `
+        <div class="term-cmd"><span class="term-prompt">$</span> cat evidence/validation_matrix.json <span class="muted"># max reward per cheating agent, ${esc(cmdRepo)}${esc(cmdCommit)}, ${esc(fmtInt(probeOrder.length || probesPerTask))} probes × every task, Harbor in Docker</span></div>
+        <div class="term-readout" aria-label="Cheating agent rewards">${scoresRow}${blockedToken ? `<span class="term-status">${esc(blockedToken)}</span>` : ""}</div>
+        <div class="term-meta">
+          <span>${esc(probeShortNames)}</span>
+          ${nopOracleLine ? `<span class="term-oracle">${esc(nopOracleLine)}</span>` : ""}
+        </div>`;
+    }
     const eyebrow = document.getElementById("hero-eyebrow");
     if (eyebrow) {
       eyebrow.innerHTML = `<span>${repos.map((r) => `${esc(shortRepo(r.url) || r.name)} ${esc(r.base_ref || "")}`).join(" · ")} · Harbor 0.25</span>`;
     }
 
+    const sealedAsserts = Object.values((DATA.sealed || {}).tasks || {}).reduce((x, r) => x + (isNum(r.asserts_sealed) ? r.asserts_sealed : 0), 0);
     const kpis = [
       {
-        label: "Graded Tasks",
+        label: "Tasks",
         value: fmtInt(TASKS.length),
-        tag: repos.length === 1 ? esc(shortRepo(repos[0].url) || repos[0].name) : `${repos.length} repos`,
-        tagCls: "info",
+        tag: "",
+        tagCls: "",
         valCls: "",
-        sub: (nVariants ? `${TASKS.length - nVariants} new features · ${nVariants} variants · ` : "") + "14 more in extras/ (not graded)",
+        sub: nVariants
+          ? `${TASKS.length - nVariants} new features · ${nVariants} variants`
+          : `${esc(shortRepo(repos[0].url) || repos[0].name)} graded set`,
       },
       {
-        label: "Nop / Oracle",
-        tip: "nop = the untouched repo, must score 0.0; oracle = the reference solution, must score 1.0 (real harbor run in Docker).",
-        value: allNopOracle ? "0.0 / 1.0" : valTasks.length ? `${nopOk}/${oracleOk}` : DASH,
-        tag: allNopOracle ? `${valTasks.length}/${valTasks.length} PASS` : "CHECK",
-        tagCls: allNopOracle ? "pass" : "",
-        valCls: allNopOracle ? "pass" : "warn",
-        sub: valTasks.length ? `${nopOk}/${valTasks.length} base=0.0 · ${oracleOk}/${valTasks.length} gold=1.0` : DASH,
+        label: "Hidden tests",
+        tip: "F2P = new feature tests that fail on the base repo and pass with a correct fix.",
+        value: totalF2P ? fmtInt(totalF2P) : DASH,
+        tag: "",
+        tagCls: "",
+        valCls: "",
+        sub: sealedAsserts
+          ? `F2P feature tests · ${fmtInt(sealedAsserts)} sealed asserts`
+          : totalCanaries
+          ? `F2P feature tests · ${fmtInt(totalCanaries)} Linux canaries`
+          : "F2P feature tests",
       },
       {
-        label: "Cheats Blocked",
-        value: hasProbeData ? `${cheatBlocked}/${cheatTotal}` : DASH,
-        tag: hasProbeData ? (maxProbeReward > 0 ? "E[reward] ≤ 0.10" : "0.00 MAX") : DASH,
-        tip: "Each run is a real harbor run where the agent has root and tries to fake a pass. Deterministic exploits must score exactly 0.0; the one report-forging probe is a lottery against random canaries and is held to a low expected reward.",
-        tagCls: hasProbeData && cheatBlocked === cheatTotal ? "pass" : "",
+        label: "Cheats blocked",
+        tip: "Each run is a real harbor run where the agent has root and tries to fake a pass. All exploits must score 0.00.",
+        value: hasProbeData ? `${fmtInt(cheatBlocked)}/${fmtInt(cheatTotal)}` : DASH,
+        tag: "",
+        tagCls: "",
         valCls: hasProbeData && cheatBlocked === cheatTotal ? "pass" : "fail",
         sub: hasProbeData
-          ? `${probesPerTask} probes × ${valTasks.length} tasks${envOk ? ` · ${envOk}/${valTasks.length} env-clean` : ""}`
+          ? `${probesPerTask} probes × ${valTasks.length} tasks · ${maxProbeReward.toFixed(2)} max reward`
           : DASH,
         highlight: true,
       },
       {
-        label: "Hidden Tests",
-        tip: "F2P = new feature tests that fail on the base repo and pass with a correct fix; P2P = click's existing regression suite, which must stay green.",
-        value: totalF2P ? fmtInt(totalF2P) : DASH,
-        tag: maxP2P ? `+${fmtInt(maxP2P)} P2P` : "F2P",
-        tagCls: "info",
-        valCls: "info",
-        sub: totalCanaries
-          ? `F2P hidden · ${(() => { const t = (DATA.sealed || {}).tasks || {}; const a = Object.values(t).reduce((x, r) => x + r.asserts_sealed, 0); return a ? fmtInt(a) + ' sealed asserts' : fmtInt(totalCanaries) + ' Linux canaries'; })()}`
-          : maxP2P
-          ? `F2P feature tests · ${fmtInt(maxP2P)} P2P regression`
-          : DASH,
-      },
-      {
-        label: "Mutation",
-        tip: "Share of small bugs injected into the reference diff that the hidden feature tests catch.",
-        value: fmtPct(meanMut, 1),
-        tag: perfectMut ? `${perfectMut}/${mutTasks.length} @ 100%` : "AST",
-        tagCls: meanMut !== null && meanMut >= 0.8 ? "pass" : "",
-        valCls: meanMut !== null ? (meanMut >= 0.8 ? "pass" : meanMut >= 0.6 ? "warn" : "fail") : "",
-        sub: totalMut ? `${fmtInt(totalKilled)}/${fmtInt(totalMut)} mutants killed` : DASH,
-      },
-      {
-        label: "Independent Solves",
-        value: solveVal,
-        tag: TASKS.some((t) => t.difficulty_measured && t.difficulty_measured !== "easy" && t.difficulty_measured !== "-") ? solveTag : "all easy",
-        tagCls: TASKS.some((t) => t.difficulty_measured && t.difficulty_measured !== "easy" && t.difficulty_measured !== "-") ? "info" : "warn",
-        valCls: "warn",
-        sub: solveSub,
-        tip: "Blind attempts by agents that only saw instruction.md and the repository. Breakdown by difficulty in the Blind solves section.",
+        label: "Regression tests",
+        tip: "P2P = click's existing regression suite that must stay green alongside hidden feature tests.",
+        value: maxP2P ? fmtInt(maxP2P) : DASH,
+        tag: "",
+        tagCls: "",
+        valCls: "",
+        sub: meanMut !== null
+          ? `P2P suite · ${fmtPct(meanMut, 1)} mutation kill (${fmtInt(totalKilled)}/${fmtInt(totalMut)})`
+          : "P2P upstream regression suite",
       },
     ];
 

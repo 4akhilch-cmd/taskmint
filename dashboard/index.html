@@ -14,8 +14,9 @@
       } catch (e) {}
     })();
   </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;700&display=swap">
   <link rel="stylesheet" href="style.css?v=r12">
-  <link rel="stylesheet" href="editorial.css?v=5">
+  <link rel="stylesheet" href="editorial.css?v=7">
 </head>
 <body>
   <div id="sample-banner" class="sample-banner" role="status" hidden>
@@ -28,14 +29,7 @@
   <nav class="topbar" aria-label="Primary navigation">
     <div class="container topbar-inner">
       <a href="#overview" class="brand-home" id="brand-home-link">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/>
-            <path d="M9 12l2 2 4-4"/>
-          </svg>
-        </span>
         <span class="brand-name">TaskMint</span>
-        <span class="brand-badge">Evidence Report</span>
       </a>
 
       <div class="nav-links" id="nav-links" role="navigation" aria-label="Dashboard sections">
@@ -79,25 +73,17 @@
   <div id="overview-view">
     <header class="hero" id="overview">
       <div class="container hero-inner">
+        <div id="hero-terminal" class="hero-terminal" aria-label="Live verifier evidence readout"></div>
         <div class="hero-top">
           <div class="hero-copy">
             <div class="hero-eyebrow" id="hero-eyebrow">
               <span>Harbor coding-task factory</span>
             </div>
-            <h1 class="hero-title">15 coding tasks for AI agents, generated from pallets/click and proven in Docker.</h1>
-            <p class="hero-pitch" id="hero-pitch">
-              TaskMint takes a pinned repository, proposes features that upstream does not have, and writes the spec, a reference patch and hidden tests for each. Every task is then run through Harbor in Docker: the untouched repository must score 0, the reference 1, and a battery of cheating agents 0. Every number on this page is read from the files in <code>evidence/</code>.
-            </p>
+            <h1 class="hero-title">Coding tasks for AI agents, proven in Docker.</h1>
+            <p class="hero-pitch" id="hero-pitch">Verified features generated from a pinned repository, with every claim executed in Docker and read directly from <code>evidence/</code>.</p>
           </div>
           <div class="hero-cta-group">
-            <a href="#verifier-section" class="btn btn-primary">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>
-              <span>See the cheating agents fail</span>
-            </a>
-            <a href="#tasks-section" class="btn btn-secondary">
-              <span>Browse all 15 tasks</span>
-              <span aria-hidden="true">↓</span>
-            </a>
+            <a href="#verifier-section" class="btn btn-primary">See the cheating agents fail</a>
           </div>
         </div>
 
@@ -290,8 +276,8 @@
   </footer>
 
   <script src="site_data.sample.js"></script>
-  <script src="site_data.js?v=r17" onerror="void 0"></script>
-  <script src="highlighter.js?v=r17"></script>
-  <script src="app.js?v=r17"></script>
+  <script src="site_data.js?v=r18" onerror="void 0"></script>
+  <script src="highlighter.js?v=r18"></script>
+  <script src="app.js?v=r18"></script>
 </body>
 </html>
