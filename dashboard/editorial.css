@@ -215,3 +215,7 @@ table tbody tr:hover td { background: var(--surface-2); }
   --diff-del-bg: rgba(168, 45, 30, 0.08); --diff-del-ln: #a82d1e;
   --diff-hunk-bg: rgba(43, 79, 124, 0.07); --diff-hunk-fg: #2b4f7c;
 }
+
+/* main content keeps the same side margin as the hero (style.css's padding shorthand dropped it) */
+main.container.main-content { padding-left: 24px; padding-right: 24px; }
+@media (max-width: 1024px) { main.container.main-content { padding-left: 14px; padding-right: 14px; } }

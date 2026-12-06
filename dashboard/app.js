@@ -444,7 +444,7 @@
     const solveVal = allSolves.length ? `${exactSolves}/${allSolves.length}` : blindTasks.length ? `${blindExact}/${blindTasks.length}` : DASH;
     const solveTag = solveModels.length ? `${solveModels.length} models` : blindTasks.length ? "blind" : DASH;
     const solveSub = allSolves.length
-      ? `${fmtPct(exactSolves / allSolves.length, 1)} exact 1.0 · ${blindExact}/${blindTasks.length} blind-solved`
+      ? `${fmtPct(exactSolves / allSolves.length, 1)} exact 1.0 · ${TASKS.filter((t) => (t.solves || []).some((s) => s && s.reward === 1)).length}/${TASKS.length} tasks solved`
       : blindTasks.length
       ? `${blindExact}/${blindTasks.length} blind solves at 1.0`
       : DASH;
