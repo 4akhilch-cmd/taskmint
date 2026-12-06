@@ -52,9 +52,9 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 | Hidden tests | **543** fail-to-pass, plus the repository's pass-to-pass regression suite on every task (click: **2,434**) |
 | Mutation score (feature tests alone) | **0.79-1.00** (mean 0.94, 10/15 tasks measured) |
 | Cross-task leakage | max off-diagonal **0.0** (each reference solves only its own task) |
-| Independent solves | **47/54** attempts at 1.0 across 6 models (claude-sonnet-5.5, gemini-4-carbon, gemini-4-hydrogen, gemini-4-neon, nemotron-3-ultra, nemotron-3.5-super) |
+| Independent solves | **49/58** attempts at 1.0 across 6 models (claude-sonnet-5.5, gemini-4-carbon, gemini-4-hydrogen, gemini-4-neon, nemotron-3-ultra, nemotron-3.5-super) |
 | Test fairness (solver-failure triage) | **4** hidden tests were ever failed by an independent solver (66 attempts): 4 solver bug, 0 overspecified test, 0 ambiguous spec (2 attempts that failed outright, e.g. code that did not compile, are not triaged per test) |
-| Discrimination | **3/13** tasks in the informative 30-70% solve band (solve rates 50%-100%); see Limitations |
+| Discrimination | **3/13** tasks in the informative 30-70% solve band (solve rates 33%-100%); see Limitations |
 | Selection funnel | 63 ideas -> 54 novel -> 31 attempted -> 13 passed every gate unattended -> 22 shipped after repair and review (whole factory, both repositories; the graded set here is the click tasks that start from the clean commit) |
 <!-- claims:glance:end -->
 
@@ -65,13 +65,13 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 |---|---|---|---|---|---|---|---|
 | `click-choice-normalization-hint` | param-types | 32 | 0.92 | 0.0 / 1.0 | 6/6 | 4/4 | easy |
 | `click-cli-runner-env-reset` | termui-testing | 17 | 0.89 | 0.0 / 1.0 | 6/6 | 11/11 | easy |
-| `click-collect-errors-multi-usage` | errors-exit | 28 | 0.91 | 0.0 / 1.0 | 6/6 | 1/2 | medium |
-| `click-combo-choice-normalization-hint-and-echo-truncate-width` | param-types + termui-testing | 85 | 0.96 | 0.0 / 1.0 | 6/6 | 1/1 | easy |
+| `click-collect-errors-multi-usage` | errors-exit | 28 | 0.91 | 0.0 / 1.0 | 6/6 | 1/3 | medium |
+| `click-combo-choice-normalization-hint-and-echo-truncate-width` | param-types + termui-testing | 85 | 0.96 | 0.0 / 1.0 | 6/6 | 2/2 | easy |
 | `click-combo-cli-runner-env-reset-and-echo-truncate-width` | termui-testing + termui-testing | 70 | 0.97 | 0.0 / 1.0 | 6/6 | 1/1 | easy |
 | `click-composite-shell-completion-runner` | termui-testing | 30 | 0.79 | 0.0 / 1.0 | 6/6 | 1/2 | medium |
 | `click-echo-truncate-width` | termui-testing | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 9/11 | easy |
-| `click-echo-truncate-width-minimal-spec` | termui-testing | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 1/1 | easy |
-| `click-help-theme-sgr-wrapping` | help-output | 24 | - | 0.0 / 1.0 | 6/6 | 1/2 | medium |
+| `click-echo-truncate-width-minimal-spec` | termui-testing | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 2/2 | easy |
+| `click-help-theme-sgr-wrapping` | help-output | 24 | - | 0.0 / 1.0 | 6/6 | 1/3 | medium |
 | `click-inherited-group-options` | command-dispatch | 28 | - | 0.0 / 1.0 | 6/6 | 2/2 | easy |
 | `click-path-extension-metavar` | help-output | 27 | 0.96 | 0.0 / 1.0 | 6/6 | 10/11 | easy |
 | `click-prompt-auto-strip-whitespace` | termui-testing | 26 | 1.00 | 0.0 / 1.0 | 6/6 | 3/4 | easy |

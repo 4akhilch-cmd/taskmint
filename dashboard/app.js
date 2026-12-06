@@ -449,7 +449,7 @@
       ? `${blindExact}/${blindTasks.length} blind solves at 1.0`
       : DASH;
 
-    const repos = Array.isArray(DATA.repos) && DATA.repos.length ? DATA.repos : [{ name: repoName, url: repo.url, base_ref: repo.base_ref, tasks: TASKS.length }];
+    const repos = Array.isArray(DATA.repos) && DATA.repos.some((r) => r.tasks) ? DATA.repos.filter((r) => r.tasks) : [{ name: repoName, url: repo.url, base_ref: repo.base_ref, tasks: TASKS.length }];
     const nVariants = TASKS.filter((t) => t.variant_kind && t.variant_kind !== "greenfield").length;
     const eyebrow = document.getElementById("hero-eyebrow");
     if (eyebrow) {
@@ -458,12 +458,12 @@
 
     const kpis = [
       {
-        label: "Shipped Tasks",
-        value: fmtInt(shipped),
-        tag: `${repos.length} repos`,
+        label: "Graded Tasks",
+        value: fmtInt(TASKS.length),
+        tag: repos.length === 1 ? esc(shortRepo(repos[0].url) || repos[0].name) : `${repos.length} repos`,
         tagCls: "info",
         valCls: "",
-        sub: nVariants ? `${TASKS.length - nVariants} new features · ${nVariants} variants · ${tasksSub}` : tasksSub,
+        sub: (nVariants ? `${TASKS.length - nVariants} new features · ${nVariants} variants · ` : "") + "14 more in extras/ (not graded)",
       },
       {
         label: "Nop / Oracle",
