@@ -3,9 +3,9 @@
  "solve_attempts": 92,
  "failed_hidden_tests": 9,
  "summary": {
-  "solver_bug": 4,
+  "solver_bug": 3,
   "overspecified_test": 1,
-  "ambiguous_spec": 4,
+  "ambiguous_spec": 5,
   "untriaged": 0
  },
  "failures": [
@@ -154,11 +154,13 @@
     "evidence/calibration/hydrogen-4/click-help-theme-sgr-wrapping/solver.patch"
    ],
    "triage": {
-    "verdict": "solver_bug",
+    "verdict": "ambiguous_spec",
     "rule": "R2",
     "quote": "Empty lines (including paragraph separators under preserve_paragraphs=True ...) stay completely empty with zero ANSI codes.",
     "explanation": "The solver did not carry SGR state across paragraphs, so the style was not closed before the blank line nor reopened after the indent of the second paragraph. Also failed by hydrogen-4 on the current instruction; kept as solver_bug: R2's first bullet applies to every line break with active SGR state, and a paragraph separator is a line break; the separate empty-line bullet only says the blank line itself carries no codes. new-10 (Gemini 4 Neon) passed it.",
-    "judge": "antigravity:gemini-4-neon (TRIAGE brief, reviewed by hand)"
+    "judge": "antigravity:gemini-4-neon (TRIAGE brief, reviewed by hand)",
+    "first_verdict": "solver_bug",
+    "revised": "Re-triaged after an independent spec-vs-test audit (Gemini 4 Neon, evidence/spec_audit.md) ranked it the highest-risk test: two different models (new-8, hydrogen-4) read R2 as per-paragraph and failed it, and Click's base wrap_text does wrap paragraphs independently, so that reading is reasonable. R2 now states that SGR state carries across paragraph separators and \b-block newlines. Test unchanged."
    },
    "solve_attempts_total": 92
   },
@@ -237,6 +239,11 @@
    "task": "click-composite-shell-completion-runner",
    "rule": "R4",
    "fix": "R4 now states that an option whose name was given but which still lacks some of its nargs values counts as supplied (suppressed from option completion). The test was kept, the spec was fixed."
+  },
+  {
+   "task": "click-help-theme-sgr-wrapping",
+   "rule": "R2",
+   "fix": "R2 now states that SGR state is tracked across the whole text, so a style open at a paragraph separator or a newline inside a \b block is closed before the break and re-emitted after the next non-empty line's indent. The test was kept, the spec was fixed; earlier attempts on this task no longer count."
   }
  ]
 }

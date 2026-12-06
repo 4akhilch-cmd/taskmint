@@ -11,12 +11,13 @@
  },
  "click-help-theme-sgr-wrapping": {
   "patch_lines": 10153,
-  "instruction_matches_current": true,
+  "instruction_matches_current": false,
   "graded_at_tasks_commit": "55abf16",
   "reward": 1.0,
   "f2p_passed": 24,
   "f2p_total": 24,
   "regressions": 0,
-  "failed_feature_tests": []
+  "failed_feature_tests": [],
+  "superseded": "instruction revised 2026-12-06 after solver-failure triage (evidence/test_fairness.json spec_fixes)"
  }
 }

@@ -23,6 +23,7 @@ Styled CLI help and error text currently bleeds ANSI codes across wrapped lines 
 - Before every line break where SGR state is non-empty, append `\x1b[0m`; on the continuation line, emit `subsequent_indent` unstyled and immediately re-emit the active SGR sequence after it.
 - Indent whitespace (`initial_indent`, `subsequent_indent`) is never styled by the body's active SGR state.
 - Empty lines (including paragraph separators under `preserve_paragraphs=True` and empty lines inside `\b` blocks) stay completely empty with zero ANSI codes.
+- SGR state is tracked across the whole text passed to `wrap_text`, not per paragraph or per `\b` block: a style still open at a paragraph separator or at a newline inside a `\b` block is closed with `\x1b[0m` before that break (as in the first bullet) and re-emitted after the indent of the next non-empty line.
 - When no SGR attribute is active at a break (or text does not wrap), insert no extra `\x1b[0m` or reopen code.
 
 **R3. Cumulative SGR state, partial resets, and non-SGR CSI.**
