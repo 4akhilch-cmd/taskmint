@@ -11,3 +11,4 @@ def test_expand_args(monkeypatch):
     assert os.path.join('tests', 'conftest.py') in click.utils._expand_args(['**/conftest.py'])
     assert '*.not-found' in click.utils._expand_args(['*.not-found'])
     assert click.utils._expand_args(['test.py::test_bad'])[0] == 'test.py::test_bad'
+    _tm.obs(430000, ())

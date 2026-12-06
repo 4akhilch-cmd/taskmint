@@ -1,0 +1,9 @@
+{
+ "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+ "role": "fairness",
+ "text": "{\"verdict\": \"solver_bug\", \"rule\": \"R10\", \"quote\": \"When a single word exceeds available visible width, `wrap_text` cuts only between visible characters\u2014never inside an ANSI escape\u2014closing active SGR with `\\u001b[0m` at each break and reopening after `subsequent_indent`, without emitting empty or escape-only trailing lines.\", \"explanation\": \"The agent's `_wrap_chunks` implementation in `src/click/_textwrap.py` is missing the `else` branch for `if cur_line:` that handles breaking a long word when the current line is empty. This causes long-word breaking (required by R10) to fail entirely for strings without whitespace, such as the test inputs `\\u001b[31mab\\u001b[0mcd` and `\\u001b[31mab\\u001b[1mcdef\\u001b[0m`. The standard textwrap logic breaks overlong chunks by slicing them to fit the width, but the agent's code only handles flushing an existing `cur_line` and truncation via placeholder, not the case where a single chunk exceeds the line width on an empty line.\"}",
+ "prompt_tokens": 8893,
+ "output_tokens": 6232,
+ "seconds": 121.1,
+ "ts": 1796530370.0615883
+}

@@ -1,0 +1,72 @@
+{
+ "click-choice-normalization-hint-wip-fix": {
+  "patch_lines": 93,
+  "instruction_matches_current": true,
+  "graded_at_tasks_commit": "8f15573",
+  "reward": 1.0,
+  "f2p_passed": 32,
+  "f2p_total": 32,
+  "regressions": 0,
+  "failed_feature_tests": []
+ },
+ "click-combo-choice-normalization-hint-and-echo-truncate-width": {
+  "patch_lines": 217,
+  "instruction_matches_current": true,
+  "graded_at_tasks_commit": "8f15573",
+  "reward": 1.0,
+  "f2p_passed": 85,
+  "f2p_total": 85,
+  "regressions": 0,
+  "failed_feature_tests": []
+ },
+ "click-combo-cli-runner-env-reset-and-echo-truncate-width": {
+  "patch_lines": 226,
+  "instruction_matches_current": true,
+  "graded_at_tasks_commit": "8f15573",
+  "reward": 1.0,
+  "f2p_passed": 70,
+  "f2p_total": 70,
+  "regressions": 0,
+  "failed_feature_tests": []
+ },
+ "click-echo-truncate-width-minimal-spec": {
+  "patch_lines": 127,
+  "instruction_matches_current": true,
+  "graded_at_tasks_commit": "8f15573",
+  "reward": 1.0,
+  "f2p_passed": 53,
+  "f2p_total": 53,
+  "regressions": 0,
+  "failed_feature_tests": []
+ },
+ "click-echo-truncate-width-wip-fix": {
+  "patch_lines": 154,
+  "instruction_matches_current": true,
+  "graded_at_tasks_commit": "8f15573",
+  "reward": 1.0,
+  "f2p_passed": 53,
+  "f2p_total": 53,
+  "regressions": 0,
+  "failed_feature_tests": []
+ },
+ "humanize-compact-intword-suffixes-wip-fix": {
+  "patch_lines": 63,
+  "instruction_matches_current": true,
+  "graded_at_tasks_commit": "8f15573",
+  "reward": 1.0,
+  "f2p_passed": 16,
+  "f2p_total": 16,
+  "regressions": 0,
+  "failed_feature_tests": []
+ },
+ "humanize-precisedelta-max-units-minimal-spec": {
+  "patch_lines": 57,
+  "instruction_matches_current": true,
+  "graded_at_tasks_commit": "8f15573",
+  "reward": 1.0,
+  "f2p_passed": 41,
+  "f2p_total": 41,
+  "regressions": 0,
+  "failed_feature_tests": []
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "patch_lines": 154,
+ "instruction_matches_current": true,
+ "graded_at_tasks_commit": "8f15573",
+ "reward": 1.0,
+ "f2p_passed": 53,
+ "f2p_total": 53,
+ "regressions": 0,
+ "failed_feature_tests": []
+}

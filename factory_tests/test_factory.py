@@ -292,8 +292,8 @@ def test_shipped_tasks_are_sealed_and_the_sandbox_has_no_expectations(task):
     assert "--sealed /tests/sealed.json" in (task / "tests" / "test.sh").read_text(encoding="utf-8")
     assert (task / "tests" / "grade.py").read_bytes() == (ROOT / "taskmint" / "grader.py").read_bytes()
     import ast
-    from taskmint.seal import _has_const
-    left = sum(isinstance(n, ast.Assert) and _has_const(n.test) for n in ast.walk(ast.parse(sandbox)))
+    from taskmint.seal import _literal_expectation
+    left = sum(isinstance(n, ast.Assert) and _literal_expectation(n.test) for n in ast.walk(ast.parse(sandbox)))
     assert left == meta["asserts_open_with_literals"]  # every other expected value lives only in sealed.json
 
 
@@ -487,5 +487,14 @@ def test_root_held_params_may_be_non_finite():
     made every check of those tests fail on the reference (28 regression checks)."""
     from taskmint.grader import evaluate
     assert evaluate("True", [], {"x": float("nan")})
-    assert evaluate("__v[0] == __p['x']", [float("inf") * 0 + 5], {"x": 5})
+    assert evaluate("__v[0] < __p['x']", [5], {"x": float("inf")})
     assert not evaluate("__v[0] != 1", [float("nan")], {})  # observations still may not be NaN
+
+
+@pytest.mark.parametrize("task", TASKS, ids=lambda t: t.name)
+def test_regression_list_is_the_linux_sealed_set(task):
+    """review/REDTEAM_R11.md HF1: a P2P list measured on Windows held 27 Windows-only tests that skip on Linux,
+    so the reference scored 0 in the verifier. The list must be exactly the tests sealed on Linux."""
+    p2p = json.loads((task / "tests" / "pass_to_pass.json").read_text(encoding="utf-8"))
+    seq = json.loads((task / "tests" / "sealed_p2p.json").read_text(encoding="utf-8"))["sequences"]
+    assert set(p2p) == set(seq) and all(seq.values())

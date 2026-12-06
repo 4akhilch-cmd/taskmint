@@ -16,3 +16,4 @@ def test_param_type_subclass_omitting_input_parameter():
             return int(value) * 2
     doubling = DoublingType()
     _tm.obs(370001, (doubling('21'), doubling(None)))
+    _tm.obs(370002, ())

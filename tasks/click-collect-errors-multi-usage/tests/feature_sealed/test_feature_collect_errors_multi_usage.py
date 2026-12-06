@@ -90,6 +90,7 @@ def test_c003():
     p_true = click.Context(parent_cmd, collect_errors=True)
     p_false = click.Context(parent_cmd, collect_errors=False)
     _tm.obs(14, (click.Context(child_cmd, parent=p_true).collect_errors, click.Context(child_cmd, parent=p_true, collect_errors=False).collect_errors, click.Context(child_cmd, parent=p_false).collect_errors, click.Context(child_cmd, parent=p_false, collect_errors=True).collect_errors))
+    _tm.obs(15, ())
 
 def test_c004():
 
@@ -102,29 +103,29 @@ def test_c004():
         click.echo(f'{host}:{port}:{flag}:{coords}')
     runner = CliRunner()
     ok = runner.invoke(cmd, ['--port', '8080', '--host', 'localhost', '--flag', '1', '2'])
-    _tm.obs(15, (ok.exit_code, ok.output.strip()))
-    with _tm.raises(16) as exc_nso:
+    _tm.obs(16, (ok.exit_code, ok.output.strip()))
+    with _tm.raises(17) as exc_nso:
         cmd.main(['--host', 'h', '--nope'], standalone_mode=False)
     assert type(exc_nso.value) is click.NoSuchOption
-    with _tm.raises(17) as exc_bou:
+    with _tm.raises(18) as exc_bou:
         cmd.main(['--host', 'h', '--port'], standalone_mode=False)
     assert type(exc_bou.value) is click.BadOptionUsage
-    with _tm.raises(18) as exc_bou2:
+    with _tm.raises(19) as exc_bou2:
         cmd.main(['--host', 'h', '--flag=yes'], standalone_mode=False)
     assert type(exc_bou2.value) is click.BadOptionUsage
-    with _tm.raises(19) as exc_bp:
+    with _tm.raises(20) as exc_bp:
         cmd.main(['--host', 'h', '--port', 'abc'], standalone_mode=False)
     assert type(exc_bp.value) is click.BadParameter
-    with _tm.raises(20) as exc_mp:
+    with _tm.raises(21) as exc_mp:
         cmd.main(['--port', '80'], standalone_mode=False)
     assert type(exc_mp.value) is click.MissingParameter
-    with _tm.raises(21) as exc_bau:
+    with _tm.raises(22) as exc_bau:
         cmd.main(['--host', 'h', '1'], standalone_mode=False)
     assert type(exc_bau.value) is click.BadArgumentUsage
-    with _tm.raises(22) as exc_ue:
+    with _tm.raises(23) as exc_ue:
         cmd.main(['--host', 'h', '1', '2', 'extra'], standalone_mode=False)
     assert type(exc_ue.value) is click.UsageError
-    _tm.obs(23, ())
+    _tm.obs(24, ())
 
 def test_c005():
 
@@ -134,16 +135,17 @@ def test_c005():
     @click.option('--c', required=True)
     def cmd(a, b, c):
         pass
-    with _tm.raises(24) as exc_two:
+    with _tm.raises(25) as exc_two:
         cmd.main(['--a', 'bad1', '--c', 'ok', '--b', 'bad2'], standalone_mode=False)
     err = exc_two.value
     assert isinstance(err, click.UsageError)
-    _tm.obs(25, (err.exit_code,))
+    _tm.obs(26, (err.exit_code,))
     assert isinstance(err.errors, tuple)
-    _tm.obs(26, (len(err.errors), err.ctx))
-    with _tm.raises(27) as exc_three:
+    _tm.obs(27, (len(err.errors), err.ctx))
+    with _tm.raises(28) as exc_three:
         cmd.main(['--a', 'bad1', '--b', 'bad2'], standalone_mode=False)
-    _tm.obs(28, (len(exc_three.value.errors),))
+    _tm.obs(29, (len(exc_three.value.errors),))
+    _tm.obs(30, ())
 
 def test_c006():
 
@@ -156,11 +158,12 @@ def test_c006():
         pass
     runner = CliRunner()
     res_help = runner.invoke(serve, ['--unknown', '--port', 'abc', 'extra', '--help'])
-    _tm.obs(29, (res_help.exit_code, res_help.output))
+    _tm.obs(31, (res_help.exit_code, res_help.output))
     res_ver = runner.invoke(serve, ['--unknown', '--port', 'abc', '--version'])
-    _tm.obs(30, (res_ver.exit_code, res_ver.output))
+    _tm.obs(32, (res_ver.exit_code, res_ver.output))
     res_pair_help = runner.invoke(serve, ['--pair', '--help'])
-    _tm.obs(31, (res_pair_help.exit_code, res_pair_help.output))
+    _tm.obs(33, (res_pair_help.exit_code, res_pair_help.output))
+    _tm.obs(34, ())
 
 def test_c007():
     ran = []
@@ -183,7 +186,7 @@ def test_c007():
         pass
     runner = CliRunner()
     res = runner.invoke(cli, ['--unknown', '--port', 'bad', '--diag', 'extra'])
-    _tm.obs(32, (ran, res.exit_code, res.output))
+    _tm.obs(35, (ran, res.exit_code, res.output))
 
     def eager_fail(ctx, param, value):
         if value:
@@ -194,9 +197,10 @@ def test_c007():
     @click.option('--check', is_flag=True, is_eager=True, callback=eager_fail)
     def cli2(port, check):
         pass
-    with _tm.raises(33) as exc:
+    with _tm.raises(36) as exc:
         cli2.main(['--port', 'bad', '--check'], standalone_mode=False)
-    _tm.obs(34, (len(exc.value.errors), exc.value.errors[0].format_message(), exc.value.errors[1].format_message()))
+    _tm.obs(37, (len(exc.value.errors), exc.value.errors[0].format_message(), exc.value.errors[1].format_message()))
+    _tm.obs(38, ())
 
 def test_c008():
 
@@ -206,16 +210,16 @@ def test_c008():
     @click.option('--pair', nargs=2, type=int)
     def cmd(port, flag, pair):
         pass
-    with _tm.raises(35) as exc:
+    with _tm.raises(39) as exc:
         cmd.main(['--prot', '--flag=1', '--pair', 'onlyone'], standalone_mode=False)
     errs = exc.value.errors
     assert [type(e) for e in errs] == [click.NoSuchOption, click.BadOptionUsage, click.BadOptionUsage]
-    _tm.obs(36, (errs[0].option_name, errs[0].format_message(), errs[0].format_message(), errs[1].option_name, errs[2].option_name))
+    _tm.obs(40, (errs[0].option_name, errs[0].format_message(), errs[0].format_message(), errs[1].option_name, errs[2].option_name))
     assert not any(('extra argument' in e.format_message() for e in errs))
-    with _tm.raises(37) as exc2:
+    with _tm.raises(41) as exc2:
         cmd.main(['--flag=1', '--pair=-only'], standalone_mode=False)
     assert [type(e) for e in exc2.value.errors] == [click.BadOptionUsage, click.BadOptionUsage]
-    _tm.obs(38, ())
+    _tm.obs(42, ())
 
 def test_c009():
     observed = {}
@@ -235,27 +239,27 @@ def test_c009():
     def cmd(v, p, q):
         pass
     observed.clear()
-    with _tm.raises(39) as exc1:
+    with _tm.raises(43) as exc1:
         cmd.main(['-xvy'], standalone_mode=False)
     assert [type(e) for e in exc1.value.errors] == [click.NoSuchOption, click.NoSuchOption]
-    _tm.obs(40, ([e.option_name for e in exc1.value.errors], observed['v']))
+    _tm.obs(44, ([e.option_name for e in exc1.value.errors], observed['v']))
     observed.clear()
-    with _tm.raises(41) as exc2:
+    with _tm.raises(45) as exc2:
         cmd.main(['-xvp', '8080', '-z'], standalone_mode=False)
-    _tm.obs(42, ([e.option_name for e in exc2.value.errors], observed['v'], observed['p']))
+    _tm.obs(46, ([e.option_name for e in exc2.value.errors], observed['v'], observed['p']))
     observed.clear()
-    with _tm.raises(43) as exc3:
+    with _tm.raises(47) as exc3:
         cmd.main(['-xp9090', '-z'], standalone_mode=False)
-    _tm.obs(44, ([e.option_name for e in exc3.value.errors], observed['p']))
-    with _tm.raises(45) as exc4:
+    _tm.obs(48, ([e.option_name for e in exc3.value.errors], observed['p']))
+    with _tm.raises(49) as exc4:
         cmd.main(['-xp'], standalone_mode=False)
     assert [type(e) for e in exc4.value.errors] == [click.NoSuchOption, click.BadOptionUsage]
-    _tm.obs(46, (exc4.value.errors[0].option_name, exc4.value.errors[1].option_name))
-    with _tm.raises(47) as exc5:
+    _tm.obs(50, (exc4.value.errors[0].option_name, exc4.value.errors[1].option_name))
+    with _tm.raises(51) as exc5:
         cmd.main(['-xq1'], standalone_mode=False)
     assert [type(e) for e in exc5.value.errors] == [click.NoSuchOption, click.BadOptionUsage]
     assert not any(('extra argument' in e.format_message() for e in exc5.value.errors))
-    _tm.obs(48, ())
+    _tm.obs(52, ())
 
 def test_c010():
 
@@ -265,15 +269,15 @@ def test_c010():
     @click.argument('coords', nargs=2, type=int, required=True)
     def cmd(port, pair, coords):
         pass
-    with _tm.raises(49) as exc:
+    with _tm.raises(53) as exc:
         cmd.main(['1', '--port'], standalone_mode=False)
     errs = exc.value.errors
     assert [type(e) for e in errs] == [click.BadOptionUsage, click.BadArgumentUsage]
     assert not any((isinstance(e, click.MissingParameter) for e in errs))
-    with _tm.raises(50) as exc2:
+    with _tm.raises(54) as exc2:
         cmd.main(['--port', '80', '1', '2', '--pair', 'bad', '2', '--pair'], standalone_mode=False)
     assert [type(e) for e in exc2.value.errors] == [click.BadOptionUsage, click.BadParameter]
-    _tm.obs(51, ())
+    _tm.obs(55, ())
 
 def test_c011():
 
@@ -285,8 +289,8 @@ def test_c011():
         click.echo(f'{host}:{port}:{list(rest)}')
     runner = CliRunner()
     ok = runner.invoke(cmd, ['--PORT', '80', '--HOST', 'box', '-xz', '--mystery', '--', '--literal'])
-    _tm.obs(52, (ok.exit_code, ok.output.strip()))
-    with _tm.raises(53) as exc:
+    _tm.obs(56, (ok.exit_code, ok.output.strip()))
+    with _tm.raises(57) as exc:
         cmd.main(['--PORT', 'bad', '--mystery', '--', '--literal'], standalone_mode=False)
     assert [type(e) for e in exc.value.errors] == [click.BadParameter, click.MissingParameter]
 
@@ -294,13 +298,14 @@ def test_c011():
     @click.option('--port', type=int)
     def strict(port):
         pass
-    with _tm.raises(54) as exc2:
+    with _tm.raises(58) as exc2:
         strict.main(['--port', 'bad', '--', '--not-an-option'], standalone_mode=False)
     errs2 = exc2.value.errors
-    _tm.obs(55, (len(errs2),))
+    _tm.obs(59, (len(errs2),))
     assert isinstance(errs2[0], click.BadParameter)
     assert type(errs2[1]) is click.UsageError
-    _tm.obs(56, (errs2[1].format_message(),))
+    _tm.obs(60, (errs2[1].format_message(),))
+    _tm.obs(61, ())
 
 def test_c012():
     cb_log = []
@@ -327,18 +332,18 @@ def test_c012():
     def cmd(port, mode):
         pass
     cb_log.clear()
-    with _tm.raises(57) as exc1:
+    with _tm.raises(62) as exc1:
         cmd.main(['--port', 'abc', '--mode', 'bad'], standalone_mode=False)
-    _tm.obs(58, (cb_log, len(exc1.value.errors)))
+    _tm.obs(63, (cb_log, len(exc1.value.errors)))
     cb_log.clear()
-    with _tm.raises(59) as exc2:
+    with _tm.raises(64) as exc2:
         cmd.main(['--port', '80', '--mode', 'bad'], standalone_mode=False)
-    _tm.obs(60, (cb_log, len(exc2.value.errors), exc2.value.errors[0].format_message(), exc2.value.errors[1].format_message()))
-    with _tm.raises(61):
+    _tm.obs(65, (cb_log, len(exc2.value.errors), exc2.value.errors[0].format_message(), exc2.value.errors[1].format_message()))
+    with _tm.raises(66):
         cmd.main(['--port', 'abc', '--mode', 'crash'], standalone_mode=False)
-    with _tm.raises(62):
+    with _tm.raises(67):
         cmd.main(['--port', 'abc', '--mode', 'abort'], standalone_mode=False)
-    _tm.obs(63, ())
+    _tm.obs(68, ())
 
 def test_c013(monkeypatch):
     snapshot = {}
@@ -355,11 +360,11 @@ def test_c013(monkeypatch):
     def feat_env(target, probe):
         pass
     monkeypatch.setenv('CLICK_COLLECT_BAD_NUM', 'not-an-int')
-    with _tm.raises(64) as exc1:
+    with _tm.raises(69) as exc1:
         feat_env.main(['--unknown'], standalone_mode=False)
-    _tm.obs(65, (snapshot['val'],))
+    _tm.obs(70, (snapshot['val'],))
     assert snapshot['src'] == ParameterSource.DEFAULT
-    _tm.obs(66, (len(exc1.value.errors),))
+    _tm.obs(71, (len(exc1.value.errors),))
     snapshot2 = {}
 
     def fail_cb(ctx, param, value):
@@ -376,11 +381,11 @@ def test_c013(monkeypatch):
     @click.option('--probe', type=int, default=1, callback=inspect_slot2)
     def feat_cli(mode, probe):
         pass
-    with _tm.raises(67) as exc2:
+    with _tm.raises(72) as exc2:
         feat_cli.main(['--fast', '--unknown'], standalone_mode=False)
-    _tm.obs(68, (snapshot2['val'],))
+    _tm.obs(73, (snapshot2['val'],))
     assert snapshot2['src'] == ParameterSource.COMMANDLINE
-    _tm.obs(69, (len(exc2.value.errors),))
+    _tm.obs(74, (len(exc2.value.errors),))
     snapshot3 = {}
 
     def inspect_slot3(ctx, param, value):
@@ -394,11 +399,11 @@ def test_c013(monkeypatch):
     @click.option('--probe', type=int, default=1, callback=inspect_slot3)
     def feat_empty_first(choice, probe):
         pass
-    with _tm.raises(70) as exc3:
+    with _tm.raises(75) as exc3:
         feat_empty_first.main(['--unknown'], standalone_mode=False)
-    _tm.obs(71, (snapshot3['val'],))
+    _tm.obs(76, (snapshot3['val'],))
     assert snapshot3['src'] == ParameterSource.DEFAULT
-    _tm.obs(72, (len(exc3.value.errors),))
+    _tm.obs(77, (len(exc3.value.errors),))
     snapshot4 = {}
 
     def inspect_slot4(ctx, param, value):
@@ -410,9 +415,10 @@ def test_c013(monkeypatch):
     @click.option('--probe', type=int, default=1, callback=inspect_slot4)
     def feat_solo_fail(solo, probe):
         pass
-    with _tm.raises(73) as exc4:
+    with _tm.raises(78) as exc4:
         feat_solo_fail.main(['--unknown'], standalone_mode=False)
-    _tm.obs(74, (snapshot4['src'], len(exc4.value.errors)))
+    _tm.obs(79, (snapshot4['src'], len(exc4.value.errors)))
+    _tm.obs(80, ())
 
 def test_c014():
 
@@ -422,22 +428,22 @@ def test_c014():
     @click.argument('vals', nargs=-1, type=int)
     def cmd(num, triple, vals):
         pass
-    with _tm.raises(75) as exc:
+    with _tm.raises(81) as exc:
         cmd.main(['--num', 'a', '--num', '10', '--num', 'b', '--triple', 't1', '5', 't3', 'v1', '9', 'v3'], standalone_mode=False)
     errs = exc.value.errors
-    _tm.obs(76, (len(errs),))
+    _tm.obs(82, (len(errs),))
     msgs = [e.format_message() for e in errs]
-    _tm.obs(77, (msgs[0], msgs[1], msgs, errs[4].param.name, errs[5].param.name))
+    _tm.obs(83, (msgs[0], msgs[1], msgs, errs[4].param.name, errs[5].param.name))
     for e in errs:
         assert isinstance(e, click.BadParameter)
-        _tm.obs(78, (e.param, e.ctx))
-    with _tm.raises(79) as exc_m1:
+        _tm.obs(84, (e.param, e.ctx))
+    with _tm.raises(85) as exc_m1:
         cmd.main(['--num', 'a', '--num', '10'], standalone_mode=False)
     assert type(exc_m1.value) is click.BadParameter
-    with _tm.raises(80) as exc_n1:
+    with _tm.raises(86) as exc_n1:
         cmd.main(['--triple', '1', 'bad', '3'], standalone_mode=False)
     assert type(exc_n1.value) is click.BadParameter
-    _tm.obs(81, ())
+    _tm.obs(87, ())
 
 def test_c015():
 
@@ -445,27 +451,27 @@ def test_c015():
     @click.option('--item', type=click.Tuple([int, click.Choice(['a', 'b']), float]))
     def cmd(item):
         pass
-    with _tm.raises(82) as exc:
+    with _tm.raises(88) as exc:
         cmd.main(['--item', 'bad_int', 'z', 'bad_float'], standalone_mode=False)
     errs = exc.value.errors
-    _tm.obs(83, (len(errs), errs[0].format_message(), errs[1].format_message(), errs[2].format_message()))
+    _tm.obs(89, (len(errs), errs[0].format_message(), errs[1].format_message(), errs[2].format_message()))
     for e in errs:
         assert isinstance(e, click.BadParameter)
-        _tm.obs(84, (e.param, e.ctx))
-    with _tm.raises(85) as exc_one:
+        _tm.obs(90, (e.param, e.ctx))
+    with _tm.raises(91) as exc_one:
         cmd.main(['--item', '7', 'z', '1.5'], standalone_mode=False)
     assert type(exc_one.value) is click.BadParameter
     ctx = click.Context(cmd, collect_errors=True)
     tup = click.Tuple([int, click.Choice(['a', 'b']), float])
-    with _tm.raises(86) as exc_len:
+    with _tm.raises(92) as exc_len:
         tup.convert(('1',), None, ctx)
     assert type(exc_len.value) is click.BadParameter
-    _tm.obs(87, (exc_len.value.format_message(),))
+    _tm.obs(93, (exc_len.value.format_message(),))
     ctx_off = click.Context(cmd, collect_errors=False)
-    with _tm.raises(88) as exc_off:
+    with _tm.raises(94) as exc_off:
         tup.convert(('bad_int', 'z', 'bad_float'), None, ctx_off)
     assert type(exc_off.value) is click.BadParameter
-    _tm.obs(89, ())
+    _tm.obs(95, ())
 
 def test_c016():
 
@@ -474,13 +480,14 @@ def test_c016():
     @click.option('--token', prompt='Token', required=True)
     def cmd(pair, token):
         pass
-    with _tm.raises(90) as exc_single:
+    with _tm.raises(96) as exc_single:
         cmd.main(['--pair', 'bad', 'a', '--token', 'secret'], standalone_mode=False)
     assert type(exc_single.value) is click.BadParameter
-    with _tm.raises(91) as exc_multi:
+    with _tm.raises(97) as exc_multi:
         cmd.main(['--pair', 'bad1', 'z1', '--pair', '5', 'z2', '--token', 'secret'], standalone_mode=False)
     msgs = [e.format_message() for e in exc_multi.value.errors]
-    _tm.obs(92, (len(msgs), msgs[0], msgs[1], msgs))
+    _tm.obs(98, (len(msgs), msgs[0], msgs[1], msgs))
+    _tm.obs(99, ())
 
 def test_c017():
 
@@ -488,23 +495,23 @@ def test_c017():
     @click.option('--port', type=int)
     def cmd(port):
         pass
-    with _tm.raises(93) as exc1:
+    with _tm.raises(100) as exc1:
         cmd.main(['--port', 'bad', 'one'], standalone_mode=False)
-    _tm.obs(94, (len(exc1.value.errors), exc1.value.errors[1].format_message()))
-    with _tm.raises(95) as exc2:
+    _tm.obs(101, (len(exc1.value.errors), exc1.value.errors[1].format_message()))
+    with _tm.raises(102) as exc2:
         cmd.main(['--port', 'bad', 'one', 'two'], standalone_mode=False)
-    _tm.obs(96, (len(exc2.value.errors), exc2.value.errors[1].format_message()))
+    _tm.obs(103, (len(exc2.value.errors), exc2.value.errors[1].format_message()))
 
     @click.command(context_settings={'collect_errors': True, 'allow_extra_args': True})
     @click.option('--a', type=int)
     @click.option('--b', type=int)
     def allow_cmd(a, b):
         pass
-    with _tm.raises(97) as exc3:
+    with _tm.raises(104) as exc3:
         allow_cmd.main(['--a', 'bad1', '--b', 'bad2', 'extra1', 'extra2'], standalone_mode=False)
-    _tm.obs(98, (len(exc3.value.errors),))
+    _tm.obs(105, (len(exc3.value.errors),))
     assert not any(('extra argument' in e.format_message() for e in exc3.value.errors))
-    _tm.obs(99, ())
+    _tm.obs(106, ())
 
 def test_c018():
 
@@ -516,11 +523,11 @@ def test_c018():
         click.echo(f'{port}|{req_tok}|{opt_tok}')
     runner = CliRunner()
     res_ok = runner.invoke(cmd, ['--port', '443'], input='sec1\nopt2\n')
-    _tm.obs(100, (res_ok.exit_code, res_ok.output))
+    _tm.obs(107, (res_ok.exit_code, res_ok.output))
     res_param_err = runner.invoke(cmd, ['--port', 'bad'], input='')
-    _tm.obs(101, (res_param_err.exit_code, res_param_err.output))
+    _tm.obs(108, (res_param_err.exit_code, res_param_err.output))
     res_parser_err = runner.invoke(cmd, ['--unknown'], input='')
-    _tm.obs(102, (res_parser_err.exit_code, res_parser_err.output))
+    _tm.obs(109, (res_parser_err.exit_code, res_parser_err.output))
 
     @click.command(context_settings={'collect_errors': True})
     @click.option('--port', type=int)
@@ -528,7 +535,8 @@ def test_c018():
     def cmd_opt_prompt(port, secret):
         pass
     res_flag_prompt = runner.invoke(cmd_opt_prompt, ['--unknown', '--port', 'bad', '--secret'], input='')
-    _tm.obs(103, (res_flag_prompt.exit_code, res_flag_prompt.output))
+    _tm.obs(110, (res_flag_prompt.exit_code, res_flag_prompt.output))
+    _tm.obs(111, ())
 
 def test_c019():
 
@@ -539,10 +547,11 @@ def test_c019():
     def cmd(port, host, pair):
         pass
     ctx = cmd.make_context('cmd', ['--unknown', '--port', 'bad', '--pair', 'x', 'y', 'extra'], resilient_parsing=True)
-    _tm.obs(104, (ctx.collect_errors, ctx.resilient_parsing, ctx.params['port']))
+    _tm.obs(112, (ctx.collect_errors, ctx.resilient_parsing, ctx.params['port']))
     sc = ShellComplete(cmd, {'collect_errors': True}, 'cmd', '_CMD_COMPLETE')
     completions = sc.get_completions(['--unknown', '--port', 'bad'], '--h')
     assert any((item.value == '--host' for item in completions))
+    _tm.obs(113, ())
 
 def test_c020():
 
@@ -552,24 +561,25 @@ def test_c020():
     @click.option('-v', is_flag=True)
     def serve(port, host, v):
         click.echo(f'{host}:{port}')
-    with _tm.raises(105) as exc:
+    with _tm.raises(114) as exc:
         serve.main(['-xvy', '--port', 'abc', 'extra'], standalone_mode=False)
-    _tm.obs(106, (len(exc.value.errors),))
+    _tm.obs(115, (len(exc.value.errors),))
     runner = CliRunner()
     res = runner.invoke(serve, ['-xvy', '--port', 'abc', 'extra'])
-    _tm.obs(107, (res.exit_code, res.output))
+    _tm.obs(116, (res.exit_code, res.output))
+    _tm.obs(117, ())
 
 def test_c021():
     assert click.MultiUsageError is click.exceptions.MultiUsageError
     assert issubclass(click.MultiUsageError, click.UsageError)
-    _tm.obs(108, (click.MultiUsageError.exit_code,))
-    with _tm.raises(109):
+    _tm.obs(118, (click.MultiUsageError.exit_code,))
+    with _tm.raises(119):
         click.MultiUsageError([])
-    with _tm.raises(110):
+    with _tm.raises(120):
         click.MultiUsageError(())
-    with _tm.raises(111):
+    with _tm.raises(121):
         click.MultiUsageError([click.UsageError('ok'), ValueError('nope')])
-    with _tm.raises(112):
+    with _tm.raises(122):
         click.MultiUsageError([click.ClickException('not a usage error')])
 
     @click.command('app')
@@ -588,7 +598,8 @@ def test_c021():
     err_explicit_ctx = click.MultiUsageError([e1, e2], ctx=ctx2)
     assert err_explicit_ctx.ctx is ctx2
     err_no_ctx = click.MultiUsageError([e2])
-    _tm.obs(113, (err_no_ctx.ctx,))
+    _tm.obs(123, (err_no_ctx.ctx,))
+    _tm.obs(124, ())
 
 def test_c022():
 
@@ -599,15 +610,16 @@ def test_c022():
     e1 = click.UsageError('alpha problem', ctx=ctx)
     e2 = click.UsageError('beta problem', ctx=ctx)
     err_with_ctx = click.MultiUsageError([e1, e2], ctx=ctx)
-    _tm.obs(114, (err_with_ctx.format_message(),))
+    _tm.obs(125, (err_with_ctx.format_message(),))
     buf = io.StringIO()
     err_with_ctx.show(file=buf)
     out = buf.getvalue()
-    _tm.obs(115, (out,))
+    _tm.obs(126, (out,))
     err_no_ctx = click.MultiUsageError([click.UsageError('only one'), click.UsageError('only two')])
     buf_no_ctx = io.StringIO()
     err_no_ctx.show(file=buf_no_ctx)
-    _tm.obs(116, (buf_no_ctx.getvalue(),))
+    _tm.obs(127, (buf_no_ctx.getvalue(),))
+    _tm.obs(128, ())
 
 def test_c023():
 
@@ -622,10 +634,11 @@ def test_c023():
     @click.option('--eager', is_flag=True, is_eager=True, callback=eager_err)
     def cmd(first, second, third, eager):
         pass
-    with _tm.raises(117) as exc:
+    with _tm.raises(129) as exc:
         cmd.main(['--third', 't1', 'bad_c', '--first', 'f1', 'extra_pos', '--bogus-a', '-xy', '--eager'], standalone_mode=False)
     msgs = [e.format_message() for e in exc.value.errors]
-    _tm.obs(118, (len(msgs), msgs[0], msgs[1], msgs))
+    _tm.obs(130, (len(msgs), msgs[0], msgs[1], msgs))
+    _tm.obs(131, ())
 
 def test_c024():
 
@@ -636,10 +649,11 @@ def test_c024():
     @click.option('--delta', required=True)
     def cmd(alpha, beta, gamma, delta):
         pass
-    with _tm.raises(119) as exc:
+    with _tm.raises(132) as exc:
         cmd.main(['--gamma', 'g_bad', '--alpha', 'a_bad', 'extra1', 'extra2'], standalone_mode=False)
     msgs = [e.format_message() for e in exc.value.errors]
-    _tm.obs(120, (len(msgs), msgs[0], msgs[1], msgs))
+    _tm.obs(133, (len(msgs), msgs[0], msgs[1], msgs))
+    _tm.obs(134, ())
 
 def test_c025():
 
@@ -647,10 +661,10 @@ def test_c025():
     @click.option('--port', type=int)
     def strict_cmd(port):
         pass
-    with _tm.raises(121) as exc_extra:
+    with _tm.raises(135) as exc_extra:
         strict_cmd.main(['unexpected'], standalone_mode=False)
     assert type(exc_extra.value) is click.UsageError
-    _tm.obs(122, (exc_extra.value.format_message(),))
+    _tm.obs(136, (exc_extra.value.format_message(),))
 
     @click.command(context_settings={'collect_errors': True})
     @click.option('--old', deprecated=True, default='d')
@@ -658,11 +672,12 @@ def test_c025():
         click.echo(f'old={old}')
     runner = CliRunner()
     res_def = runner.invoke(dep_cmd, [], color=True)
-    _tm.obs(123, (res_def.stderr, res_def.exit_code, res_def.stdout))
+    _tm.obs(137, (res_def.stderr, res_def.exit_code, res_def.stdout))
     res_map = runner.invoke(dep_cmd, [], default_map={'old': 'm'}, color=True)
-    _tm.obs(124, (res_map.stderr, res_map.exit_code, res_map.stdout))
+    _tm.obs(138, (res_map.stderr, res_map.exit_code, res_map.stdout))
     res_cli = runner.invoke(dep_cmd, ['--old', 'x'], color=True)
-    _tm.obs(125, (res_cli.stderr, res_cli.exit_code, res_cli.stdout))
+    _tm.obs(139, (res_cli.stderr, res_cli.exit_code, res_cli.stdout))
+    _tm.obs(140, ())
 
 def test_c026():
 
@@ -672,15 +687,16 @@ def test_c026():
     def cmd(port, host):
         pass
     ctx = click.Context(cmd, info_name='cmd', collect_errors=True)
-    with _tm.raises(126) as exc1:
+    with _tm.raises(141) as exc1:
         cmd.parse_args(ctx, ['--port'])
     assert [type(e) for e in exc1.value.errors] == [click.BadOptionUsage, click.MissingParameter]
-    with _tm.raises(127) as exc2:
+    with _tm.raises(142) as exc2:
         cmd.parse_args(ctx, ['--host', 'localhost'])
     assert type(exc2.value) is click.MissingParameter
-    _tm.obs(128, (exc2.value.param, exc2.value.param.name))
+    _tm.obs(143, (exc2.value.param, exc2.value.param.name))
     rest = cmd.parse_args(ctx, ['--port', '8080', '--host', 'localhost'])
-    _tm.obs(129, (rest, ctx.params['port'], ctx.params['host']))
+    _tm.obs(144, (rest, ctx.params['port'], ctx.params['host']))
+    _tm.obs(145, ())
 
 def test_c027():
 
@@ -708,34 +724,34 @@ def test_c027():
     vals_opt = cmd.params[0]
     pair_opt = cmd.params[1]
     ctx = click.Context(cmd, info_name='cmd', collect_errors=True)
-    with _tm.raises(130) as exc_m:
+    with _tm.raises(146) as exc_m:
         vals_opt.type_cast_value(ctx, ('bad1', 'pre'))
     e_unbound, e_prebound = exc_m.value.errors
     assert isinstance(e_unbound, click.BadParameter)
     assert e_unbound.ctx is ctx
     assert e_unbound.param is vals_opt
-    _tm.obs(131, (e_unbound.format_message(),))
+    _tm.obs(147, (e_unbound.format_message(),))
     assert isinstance(e_prebound, click.BadParameter)
     assert e_prebound.ctx is other_ctx
     assert e_prebound.param is other_param
-    with _tm.raises(132) as exc_m_one:
+    with _tm.raises(148) as exc_m_one:
         vals_opt.type_cast_value(ctx, ('bad1', 'ok'))
     assert type(exc_m_one.value) is click.BadParameter
     assert exc_m_one.value.ctx is ctx
     assert exc_m_one.value.param is vals_opt
-    with _tm.raises(133) as exc_t:
+    with _tm.raises(149) as exc_t:
         pair_opt.type.convert(('bad1', 'pre'), pair_opt, ctx)
     t_unbound, t_prebound = exc_t.value.errors
     assert t_unbound.ctx is ctx
     assert t_unbound.param is pair_opt
     assert t_prebound.ctx is other_ctx
     assert t_prebound.param is other_param
-    with _tm.raises(134) as exc_t_one:
+    with _tm.raises(150) as exc_t_one:
         pair_opt.type.convert(('bad1', 'ok'), pair_opt, ctx)
     assert type(exc_t_one.value) is click.BadParameter
     assert exc_t_one.value.ctx is ctx
     assert exc_t_one.value.param is pair_opt
-    _tm.obs(135, ())
+    _tm.obs(151, ())
 
 def test_c028():
 
@@ -747,8 +763,9 @@ def test_c028():
         click.echo(f'{port}|{secret}|{mode}')
     runner = CliRunner()
     res_prompt = runner.invoke(cmd, ['--port', '80', '--secret'], input='s3cr3t\n')
-    _tm.obs(136, (res_prompt.exit_code, res_prompt.output))
+    _tm.obs(152, (res_prompt.exit_code, res_prompt.output))
     res_flag = runner.invoke(cmd, ['--mode'], input='')
-    _tm.obs(137, (res_flag.exit_code, res_flag.output.strip()))
+    _tm.obs(153, (res_flag.exit_code, res_flag.output.strip()))
     ctx = cmd.make_context('cmd', ['--secret'], resilient_parsing=True)
-    _tm.obs(138, (ctx.params['secret'],))
+    _tm.obs(154, (ctx.params['secret'],))
+    _tm.obs(155, ())

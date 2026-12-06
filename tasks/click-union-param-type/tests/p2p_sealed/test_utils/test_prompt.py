@@ -23,12 +23,14 @@ def test_prompt_default_round_trips_through_type(capfd, monkeypatch):
     value = click.prompt('value', default=5, type=DoublingType())
     capfd.readouterr()
     _tm.obs(500001, (value,))
+    _tm.obs(500002, ())
 
 def test_prompt_default_validated_by_type(capfd, monkeypatch):
     monkeypatch.setattr(sys, 'stdin', StringIO('\n7\n'))
     value = click.prompt('value', default=100, type=click.IntRange(0, 10))
     capfd.readouterr()
-    _tm.obs(500002, (value,))
+    _tm.obs(500003, (value,))
+    _tm.obs(500004, ())
 
 @pytest.mark.skipif(WIN, reason='Different behavior on windows.')
 def test_prompts_abort(monkeypatch, capsys):
@@ -41,7 +43,8 @@ def test_prompts_abort(monkeypatch, capsys):
     except click.Abort:
         click.echo('interrupted')
     out, err = capsys.readouterr()
-    _tm.obs(500003, (out,))
+    _tm.obs(500005, (out,))
+    _tm.obs(500006, ())
 
 @pytest.mark.skipif(WIN, reason='Different behavior on windows.')
 @pytest.mark.parametrize(('call', 'expected_prompt'), [(lambda: click.prompt('Name'), 'Name: '), (lambda: click.prompt('Pw', hide_input=True), 'Pw: '), (lambda: click.prompt('IP', prompt_suffix='.'), 'IP.'), (lambda: click.confirm('OK'), 'OK [y/N]: ')], ids=['prompt', 'prompt-hidden', 'prompt-custom-suffix', 'confirm'])
@@ -54,8 +57,8 @@ def test_full_prompt_passed_to_readline(monkeypatch, call, expected_prompt):
     monkeypatch.setattr('click.termui.visible_prompt_func', capture)
     monkeypatch.setattr('click.termui.hidden_prompt_func', capture)
     call()
-    assert received == [expected_prompt]
-    _tm.obs(500004, ())
+    _tm.obs(500007, (received,))
+    _tm.obs(500008, ())
 
 def test_prompts_eof(runner):
 
@@ -64,4 +67,5 @@ def test_prompts_eof(runner):
         for _ in range(3):
             click.echo(click.prompt('', type=int))
     result = runner.invoke(echo, input='1\n2\n')
-    _tm.obs(500005, (result.exit_code,))
+    _tm.obs(500009, (result.exit_code,))
+    _tm.obs(500010, ())

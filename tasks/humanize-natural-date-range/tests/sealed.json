@@ -1,0 +1,265 @@
+{
+ "file": "tests/test_feature_natural_date_range.py",
+ "sites": {
+  "0": "__v[0] is True",
+  "1": "('naturalrange' in __v[0]) and ('naturalrange' in __v[1])",
+  "2": "(((((__v[0] == 'KEYWORD_ONLY') and (__v[1] == '\u2013')) and (__v[2] == 'KEYWORD_ONLY')) and (__v[3] is False)) and (__v[4] == 'KEYWORD_ONLY')) and (__v[5] is True)",
+  "3": "__raised(__v[0], ('TypeError',), None)",
+  "4": "True",
+  "5": "((((__v[0] == 'Mar 5, 2026') and (__v[1] == 'Mar 5')) and (__v[2] == 'Mar 5, 2026')) and (__v[3] == 'Mar 5')) and (__v[4] == 'Mar 5, 2026')",
+  "6": "True",
+  "7": "((((__v[0] == 'Mar 5\u201312, 2026') and (__v[1] == 'Mar 5\u201312')) and (__v[2] == 'Mar 5 \u2013 Apr 2, 2026')) and (__v[3] == 'Mar 5 \u2013 Apr 2')) and (__v[4] == 'Mar 5\u201312, 2026')",
+  "8": "True",
+  "9": "(__v[0] == 'Dec 28, 2025 \u2013 Jan 3, 2026') and (__v[1] == 'Dec 28, 2025 \u2013 Jan 3, 2026')",
+  "10": "__v[0] == f'{__v[1]} 1, 2026'",
+  "11": "True",
+  "12": "(((__v[0] == 'Mar 5, 2026, 09:00\u201317:30') and (__v[1] == 'Mar 5, 09:00\u201317:30')) and (__v[2] == 'Mar 5, 2026, 09:00')) and (__v[3] == 'Mar 5, 09:00')",
+  "13": "True",
+  "14": "((__v[0] == 'Mar 5, 2026, 09:00 \u2013 Mar 6, 2026, 17:30') and (__v[1] == 'Mar 5, 09:00 \u2013 Mar 6, 17:30')) and (__v[2] == 'Dec 31, 2025, 22:00 \u2013 Jan 1, 2026, 02:00')",
+  "15": "True",
+  "16": "__raised(__v[0], ('TypeError',), '^include_time requires datetime objects$')",
+  "17": "True",
+  "18": "__raised(__v[0], ('TypeError',), '^include_time requires datetime objects$')",
+  "19": "__raised(__v[0], ('TypeError',), '^include_time requires datetime objects$')",
+  "20": "True",
+  "21": "__raised(__v[0], ('ValueError',), '^end must not be earlier than start$')",
+  "22": "True",
+  "23": "__raised(__v[0], ('ValueError',), '^cannot mix timezone-aware and naive datetimes$')",
+  "24": "__v[0] == 'Mar 5, 2026, 09:00\u201317:30'",
+  "25": "True",
+  "26": "__v[0] is True",
+  "27": "__raised(__v[0], ('TypeError',), None)",
+  "28": "True",
+  "29": "((((__v[0] == 'Mar 5-12, 2026') and (__v[1] == 'Mar 5 - Apr 2, 2026')) and (__v[2] == 'Dec 28, 2025 to Jan 3, 2026')) and (__v[3] == 'Mar 5, 2026, 09:00-17:30')) and (__v[4] == 'Mar 5, 2026, 09:00 to Mar 6, 2026, 17:30')",
+  "30": "__raised(__v[0], ('ValueError',), '^separator must be a non-empty string$')",
+  "31": "True"
+ },
+ "sequences": {
+  "tests/test_feature_natural_date_range.py::test_r1_exports_and_keyword_only_signature": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "tests/test_feature_natural_date_range.py::test_r1_same_day_collapse_date_and_datetime": [
+   5,
+   6
+  ],
+  "tests/test_feature_natural_date_range.py::test_r2_cross_year_always_shows_both_years_and_all_months": [
+   9,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   10,
+   11
+  ],
+  "tests/test_feature_natural_date_range.py::test_r2_same_month_and_same_year_different_month_elision": [
+   7,
+   8
+  ],
+  "tests/test_feature_natural_date_range.py::test_r3_multi_day_and_cross_year_timestamps": [
+   14,
+   15
+  ],
+  "tests/test_feature_natural_date_range.py::test_r3_same_day_timestamps_and_minute_collapse": [
+   12,
+   13
+  ],
+  "tests/test_feature_natural_date_range.py::test_r4_include_time_with_one_plain_date_and_one_datetime_raises_type_error": [
+   18,
+   19,
+   20
+  ],
+  "tests/test_feature_natural_date_range.py::test_r4_include_time_with_plain_dates_raises_type_error": [
+   16,
+   17
+  ],
+  "tests/test_feature_natural_date_range.py::test_r5_end_earlier_than_start_raises_value_error": [
+   21,
+   21,
+   21,
+   21,
+   21,
+   22
+  ],
+  "tests/test_feature_natural_date_range.py::test_r5_mixed_aware_and_naive_datetimes_raise_value_error": [
+   23,
+   23,
+   23,
+   23,
+   24,
+   25
+  ],
+  "tests/test_feature_natural_date_range.py::test_r6_custom_separator_and_invalid_separator_validation": [
+   29,
+   30,
+   30,
+   30,
+   30,
+   31
+  ],
+  "tests/test_feature_natural_date_range.py::test_r6_non_date_inputs_raise_type_error[123-456]": [
+   26,
+   27,
+   28
+  ],
+  "tests/test_feature_natural_date_range.py::test_r6_non_date_inputs_raise_type_error[2026-03-05-end2]": [
+   26,
+   27,
+   28
+  ],
+  "tests/test_feature_natural_date_range.py::test_r6_non_date_inputs_raise_type_error[None-end0]": [
+   26,
+   27,
+   28
+  ],
+  "tests/test_feature_natural_date_range.py::test_r6_non_date_inputs_raise_type_error[start1-None]": [
+   26,
+   27,
+   28
+  ],
+  "tests/test_feature_natural_date_range.py::test_r6_non_date_inputs_raise_type_error[start3-2026-03-06]": [
+   26,
+   27,
+   28
+  ]
+ },
+ "sizes": {
+  "tests/test_feature_natural_date_range.py::test_r1_exports_and_keyword_only_signature": [
+   null,
+   [
+    [
+     301,
+     0
+    ],
+    [
+     92,
+     0
+    ]
+   ],
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_date_range.py::test_r1_same_day_collapse_date_and_datetime": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_date_range.py::test_r2_cross_year_always_shows_both_years_and_all_months": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_date_range.py::test_r2_same_month_and_same_year_different_month_elision": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_date_range.py::test_r3_multi_day_and_cross_year_timestamps": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_date_range.py::test_r3_same_day_timestamps_and_minute_collapse": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_date_range.py::test_r4_include_time_with_one_plain_date_and_one_datetime_raises_type_error": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_date_range.py::test_r4_include_time_with_plain_dates_raises_type_error": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_date_range.py::test_r5_end_earlier_than_start_raises_value_error": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_date_range.py::test_r5_mixed_aware_and_naive_datetimes_raise_value_error": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_date_range.py::test_r6_custom_separator_and_invalid_separator_validation": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_date_range.py::test_r6_non_date_inputs_raise_type_error[123-456]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_date_range.py::test_r6_non_date_inputs_raise_type_error[2026-03-05-end2]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_date_range.py::test_r6_non_date_inputs_raise_type_error[None-end0]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_date_range.py::test_r6_non_date_inputs_raise_type_error[start1-None]": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_natural_date_range.py::test_r6_non_date_inputs_raise_type_error[start3-2026-03-06]": [
+   null,
+   null,
+   null
+  ]
+ },
+ "params": {},
+ "names": {
+  "test_c001": "test_r1_exports_and_keyword_only_signature",
+  "test_c002": "test_r1_same_day_collapse_date_and_datetime",
+  "test_c003": "test_r2_same_month_and_same_year_different_month_elision",
+  "test_c004": "test_r2_cross_year_always_shows_both_years_and_all_months",
+  "test_c005": "test_r3_same_day_timestamps_and_minute_collapse",
+  "test_c006": "test_r3_multi_day_and_cross_year_timestamps",
+  "test_c007": "test_r4_include_time_with_plain_dates_raises_type_error",
+  "test_c008": "test_r4_include_time_with_one_plain_date_and_one_datetime_raises_type_error",
+  "test_c009": "test_r5_end_earlier_than_start_raises_value_error",
+  "test_c010": "test_r5_mixed_aware_and_naive_datetimes_raise_value_error",
+  "test_c011": "test_r6_non_date_inputs_raise_type_error",
+  "test_c012": "test_r6_custom_separator_and_invalid_separator_validation"
+ },
+ "asserts_total": 37,
+ "asserts_sealed": 36,
+ "raises_total": 8,
+ "raises_sealed": 8,
+ "asserts_open_with_literals": 0,
+ "tests_without_sealed_check": []
+}

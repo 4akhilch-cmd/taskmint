@@ -1,0 +1,483 @@
+{
+ "file": "tests/test_feature_naturaltime_cutoff_and_validation.py",
+ "sites": {
+  "0": "True",
+  "1": "((((('max_delta' in __v[0]) and ('fallback_format' in __v[1])) and (__v[2] == 'KEYWORD_ONLY')) and (__v[3] is None)) and (__v[4] == 'KEYWORD_ONLY')) and (__v[5] == '%b %d, %Y')",
+  "2": "__raised(__v[0], ('TypeError',), None)",
+  "3": "True",
+  "4": "__raised(__v[0], ('ValueError',), '^max_delta must be a positive finite duration$')",
+  "5": "True",
+  "6": "'max_delta' in __v[0]",
+  "7": "__raised(__v[0], ('TypeError',), None)",
+  "8": "True",
+  "9": "(((__v[0] == '2026-06-15') and (__v[1] == '2026-06-15 11:59:50')) and (__v[2] == '2026-06-15')) and (__v[3] == '10 seconds ago')",
+  "10": "True",
+  "11": "(((((__v[0] == '3 days ago') and (__v[1] == '6 days ago')) and (__v[2] == '3 days from now')) and (__v[3] == 'Jun 08, 2026')) and (__v[4] == 'Jun 22, 2026')) and (__v[5] == '2026-06-25')",
+  "12": "True",
+  "13": "(((__v[0] == '2026-06-05') and (__v[1] == '2026-06-25')) and (__v[2] == '3 days ago')) and (__v[3] == '3 days from now')",
+  "14": "True",
+  "15": "(((__v[0] == '2026-06-05') and (__v[1] == '2026-06-25')) and (__v[2] == '3 days from now')) and (__v[3] == 'not-a-date')",
+  "16": "True",
+  "17": "(__v[0] == '2026-01-10 23:30') and (__v[1] == '2 hours ago')",
+  "18": "True",
+  "19": "(((__v[0] == '2026-06-05') and (__v[1] == '2026-06-25')) and (__v[2] == '2026-06-25')) and (__v[3] == '2026-06-05')",
+  "20": "True",
+  "21": "((__v[0] == 'Jun 01, 2026') and (__v[1] == '3 days ago')) and (__v[2] == 'Jun 01, 2026')",
+  "22": "True",
+  "23": "__raised(__v[0], ('ValueError',), '^value must be finite$')",
+  "24": "True",
+  "25": "__raised(__v[0], ('ValueError',), '^cannot mix timezone-aware and naive datetimes$')",
+  "26": "True",
+  "27": "True",
+  "28": "__v[0] == '2026-05-16'",
+  "29": "True",
+  "30": "__raised(__v[0], ('ValueError',), '^fallback_format must be a non-empty string$')",
+  "31": "True",
+  "32": "__raised(__v[0], ('ValueError',), '^fallback_format must be a non-empty string$')",
+  "33": "True"
+ },
+ "sequences": {
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r1_default_max_delta_none_preserves_existing_behavior": [
+   0
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r1_new_params_keyword_only_with_defaults": [
+   1,
+   2,
+   3
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_invalid_type_max_delta_raises_type_error[7]": [
+   6,
+   7,
+   8
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_invalid_type_max_delta_raises_type_error[7d]": [
+   6,
+   7,
+   8
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_invalid_type_max_delta_raises_type_error[bad_type2]": [
+   6,
+   7,
+   8
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_invalid_type_max_delta_raises_type_error[bad_type3]": [
+   6,
+   7,
+   8
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_invalid_type_max_delta_raises_type_error[bad_type4]": [
+   6,
+   7,
+   8
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[-0.5]": [
+   4,
+   5
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[-1]": [
+   4,
+   5
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[-inf]": [
+   4,
+   5
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[0]": [
+   4,
+   5
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[False]": [
+   4,
+   5
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[True]": [
+   4,
+   5
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[bad_max_delta3]": [
+   4,
+   5
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[bad_max_delta4]": [
+   4,
+   5
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[bad_max_delta5]": [
+   4,
+   5
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[inf]": [
+   4,
+   5
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[nan]": [
+   4,
+   5
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_valid_positive_timedelta_int_and_float_max_delta": [
+   9,
+   10
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r3_datetime_below_equal_and_above_cutoff_past_and_future": [
+   11,
+   12
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r3_numeric_seconds_and_unconvertible_passthrough": [
+   15,
+   16
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r3_timedelta_past_and_future_ignores_future_flag": [
+   13,
+   14
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r3_timezone_aware_datetime_preserves_target_wall_time": [
+   17,
+   18
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r4_when_none_resolves_naive_and_aware_datetime": [
+   21,
+   22
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r4_when_none_resolves_timedelta_and_numeric_against_current_time": [
+   19,
+   20
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r5_invalid_minimum_unit_rejected_even_on_fallback_path[bogus]": [
+   27
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r5_invalid_minimum_unit_rejected_even_on_fallback_path[days]": [
+   27
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r5_invalid_minimum_unit_rejected_even_on_fallback_path[hours]": [
+   27
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r5_invalid_minimum_unit_rejected_even_on_fallback_path[minutes]": [
+   27
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r5_mixed_timezone_aware_and_naive_datetimes_raise_value_error": [
+   25,
+   25,
+   25,
+   25,
+   26
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r5_non_finite_float_value_raises_value_error[-inf]": [
+   23,
+   24
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r5_non_finite_float_value_raises_value_error[inf]": [
+   23,
+   24
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r5_non_finite_float_value_raises_value_error[nan]": [
+   23,
+   24
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r5_valid_minimum_units_case_insensitive_with_max_delta": [
+   28,
+   28,
+   28,
+   29
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r6_empty_and_whitespace_fallback_format_raises_value_error[   ]": [
+   30,
+   30,
+   30,
+   31
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r6_empty_and_whitespace_fallback_format_raises_value_error[ ]": [
+   30,
+   30,
+   30,
+   31
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r6_empty_and_whitespace_fallback_format_raises_value_error[\\t\\n]": [
+   30,
+   30,
+   30,
+   31
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r6_empty_and_whitespace_fallback_format_raises_value_error[]": [
+   30,
+   30,
+   30,
+   31
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r6_non_string_fallback_format_raises_value_error[123]": [
+   32,
+   33
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r6_non_string_fallback_format_raises_value_error[None]": [
+   32,
+   33
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r6_non_string_fallback_format_raises_value_error[True]": [
+   32,
+   33
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r6_non_string_fallback_format_raises_value_error[bad_fmt2]": [
+   32,
+   33
+  ]
+ },
+ "sizes": {
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r1_default_max_delta_none_preserves_existing_behavior": [
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r1_new_params_keyword_only_with_defaults": [
+   [
+    [
+     85,
+     0
+    ],
+    [
+     85,
+     0
+    ],
+    [
+     14,
+     0
+    ],
+    [
+     4,
+     0
+    ],
+    [
+     14,
+     0
+    ],
+    [
+     11,
+     0
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_invalid_type_max_delta_raises_type_error[7]": [
+   [
+    [
+     85,
+     0
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_invalid_type_max_delta_raises_type_error[7d]": [
+   [
+    [
+     85,
+     0
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_invalid_type_max_delta_raises_type_error[bad_type2]": [
+   [
+    [
+     85,
+     0
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_invalid_type_max_delta_raises_type_error[bad_type3]": [
+   [
+    [
+     85,
+     0
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_invalid_type_max_delta_raises_type_error[bad_type4]": [
+   [
+    [
+     85,
+     0
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[-0.5]": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[-1]": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[-inf]": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[0]": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[False]": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[True]": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[bad_max_delta3]": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[bad_max_delta4]": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[bad_max_delta5]": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[inf]": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error[nan]": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r2_valid_positive_timedelta_int_and_float_max_delta": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r3_datetime_below_equal_and_above_cutoff_past_and_future": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r3_numeric_seconds_and_unconvertible_passthrough": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r3_timedelta_past_and_future_ignores_future_flag": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r3_timezone_aware_datetime_preserves_target_wall_time": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r4_when_none_resolves_naive_and_aware_datetime": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r4_when_none_resolves_timedelta_and_numeric_against_current_time": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r5_invalid_minimum_unit_rejected_even_on_fallback_path[bogus]": [
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r5_invalid_minimum_unit_rejected_even_on_fallback_path[days]": [
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r5_invalid_minimum_unit_rejected_even_on_fallback_path[hours]": [
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r5_invalid_minimum_unit_rejected_even_on_fallback_path[minutes]": [
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r5_mixed_timezone_aware_and_naive_datetimes_raise_value_error": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r5_non_finite_float_value_raises_value_error[-inf]": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r5_non_finite_float_value_raises_value_error[inf]": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r5_non_finite_float_value_raises_value_error[nan]": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r5_valid_minimum_units_case_insensitive_with_max_delta": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r6_empty_and_whitespace_fallback_format_raises_value_error[   ]": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r6_empty_and_whitespace_fallback_format_raises_value_error[ ]": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r6_empty_and_whitespace_fallback_format_raises_value_error[\\t\\n]": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r6_empty_and_whitespace_fallback_format_raises_value_error[]": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r6_non_string_fallback_format_raises_value_error[123]": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r6_non_string_fallback_format_raises_value_error[None]": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r6_non_string_fallback_format_raises_value_error[True]": [
+   null,
+   null
+  ],
+  "tests/test_feature_naturaltime_cutoff_and_validation.py::test_r6_non_string_fallback_format_raises_value_error[bad_fmt2]": [
+   null,
+   null
+  ]
+ },
+ "params": {},
+ "names": {
+  "test_c001": "test_r1_default_max_delta_none_preserves_existing_behavior",
+  "test_c002": "test_r1_new_params_keyword_only_with_defaults",
+  "test_c003": "test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error",
+  "test_c004": "test_r2_invalid_type_max_delta_raises_type_error",
+  "test_c005": "test_r2_valid_positive_timedelta_int_and_float_max_delta",
+  "test_c006": "test_r3_datetime_below_equal_and_above_cutoff_past_and_future",
+  "test_c007": "test_r3_timedelta_past_and_future_ignores_future_flag",
+  "test_c008": "test_r3_numeric_seconds_and_unconvertible_passthrough",
+  "test_c009": "test_r3_timezone_aware_datetime_preserves_target_wall_time",
+  "test_c010": "test_r4_when_none_resolves_timedelta_and_numeric_against_current_time",
+  "test_c011": "test_r4_when_none_resolves_naive_and_aware_datetime",
+  "test_c012": "test_r5_non_finite_float_value_raises_value_error",
+  "test_c013": "test_r5_mixed_timezone_aware_and_naive_datetimes_raise_value_error",
+  "test_c014": "test_r5_invalid_minimum_unit_rejected_even_on_fallback_path",
+  "test_c015": "test_r5_valid_minimum_units_case_insensitive_with_max_delta",
+  "test_c016": "test_r6_empty_and_whitespace_fallback_format_raises_value_error",
+  "test_c017": "test_r6_non_string_fallback_format_raises_value_error"
+ },
+ "asserts_total": 37,
+ "asserts_sealed": 35,
+ "raises_total": 8,
+ "raises_sealed": 7,
+ "asserts_open_with_literals": 0,
+ "tests_without_sealed_check": []
+}

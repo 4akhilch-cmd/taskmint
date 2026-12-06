@@ -1,142 +1,208 @@
 {
  "file": "tests/test_feature_choice_normalization_hint.py",
  "sites": {
-  "0": "(__v[0] is False) and (True)",
-  "1": "(__v[0] == \"'baz' is not one of 'foo', 'bar'.\") and (True)",
-  "2": "((__v[0] == \"'develp' is not one of 'develop', 'deploy'.\") and ('Did you mean' not in __v[0])) and (True)",
-  "3": "(((__v[0] == 2) and (\"'develp' is not one of 'develop', 'deploy'.\" in __v[1])) and ('Did you mean' not in __v[1])) and (True)",
-  "4": "(__v[0] == \"'devalop' is not one of 'develop', 'deploy'. Did you mean 'develop'?\") and (True)",
-  "5": "(__v[0] == \"'fooo' is not one of 'bar', 'foo'. Did you mean 'foo'?\") and (True)",
-  "6": "(__v[0] == \"'fo' is not one of 'bar', 'foo'. Did you mean 'foo'?\") and (True)",
-  "7": "(__v[0] == \"'bac' is not one of 'abc', 'acb'.\") and (True)",
-  "8": "(__v[0] == \"'alph' is not one of 'beta', 'alpha'. Did you mean 'alpha'?\") and (True)",
-  "9": "(__v[0] == \"'alpa' is not one of 'alpha', 'beta'. Did you mean 'alpha'?\") and (True)",
-  "10": "(__v[0] == \"'develp' is not one of 'destroy', 'deploy', 'develop'. Did you mean 'develop'?\") and (True)",
-  "11": "((__v[0] == \"'hat' is not one of 'cat', 'bat'.\") and ('Did you mean' not in __v[0])) and (True)",
-  "12": "((__v[0] == \"'abxy' is not one of 'abcd', 'abce'.\") and ('Did you mean' not in __v[0])) and (True)",
-  "13": "((__v[0] == \"'abcxyz' is not one of 'abcdef', 'zzzzzz'.\") and ('Did you mean' not in __v[0])) and (True)",
-  "14": "((__v[0] == \"'quux' is not one of 'foo', 'bar'.\") and ('Did you mean' not in __v[0])) and (True)",
-  "15": "(__v[0] == \"'DEVELP' is not one of 'develop', 'deploy'. Did you mean 'develop'?\") and (True)",
-  "16": "(__v[0] == \"'FOOO' is not one of 'bar', 'foo'. Did you mean 'foo'?\") and (True)",
-  "17": "((__v[1] == 2) and (\"'develp' is not one of 'develop', 'deploy'. Did you mean 'develop'?\" in __v[0])) and (True)",
-  "18": "(((__v[1] == 2) and (\"'hat' is not one of 'cat', 'bat'.\" in __v[0])) and ('Did you mean' not in __v[0])) and (True)",
-  "19": "((__v[1] == 2) and (\"'develp' is not one of 'deploy', 'develop'. Did you mean 'develop'?\" in __v[0])) and (True)",
-  "20": "(__v[0] is True) and (True)",
-  "21": "((__v[0] == \"'' is not one of 'abcdef', 'ghijkl'.\") and ('Did you mean' not in __v[0])) and (True)",
-  "22": "(__v[0] == \"'hxllo' is not 'hello'. Did you mean 'hello'?\") and (True)",
-  "23": "(__v[0] == \"'alxa' is not one of 'omega', 'alpha'. Did you mean 'alpha'?\") and (True)",
-  "24": "(__v[0] == \"'abcdxy' is not one of 'abcdef', 'abxxxx'. Did you mean 'abcdef'?\") and (True)",
-  "25": "(__v[0] == '\\'its\\' is not one of \"it\\'s\", \\'xyz\\'. Did you mean \"it\\'s\"?') and (True)",
-  "26": "(__v[0].endswith(\" Did you mean 'a'?\")) and (True)",
-  "27": "(__v[0] == \"'dry_run_nw' is not one of 'apply', 'dry-run-now'. Did you mean 'dry-run-now'?\") and (True)",
-  "28": "(((__v[0] == {'param_type': 'Choice', 'name': 'choice', 'choices': ('develop', 'deploy'), 'case_sensitive': True}) and (__v[1] == {'param_type': 'Choice', 'name': 'choice', 'choices': ('develop', 'deploy'), 'case_sensitive': True})) and (__v[2] == {'param_type': 'Choice', 'name': 'choice', 'choices': ('develop', 'deploy'), 'case_sensitive': True})) and (True)",
-  "29": "((('[i18n]' in __v[0]) and (\"Did you mean 'develop'?\" in __v[0])) and (any(('Did you mean' in c and 'develop' not in c for c in __v[1])))) and (True)",
-  "30": "(__v[0] == \"'stagng' is not one of 'stage', 'staging'. Did you mean 'staging'?\") and (True)",
-  "31": "(__v[0] == \"'dry_rn' is not one of 'dry-run', 'apply'. Did you mean 'dry-run'?\") and (True)"
+  "0": "__v[0] is False",
+  "1": "True",
+  "2": "__v[0] == \"'baz' is not one of 'foo', 'bar'.\"",
+  "3": "True",
+  "4": "(__v[0] == \"'develp' is not one of 'develop', 'deploy'.\") and ('Did you mean' not in __v[0])",
+  "5": "True",
+  "6": "((__v[0] == 2) and (\"'develp' is not one of 'develop', 'deploy'.\" in __v[1])) and ('Did you mean' not in __v[1])",
+  "7": "True",
+  "8": "__v[0] == \"'devalop' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"",
+  "9": "True",
+  "10": "__v[0] == \"'fooo' is not one of 'bar', 'foo'. Did you mean 'foo'?\"",
+  "11": "True",
+  "12": "__v[0] == \"'fo' is not one of 'bar', 'foo'. Did you mean 'foo'?\"",
+  "13": "True",
+  "14": "__v[0] == \"'bac' is not one of 'abc', 'acb'.\"",
+  "15": "True",
+  "16": "__v[0] == \"'alph' is not one of 'beta', 'alpha'. Did you mean 'alpha'?\"",
+  "17": "True",
+  "18": "__v[0] == \"'alpa' is not one of 'alpha', 'beta'. Did you mean 'alpha'?\"",
+  "19": "True",
+  "20": "__v[0] == \"'develp' is not one of 'destroy', 'deploy', 'develop'. Did you mean 'develop'?\"",
+  "21": "True",
+  "22": "(__v[0] == \"'hat' is not one of 'cat', 'bat'.\") and ('Did you mean' not in __v[0])",
+  "23": "True",
+  "24": "(__v[0] == \"'abxy' is not one of 'abcd', 'abce'.\") and ('Did you mean' not in __v[0])",
+  "25": "True",
+  "26": "(__v[0] == \"'abcxyz' is not one of 'abcdef', 'zzzzzz'.\") and ('Did you mean' not in __v[0])",
+  "27": "True",
+  "28": "(__v[0] == \"'quux' is not one of 'foo', 'bar'.\") and ('Did you mean' not in __v[0])",
+  "29": "True",
+  "30": "__v[0] == \"'DEVELP' is not one of 'develop', 'deploy'. Did you mean 'develop'?\"",
+  "31": "True",
+  "32": "__v[0] == \"'FOOO' is not one of 'bar', 'foo'. Did you mean 'foo'?\"",
+  "33": "True",
+  "34": "(__v[1] == 2) and (\"'develp' is not one of 'develop', 'deploy'. Did you mean 'develop'?\" in __v[0])",
+  "35": "True",
+  "36": "((__v[1] == 2) and (\"'hat' is not one of 'cat', 'bat'.\" in __v[0])) and ('Did you mean' not in __v[0])",
+  "37": "True",
+  "38": "(__v[1] == 2) and (\"'develp' is not one of 'deploy', 'develop'. Did you mean 'develop'?\" in __v[0])",
+  "39": "True",
+  "40": "__v[0] is True",
+  "41": "True",
+  "42": "(__v[0] == \"'' is not one of 'abcdef', 'ghijkl'.\") and ('Did you mean' not in __v[0])",
+  "43": "True",
+  "44": "__v[0] == \"'hxllo' is not 'hello'. Did you mean 'hello'?\"",
+  "45": "True",
+  "46": "__v[0] == \"'alxa' is not one of 'omega', 'alpha'. Did you mean 'alpha'?\"",
+  "47": "True",
+  "48": "__v[0] == \"'abcdxy' is not one of 'abcdef', 'abxxxx'. Did you mean 'abcdef'?\"",
+  "49": "True",
+  "50": "__v[0] == '\\'its\\' is not one of \"it\\'s\", \\'xyz\\'. Did you mean \"it\\'s\"?'",
+  "51": "True",
+  "52": "__v[0].endswith(\" Did you mean 'a'?\")",
+  "53": "True",
+  "54": "__v[0] == \"'dry_run_nw' is not one of 'apply', 'dry-run-now'. Did you mean 'dry-run-now'?\"",
+  "55": "True",
+  "56": "((__v[0] == {'param_type': 'Choice', 'name': 'choice', 'choices': ('develop', 'deploy'), 'case_sensitive': True}) and (__v[1] == {'param_type': 'Choice', 'name': 'choice', 'choices': ('develop', 'deploy'), 'case_sensitive': True})) and (__v[2] == {'param_type': 'Choice', 'name': 'choice', 'choices': ('develop', 'deploy'), 'case_sensitive': True})",
+  "57": "True",
+  "58": "(('[i18n]' in __v[0]) and (\"Did you mean 'develop'?\" in __v[0])) and (any(('Did you mean' in c and 'develop' not in c for c in __v[1])))",
+  "59": "True",
+  "60": "__v[0] == \"'stagng' is not one of 'stage', 'staging'. Did you mean 'staging'?\"",
+  "61": "True",
+  "62": "__v[0] == \"'dry_rn' is not one of 'dry-run', 'apply'. Did you mean 'dry-run'?\"",
+  "63": "True"
  },
  "sequences": {
   "tests/test_feature_choice_normalization_hint.py::test_r1_default_suggest_false_attribute": [
-   0
-  ],
-  "tests/test_feature_choice_normalization_hint.py::test_r1_explicit_false_message_unchanged": [
+   0,
    1
   ],
-  "tests/test_feature_choice_normalization_hint.py::test_r1_false_cli_message_unchanged": [
+  "tests/test_feature_choice_normalization_hint.py::test_r1_explicit_false_message_unchanged": [
+   2,
    3
   ],
-  "tests/test_feature_choice_normalization_hint.py::test_r1_false_no_suggestion_even_for_close_match": [
-   2
-  ],
-  "tests/test_feature_choice_normalization_hint.py::test_r1_to_info_dict_unchanged": [
-   28
-  ],
-  "tests/test_feature_choice_normalization_hint.py::test_r2_single_deletion_suggests": [
-   6
-  ],
-  "tests/test_feature_choice_normalization_hint.py::test_r2_single_insertion_suggests": [
-   5
-  ],
-  "tests/test_feature_choice_normalization_hint.py::test_r2_single_substitution_suggests": [
-   4
-  ],
-  "tests/test_feature_choice_normalization_hint.py::test_r2_transposition_not_used": [
+  "tests/test_feature_choice_normalization_hint.py::test_r1_false_cli_message_unchanged": [
+   6,
    7
   ],
-  "tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_beats_distance_two": [
-   30
+  "tests/test_feature_choice_normalization_hint.py::test_r1_false_no_suggestion_even_for_close_match": [
+   4,
+   5
   ],
-  "tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_insertion_suggestion": [
-   9
+  "tests/test_feature_choice_normalization_hint.py::test_r1_to_info_dict_unchanged": [
+   56,
+   57
   ],
-  "tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_suggestion": [
-   8
-  ],
-  "tests/test_feature_choice_normalization_hint.py::test_r3_single_choice_distance_one": [
-   22
-  ],
-  "tests/test_feature_choice_normalization_hint.py::test_r3_suggest_attribute_true": [
-   20
-  ],
-  "tests/test_feature_choice_normalization_hint.py::test_r3_suggestion_rendered_with_repr": [
-   25
-  ],
-  "tests/test_feature_choice_normalization_hint.py::test_r3_suggestion_suffix_uses_gettext": [
-   29
-  ],
-  "tests/test_feature_choice_normalization_hint.py::test_r3_true_distance_two_suggests": [
-   23
-  ],
-  "tests/test_feature_choice_normalization_hint.py::test_r3_unique_minimum_among_multiple": [
-   10
-  ],
-  "tests/test_feature_choice_normalization_hint.py::test_r3_unique_minimum_at_two_with_runner_up_at_three": [
-   24
-  ],
-  "tests/test_feature_choice_normalization_hint.py::test_r4_duplicate_normalized_choices_count_once": [
-   26
-  ],
-  "tests/test_feature_choice_normalization_hint.py::test_r4_tie_at_distance_two_no_suggestion": [
-   12
-  ],
-  "tests/test_feature_choice_normalization_hint.py::test_r4_tie_no_suggestion": [
-   11
-  ],
-  "tests/test_feature_choice_normalization_hint.py::test_r5_distance_three_no_suggestion": [
+  "tests/test_feature_choice_normalization_hint.py::test_r2_single_deletion_suggests": [
+   12,
    13
   ],
-  "tests/test_feature_choice_normalization_hint.py::test_r5_empty_input_no_suggestion": [
-   21
+  "tests/test_feature_choice_normalization_hint.py::test_r2_single_insertion_suggests": [
+   10,
+   11
   ],
-  "tests/test_feature_choice_normalization_hint.py::test_r5_far_off_no_suggestion": [
-   14
+  "tests/test_feature_choice_normalization_hint.py::test_r2_single_substitution_suggests": [
+   8,
+   9
   ],
-  "tests/test_feature_choice_normalization_hint.py::test_r6_case_insensitive_exact_example": [
+  "tests/test_feature_choice_normalization_hint.py::test_r2_transposition_not_used": [
+   14,
    15
   ],
-  "tests/test_feature_choice_normalization_hint.py::test_r6_case_insensitive_suggestion_uses_normalized_choice": [
-   16
+  "tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_beats_distance_two": [
+   60,
+   61
   ],
-  "tests/test_feature_choice_normalization_hint.py::test_r6_token_normalize_func_applied": [
-   27
-  ],
-  "tests/test_feature_choice_normalization_hint.py::test_r6_token_normalize_func_applied_to_choices": [
-   31
-  ],
-  "tests/test_feature_choice_normalization_hint.py::test_r7_cli_argument_suggestion": [
+  "tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_insertion_suggestion": [
+   18,
    19
   ],
+  "tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_suggestion": [
+   16,
+   17
+  ],
+  "tests/test_feature_choice_normalization_hint.py::test_r3_single_choice_distance_one": [
+   44,
+   45
+  ],
+  "tests/test_feature_choice_normalization_hint.py::test_r3_suggest_attribute_true": [
+   40,
+   41
+  ],
+  "tests/test_feature_choice_normalization_hint.py::test_r3_suggestion_rendered_with_repr": [
+   50,
+   51
+  ],
+  "tests/test_feature_choice_normalization_hint.py::test_r3_suggestion_suffix_uses_gettext": [
+   58,
+   59
+  ],
+  "tests/test_feature_choice_normalization_hint.py::test_r3_true_distance_two_suggests": [
+   46,
+   47
+  ],
+  "tests/test_feature_choice_normalization_hint.py::test_r3_unique_minimum_among_multiple": [
+   20,
+   21
+  ],
+  "tests/test_feature_choice_normalization_hint.py::test_r3_unique_minimum_at_two_with_runner_up_at_three": [
+   48,
+   49
+  ],
+  "tests/test_feature_choice_normalization_hint.py::test_r4_duplicate_normalized_choices_count_once": [
+   52,
+   53
+  ],
+  "tests/test_feature_choice_normalization_hint.py::test_r4_tie_at_distance_two_no_suggestion": [
+   24,
+   25
+  ],
+  "tests/test_feature_choice_normalization_hint.py::test_r4_tie_no_suggestion": [
+   22,
+   23
+  ],
+  "tests/test_feature_choice_normalization_hint.py::test_r5_distance_three_no_suggestion": [
+   26,
+   27
+  ],
+  "tests/test_feature_choice_normalization_hint.py::test_r5_empty_input_no_suggestion": [
+   42,
+   43
+  ],
+  "tests/test_feature_choice_normalization_hint.py::test_r5_far_off_no_suggestion": [
+   28,
+   29
+  ],
+  "tests/test_feature_choice_normalization_hint.py::test_r6_case_insensitive_exact_example": [
+   30,
+   31
+  ],
+  "tests/test_feature_choice_normalization_hint.py::test_r6_case_insensitive_suggestion_uses_normalized_choice": [
+   32,
+   33
+  ],
+  "tests/test_feature_choice_normalization_hint.py::test_r6_token_normalize_func_applied": [
+   54,
+   55
+  ],
+  "tests/test_feature_choice_normalization_hint.py::test_r6_token_normalize_func_applied_to_choices": [
+   62,
+   63
+  ],
+  "tests/test_feature_choice_normalization_hint.py::test_r7_cli_argument_suggestion": [
+   38,
+   39
+  ],
   "tests/test_feature_choice_normalization_hint.py::test_r7_cli_no_suggestion_on_tie": [
-   18
+   36,
+   37
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r7_cli_stderr_contains_suggestion": [
-   17
+   34,
+   35
   ]
  },
  "sizes": {
   "tests/test_feature_choice_normalization_hint.py::test_r1_default_suggest_false_attribute": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r1_explicit_false_message_unchanged": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r1_false_cli_message_unchanged": [
@@ -149,42 +215,55 @@
      133,
      4
     ]
-   ]
+   ],
+   null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r1_false_no_suggestion_even_for_close_match": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r1_to_info_dict_unchanged": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r2_single_deletion_suggests": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r2_single_insertion_suggests": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r2_single_substitution_suggests": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r2_transposition_not_used": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_beats_distance_two": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_insertion_suggestion": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r3_distance_one_suggestion": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r3_single_choice_distance_one": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r3_suggest_attribute_true": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r3_suggestion_rendered_with_repr": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r3_suggestion_suffix_uses_gettext": [
@@ -197,45 +276,59 @@
      28,
      0
     ]
-   ]
+   ],
+   null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r3_true_distance_two_suggests": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r3_unique_minimum_among_multiple": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r3_unique_minimum_at_two_with_runner_up_at_three": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r4_duplicate_normalized_choices_count_once": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r4_tie_at_distance_two_no_suggestion": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r4_tie_no_suggestion": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r5_distance_three_no_suggestion": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r5_empty_input_no_suggestion": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r5_far_off_no_suggestion": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r6_case_insensitive_exact_example": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r6_case_insensitive_suggestion_uses_normalized_choice": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r6_token_normalize_func_applied": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r6_token_normalize_func_applied_to_choices": [
+   null,
    null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r7_cli_argument_suggestion": [
@@ -252,7 +345,8 @@
      185,
      4
     ]
-   ]
+   ],
+   null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r7_cli_no_suggestion_on_tie": [
    [
@@ -268,7 +362,8 @@
      123,
      4
     ]
-   ]
+   ],
+   null
   ],
   "tests/test_feature_choice_normalization_hint.py::test_r7_cli_stderr_contains_suggestion": [
    [
@@ -284,7 +379,8 @@
      157,
      4
     ]
-   ]
+   ],
+   null
   ]
  },
  "params": {},

@@ -25,6 +25,7 @@ def test_unset_sentinel():
 @pytest.mark.parametrize('duplicate', (copy.copy, copy.deepcopy, lambda value: pickle.loads(pickle.dumps(value))), ids=('copy', 'deepcopy', 'pickle'))
 def test_sentinel_duplication_preserves_identity(sentinel, duplicate):
     assert duplicate(sentinel) is sentinel
+    _tm.obs(510002, ())
 
 @pytest.mark.parametrize('duplicate', (copy.copy, copy.deepcopy, lambda value: pickle.loads(pickle.dumps(value))), ids=('copy', 'deepcopy', 'pickle'))
 def test_parameter_duplication(duplicate):
@@ -32,4 +33,5 @@ def test_parameter_duplication(duplicate):
     assert option.default is UNSET
     duplicated = duplicate(option)
     assert duplicated.default is UNSET
-    _tm.obs(510002, (duplicated.name,))
+    _tm.obs(510003, (duplicated.name,))
+    _tm.obs(510004, ())

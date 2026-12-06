@@ -110,7 +110,7 @@
    "after": null
   }
  ],
- "before_source": "review/REDTEAM_R10.md (independent red team, Gemini 4 Neon in Antigravity)",
+ "before_source": "review/REDTEAM_R10.md in this repo (independent red team, Gemini 4 Neon in Antigravity)",
  "after_source": "same attack scripts rerun on the current tasks: rerun_attacks_part2.log, final_attacks.log",
  "not_fixed": {
   "R10-P5c": "an in-process attacker that rebuilds the sealed map can forge regression checks; closing it needs an out-of-process verifier (documented, not fixed)",

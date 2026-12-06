@@ -11,3 +11,4 @@ def test_func_param_type_uses_value_error_message(error_message, expected):
     with _tm.raises(350000) as exc_info:
         func_type.convert('nope', None, None)
     _tm.obs(350001, (exc_info.value.message,))
+    _tm.obs(350002, ())

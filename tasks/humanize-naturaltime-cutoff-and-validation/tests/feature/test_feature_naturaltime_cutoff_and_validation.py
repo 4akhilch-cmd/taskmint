@@ -41,11 +41,11 @@ def test_r1_default_max_delta_none_preserves_existing_behavior():
 
 def test_r1_new_params_keyword_only_with_defaults():
     sig = inspect.signature(humanize.naturaltime)
-    assert "max_delta" in sig.parameters
-    assert "fallback_format" in sig.parameters
-    assert sig.parameters["max_delta"].kind is inspect.Parameter.KEYWORD_ONLY
+    assert "max_delta" in list(sig.parameters)
+    assert "fallback_format" in list(sig.parameters)
+    assert sig.parameters["max_delta"].kind.name == 'KEYWORD_ONLY'
     assert sig.parameters["max_delta"].default is None
-    assert sig.parameters["fallback_format"].kind is inspect.Parameter.KEYWORD_ONLY
+    assert sig.parameters["fallback_format"].kind.name == 'KEYWORD_ONLY'
     assert sig.parameters["fallback_format"].default == "%b %d, %Y"
 
     now = dt.datetime(2026, 6, 15, 12, 0, 0)
@@ -84,7 +84,7 @@ def test_r2_non_positive_bool_or_non_finite_max_delta_raises_value_error(bad_max
 
 @pytest.mark.parametrize("bad_type", ["7d", b"7", [10], (10,), object()])
 def test_r2_invalid_type_max_delta_raises_type_error(bad_type):
-    assert "max_delta" in inspect.signature(humanize.naturaltime).parameters
+    assert "max_delta" in list(inspect.signature(humanize.naturaltime).parameters)
     now = dt.datetime(2026, 6, 15, 12, 0, 0)
     with pytest.raises(TypeError):
         humanize.naturaltime(now, when=now, max_delta=bad_type)

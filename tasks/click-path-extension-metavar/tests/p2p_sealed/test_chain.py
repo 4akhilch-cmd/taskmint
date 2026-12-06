@@ -21,7 +21,8 @@ def test_basic_chaining(runner):
         click.echo('bdist called')
     result = runner.invoke(cli, ['bdist', 'sdist', 'bdist'])
     assert not result.exception
-    _tm.obs(130000, (result.output.splitlines(),))
+    _tm.obs(130000, (result.output, result.output.splitlines()))
+    _tm.obs(130001, ())
 
 @pytest.mark.parametrize(('args', 'expect'), [(['--help'], 'COMMAND1 [ARGS]... [COMMAND2 [ARGS]...]...'), (['--help'], 'ROOT HELP'), (['sdist', '--help'], 'SDIST HELP'), (['bdist', '--help'], 'BDIST HELP'), (['bdist', 'sdist', '--help'], 'SDIST HELP')])
 def test_chaining_help(runner, args, expect):
@@ -42,7 +43,8 @@ def test_chaining_help(runner, args, expect):
         click.echo('bdist called')
     result = runner.invoke(cli, args)
     assert not result.exception
-    _tm.obs(130001, (result.output,))
+    _tm.obs(130002, (result.output, result.output.splitlines()))
+    _tm.obs(130003, ())
 
 def test_chaining_with_options(runner):
 
@@ -61,7 +63,8 @@ def test_chaining_with_options(runner):
         click.echo(f'bdist called {format}')
     result = runner.invoke(cli, ['bdist', '--format=1', 'sdist', '--format=2'])
     assert not result.exception
-    _tm.obs(130002, (result.output.splitlines(),))
+    _tm.obs(130004, (result.output, result.output.splitlines()))
+    _tm.obs(130005, ())
 
 @pytest.mark.parametrize(('chain', 'expect'), [(False, '1'), (True, '[]')])
 def test_no_command_result_callback(runner, chain, expect):
@@ -74,7 +77,8 @@ def test_no_command_result_callback(runner, chain, expect):
     def process_result(result):
         click.echo(result, nl=False)
     result = runner.invoke(cli, [])
-    _tm.obs(130003, (result.output,))
+    _tm.obs(130006, (result.output, result.output.splitlines()))
+    _tm.obs(130007, ())
 
 def test_chaining_with_arguments(runner):
 
@@ -93,7 +97,8 @@ def test_chaining_with_arguments(runner):
         click.echo(f'bdist called {format}')
     result = runner.invoke(cli, ['bdist', '1', 'sdist', '2'])
     assert not result.exception
-    _tm.obs(130004, (result.output.splitlines(),))
+    _tm.obs(130008, (result.output, result.output.splitlines()))
+    _tm.obs(130009, ())
 
 @pytest.mark.parametrize(('args', 'input', 'expect'), [(['-f', '-'], 'foo\nbar', ['foo', 'bar']), (['-f', '-', 'strip'], 'foo \n bar', ['foo', 'bar']), (['-f', '-', 'strip', 'uppercase'], 'foo \n bar', ['FOO', 'BAR'])])
 def test_pipeline(runner, args, input, expect):
@@ -128,7 +133,8 @@ def test_pipeline(runner, args, input, expect):
         return processor
     result = runner.invoke(cli, args, input=input)
     assert not result.exception
-    _tm.obs(130005, (result.output.splitlines(),))
+    _tm.obs(130010, (result.output, result.output.splitlines()))
+    _tm.obs(130011, ())
 
 def test_args_and_chain(runner):
 
@@ -149,16 +155,17 @@ def test_args_and_chain(runner):
         debug()
     result = runner.invoke(cli, ['a', 'b', 'c'])
     assert not result.exception
-    _tm.obs(130006, (result.output.splitlines(),))
+    _tm.obs(130012, (result.output, result.output.splitlines()))
+    _tm.obs(130013, ())
 
 def test_group_arg_behavior(runner):
-    with _tm.raises(130007):
+    with _tm.raises(130014):
 
         @click.group(chain=True)
         @click.argument('forbidden', required=False)
         def bad_cli():
             pass
-    with _tm.raises(130008):
+    with _tm.raises(130015):
 
         @click.group(chain=True)
         @click.argument('forbidden', nargs=-1)
@@ -175,7 +182,8 @@ def test_group_arg_behavior(runner):
         click.echo('a')
     result = runner.invoke(cli, ['foo', 'a'])
     assert not result.exception
-    _tm.obs(130009, (result.output.splitlines(),))
+    _tm.obs(130016, (result.output, result.output.splitlines()))
+    _tm.obs(130017, ())
 
 @pytest.mark.xfail
 def test_group_chaining(runner):
@@ -201,4 +209,5 @@ def test_group_chaining(runner):
         debug()
     result = runner.invoke(cli, ['l1a', 'l2a', 'l1b'])
     assert not result.exception
-    _tm.obs(130010, (result.output.splitlines(),))
+    _tm.obs(130018, (result.output, result.output.splitlines()))
+    _tm.obs(130019, ())

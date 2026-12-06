@@ -42,6 +42,7 @@ def test_c003():
         _tm.obs(10, (g3.to_info_dict(ctx3)['chain_error_policy'],))
     cc = click.CommandCollection(chain=True, chain_error_policy='continue')
     _tm.obs(11, (cc.chain_error_policy,))
+    _tm.obs(12, ())
 
 def test_c004():
     runner = CliRunner()
@@ -59,9 +60,10 @@ def test_c004():
         assert callable(rb1) and callable(f2)
         ctx.exit(code)
     r1 = runner.invoke(cli, ['--code', '1'])
-    _tm.obs(12, (r1.exit_code, r1.output))
+    _tm.obs(13, (r1.exit_code, r1.output))
     r0 = runner.invoke(cli, ['--code', '0'])
-    _tm.obs(13, (r0.exit_code, r0.output))
+    _tm.obs(14, (r0.exit_code, r0.output))
+    _tm.obs(15, ())
 
 def test_c005():
     order = []
@@ -76,13 +78,14 @@ def test_c005():
         raise ValueError('rb boom')
     ctx.call_on_rollback(bad_rb)
     ctx.call_on_rollback(lambda: order.append('rb3'))
-    with _tm.raises(14):
+    with _tm.raises(16):
         with ctx:
             raise RuntimeError('orig')
-    _tm.obs(15, (order,))
+    _tm.obs(17, (order,))
     order.clear()
     ctx.close()
-    _tm.obs(16, (order,))
+    _tm.obs(18, (order,))
+    _tm.obs(19, ())
 
 def test_c006():
     called = []
@@ -90,19 +93,20 @@ def test_c006():
     ctx1 = click.Context(cmd)
     ctx1.call_on_rollback(lambda: called.append('rb1'))
     ctx1.close()
-    _tm.obs(17, (called,))
+    _tm.obs(20, (called,))
     ctx2 = click.Context(cmd)
     ctx2.call_on_rollback(lambda: called.append('rb2'))
-    with _tm.raises(18):
+    with _tm.raises(21):
         with ctx2:
             raise click.exceptions.Exit(0)
-    _tm.obs(19, (called,))
+    _tm.obs(22, (called,))
     ctx3 = click.Context(cmd)
     ctx3.call_on_rollback(lambda: called.append('rb3'))
-    with _tm.raises(20):
+    with _tm.raises(23):
         with ctx3:
             raise KeyboardInterrupt()
-    _tm.obs(21, (called,))
+    _tm.obs(24, (called,))
+    _tm.obs(25, ())
 
 def test_c007():
     order = []
@@ -120,7 +124,8 @@ def test_c007():
         ctx.call_on_rollback(lambda: order.append('sub_rb'))
         raise click.ClickException('sub failed')
     r = CliRunner().invoke(cli, ['sub'])
-    _tm.obs(22, (order, r.exit_code, r.output))
+    _tm.obs(26, (order, r.exit_code, r.output))
+    _tm.obs(27, ())
 
 def test_c008(tmp_path):
     order = []
@@ -140,7 +145,7 @@ def test_c008(tmp_path):
         except ValueError:
             order.append('caught')
     r = CliRunner().invoke(outer, [])
-    _tm.obs(23, (order, r.exit_code, r.output))
+    _tm.obs(28, (order, r.exit_code, r.output))
     from click.shell_completion import ShellComplete
     target = tmp_path / 'out.txt'
 
@@ -151,14 +156,15 @@ def test_c008(tmp_path):
     comp = ShellComplete(wr, {}, 'wr', '_WR_COMPLETE')
     comp.get_completions([str(target)], '')
     assert not target.exists()
-    _tm.obs(24, (list(tmp_path.iterdir()),))
+    _tm.obs(29, (list(tmp_path.iterdir()),))
     rb_called = []
     ctx = click.Context(wr, resilient_parsing=True)
     ctx.call_on_rollback(lambda: rb_called.append(True))
-    with _tm.raises(25):
+    with _tm.raises(30):
         with ctx:
             raise RuntimeError('boom')
-    _tm.obs(26, (rb_called,))
+    _tm.obs(31, (rb_called,))
+    _tm.obs(32, ())
 
 def test_c009(tmp_path):
     target = tmp_path / 'out.txt'
@@ -173,22 +179,23 @@ def test_c009(tmp_path):
         ctx.call_on_rollback(lambda: events.append(len(list(tmp_path.iterdir()))))
         raise click.ClickException('fail')
     r = CliRunner().invoke(cmd, [str(target)])
-    _tm.obs(27, (events, target.read_text(encoding='utf-8'), [p.name for p in tmp_path.iterdir()], r.exit_code, r.output))
+    _tm.obs(33, (events, target.read_text(encoding='utf-8'), [p.name for p in tmp_path.iterdir()], r.exit_code, r.output))
+    _tm.obs(34, ())
 
 def test_c010(tmp_path):
     for lazy in (False, True):
         target = tmp_path / f'f_{lazy}.txt'
         target.write_text('orig', encoding='utf-8')
-        with _tm.raises(28):
+        with _tm.raises(35):
             with click.open_file(str(target), 'w', atomic=True, lazy=lazy) as fh:
                 fh.write('partial')
                 raise RuntimeError('abort')
-        _tm.obs(29, (target.read_text(encoding='utf-8'),))
+        _tm.obs(36, (target.read_text(encoding='utf-8'),))
     committed = tmp_path / 'committed.txt'
     with click.open_file(str(committed), 'w', atomic=True) as fh:
         fh.write('ok')
         fh.close()
-    _tm.obs(30, (committed.read_text(encoding='utf-8'),))
+    _tm.obs(37, (committed.read_text(encoding='utf-8'),))
     never_dir = tmp_path / 'never'
     never_dir.mkdir()
     never_file = never_dir / 'absent.txt'
@@ -198,9 +205,10 @@ def test_c010(tmp_path):
     def cmd(out):
         raise click.ClickException('boom')
     r = CliRunner().invoke(cmd, [str(never_file)])
-    _tm.obs(31, (r.exit_code, r.output))
+    _tm.obs(38, (r.exit_code, r.output))
     assert not never_file.exists()
-    _tm.obs(32, (list(never_dir.iterdir()),))
+    _tm.obs(39, (list(never_dir.iterdir()),))
+    _tm.obs(40, ())
 
 def test_c011(tmp_path):
     f1 = tmp_path / 'f1.txt'
@@ -236,7 +244,8 @@ def test_c011(tmp_path):
         out.write('new2')
         return 20
     r = CliRunner().invoke(cli, ['s1', str(f1), 's2', str(f2)])
-    _tm.obs(33, (events, r.exit_code, r.output))
+    _tm.obs(41, (events, r.exit_code, r.output))
+    _tm.obs(42, ())
 
 def test_c012(tmp_path):
     f1 = tmp_path / 'f1.txt'
@@ -258,7 +267,8 @@ def test_c012(tmp_path):
         out.write('committed')
         return 1
     r = CliRunner().invoke(cli, ['s1', str(f1)])
-    _tm.obs(34, (f1.read_text(encoding='utf-8'), events, r.exit_code, r.output))
+    _tm.obs(43, (f1.read_text(encoding='utf-8'), events, r.exit_code, r.output))
+    _tm.obs(44, ())
 
 def test_c013(tmp_path):
     f1 = tmp_path / 'f1.txt'
@@ -295,9 +305,10 @@ def test_c013(tmp_path):
     def s3(out):
         events.append('s3_ran')
     r = CliRunner().invoke(cli, ['s1', str(f1), 's2', 's3', str(f3)])
-    _tm.obs(35, (f1.read_text(encoding='utf-8'), r.exit_code, r.output))
+    _tm.obs(45, (f1.read_text(encoding='utf-8'), r.exit_code, r.output))
     assert not f3.exists()
-    _tm.obs(36, ([p.name for p in tmp_path.iterdir()], events))
+    _tm.obs(46, ([p.name for p in tmp_path.iterdir()], events))
+    _tm.obs(47, ())
 
 def test_c014(tmp_path):
     f1 = tmp_path / 'f1.txt'
@@ -312,7 +323,8 @@ def test_c014(tmp_path):
     def s1(out):
         ran.append('s1')
     r = CliRunner().invoke(cli, ['s1', str(f1), 'nonexistent'])
-    _tm.obs(37, (ran, list(tmp_path.iterdir()), r.exit_code, r.output))
+    _tm.obs(48, (ran, list(tmp_path.iterdir()), r.exit_code, r.output))
+    _tm.obs(49, ())
 
 def test_c015(tmp_path):
     f1 = tmp_path / 'f1.txt'
@@ -345,7 +357,8 @@ def test_c015(tmp_path):
     def s3():
         events.append('s3')
     r = CliRunner().invoke(cli, ['s1', str(f1), 's2', 's3'])
-    _tm.obs(38, (f1.read_text(encoding='utf-8'), events, r.exit_code, r.output))
+    _tm.obs(50, (f1.read_text(encoding='utf-8'), events, r.exit_code, r.output))
+    _tm.obs(51, ())
 
 def test_c016():
 
@@ -367,7 +380,8 @@ def test_c016():
         ctx.exit(0)
     r = CliRunner().invoke(cli, ['ok', 'bad', 'quit0', 'ok'], standalone_mode=False)
     assert isinstance(r.exception, click.ChainError)
-    _tm.obs(39, (r.exception.results, len(r.exception.failures), r.exception.failures[0][:2]))
+    _tm.obs(52, (r.exception.results, len(r.exception.failures), r.exception.failures[0][:2]))
+    _tm.obs(53, ())
 
 def test_c017(tmp_path):
     f1 = tmp_path / 'f1.txt'
@@ -406,7 +420,8 @@ def test_c017(tmp_path):
         return 3
     r = CliRunner().invoke(cli, ['s1', str(f1), 's2', str(f2), 's3', str(f3)], standalone_mode=False)
     assert isinstance(r.exception, click.ChainError)
-    _tm.obs(40, (f1.read_text(encoding='utf-8'), f2.read_text(encoding='utf-8'), f3.read_text(encoding='utf-8'), events))
+    _tm.obs(54, (f1.read_text(encoding='utf-8'), f2.read_text(encoding='utf-8'), f3.read_text(encoding='utf-8'), events))
+    _tm.obs(55, ())
 
 def test_c018(tmp_path):
     f1 = tmp_path / 'f1.txt'
@@ -433,15 +448,17 @@ def test_c018(tmp_path):
         raise RuntimeError('fatal')
     r = CliRunner().invoke(cli, ['s1', str(f1), 's2', 's3'], standalone_mode=False)
     assert isinstance(r.exception, RuntimeError)
-    _tm.obs(41, (str(r.exception), f1.read_text(encoding='utf-8'), events))
+    _tm.obs(56, (str(r.exception), f1.read_text(encoding='utf-8'), events))
+    _tm.obs(57, ())
 
 def test_c019():
     e1 = click.ChainError([(2, 'bad', click.UsageError('bad input')), (3, 'ab', click.Abort())], [(1, 'ok', 42)])
-    _tm.obs(42, (e1.results, e1.message, str(e1), e1.format_message(), e1.exit_code))
+    _tm.obs(58, (e1.results, e1.message, str(e1), e1.format_message(), e1.exit_code))
     e2 = click.ChainError([(1, 'stop', click.exceptions.Exit(7))], [])
-    _tm.obs(43, (e2.format_message(), e2.exit_code))
+    _tm.obs(59, (e2.format_message(), e2.exit_code))
     e3 = click.ChainError([(1, 'ab', click.Abort())], [])
-    _tm.obs(44, (e3.exit_code,))
+    _tm.obs(60, (e3.exit_code,))
+    _tm.obs(61, ())
 
 def test_c020():
 
@@ -454,7 +471,8 @@ def test_c020():
         raise click.ClickException('oops')
     r = CliRunner().invoke(cli, ['BAD'], standalone_mode=False)
     assert isinstance(r.exception, click.ChainError)
-    _tm.obs(45, (r.exception.failures[0][:2], r.exception.format_message()))
+    _tm.obs(62, (r.exception.failures[0][:2], r.exception.format_message()))
+    _tm.obs(63, ())
 
 def test_c021():
 
@@ -480,25 +498,27 @@ def test_c021():
         ctx.exit(3)
     runner = CliRunner()
     r = runner.invoke(cli, ['ok', 'bad', 'stop', 'ok'])
-    _tm.obs(46, (r.exit_code, r.output))
+    _tm.obs(64, (r.exit_code, r.output))
     assert isinstance(r.exception, SystemExit)
-    _tm.obs(47, (r.exit_code, r.output))
+    _tm.obs(65, (r.exit_code, r.output))
     r_ns = runner.invoke(cli, ['ok', 'bad', 'stop', 'ok'], standalone_mode=False)
     assert isinstance(r_ns.exception, click.ChainError)
-    _tm.obs(48, (r_ns.exception.results,))
+    _tm.obs(66, (r_ns.exception.results,))
+    _tm.obs(67, ())
 
 def test_c022():
     e1 = click.ChainError([(1, 'a', click.Abort()), (2, 'b', click.UsageError('u'))], [(3, 'c', 'ok')])
-    _tm.obs(49, ([f[0] for f in e1.failures], e1.results, e1.exit_code))
+    _tm.obs(68, ([f[0] for f in e1.failures], e1.results, e1.exit_code))
     e2 = click.ChainError([(2, 'x', click.exceptions.Exit(5)), (4, 'y', click.ClickException('c'))], [])
-    _tm.obs(50, (e2.exit_code,))
+    _tm.obs(69, (e2.exit_code,))
+    _tm.obs(70, ())
 
 def test_c023():
     err = click.ChainError([(1, 'u', click.UsageError('missing arg')), (2, 'a', click.Abort()), (3, 'e', click.exceptions.Exit(4))], [])
     expected = 'Chain failed in 3 command(s):\n  - u (stage 1): missing arg\n  - a (stage 2): Aborted!\n  - e (stage 3): Exited with code 4.'
-    _tm.obs(51, (err.format_message(), str(err), err.message))
+    _tm.obs(71, (err.format_message(), str(err), err.message))
     assert not expected.endswith('\n')
-    _tm.obs(52, ())
+    _tm.obs(72, ())
 
 def test_c024(capsys):
 
@@ -509,11 +529,12 @@ def test_c024(capsys):
     @cli.command()
     def boom():
         raise click.ClickException('broken')
-    with _tm.raises(53) as exc_info:
+    with _tm.raises(73) as exc_info:
         cli.main(['boom'], prog_name='cli', standalone_mode=False)
-    _tm.obs(54, (exc_info.value.exit_code,))
-    with _tm.raises(55) as sysexit:
+    _tm.obs(74, (exc_info.value.exit_code,))
+    with _tm.raises(75) as sysexit:
         cli.main(['boom'], prog_name='cli', standalone_mode=True)
-    _tm.obs(56, (sysexit.value.code,))
+    _tm.obs(76, (sysexit.value.code,))
     captured = capsys.readouterr()
-    _tm.obs(57, (captured.err,))
+    _tm.obs(77, (captured.err,))
+    _tm.obs(78, ())

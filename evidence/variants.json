@@ -31,12 +31,12 @@
   "parents": [
    "click-echo-truncate-width"
   ],
-  "mutant": "src/click/termui.py:818 return_none",
-  "mutant_description": "return value -> None",
-  "mutants_tried": 1,
+  "mutant": "src/click/utils.py:291 negate",
+  "mutant_description": "negate condition",
+  "mutants_tried": 40,
   "feature_tests": 53,
-  "failing_at_start": 9,
-  "start_pass_rate": 0.83,
+  "failing_at_start": 36,
+  "start_pass_rate": 0.321,
   "sealed_asserts": "56/56",
   "tests_without_sealed_check": 0,
   "seal_check_mismatches": 0,
@@ -46,13 +46,13 @@
     53
    ],
    "base": [
-    44,
-    44
+    17,
+    17
    ]
   },
   "start_state_check": [
-   44,
-   44
+   17,
+   17
   ]
  },
  "click-combo-choice-normalization-hint-and-echo-truncate-width": {

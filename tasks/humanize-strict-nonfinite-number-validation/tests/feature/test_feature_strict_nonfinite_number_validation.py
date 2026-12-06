@@ -45,9 +45,9 @@ def test_r1_strict_false_matches_default_across_all_four_functions():
 def test_r1_strict_is_keyword_only_with_default_false():
     for fn in _all_formatters():
         sig = inspect.signature(fn)
-        assert "strict" in sig.parameters
+        assert "strict" in list(sig.parameters)
         param = sig.parameters["strict"]
-        assert param.kind is inspect.Parameter.KEYWORD_ONLY
+        assert param.kind.name == 'KEYWORD_ONLY'
         assert param.default is False
 
     with pytest.raises(TypeError):
@@ -67,7 +67,7 @@ def test_r1_strict_is_keyword_only_with_default_false():
 
 def test_r2_none_raises_type_error_with_exact_message():
     for fn in _all_formatters():
-        assert "strict" in inspect.signature(fn).parameters
+        assert "strict" in list(inspect.signature(fn).parameters)
         with pytest.raises(
             TypeError, match=r"^value must be a real number, not bool or None$"
         ):
@@ -77,7 +77,7 @@ def test_r2_none_raises_type_error_with_exact_message():
 @pytest.mark.parametrize("flag", [True, False])
 def test_r2_booleans_raise_type_error_with_exact_message(flag):
     for fn in _all_formatters():
-        assert "strict" in inspect.signature(fn).parameters
+        assert "strict" in list(inspect.signature(fn).parameters)
         with pytest.raises(
             TypeError, match=r"^value must be a real number, not bool or None$"
         ):
@@ -87,7 +87,7 @@ def test_r2_booleans_raise_type_error_with_exact_message(flag):
 @pytest.mark.parametrize("bad_obj", [[1], {"a": 1}, complex(1, 2), object()])
 def test_r2_other_non_numeric_types_raise_type_error(bad_obj):
     for fn in _all_formatters():
-        assert "strict" in inspect.signature(fn).parameters
+        assert "strict" in list(inspect.signature(fn).parameters)
         with pytest.raises(TypeError):
             fn(bad_obj, strict=True)
 

@@ -1,0 +1,57 @@
+diff --git a/src/humanize/time.py b/src/humanize/time.py
+index ea91b88..06e155f 100644
+--- a/src/humanize/time.py
++++ b/src/humanize/time.py
+@@ -478,6 +478,8 @@ def precisedelta(
+     minimum_unit: str = "seconds",
+     suppress: Iterable[str] = (),
+     format: str = "%0.2f",
++    *,
++    max_units: int | None = None,
+ ) -> str:
+     """Return a precise representation of a timedelta or number of seconds.
+ 
+@@ -545,11 +547,21 @@ def precisedelta(
+ 
+     ```
+     """
++    if max_units is not None:
++        if (
++            isinstance(max_units, bool)
++            or not isinstance(max_units, int)
++            or max_units <= 0
++        ):
++            msg = "max_units must be a positive integer"
++            raise ValueError(msg)
++
+     date, delta = _date_and_delta(value, precise=True)
+     if date is None:
+         return str(value)
+ 
+-    suppress_set = {Unit[s.upper()] for s in suppress}
++    orig_suppress_set = {Unit[s.upper()] for s in suppress}
++    suppress_set = set(orig_suppress_set)
+ 
+     # Find a suitable minimum unit (it can be greater than the one that the
+     # user gave us, if that one is suppressed).
+@@ -649,6 +661,20 @@ def precisedelta(
+         ("%d microsecond", "%d microseconds", usecs),
+     ]
+ 
++    if max_units is not None:
++        nonzero_units = [
++            unit
++            for unit, (_, _, fmt_value) in zip(reversed(Unit), fmts)
++            if unit.value >= min_unit.value and fmt_value > 0
++        ]
++        if len(nonzero_units) > max_units:
++            return precisedelta(
++                delta,
++                minimum_unit=nonzero_units[max_units - 1].name.lower(),
++                suppress=[u.name.lower() for u in orig_suppress_set],
++                format=format,
++            )
++
+     import math
+ 
+     texts: list[str] = []

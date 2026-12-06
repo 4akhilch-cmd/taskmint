@@ -112,6 +112,19 @@ task packages. Its findings and the fixes (all in `taskmint/seal.py` and `taskmi
 `True`/`False`/`None` comparisons and `any(... for c in calls)` asserts are sealed now; non-plain objects are
 recorded as opaque markers (not None, equal to nothing). All P0-P5 payloads run unchanged in the CI battery.
 
+**Rounds 10 and 11.** The same red team attacked the hardened version twice more
+(`review/REDTEAM_R10.md`, `review/REDTEAM_R11.md`). The before/after rewards of its round-10 scripts are in
+`evidence/redteam_r10.json` (logs in `evidence/redteam_r10_logs/`) and in the README. Round 11 found that the
+end-of-test marker, when merged into a failing check, was skipped together with it, leaving 240 humanize and 110
+click regression tests with an empty, unjudged sequence; that compound tasks paid for one of their two features;
+that one WIP task started 83% solved; and that seven hard tasks carried a Windows-measured regression list. All
+four are fixed and covered by factory tests (`test_end_marker_is_never_merged_or_skipped`,
+`test_compound_parts_must_each_clear_the_floor`, `test_regression_list_is_the_linux_sealed_set`, and the WIP
+gate in `variants.buggy_draft`). Validating the fixes in CI surfaced three honest false failures, also fixed:
+humanize's verifier deleted the package's `locale/` data; root-held `parametrize` arguments that are NaN/inf were
+decoded with the observation rules and failed; and enum members were recorded as integers, so a spec that inserts
+an `IntEnum` member failed a sealed regression check that the plain test passes (members are now compared by name).
+
 **Remaining risk, stated plainly.**
 - A forger can still record values it can guess without implementing the feature, e.g. `exit_code == 0`. Each
   guess satisfies one check; a test passes only when all of its checks hold, and partial credit needs half the
@@ -221,24 +234,26 @@ No model output is trusted without execution: every claim a task makes is checke
 
 ## 8. Limitations
 
-- One target repository (click). Repository details sit in `RepoConfig`, but several modules and every prompt
-  still name click; supporting a second repository needs that wiring and new prompts.
+- Two target repositories (click, humanize). A third needs a `RepoConfig` entry and a check that its test suite
+  runs under the verifier's install rules (only the package's `*.py` files cross from the agent; data files come
+  from the base checkout).
 - LLM-written specs can still carry ambiguity. The audit and blind solve reduce it but cannot prove its absence.
 - F2P/P2P are calibrated on Linux in Docker. Host (Windows) calibration is used only during generation.
 - Mutation survivors for every task are listed in `evidence/mutation/`. The echo reference patch was refactored
   (duplicated truncation branch removed) which took its score from 0.82 to 1.0.
-- Three of the five tasks touch `termui`/`testing` code paths. They exercise different functions and behaviours
-  (cross-task symbol overlap is 0.0), but a larger run would spread across more modules.
+- Variant tasks reuse a parent's hidden tests. A "fix a broken draft" task shows the whole reference minus one
+  mutated decision in `git diff`; that is the task (debugging a near-finished change), and the draft must start
+  below the partial-credit floor, but it makes these tasks easier than their parents.
 - `mutation_score` counts mutants killed by the feature tests alone. `mutation_score_with_regression` also
   runs the changed module's existing test file, which the verifier runs too (any P2P failure scores 0).
 - Difficulty is measured with independent solve attempts. There are nine attempts per task: three each from Gemini 4 Neon
   (the first is the original blind solve), Gemini 4 Hydrogen and Claude Sonnet 5.5. Each attempt is a fresh agent
   given only `instruction.md`.
-  Nearly every attempt reaches 1.0, so all five tasks measure *easy*. The specs are therefore clear enough to solve
-  from the instruction alone, but the set does not yet separate strong agents from weak ones. The next run should
-  target multi-file features. Solve attempts were graded on the Windows host against the host baseline suite;
-  Harbor's Linux verifier grades the reference and the probes.
-- All five shipped tasks were edited after independent review (`review/`), and every edit was re-verified by the
+  Nearly every attempt reaches 1.0 on the first five tasks, so they measure *easy*. Hard mode (reference patch
+  across two or more modules) produced the first partial solves; the set still has few attempts per hard task.
+  Solve attempts were graded on the Windows host against the host baseline suite; Harbor's Linux verifier grades
+  the reference and the probes.
+- The first five shipped tasks were edited after independent review (`review/`), and every edit was re-verified by the
   automated gates. The ideation prompt's format example names a `click.Path(extensions=...)` parameter. One shipped
   task (`click-path-extension-metavar`) implements exactly that idea, so it should be read as prompt-seeded.
 

@@ -179,6 +179,17 @@ def _root_names_ok(expr: ast.AST, bound: set[str] = frozenset()) -> bool:
     return True
 
 
+def _literal_expectation(test: ast.AST) -> bool:
+    """An assert whose comparison has a literal operand (`x == "Error: ..."`, `"a" in out`): its expected value is
+    readable if the assert stays open. `f(x, strict=False) == f(x)` compares two computed values: no expected value
+    is visible, even though `x` may be a literal argument."""
+    def lit(n):
+        return isinstance(n, ast.Constant) or (isinstance(n, (ast.Tuple, ast.List, ast.Set))
+                                               and all(lit(e) for e in n.elts))
+    return any(isinstance(c, ast.Compare) and any(lit(o) for o in [c.left, *c.comparators])
+               for c in ast.walk(test))
+
+
 def _states_expectation(expr: ast.AST) -> bool:
     """The root expression must compare against a literal of its own: `__v[0] == __v[1]` (both sides computed in
     the sandbox) checks nothing a forger cannot satisfy."""
@@ -532,13 +543,13 @@ def seal_source(src: str, start_site: int = 0, skip: set[int] | None = None,
             if not _has_const(test) and not pn:
                 return node
             if any(isinstance(n, _UNSAFE) for n in ast.walk(test)) or node.lineno in skip:
-                open_count += 1
+                open_count += _literal_expectation(test)
                 return node
             bound = _bound(test)
             sp = _Split(bound, pn - bound)
             root_expr = sp.visit(ast.parse(ast.unparse(test), mode="eval").body)
             if sp.bad or not sp.parts or not _root_names_ok(root_expr, bound) or not _states_expectation(root_expr):
-                open_count += 1
+                open_count += _literal_expectation(test)
                 return node
             site = new_site(ast.unparse(root_expr), node.lineno)
             call = ast.Expr(ast.Call(
@@ -746,7 +757,7 @@ def build(task: Path) -> dict:
     (out_dir / feat.name).write_text(sealed_src, encoding="utf-8", newline="\n")
     (task / "tests" / "sealed.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"{task.name}: {sealed_asserts}/{asserts} asserts sealed ({len(sites)} sites), "
-          f"{meta['raises_sealed']}/{raises} pytest.raises sealed, {n_open} with literals left open, "
+          f"{meta['raises_sealed']}/{raises} pytest.raises sealed, {n_open} literal expectations left open, "
           f"{len(meta['tests_without_sealed_check'])}/{len(f2p)} tests have no sealed check")
     return meta
 

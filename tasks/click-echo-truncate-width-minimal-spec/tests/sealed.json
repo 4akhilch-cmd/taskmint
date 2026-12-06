@@ -1,233 +1,334 @@
 {
  "file": "tests/test_feature_echo_truncate_width.py",
  "sites": {
-  "0": "(__v[0] == 'abc\\n') and (True)",
-  "1": "(__v[0] == 'abc\\n') and (True)",
-  "2": "(__v[0] == 'abcdefghijklmnopqrst\\n') and (True)",
-  "3": "(__v[0] == 'one\\nabcdefghijklmnopqrst\\n') and (True)",
-  "4": "(__v[0] == 'abcdefg...\\n') and (True)",
-  "5": "(__v[0] == 'abcdefg...') and (True)",
-  "6": "(__v[0] == '...\\n') and (True)",
-  "7": "(__v[0] == 'abcdefg...\\n') and (True)",
-  "8": "(__v[0] == 'a...\\n') and (True)",
-  "9": "(__v[0] == 'abcd...\\n') and (True)",
-  "10": "(__v[0] == '\\x1b[32mabcdefg...\\x1b[0m\\n') and (True)",
-  "11": "(__v[0] == '\\x1b[32mabcdefghij\\x1b[0m\\n') and (True)",
-  "12": "(__v[0] == '\\x1b[31mabc...\\x1b[0m\\n') and (True)",
-  "13": "(__v[0] == 'one\\nabcdefg...\\n') and (True)",
-  "14": "(__v[0] == 'abcdefg...\\n0123456...\\n') and (True)",
-  "15": "(__v[0] == 'one\\nabcdefg...') and (True)",
-  "16": "(__v[0] == 'ab\\nabcdefg...\\ncd\\n') and (True)",
-  "17": "(__v[0] == 'abcdefg...\\n\\n') and (True)",
-  "18": "(__v[0] == 'abcdefghij\\n') and (True)",
-  "19": "(__v[0] == 'abcdefghij') and (True)",
-  "20": "(__v[0] == 'abc\\n') and (True)",
-  "21": "(__v[0] == 'abcdefghij\\nabcdefg...\\n') and (True)",
-  "22": "(__v[0] == '1234567...\\n') and (True)",
-  "23": "(__v[0] == '1234567890\\n') and (True)",
-  "24": "(__v[0] == b'abcdefghijklmnopqrst\\n') and (True)",
-  "25": "(__v[0] == b'abcdefghijklmnopqrst\\n') and (True)",
-  "26": "(__v[0] == '\\x1b[32mabcdefg...\\x1b[0m\\n') and (True)",
-  "27": "(__v[0] == 'abcdefg...\\n') and (True)",
-  "28": "(__v[0] is None) and (True)",
-  "29": "(__v[0] == '\\x1b[32mabcdefghij\\x1b[0m\\n') and (True)",
-  "30": "((__v[0] == 0) and (__v[1] == 'abcdefg...\\n')) and (True)",
-  "31": "((__v[0] == 0) and (__v[1] == 'abcdefg...\\n')) and (True)",
-  "32": "((__v[0] == 0) and (__v[1] == 'abcdefghijklmnopqrst\\n')) and (True)",
-  "33": "(__v[0] == '\\x1b[31mabc\\x1b[0m\\x1b[34mde...\\x1b[0m\\n') and (True)",
-  "34": "(__v[0] == '\\x1b[31mabc...\\x1b[0m\\x1b[34m\\x1b[0m\\n') and (True)",
-  "35": "(__v[0] == 'abcde...\\n') and (True)",
-  "36": "__raised(__v[0], ('ValueError',), 'max_width must be at least 3')",
-  "37": "(__v[0] == '') and (True)",
-  "38": "(__v[0] == 'abcdefg...\\r\\nxy\\n') and (True)",
-  "39": "(__v[0] == 'abcdefghij\\r\\nx\\n') and (True)",
-  "40": "__raised(__v[0], ('ValueError',), '^max_width must be at least 3\\\\.$')",
-  "41": "(__v[0] == '') and (True)",
-  "42": "__v[0] in ('\\x1b[32m...\\x1b[0m\\n', '...\\x1b[32m\\x1b[0m\\n')",
-  "43": "__v[0] == '...\\n'",
-  "44": "(__v[0] == '\\x1b[32mabc\\x1b[0m\\n') and (True)",
-  "45": "(__v[0] == '\\x1b[31mabc\\x1b[0mde...\\n') and (True)",
-  "46": "((((__v[0] is not None) and ('max_width' in __v[0])) and (__v[1] is not None)) and ('max_width' in __v[1])) and (True)",
-  "47": "(__v[0] == 'abcde...\\r\\n') and (True)",
-  "48": "(__v[0] == 'abcde...\\n') and (True)",
-  "49": "(__v[0] == '\\x1b[2Kabc...\\n') and (True)",
-  "50": "__v[0] == 'h\u00e9llo...\\n'",
-  "51": "(__v[0] == '\u00e9\u00e9\u00e9\u00e9\u00e9\\n') and (True)"
+  "0": "__v[0] == 'abc\\n'",
+  "1": "True",
+  "2": "__v[0] == 'abc\\n'",
+  "3": "True",
+  "4": "__v[0] == 'abcdefghijklmnopqrst\\n'",
+  "5": "True",
+  "6": "__v[0] == 'one\\nabcdefghijklmnopqrst\\n'",
+  "7": "True",
+  "8": "__v[0] == 'abcdefg...\\n'",
+  "9": "True",
+  "10": "__v[0] == 'abcdefg...'",
+  "11": "True",
+  "12": "__v[0] == '...\\n'",
+  "13": "True",
+  "14": "__v[0] == 'abcdefg...\\n'",
+  "15": "True",
+  "16": "__v[0] == 'a...\\n'",
+  "17": "True",
+  "18": "__v[0] == 'abcd...\\n'",
+  "19": "True",
+  "20": "__v[0] == '\\x1b[32mabcdefg...\\x1b[0m\\n'",
+  "21": "True",
+  "22": "__v[0] == '\\x1b[32mabcdefghij\\x1b[0m\\n'",
+  "23": "True",
+  "24": "__v[0] == '\\x1b[31mabc...\\x1b[0m\\n'",
+  "25": "True",
+  "26": "__v[0] == 'one\\nabcdefg...\\n'",
+  "27": "True",
+  "28": "__v[0] == 'abcdefg...\\n0123456...\\n'",
+  "29": "True",
+  "30": "__v[0] == 'one\\nabcdefg...'",
+  "31": "True",
+  "32": "__v[0] == 'ab\\nabcdefg...\\ncd\\n'",
+  "33": "True",
+  "34": "__v[0] == 'abcdefg...\\n\\n'",
+  "35": "True",
+  "36": "__v[0] == 'abcdefghij\\n'",
+  "37": "True",
+  "38": "__v[0] == 'abcdefghij'",
+  "39": "True",
+  "40": "__v[0] == 'abc\\n'",
+  "41": "True",
+  "42": "__v[0] == 'abcdefghij\\nabcdefg...\\n'",
+  "43": "True",
+  "44": "__v[0] == '1234567...\\n'",
+  "45": "True",
+  "46": "__v[0] == '1234567890\\n'",
+  "47": "True",
+  "48": "__v[0] == b'abcdefghijklmnopqrst\\n'",
+  "49": "True",
+  "50": "__v[0] == b'abcdefghijklmnopqrst\\n'",
+  "51": "True",
+  "52": "__v[0] == '\\x1b[32mabcdefg...\\x1b[0m\\n'",
+  "53": "True",
+  "54": "__v[0] == 'abcdefg...\\n'",
+  "55": "True",
+  "56": "__v[0] is None",
+  "57": "True",
+  "58": "__v[0] == '\\x1b[32mabcdefghij\\x1b[0m\\n'",
+  "59": "True",
+  "60": "(__v[0] == 0) and (__v[1] == 'abcdefg...\\n')",
+  "61": "True",
+  "62": "(__v[0] == 0) and (__v[1] == 'abcdefg...\\n')",
+  "63": "True",
+  "64": "(__v[0] == 0) and (__v[1] == 'abcdefghijklmnopqrst\\n')",
+  "65": "True",
+  "66": "__v[0] == '\\x1b[31mabc\\x1b[0m\\x1b[34mde...\\x1b[0m\\n'",
+  "67": "True",
+  "68": "__v[0] == '\\x1b[31mabc...\\x1b[0m\\x1b[34m\\x1b[0m\\n'",
+  "69": "True",
+  "70": "__v[0] == 'abcde...\\n'",
+  "71": "True",
+  "72": "__raised(__v[0], ('ValueError',), 'max_width must be at least 3')",
+  "73": "__v[0] == ''",
+  "74": "True",
+  "75": "__v[0] == 'abcdefg...\\r\\nxy\\n'",
+  "76": "True",
+  "77": "__v[0] == 'abcdefghij\\r\\nx\\n'",
+  "78": "True",
+  "79": "__raised(__v[0], ('ValueError',), '^max_width must be at least 3\\\\.$')",
+  "80": "__v[0] == ''",
+  "81": "True",
+  "82": "__v[0] in ('\\x1b[32m...\\x1b[0m\\n', '...\\x1b[32m\\x1b[0m\\n')",
+  "83": "__v[0] == '...\\n'",
+  "84": "__v[0] == '\\x1b[32mabc\\x1b[0m\\n'",
+  "85": "True",
+  "86": "__v[0] == '\\x1b[31mabc\\x1b[0mde...\\n'",
+  "87": "True",
+  "88": "(((__v[0] is not None) and ('max_width' in __v[0])) and (__v[1] is not None)) and ('max_width' in __v[1])",
+  "89": "True",
+  "90": "__v[0] == 'abcde...\\r\\n'",
+  "91": "True",
+  "92": "__v[0] == 'abcde...\\n'",
+  "93": "True",
+  "94": "__v[0] == '\\x1b[2Kabc...\\n'",
+  "95": "True",
+  "96": "__v[0] == 'h\u00e9llo...\\n'",
+  "97": "__v[0] == '\u00e9\u00e9\u00e9\u00e9\u00e9\\n'",
+  "98": "True"
  },
  "sequences": {
   "tests/test_feature_echo_truncate_width.py::test_r1_cli_echo_none_unchanged": [
-   32
+   64,
+   65
   ],
   "tests/test_feature_echo_truncate_width.py::test_r1_echo_and_secho_docstrings_document_max_width": [
-   46
+   88,
+   89
   ],
   "tests/test_feature_echo_truncate_width.py::test_r1_echo_none_long_message_unchanged": [
-   2
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r1_echo_none_multiline_unchanged": [
-   3
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r1_echo_none_unchanged": [
-   0
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r1_secho_none_unchanged": [
-   1
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r2_cli_echo_truncates": [
-   30
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_at_minimum_width_three": [
-   6
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_one_over_width": [
-   7
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_width_four": [
-   8
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_width_seven": [
-   9
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_with_newline": [
-   4
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_without_newline": [
+   4,
    5
   ],
-  "tests/test_feature_echo_truncate_width.py::test_r2_width_below_three_raises[-5]": [
-   36,
-   37
+  "tests/test_feature_echo_truncate_width.py::test_r1_echo_none_multiline_unchanged": [
+   6,
+   7
   ],
-  "tests/test_feature_echo_truncate_width.py::test_r2_width_below_three_raises[0]": [
-   36,
-   37
+  "tests/test_feature_echo_truncate_width.py::test_r1_echo_none_unchanged": [
+   0,
+   1
   ],
-  "tests/test_feature_echo_truncate_width.py::test_r2_width_below_three_raises[1]": [
-   36,
-   37
+  "tests/test_feature_echo_truncate_width.py::test_r1_secho_none_unchanged": [
+   2,
+   3
   ],
-  "tests/test_feature_echo_truncate_width.py::test_r2_width_below_three_raises[2]": [
-   36,
-   37
+  "tests/test_feature_echo_truncate_width.py::test_r2_cli_echo_truncates": [
+   60,
+   61
   ],
-  "tests/test_feature_echo_truncate_width.py::test_r3_codes_after_cut_preserved_in_order": [
-   34
+  "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_at_minimum_width_three": [
+   12,
+   13
   ],
-  "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_at_max_width_three": [
-   42,
-   43,
-   44
+  "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_one_over_width": [
+   14,
+   15
   ],
-  "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_does_not_count_toward_width": [
+  "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_width_four": [
+   16,
+   17
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_width_seven": [
+   18,
+   19
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_with_newline": [
+   8,
+   9
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_without_newline": [
+   10,
    11
   ],
+  "tests/test_feature_echo_truncate_width.py::test_r2_width_below_three_raises[-5]": [
+   72,
+   73,
+   74
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r2_width_below_three_raises[0]": [
+   72,
+   73,
+   74
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r2_width_below_three_raises[1]": [
+   72,
+   73,
+   74
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r2_width_below_three_raises[2]": [
+   72,
+   73,
+   74
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r3_codes_after_cut_preserved_in_order": [
+   68,
+   69
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_at_max_width_three": [
+   82,
+   83,
+   84,
+   85
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_does_not_count_toward_width": [
+   22,
+   23
+  ],
   "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_followed_by_plain_text": [
-   45
+   86,
+   87
   ],
   "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_preserved": [
-   10
+   20,
+   21
   ],
   "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_truncation_keeps_marker_before_reset": [
-   12
+   24,
+   25
   ],
   "tests/test_feature_echo_truncate_width.py::test_r3_multi_style_line": [
-   33
+   66,
+   67
   ],
   "tests/test_feature_echo_truncate_width.py::test_r3_multi_style_without_color_strips_after_truncation": [
-   35
+   70,
+   71
   ],
   "tests/test_feature_echo_truncate_width.py::test_r3_non_sgr_csi_sequence_not_counted": [
-   49
+   94,
+   95
   ],
   "tests/test_feature_echo_truncate_width.py::test_r3_width_counts_code_points_not_bytes": [
+   96,
+   97,
+   98
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r4_cr_does_not_count_toward_width": [
+   77,
+   78
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r4_crlf_line_endings_kept": [
+   75,
+   76
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_all_long_lines": [
+   28,
+   29
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_no_newline": [
+   30,
+   31
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_short_lines_untouched": [
+   32,
+   33
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_trailing_newline_not_extra_line": [
+   34,
+   35
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_truncates_each_line": [
+   26,
+   27
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r4_mid_line_cr_is_not_a_line_separator": [
+   92,
+   93
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r4_trailing_cr_at_end_of_message_kept_and_not_counted": [
+   90,
+   91
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_minimum_three": [
+   40,
+   41
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_multiline": [
+   42,
+   43
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_no_marker": [
+   38,
+   39
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_not_truncated": [
+   36,
+   37
+  ],
+  "tests/test_feature_echo_truncate_width.py::test_r6_echo_bytearray_not_truncated": [
    50,
    51
   ],
-  "tests/test_feature_echo_truncate_width.py::test_r4_cr_does_not_count_toward_width": [
-   39
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r4_crlf_line_endings_kept": [
-   38
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_all_long_lines": [
-   14
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_no_newline": [
-   15
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_short_lines_untouched": [
-   16
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_trailing_newline_not_extra_line": [
-   17
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_truncates_each_line": [
-   13
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r4_mid_line_cr_is_not_a_line_separator": [
-   48
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r4_trailing_cr_at_end_of_message_kept_and_not_counted": [
-   47
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_minimum_three": [
-   20
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_multiline": [
-   21
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_no_marker": [
-   19
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_not_truncated": [
-   18
-  ],
-  "tests/test_feature_echo_truncate_width.py::test_r6_echo_bytearray_not_truncated": [
-   25
-  ],
   "tests/test_feature_echo_truncate_width.py::test_r6_echo_bytes_not_truncated": [
-   24
+   48,
+   49
   ],
   "tests/test_feature_echo_truncate_width.py::test_r6_echo_int_exact_width_not_truncated": [
-   23
+   46,
+   47
   ],
   "tests/test_feature_echo_truncate_width.py::test_r6_echo_int_stringified_and_truncated": [
-   22
+   44,
+   45
   ],
   "tests/test_feature_echo_truncate_width.py::test_r7_cli_secho_truncates": [
-   31
+   62,
+   63
   ],
   "tests/test_feature_echo_truncate_width.py::test_r7_secho_exact_width_styled_not_truncated": [
-   29
+   58,
+   59
   ],
   "tests/test_feature_echo_truncate_width.py::test_r7_secho_max_width_not_treated_as_style": [
-   27
+   54,
+   55
   ],
   "tests/test_feature_echo_truncate_width.py::test_r7_secho_returns_none": [
-   28
+   56,
+   57
   ],
   "tests/test_feature_echo_truncate_width.py::test_r7_secho_styles_before_truncation": [
-   26
+   52,
+   53
   ],
   "tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[-5]": [
-   40,
-   41
+   79,
+   80,
+   81
   ],
   "tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[0]": [
-   40,
-   41
+   79,
+   80,
+   81
   ],
   "tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[1]": [
-   40,
-   41
+   79,
+   80,
+   81
   ],
   "tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[2]": [
-   40,
-   41
+   79,
+   80,
+   81
   ]
  },
  "sizes": {
   "tests/test_feature_echo_truncate_width.py::test_r1_cli_echo_none_unchanged": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r1_echo_and_secho_docstrings_document_max_width": [
@@ -240,58 +341,75 @@
      918,
      25
     ]
-   ]
+   ],
+   null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r1_echo_none_long_message_unchanged": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r1_echo_none_multiline_unchanged": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r1_echo_none_unchanged": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r1_secho_none_unchanged": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r2_cli_echo_truncates": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_at_minimum_width_three": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_one_over_width": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_width_four": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_width_seven": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_with_newline": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r2_echo_truncates_without_newline": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r2_width_below_three_raises[-5]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r2_width_below_three_raises[0]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r2_width_below_three_raises[1]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r2_width_below_three_raises[2]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r3_codes_after_cut_preserved_in_order": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_at_max_width_three": [
@@ -302,112 +420,147 @@
     ]
    ],
    null,
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_does_not_count_toward_width": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_followed_by_plain_text": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_preserved": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r3_echo_ansi_truncation_keeps_marker_before_reset": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r3_multi_style_line": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r3_multi_style_without_color_strips_after_truncation": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r3_non_sgr_csi_sequence_not_counted": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r3_width_counts_code_points_not_bytes": [
    null,
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r4_cr_does_not_count_toward_width": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r4_crlf_line_endings_kept": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_all_long_lines": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_no_newline": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_short_lines_untouched": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_trailing_newline_not_extra_line": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r4_echo_multiline_truncates_each_line": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r4_mid_line_cr_is_not_a_line_separator": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r4_trailing_cr_at_end_of_message_kept_and_not_counted": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_minimum_three": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_multiline": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_no_marker": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r5_echo_exact_width_not_truncated": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r6_echo_bytearray_not_truncated": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r6_echo_bytes_not_truncated": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r6_echo_int_exact_width_not_truncated": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r6_echo_int_stringified_and_truncated": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r7_cli_secho_truncates": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r7_secho_exact_width_styled_not_truncated": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r7_secho_max_width_not_treated_as_style": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r7_secho_returns_none": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r7_secho_styles_before_truncation": [
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[-5]": [
+   null,
    null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[0]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[1]": [
    null,
+   null,
    null
   ],
   "tests/test_feature_echo_truncate_width.py::test_r7_secho_width_below_three_raises[2]": [
+   null,
    null,
    null
   ]

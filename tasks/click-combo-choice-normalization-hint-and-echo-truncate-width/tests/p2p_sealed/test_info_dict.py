@@ -14,41 +14,48 @@ HELLO_GROUP = (click.Group('cli', [HELLO_COMMAND[0]]), {'name': 'cli', 'params':
 def test_parameter(obj, expect):
     out = obj.to_info_dict()
     assert out == expect
+    _tm.obs(240000, ())
 
 @pytest.mark.parametrize(('obj', 'expect'), [pytest.param(*HELLO_COMMAND, id='Command'), pytest.param(*HELLO_GROUP, id='Group'), pytest.param(click.Group('base', [click.Command('test', params=[NAME_ARGUMENT[0]]), HELLO_GROUP[0]]), {'name': 'base', 'params': [HELP_OPTION[1]], 'help': None, 'epilog': None, 'short_help': None, 'hidden': False, 'deprecated': False, 'commands': {'cli': HELLO_GROUP[1], 'test': {'name': 'test', 'params': [NAME_ARGUMENT[1], HELP_OPTION[1]], 'help': None, 'epilog': None, 'short_help': None, 'hidden': False, 'deprecated': False}}, 'chain': False}, id='Nested Group')])
 def test_command(obj, expect):
     ctx = click.Context(obj)
     out = obj.to_info_dict(ctx)
-    _tm.obs(240000, (out,))
+    _tm.obs(240001, (out,))
+    _tm.obs(240002, ())
 
 def test_context():
     ctx = click.Context(HELLO_COMMAND[0])
     out = ctx.to_info_dict()
-    _tm.obs(240001, (out, HELLO_COMMAND[1]))
+    _tm.obs(240003, (out, HELLO_COMMAND[1]))
+    _tm.obs(240004, ())
 
 def test_paramtype_no_name():
 
     class TestType(click.ParamType):
         pass
-    _tm.obs(240002, (TestType().to_info_dict(),))
+    _tm.obs(240005, (TestType().to_info_dict()['name'],))
+    _tm.obs(240006, ())
 PARAM_KINDS = [pytest.param(lambda **kwargs: click.Option(['--name'], **kwargs), id='option'), pytest.param(lambda **kwargs: click.Argument(['name'], **kwargs), id='argument')]
 'Both concrete kinds of parameter, built from the same keyword arguments.'
 
 @pytest.mark.parametrize('make_param', PARAM_KINDS)
 @pytest.mark.parametrize(('help_in', 'help_out'), [pytest.param(None, None, id='None'), pytest.param('', '', id='empty'), pytest.param('single line', 'single line', id='single-line'), pytest.param('\n    first line\n    second line\n    ', 'first line\nsecond line', id='multi-line')])
 def test_param_to_info_dict_help(make_param, help_in, help_out):
-    _tm.obs(240003, (make_param(help=help_in).to_info_dict(),))
+    _tm.obs(240007, (make_param(help=help_in).to_info_dict(),))
+    _tm.obs(240008, ())
 
 @pytest.mark.parametrize('make_param', PARAM_KINDS)
 @pytest.mark.parametrize(('help_in', 'deprecated', 'help_out'), [pytest.param(None, True, '(DEPRECATED)', id='no-help'), pytest.param('Pack the basket.', True, 'Pack the basket. (DEPRECATED)', id='help'), pytest.param('Pack the basket.', 'USE THE CRATE', 'Pack the basket. (DEPRECATED: USE THE CRATE)', id='custom-label')])
 def test_param_to_info_dict_deprecated_help(make_param, help_in, deprecated, help_out):
     param = make_param(help=help_in, required=False, deprecated=deprecated)
-    _tm.obs(240004, (param.to_info_dict(),))
+    _tm.obs(240009, (param.to_info_dict()['help'],))
+    _tm.obs(240010, ())
 
 def test_argument_to_info_dict_nargs():
     arg = click.Argument(['files'], nargs=-1, help='files to process')
     info = arg.to_info_dict()
-    _tm.obs(240005, (info,))
+    _tm.obs(240011, (info['nargs'], info['help']))
+    _tm.obs(240012, ())
 
 def test_command_to_info_dict_multiple_arguments():
 
@@ -60,4 +67,5 @@ def test_command_to_info_dict_multiple_arguments():
     ctx = click.Context(cli)
     params = cli.to_info_dict(ctx)['params']
     args = [p for p in params if p['param_type_name'] == 'argument']
-    _tm.obs(240006, (args,))
+    _tm.obs(240013, (args,))
+    _tm.obs(240014, ())

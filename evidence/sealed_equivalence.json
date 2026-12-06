@@ -91,6 +91,20 @@
    "mismatches": []
   }
  ],
+ "click-choice-normalization-hint-wip-fix": [
+  {
+   "patch": "reference",
+   "plain_passed": 32,
+   "sealed_passed": 32,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 7,
+   "sealed_passed": 7,
+   "mismatches": []
+  }
+ ],
  "click-cli-runner-env-reset": [
   {
    "patch": "reference",
@@ -183,6 +197,12 @@
    "plain_passed": 0,
    "sealed_passed": 0,
    "mismatches": []
+  },
+  {
+   "patch": "calibration\\neon-hard-1",
+   "plain_passed": 27,
+   "sealed_passed": 27,
+   "mismatches": []
   }
  ],
  "click-combo-choice-normalization-hint-and-echo-truncate-width": [
@@ -224,6 +244,12 @@
    "patch": "base",
    "plain_passed": 0,
    "sealed_passed": 0,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\neon-hard-1",
+   "plain_passed": 30,
+   "sealed_passed": 30,
    "mismatches": []
   }
  ],
@@ -319,6 +345,32 @@
    "plain_passed": 0,
    "sealed_passed": 0,
    "mismatches": []
+  },
+  {
+   "patch": "calibration\\var-1",
+   "plain_passed": 53,
+   "sealed_passed": 53,
+   "mismatches": []
+  }
+ ],
+ "click-echo-truncate-width-wip-fix": [
+  {
+   "patch": "reference",
+   "plain_passed": 53,
+   "sealed_passed": 53,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 17,
+   "sealed_passed": 17,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\var-1",
+   "plain_passed": 53,
+   "sealed_passed": 53,
+   "mismatches": []
   }
  ],
  "click-help-theme-sgr-wrapping": [
@@ -326,6 +378,26 @@
    "patch": "reference",
    "plain_passed": 24,
    "sealed_passed": 24,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\neon-hard-1",
+   "plain_passed": 23,
+   "sealed_passed": 23,
+   "mismatches": []
+  }
+ ],
+ "click-inherited-group-options": [
+  {
+   "patch": "reference",
+   "plain_passed": 28,
+   "sealed_passed": 28,
    "mismatches": []
   },
   {
@@ -507,7 +579,21 @@
    "mismatches": []
   }
  ],
- "click-union-param-type": [
+ "click-response-file-expansion": [
+  {
+   "patch": "reference",
+   "plain_passed": 22,
+   "sealed_passed": 22,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  }
+ ],
+ "click-transactional-chain-rollback": [
   {
    "patch": "reference",
    "plain_passed": 24,
@@ -521,7 +607,95 @@
    "mismatches": []
   }
  ],
+ "click-union-param-type": [
+  {
+   "patch": "reference",
+   "plain_passed": 24,
+   "sealed_passed": 24,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\neon-hard-1",
+   "plain_passed": 24,
+   "sealed_passed": 24,
+   "mismatches": []
+  }
+ ],
  "humanize-compact-intword-suffixes": [
+  {
+   "patch": "reference",
+   "plain_passed": 16,
+   "sealed_passed": 16,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\neon-hum-1",
+   "plain_passed": 16,
+   "sealed_passed": 16,
+   "mismatches": []
+  }
+ ],
+ "humanize-compact-intword-suffixes-wip-fix": [
+  {
+   "patch": "reference",
+   "plain_passed": 16,
+   "sealed_passed": 16,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 4,
+   "sealed_passed": 4,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\var-1",
+   "plain_passed": 16,
+   "sealed_passed": 16,
+   "mismatches": []
+  }
+ ],
+ "humanize-human-percentage-formatter": [
+  {
+   "patch": "reference",
+   "plain_passed": 31,
+   "sealed_passed": 31,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  }
+ ],
+ "humanize-natural-bitrate-throughput": [
+  {
+   "patch": "reference",
+   "plain_passed": 74,
+   "sealed_passed": 74,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  }
+ ],
+ "humanize-natural-date-range": [
   {
    "patch": "reference",
    "plain_passed": 16,
@@ -547,6 +721,40 @@
    "plain_passed": 0,
    "sealed_passed": 0,
    "mismatches": []
+  },
+  {
+   "patch": "calibration\\neon-hum-1",
+   "plain_passed": 33,
+   "sealed_passed": 33,
+   "mismatches": []
+  }
+ ],
+ "humanize-naturaltime-cutoff-and-validation": [
+  {
+   "patch": "reference",
+   "plain_passed": 42,
+   "sealed_passed": 42,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  }
+ ],
+ "humanize-parse-naturalsize": [
+  {
+   "patch": "reference",
+   "plain_passed": 108,
+   "sealed_passed": 108,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
   }
  ],
  "humanize-precisedelta-max-units": [
@@ -560,6 +768,12 @@
    "patch": "base",
    "plain_passed": 0,
    "sealed_passed": 0,
+   "mismatches": []
+  },
+  {
+   "patch": "calibration\\neon-hum-1",
+   "plain_passed": 41,
+   "sealed_passed": 41,
    "mismatches": []
   }
  ],
@@ -575,6 +789,12 @@
    "plain_passed": 0,
    "sealed_passed": 0,
    "mismatches": []
+  },
+  {
+   "patch": "calibration\\var-1",
+   "plain_passed": 41,
+   "sealed_passed": 41,
+   "mismatches": []
   }
  ],
  "humanize-scoped-locale-context-manager": [
@@ -582,6 +802,20 @@
    "patch": "reference",
    "plain_passed": 14,
    "sealed_passed": 14,
+   "mismatches": []
+  },
+  {
+   "patch": "base",
+   "plain_passed": 0,
+   "sealed_passed": 0,
+   "mismatches": []
+  }
+ ],
+ "humanize-strict-nonfinite-number-validation": [
+  {
+   "patch": "reference",
+   "plain_passed": 41,
+   "sealed_passed": 41,
    "mismatches": []
   },
   {

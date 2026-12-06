@@ -1,0 +1,872 @@
+{
+ "file": "tests/test_feature_strict_nonfinite_number_validation.py",
+ "sites": {
+  "0": "True",
+  "1": "'strict' in __v[0]",
+  "2": "(__v[0] == 'KEYWORD_ONLY') and (__v[1] is False)",
+  "3": "__raised(__v[0], ('TypeError',), None)",
+  "4": "__raised(__v[0], ('TypeError',), None)",
+  "5": "__raised(__v[0], ('TypeError',), None)",
+  "6": "__raised(__v[0], ('TypeError',), None)",
+  "7": "True",
+  "8": "'strict' in __v[0]",
+  "9": "__raised(__v[0], ('TypeError',), '^value must be a real number, not bool or None$')",
+  "10": "True",
+  "11": "'strict' in __v[0]",
+  "12": "__raised(__v[0], ('TypeError',), '^value must be a real number, not bool or None$')",
+  "13": "True",
+  "14": "'strict' in __v[0]",
+  "15": "__raised(__v[0], ('TypeError',), None)",
+  "16": "True",
+  "17": "__raised(__v[0], ('ValueError',), '^value must be a finite number$')",
+  "18": "True",
+  "19": "__raised(__v[0], ('ValueError',), '^value must be a finite number$')",
+  "20": "True",
+  "21": "__raised(__v[0], ('ValueError',), '^value must be a finite number$')",
+  "22": "True",
+  "23": "__raised(__v[0], ('ValueError',), None)",
+  "24": "__v[0] != ''",
+  "25": "True",
+  "26": "__raised(__v[0], ('ValueError',), None)",
+  "27": "__v[0] != ''",
+  "28": "True",
+  "29": "__raised(__v[0], ('ValueError',), '^precision must be non-negative$')",
+  "30": "__raised(__v[0], ('ValueError',), '^precision must be non-negative$')",
+  "31": "__raised(__v[0], ('ValueError',), '^precision must be non-negative$')",
+  "32": "True",
+  "33": "(__v[0] == '1,235') and (__v[1] == '1,234')",
+  "34": "__v[0] == '5 x 10\u00b2'",
+  "35": "True",
+  "36": "True",
+  "37": "__v[0] == '10,000,000,000,000,000,000,000,000,000,000,000,000,000'",
+  "38": "__v[0] == '1.0 googol'",
+  "39": "True",
+  "40": "(((((__v[0] == '1,000') and (__v[1] == '1,234.50')) and (__v[2] == '1.0 million')) and (__v[3] == '9.90 x 10\u00b9')) and (__v[4] == '1.50 kV')) and ('-2.20 mF' == __v[5])",
+  "41": "True",
+  "42": "((((((((((((((((((((((((((((__v[0] == '1,234,567') and (__v[1] == '1,234')) and (__v[2] == '1,234.5')) and (__v[3] == 'NaN')) and (__v[4] == '+Inf')) and (__v[5] == '-Inf')) and (__v[6] == 'NaN')) and (__v[7] == '+Inf')) and (__v[8] == '-Inf')) and (__v[9] == 'abc')) and (__v[10] == 'None')) and (__v[11] == 'non-numeric-obj')) and (__v[12] == '1.2 million')) and (__v[13] == 'NaN')) and (__v[14] == '+Inf')) and (__v[15] == '-Inf')) and (__v[16] == 'abc')) and (__v[17] == 'None')) and (__v[18] == '5.00 x 10\u00b2')) and (__v[19] == '9.90 x 10\u00b9')) and (__v[20] == 'NaN')) and (__v[21] == '+Inf')) and (__v[22] == '-Inf')) and (__v[23] == 'foo')) and (__v[24] == 'None')) and (__v[25] == '1.50 kV')) and (__v[26] == 'NaN')) and (__v[27] == '+Inf')) and (__v[28] == '-Inf')",
+  "43": "True",
+  "44": "__raised(__v[0], ('ValueError',), '^value must be a finite number$')",
+  "45": "True",
+  "46": "(((__v[0] == '1,500.0') and (__v[1] == '1.5 thousand')) and (__v[2] == '1.50 kV')) and (__v[3] == '1.50 x 10\u00b3')",
+  "47": "True"
+ },
+ "sequences": {
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r1_strict_false_exact_outputs_all_four_functions": [
+   42,
+   43
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r1_strict_false_matches_default_across_all_four_functions": [
+   0
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r1_strict_is_keyword_only_with_default_false": [
+   1,
+   2,
+   1,
+   2,
+   1,
+   2,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r2_booleans_raise_type_error_with_exact_message[False]": [
+   11,
+   12,
+   11,
+   12,
+   11,
+   12,
+   11,
+   12,
+   13
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r2_booleans_raise_type_error_with_exact_message[True]": [
+   11,
+   12,
+   11,
+   12,
+   11,
+   12,
+   11,
+   12,
+   13
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r2_none_raises_type_error_with_exact_message": [
+   8,
+   9,
+   8,
+   9,
+   8,
+   9,
+   8,
+   9,
+   10
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r2_other_non_numeric_types_raise_type_error[(1+2j)]": [
+   14,
+   15,
+   14,
+   15,
+   14,
+   15,
+   14,
+   15,
+   16
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r2_other_non_numeric_types_raise_type_error[bad_obj0]": [
+   14,
+   15,
+   14,
+   15,
+   14,
+   15,
+   14,
+   15,
+   16
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r2_other_non_numeric_types_raise_type_error[bad_obj1]": [
+   14,
+   15,
+   14,
+   15,
+   14,
+   15,
+   14,
+   15,
+   16
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r2_other_non_numeric_types_raise_type_error[bad_obj3]": [
+   14,
+   15,
+   14,
+   15,
+   14,
+   15,
+   14,
+   15,
+   16
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_custom_real_like_non_finite_raises_value_error[-inf]": [
+   44,
+   44,
+   44,
+   44,
+   45
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_custom_real_like_non_finite_raises_value_error[inf]": [
+   44,
+   44,
+   44,
+   44,
+   45
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_custom_real_like_non_finite_raises_value_error[nan]": [
+   44,
+   44,
+   44,
+   44,
+   45
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_decimals_raise_value_error[bad_decimal0]": [
+   19,
+   19,
+   19,
+   19,
+   20
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_decimals_raise_value_error[bad_decimal1]": [
+   19,
+   19,
+   19,
+   19,
+   20
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_decimals_raise_value_error[bad_decimal2]": [
+   19,
+   19,
+   19,
+   19,
+   20
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_decimals_raise_value_error[bad_decimal3]": [
+   19,
+   19,
+   19,
+   19,
+   20
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_floats_raise_value_error[-inf]": [
+   17,
+   17,
+   17,
+   17,
+   18
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_floats_raise_value_error[inf]": [
+   17,
+   17,
+   17,
+   17,
+   18
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_floats_raise_value_error[nan]": [
+   17,
+   17,
+   17,
+   17,
+   18
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_strings_raise_value_error[  nan  ]": [
+   21,
+   21,
+   21,
+   21,
+   22
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_strings_raise_value_error[ -Inf ]": [
+   21,
+   21,
+   21,
+   21,
+   22
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_strings_raise_value_error[+inf]": [
+   21,
+   21,
+   21,
+   21,
+   22
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_strings_raise_value_error[-Infinity]": [
+   21,
+   21,
+   21,
+   21,
+   22
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_strings_raise_value_error[-inf]": [
+   21,
+   21,
+   21,
+   21,
+   22
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_strings_raise_value_error[Infinity]": [
+   21,
+   21,
+   21,
+   21,
+   22
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_strings_raise_value_error[NaN]": [
+   21,
+   21,
+   21,
+   21,
+   22
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_strings_raise_value_error[inf]": [
+   21,
+   21,
+   21,
+   21,
+   22
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_strings_raise_value_error[nan]": [
+   21,
+   21,
+   21,
+   21,
+   22
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r4_non_integer_decimal_string_rejected_in_intword": [
+   26,
+   27,
+   28
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r4_unparseable_strings_raise_value_error[   ]": [
+   23,
+   24,
+   23,
+   24,
+   23,
+   24,
+   23,
+   24,
+   25
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r4_unparseable_strings_raise_value_error[12.34.56]": [
+   23,
+   24,
+   23,
+   24,
+   23,
+   24,
+   23,
+   24,
+   25
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r4_unparseable_strings_raise_value_error[]": [
+   23,
+   24,
+   23,
+   24,
+   23,
+   24,
+   23,
+   24,
+   25
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r4_unparseable_strings_raise_value_error[abc]": [
+   23,
+   24,
+   23,
+   24,
+   23,
+   24,
+   23,
+   24,
+   25
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r5_negative_precision_and_ndigits_raise_value_error[-1]": [
+   29,
+   30,
+   31,
+   32
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r5_negative_precision_and_ndigits_raise_value_error[-5]": [
+   29,
+   30,
+   31,
+   32
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r5_zero_precision_and_none_ndigits_remain_valid": [
+   33,
+   34,
+   35
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r6_custom_float_like_finite_value_accepted": [
+   46,
+   47
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r6_valid_ints_floats_decimals_match_strict_false": [
+   36
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r6_valid_numeric_strings_across_all_four_functions": [
+   40,
+   41
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r6_very_large_integers_supported_in_intcomma_and_intword": [
+   37,
+   38,
+   39
+  ]
+ },
+ "sizes": {
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r1_strict_false_exact_outputs_all_four_functions": [
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r1_strict_false_matches_default_across_all_four_functions": [
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r1_strict_is_keyword_only_with_default_false": [
+   [
+    [
+     30,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     29,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     40,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     32,
+     0
+    ]
+   ],
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r2_booleans_raise_type_error_with_exact_message[False]": [
+   [
+    [
+     30,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     29,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     40,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     32,
+     0
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r2_booleans_raise_type_error_with_exact_message[True]": [
+   [
+    [
+     30,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     29,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     40,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     32,
+     0
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r2_none_raises_type_error_with_exact_message": [
+   [
+    [
+     30,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     29,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     40,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     32,
+     0
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r2_other_non_numeric_types_raise_type_error[(1+2j)]": [
+   [
+    [
+     30,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     29,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     40,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     32,
+     0
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r2_other_non_numeric_types_raise_type_error[bad_obj0]": [
+   [
+    [
+     30,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     29,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     40,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     32,
+     0
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r2_other_non_numeric_types_raise_type_error[bad_obj1]": [
+   [
+    [
+     30,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     29,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     40,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     32,
+     0
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r2_other_non_numeric_types_raise_type_error[bad_obj3]": [
+   [
+    [
+     30,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     29,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     40,
+     0
+    ]
+   ],
+   null,
+   [
+    [
+     32,
+     0
+    ]
+   ],
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_custom_real_like_non_finite_raises_value_error[-inf]": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_custom_real_like_non_finite_raises_value_error[inf]": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_custom_real_like_non_finite_raises_value_error[nan]": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_decimals_raise_value_error[bad_decimal0]": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_decimals_raise_value_error[bad_decimal1]": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_decimals_raise_value_error[bad_decimal2]": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_decimals_raise_value_error[bad_decimal3]": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_floats_raise_value_error[-inf]": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_floats_raise_value_error[inf]": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_floats_raise_value_error[nan]": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_strings_raise_value_error[  nan  ]": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_strings_raise_value_error[ -Inf ]": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_strings_raise_value_error[+inf]": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_strings_raise_value_error[-Infinity]": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_strings_raise_value_error[-inf]": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_strings_raise_value_error[Infinity]": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_strings_raise_value_error[NaN]": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_strings_raise_value_error[inf]": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r3_non_finite_strings_raise_value_error[nan]": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r4_non_integer_decimal_string_rejected_in_intword": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r4_unparseable_strings_raise_value_error[   ]": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r4_unparseable_strings_raise_value_error[12.34.56]": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r4_unparseable_strings_raise_value_error[]": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r4_unparseable_strings_raise_value_error[abc]": [
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r5_negative_precision_and_ndigits_raise_value_error[-1]": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r5_negative_precision_and_ndigits_raise_value_error[-5]": [
+   null,
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r5_zero_precision_and_none_ndigits_remain_valid": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r6_custom_float_like_finite_value_accepted": [
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r6_valid_ints_floats_decimals_match_strict_false": [
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r6_valid_numeric_strings_across_all_four_functions": [
+   null,
+   null
+  ],
+  "tests/test_feature_strict_nonfinite_number_validation.py::test_r6_very_large_integers_supported_in_intcomma_and_intword": [
+   null,
+   null,
+   null
+  ]
+ },
+ "params": {},
+ "names": {
+  "test_c001": "test_r1_strict_false_matches_default_across_all_four_functions",
+  "test_c002": "test_r1_strict_is_keyword_only_with_default_false",
+  "test_c003": "test_r2_none_raises_type_error_with_exact_message",
+  "test_c004": "test_r2_booleans_raise_type_error_with_exact_message",
+  "test_c005": "test_r2_other_non_numeric_types_raise_type_error",
+  "test_c006": "test_r3_non_finite_floats_raise_value_error",
+  "test_c007": "test_r3_non_finite_decimals_raise_value_error",
+  "test_c008": "test_r3_non_finite_strings_raise_value_error",
+  "test_c009": "test_r4_unparseable_strings_raise_value_error",
+  "test_c010": "test_r4_non_integer_decimal_string_rejected_in_intword",
+  "test_c011": "test_r5_negative_precision_and_ndigits_raise_value_error",
+  "test_c012": "test_r5_zero_precision_and_none_ndigits_remain_valid",
+  "test_c013": "test_r6_valid_ints_floats_decimals_match_strict_false",
+  "test_c014": "test_r6_very_large_integers_supported_in_intcomma_and_intword",
+  "test_c015": "test_r6_valid_numeric_strings_across_all_four_functions",
+  "test_c016": "test_r1_strict_false_exact_outputs_all_four_functions",
+  "test_c017": "test_r3_custom_real_like_non_finite_raises_value_error",
+  "test_c018": "test_r6_custom_float_like_finite_value_accepted"
+ },
+ "asserts_total": 66,
+ "asserts_sealed": 52,
+ "raises_total": 16,
+ "raises_sealed": 16,
+ "asserts_open_with_literals": 0,
+ "tests_without_sealed_check": []
+}

@@ -48,6 +48,7 @@ def test_progressbar_strip_regression(runner, monkeypatch):
                 pass
     monkeypatch.setattr(click._termui_impl, 'isatty', lambda _: True)
     _tm.obs(300000, (runner.invoke(cli, [], standalone_mode=False, catch_exceptions=False).output,))
+    _tm.obs(300001, ())
 
 def test_progressbar_length_hint(runner, monkeypatch):
 
@@ -76,7 +77,8 @@ def test_progressbar_length_hint(runner, monkeypatch):
                 pass
     monkeypatch.setattr(click._termui_impl, 'isatty', lambda _: True)
     result = runner.invoke(cli, [])
-    _tm.obs(300001, (result.exception,))
+    _tm.obs(300002, (result.exception,))
+    _tm.obs(300003, ())
 
 def test_progressbar_no_tty(runner, monkeypatch):
 
@@ -86,7 +88,8 @@ def test_progressbar_no_tty(runner, monkeypatch):
             for _ in progress:
                 pass
     monkeypatch.setattr(click._termui_impl, 'isatty', lambda _: False)
-    _tm.obs(300002, (runner.invoke(cli, []).output,))
+    _tm.obs(300004, (runner.invoke(cli, []).output,))
+    _tm.obs(300005, ())
 
 def test_progressbar_hidden_manual(runner, monkeypatch):
 
@@ -96,7 +99,8 @@ def test_progressbar_hidden_manual(runner, monkeypatch):
             for _ in progress:
                 pass
     monkeypatch.setattr(click._termui_impl, 'isatty', lambda _: True)
-    _tm.obs(300003, (runner.invoke(cli, []).output,))
+    _tm.obs(300006, (runner.invoke(cli, []).output,))
+    _tm.obs(300007, ())
 
 @pytest.mark.parametrize('update_min_steps', [1, 2, 3, 7, 20, 25])
 @pytest.mark.parametrize('drive', ['iterate', 'update'])
@@ -111,46 +115,47 @@ def test_progressbar_lands_on_final_position(monkeypatch, update_min_steps, driv
         with click.progressbar(length=20, show_pos=True, update_min_steps=update_min_steps, file=stream) as bar:
             for _ in range(20):
                 bar.update(1)
-    _tm.obs(300004, (bar.pos,))
+    _tm.obs(300008, (bar.pos,))
     assert bar.finished
-    _tm.obs(300005, (stream.getvalue(),))
+    _tm.obs(300009, (stream.getvalue(),))
+    _tm.obs(300010, ())
 
 @pytest.mark.parametrize('avg, expected', [([], 0.0), ([1, 4], 2.5)])
 def test_progressbar_time_per_iteration(runner, avg, expected):
     with _create_progress(2, avg=avg) as progress:
-        _tm.obs(300006, (progress.time_per_iteration,))
-    _tm.obs(300007, ())
+        _tm.obs(300011, (progress.time_per_iteration,))
+    _tm.obs(300012, ())
 
 @pytest.mark.parametrize('finished, expected', [(False, 5), (True, 0)])
 def test_progressbar_eta(runner, finished, expected):
     with _create_progress(2, finished=finished, avg=[1, 4]) as progress:
-        _tm.obs(300008, (progress.eta,))
-    _tm.obs(300009, ())
+        _tm.obs(300013, (progress.eta,))
+    _tm.obs(300014, ())
 
 @pytest.mark.parametrize('eta, expected', [(0, '00:00:00'), (30, '00:00:30'), (90, '00:01:30'), (900, '00:15:00'), (9000, '02:30:00'), (99999999999, '1157407d 09:46:39'), (None, '')])
 def test_progressbar_format_eta(runner, eta, expected):
     with _create_progress(1, eta_known=eta is not None, avg=[eta]) as progress:
-        _tm.obs(300010, (progress.format_eta(),))
-    _tm.obs(300011, ())
+        _tm.obs(300015, (progress.format_eta(),))
+    _tm.obs(300016, ())
 
 @pytest.mark.parametrize('pos, length', [(0, 5), (-1, 1), (5, 5), (6, 5), (4, 0)])
 def test_progressbar_format_pos(runner, pos, length):
     with _create_progress(length, pos=pos) as progress:
         result = progress.format_pos()
-        _tm.obs(300012, (result,))
-    _tm.obs(300013, ())
+        _tm.obs(300017, (result,))
+    _tm.obs(300018, ())
 
 @pytest.mark.parametrize('length, finished, pos, avg, expected', [(8, False, 7, 0, '#######-'), (0, True, 8, 0, '########')])
 def test_progressbar_format_bar(runner, length, finished, pos, avg, expected):
     with _create_progress(length, width=8, pos=pos, finished=finished, avg=[avg]) as progress:
-        _tm.obs(300014, (progress.format_bar(),))
-    _tm.obs(300015, ())
+        _tm.obs(300019, (progress.format_bar(),))
+    _tm.obs(300020, ())
 
 @pytest.mark.parametrize('length, show_percent, show_pos, pos, expected', [(0, True, True, 0, '  [--------]  0/0    0%'), (0, False, True, 0, '  [--------]  0/0'), (0, False, False, 0, '  [--------]'), (0, False, False, 0, '  [--------]'), (8, True, True, 8, '  [########]  8/8  100%')])
 def test_progressbar_format_progress_line(runner, length, show_percent, show_pos, pos, expected):
     with _create_progress(length, width=8, show_percent=show_percent, pos=pos, show_pos=show_pos) as progress:
-        _tm.obs(300016, (progress.format_progress_line(),))
-    _tm.obs(300017, ())
+        _tm.obs(300021, (progress.format_progress_line(),))
+    _tm.obs(300022, ())
 
 @pytest.mark.parametrize('test_item', ['test', None])
 def test_progressbar_format_progress_line_with_show_func(runner, test_item):
@@ -162,18 +167,18 @@ def test_progressbar_format_progress_line_with_show_func(runner, test_item):
             assert progress.format_progress_line().endswith(test_item)
         else:
             assert progress.format_progress_line().endswith(progress.format_pct())
-    _tm.obs(300018, ())
+    _tm.obs(300023, ())
 
 def test_progressbar_init_exceptions(runner):
-    with _tm.raises(300019):
+    with _tm.raises(300024):
         click.progressbar()
-    _tm.obs(300020, ())
+    _tm.obs(300025, ())
 
 def test_progressbar_iter_outside_with_exceptions(runner):
     progress = click.progressbar(length=2)
-    with _tm.raises(300021):
+    with _tm.raises(300026):
         iter(progress)
-    _tm.obs(300022, ())
+    _tm.obs(300027, ())
 
 def test_progressbar_is_iterator(runner, monkeypatch):
 
@@ -187,7 +192,8 @@ def test_progressbar_is_iterator(runner, monkeypatch):
                     break
     monkeypatch.setattr(click._termui_impl, 'isatty', lambda _: True)
     result = runner.invoke(cli, [])
-    _tm.obs(300023, (result.exception,))
+    _tm.obs(300028, (result.exception,))
+    _tm.obs(300029, ())
 
 def test_choices_list_in_prompt(runner, monkeypatch):
 
@@ -201,9 +207,10 @@ def test_choices_list_in_prompt(runner, monkeypatch):
     def cli_without_choices(g):
         pass
     result = runner.invoke(cli_with_choices, [], input='none')
-    _tm.obs(300024, (result.output,))
+    _tm.obs(300030, (result.exit_code, result.output, result.stdout))
     result = runner.invoke(cli_without_choices, [], input='none')
-    _tm.obs(300025, (result.output,))
+    _tm.obs(300031, (result.exit_code, result.output, result.stdout))
+    _tm.obs(300032, ())
 
 @pytest.mark.parametrize('file_kwargs', [{'mode': 'rt'}, {'mode': 'rb'}, {'lazy': True}])
 def test_file_prompt_default_format(runner, file_kwargs):
@@ -213,14 +220,15 @@ def test_file_prompt_default_format(runner, file_kwargs):
     def cli(f):
         click.echo(f.name)
     result = runner.invoke(cli, input='\n')
-    _tm.obs(300026, (result.output, __file__))
+    _tm.obs(300033, (__file__, result.exit_code, result.output, result.stdout))
+    _tm.obs(300034, ())
 
 def test_secho(runner):
     with runner.isolation() as outstreams:
         click.secho(None, nl=False)
         bytes = outstreams[0].getvalue()
-        _tm.obs(300027, (bytes,))
-    _tm.obs(300028, ())
+        _tm.obs(300035, (bytes,))
+    _tm.obs(300036, ())
 
 @pytest.mark.skipif(platform.system() == 'Windows', reason='No style on Windows.')
 @pytest.mark.parametrize(('value', 'expect'), [(123, b'\x1b[45m123\x1b[0m'), (b'test', b'test')])
@@ -228,13 +236,13 @@ def test_secho_non_text(runner, value, expect):
     with runner.isolation() as (out, _, _):
         click.secho(value, nl=False, color=True, bg='magenta')
         result = out.getvalue()
-        _tm.obs(300029, (result,))
-    _tm.obs(300030, ())
+        _tm.obs(300037, (result,))
+    _tm.obs(300038, ())
 
 def test_progressbar_yields_all_items(runner):
     with click.progressbar(range(3)) as progress:
-        _tm.obs(300031, (len(list(progress)),))
-    _tm.obs(300032, ())
+        _tm.obs(300039, (len(list(progress)),))
+    _tm.obs(300040, ())
 
 def test_progressbar_update(runner, monkeypatch):
     fake_clock = FakeClock()
@@ -249,7 +257,8 @@ def test_progressbar_update(runner, monkeypatch):
     monkeypatch.setattr(click._termui_impl, 'isatty', lambda _: True)
     output = runner.invoke(cli, []).output
     lines = [line for line in output.split('\n') if '[' in line]
-    _tm.obs(300033, (lines[0], lines[1], lines))
+    _tm.obs(300041, (lines[0], lines[1], lines))
+    _tm.obs(300042, ())
 
 def test_progressbar_item_show_func(runner, monkeypatch):
 
@@ -261,8 +270,8 @@ def test_progressbar_item_show_func(runner, monkeypatch):
     monkeypatch.setattr(click._termui_impl, 'isatty', lambda _: True)
     lines = runner.invoke(cli).output.splitlines()
     for i, line in enumerate((x for x in lines if 'item' in x)):
-        _tm.obs(300034, (i, line))
-    _tm.obs(300035, ())
+        _tm.obs(300043, (i, line))
+    _tm.obs(300044, ())
 
 def test_progressbar_update_with_item_show_func(runner, monkeypatch):
 
@@ -275,14 +284,16 @@ def test_progressbar_update_with_item_show_func(runner, monkeypatch):
     monkeypatch.setattr(click._termui_impl, 'isatty', lambda _: True)
     output = runner.invoke(cli, []).output
     lines = [line for line in output.split('\n') if '[' in line]
-    _tm.obs(300036, (lines[0], lines[1], lines))
+    _tm.obs(300045, (lines[0], lines[1], lines))
+    _tm.obs(300046, ())
 
 def test_progress_bar_update_min_steps(runner):
     bar = _create_progress(update_min_steps=5)
     bar.update(3)
-    _tm.obs(300037, (bar._completed_intervals, bar.pos))
+    _tm.obs(300047, (bar._completed_intervals, bar.pos))
     bar.update(2)
-    _tm.obs(300038, (bar._completed_intervals, bar.pos))
+    _tm.obs(300048, (bar._completed_intervals, bar.pos))
+    _tm.obs(300049, ())
 
 @pytest.mark.parametrize('key_char', ('h', 'H', 'é', 'À', ' ', '字', 'àH', 'àR'))
 @pytest.mark.parametrize('echo', [True, False])
@@ -291,7 +302,8 @@ def test_getchar_windows(runner, monkeypatch, key_char, echo):
     monkeypatch.setattr(click._termui_impl.msvcrt, 'getwche', lambda: key_char)
     monkeypatch.setattr(click._termui_impl.msvcrt, 'getwch', lambda: key_char)
     monkeypatch.setattr(click.termui, '_getchar', None)
-    _tm.obs(300039, (click.getchar(echo),))
+    _tm.obs(300050, (click.getchar(echo),))
+    _tm.obs(300051, ())
 
 @pytest.mark.parametrize('special_key_char, key_char', [('\x00', 'a'), ('\x00', 'b'), ('à', 'c')])
 @pytest.mark.skipif(not WIN, reason='Tests special character inputs using the msvcrt module.')
@@ -299,21 +311,23 @@ def test_getchar_special_key_windows(runner, monkeypatch, special_key_char, key_
     ordered_inputs = [key_char, special_key_char]
     monkeypatch.setattr(click._termui_impl.msvcrt, 'getwch', lambda: ordered_inputs.pop())
     monkeypatch.setattr(click.termui, '_getchar', None)
-    _tm.obs(300040, (click.getchar(),))
+    _tm.obs(300052, (click.getchar(),))
+    _tm.obs(300053, ())
 
 @pytest.mark.parametrize(('key_char', 'exc'), [('\x03', KeyboardInterrupt), ('\x1a', EOFError)])
 @pytest.mark.skipif(not WIN, reason='Tests user-input using the msvcrt module.')
 def test_getchar_windows_exceptions(runner, monkeypatch, key_char, exc):
     monkeypatch.setattr(click._termui_impl.msvcrt, 'getwch', lambda: key_char)
     monkeypatch.setattr(click.termui, '_getchar', None)
-    with _tm.raises(300041):
+    with _tm.raises(300054):
         click.getchar()
-    _tm.obs(300042, ())
+    _tm.obs(300055, ())
 
 @pytest.mark.skipif(WIN, reason='No sed on Windows.')
 def test_fast_edit(runner):
     result = click.edit('a\nb', editor="sed -i~ 's/$/Test/'")
-    _tm.obs(300043, (result,))
+    _tm.obs(300056, (result,))
+    _tm.obs(300057, ())
 
 @pytest.mark.skipif(WIN, reason='No sed on Windows.')
 def test_edit(runner):
@@ -321,10 +335,10 @@ def test_edit(runner):
         named_tempfile.write('a\nb\n')
         named_tempfile.flush()
         result = click.edit(filename=named_tempfile.name, editor="sed -i~ 's/$/Test/'")
-        _tm.obs(300044, (result,))
+        _tm.obs(300058, (result,))
         with open(named_tempfile.name) as reopened_file:
-            _tm.obs(300045, (reopened_file.read(),))
-    _tm.obs(300046, ())
+            _tm.obs(300059, (reopened_file.read(),))
+    _tm.obs(300060, ())
 
 @pytest.mark.skipif(WIN, reason='No sed on Windows.')
 @pytest.mark.parametrize('use_iterable', [False, True], ids=['single', 'iterable'])
@@ -333,7 +347,8 @@ def test_edit_pathlib(runner, tmp_path, use_iterable):
     file_path.write_text('a\nb\n', encoding='UTF-8')
     filename = [file_path] if use_iterable else file_path
     result = click.edit(filename=filename, editor="sed -i~ 's/$/Test/'")
-    _tm.obs(300047, (result, file_path.read_text(encoding='UTF-8')))
+    _tm.obs(300061, (result, file_path.read_text(encoding='UTF-8')))
+    _tm.obs(300062, ())
 
 @pytest.mark.parametrize(('editor_cmd', 'filenames', 'expected_args'), [pytest.param('myeditor --wait --flag', ['file1.txt', 'file2.txt'], ['myeditor', '--wait', '--flag', 'file1.txt', 'file2.txt'], id='editor with args'), pytest.param('vi', ['file"; rm -rf / ; echo "'], ['vi', 'file"; rm -rf / ; echo "'], id='shell metacharacters in filename'), pytest.param('"C:\\Program Files\\Sublime Text 3\\sublime_text.exe"', ['f.txt'], ['C:\\Program Files\\Sublime Text 3\\sublime_text.exe', 'f.txt'], id='quoted windows path with spaces'), pytest.param('less -FRSX', ['f.txt'], ['less', '-FRSX', 'f.txt'], id='command with flags'), pytest.param('"my command" --option value arg', ['f.txt'], ['my command', '--option', 'value', 'arg', 'f.txt'], id='quoted command with args'), pytest.param('/usr/bin/vim', ['f.txt'], ['/usr/bin/vim', 'f.txt'], id='unix absolute path'), pytest.param('/Applications/Sublime\\ Text.app/Contents/SharedSupport/bin/subl', ['f.txt'], ['/Applications/Sublime Text.app/Contents/SharedSupport/bin/subl', 'f.txt'], id='escaped space in unix path'), pytest.param('  vim  ', ['f.txt'], ['vim', 'f.txt'], id='leading and trailing whitespace'), pytest.param('vim\tf.txt', [], ['vim', 'f.txt'], id='tab-separated tokens'), pytest.param("'/Applications/My Editor.app/Contents/MacOS/editor'", ['f.txt'], ['/Applications/My Editor.app/Contents/MacOS/editor', 'f.txt'], id='single-quoted path with spaces'), pytest.param('"my editor" --wait --new-window', ['file 1.txt', 'file 2.txt'], ['my editor', '--wait', '--new-window', 'file 1.txt', 'file 2.txt'], id='quoted editor with multiple flags and filenames with spaces'), pytest.param('vim -u NONE -N', ['f.txt'], ['vim', '-u', 'NONE', '-N', 'f.txt'], id='multiple short flags'), pytest.param('editor', ['file"name.txt'], ['editor', 'file"name.txt'], id='filename with double quote'), pytest.param('editor', ["file'name.txt"], ['editor', "file'name.txt"], id='filename with single quote')])
 def test_editor_path_normalization(editor_cmd, filenames, expected_args):
@@ -342,8 +357,8 @@ def test_editor_path_normalization(editor_cmd, filenames, expected_args):
         Editor(editor=editor_cmd).edit_files(filenames)
         mock_popen.assert_called_once()
         args = mock_popen.call_args[1].get('args') or mock_popen.call_args[0][0]
-        _tm.obs(300048, (args, mock_popen.call_args[1]))
-    _tm.obs(300049, ())
+        _tm.obs(300063, (args, mock_popen.call_args[1]))
+    _tm.obs(300064, ())
 
 @pytest.mark.skipif(not WIN, reason='Windows-specific editor paths')
 @pytest.mark.parametrize(('editor_cmd', 'expected_cmd'), [pytest.param('notepad', ['notepad'], id='plain notepad'), pytest.param('"C:\\Program Files\\Sublime Text 3\\sublime_text.exe" --wait', ['C:\\Program Files\\Sublime Text 3\\sublime_text.exe', '--wait'], id='quoted path with flag')])
@@ -352,33 +367,34 @@ def test_editor_windows_path_normalization(editor_cmd, expected_cmd):
         mock_popen.return_value.wait.return_value = 0
         Editor(editor=editor_cmd).edit_files(['f.txt'])
         args = mock_popen.call_args[1].get('args') or mock_popen.call_args[0][0]
-        _tm.obs(300050, (args, mock_popen.call_args[1]))
-    _tm.obs(300051, ())
+        _tm.obs(300065, (args, mock_popen.call_args[1]))
+    _tm.obs(300066, ())
 
 def test_editor_env_passed_through():
     with patch('subprocess.Popen') as mock_popen:
         mock_popen.return_value.wait.return_value = 0
         Editor(editor='vi', env={'MY_VAR': '1'}).edit_files(['f.txt'])
         env = mock_popen.call_args[1].get('env')
-        _tm.obs(300052, (env,))
-    _tm.obs(300053, ())
+        _tm.obs(300067, (env, env['MY_VAR']))
+    _tm.obs(300068, ())
 
 def test_editor_failure_exception():
     with patch('subprocess.Popen') as mock_popen:
         mock_popen.return_value.wait.return_value = 1
-        with _tm.raises(300054):
+        with _tm.raises(300069):
             Editor(editor='vi').edit_files(['f.txt'])
-    _tm.obs(300055, ())
+    _tm.obs(300070, ())
 
 def test_editor_nonexistent_exception():
     with patch('subprocess.Popen', side_effect=OSError('not found')):
-        with _tm.raises(300056):
+        with _tm.raises(300071):
             Editor(editor='nonexistent').edit_files(['f.txt'])
-    _tm.obs(300057, ())
+    _tm.obs(300072, ())
 
 @pytest.mark.parametrize(('pager_env', 'expected_parts'), [pytest.param('cat', ['cat'], id='simple command'), pytest.param('less', ['less'], id='less'), pytest.param('less -FRSX', ['less', '-FRSX'], id='command with flags'), pytest.param('', [], id='empty string'), pytest.param('   ', [], id='whitespace only'), pytest.param('  less  ', ['less'], id='leading and trailing spaces'), pytest.param('less\t-R', ['less', '-R'], id='tab as separator'), pytest.param('"C:\\Program Files\\Git\\usr\\bin\\less.exe"', ['C:\\Program Files\\Git\\usr\\bin\\less.exe'], id='quoted windows path with spaces'), pytest.param('"C:\\Program Files\\Git\\usr\\bin\\less.exe" -R', ['C:\\Program Files\\Git\\usr\\bin\\less.exe', '-R'], id='quoted windows path with flag'), pytest.param("'/usr/local/bin/my pager'", ['/usr/local/bin/my pager'], id='single-quoted path with spaces'), pytest.param('/usr/bin/less', ['/usr/bin/less'], id='unix absolute path'), pytest.param('/usr/bin/my\\ pager', ['/usr/bin/my pager'], id='escaped space in unix path'), pytest.param('C:\\path\\to\\exe /test other\\path', ['C:pathtoexe', '/test', 'otherpath'], id='unquoted backslashes eaten in POSIX mode')])
 def test_pager_shlex_split(pager_env, expected_parts):
-    _tm.obs(300058, (shlex.split(pager_env),))
+    _tm.obs(300073, (shlex.split(pager_env),))
+    _tm.obs(300074, ())
 
 def _get_real_pager_command() -> str:
     """Return a real pager binary path used to exercise the pipe pager branch.
@@ -388,7 +404,7 @@ def _get_real_pager_command() -> str:
         through ``_tempfilepager`` rather than ``_pipepager``.
     """
     pager_path = shutil.which('cat')
-    _tm.obs(300059, (pager_path,))
+    _tm.obs(300075, (pager_path,))
     return pager_path
 
 def _run_get_pager_file_with_real_pager(monkeypatch, capfd, writer, color=False):
@@ -398,7 +414,7 @@ def _run_get_pager_file_with_real_pager(monkeypatch, capfd, writer, color=False)
     with click.get_pager_file(color=color) as pager:
         writer(pager)
     out, err = capfd.readouterr()
-    _tm.obs(300060, (err,))
+    _tm.obs(300076, (err,))
     return out
 
 def _write_pager_from_multiple_sites(pager):
@@ -410,7 +426,8 @@ def _write_pager_from_multiple_sites(pager):
 @pytest.mark.parametrize(('writer', 'color', 'expected'), [pytest.param(_write_pager_from_multiple_sites, False, 'prefix\nmiddle\nsuffix\n', id='multiple write sites'), pytest.param(lambda pager: pager.write('hello\n'), False, 'hello\n', id='plain text'), pytest.param(lambda pager: pager.write(click.style('hello', fg='red') + '\n'), False, 'hello\n', id='strip ansi'), pytest.param(lambda pager: pager.write(click.style('hello', fg='red') + '\n'), True, click.style('hello', fg='red') + '\n', id='preserve ansi'), pytest.param(lambda pager: pager.write(''), False, '', id='empty string')])
 def test_get_pager_file_with_real_pager_binary_stream(monkeypatch, capfd, writer, color, expected):
     output = _run_get_pager_file_with_real_pager(monkeypatch, capfd, writer, color=color)
-    _tm.obs(300061, (output,))
+    _tm.obs(300077, (output,))
+    _tm.obs(300078, ())
 
 @pytest.mark.skipif(WIN, reason='Exercises the pipe pager path; Windows uses _tempfilepager.')
 @pytest.mark.parametrize(('color', 'expected'), [pytest.param(False, 'hello\n', id='strip ansi'), pytest.param(True, click.style('hello', fg='red') + '\n', id='preserve ansi')])
@@ -419,7 +436,8 @@ def test_echo_via_pager_real_pager_handles_ansi(monkeypatch, capfd, color, expec
     monkeypatch.setitem(click._termui_impl.os.environ, 'PAGER', _get_real_pager_command())
     click.echo_via_pager(click.style('hello', fg='red'), color=color)
     out, err = capfd.readouterr()
-    _tm.obs(300062, (err, out))
+    _tm.obs(300079, (err, out))
+    _tm.obs(300080, ())
 
 @pytest.mark.skipif(WIN, reason='The fake pager is a shell script.')
 @pytest.mark.parametrize(('pager_name', 'expected_color'), [pytest.param('less', True, id='less'), pytest.param('less.exe', True, id='less.exe'), pytest.param('LESS.EXE', False, id='upper case stays unmatched on POSIX'), pytest.param('cat', False, id='not less')])
@@ -431,8 +449,8 @@ def test_pipepager_less_detection_matches_stem(monkeypatch, tmp_path, pager_name
     monkeypatch.setitem(click._termui_impl.os.environ, 'PAGER', str(fake_pager))
     monkeypatch.delitem(click._termui_impl.os.environ, 'LESS', raising=False)
     with click.get_pager_file() as pager:
-        _tm.obs(300063, (pager.color,))
-    _tm.obs(300064, ())
+        _tm.obs(300081, (pager.color,))
+    _tm.obs(300082, ())
 
 @pytest.mark.skipif(WIN, reason='The fake pager is a shell script.')
 def test_pipepager_less_detection_case_insensitive_on_windows(monkeypatch, tmp_path):
@@ -442,8 +460,8 @@ def test_pipepager_less_detection_case_insensitive_on_windows(monkeypatch, tmp_p
     monkeypatch.setattr(click._termui_impl, 'WIN', True)
     monkeypatch.delitem(click._termui_impl.os.environ, 'LESS', raising=False)
     with click._termui_impl._pipepager(fake_pager, []) as (_, color):
-        _tm.obs(300065, (color,))
-    _tm.obs(300066, ())
+        _tm.obs(300083, (color,))
+    _tm.obs(300084, ())
 
 class _FakePagerProcess:
     """Stand-in for :class:`subprocess.Popen` recording argv and env without
@@ -477,13 +495,13 @@ def test_pipepager_less_raw_mode_detection(monkeypatch, cmd_parts, less_env, exp
     cmd_path = pathlib.Path('/tests/less')
     with click._termui_impl._pipepager(cmd_path, cmd_parts[1:]) as (_, color):
         pass
-    _tm.obs(300067, (color,))
+    _tm.obs(300085, (color,))
     process, = processes
     if expected_less is None:
-        _tm.obs(300068, (process.env,))
+        _tm.obs(300086, (process.env,))
     else:
-        _tm.obs(300069, (process.env,))
-    _tm.obs(300070, ())
+        _tm.obs(300087, (process.env['LESS'],))
+    _tm.obs(300088, ())
 
 def test_echo_via_pager_streams_each_write(monkeypatch):
     calls = []
@@ -512,6 +530,7 @@ def test_echo_via_pager_streams_each_write(monkeypatch):
     assert not any((calls[i] == 'write' and calls[i + 1] == 'write' for i in range(len(calls) - 1)))
     assert calls.count('write') == 4
     assert stream.getvalue() == 'a\nb\nc\n\n'
+    _tm.obs(300089, ())
 
 def test_get_pager_file_pager_missing_binary_falls_back(monkeypatch, tmp_path):
     pager_out = tmp_path / 'pager_out.txt'
@@ -521,7 +540,8 @@ def test_get_pager_file_pager_missing_binary_falls_back(monkeypatch, tmp_path):
         monkeypatch.setattr(click._termui_impl, '_default_text_stdout', lambda: text_stream)
         with click.get_pager_file() as pager:
             pager.write('hello\n')
-    _tm.obs(300071, (pager_out.read_text(encoding='utf-8'),))
+    _tm.obs(300090, (pager_out.read_text(encoding='utf-8'),))
+    _tm.obs(300091, ())
 
 def test_get_pager_file_pager_unset_falls_back_when_no_default(monkeypatch, tmp_path):
     pager_out = tmp_path / 'pager_out.txt'
@@ -533,7 +553,8 @@ def test_get_pager_file_pager_unset_falls_back_when_no_default(monkeypatch, tmp_
         monkeypatch.setattr(click._termui_impl, '_default_text_stdout', lambda: text_stream)
         with click.get_pager_file() as pager:
             pager.write('hello\n')
-    _tm.obs(300072, (pager_out.read_text(encoding='utf-8'),))
+    _tm.obs(300092, (pager_out.read_text(encoding='utf-8'),))
+    _tm.obs(300093, ())
 
 def test_get_pager_file_missing_pager_keeps_borrowed_stream_open(monkeypatch):
     buffer = io.BytesIO()
@@ -547,7 +568,8 @@ def test_get_pager_file_missing_pager_keeps_borrowed_stream_open(monkeypatch):
     gc.collect()
     assert not buffer.closed
     assert not stream.closed
-    _tm.obs(300073, (buffer.getvalue(),))
+    _tm.obs(300094, (buffer.getvalue(),))
+    _tm.obs(300095, ())
 
 def test_echo_via_pager_tty_pager_missing(runner, monkeypatch):
     monkeypatch.setattr(click._termui_impl, 'isatty', lambda _: True)
@@ -558,7 +580,8 @@ def test_echo_via_pager_tty_pager_missing(runner, monkeypatch):
         click.echo_via_pager('Hello, Click!')
     result = runner.invoke(cli)
     assert not result.exception
-    _tm.obs(300074, (result.output,))
+    _tm.obs(300096, (result.exit_code, result.output, result.stdout))
+    _tm.obs(300097, ())
 
 @pytest.mark.parametrize(('color', 'expected'), [pytest.param(False, 'hello\n', id='strip ansi'), pytest.param(True, click.style('hello', fg='red') + '\n', id='preserve ansi')])
 def test_get_pager_file_nullpager_wraps_textio_stream(monkeypatch, tmp_path, color, expected):
@@ -568,7 +591,8 @@ def test_get_pager_file_nullpager_wraps_textio_stream(monkeypatch, tmp_path, col
         monkeypatch.setattr(click._termui_impl, 'isatty', lambda stream: stream is not sys.stdin)
         with click.get_pager_file(color=color) as pager:
             pager.write(click.style('hello', fg='red') + '\n')
-    _tm.obs(300075, (pager_out.read_text(encoding='utf-8'),))
+    _tm.obs(300098, (pager_out.read_text(encoding='utf-8'),))
+    _tm.obs(300099, ())
 
 def test_get_pager_file_nullpager_keeps_stringio_stream(monkeypatch):
     stream = io.StringIO()
@@ -578,7 +602,8 @@ def test_get_pager_file_nullpager_keeps_stringio_stream(monkeypatch):
     with click.get_pager_file(color=False) as pager:
         pager.write(click.style('hello', fg='red'))
     assert not stream.closed
-    _tm.obs(300076, (stream.getvalue(),))
+    _tm.obs(300100, (stream.getvalue(),))
+    _tm.obs(300101, ())
 
 def test_get_pager_file_flushes_stream_on_exception(monkeypatch):
 
@@ -596,11 +621,12 @@ def test_get_pager_file_flushes_stream_on_exception(monkeypatch):
     def pager_contextmanager(color=None):
         yield (stream, False)
     monkeypatch.setattr(click._termui_impl, '_pager_contextmanager', pager_contextmanager)
-    with _tm.raises(300077):
+    with _tm.raises(300102):
         with click.get_pager_file() as pager:
             pager.write('partial')
             raise RuntimeError('boom')
-    _tm.obs(300078, (stream.flush_calls, stream.getvalue()))
+    _tm.obs(300103, (stream.flush_calls, stream.getvalue()))
+    _tm.obs(300104, ())
 
 def test_get_pager_file_close_does_not_close_borrowed_stream(monkeypatch):
     stream = io.StringIO()
@@ -612,7 +638,8 @@ def test_get_pager_file_close_does_not_close_borrowed_stream(monkeypatch):
         pager.close()
         assert not stream.closed
     assert not stream.closed
-    _tm.obs(300079, (stream.getvalue(),))
+    _tm.obs(300105, (stream.getvalue(),))
+    _tm.obs(300106, ())
 
 def _force_tempfile_pager(monkeypatch, pager_cmd='cat'):
     """Route ``get_pager_file`` through the ``_tempfilepager`` backend.
@@ -627,7 +654,7 @@ def _force_tempfile_pager(monkeypatch, pager_cmd='cat'):
     nothing. Click resolves the bare name itself.
     """
     cmd = shlex.split(pager_cmd)[0]
-    _tm.obs(300080, (shutil.which(cmd),))
+    _tm.obs(300107, (shutil.which(cmd),))
     monkeypatch.setattr(click._termui_impl, 'isatty', lambda _: True)
     monkeypatch.setattr(click._termui_impl, 'WIN', True)
     monkeypatch.setitem(click._termui_impl.os.environ, 'PAGER', pager_cmd)
@@ -645,7 +672,8 @@ def test_tempfile_pager_accepts_text(monkeypatch, capfd, page):
     _force_tempfile_pager(monkeypatch)
     page()
     out, err = capfd.readouterr()
-    _tm.obs(300081, (err, out))
+    _tm.obs(300108, (err, out))
+    _tm.obs(300109, ())
 
 @pytest.mark.skipif(shutil.which('cat') is None, reason='cat not available')
 @pytest.mark.parametrize(('color', 'expected'), [pytest.param(False, 'hello\n', id='strip ansi'), pytest.param(True, click.style('hello', fg='red') + '\n', id='preserve ansi')])
@@ -653,14 +681,16 @@ def test_tempfile_pager_handles_ansi(monkeypatch, capfd, color, expected):
     _force_tempfile_pager(monkeypatch)
     click.echo_via_pager(click.style('hello', fg='red'), color=color)
     out, err = capfd.readouterr()
-    _tm.obs(300082, (err, out))
+    _tm.obs(300110, (err, out))
+    _tm.obs(300111, ())
 
 @pytest.mark.skipif(shutil.which('head') is None, reason='head not available')
 def test_tempfile_pager_passes_pager_params(monkeypatch, capfd):
     _force_tempfile_pager(monkeypatch, pager_cmd='head -n 1')
     click.echo_via_pager('line one\nline two\n')
     out, err = capfd.readouterr()
-    _tm.obs(300083, (err, out))
+    _tm.obs(300112, (err, out))
+    _tm.obs(300113, ())
 
 @pytest.mark.skipif(shutil.which('cat') is None, reason='cat not available')
 def test_tempfile_pager_closes_file_before_unlink(monkeypatch):
@@ -681,7 +711,7 @@ def test_tempfile_pager_closes_file_before_unlink(monkeypatch):
         return real_unlink(path, **kwargs)
     monkeypatch.setattr(os, 'unlink', spy_unlink)
     try:
-        with _tm.raises(300084):
+        with _tm.raises(300114):
             with click.get_pager_file():
                 raise RuntimeError('boom')
     finally:
@@ -689,13 +719,13 @@ def test_tempfile_pager_closes_file_before_unlink(monkeypatch):
             if not f.closed:
                 f.close()
     assert temp_files, 'the temp file pager backend was not used'
-    assert closed_at_unlink == [[True]], 'temp file still open when unlink ran; on Windows this raises PermissionError [WinError 32] and masks the real error'
-    _tm.obs(300085, ())
+    _tm.obs(300115, (closed_at_unlink,))
+    _tm.obs(300116, ())
 
 def test_editor_unclosed_quote():
-    with _tm.raises(300086):
+    with _tm.raises(300117):
         Editor(editor='"unclosed').edit_files(['f.txt'])
-    _tm.obs(300087, ())
+    _tm.obs(300118, ())
 
 @pytest.mark.parametrize(('prompt_required', 'required', 'args', 'expect'), [(True, False, None, 'prompt'), (True, False, ['-v'], "Option '-v' requires an argument."), (False, True, None, 'prompt'), (False, True, ['-v'], 'prompt')])
 def test_prompt_required_with_required(runner, prompt_required, required, args, expect):
@@ -705,7 +735,8 @@ def test_prompt_required_with_required(runner, prompt_required, required, args, 
     def cli(v):
         click.echo(str(v))
     result = runner.invoke(cli, args, input='prompt')
-    _tm.obs(300088, (result.output,))
+    _tm.obs(300119, (result.exit_code, result.output, result.stdout))
+    _tm.obs(300120, ())
 
 @pytest.mark.parametrize(('args', 'expect'), [pytest.param(None, None, id='no flag'), pytest.param(['-v', 'value'], 'value', id='short sep value'), pytest.param(['--value', 'value'], 'value', id='long sep value'), pytest.param(['-vvalue'], 'value', id='short join value'), pytest.param(['--value=value'], 'value', id='long join value'), pytest.param(['-v'], 'prompt', id='short no value'), pytest.param(['--value'], 'prompt', id='long no value'), pytest.param(['-v', '-o', '42'], ('prompt', '42'), id='no value opt')])
 def test_prompt_required_false(runner, args, expect):
@@ -718,7 +749,8 @@ def test_prompt_required_false(runner, args, expect):
             return (value, o)
         return value
     result = runner.invoke(cli, args=args, input='prompt', standalone_mode=False)
-    _tm.obs(300089, (result.exception, result.return_value))
+    _tm.obs(300121, (result.exception, result.return_value))
+    _tm.obs(300122, ())
 
 @pytest.mark.parametrize(('prompt', 'input', 'default', 'expect'), [(True, 'password\npassword', None, 'password'), ('Confirm Password', 'password\npassword\n', None, 'password'), (True, '\n\n', '', ''), (False, None, None, None)])
 def test_confirmation_prompt(runner, prompt, input, default, expect):
@@ -728,10 +760,10 @@ def test_confirmation_prompt(runner, prompt, input, default, expect):
     def cli(password):
         return password
     result = runner.invoke(cli, input=input, standalone_mode=False)
-    _tm.obs(300090, (result.exception, result.return_value))
+    _tm.obs(300123, (result.exception, result.return_value))
     if prompt == 'Confirm Password':
-        _tm.obs(300091, (result.output,))
-    _tm.obs(300092, ())
+        _tm.obs(300124, (result.exit_code, result.output, result.stdout))
+    _tm.obs(300125, ())
 
 @pytest.mark.parametrize(('call', 'user_input', 'color', 'expect'), [pytest.param(lambda: click.confirm(click.style('Hello World!', fg='green')), 'y', False, 'Hello World! [y/N]: y\n', id='confirm-no-color'), pytest.param(lambda: click.confirm(click.style('Hello World!', fg='green')), 'y', True, '\x1b[32mHello World!\x1b[0m [y/N]: y\n', id='confirm-color'), pytest.param(lambda: click.prompt(click.style('Name', fg='green')), 'Bob', False, 'Name: Bob\n', id='prompt-no-color'), pytest.param(lambda: click.prompt(click.style('Name', fg='green')), 'Bob', True, '\x1b[32mName\x1b[0m: Bob\n', id='prompt-color')])
 def test_prompt_and_confirm_ansi_respects_color(runner, call, user_input, color, expect):
@@ -740,7 +772,8 @@ def test_prompt_and_confirm_ansi_respects_color(runner, call, user_input, color,
     def cli():
         call()
     result = runner.invoke(cli, input=user_input, color=color)
-    _tm.obs(300093, (result.output,))
+    _tm.obs(300126, (result.exit_code, result.output, result.stdout))
+    _tm.obs(300127, ())
 
 def test_false_show_default_cause_no_default_display_in_prompt(runner):
 
@@ -749,7 +782,8 @@ def test_false_show_default_cause_no_default_display_in_prompt(runner):
     def cmd(arg1):
         pass
     result = runner.invoke(cmd, input='my-input', standalone_mode=False)
-    _tm.obs(300094, (result.output,))
+    _tm.obs(300128, (result.exit_code, result.output, result.stdout))
+    _tm.obs(300129, ())
 
 @pytest.mark.parametrize(('show_default', 'default', 'user_input', 'in_prompt', 'not_in_prompt'), [('custom', 'actual', '\n', '(custom)', 'actual'), ('custom label', 'actual', '\n', '(custom label)', 'actual'), ('∞', '0', '\n', '(∞)', None), ('unlimited', 42, '\n', '(unlimited)', '42'), ('computed at runtime', None, 'value\n', '(computed at runtime)', None), ('computed at runtime', UNSET, 'value\n', '(computed at runtime)', None), ('', 'actual', '\n', None, 'actual')], ids=['simple-string', 'string-with-spaces', 'unicode', 'numeric-default', 'default-is-none', 'default-is-unset', 'empty-string-is-falsy'])
 def test_string_show_default_in_prompt(runner, show_default, default, user_input, in_prompt, not_in_prompt):
@@ -764,10 +798,10 @@ def test_string_show_default_in_prompt(runner, show_default, default, user_input
     result = runner.invoke(cmd, input=user_input, standalone_mode=False)
     prompt_line = result.output.split('\n')[0]
     if in_prompt is not None:
-        _tm.obs(300095, (prompt_line,))
+        _tm.obs(300130, (prompt_line,))
     if not_in_prompt is not None:
-        _tm.obs(300096, (prompt_line,))
-    _tm.obs(300097, ())
+        _tm.obs(300131, (prompt_line,))
+    _tm.obs(300132, ())
 REPEAT = object()
 'Sentinel value to indicate that the prompt is expected to be repeated.\n\nI.e. the value provided by the user is not satisfactory and need to be re-prompted.\n'
 INVALID = object()
@@ -790,7 +824,7 @@ def test_flag_value_prompt(runner, opt_decls, opt_params, args, prompt, input, e
     if expected in (MissingParameter, BadParameter):
         assert isinstance(result.exception, expected)
         assert not result.output
-        _tm.obs(300098, (result.exit_code,))
+        _tm.obs(300133, (result.exit_code, result.output, result.stdout))
     else:
         expected_output = ''
         if prompt is not None:
@@ -807,7 +841,7 @@ def test_flag_value_prompt(runner, opt_decls, opt_params, args, prompt, input, e
         assert result.output == expected_output
         assert not result.stderr
         assert result.exit_code == 0 if expected not in (REPEAT, INVALID) else 1
-    _tm.obs(300099, ())
+    _tm.obs(300134, ())
 
 class _CustomTypeNoValue(click.ParamType):
     name = 'custom'
@@ -890,10 +924,10 @@ def test_hide_input_error_message(runner, type, user_input, expected_fragment, u
     def cli(password):
         click.echo(password)
     result = runner.invoke(cli, input=user_input)
-    _tm.obs(300100, (result.output,))
+    _tm.obs(300135, (result.exit_code, result.output, result.stdout))
     if unexpected_fragment is not None:
-        _tm.obs(300101, (result.output,))
-    _tm.obs(300102, ())
+        _tm.obs(300136, (result.exit_code, result.output, result.stdout))
+    _tm.obs(300137, ())
 
 def test_hide_input_confirmation_prompt_mismatch_unaffected(runner):
 
@@ -902,7 +936,8 @@ def test_hide_input_confirmation_prompt_mismatch_unaffected(runner):
     def cli(password):
         click.echo(f'got: {password}')
     result = runner.invoke(cli, input='firstone\nsecondone\nfinalone\nfinalone\n')
-    _tm.obs(300103, (result.output, result.exit_code))
+    _tm.obs(300138, (result.exit_code, result.output, result.stdout))
+    _tm.obs(300139, ())
 
 def test_hide_input_value_never_leaks_when_err_true(runner):
 
@@ -911,4 +946,5 @@ def test_hide_input_value_never_leaks_when_err_true(runner):
         value = click.prompt('Password', hide_input=True, type=_PasswordLengthType(), err=True)
         click.echo(value)
     result = runner.invoke(cli, input='leaky\n', mix_stderr=False)
-    _tm.obs(300104, (result.stdout, result.stderr))
+    _tm.obs(300140, (result.stderr, result.exit_code, result.output, result.stdout))
+    _tm.obs(300141, ())

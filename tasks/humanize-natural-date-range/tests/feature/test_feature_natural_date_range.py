@@ -12,17 +12,17 @@ import humanize
 
 
 def test_r1_exports_and_keyword_only_signature():
-    assert hasattr(humanize, "naturalrange")
+    assert hasattr(humanize, "naturalrange") is True
     assert humanize.naturalrange is humanize.time.naturalrange
     assert "naturalrange" in humanize.__all__
     assert "naturalrange" in humanize.time.__all__
 
     sig = inspect.signature(humanize.naturalrange)
-    assert sig.parameters["separator"].kind is inspect.Parameter.KEYWORD_ONLY
+    assert sig.parameters["separator"].kind.name == 'KEYWORD_ONLY'
     assert sig.parameters["separator"].default == "\u2013"
-    assert sig.parameters["include_time"].kind is inspect.Parameter.KEYWORD_ONLY
+    assert sig.parameters["include_time"].kind.name == 'KEYWORD_ONLY'
     assert sig.parameters["include_time"].default is False
-    assert sig.parameters["include_year"].kind is inspect.Parameter.KEYWORD_ONLY
+    assert sig.parameters["include_year"].kind.name == 'KEYWORD_ONLY'
     assert sig.parameters["include_year"].default is True
 
     with pytest.raises(TypeError):
@@ -266,7 +266,7 @@ def test_r5_mixed_aware_and_naive_datetimes_raise_value_error():
     ],
 )
 def test_r6_non_date_inputs_raise_type_error(start, end):
-    assert hasattr(humanize, "naturalrange")
+    assert hasattr(humanize, "naturalrange") is True
     with pytest.raises(TypeError):
         humanize.naturalrange(start, end)
 

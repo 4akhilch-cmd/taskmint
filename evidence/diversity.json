@@ -3,99 +3,1432 @@
   {
    "a": "click-choice-normalization-hint",
    "b": "click-cli-runner-env-reset",
-   "instruction_tfidf_cosine": 0.182,
-   "patch_tfidf_cosine": 0.103,
-   "tests_tfidf_cosine": 0.18,
+   "instruction_tfidf_cosine": 0.159,
+   "patch_tfidf_cosine": 0.076,
+   "tests_tfidf_cosine": 0.151,
    "files_jaccard": 0.0,
    "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-choice-normalization-hint",
+   "b": "click-collect-errors-multi-usage",
+   "instruction_tfidf_cosine": 0.158,
+   "patch_tfidf_cosine": 0.261,
+   "tests_tfidf_cosine": 0.237,
+   "files_jaccard": 0.2,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-choice-normalization-hint",
+   "b": "click-composite-shell-completion-runner",
+   "instruction_tfidf_cosine": 0.185,
+   "patch_tfidf_cosine": 0.197,
+   "tests_tfidf_cosine": 0.284,
+   "files_jaccard": 0.2,
+   "symbols_jaccard": 0.042
   },
   {
    "a": "click-choice-normalization-hint",
    "b": "click-echo-truncate-width",
-   "instruction_tfidf_cosine": 0.162,
-   "patch_tfidf_cosine": 0.116,
-   "tests_tfidf_cosine": 0.113,
+   "instruction_tfidf_cosine": 0.14,
+   "patch_tfidf_cosine": 0.08,
+   "tests_tfidf_cosine": 0.1,
    "files_jaccard": 0.0,
    "symbols_jaccard": 0.0
   },
   {
    "a": "click-choice-normalization-hint",
+   "b": "click-help-theme-sgr-wrapping",
+   "instruction_tfidf_cosine": 0.116,
+   "patch_tfidf_cosine": 0.23,
+   "tests_tfidf_cosine": 0.197,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.029
+  },
+  {
+   "a": "click-choice-normalization-hint",
    "b": "click-path-extension-metavar",
-   "instruction_tfidf_cosine": 0.223,
-   "patch_tfidf_cosine": 0.256,
-   "tests_tfidf_cosine": 0.125,
+   "instruction_tfidf_cosine": 0.187,
+   "patch_tfidf_cosine": 0.196,
+   "tests_tfidf_cosine": 0.121,
    "files_jaccard": 1.0,
    "symbols_jaccard": 0.0
   },
   {
    "a": "click-choice-normalization-hint",
    "b": "click-prompt-auto-strip-whitespace",
-   "instruction_tfidf_cosine": 0.199,
-   "patch_tfidf_cosine": 0.179,
-   "tests_tfidf_cosine": 0.186,
+   "instruction_tfidf_cosine": 0.169,
+   "patch_tfidf_cosine": 0.139,
+   "tests_tfidf_cosine": 0.208,
    "files_jaccard": 0.0,
    "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-choice-normalization-hint",
+   "b": "click-response-file-expansion",
+   "instruction_tfidf_cosine": 0.152,
+   "patch_tfidf_cosine": 0.201,
+   "tests_tfidf_cosine": 0.141,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-choice-normalization-hint",
+   "b": "click-transactional-chain-rollback",
+   "instruction_tfidf_cosine": 0.151,
+   "patch_tfidf_cosine": 0.189,
+   "tests_tfidf_cosine": 0.226,
+   "files_jaccard": 0.167,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-choice-normalization-hint",
+   "b": "click-union-param-type",
+   "instruction_tfidf_cosine": 0.237,
+   "patch_tfidf_cosine": 0.289,
+   "tests_tfidf_cosine": 0.294,
+   "files_jaccard": 0.25,
+   "symbols_jaccard": 0.032
+  },
+  {
+   "a": "click-choice-normalization-hint",
+   "b": "humanize-compact-intword-suffixes",
+   "instruction_tfidf_cosine": 0.096,
+   "patch_tfidf_cosine": 0.058,
+   "tests_tfidf_cosine": 0.058,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-choice-normalization-hint",
+   "b": "humanize-natural-list-formatting-options",
+   "instruction_tfidf_cosine": 0.087,
+   "patch_tfidf_cosine": 0.051,
+   "tests_tfidf_cosine": 0.057,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-choice-normalization-hint",
+   "b": "humanize-precisedelta-max-units",
+   "instruction_tfidf_cosine": 0.069,
+   "patch_tfidf_cosine": 0.023,
+   "tests_tfidf_cosine": 0.032,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-choice-normalization-hint",
+   "b": "humanize-scoped-locale-context-manager",
+   "instruction_tfidf_cosine": 0.081,
+   "patch_tfidf_cosine": 0.031,
+   "tests_tfidf_cosine": 0.066,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-cli-runner-env-reset",
+   "b": "click-collect-errors-multi-usage",
+   "instruction_tfidf_cosine": 0.167,
+   "patch_tfidf_cosine": 0.147,
+   "tests_tfidf_cosine": 0.237,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-cli-runner-env-reset",
+   "b": "click-composite-shell-completion-runner",
+   "instruction_tfidf_cosine": 0.218,
+   "patch_tfidf_cosine": 0.205,
+   "tests_tfidf_cosine": 0.336,
+   "files_jaccard": 0.2,
+   "symbols_jaccard": 0.045
   },
   {
    "a": "click-cli-runner-env-reset",
    "b": "click-echo-truncate-width",
-   "instruction_tfidf_cosine": 0.204,
+   "instruction_tfidf_cosine": 0.16,
+   "patch_tfidf_cosine": 0.136,
+   "tests_tfidf_cosine": 0.134,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-cli-runner-env-reset",
+   "b": "click-help-theme-sgr-wrapping",
+   "instruction_tfidf_cosine": 0.172,
    "patch_tfidf_cosine": 0.164,
-   "tests_tfidf_cosine": 0.153,
+   "tests_tfidf_cosine": 0.246,
    "files_jaccard": 0.0,
    "symbols_jaccard": 0.0
   },
   {
    "a": "click-cli-runner-env-reset",
    "b": "click-path-extension-metavar",
-   "instruction_tfidf_cosine": 0.199,
-   "patch_tfidf_cosine": 0.137,
-   "tests_tfidf_cosine": 0.3,
+   "instruction_tfidf_cosine": 0.15,
+   "patch_tfidf_cosine": 0.106,
+   "tests_tfidf_cosine": 0.287,
    "files_jaccard": 0.0,
    "symbols_jaccard": 0.0
   },
   {
    "a": "click-cli-runner-env-reset",
    "b": "click-prompt-auto-strip-whitespace",
-   "instruction_tfidf_cosine": 0.256,
-   "patch_tfidf_cosine": 0.214,
-   "tests_tfidf_cosine": 0.312,
+   "instruction_tfidf_cosine": 0.198,
+   "patch_tfidf_cosine": 0.177,
+   "tests_tfidf_cosine": 0.327,
    "files_jaccard": 0.0,
    "symbols_jaccard": 0.0
   },
   {
-   "a": "click-echo-truncate-width",
+   "a": "click-cli-runner-env-reset",
+   "b": "click-response-file-expansion",
+   "instruction_tfidf_cosine": 0.16,
+   "patch_tfidf_cosine": 0.141,
+   "tests_tfidf_cosine": 0.227,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-cli-runner-env-reset",
+   "b": "click-transactional-chain-rollback",
+   "instruction_tfidf_cosine": 0.151,
+   "patch_tfidf_cosine": 0.12,
+   "tests_tfidf_cosine": 0.244,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-cli-runner-env-reset",
+   "b": "click-union-param-type",
+   "instruction_tfidf_cosine": 0.187,
+   "patch_tfidf_cosine": 0.134,
+   "tests_tfidf_cosine": 0.28,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-cli-runner-env-reset",
+   "b": "humanize-compact-intword-suffixes",
+   "instruction_tfidf_cosine": 0.079,
+   "patch_tfidf_cosine": 0.056,
+   "tests_tfidf_cosine": 0.082,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-cli-runner-env-reset",
+   "b": "humanize-natural-list-formatting-options",
+   "instruction_tfidf_cosine": 0.088,
+   "patch_tfidf_cosine": 0.064,
+   "tests_tfidf_cosine": 0.067,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-cli-runner-env-reset",
+   "b": "humanize-precisedelta-max-units",
+   "instruction_tfidf_cosine": 0.069,
+   "patch_tfidf_cosine": 0.023,
+   "tests_tfidf_cosine": 0.042,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-cli-runner-env-reset",
+   "b": "humanize-scoped-locale-context-manager",
+   "instruction_tfidf_cosine": 0.099,
+   "patch_tfidf_cosine": 0.086,
+   "tests_tfidf_cosine": 0.091,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-collect-errors-multi-usage",
+   "b": "click-composite-shell-completion-runner",
+   "instruction_tfidf_cosine": 0.343,
+   "patch_tfidf_cosine": 0.542,
+   "tests_tfidf_cosine": 0.435,
+   "files_jaccard": 0.429,
+   "symbols_jaccard": 0.172
+  },
+  {
+   "a": "click-collect-errors-multi-usage",
+   "b": "click-echo-truncate-width",
+   "instruction_tfidf_cosine": 0.144,
+   "patch_tfidf_cosine": 0.163,
+   "tests_tfidf_cosine": 0.177,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-collect-errors-multi-usage",
+   "b": "click-help-theme-sgr-wrapping",
+   "instruction_tfidf_cosine": 0.328,
+   "patch_tfidf_cosine": 0.567,
+   "tests_tfidf_cosine": 0.432,
+   "files_jaccard": 0.429,
+   "symbols_jaccard": 0.125
+  },
+  {
+   "a": "click-collect-errors-multi-usage",
    "b": "click-path-extension-metavar",
-   "instruction_tfidf_cosine": 0.189,
-   "patch_tfidf_cosine": 0.127,
-   "tests_tfidf_cosine": 0.124,
+   "instruction_tfidf_cosine": 0.194,
+   "patch_tfidf_cosine": 0.334,
+   "tests_tfidf_cosine": 0.129,
+   "files_jaccard": 0.2,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-collect-errors-multi-usage",
+   "b": "click-prompt-auto-strip-whitespace",
+   "instruction_tfidf_cosine": 0.211,
+   "patch_tfidf_cosine": 0.192,
+   "tests_tfidf_cosine": 0.283,
    "files_jaccard": 0.0,
    "symbols_jaccard": 0.0
   },
   {
-   "a": "click-echo-truncate-width",
-   "b": "click-prompt-auto-strip-whitespace",
-   "instruction_tfidf_cosine": 0.192,
-   "patch_tfidf_cosine": 0.232,
-   "tests_tfidf_cosine": 0.152,
+   "a": "click-collect-errors-multi-usage",
+   "b": "click-response-file-expansion",
+   "instruction_tfidf_cosine": 0.302,
+   "patch_tfidf_cosine": 0.624,
+   "tests_tfidf_cosine": 0.305,
+   "files_jaccard": 0.667,
+   "symbols_jaccard": 0.207
+  },
+  {
+   "a": "click-collect-errors-multi-usage",
+   "b": "click-transactional-chain-rollback",
+   "instruction_tfidf_cosine": 0.274,
+   "patch_tfidf_cosine": 0.483,
+   "tests_tfidf_cosine": 0.441,
+   "files_jaccard": 0.571,
+   "symbols_jaccard": 0.125
+  },
+  {
+   "a": "click-collect-errors-multi-usage",
+   "b": "click-union-param-type",
+   "instruction_tfidf_cosine": 0.393,
+   "patch_tfidf_cosine": 0.466,
+   "tests_tfidf_cosine": 0.595,
    "files_jaccard": 0.5,
+   "symbols_jaccard": 0.108
+  },
+  {
+   "a": "click-collect-errors-multi-usage",
+   "b": "humanize-compact-intword-suffixes",
+   "instruction_tfidf_cosine": 0.118,
+   "patch_tfidf_cosine": 0.062,
+   "tests_tfidf_cosine": 0.094,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-collect-errors-multi-usage",
+   "b": "humanize-natural-list-formatting-options",
+   "instruction_tfidf_cosine": 0.149,
+   "patch_tfidf_cosine": 0.09,
+   "tests_tfidf_cosine": 0.094,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-collect-errors-multi-usage",
+   "b": "humanize-precisedelta-max-units",
+   "instruction_tfidf_cosine": 0.086,
+   "patch_tfidf_cosine": 0.041,
+   "tests_tfidf_cosine": 0.057,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-collect-errors-multi-usage",
+   "b": "humanize-scoped-locale-context-manager",
+   "instruction_tfidf_cosine": 0.099,
+   "patch_tfidf_cosine": 0.1,
+   "tests_tfidf_cosine": 0.113,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-composite-shell-completion-runner",
+   "b": "click-echo-truncate-width",
+   "instruction_tfidf_cosine": 0.137,
+   "patch_tfidf_cosine": 0.192,
+   "tests_tfidf_cosine": 0.151,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-composite-shell-completion-runner",
+   "b": "click-help-theme-sgr-wrapping",
+   "instruction_tfidf_cosine": 0.253,
+   "patch_tfidf_cosine": 0.395,
+   "tests_tfidf_cosine": 0.368,
+   "files_jaccard": 0.111,
+   "symbols_jaccard": 0.078
+  },
+  {
+   "a": "click-composite-shell-completion-runner",
+   "b": "click-path-extension-metavar",
+   "instruction_tfidf_cosine": 0.212,
+   "patch_tfidf_cosine": 0.283,
+   "tests_tfidf_cosine": 0.233,
+   "files_jaccard": 0.2,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-composite-shell-completion-runner",
+   "b": "click-prompt-auto-strip-whitespace",
+   "instruction_tfidf_cosine": 0.158,
+   "patch_tfidf_cosine": 0.202,
+   "tests_tfidf_cosine": 0.321,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-composite-shell-completion-runner",
+   "b": "click-response-file-expansion",
+   "instruction_tfidf_cosine": 0.306,
+   "patch_tfidf_cosine": 0.451,
+   "tests_tfidf_cosine": 0.286,
+   "files_jaccard": 0.429,
+   "symbols_jaccard": 0.154
+  },
+  {
+   "a": "click-composite-shell-completion-runner",
+   "b": "click-transactional-chain-rollback",
+   "instruction_tfidf_cosine": 0.21,
+   "patch_tfidf_cosine": 0.345,
+   "tests_tfidf_cosine": 0.387,
+   "files_jaccard": 0.222,
+   "symbols_jaccard": 0.088
+  },
+  {
+   "a": "click-composite-shell-completion-runner",
+   "b": "click-union-param-type",
+   "instruction_tfidf_cosine": 0.381,
+   "patch_tfidf_cosine": 0.393,
+   "tests_tfidf_cosine": 0.518,
+   "files_jaccard": 0.286,
+   "symbols_jaccard": 0.133
+  },
+  {
+   "a": "click-composite-shell-completion-runner",
+   "b": "humanize-compact-intword-suffixes",
+   "instruction_tfidf_cosine": 0.098,
+   "patch_tfidf_cosine": 0.074,
+   "tests_tfidf_cosine": 0.062,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-composite-shell-completion-runner",
+   "b": "humanize-natural-list-formatting-options",
+   "instruction_tfidf_cosine": 0.143,
+   "patch_tfidf_cosine": 0.125,
+   "tests_tfidf_cosine": 0.071,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-composite-shell-completion-runner",
+   "b": "humanize-precisedelta-max-units",
+   "instruction_tfidf_cosine": 0.083,
+   "patch_tfidf_cosine": 0.043,
+   "tests_tfidf_cosine": 0.045,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-composite-shell-completion-runner",
+   "b": "humanize-scoped-locale-context-manager",
+   "instruction_tfidf_cosine": 0.09,
+   "patch_tfidf_cosine": 0.132,
+   "tests_tfidf_cosine": 0.092,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-echo-truncate-width",
+   "b": "click-help-theme-sgr-wrapping",
+   "instruction_tfidf_cosine": 0.234,
+   "patch_tfidf_cosine": 0.3,
+   "tests_tfidf_cosine": 0.226,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-echo-truncate-width",
+   "b": "click-path-extension-metavar",
+   "instruction_tfidf_cosine": 0.144,
+   "patch_tfidf_cosine": 0.095,
+   "tests_tfidf_cosine": 0.102,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-echo-truncate-width",
+   "b": "click-prompt-auto-strip-whitespace",
+   "instruction_tfidf_cosine": 0.155,
+   "patch_tfidf_cosine": 0.196,
+   "tests_tfidf_cosine": 0.163,
+   "files_jaccard": 0.5,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-echo-truncate-width",
+   "b": "click-response-file-expansion",
+   "instruction_tfidf_cosine": 0.16,
+   "patch_tfidf_cosine": 0.146,
+   "tests_tfidf_cosine": 0.127,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-echo-truncate-width",
+   "b": "click-transactional-chain-rollback",
+   "instruction_tfidf_cosine": 0.13,
+   "patch_tfidf_cosine": 0.185,
+   "tests_tfidf_cosine": 0.163,
+   "files_jaccard": 0.143,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-echo-truncate-width",
+   "b": "click-union-param-type",
+   "instruction_tfidf_cosine": 0.183,
+   "patch_tfidf_cosine": 0.217,
+   "tests_tfidf_cosine": 0.199,
+   "files_jaccard": 0.2,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-echo-truncate-width",
+   "b": "humanize-compact-intword-suffixes",
+   "instruction_tfidf_cosine": 0.063,
+   "patch_tfidf_cosine": 0.046,
+   "tests_tfidf_cosine": 0.037,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-echo-truncate-width",
+   "b": "humanize-natural-list-formatting-options",
+   "instruction_tfidf_cosine": 0.087,
+   "patch_tfidf_cosine": 0.1,
+   "tests_tfidf_cosine": 0.044,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-echo-truncate-width",
+   "b": "humanize-precisedelta-max-units",
+   "instruction_tfidf_cosine": 0.071,
+   "patch_tfidf_cosine": 0.037,
+   "tests_tfidf_cosine": 0.029,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-echo-truncate-width",
+   "b": "humanize-scoped-locale-context-manager",
+   "instruction_tfidf_cosine": 0.077,
+   "patch_tfidf_cosine": 0.123,
+   "tests_tfidf_cosine": 0.053,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-help-theme-sgr-wrapping",
+   "b": "click-path-extension-metavar",
+   "instruction_tfidf_cosine": 0.165,
+   "patch_tfidf_cosine": 0.364,
+   "tests_tfidf_cosine": 0.163,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-help-theme-sgr-wrapping",
+   "b": "click-prompt-auto-strip-whitespace",
+   "instruction_tfidf_cosine": 0.156,
+   "patch_tfidf_cosine": 0.152,
+   "tests_tfidf_cosine": 0.29,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-help-theme-sgr-wrapping",
+   "b": "click-response-file-expansion",
+   "instruction_tfidf_cosine": 0.234,
+   "patch_tfidf_cosine": 0.484,
+   "tests_tfidf_cosine": 0.263,
+   "files_jaccard": 0.429,
+   "symbols_jaccard": 0.077
+  },
+  {
+   "a": "click-help-theme-sgr-wrapping",
+   "b": "click-transactional-chain-rollback",
+   "instruction_tfidf_cosine": 0.206,
+   "patch_tfidf_cosine": 0.471,
+   "tests_tfidf_cosine": 0.366,
+   "files_jaccard": 0.375,
+   "symbols_jaccard": 0.091
+  },
+  {
+   "a": "click-help-theme-sgr-wrapping",
+   "b": "click-union-param-type",
+   "instruction_tfidf_cosine": 0.301,
+   "patch_tfidf_cosine": 0.45,
+   "tests_tfidf_cosine": 0.464,
+   "files_jaccard": 0.286,
+   "symbols_jaccard": 0.069
+  },
+  {
+   "a": "click-help-theme-sgr-wrapping",
+   "b": "humanize-compact-intword-suffixes",
+   "instruction_tfidf_cosine": 0.1,
+   "patch_tfidf_cosine": 0.051,
+   "tests_tfidf_cosine": 0.083,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-help-theme-sgr-wrapping",
+   "b": "humanize-natural-list-formatting-options",
+   "instruction_tfidf_cosine": 0.113,
+   "patch_tfidf_cosine": 0.099,
+   "tests_tfidf_cosine": 0.076,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-help-theme-sgr-wrapping",
+   "b": "humanize-precisedelta-max-units",
+   "instruction_tfidf_cosine": 0.077,
+   "patch_tfidf_cosine": 0.037,
+   "tests_tfidf_cosine": 0.045,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-help-theme-sgr-wrapping",
+   "b": "humanize-scoped-locale-context-manager",
+   "instruction_tfidf_cosine": 0.107,
+   "patch_tfidf_cosine": 0.156,
+   "tests_tfidf_cosine": 0.096,
+   "files_jaccard": 0.0,
    "symbols_jaccard": 0.0
   },
   {
    "a": "click-path-extension-metavar",
    "b": "click-prompt-auto-strip-whitespace",
-   "instruction_tfidf_cosine": 0.189,
-   "patch_tfidf_cosine": 0.183,
-   "tests_tfidf_cosine": 0.32,
+   "instruction_tfidf_cosine": 0.151,
+   "patch_tfidf_cosine": 0.14,
+   "tests_tfidf_cosine": 0.429,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-path-extension-metavar",
+   "b": "click-response-file-expansion",
+   "instruction_tfidf_cosine": 0.237,
+   "patch_tfidf_cosine": 0.295,
+   "tests_tfidf_cosine": 0.25,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-path-extension-metavar",
+   "b": "click-transactional-chain-rollback",
+   "instruction_tfidf_cosine": 0.183,
+   "patch_tfidf_cosine": 0.277,
+   "tests_tfidf_cosine": 0.207,
+   "files_jaccard": 0.167,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-path-extension-metavar",
+   "b": "click-union-param-type",
+   "instruction_tfidf_cosine": 0.194,
+   "patch_tfidf_cosine": 0.333,
+   "tests_tfidf_cosine": 0.157,
+   "files_jaccard": 0.25,
+   "symbols_jaccard": 0.062
+  },
+  {
+   "a": "click-path-extension-metavar",
+   "b": "humanize-compact-intword-suffixes",
+   "instruction_tfidf_cosine": 0.12,
+   "patch_tfidf_cosine": 0.054,
+   "tests_tfidf_cosine": 0.044,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-path-extension-metavar",
+   "b": "humanize-natural-list-formatting-options",
+   "instruction_tfidf_cosine": 0.1,
+   "patch_tfidf_cosine": 0.07,
+   "tests_tfidf_cosine": 0.044,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-path-extension-metavar",
+   "b": "humanize-precisedelta-max-units",
+   "instruction_tfidf_cosine": 0.078,
+   "patch_tfidf_cosine": 0.018,
+   "tests_tfidf_cosine": 0.031,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-path-extension-metavar",
+   "b": "humanize-scoped-locale-context-manager",
+   "instruction_tfidf_cosine": 0.112,
+   "patch_tfidf_cosine": 0.143,
+   "tests_tfidf_cosine": 0.07,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-prompt-auto-strip-whitespace",
+   "b": "click-response-file-expansion",
+   "instruction_tfidf_cosine": 0.173,
+   "patch_tfidf_cosine": 0.195,
+   "tests_tfidf_cosine": 0.222,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-prompt-auto-strip-whitespace",
+   "b": "click-transactional-chain-rollback",
+   "instruction_tfidf_cosine": 0.143,
+   "patch_tfidf_cosine": 0.131,
+   "tests_tfidf_cosine": 0.274,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-prompt-auto-strip-whitespace",
+   "b": "click-union-param-type",
+   "instruction_tfidf_cosine": 0.25,
+   "patch_tfidf_cosine": 0.223,
+   "tests_tfidf_cosine": 0.342,
+   "files_jaccard": 0.25,
+   "symbols_jaccard": 0.033
+  },
+  {
+   "a": "click-prompt-auto-strip-whitespace",
+   "b": "humanize-compact-intword-suffixes",
+   "instruction_tfidf_cosine": 0.128,
+   "patch_tfidf_cosine": 0.108,
+   "tests_tfidf_cosine": 0.059,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-prompt-auto-strip-whitespace",
+   "b": "humanize-natural-list-formatting-options",
+   "instruction_tfidf_cosine": 0.141,
+   "patch_tfidf_cosine": 0.085,
+   "tests_tfidf_cosine": 0.052,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-prompt-auto-strip-whitespace",
+   "b": "humanize-precisedelta-max-units",
+   "instruction_tfidf_cosine": 0.095,
+   "patch_tfidf_cosine": 0.039,
+   "tests_tfidf_cosine": 0.031,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-prompt-auto-strip-whitespace",
+   "b": "humanize-scoped-locale-context-manager",
+   "instruction_tfidf_cosine": 0.094,
+   "patch_tfidf_cosine": 0.091,
+   "tests_tfidf_cosine": 0.063,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-response-file-expansion",
+   "b": "click-transactional-chain-rollback",
+   "instruction_tfidf_cosine": 0.265,
+   "patch_tfidf_cosine": 0.393,
+   "tests_tfidf_cosine": 0.392,
+   "files_jaccard": 0.375,
+   "symbols_jaccard": 0.086
+  },
+  {
+   "a": "click-response-file-expansion",
+   "b": "click-union-param-type",
+   "instruction_tfidf_cosine": 0.293,
+   "patch_tfidf_cosine": 0.342,
+   "tests_tfidf_cosine": 0.331,
+   "files_jaccard": 0.286,
+   "symbols_jaccard": 0.061
+  },
+  {
+   "a": "click-response-file-expansion",
+   "b": "humanize-compact-intword-suffixes",
+   "instruction_tfidf_cosine": 0.102,
+   "patch_tfidf_cosine": 0.063,
+   "tests_tfidf_cosine": 0.047,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-response-file-expansion",
+   "b": "humanize-natural-list-formatting-options",
+   "instruction_tfidf_cosine": 0.164,
+   "patch_tfidf_cosine": 0.076,
+   "tests_tfidf_cosine": 0.067,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-response-file-expansion",
+   "b": "humanize-precisedelta-max-units",
+   "instruction_tfidf_cosine": 0.09,
+   "patch_tfidf_cosine": 0.032,
+   "tests_tfidf_cosine": 0.032,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-response-file-expansion",
+   "b": "humanize-scoped-locale-context-manager",
+   "instruction_tfidf_cosine": 0.127,
+   "patch_tfidf_cosine": 0.1,
+   "tests_tfidf_cosine": 0.076,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-transactional-chain-rollback",
+   "b": "click-union-param-type",
+   "instruction_tfidf_cosine": 0.259,
+   "patch_tfidf_cosine": 0.427,
+   "tests_tfidf_cosine": 0.482,
+   "files_jaccard": 0.429,
+   "symbols_jaccard": 0.048
+  },
+  {
+   "a": "click-transactional-chain-rollback",
+   "b": "humanize-compact-intword-suffixes",
+   "instruction_tfidf_cosine": 0.083,
+   "patch_tfidf_cosine": 0.037,
+   "tests_tfidf_cosine": 0.077,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-transactional-chain-rollback",
+   "b": "humanize-natural-list-formatting-options",
+   "instruction_tfidf_cosine": 0.096,
+   "patch_tfidf_cosine": 0.101,
+   "tests_tfidf_cosine": 0.075,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-transactional-chain-rollback",
+   "b": "humanize-precisedelta-max-units",
+   "instruction_tfidf_cosine": 0.077,
+   "patch_tfidf_cosine": 0.031,
+   "tests_tfidf_cosine": 0.044,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-transactional-chain-rollback",
+   "b": "humanize-scoped-locale-context-manager",
+   "instruction_tfidf_cosine": 0.101,
+   "patch_tfidf_cosine": 0.132,
+   "tests_tfidf_cosine": 0.104,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-union-param-type",
+   "b": "humanize-compact-intword-suffixes",
+   "instruction_tfidf_cosine": 0.095,
+   "patch_tfidf_cosine": 0.044,
+   "tests_tfidf_cosine": 0.069,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-union-param-type",
+   "b": "humanize-natural-list-formatting-options",
+   "instruction_tfidf_cosine": 0.138,
+   "patch_tfidf_cosine": 0.103,
+   "tests_tfidf_cosine": 0.095,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-union-param-type",
+   "b": "humanize-precisedelta-max-units",
+   "instruction_tfidf_cosine": 0.096,
+   "patch_tfidf_cosine": 0.031,
+   "tests_tfidf_cosine": 0.049,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "click-union-param-type",
+   "b": "humanize-scoped-locale-context-manager",
+   "instruction_tfidf_cosine": 0.102,
+   "patch_tfidf_cosine": 0.166,
+   "tests_tfidf_cosine": 0.116,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "humanize-compact-intword-suffixes",
+   "b": "humanize-natural-list-formatting-options",
+   "instruction_tfidf_cosine": 0.158,
+   "patch_tfidf_cosine": 0.063,
+   "tests_tfidf_cosine": 0.224,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "humanize-compact-intword-suffixes",
+   "b": "humanize-precisedelta-max-units",
+   "instruction_tfidf_cosine": 0.139,
+   "patch_tfidf_cosine": 0.06,
+   "tests_tfidf_cosine": 0.15,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "humanize-compact-intword-suffixes",
+   "b": "humanize-scoped-locale-context-manager",
+   "instruction_tfidf_cosine": 0.186,
+   "patch_tfidf_cosine": 0.051,
+   "tests_tfidf_cosine": 0.077,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "humanize-natural-list-formatting-options",
+   "b": "humanize-precisedelta-max-units",
+   "instruction_tfidf_cosine": 0.134,
+   "patch_tfidf_cosine": 0.047,
+   "tests_tfidf_cosine": 0.168,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "humanize-natural-list-formatting-options",
+   "b": "humanize-scoped-locale-context-manager",
+   "instruction_tfidf_cosine": 0.12,
+   "patch_tfidf_cosine": 0.079,
+   "tests_tfidf_cosine": 0.088,
+   "files_jaccard": 0.0,
+   "symbols_jaccard": 0.0
+  },
+  {
+   "a": "humanize-precisedelta-max-units",
+   "b": "humanize-scoped-locale-context-manager",
+   "instruction_tfidf_cosine": 0.105,
+   "patch_tfidf_cosine": 0.022,
+   "tests_tfidf_cosine": 0.056,
    "files_jaccard": 0.0,
    "symbols_jaccard": 0.0
   }
  ],
  "max": {
-  "instruction_tfidf_cosine": 0.256,
-  "patch_tfidf_cosine": 0.256,
-  "tests_tfidf_cosine": 0.32,
+  "instruction_tfidf_cosine": 0.393,
+  "patch_tfidf_cosine": 0.624,
+  "tests_tfidf_cosine": 0.595,
   "files_jaccard": 1.0,
-  "symbols_jaccard": 0.0
+  "symbols_jaccard": 0.207
+ },
+ "scorecard": {
+  "greenfield": {
+   "tasks": 15,
+   "vendi_instruction_tfidf": 13.029,
+   "vendi_code_properties": 6.043,
+   "vendi_taxonomy": 4.015,
+   "repos": [
+    "click",
+    "humanize"
+   ],
+   "variant_kinds": [
+    "greenfield"
+   ],
+   "axes": 10,
+   "distinct_code_properties": 38
+  },
+  "all": {
+   "tasks": 22,
+   "vendi_instruction_tfidf": 11.938,
+   "vendi_code_properties": 5.951,
+   "vendi_taxonomy": 5.898,
+   "repos": [
+    "click",
+    "humanize"
+   ],
+   "variant_kinds": [
+    "buggy_draft",
+    "compound",
+    "greenfield",
+    "minimal_spec"
+   ],
+   "axes": 10,
+   "distinct_code_properties": 38
+  },
+  "per_task": [
+   {
+    "task": "click-choice-normalization-hint",
+    "repo": "click",
+    "axis": "param-types",
+    "task_type": "additive",
+    "variant_kind": "greenfield",
+    "props": [
+     "HAS_DEF",
+     "HAS_LOOP",
+     "MOD_types",
+     "SINGLE_FILE",
+     "SIZE_S"
+    ]
+   },
+   {
+    "task": "click-choice-normalization-hint-wip-fix",
+    "repo": "click",
+    "axis": "param-types",
+    "task_type": "debugging",
+    "variant_kind": "buggy_draft",
+    "props": [
+     "HAS_DEF",
+     "HAS_LOOP",
+     "MOD_types",
+     "SINGLE_FILE",
+     "SIZE_S"
+    ]
+   },
+   {
+    "task": "click-cli-runner-env-reset",
+    "repo": "click",
+    "axis": "termui-testing",
+    "task_type": "additive",
+    "variant_kind": "greenfield",
+    "props": [
+     "HAS_CONTEXT_MANAGER",
+     "HAS_ENV",
+     "HAS_EXCEPTION",
+     "HAS_IF_ELSE",
+     "HAS_LOOP",
+     "MOD_testing",
+     "SINGLE_FILE",
+     "SIZE_S"
+    ]
+   },
+   {
+    "task": "click-collect-errors-multi-usage",
+    "repo": "click",
+    "axis": "errors-exit",
+    "task_type": "additive",
+    "variant_kind": "greenfield",
+    "props": [
+     "HAS_CLASS",
+     "HAS_COMPREHENSION",
+     "HAS_CONTEXT_MANAGER",
+     "HAS_DECORATOR",
+     "HAS_DEF",
+     "HAS_EXCEPTION",
+     "HAS_FORMAT",
+     "HAS_IF_ELSE",
+     "HAS_IMPORT",
+     "HAS_LAMBDA",
+     "HAS_LOOP",
+     "HAS_TYPE_CHECK",
+     "MOD___init__",
+     "MOD_core",
+     "MOD_exceptions",
+     "MOD_parser",
+     "MOD_types",
+     "MULTI_FILE",
+     "SIZE_L"
+    ]
+   },
+   {
+    "task": "click-combo-choice-normalization-hint-and-echo-truncate-width",
+    "repo": "click",
+    "axis": "param-types + termui-testing",
+    "task_type": "additive",
+    "variant_kind": "compound",
+    "props": [
+     "HAS_DEF",
+     "HAS_EXCEPTION",
+     "HAS_IF_ELSE",
+     "HAS_IMPORT",
+     "HAS_LOOP",
+     "HAS_REGEX",
+     "HAS_TYPE_CHECK",
+     "MOD_termui",
+     "MOD_types",
+     "MOD_utils",
+     "MULTI_FILE",
+     "SIZE_M"
+    ]
+   },
+   {
+    "task": "click-combo-cli-runner-env-reset-and-echo-truncate-width",
+    "repo": "click",
+    "axis": "termui-testing + termui-testing",
+    "task_type": "additive",
+    "variant_kind": "compound",
+    "props": [
+     "HAS_CONTEXT_MANAGER",
+     "HAS_DEF",
+     "HAS_ENV",
+     "HAS_EXCEPTION",
+     "HAS_IF_ELSE",
+     "HAS_IMPORT",
+     "HAS_LOOP",
+     "HAS_REGEX",
+     "HAS_TYPE_CHECK",
+     "MOD_termui",
+     "MOD_testing",
+     "MOD_utils",
+     "MULTI_FILE",
+     "SIZE_M"
+    ]
+   },
+   {
+    "task": "click-composite-shell-completion-runner",
+    "repo": "click",
+    "axis": "termui-testing",
+    "task_type": "additive",
+    "variant_kind": "greenfield",
+    "props": [
+     "HAS_CLASS",
+     "HAS_COMPREHENSION",
+     "HAS_CONTEXT_MANAGER",
+     "HAS_DECORATOR",
+     "HAS_DEF",
+     "HAS_EXCEPTION",
+     "HAS_FORMAT",
+     "HAS_IF_ELSE",
+     "HAS_IMPORT",
+     "HAS_IO",
+     "HAS_LOOP",
+     "HAS_TYPE_CHECK",
+     "MOD_core",
+     "MOD_parser",
+     "MOD_shell_completion",
+     "MOD_testing",
+     "MOD_types",
+     "MULTI_FILE",
+     "SIZE_L"
+    ]
+   },
+   {
+    "task": "click-echo-truncate-width",
+    "repo": "click",
+    "axis": "termui-testing",
+    "task_type": "additive",
+    "variant_kind": "greenfield",
+    "props": [
+     "HAS_DEF",
+     "HAS_EXCEPTION",
+     "HAS_IF_ELSE",
+     "HAS_IMPORT",
+     "HAS_LOOP",
+     "HAS_REGEX",
+     "HAS_TYPE_CHECK",
+     "MOD_termui",
+     "MOD_utils",
+     "MULTI_FILE",
+     "SIZE_M"
+    ]
+   },
+   {
+    "task": "click-echo-truncate-width-minimal-spec",
+    "repo": "click",
+    "axis": "termui-testing",
+    "task_type": "additive",
+    "variant_kind": "minimal_spec",
+    "props": [
+     "HAS_DEF",
+     "HAS_EXCEPTION",
+     "HAS_IF_ELSE",
+     "HAS_IMPORT",
+     "HAS_LOOP",
+     "HAS_REGEX",
+     "HAS_TYPE_CHECK",
+     "MOD_termui",
+     "MOD_utils",
+     "MULTI_FILE",
+     "SIZE_M"
+    ]
+   },
+   {
+    "task": "click-echo-truncate-width-wip-fix",
+    "repo": "click",
+    "axis": "termui-testing",
+    "task_type": "debugging",
+    "variant_kind": "buggy_draft",
+    "props": [
+     "HAS_DEF",
+     "HAS_EXCEPTION",
+     "HAS_IF_ELSE",
+     "HAS_IMPORT",
+     "HAS_LOOP",
+     "HAS_REGEX",
+     "HAS_TYPE_CHECK",
+     "MOD_termui",
+     "MOD_utils",
+     "MULTI_FILE",
+     "SIZE_M"
+    ]
+   },
+   {
+    "task": "click-help-theme-sgr-wrapping",
+    "repo": "click",
+    "axis": "help-output",
+    "task_type": "additive",
+    "variant_kind": "greenfield",
+    "props": [
+     "HAS_CLASS",
+     "HAS_COMPREHENSION",
+     "HAS_DECORATOR",
+     "HAS_DEF",
+     "HAS_EXCEPTION",
+     "HAS_FORMAT",
+     "HAS_IF_ELSE",
+     "HAS_IMPORT",
+     "HAS_IO",
+     "HAS_LOOP",
+     "HAS_REGEX",
+     "HAS_TYPE_CHECK",
+     "MOD___init__",
+     "MOD__textwrap",
+     "MOD_core",
+     "MOD_exceptions",
+     "MOD_formatting",
+     "MULTI_FILE",
+     "SIZE_L"
+    ]
+   },
+   {
+    "task": "click-path-extension-metavar",
+    "repo": "click",
+    "axis": "help-output",
+    "task_type": "additive",
+    "variant_kind": "greenfield",
+    "props": [
+     "HAS_COMPREHENSION",
+     "HAS_DEF",
+     "HAS_FORMAT",
+     "HAS_LOOP",
+     "MOD_types",
+     "SINGLE_FILE",
+     "SIZE_S"
+    ]
+   },
+   {
+    "task": "click-prompt-auto-strip-whitespace",
+    "repo": "click",
+    "axis": "termui-testing",
+    "task_type": "behaviour_change",
+    "variant_kind": "greenfield",
+    "props": [
+     "HAS_TYPE_CHECK",
+     "MOD_termui",
+     "SINGLE_FILE",
+     "SIZE_S"
+    ]
+   },
+   {
+    "task": "click-response-file-expansion",
+    "repo": "click",
+    "axis": "context-state",
+    "task_type": "additive",
+    "variant_kind": "greenfield",
+    "props": [
+     "HAS_CLASS",
+     "HAS_COMPREHENSION",
+     "HAS_CONTEXT_MANAGER",
+     "HAS_DEF",
+     "HAS_EXCEPTION",
+     "HAS_FORMAT",
+     "HAS_IF_ELSE",
+     "HAS_IMPORT",
+     "HAS_LOOP",
+     "HAS_RECURSION_GUARD",
+     "HAS_TYPE_CHECK",
+     "MOD___init__",
+     "MOD_core",
+     "MOD_exceptions",
+     "MOD_parser",
+     "MOD_shell_completion",
+     "MULTI_FILE",
+     "SIZE_L"
+    ]
+   },
+   {
+    "task": "click-transactional-chain-rollback",
+    "repo": "click",
+    "axis": "command-dispatch",
+    "task_type": "additive",
+    "variant_kind": "greenfield",
+    "props": [
+     "HAS_CLASS",
+     "HAS_CONTEXT_MANAGER",
+     "HAS_DEF",
+     "HAS_EXCEPTION",
+     "HAS_FORMAT",
+     "HAS_IF_ELSE",
+     "HAS_IMPORT",
+     "HAS_LAMBDA",
+     "HAS_LOOP",
+     "HAS_TYPE_CHECK",
+     "MOD___init__",
+     "MOD__compat",
+     "MOD_core",
+     "MOD_exceptions",
+     "MOD_types",
+     "MOD_utils",
+     "MULTI_FILE",
+     "SIZE_L"
+    ]
+   },
+   {
+    "task": "click-union-param-type",
+    "repo": "click",
+    "axis": "param-types",
+    "task_type": "additive",
+    "variant_kind": "greenfield",
+    "props": [
+     "HAS_CLASS",
+     "HAS_COMPREHENSION",
+     "HAS_DECORATOR",
+     "HAS_DEF",
+     "HAS_EXCEPTION",
+     "HAS_FORMAT",
+     "HAS_IF_ELSE",
+     "HAS_IMPORT",
+     "HAS_LOOP",
+     "HAS_TYPE_CHECK",
+     "MOD___init__",
+     "MOD_core",
+     "MOD_termui",
+     "MOD_types",
+     "MULTI_FILE",
+     "SIZE_L"
+    ]
+   },
+   {
+    "task": "humanize-compact-intword-suffixes",
+    "repo": "humanize",
+    "axis": "numbers",
+    "task_type": "behaviour_change",
+    "variant_kind": "greenfield",
+    "props": [
+     "HAS_COMPREHENSION",
+     "HAS_DEF",
+     "HAS_FORMAT",
+     "MOD_number",
+     "SINGLE_FILE",
+     "SIZE_S"
+    ]
+   },
+   {
+    "task": "humanize-compact-intword-suffixes-wip-fix",
+    "repo": "humanize",
+    "axis": "numbers",
+    "task_type": "debugging",
+    "variant_kind": "buggy_draft",
+    "props": [
+     "HAS_COMPREHENSION",
+     "HAS_DEF",
+     "HAS_FORMAT",
+     "MOD_number",
+     "SINGLE_FILE",
+     "SIZE_S"
+    ]
+   },
+   {
+    "task": "humanize-natural-list-formatting-options",
+    "repo": "humanize",
+    "axis": "lists",
+    "task_type": "behaviour_change",
+    "variant_kind": "greenfield",
+    "props": [
+     "HAS_COMPREHENSION",
+     "HAS_DEF",
+     "HAS_EXCEPTION",
+     "HAS_FORMAT",
+     "HAS_IF_ELSE",
+     "HAS_TYPE_CHECK",
+     "MOD_lists",
+     "SINGLE_FILE",
+     "SIZE_S"
+    ]
+   },
+   {
+    "task": "humanize-precisedelta-max-units",
+    "repo": "humanize",
+    "axis": "time",
+    "task_type": "behaviour_change",
+    "variant_kind": "greenfield",
+    "props": [
+     "HAS_COMPREHENSION",
+     "HAS_DEF",
+     "HAS_EXCEPTION",
+     "HAS_LOOP",
+     "HAS_TYPE_CHECK",
+     "MOD_time",
+     "SINGLE_FILE",
+     "SIZE_M"
+    ]
+   },
+   {
+    "task": "humanize-precisedelta-max-units-minimal-spec",
+    "repo": "humanize",
+    "axis": "time",
+    "task_type": "behaviour_change",
+    "variant_kind": "minimal_spec",
+    "props": [
+     "HAS_COMPREHENSION",
+     "HAS_DEF",
+     "HAS_EXCEPTION",
+     "HAS_LOOP",
+     "HAS_TYPE_CHECK",
+     "MOD_time",
+     "SINGLE_FILE",
+     "SIZE_M"
+    ]
+   },
+   {
+    "task": "humanize-scoped-locale-context-manager",
+    "repo": "humanize",
+    "axis": "i18n",
+    "task_type": "additive",
+    "variant_kind": "greenfield",
+    "props": [
+     "HAS_CONTEXT_MANAGER",
+     "HAS_DECORATOR",
+     "HAS_DEF",
+     "HAS_EXCEPTION",
+     "HAS_GENERATOR",
+     "HAS_IMPORT",
+     "MOD_i18n",
+     "SINGLE_FILE",
+     "SIZE_S"
+    ]
+   }
+  ]
  }
 }

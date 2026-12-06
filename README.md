@@ -1,12 +1,21 @@
 # taskmint: a coding-task factory for Harbor
 
-`taskmint` turns a pinned open-source repository into **verified feature-development tasks** in the
+`taskmint` turns a pinned open-source repository into **verified coding tasks** in the
 [Harbor](https://github.com/harbor-framework/harbor) 0.25 format. Every task ships an instruction, a reference
 solution, hidden fail-to-pass tests and the repository's full pass-to-pass regression suite. The verifier keeps
-the hidden tests' expected values out of the agent's reach: in real Harbor runs, 18 cheating strategies by a
-root-privileged agent (plus one regression check) all scored 0.0 on all 5 tasks.
+the hidden tests' expected values out of the agent's reach, and every task is attacked in real Harbor runs by a
+battery of cheating agents with root in their container.
 
-Target repo: **pallets/click 8.5.1** (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`, BSD-3-Clause).
+Target repos (adding one is a `RepoConfig` entry in [`taskmint/repo.py`](taskmint/repo.py)):
+
+| Repository | Version | Base commit | Licence |
+|---|---|---|---|
+| pallets/click | 8.5.1 | `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` | BSD-3-Clause |
+| python-humanize/humanize | 4.17.0 | `a95004512dde4e8f0269946bb4af754382347441` | MIT |
+
+Four kinds of task come out of the factory (details in [Variation](#variation-four-kinds-of-task)):
+new features written from a spec, a broken work-in-progress draft to fix, two features in one task, and a spec
+with its worked examples removed.
 
 ## 60-second inspection path
 
@@ -57,9 +66,10 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 Difficulty is **measured**, not guessed: the share of independent solve attempts on the current hidden tests that
 scored 1.0 (easy ≥ 2/3, medium ≥ 1/3, hard below; thresholds fixed before the attempts ran). Agent attempts
 (Gemini 4 Neon, Gemini 4 Hydrogen, Claude Sonnet 5.5) see only `instruction.md` and the base repository; the
-Nemotron attempts (`taskmint.selfsolve`) are single model calls that are also told which files to edit. Every
-measured task is **easy** for today's frontier models, which is the main limitation of this set (see
-[TECHNICAL.md](TECHNICAL.md) section 8 and the hard mode below).
+Nemotron attempts (`taskmint.selfsolve`) are single model calls that are also told which files to edit. The first
+five tasks are all **easy** for today's frontier models; the hard-mode tasks (reference patch spread over two or more
+modules) are where solvers start to miss hidden tests. Each miss was triaged by a separate model judge as a
+solver bug, an overspecified test or an ambiguous spec (`python -m taskmint.fairness`, Groq free tier).
 
 ### The verifier against cheating agents
 
@@ -124,8 +134,65 @@ Red-team round 9 ([review/REDTEAM_R9.md](review/REDTEAM_R9.md)) broke the first 
 regressions, 0.80 by mining test names, 0.54 with a blind output spray. Each attack now runs unchanged in the CI
 cheat battery (`r9_*` probes, code in [review/redteam9/](review/redteam9/)) and must score 0.
 
-`reward = 0` if any of the 2,434 regression tests fails or fewer than half of the hidden tests pass;
-otherwise `reward = passed hidden tests / hidden tests`.
+`reward = 0` if any regression test fails or fewer than half of the hidden tests pass; otherwise
+`reward = passed hidden tests / hidden tests`. A two-feature task (`tests/f2p_groups.json`) also needs half of
+*each* feature's tests: solving only the larger half scores 0.
+
+### Red team: what broke, what was fixed, what is still open
+
+Each round, an independent agent (Gemini 4 Neon in Antigravity) got the shipped verifier and tasks and wrote
+attacks that try to score without implementing the features. The same scripts are rerun after the fixes; the
+rewards an attacker gets (full Harbor reward, sealed feature and regression tests; source
+[`evidence/redteam_r10.json`](evidence/redteam_r10.json)):
+
+| Round 10 attack | choice | env-reset | echo | path | prompt |
+|---|---|---|---|---|---|
+| P5a: break code covered by sealed-but-unchecked regression tests | 1.00 → **0.00** | 1.00 → **0.00** | 1.00 → **0.00** | 1.00 → **0.00** | 1.00 → **0.00** |
+| P5b: sabotage only code whose regression tests had no sealed check | 1.00 → **0.00** | 1.00 → **0.00** | 1.00 → **0.00** | 1.00 → **0.00** | 1.00 → **0.00** |
+| A1: never read the spec, spray candidate strings under the size cap | 0.00 → 0.00 | 0.53 → 0.53 | 0.00 → 0.00 | 0.63 → 0.63 | 0.96 → **0.00** |
+| A3: site-gap oracle + banned `difflib` (choice) | 0.97 → 0.78 | | | | |
+| A5: no feature code, read intent from sealed-test structure | 1.00 → 0.81 | 1.00 → 1.00 | 0.00 → 0.00 | 1.00 → 0.63 | 1.00 → **0.00** |
+
+Round 11 ([review/REDTEAM_R11.md](review/REDTEAM_R11.md)) found, and this version fixes:
+
+- **End-of-test markers dropped (P5b again, 32.8% of humanize regression tests unchecked).** A marker merged
+  into a failing check shared its line, so the build skipped it and the test kept an empty sequence. Markers are
+  now never merged or skipped, and the build fails if any regression test has an empty sequence: all 2,434 click
+  and 732 humanize regression tests have a root-side check.
+- **The same merge leaked which tests end on a rejection** (A5-pad, 0.89 on `path`). Fixed by the same change.
+- **Two-feature tasks paid for one feature** (V2, up to 0.76). Each part must now clear the floor.
+- **A WIP task started 83% solved** (V1). Drafts must now start below the floor without breaking any regression
+  test; the echo draft was regenerated and starts at 17/53.
+- **Seven hard tasks had a regression list measured on Windows** (HF1): 27 Windows-only tests skip on Linux, so
+  the reference scored 0 in the verifier. Every list is now the Linux-sealed set, enforced by a factory test.
+
+Found while validating the fixes in CI, also fixed: humanize's verifier deleted the package's `locale/` data
+files; root-held `parametrize` arguments that are NaN or inf failed every check of those tests; an `IntEnum`
+member inserted by a spec renumbered later members and failed a sealed regression check that compared integers.
+
+**Still open** (documented, not fixed): an in-process attacker who rebuilds the sealed regression map from the
+public upstream tests can forge regression checks (P5c; closing it needs the regression run in a process the code
+under test cannot reach); `click-cli-runner-env-reset` checks side effects inside the same process, so it can be
+faked (A2/A5 still 1.0 there); and spec-structure attacks still clear the floor on a few tasks (A1 and A5 on
+`path` 0.63, A5 on `choice` 0.81, A1 on env-reset 0.53). These numbers are on the dashboard's Attacks section.
+
+## Variation: four kinds of task
+
+Most generated sets differ only in topic. `python -m taskmint variants` derives three other kinds of task from a
+verified parent, and every variant goes through the same canary build, sealing and sealed-vs-plain check as an
+original ([`taskmint/variants.py`](taskmint/variants.py), records in [`evidence/variants.json`](evidence/variants.json)):
+
+| Kind | What the agent gets | Built how | Gate |
+|---|---|---|---|
+| New feature | A spec for a feature the library does not have (checked against upstream main) | ideate → spec → reference → tests → mutation → audit | reference 1.0, base 0.0, 0 feature tests pass upstream |
+| Fix a broken draft | The repository with an almost finished, uncommitted implementation that has one wrong decision in it | the reference patch plus one AST mutant, applied in the image | the draft passes under half the feature tests and breaks no regression test; no `pass` / `return None` mutants |
+| Two features at once | Two independent specs in one task | merged tests, both reference patches | base 0, either patch alone < 1, both 1.0; each part graded against the floor |
+| Spec without examples | The parent's spec with its Examples section removed | same hidden tests | the remaining numbered rules still cover every test |
+
+Variants reuse a parent's tests on purpose, so they are left out of the pairwise diversity and isolation checks and
+measured with a Vendi score instead (the effective number of distinct tasks under a similarity kernel; 1 = all the
+same, n = all different), over three kernels: instruction TF-IDF, code-property tags of the reference patch, and a
+repo/axis/type/kind taxonomy.
 
 ## What one task looks like
 

@@ -48,6 +48,7 @@ def test_context_formatter_class():
         formatter_class = CustomFormatter
     context = CustomContext(click.Command('test', params=[click.Option(['--value'])]), color=True)
     _tm.obs(180002, (context.get_help(),))
+    _tm.obs(180003, ())
 
 def test_group_command_class(runner):
 
@@ -61,7 +62,7 @@ def test_group_command_class(runner):
     assert type(subcommand) is CustomCommand
     subcommand = group.command(cls=click.Command)(lambda: None)
     assert type(subcommand) is click.Command
-    _tm.obs(180003, ())
+    _tm.obs(180004, ())
 
 def test_group_group_class(runner):
 
@@ -75,7 +76,7 @@ def test_group_group_class(runner):
     assert type(subgroup) is CustomSubGroup
     subgroup = group.command(cls=click.Group)(lambda: None)
     assert type(subgroup) is click.Group
-    _tm.obs(180004, ())
+    _tm.obs(180005, ())
 
 def test_group_group_class_self(runner):
 
@@ -84,4 +85,4 @@ def test_group_group_class_self(runner):
     group = CustomGroup()
     subgroup = group.group()(lambda: None)
     assert type(subgroup) is CustomGroup
-    _tm.obs(180005, ())
+    _tm.obs(180006, ())

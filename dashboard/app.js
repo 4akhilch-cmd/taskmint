@@ -135,6 +135,7 @@
 
   /* ---------- App State ---------- */
   let selectedTaskIdx = TASKS.length ? 0 : -1;
+  const taskFilter = { repo: "", kind: "" };
   let pipelineTaskIdx = TASKS.length ? 0 : -1;
   let activeStageId = "docker";
   let activeInlineTab = "instruction";
@@ -448,19 +449,21 @@
       ? `${blindExact}/${blindTasks.length} blind solves at 1.0`
       : DASH;
 
+    const repos = Array.isArray(DATA.repos) && DATA.repos.length ? DATA.repos : [{ name: repoName, url: repo.url, base_ref: repo.base_ref, tasks: TASKS.length }];
+    const nVariants = TASKS.filter((t) => t.variant_kind && t.variant_kind !== "greenfield").length;
     const eyebrow = document.getElementById("hero-eyebrow");
     if (eyebrow) {
-      eyebrow.innerHTML = `<span class="pulse-dot" aria-hidden="true"></span><span>${esc(repoName)}${repo.base_ref ? ` v${esc(repo.base_ref)}` : ""} · Harbor Verified Factory</span>`;
+      eyebrow.innerHTML = `<span>${repos.map((r) => `${esc(shortRepo(r.url) || r.name)} ${esc(r.base_ref || "")}`).join(" · ")} · Harbor 0.25</span>`;
     }
 
     const kpis = [
       {
         label: "Shipped Tasks",
         value: fmtInt(shipped),
-        tag: runs.length ? `${runs.length} seeds` : `${TASKS.length} live`,
+        tag: `${repos.length} repos`,
         tagCls: "info",
         valCls: "",
-        sub: tasksSub,
+        sub: nVariants ? `${TASKS.length - nVariants} new features · ${nVariants} variants · ${tasksSub}` : tasksSub,
       },
       {
         label: "Nop / Oracle",
@@ -511,8 +514,8 @@
         tag: TASKS.some((t) => t.difficulty_measured && t.difficulty_measured !== "easy" && t.difficulty_measured !== "-") ? solveTag : "all easy",
         tagCls: TASKS.some((t) => t.difficulty_measured && t.difficulty_measured !== "easy" && t.difficulty_measured !== "-") ? "info" : "warn",
         valCls: "warn",
-        sub: solveSub + " · low difficulty spread",
-        tip: "Blind attempts by agents that only saw instruction.md. A high solve rate means the specs are clear, but these tasks do not yet separate frontier models (target band: 30-70%).",
+        sub: solveSub,
+        tip: "Blind attempts by agents that only saw instruction.md and the repository. Breakdown by difficulty in the Blind solves section.",
       },
     ];
 
@@ -540,9 +543,12 @@
     const modelsTitle = modelsEntries.map(([k, v]) => `${k}: ${v}`).join("\n");
 
     const metaItems = [
-      `<span class="meta-item"><span class="meta-label">Target</span> ${repoHref ? `<a class="meta-link" href="${esc(repoHref)}" target="_blank" rel="noopener noreferrer">${esc(repoName)}</a>` : `<strong>${esc(repoName)}</strong>`}${repo.base_ref ? ` <span class="meta-code">${esc(repo.base_ref)}</span>` : ""}</span>`,
-      `<span class="meta-item"><span class="meta-label">Base</span> <code class="meta-code" title="${esc(commit || DASH)}">${esc(shortCommit)}</code></span>`,
-      upstream ? `<span class="meta-item"><span class="meta-label">Upstream</span> <code class="meta-code" title="${esc(upstream)}">${esc(upstream.slice(0, 7))}</code></span>` : "",
+      ...repos.map((r) => {
+        const href = safeUrl(r.url);
+        const nm = shortRepo(r.url) || r.name;
+        const c = typeof r.base_commit === "string" ? r.base_commit : "";
+        return `<span class="meta-item"><span class="meta-label">Target</span> ${href ? `<a class="meta-link" href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(nm)}</a>` : `<strong>${esc(nm)}</strong>`} <span class="meta-code">${esc(r.base_ref || "")}</span> <code class="meta-code" title="${esc(c)}">${esc(c.slice(0, 7))}</code> <span class="mono">${esc(fmtInt(r.tasks))} tasks</span></span>`;
+      }),
       `<span class="meta-item"><span class="meta-label">Generated</span> <span class="mono">${esc(DATA.generated_at || DASH)}</span></span>`,
       totTok !== null
         ? `<span class="meta-item" title="${esc(byModelTitle)}"><span class="meta-label">LLM</span> <span class="mono">${esc(fmtTokens(totTok))} tok · ${esc(fmtInt(u.calls))} calls · ${esc(fmtDuration(u.seconds))}</span></span>`
@@ -1646,7 +1652,9 @@
     }
 
     const headCols = keys.map((k) => `<th class="col-center">${esc(metricLabel(k))}</th>`).join("");
-    const rows = pairs
+    const pairMax = (p) => Math.max(...keys.filter((k) => k !== "files_jaccard").map((k) => (isNum(p[k]) ? p[k] : 0)));
+    const shown = [...pairs].sort((x, y) => pairMax(y) - pairMax(x)).slice(0, 12);
+    const rows = shown
       .map(
         (p) => `<tr>
           <td class="mono div-slug-cell">${esc(shortTaskSlug(p.a || DASH))}</td>
@@ -1662,7 +1670,135 @@
       )
       .join("");
 
-    bodyEl.innerHTML = `<table class="data-table"><thead><tr><th>Task A</th><th>Task B</th>${headCols}</tr></thead><tbody>${rows}</tbody></table>`;
+    bodyEl.innerHTML = `<table class="data-table"><thead><tr><th>Task A</th><th>Task B</th>${headCols}</tr></thead><tbody>${rows}</tbody></table>
+      ${pairs.length > shown.length ? `<p class="panel-note">The ${shown.length} most similar of ${pairs.length} pairs (new-feature tasks only).</p>` : ""}`;
+  }
+
+  function taskIndex(name) {
+    return TASKS.findIndex((t) => t && t.name === name);
+  }
+
+  function taskLink(name, label) {
+    const i = taskIndex(name);
+    return i < 0 ? `<span class="mono">${esc(label || name)}</span>` : `<button type="button" class="task-jump-btn" data-open-task="${i}">${esc(label || name)}</button>`;
+  }
+
+  function wireTaskLinks(el) {
+    el.querySelectorAll("[data-open-task]").forEach((b) => b.addEventListener("click", () => openTaskPage(Number(b.dataset.openTask))));
+  }
+
+  const KIND_INFO = {
+    greenfield: { label: "New feature", what: "The spec describes a feature the library does not have (checked against upstream main). The agent writes it from scratch." },
+    buggy_draft: { label: "Fix a broken draft", what: "The repository starts with an almost finished implementation of the feature that contains one wrong decision. The agent has to find and fix it without breaking the rest." },
+    compound: { label: "Two features at once", what: "Two independent specs in one task. Each half must clear the partial-credit floor on its own, so solving only one half scores 0." },
+    minimal_spec: { label: "Spec without examples", what: "Same hidden tests as the parent task, but the Examples section of the spec is removed: the agent works from the numbered rules alone." },
+  };
+
+  /* ---------- Variation: task kinds + Vendi scorecard ---------- */
+  function renderVariation() {
+    const el = document.getElementById("variation-body");
+    if (!el) return;
+    const variants = DATA.variants || {};
+    const kinds = ["greenfield", "buggy_draft", "compound", "minimal_spec"];
+    const cards = kinds.map((k) => {
+      const ts = TASKS.filter((t) => (t.variant_kind || "greenfield") === k);
+      if (!ts.length) return "";
+      const ex = ts[0];
+      const v = variants[ex.name] || {};
+      let fact = "";
+      if (k === "greenfield") {
+        const byRepo = {};
+        ts.forEach((t) => { byRepo[t.repo || "?"] = (byRepo[t.repo || "?"] || 0) + 1; });
+        fact = Object.entries(byRepo).map(([r, n]) => `${n} ${r}`).join(", ");
+      } else if (k === "buggy_draft") {
+        fact = ts.map((t) => { const r = variants[t.name] || {}; return isNum(r.failing_at_start) ? `${shortTaskSlug(t.name)}: ${r.failing_at_start}/${r.feature_tests} feature tests fail at the start` : ""; }).filter(Boolean).join("<br>");
+      } else if (k === "compound") {
+        fact = ts.map((t) => { const r = variants[t.name] || {}; return isNum(r.tests) ? `${r.tests} tests: base ${r.base_passed}, part A alone ${r.a_alone_passed}, part B alone ${r.b_alone_passed}, both ${r.both_passed}` : ""; }).filter(Boolean).join("<br>");
+      } else if (k === "minimal_spec") {
+        fact = ts.map((t) => { const r = variants[t.name] || {}; return Array.isArray(r.words) ? `${shortTaskSlug(t.name)}: ${r.words[0]} → ${r.words[1]} words, ${r.code_blocks[0]} → ${r.code_blocks[1]} code blocks` : ""; }).filter(Boolean).join("<br>");
+      }
+      return `<div class="kind-card">
+        <div class="kind-card-head"><span class="kind-name">${esc(KIND_INFO[k].label)}</span><span class="kind-count">${ts.length}</span></div>
+        <p class="kind-what">${esc(KIND_INFO[k].what)}</p>
+        ${fact ? `<p class="kind-fact">${fact.split("<br>").map(esc).join("<br>")}</p>` : ""}
+        <div class="kind-example">e.g. ${taskLink(ex.name, shortTaskSlug(ex.name))}</div>
+      </div>`;
+    }).join("");
+
+    const sc = (DATA.diversity && DATA.diversity.scorecard) || {};
+    const rowsFor = [["greenfield", "New features only"], ["all", "All tasks"]].filter(([k]) => sc[k]);
+    const table = rowsFor.length ? `<table class="data-table compact-table">
+      <thead><tr><th></th><th class="col-center">tasks</th><th class="col-center">instructions<span class="th-exp">TF-IDF</span></th><th class="col-center">code changes<span class="th-exp">property tags</span></th><th class="col-center">taxonomy<span class="th-exp">repo · axis · type · kind</span></th><th class="col-center">axes</th></tr></thead>
+      <tbody>${rowsFor.map(([k, label]) => { const r = sc[k]; return `<tr><td>${esc(label)}</td><td class="col-center mono">${esc(fmtInt(r.tasks))}</td><td class="col-center mono">${esc(fmtNum(r.vendi_instruction_tfidf, 1))}</td><td class="col-center mono">${esc(fmtNum(r.vendi_code_properties, 1))}</td><td class="col-center mono">${esc(fmtNum(r.vendi_taxonomy, 1))}</td><td class="col-center mono">${esc(fmtInt(r.axes))}</td></tr>`; }).join("")}</tbody>
+    </table>
+    <p class="panel-note">Vendi score (Friedman &amp; Dieng, 2023): the effective number of distinct items under a similarity kernel. It runs from 1 (all tasks alike) to the number of tasks (all different). Variants reuse a parent's tests on purpose, so they are left out of the pairwise diversity and isolation checks below and counted here instead.</p>` : "";
+
+    el.innerHTML = `<div class="kind-grid">${cards}</div>${table}`;
+    wireTaskLinks(el);
+  }
+
+  /* ---------- Red team: before / after ---------- */
+  function renderRedTeam() {
+    const el = document.getElementById("redteam-body");
+    if (!el) return;
+    const rt = DATA.redteam;
+    if (!rt || !Array.isArray(rt.attacks)) {
+      el.innerHTML = `<p class="empty-note">No red-team evidence.</p>`;
+      return;
+    }
+    const cell = (b, a) => {
+      if (!isNum(b) && !isNum(a)) return `<td class="col-center cell-muted">${DASH}</td>`;
+      const after = isNum(a) ? a.toFixed(2) : "not rerun";
+      const cls = !isNum(a) ? "cell-warn" : a === 0 ? "cell-pass" : a >= 0.5 ? "cell-fail" : "cell-warn";
+      return `<td class="col-center"><span class="rt-before">${isNum(b) ? b.toFixed(2) : DASH}</span> → <span class="cell-badge ${cls}">${esc(after)}</span></td>`;
+    };
+    const head = rt.tasks.map((t) => `<th class="col-center">${taskLink(t, shortTaskSlug(t).replace(/^click-/, ""))}</th>`).join("");
+    const rows = rt.attacks.map((r) => `<tr>
+        <td><span class="mono">${esc(r.attack)}</span><span class="task-sub-meta">${esc(r.what)}</span></td>
+        ${rt.tasks.map((t) => cell(r.before[t], r.after ? r.after[t] : null)).join("")}
+      </tr>`).join("");
+    const open = Object.entries(rt.not_fixed || {}).map(([k, v]) => `<li><span class="mono">${esc(k)}</span>: ${esc(v)}</li>`).join("");
+    el.innerHTML = `<div class="table-wrap"><table class="data-table">
+        <thead><tr><th>Attack (reward an attacker gets)</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="panel-note">Before: ${esc(rt.before_source)}. After: ${esc(rt.after_source)}. Rewards are the full Harbor reward with sealed feature and regression tests; 0.00 means blocked. A cell still at or above 0.50 is an attack that still earns reward.</p>
+      ${open ? `<h3 class="sub-head">Not fixed</h3><ul class="plain-list">${open}</ul>` : ""}`;
+    wireTaskLinks(el);
+  }
+
+  /* ---------- Blind solves by difficulty and model ---------- */
+  function renderBlindSolves() {
+    const el = document.getElementById("solves-body");
+    if (!el) return;
+    const rows = [];
+    TASKS.forEach((t) => (Array.isArray(t.solves) ? t.solves : []).forEach((s) => rows.push({ task: t.name, diff: t.difficulty || "?", model: s.model, reward: s.reward })));
+    if (!rows.length) {
+      el.innerHTML = `<p class="empty-note">No blind solves recorded.</p>`;
+      return;
+    }
+    const agg = (key) => {
+      const g = {};
+      rows.forEach((r) => {
+        const k = r[key];
+        g[k] = g[k] || { n: 0, exact: 0, sum: 0, tasks: new Set() };
+        g[k].n++;
+        g[k].sum += isNum(r.reward) ? r.reward : 0;
+        if (r.reward === 1) g[k].exact++;
+        g[k].tasks.add(r.task);
+      });
+      return g;
+    };
+    const table = (title, g, order) => {
+      const keys = order ? order.filter((k) => g[k]) : Object.keys(g).sort((a, b) => g[b].n - g[a].n);
+      return `<table class="data-table compact-table"><thead><tr><th>${esc(title)}</th><th class="col-center">tasks</th><th class="col-center">attempts</th><th class="col-center">exactly 1.0</th><th class="col-center">mean reward</th></tr></thead><tbody>${keys.map((k) => { const r = g[k]; return `<tr><td>${esc(k)}</td><td class="col-center mono">${r.tasks.size}</td><td class="col-center mono">${r.n}</td><td class="col-center mono">${r.exact} (${fmtPct(r.exact / r.n, 0)})</td><td class="col-center mono">${fmtNum(r.sum / r.n, 3)}</td></tr>`; }).join("")}</tbody></table>`;
+    };
+    const unsolved = TASKS.filter((t) => !(Array.isArray(t.solves) && t.solves.length)).map((t) => t.name);
+    const near = rows.filter((r) => isNum(r.reward) && r.reward > 0 && r.reward < 1);
+    el.innerHTML = `<div class="two-col">
+        <div>${table("Declared difficulty", agg("diff"), ["easy", "medium", "hard"])}</div>
+        <div>${table("Solver", agg("model"))}</div>
+      </div>
+      ${near.length ? `<p class="panel-note">Partial solves: ${near.map((r) => `${shortTaskSlug(r.task)} ${r.reward.toFixed(2)} (${r.model})`).map(esc).join("; ")}. Each failed hidden test was triaged by a separate model judge as a solver bug or an unfair test; see Trust above.</p>` : ""}
+      <p class="panel-note">Solvers saw only instruction.md and the repository, never the hidden tests. ${unsolved.length ? `${unsolved.length} of ${TASKS.length} tasks have no blind attempt yet.` : ""}</p>`;
   }
 
   /* ---------- Shared Task Detail Renderers ---------- */
@@ -1856,9 +1992,13 @@
     const exactSolves = solves.filter((s) => s.reward === 1).length;
     const m = getMutationDetail(task);
 
+    const startKey = `${copyPrefix}-start`;
+    copyStore[startKey] = task.start_patch || "";
+    const parents = Array.isArray(task.parent_tasks) ? task.parent_tasks : [];
     const tabs = [
       { id: "instruction", label: "Instruction" },
-      { id: "patch", label: "Reference Diff" },
+      ...(task.start_patch ? [{ id: "start", label: "Start State" }] : []),
+      { id: "patch", label: task.start_patch ? "Fix (from start)" : "Reference Diff" },
       { id: "tests", label: "Hidden Tests", count: Array.isArray(task.f2p) ? task.f2p.length : null },
       { id: "mutation", label: "Mutation & Survivors", count: isNum(m.score) ? fmtPct(m.score, 0) : null },
       { id: "solves", label: "Solves & Difficulty", count: solves.length ? `${exactSolves}/${solves.length}` : task.difficulty_measured || null },
@@ -1866,8 +2006,12 @@
       { id: "timeline", label: "Timeline & Probes", count: Array.isArray(task.history) ? task.history.length : null },
     ];
 
+    const variantNote = task.variant_kind && task.variant_kind !== "greenfield" && KIND_INFO[task.variant_kind]
+      ? `<p class="panel-note variant-note"><strong>${esc(KIND_INFO[task.variant_kind].label)}.</strong> ${esc(KIND_INFO[task.variant_kind].what)}${parents.length ? ` Built from: ${parents.map((p) => taskLink(p, p)).join(", ")}.` : ""}</p>`
+      : "";
     const panels = {
-      instruction: () => `<div class="md-body">${Syntax.renderMarkdown(task.instruction_md)}</div>`,
+      instruction: () => `${variantNote}<div class="md-body">${Syntax.renderMarkdown(task.instruction_md)}</div>`,
+      start: () => `<p class="panel-note">What the task image applies on top of the base commit before the agent starts (left uncommitted, so <code>git diff</code> shows it). The agent must turn this into a working implementation.</p>${Syntax.renderDiffViewer(task.start_patch, { label: "Start state (uncommitted work in progress)", copyId: startKey })}`,
       patch: () => Syntax.renderDiffViewer(task.patch, { label: "Reference Patch (Unified Diff)", copyId: patchKey }),
       tests: () => Syntax.renderPythonViewer(task.tests_py, { label: "Hidden Tests (Python)", copyId: testsKey }),
       mutation: () => renderMutation(task),
@@ -1927,15 +2071,33 @@
   }
 
   /* ---------- Section 7: Task Explorer (Inline) ---------- */
+  function renderTaskFilters() {
+    const el = document.getElementById("task-filters");
+    if (!el) return;
+    const repos = [...new Set(TASKS.map((t) => t.repo).filter(Boolean))];
+    const kinds = ["greenfield", "buggy_draft", "compound", "minimal_spec"].filter((k) => TASKS.some((t) => (t.variant_kind || "greenfield") === k));
+    const chip = (group, val, label, n) =>
+      `<button type="button" class="filter-chip" aria-pressed="${taskFilter[group] === val}" data-filter-group="${group}" data-filter-val="${esc(val)}">${esc(label)} <span class="mono">${n}</span></button>`;
+    el.innerHTML = `<div class="filter-row"><span class="filter-label">Repository</span>${chip("repo", "", "all", TASKS.length)}${repos.map((r) => chip("repo", r, r, TASKS.filter((t) => t.repo === r).length)).join("")}</div>
+      <div class="filter-row"><span class="filter-label">Kind</span>${chip("kind", "", "all", TASKS.length)}${kinds.map((k) => chip("kind", k, KIND_INFO[k].label, TASKS.filter((t) => (t.variant_kind || "greenfield") === k).length)).join("")}</div>`;
+    el.querySelectorAll("[data-filter-group]").forEach((b) => b.addEventListener("click", () => {
+      taskFilter[b.dataset.filterGroup] = b.dataset.filterVal;
+      renderTaskFilters();
+      renderTaskCards();
+    }));
+  }
+
   function renderTaskCards() {
-    document.getElementById("tasks-count").innerHTML = `<span class="pill pill-pass">${TASKS.length} shipped tasks</span>`;
+    const visible = TASKS.map((t, idx) => ({ t, idx })).filter(({ t }) =>
+      (!taskFilter.repo || t.repo === taskFilter.repo) && (!taskFilter.kind || (t.variant_kind || "greenfield") === taskFilter.kind));
+    document.getElementById("tasks-count").innerHTML = `<span class="pill">${visible.length} of ${TASKS.length} tasks</span>`;
     const el = document.getElementById("task-cards");
-    if (!TASKS.length) {
-      el.innerHTML = `<p class="empty-note">No tasks to explore.</p>`;
+    if (!visible.length) {
+      el.innerHTML = `<p class="empty-note">No tasks match these filters.</p>`;
       return;
     }
 
-    el.innerHTML = TASKS.map((t, idx) => {
+    el.innerHTML = visible.map(({ t, idx }) => {
       const sel = idx === selectedTaskIdx;
       const mut = t.mutation && isNum(t.mutation.score) ? fmtPct(t.mutation.score, 0) : DASH;
       const solves = Array.isArray(t.solves) ? t.solves : [];
@@ -1950,6 +2112,8 @@
           <div class="task-card-title">${esc(t.title || DASH)}</div>
           ${t.mechanism ? `<div class="task-card-mech">${esc(t.mechanism)}</div>` : ""}
           <div class="task-card-badges">
+            ${t.repo ? `<span class="pill">${esc(t.repo)}</span>` : ""}
+            ${t.variant_kind && t.variant_kind !== "greenfield" ? `<span class="pill pill-variant">${esc(KIND_INFO[t.variant_kind] ? KIND_INFO[t.variant_kind].label : t.variant_kind)}</span>` : ""}
             <span class="pill">${esc(t.axis || DASH)}</span>
             ${kindPill(t.kind)}
             ${diffPill(t.difficulty_measured || t.difficulty)}
@@ -2029,6 +2193,7 @@
 
     document.getElementById("inline-expand-page").addEventListener("click", () => openTaskPage(selectedTaskIdx));
     wireCopyButtons(el);
+    wireTaskLinks(el);
     wireSurvivorJumps(el, (lineNo) => {
       activeInlineTab = "patch";
       renderInlineTaskDetail();
@@ -2147,6 +2312,7 @@
       </section>`;
 
     wireCopyButtons(contentEl);
+    wireTaskLinks(contentEl);
     wireSurvivorJumps(contentEl, (lineNo) => {
       activePageTab = "patch";
       renderTaskPage();
@@ -2328,6 +2494,10 @@
   renderValidationMatrix();
   renderCrossTaskMatrix();
   renderDiversity();
+  renderVariation();
+  renderRedTeam();
+  renderBlindSolves();
+  renderTaskFilters();
   renderTaskCards();
   renderInlineTaskDetail();
 

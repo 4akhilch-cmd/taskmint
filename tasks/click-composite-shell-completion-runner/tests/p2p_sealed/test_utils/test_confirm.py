@@ -36,8 +36,10 @@ def test_prompts(runner):
     result = runner.invoke(test_no, input='n\n')
     assert not result.exception
     _tm.obs(440007, (result.output,))
+    _tm.obs(440008, ())
 
 def test_confirm_repeat(runner):
     cli = click.Command('cli', params=[click.Option(['--a/--no-a'], default=None, prompt=True)])
     result = runner.invoke(cli, input='\ny\n')
-    _tm.obs(440008, (result.output,))
+    _tm.obs(440009, (result.output,))
+    _tm.obs(440010, ())

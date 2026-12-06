@@ -12,70 +12,93 @@
   "8": "__v[0] == 'continue'",
   "9": "__v[0] == 'abort'",
   "10": "__v[0] == 'abort'",
-  "11": "(__v[0] == 'continue') and (True)",
-  "12": "(__v[0] == 1) and (__v[1] == 'rb2\\nrb1\\nclose\\n')",
-  "13": "((__v[0] == 0) and (__v[1] == 'close\\n')) and (True)",
-  "14": "__raised(__v[0], ('ValueError',), 'rb boom')",
-  "15": "__v[0] == ['rb3', 'rb2_bad', 'rb1', 'close2', 'close1']",
-  "16": "(__v[0] == []) and (True)",
-  "17": "__v[0] == []",
-  "18": "__raised(__v[0], ('Exit',), None)",
-  "19": "__v[0] == []",
-  "20": "__raised(__v[0], ('KeyboardInterrupt',), None)",
-  "21": "(__v[0] == ['rb3']) and (True)",
-  "22": "((__v[1] == 1) and (__v[0] == ['sub_rb', 'sub_close', 'g_rb', 'g_close'])) and (True)",
-  "23": "(__v[1] == 0) and (__v[0] == ['inner_rb', 'caught'])",
-  "24": "__v[0] == []",
-  "25": "__raised(__v[0], ('RuntimeError',), None)",
-  "26": "(__v[0] == []) and (True)",
-  "27": "((((__v[3] == 1) and (__v[0] == [2])) and (__v[1] == 'old')) and (__v[2] == ['out.txt'])) and (True)",
-  "28": "__raised(__v[0], ('RuntimeError',), None)",
-  "29": "__v[0] == 'orig'",
-  "30": "__v[0] == 'ok'",
-  "31": "__v[0] == 1",
-  "32": "(__v[0] == []) and (True)",
-  "33": "((__v[1] == 0) and (__v[0] == [('s2_sees_f1', 'old1'), 's1_close', 's2_close', ('rc', 'new1', 'new2', [10, 20])])) and (True)",
-  "34": "(((__v[2] == 1) and (__v[0] == 'committed')) and (__v[1] == ['group_rb'])) and (True)",
-  "35": "((__v[1] == 1) and (__v[2] == 'Error: disk full\\n')) and (__v[0] == 'old1')",
-  "36": "((__v[0] == ['f1.txt']) and (__v[1] == ['s2_rb', 's2_close', 's1_rb', 's1_close', 'g_rb'])) and (True)",
-  "37": "(((__v[2] == 2) and (__v[0] == [])) and (__v[1] == [])) and (True)",
-  "38": "(((__v[2] == 0) and (__v[0] == 'new')) and (__v[1] == [])) and (True)",
-  "39": "(((__v[0] == [(1, 'ok', 'v')]) and (__v[1] == 1)) and (__v[2] == (2, 'bad'))) and (True)",
-  "40": "((((__v[0] == 'new1') and (__v[1] == 'old2')) and (__v[2] == 'new3')) and (__v[3] == ['s2_rb', 's2_close', 's3_ran', 'g_rb'])) and (True)",
-  "41": "(((__v[0] == 'fatal') and (__v[1] == 'old1')) and (__v[2] == ['s1_rb'])) and (True)",
-  "42": "((((__v[4] == 2) and (__v[0] == [(1, 'ok', 42)])) and (__v[1] == 'Chain failed in 2 command(s):\\n  - bad (stage 2): bad input\\n  - ab (stage 3): Aborted!')) and (__v[2] == 'Chain failed in 2 command(s):\\n  - bad (stage 2): bad input\\n  - ab (stage 3): Aborted!')) and (__v[3] == 'Chain failed in 2 command(s):\\n  - bad (stage 2): bad input\\n  - ab (stage 3): Aborted!')",
-  "43": "(__v[1] == 7) and (__v[0] == 'Chain failed in 1 command(s):\\n  - stop (stage 1): Exited with code 7.')",
-  "44": "(__v[0] == 1) and (True)",
-  "45": "((__v[0] == (1, 'bad')) and ('  - bad (stage 1): oops' in __v[1])) and (True)",
-  "46": "__v[0] == 2",
-  "47": "__v[1] == 'Error: Chain failed in 2 command(s):\\n  - bad (stage 2): bad input\\n  - stop (stage 3): Exited with code 3.\\n'",
-  "48": "(__v[0] == [(1, 'ok', 1), (4, 'ok', 1)]) and (True)",
-  "49": "((__v[2] == 1) and (__v[0] == [1, 2])) and (__v[1] == [(3, 'c', 'ok')])",
-  "50": "(__v[0] == 5) and (True)",
-  "51": "((__v[0] == 'Chain failed in 3 command(s):\\n  - u (stage 1): missing arg\\n  - a (stage 2): Aborted!\\n  - e (stage 3): Exited with code 4.') and (__v[1] == 'Chain failed in 3 command(s):\\n  - u (stage 1): missing arg\\n  - a (stage 2): Aborted!\\n  - e (stage 3): Exited with code 4.')) and (__v[2] == 'Chain failed in 3 command(s):\\n  - u (stage 1): missing arg\\n  - a (stage 2): Aborted!\\n  - e (stage 3): Exited with code 4.')",
-  "52": "True",
-  "53": "__raised(__v[0], ('ChainError',), None)",
-  "54": "__v[0] == 1",
-  "55": "__raised(__v[0], ('SystemExit',), None)",
-  "56": "__v[0] == 1",
-  "57": "(__v[0] == 'Error: Chain failed in 1 command(s):\\n  - boom (stage 1): broken\\n') and (True)"
+  "11": "__v[0] == 'continue'",
+  "12": "True",
+  "13": "(__v[0] == 1) and (__v[1] == 'rb2\\nrb1\\nclose\\n')",
+  "14": "(__v[0] == 0) and (__v[1] == 'close\\n')",
+  "15": "True",
+  "16": "__raised(__v[0], ('ValueError',), 'rb boom')",
+  "17": "__v[0] == ['rb3', 'rb2_bad', 'rb1', 'close2', 'close1']",
+  "18": "__v[0] == []",
+  "19": "True",
+  "20": "__v[0] == []",
+  "21": "__raised(__v[0], ('Exit',), None)",
+  "22": "__v[0] == []",
+  "23": "__raised(__v[0], ('KeyboardInterrupt',), None)",
+  "24": "__v[0] == ['rb3']",
+  "25": "True",
+  "26": "(__v[1] == 1) and (__v[0] == ['sub_rb', 'sub_close', 'g_rb', 'g_close'])",
+  "27": "True",
+  "28": "(__v[1] == 0) and (__v[0] == ['inner_rb', 'caught'])",
+  "29": "__v[0] == []",
+  "30": "__raised(__v[0], ('RuntimeError',), None)",
+  "31": "__v[0] == []",
+  "32": "True",
+  "33": "(((__v[3] == 1) and (__v[0] == [2])) and (__v[1] == 'old')) and (__v[2] == ['out.txt'])",
+  "34": "True",
+  "35": "__raised(__v[0], ('RuntimeError',), None)",
+  "36": "__v[0] == 'orig'",
+  "37": "__v[0] == 'ok'",
+  "38": "__v[0] == 1",
+  "39": "__v[0] == []",
+  "40": "True",
+  "41": "(__v[1] == 0) and (__v[0] == [('s2_sees_f1', 'old1'), 's1_close', 's2_close', ('rc', 'new1', 'new2', [10, 20])])",
+  "42": "True",
+  "43": "((__v[2] == 1) and (__v[0] == 'committed')) and (__v[1] == ['group_rb'])",
+  "44": "True",
+  "45": "((__v[1] == 1) and (__v[2] == 'Error: disk full\\n')) and (__v[0] == 'old1')",
+  "46": "(__v[0] == ['f1.txt']) and (__v[1] == ['s2_rb', 's2_close', 's1_rb', 's1_close', 'g_rb'])",
+  "47": "True",
+  "48": "((__v[2] == 2) and (__v[0] == [])) and (__v[1] == [])",
+  "49": "True",
+  "50": "((__v[2] == 0) and (__v[0] == 'new')) and (__v[1] == [])",
+  "51": "True",
+  "52": "((__v[0] == [(1, 'ok', 'v')]) and (__v[1] == 1)) and (__v[2] == (2, 'bad'))",
+  "53": "True",
+  "54": "(((__v[0] == 'new1') and (__v[1] == 'old2')) and (__v[2] == 'new3')) and (__v[3] == ['s2_rb', 's2_close', 's3_ran', 'g_rb'])",
+  "55": "True",
+  "56": "((__v[0] == 'fatal') and (__v[1] == 'old1')) and (__v[2] == ['s1_rb'])",
+  "57": "True",
+  "58": "((((__v[4] == 2) and (__v[0] == [(1, 'ok', 42)])) and (__v[1] == 'Chain failed in 2 command(s):\\n  - bad (stage 2): bad input\\n  - ab (stage 3): Aborted!')) and (__v[2] == 'Chain failed in 2 command(s):\\n  - bad (stage 2): bad input\\n  - ab (stage 3): Aborted!')) and (__v[3] == 'Chain failed in 2 command(s):\\n  - bad (stage 2): bad input\\n  - ab (stage 3): Aborted!')",
+  "59": "(__v[1] == 7) and (__v[0] == 'Chain failed in 1 command(s):\\n  - stop (stage 1): Exited with code 7.')",
+  "60": "__v[0] == 1",
+  "61": "True",
+  "62": "(__v[0] == (1, 'bad')) and ('  - bad (stage 1): oops' in __v[1])",
+  "63": "True",
+  "64": "__v[0] == 2",
+  "65": "__v[1] == 'Error: Chain failed in 2 command(s):\\n  - bad (stage 2): bad input\\n  - stop (stage 3): Exited with code 3.\\n'",
+  "66": "__v[0] == [(1, 'ok', 1), (4, 'ok', 1)]",
+  "67": "True",
+  "68": "((__v[2] == 1) and (__v[0] == [1, 2])) and (__v[1] == [(3, 'c', 'ok')])",
+  "69": "__v[0] == 5",
+  "70": "True",
+  "71": "((__v[0] == 'Chain failed in 3 command(s):\\n  - u (stage 1): missing arg\\n  - a (stage 2): Aborted!\\n  - e (stage 3): Exited with code 4.') and (__v[1] == 'Chain failed in 3 command(s):\\n  - u (stage 1): missing arg\\n  - a (stage 2): Aborted!\\n  - e (stage 3): Exited with code 4.')) and (__v[2] == 'Chain failed in 3 command(s):\\n  - u (stage 1): missing arg\\n  - a (stage 2): Aborted!\\n  - e (stage 3): Exited with code 4.')",
+  "72": "True",
+  "73": "__raised(__v[0], ('ChainError',), None)",
+  "74": "__v[0] == 1",
+  "75": "__raised(__v[0], ('SystemExit',), None)",
+  "76": "__v[0] == 1",
+  "77": "__v[0] == 'Error: Chain failed in 1 command(s):\\n  - boom (stage 1): broken\\n'",
+  "78": "True"
  },
  "sequences": {
   "tests/test_feature_transactional_chain_rollback.py::test_r10_chain_error_message_formatting_all_failure_types": [
-   51,
-   52
+   71,
+   72
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r11_main_direct_standalone_false_and_true": [
-   53,
-   54,
-   55,
-   56,
-   57
+   73,
+   74,
+   75,
+   76,
+   77,
+   78
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r11_standalone_true_and_false_cli_runner": [
-   46,
-   47,
-   48
+   64,
+   65,
+   66,
+   67
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r1_continue_requires_chain_and_check_order": [
    1,
@@ -90,84 +113,103 @@
    8,
    9,
    10,
-   11
+   11,
+   12
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r1_invalid_chain_error_policy_raises_value_error": [
    0
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r2_clean_teardown_and_exit_zero_discard_rollbacks": [
-   17,
-   18,
-   19,
    20,
-   21
-  ],
-  "tests/test_feature_transactional_chain_rollback.py::test_r2_rollback_exception_still_runs_remaining_and_at_most_once": [
-   14,
-   15,
-   16
-  ],
-  "tests/test_feature_transactional_chain_rollback.py::test_r2_rollback_lifo_before_close_and_decorator_return": [
-   12,
-   13
-  ],
-  "tests/test_feature_transactional_chain_rollback.py::test_r3_context_invoke_and_resilient_parsing": [
+   21,
+   22,
    23,
    24,
-   25,
-   26
+   25
   ],
-  "tests/test_feature_transactional_chain_rollback.py::test_r3_nested_group_subcommand_teardown_order": [
-   22
+  "tests/test_feature_transactional_chain_rollback.py::test_r2_rollback_exception_still_runs_remaining_and_at_most_once": [
+   16,
+   17,
+   18,
+   19
   ],
-  "tests/test_feature_transactional_chain_rollback.py::test_r4_atomic_file_param_discard_and_lifo_order": [
-   27
+  "tests/test_feature_transactional_chain_rollback.py::test_r2_rollback_lifo_before_close_and_decorator_return": [
+   13,
+   14,
+   15
   ],
-  "tests/test_feature_transactional_chain_rollback.py::test_r4_open_file_atomic_exception_and_never_written_lazy": [
-   28,
-   29,
+  "tests/test_feature_transactional_chain_rollback.py::test_r3_context_invoke_and_resilient_parsing": [
    28,
    29,
    30,
    31,
    32
   ],
-  "tests/test_feature_transactional_chain_rollback.py::test_r5_chain_stages_stay_open_until_all_succeed_then_commit_in_order": [
-   33
+  "tests/test_feature_transactional_chain_rollback.py::test_r3_nested_group_subcommand_teardown_order": [
+   26,
+   27
   ],
-  "tests/test_feature_transactional_chain_rollback.py::test_r5_result_callback_error_keeps_committed_stages_and_rolls_back_group": [
+  "tests/test_feature_transactional_chain_rollback.py::test_r4_atomic_file_param_discard_and_lifo_order": [
+   33,
    34
   ],
-  "tests/test_feature_transactional_chain_rollback.py::test_r6_abort_rolls_back_all_stages_in_reverse_including_unexecuted": [
+  "tests/test_feature_transactional_chain_rollback.py::test_r4_open_file_atomic_exception_and_never_written_lazy": [
    35,
-   36
-  ],
-  "tests/test_feature_transactional_chain_rollback.py::test_r6_parse_error_in_later_stage_rolls_back_earlier_built_stages": [
-   37
-  ],
-  "tests/test_feature_transactional_chain_rollback.py::test_r7_exit_zero_commits_completed_and_skips_later_and_result_callback": [
-   38
-  ],
-  "tests/test_feature_transactional_chain_rollback.py::test_r7_exit_zero_in_continue_mode_with_prior_failure_raises_chain_error": [
-   39
-  ],
-  "tests/test_feature_transactional_chain_rollback.py::test_r8_continue_commits_successes_and_rolls_back_failed_stage_immediately": [
+   36,
+   35,
+   36,
+   37,
+   38,
+   39,
    40
   ],
-  "tests/test_feature_transactional_chain_rollback.py::test_r8_non_click_exception_in_continue_mode_aborts_all": [
-   41
+  "tests/test_feature_transactional_chain_rollback.py::test_r5_chain_stages_stay_open_until_all_succeed_then_commit_in_order": [
+   41,
+   42
   ],
-  "tests/test_feature_transactional_chain_rollback.py::test_r9_chain_error_preserves_order_and_exit_code_from_first_failure": [
-   49,
-   50
-  ],
-  "tests/test_feature_transactional_chain_rollback.py::test_r9_r10_chain_error_direct_construction_and_exit_codes": [
-   42,
+  "tests/test_feature_transactional_chain_rollback.py::test_r5_result_callback_error_keeps_committed_stages_and_rolls_back_group": [
    43,
    44
   ],
+  "tests/test_feature_transactional_chain_rollback.py::test_r6_abort_rolls_back_all_stages_in_reverse_including_unexecuted": [
+   45,
+   46,
+   47
+  ],
+  "tests/test_feature_transactional_chain_rollback.py::test_r6_parse_error_in_later_stage_rolls_back_earlier_built_stages": [
+   48,
+   49
+  ],
+  "tests/test_feature_transactional_chain_rollback.py::test_r7_exit_zero_commits_completed_and_skips_later_and_result_callback": [
+   50,
+   51
+  ],
+  "tests/test_feature_transactional_chain_rollback.py::test_r7_exit_zero_in_continue_mode_with_prior_failure_raises_chain_error": [
+   52,
+   53
+  ],
+  "tests/test_feature_transactional_chain_rollback.py::test_r8_continue_commits_successes_and_rolls_back_failed_stage_immediately": [
+   54,
+   55
+  ],
+  "tests/test_feature_transactional_chain_rollback.py::test_r8_non_click_exception_in_continue_mode_aborts_all": [
+   56,
+   57
+  ],
+  "tests/test_feature_transactional_chain_rollback.py::test_r9_chain_error_preserves_order_and_exit_code_from_first_failure": [
+   68,
+   69,
+   70
+  ],
+  "tests/test_feature_transactional_chain_rollback.py::test_r9_r10_chain_error_direct_construction_and_exit_codes": [
+   58,
+   59,
+   60,
+   61
+  ],
   "tests/test_feature_transactional_chain_rollback.py::test_r9_r10_token_normalize_func_stage_name": [
-   45
+   62,
+   63
   ]
  },
  "sizes": {
@@ -180,9 +222,11 @@
    null,
    null,
    null,
+   null,
    null
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r11_standalone_true_and_false_cli_runner": [
+   null,
    null,
    null,
    null
@@ -200,6 +244,7 @@
    null,
    null,
    null,
+   null,
    null
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r1_invalid_chain_error_policy_raises_value_error": [
@@ -210,14 +255,17 @@
    null,
    null,
    null,
+   null,
    null
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r2_rollback_exception_still_runs_remaining_and_at_most_once": [
    null,
    null,
+   null,
    null
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r2_rollback_lifo_before_close_and_decorator_return": [
+   null,
    null,
    null
   ],
@@ -225,12 +273,15 @@
    null,
    null,
    null,
+   null,
    null
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r3_nested_group_subcommand_teardown_order": [
+   null,
    null
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r4_atomic_file_param_discard_and_lifo_order": [
+   null,
    null
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r4_open_file_atomic_exception_and_never_written_lazy": [
@@ -240,38 +291,49 @@
    null,
    null,
    null,
+   null,
    null
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r5_chain_stages_stay_open_until_all_succeed_then_commit_in_order": [
+   null,
    null
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r5_result_callback_error_keeps_committed_stages_and_rolls_back_group": [
+   null,
    null
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r6_abort_rolls_back_all_stages_in_reverse_including_unexecuted": [
    null,
+   null,
    null
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r6_parse_error_in_later_stage_rolls_back_earlier_built_stages": [
+   null,
    null
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r7_exit_zero_commits_completed_and_skips_later_and_result_callback": [
+   null,
    null
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r7_exit_zero_in_continue_mode_with_prior_failure_raises_chain_error": [
+   null,
    null
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r8_continue_commits_successes_and_rolls_back_failed_stage_immediately": [
+   null,
    null
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r8_non_click_exception_in_continue_mode_aborts_all": [
+   null,
    null
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r9_chain_error_preserves_order_and_exit_code_from_first_failure": [
    null,
+   null,
    null
   ],
   "tests/test_feature_transactional_chain_rollback.py::test_r9_r10_chain_error_direct_construction_and_exit_codes": [
+   null,
    null,
    null,
    null
@@ -286,7 +348,8 @@
      56,
      1
     ]
-   ]
+   ],
+   null
   ]
  },
  "params": {},
@@ -320,6 +383,6 @@
  "asserts_sealed": 78,
  "raises_total": 12,
  "raises_sealed": 11,
- "asserts_open_with_literals": 1,
+ "asserts_open_with_literals": 0,
  "tests_without_sealed_check": []
 }

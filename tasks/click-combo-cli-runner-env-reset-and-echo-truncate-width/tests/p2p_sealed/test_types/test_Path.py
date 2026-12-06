@@ -13,6 +13,7 @@ def test_path_dash_no_byteswarning():
     program = "import click\nconvert = click.Path(allow_dash=True).convert\nfor value in ('-', '', b'-', b''):\n    convert(value, None, None)\n"
     result = subprocess.run([sys.executable, '-bb', '-c', program], capture_output=True, text=True)
     _tm.obs(380000, (result.returncode, result.stderr))
+    _tm.obs(380001, ())
 
 def _symlinks_supported():
     with tempfile.TemporaryDirectory(prefix='click-pytest-') as tempdir:
@@ -43,7 +44,7 @@ def test_path_resolve_symlink(tmp_path, runner):
     rel_link.symlink_to(pathlib.Path('..') / 'file')
     rel_rv = path_type.convert(os.fspath(rel_link), param, ctx)
     assert rel_rv == test_file_str
-    _tm.obs(380001, ())
+    _tm.obs(380002, ())
 
 def _non_utf8_filenames_supported():
     with tempfile.TemporaryDirectory(prefix='click-pytest-') as tempdir:
@@ -59,16 +60,16 @@ def test_path_surrogates(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     type = click.Path(exists=True)
     path = pathlib.Path('\udcff')
-    with _tm.raises(380002):
+    with _tm.raises(380003):
         type.convert(path, None, None)
     type = click.Path(file_okay=False)
     path.touch()
-    with _tm.raises(380003):
+    with _tm.raises(380004):
         type.convert(path, None, None)
     path.unlink()
     type = click.Path(dir_okay=False)
     path.mkdir()
-    with _tm.raises(380004):
+    with _tm.raises(380005):
         type.convert(path, None, None)
     path.rmdir()
 
@@ -81,22 +82,22 @@ def test_path_surrogates(tmp_path, monkeypatch):
         return False
     path.touch()
     type = click.Path(readable=True)
-    with _tm.raises(380005):
-        with monkeypatch.context() as m:
-            m.setattr(os, 'access', no_access)
-            type.convert(path, None, None)
-    type = click.Path(readable=False, writable=True)
     with _tm.raises(380006):
         with monkeypatch.context() as m:
             m.setattr(os, 'access', no_access)
             type.convert(path, None, None)
-    type = click.Path(readable=False, executable=True)
+    type = click.Path(readable=False, writable=True)
     with _tm.raises(380007):
         with monkeypatch.context() as m:
             m.setattr(os, 'access', no_access)
             type.convert(path, None, None)
+    type = click.Path(readable=False, executable=True)
+    with _tm.raises(380008):
+        with monkeypatch.context() as m:
+            m.setattr(os, 'access', no_access)
+            type.convert(path, None, None)
     path.unlink()
-    _tm.obs(380008, ())
+    _tm.obs(380009, ())
 
 def _non_utf8_filenames_supported():
     with tempfile.TemporaryDirectory(prefix='click-pytest-') as tempdir:
@@ -109,10 +110,11 @@ def _non_utf8_filenames_supported():
 
 @pytest.mark.skipif(platform.system() == 'Windows', reason='Filepath syntax differences.')
 def test_invalid_path_with_esc_sequence():
-    with _tm.raises(380009) as exc_info:
+    with _tm.raises(380010) as exc_info:
         with tempfile.TemporaryDirectory(prefix='my\ndir') as tempdir:
             click.Path(dir_okay=False).convert(tempdir, None, None)
-    _tm.obs(380010, (exc_info.value.message,))
+    _tm.obs(380011, (exc_info.value.message,))
+    _tm.obs(380012, ())
 
 @pytest.mark.parametrize(('cls', 'expect'), [(None, 'a/b/c.txt'), (str, 'a/b/c.txt'), (bytes, b'a/b/c.txt'), (pathlib.Path, pathlib.Path('a', 'b', 'c.txt'))])
 def test_path_type(runner, cls, expect):
@@ -120,7 +122,8 @@ def test_path_type(runner, cls, expect):
     result = runner.invoke(cli, ['a/b/c.txt'], standalone_mode=False)
     assert result.exception is None
     assert result.return_value == expect
+    _tm.obs(380013, ())
 
 def test_path_converted_type_parameter_at_runtime():
     assert t.get_args(click.Path[pathlib.Path]) == (pathlib.Path,)
-    _tm.obs(380011, ())
+    _tm.obs(380014, ())

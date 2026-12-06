@@ -10,3 +10,4 @@ def test_make_default_short_help(value, max_length, alter, expect):
         value = alter(value)
     out = click.utils._make_default_short_help(value, max_length)
     _tm.obs(480001, (out,))
+    _tm.obs(480002, ())

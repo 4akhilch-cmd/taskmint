@@ -18,7 +18,7 @@ import tarfile
 import io
 from pathlib import Path
 
-from .grader import compute_reward
+from .grader import compute_reward, load_groups
 from .repo import apply_patch, ensure_base, git, make_worktree, outcomes, repo_for_task, reset_clean, start_patch
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -87,7 +87,7 @@ def grade(tasks_dir: Path, kits: Path, run: str | None = None) -> None:
             (wt / "tests" / f.name).write_text(f.read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
             o = outcomes(wt, cfg, ["tests"])
             f2p = json.loads((task / "tests" / "fail_to_pass.json").read_text())
-            reward, passed, p2p_failed = compute_reward(f2p, bpass, o)
+            reward, passed, p2p_failed = compute_reward(f2p, bpass, o, load_groups(task / "tests" / "fail_to_pass.json"))
             res.update(reward=reward, f2p_passed=len(passed), f2p_total=len(f2p), regressions=len(p2p_failed),
                        failed_feature_tests=sorted(set(f2p) - set(passed))[:30])
         results[d.name] = res

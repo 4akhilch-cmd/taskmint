@@ -8,18 +8,21 @@ def test_styling(styles, codes, text):
     reset = '' if styles.get('reset') is False else '\x1b[0m'
     styled = click.style(text, **styles)
     _tm.obs(520000, (styled, reset, click.unstyle(styled)))
+    _tm.obs(520001, ())
 
 @pytest.mark.parametrize('param', ['fg', 'bg'])
 @pytest.mark.parametrize('value', ['', 'banana', 'BLACK', b'red', True, False, -1, 256, 0.0, (), [], (0, 0), (0, 0, 0, 0), ('0', '0', '0'), (True, False, True), (-1, 0, 0), (0, 256, 0), (0.0, 0.0, 0.0)])
 def test_styling_invalid_color(param, value):
-    with _tm.raises(520001):
+    with _tm.raises(520002):
         click.style('x y', **{param: value})
-    _tm.obs(520002, ())
+    _tm.obs(520003, ())
 
 def test_unstyle_exception_message():
     exception = click.ClickException(click.style('red', fg='red') + ' text')
-    _tm.obs(520003, (click.unstyle(str(exception)),))
+    _tm.obs(520004, (click.unstyle(str(exception)),))
+    _tm.obs(520005, ())
 
 @pytest.mark.parametrize(('text', 'expect'), [('\x1b[?25lx y\x1b[?25h', 'x y'), ('\x1b[38:2:255:0:0mx y\x1b[0m', 'x y'), ('\x1b[38:5:200mx y\x1b[0m', 'x y'), ('\x1b[<0;1;1Mx y\x1b[<0;1;1m', 'x y'), ('\x1b[0 qx y', 'x y'), ('x\x1b[3~y', 'xy')])
 def test_unstyle_other_ansi(text, expect):
-    _tm.obs(520004, (click.unstyle(text),))
+    _tm.obs(520006, (click.unstyle(text),))
+    _tm.obs(520007, ())

@@ -14,7 +14,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=r7">
+  <link rel="stylesheet" href="style.css?v=r11">
 </head>
 <body>
   <div id="sample-banner" class="sample-banner" role="status" hidden>
@@ -44,6 +44,9 @@
         <a href="#funnel-section" data-nav="funnel-section">Funnel</a>
         <a href="#validation-section" data-nav="validation-section">Validation</a>
         <a href="#cross-task-section" data-nav="cross-task-section">Isolation</a>
+        <a href="#variation-section" data-nav="variation-section">Variation</a>
+        <a href="#redteam-section" data-nav="redteam-section">Attacks</a>
+        <a href="#solves-section" data-nav="solves-section">Solves</a>
         <a href="#tasks-section" data-nav="tasks-section">Tasks</a>
       </div>
 
@@ -72,26 +75,24 @@
   <!-- ==================== OVERVIEW VIEW ==================== -->
   <div id="overview-view">
     <header class="hero" id="overview">
-      <div class="hero-glow" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="hero-top">
           <div class="hero-copy">
             <div class="hero-eyebrow" id="hero-eyebrow">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              <span>Automated Benchmark Task Factory · Harbor Verified</span>
+              <span>Harbor coding-task factory</span>
             </div>
-            <h1 class="hero-title">Verified, cheat-tested, measured coding tasks — <span class="hero-accent">proven in Docker.</span></h1>
+            <h1 class="hero-title">Coding tasks generated from real Python libraries, each checked in Docker against the reference, the untouched repository, and agents that try to cheat.</h1>
             <p class="hero-pitch" id="hero-pitch">
-              TaskMint turns a pinned open-source repository into isolated feature-development benchmarks, hardening every task against adversarial reward hacking, weak test suites, and upstream leakage before shipping.
+              TaskMint takes a pinned repository, proposes features that upstream does not have, and writes the spec, a reference patch and hidden tests for each. Every task is then run through Harbor in Docker: the untouched repository must score 0, the reference 1, and a battery of cheating agents 0. Every number on this page is read from the files in <code>evidence/</code>.
             </p>
           </div>
           <div class="hero-cta-group">
             <a href="#verifier-section" class="btn btn-primary">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z"/><path d="M9 12l2 2 4-4"/></svg>
-              <span>Inspect Cheat Defense</span>
+              <span>Cheating agents</span>
             </a>
             <button type="button" class="btn btn-secondary" id="hero-open-first-task">
-              <span>Explore Task Dossiers</span>
+              <span>Browse the tasks</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>
@@ -107,7 +108,7 @@
       <section id="verifier-section" class="panel panel-centrepiece" aria-labelledby="verifier-heading">
         <div class="panel-head">
           <div>
-            <div class="section-eyebrow">01 · Adversarial Security Centrepiece</div>
+            <div class="section-eyebrow">01 · Cheating agents</div>
             <h2 id="verifier-heading">Verifier vs Cheaters</h2>
             <p class="panel-desc">Every shipped task is attacked inside Docker by automated exploit suites spanning five cheating classes plus regression sabotage. Every deterministic exploit must score exactly <code>0.00</code>; the one report-forging probe is a lottery against random canaries and is held to a low <em>expected</em> reward.</p>
           </div>
@@ -123,7 +124,7 @@
       <section id="trust-section" class="panel" aria-labelledby="trust-heading">
         <div class="panel-head">
           <div>
-            <div class="section-eyebrow">01b · Can You Trust the Scores?</div>
+            <div class="section-eyebrow">02 · Can the scores be trusted?</div>
             <h2 id="trust-heading">Sealed Verifier &amp; Test Fairness</h2>
             <p class="panel-desc">Two questions a buyer should ask: can a non-solution fake its way to reward, and do the hidden tests punish correct solutions? Monte-Carlo attacks answer the first; re-grading every earlier independent solution against the current tests, and triaging every solver failure, answer the second.</p>
           </div>
@@ -135,7 +136,7 @@
       <section id="pipeline-section" class="panel" aria-labelledby="pipeline-heading">
         <div class="panel-head">
           <div>
-            <div class="section-eyebrow">02 · End-to-End Factory Telemetry</div>
+            <div class="section-eyebrow">03 · How a task is made</div>
             <h2 id="pipeline-heading">12-Stage Verification Pipeline</h2>
             <p class="panel-desc">Click any stage to inspect its exact timings, arbitration logs, mutation results, and verification evidence for the selected task.</p>
           </div>
@@ -155,7 +156,7 @@
       <section id="funnel-section" class="panel" aria-labelledby="funnel-heading">
         <div class="panel-head">
           <div>
-            <div class="section-eyebrow">03 · Candidate Yield &amp; Gate Attrition</div>
+            <div class="section-eyebrow">04 · What gets rejected</div>
             <h2 id="funnel-heading">Pipeline Selection Funnel</h2>
             <p class="panel-desc">Progression from ideated feature candidates through static novelty filtering, synthesis, automated gates, and final shipment.</p>
           </div>
@@ -168,7 +169,7 @@
       <section id="validation-section" class="panel" aria-labelledby="validation-heading">
         <div class="panel-head">
           <div>
-            <div class="section-eyebrow">04 · Per-Task Gate Scorecard</div>
+            <div class="section-eyebrow">05 · Per-task checks</div>
             <h2 id="validation-heading">Validation Matrix</h2>
             <p class="panel-desc">Docker Harbor baseline/oracle checks, anti-cheat battery results, multi-model independent solves, measured difficulty, and AST mutation score.</p>
           </div>
@@ -181,7 +182,7 @@
       <section id="cross-task-section" class="panel" aria-labelledby="cross-task-heading">
         <div class="panel-head">
           <div>
-            <div class="section-eyebrow">05 · Independence &amp; Orthogonality</div>
+            <div class="section-eyebrow">06 · Isolation</div>
             <h2 id="cross-task-heading">Cross-Task Isolation Matrix</h2>
             <p class="panel-desc">Row reference patch evaluated against column hidden test suite. Diagonal must be <code>1.00</code>; every off-diagonal cell near <code>0.00</code>.</p>
           </div>
@@ -193,9 +194,9 @@
       <section id="diversity-section" class="panel" aria-labelledby="diversity-heading">
         <div class="panel-head">
           <div>
-            <div class="section-eyebrow">06 · Lexical &amp; Structural Spread</div>
+            <div class="section-eyebrow">07 · Overlap between tasks</div>
             <h2 id="diversity-heading">Task Diversity</h2>
-            <p class="panel-desc">Pairwise TF-IDF cosine and Jaccard overlap across shipped tasks. Lower values prove non-redundant coverage of the target codebase.</p>
+            <p class="panel-desc">Pairwise TF-IDF cosine of the instructions and Jaccard overlap of touched files and symbols. Low values mean the tasks exercise different parts of the code.</p>
           </div>
           <div class="legend-inline" aria-label="Similarity color scale">
             <span>0.00 distinct</span>
@@ -207,16 +208,50 @@
         <div id="diversity-body" class="table-wrap"></div>
       </section>
 
-      <!-- 6. TASK EXPLORER (INLINE + DEEP LINK TO PER-TASK PAGE) -->
+      <section id="variation-section" class="panel" aria-labelledby="variation-heading">
+        <div class="panel-head">
+          <div>
+            <div class="section-eyebrow">08 · Variation</div>
+            <h2 id="variation-heading">Four kinds of task</h2>
+            <p class="panel-desc">Besides new features, the factory derives three other kinds of task from a verified parent. Each variant is rebuilt, re-sealed and re-checked like an original: the reference must pass every hidden test and the starting state must fail them.</p>
+          </div>
+        </div>
+        <div id="variation-body"></div>
+      </section>
+
+      <section id="redteam-section" class="panel" aria-labelledby="redteam-heading">
+        <div class="panel-head">
+          <div>
+            <div class="section-eyebrow">09 · Red team</div>
+            <h2 id="redteam-heading">Attacks before and after the fixes</h2>
+            <p class="panel-desc">An independent agent was given the shipped verifier and tasks and asked to score reward without implementing the features. These are the rewards its attack scripts got on round 10, and what the same scripts get against the current tasks.</p>
+          </div>
+        </div>
+        <div id="redteam-body"></div>
+      </section>
+
+      <section id="solves-section" class="panel" aria-labelledby="solves-heading">
+        <div class="panel-head">
+          <div>
+            <div class="section-eyebrow">10 · Blind solves</div>
+            <h2 id="solves-heading">How hard are the tasks?</h2>
+            <p class="panel-desc">Coding agents attempted the tasks from the instruction alone. Hard tasks should not be solved every time; easy ones should.</p>
+          </div>
+        </div>
+        <div id="solves-body"></div>
+      </section>
+
+      <!-- TASK EXPLORER (INLINE + DEEP LINK TO PER-TASK PAGE) -->
       <section id="tasks-section" class="panel" aria-labelledby="tasks-heading">
         <div class="panel-head">
           <div>
-            <div class="section-eyebrow">07 · Task Dossiers</div>
-            <h2 id="tasks-heading">Task Explorer</h2>
-            <p class="panel-desc">Select a task to preview inline, or open its dedicated full-screen Per-Task Page to inspect markdown spec, syntax-highlighted diff, hidden tests, mutation survivors, and solve telemetry.</p>
+            <div class="section-eyebrow">11 · Tasks</div>
+            <h2 id="tasks-heading">All tasks</h2>
+            <p class="panel-desc">Pick a task to see its spec, reference diff, hidden tests, surviving mutants and solve attempts.</p>
           </div>
           <div id="tasks-count" class="panel-summary"></div>
         </div>
+        <div id="task-filters" class="task-filters"></div>
         <div id="task-cards" class="task-card-grid" role="list"></div>
         <div id="task-detail" class="task-detail" aria-live="polite"></div>
       </section>
@@ -245,15 +280,15 @@
     <div class="container footer-inner">
       <div class="footer-left">
         <span class="footer-brand">TaskMint</span>
-        <span>Automated Harbor Coding Task Factory · Static Zero-Dependency Report</span>
+        <span>Harbor coding-task factory · static report, no external requests</span>
       </div>
       <span id="footer-meta" class="mono"></span>
     </div>
   </footer>
 
   <script src="site_data.sample.js"></script>
-  <script src="site_data.js?v=r7" onerror="void 0"></script>
-  <script src="highlighter.js?v=r7"></script>
-  <script src="app.js?v=r7"></script>
+  <script src="site_data.js?v=r11" onerror="void 0"></script>
+  <script src="highlighter.js?v=r11"></script>
+  <script src="app.js?v=r11"></script>
 </body>
 </html>

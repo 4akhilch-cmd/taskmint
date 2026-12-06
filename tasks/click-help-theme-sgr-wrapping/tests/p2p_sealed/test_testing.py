@@ -27,7 +27,8 @@ def test_runner():
     runner = CliRunner()
     result = runner.invoke(test, input='Hello World!\n')
     assert not result.exception
-    _tm.obs(310001, (result.output,))
+    _tm.obs(310001, (result.exit_code, result.output, result.stdout))
+    _tm.obs(310002, ())
 
 def test_echo_stdin_stream():
 
@@ -41,11 +42,12 @@ def test_echo_stdin_stream():
                 break
             o.write(chunk)
             o.flush()
-        _tm.obs(310002, ())
+        _tm.obs(310003, ())
     runner = CliRunner(echo_stdin=True)
     result = runner.invoke(test, input='Hello World!\n')
     assert not result.exception
-    _tm.obs(310003, (result.output,))
+    _tm.obs(310004, (result.exit_code, result.output, result.stdout))
+    _tm.obs(310005, ())
 
 def test_echo_stdin_prompts():
 
@@ -53,39 +55,40 @@ def test_echo_stdin_prompts():
     def test_python_input():
         foo = input('Foo: ')
         click.echo(f'foo={foo}')
-        _tm.obs(310004, ())
+        _tm.obs(310006, ())
     runner = CliRunner(echo_stdin=True)
     result = runner.invoke(test_python_input, input='bar bar\n')
     assert not result.exception
-    _tm.obs(310005, (result.output,))
+    _tm.obs(310007, (result.exit_code, result.output, result.stdout))
 
     @click.command()
     @click.option('--foo', prompt=True)
     def test_prompt(foo):
         click.echo(f'foo={foo}')
-        _tm.obs(310006, ())
+        _tm.obs(310008, ())
     result = runner.invoke(test_prompt, input='bar bar\n')
     assert not result.exception
-    _tm.obs(310007, (result.output,))
+    _tm.obs(310009, (result.exit_code, result.output, result.stdout))
 
     @click.command()
     @click.option('--foo', prompt=True, hide_input=True)
     def test_hidden_prompt(foo):
         click.echo(f'foo={foo}')
-        _tm.obs(310008, ())
+        _tm.obs(310010, ())
     result = runner.invoke(test_hidden_prompt, input='bar bar\n')
     assert not result.exception
-    _tm.obs(310009, (result.output,))
+    _tm.obs(310011, (result.exit_code, result.output, result.stdout))
 
     @click.command()
     @click.option('--foo', prompt=True)
     @click.option('--bar', prompt=True)
     def test_multiple_prompts(foo, bar):
         click.echo(f'foo={foo}, bar={bar}')
-        _tm.obs(310010, ())
+        _tm.obs(310012, ())
     result = runner.invoke(test_multiple_prompts, input='one\ntwo\n')
     assert not result.exception
-    _tm.obs(310011, (result.output,))
+    _tm.obs(310013, (result.exit_code, result.output, result.stdout))
+    _tm.obs(310014, ())
 
 def test_runner_with_stream():
 
@@ -99,15 +102,16 @@ def test_runner_with_stream():
                 break
             o.write(chunk)
             o.flush()
-        _tm.obs(310012, ())
+        _tm.obs(310015, ())
     runner = CliRunner()
     result = runner.invoke(test, input=BytesIO(b'Hello World!\n'))
     assert not result.exception
-    _tm.obs(310013, (result.output,))
+    _tm.obs(310016, (result.exit_code, result.output, result.stdout))
     runner = CliRunner(echo_stdin=True)
     result = runner.invoke(test, input=BytesIO(b'Hello World!\n'))
     assert not result.exception
-    _tm.obs(310014, (result.output,))
+    _tm.obs(310017, (result.exit_code, result.output, result.stdout))
+    _tm.obs(310018, ())
 
 def test_prompts():
 
@@ -115,21 +119,22 @@ def test_prompts():
     @click.option('--foo', prompt=True)
     def test(foo):
         click.echo(f'foo={foo}')
-        _tm.obs(310015, ())
+        _tm.obs(310019, ())
     runner = CliRunner()
     result = runner.invoke(test, input='wau wau\n')
     assert not result.exception
-    _tm.obs(310016, (result.output,))
+    _tm.obs(310020, (result.exit_code, result.output, result.stdout))
 
     @click.command()
     @click.option('--foo', prompt=True, hide_input=True)
     def test(foo):
         click.echo(f'foo={foo}')
-        _tm.obs(310017, ())
+        _tm.obs(310021, ())
     runner = CliRunner()
     result = runner.invoke(test, input='wau wau\n')
     assert not result.exception
-    _tm.obs(310018, (result.output,))
+    _tm.obs(310022, (result.exit_code, result.output, result.stdout))
+    _tm.obs(310023, ())
 
 def test_getchar():
 
@@ -139,11 +144,11 @@ def test_getchar():
     runner = CliRunner()
     result = runner.invoke(continue_it, input='y')
     assert not result.exception
-    _tm.obs(310019, (result.output,))
+    _tm.obs(310024, (result.exit_code, result.output, result.stdout))
     runner = CliRunner(echo_stdin=True)
     result = runner.invoke(continue_it, input='y')
     assert not result.exception
-    _tm.obs(310020, (result.output,))
+    _tm.obs(310025, (result.exit_code, result.output, result.stdout))
 
     @click.command()
     def getchar_echo():
@@ -151,11 +156,12 @@ def test_getchar():
     runner = CliRunner()
     result = runner.invoke(getchar_echo, input='y')
     assert not result.exception
-    _tm.obs(310021, (result.output,))
+    _tm.obs(310026, (result.exit_code, result.output, result.stdout))
     runner = CliRunner(echo_stdin=True)
     result = runner.invoke(getchar_echo, input='y')
     assert not result.exception
-    _tm.obs(310022, (result.output,))
+    _tm.obs(310027, (result.exit_code, result.output, result.stdout))
+    _tm.obs(310028, ())
 
 def test_catch_exceptions():
 
@@ -169,12 +175,13 @@ def test_catch_exceptions():
     result = runner.invoke(cli)
     assert isinstance(result.exception, CustomError)
     assert type(result.exc_info) is tuple
-    _tm.obs(310023, (len(result.exc_info),))
-    with _tm.raises(310024):
+    _tm.obs(310029, (len(result.exc_info),))
+    with _tm.raises(310030):
         runner.invoke(cli, catch_exceptions=False)
     CustomError = SystemExit
     result = runner.invoke(cli)
-    _tm.obs(310025, (result.exit_code,))
+    _tm.obs(310031, (result.exit_code, result.output, result.stdout))
+    _tm.obs(310032, ())
 
 def test_catch_exceptions_cli_runner():
 
@@ -188,10 +195,10 @@ def test_catch_exceptions_cli_runner():
     result = runner.invoke(cli, catch_exceptions=True)
     assert isinstance(result.exception, CustomError)
     assert type(result.exc_info) is tuple
-    _tm.obs(310026, (len(result.exc_info),))
-    with _tm.raises(310027):
+    _tm.obs(310033, (len(result.exc_info),))
+    with _tm.raises(310034):
         runner.invoke(cli)
-    _tm.obs(310028, ())
+    _tm.obs(310035, ())
 
 def test_with_color():
 
@@ -200,12 +207,12 @@ def test_with_color():
         click.secho('hello world', fg='blue')
     runner = CliRunner()
     result = runner.invoke(cli)
-    _tm.obs(310029, (result.output,))
+    _tm.obs(310036, (result.exit_code, result.output, result.stdout))
     assert not result.exception
     result = runner.invoke(cli, color=True)
-    _tm.obs(310030, (result.output, click.style('hello world', fg='blue')))
+    _tm.obs(310037, (click.style('hello world', fg='blue'), result.exit_code, result.output, result.stdout))
     assert not result.exception
-    _tm.obs(310031, ())
+    _tm.obs(310038, ())
 
 def test_with_color_errors():
 
@@ -219,12 +226,12 @@ def test_with_color_errors():
         raise CLIError('Red error')
     runner = CliRunner()
     result = runner.invoke(cli)
-    _tm.obs(310032, (result.output,))
+    _tm.obs(310039, (result.exit_code, result.output, result.stdout))
     assert result.exception
     result = runner.invoke(cli, color=True)
-    _tm.obs(310033, (result.output, click.style('Red error', fg='red')))
+    _tm.obs(310040, (click.style('Red error', fg='red'), result.exit_code, result.output, result.stdout))
     assert result.exception
-    _tm.obs(310034, ())
+    _tm.obs(310041, ())
 
 def test_with_color_but_pause_not_blocking():
 
@@ -234,7 +241,8 @@ def test_with_color_but_pause_not_blocking():
     runner = CliRunner()
     result = runner.invoke(cli, color=True)
     assert not result.exception
-    _tm.obs(310035, (result.output,))
+    _tm.obs(310042, (result.exit_code, result.output, result.stdout))
+    _tm.obs(310043, ())
 
 def test_with_echo_via_pager():
 
@@ -244,7 +252,8 @@ def test_with_echo_via_pager():
     runner = CliRunner()
     result = runner.invoke(cli)
     assert not result.exception
-    _tm.obs(310036, (result.output,))
+    _tm.obs(310044, (result.exit_code, result.output, result.stdout))
+    _tm.obs(310045, ())
 
 def test_exit_code_and_output_from_sys_exit():
 
@@ -286,19 +295,20 @@ def test_exit_code_and_output_from_sys_exit():
         click.echo('hello world')
     runner = CliRunner()
     result = runner.invoke(cli_string)
-    _tm.obs(310037, (result.exit_code, result.output))
+    _tm.obs(310046, (result.exit_code, result.output, result.stdout))
     result = runner.invoke(cli_string_ctx_exit)
-    _tm.obs(310038, (result.exit_code, result.output))
+    _tm.obs(310047, (result.exit_code, result.output, result.stdout))
     result = runner.invoke(cli_int)
-    _tm.obs(310039, (result.exit_code, result.output))
+    _tm.obs(310048, (result.exit_code, result.output, result.stdout))
     result = runner.invoke(cli_int_ctx_exit)
-    _tm.obs(310040, (result.exit_code, result.output))
+    _tm.obs(310049, (result.exit_code, result.output, result.stdout))
     result = runner.invoke(cli_float)
-    _tm.obs(310041, (result.exit_code, result.output))
+    _tm.obs(310050, (result.exit_code, result.output, result.stdout))
     result = runner.invoke(cli_float_ctx_exit)
-    _tm.obs(310042, (result.exit_code, result.output))
+    _tm.obs(310051, (result.exit_code, result.output, result.stdout))
     result = runner.invoke(cli_no_error)
-    _tm.obs(310043, (result.exit_code, result.output))
+    _tm.obs(310052, (result.exit_code, result.output, result.stdout))
+    _tm.obs(310053, ())
 
 def test_env():
 
@@ -308,12 +318,12 @@ def test_env():
     runner = CliRunner()
     env_orig = dict(os.environ)
     env = dict(env_orig)
-    _tm.obs(310044, (env,))
+    _tm.obs(310054, (env,))
     env['TEST_CLICK_ENV'] = 'some_value'
     result = runner.invoke(cli_env, env=env)
-    _tm.obs(310045, (result.exit_code, result.output))
+    _tm.obs(310055, (result.exit_code, result.output, result.stdout))
     assert os.environ == env_orig
-    _tm.obs(310046, ())
+    _tm.obs(310056, ())
 
 def test_stderr():
 
@@ -325,14 +335,15 @@ def test_stderr():
         click.echo('4 - stderr', err=True)
     runner_mix = CliRunner()
     result_mix = runner_mix.invoke(cli_stderr)
-    _tm.obs(310047, (result_mix.output, result_mix.stdout, result_mix.stderr))
+    _tm.obs(310057, (result_mix.stderr, result_mix.output, result_mix.stdout))
 
     @click.command()
     def cli_empty_stderr():
         click.echo('stdout')
     runner = CliRunner()
     result = runner.invoke(cli_empty_stderr)
-    _tm.obs(310048, (result.output, result.stdout, result.stderr))
+    _tm.obs(310058, (result.stderr, result.exit_code, result.output, result.stdout))
+    _tm.obs(310059, ())
 
 @pytest.mark.parametrize('args, expected_output', [(None, 'bar\n'), ([], 'bar\n'), ('', 'bar\n'), (['--foo', 'one two'], 'one two\n'), ('--foo "one two"', 'one two\n')])
 def test_args(args, expected_output):
@@ -343,7 +354,8 @@ def test_args(args, expected_output):
         click.echo(foo)
     runner = CliRunner()
     result = runner.invoke(cli_args, args=args)
-    _tm.obs(310049, (result.exit_code, result.output))
+    _tm.obs(310060, (result.exit_code, result.output, result.stdout))
+    _tm.obs(310061, ())
 
 def test_setting_prog_name_in_extra():
 
@@ -353,7 +365,8 @@ def test_setting_prog_name_in_extra():
     runner = CliRunner()
     result = runner.invoke(cli, prog_name='foobar')
     assert not result.exception
-    _tm.obs(310050, (result.output,))
+    _tm.obs(310062, (result.exit_code, result.output, result.stdout))
+    _tm.obs(310063, ())
 
 def test_command_standalone_mode_returns_value():
 
@@ -363,7 +376,8 @@ def test_command_standalone_mode_returns_value():
         return 'Hello, World!'
     runner = CliRunner()
     result = runner.invoke(cli, standalone_mode=False)
-    _tm.obs(310051, (result.output, result.return_value, result.exit_code))
+    _tm.obs(310064, (result.return_value, result.exit_code, result.output, result.stdout))
+    _tm.obs(310065, ())
 
 def test_file_stdin_attrs(runner):
 
@@ -373,14 +387,15 @@ def test_file_stdin_attrs(runner):
         click.echo(f.name)
         click.echo(f.mode, nl=False)
     result = runner.invoke(cli, ['-'])
-    _tm.obs(310052, (result.output,))
+    _tm.obs(310066, (result.exit_code, result.output, result.stdout))
+    _tm.obs(310067, ())
 
 @pytest.mark.filterwarnings("ignore:'isolated_filesystem':DeprecationWarning")
 def test_isolated_runner(runner):
     with runner.isolated_filesystem() as d:
         assert os.path.exists(d)
     assert not os.path.exists(d)
-    _tm.obs(310053, ())
+    _tm.obs(310068, ())
 
 @pytest.mark.filterwarnings("ignore:'isolated_filesystem':DeprecationWarning")
 def test_isolated_runner_custom_tempdir(runner, tmp_path):
@@ -388,7 +403,7 @@ def test_isolated_runner_custom_tempdir(runner, tmp_path):
         assert os.path.exists(d)
     assert os.path.exists(d)
     os.rmdir(d)
-    _tm.obs(310054, ())
+    _tm.obs(310069, ())
 
 def test_tempdir_replacement_pattern(runner, tmp_path):
 
@@ -399,7 +414,8 @@ def test_tempdir_replacement_pattern(runner, tmp_path):
             f.write('written')
     target = tmp_path / 'marker.txt'
     result = runner.invoke(write_marker, [str(target)])
-    _tm.obs(310055, (result.exit_code, target.read_text()))
+    _tm.obs(310070, (target.read_text(), result.exit_code, result.output, result.stdout))
+    _tm.obs(310071, ())
 
 def test_tempdir_isolation_is_thread_safe():
     import tempfile
@@ -425,28 +441,30 @@ def test_tempdir_isolation_is_thread_safe():
         t.start()
     for t in threads:
         t.join(timeout=10)
-    _tm.obs(310056, (len(results), {d for d, _, _ in results}))
+    _tm.obs(310072, (len(results), {d for d, _, _ in results}))
     assert {cwd for _, cwd, _ in results} == {cwd_before}
-    _tm.obs(310057, (results,))
+    _tm.obs(310073, (results,))
+    _tm.obs(310074, ())
 
 def test_isolation_stderr_errors():
     runner = CliRunner()
     with runner.isolation() as (_, err, _):
         click.echo('\udce2', err=True, nl=False)
-        _tm.obs(310058, (err.getvalue(),))
-    _tm.obs(310059, ())
+        _tm.obs(310075, (err.getvalue(),))
+    _tm.obs(310076, ())
 
 def test_isolation_flushes_unflushed_stderr():
     runner = CliRunner()
     with runner.isolation() as (_, err, _):
         click.echo('\udce2', err=True, nl=False)
-        _tm.obs(310060, (err.getvalue(),))
+        _tm.obs(310077, (err.getvalue(),))
 
     @click.command()
     def cli():
         print('gyarados gyarados gyarados', file=sys.stderr, end='', flush=False)
     result = runner.invoke(cli)
-    _tm.obs(310061, (result.stderr,))
+    _tm.obs(310078, (result.stderr,))
+    _tm.obs(310079, ())
 
 def test_pdb_uses_real_streams():
 
@@ -458,7 +476,8 @@ def test_pdb_uses_real_streams():
         click.echo('after debugger')
     runner = CliRunner()
     result = runner.invoke(cli, catch_exceptions=False)
-    _tm.obs(310062, (result.output,))
+    _tm.obs(310080, (result.exit_code, result.output, result.stdout))
+    _tm.obs(310081, ())
 
 def test_pdb_explicit_streams_honored():
 
@@ -471,7 +490,7 @@ def test_pdb_explicit_streams_honored():
         assert debugger.stdout is custom_out
     runner = CliRunner()
     runner.invoke(cli, catch_exceptions=False)
-    _tm.obs(310063, ())
+    _tm.obs(310082, ())
 
 def test_pdb_init_restored_after_invoke():
     original = pdb.Pdb.__init__
@@ -482,19 +501,19 @@ def test_pdb_init_restored_after_invoke():
     runner = CliRunner()
     runner.invoke(cli)
     assert pdb.Pdb.__init__ is original
-    _tm.obs(310064, ())
+    _tm.obs(310083, ())
 needs_fd_capture = pytest.mark.skipif(sys.platform == 'win32', reason='fd capture not supported on Windows')
 
 def test_capture_invalid_mode():
-    with _tm.raises(310065):
+    with _tm.raises(310084):
         CliRunner(capture='invalid')
-    _tm.obs(310066, ())
+    _tm.obs(310085, ())
 
 @pytest.mark.skipif(sys.platform != 'win32', reason='Windows-only test')
 def test_capture_fd_windows_error():
-    with _tm.raises(310067):
+    with _tm.raises(310086):
         CliRunner(capture='fd')
-    _tm.obs(310068, ())
+    _tm.obs(310087, ())
 
 @needs_fd_capture
 def test_capture_fd_os_write():
@@ -506,7 +525,8 @@ def test_capture_fd_os_write():
         os.write(2, b'fd stderr\n')
     runner = CliRunner(capture='fd')
     result = runner.invoke(cli)
-    _tm.obs(310069, (result.stdout, result.stderr))
+    _tm.obs(310088, (result.stderr, result.exit_code, result.output, result.stdout))
+    _tm.obs(310089, ())
 
 @needs_fd_capture
 def test_capture_fd_stale_reference():
@@ -519,7 +539,8 @@ def test_capture_fd_stale_reference():
         click.echo('normal write')
     runner = CliRunner(capture='fd')
     result = runner.invoke(cli)
-    _tm.obs(310070, (result.stdout,))
+    _tm.obs(310090, (result.exit_code, result.output, result.stdout))
+    _tm.obs(310091, ())
 
 @needs_fd_capture
 def test_capture_fd_logging_handler(tmp_path):
@@ -538,12 +559,12 @@ def test_capture_fd_logging_handler(tmp_path):
         click.echo('normal echo')
     runner_sys = CliRunner(capture='sys')
     result_sys = runner_sys.invoke(cli)
-    _tm.obs(310071, (result_sys.output,))
+    _tm.obs(310092, (result_sys.output,))
     runner_fd = CliRunner(capture='fd')
     result_fd = runner_fd.invoke(cli)
-    _tm.obs(310072, (result_fd.output,))
+    _tm.obs(310093, (result_fd.output,))
     logger.removeHandler(handler)
-    _tm.obs(310073, ())
+    _tm.obs(310094, ())
 
 @needs_fd_capture
 def test_capture_fd_faulthandler():
@@ -554,7 +575,8 @@ def test_capture_fd_faulthandler():
         click.echo('after faulthandler')
     runner = CliRunner(capture='fd')
     result = runner.invoke(cli)
-    _tm.obs(310074, (result.exit_code, result.output))
+    _tm.obs(310095, (result.exit_code, result.output, result.stdout))
+    _tm.obs(310096, ())
 
 def test_capture_sys_fileno_raises():
 
@@ -567,7 +589,8 @@ def test_capture_sys_fileno_raises():
         click.echo('ok')
     runner = CliRunner(capture='sys')
     result = runner.invoke(cli)
-    _tm.obs(310075, (result.exit_code, result.stdout))
+    _tm.obs(310097, (result.exit_code, result.output, result.stdout))
+    _tm.obs(310098, ())
 
 @needs_fd_capture
 def test_capture_fd_stderr_separation():
@@ -580,7 +603,8 @@ def test_capture_fd_stderr_separation():
         os.write(2, b'fd-err\n')
     runner = CliRunner(capture='fd')
     result = runner.invoke(cli)
-    _tm.obs(310076, (result.stdout, result.stderr, result.output))
+    _tm.obs(310099, (result.stderr, result.exit_code, result.output, result.stdout))
+    _tm.obs(310100, ())
 
 @needs_fd_capture
 def test_capture_fd_nesting():
@@ -598,7 +622,8 @@ def test_capture_fd_nesting():
         click.echo(f'inner captured: {inner_result.stdout.strip()}')
     runner = CliRunner(capture='fd')
     result = runner.invoke(outer_cli)
-    _tm.obs(310077, (result.stdout,))
+    _tm.obs(310101, (result.exit_code, result.output, result.stdout))
+    _tm.obs(310102, ())
 
 @needs_fd_capture
 @pytest.mark.parametrize('runner_capture', ['sys', 'fd'])
@@ -612,8 +637,9 @@ def test_capture_pytest_matrix(request: pytest.FixtureRequest, runner_capture: s
         click.echo('inside-stderr', err=True)
     runner = CliRunner(capture=runner_capture)
     result = runner.invoke(cli)
-    _tm.obs(310078, (result.exit_code, result.stdout, result.stderr))
+    _tm.obs(310103, (result.stderr, result.exit_code, result.output, result.stdout))
     print('post-invoke-stdout')
     print('post-invoke-stderr', file=sys.stderr)
     captured = pytest_cap.readouterr()
-    _tm.obs(310079, (captured.out, captured.err))
+    _tm.obs(310104, (captured.out, captured.err))
+    _tm.obs(310105, ())

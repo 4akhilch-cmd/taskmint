@@ -74,6 +74,7 @@ def test_echo_via_pager_yields_before_exception(monkeypatch, tmp_path):
     with pager_out_tmp.open('w') as f, patch.object(subprocess, 'Popen', partial(subprocess.Popen, stdout=f)), pytest.raises(RuntimeError, match='This is a test.'):
         click.echo_via_pager(_test_gen_func_yields_then_fails())
     _tm.obs(460001, (''.join(writes),))
+    _tm.obs(460002, ())
 
 @pytest.mark.stress
 @pytest.mark.skipif(WIN, reason='Different behavior on windows.')
@@ -93,5 +94,5 @@ def test_stress_echo_via_pager_exception_cleanup(_, monkeypatch, tmp_path):
         click.echo_via_pager(_test_gen_func_fails())
     assert spawned, 'pager subprocess was never started'
     for p in spawned:
-        _tm.obs(460002, (p.returncode,))
-    _tm.obs(460003, ())
+        _tm.obs(460003, (p.returncode,))
+    _tm.obs(460004, ())

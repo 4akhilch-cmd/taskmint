@@ -28,7 +28,8 @@ def test_basic_functionality(runner):
         """
     result = runner.invoke(cli, ['--help'], terminal_width=60)
     assert not result.exception
-    _tm.obs(220000, (result.output.splitlines(),))
+    _tm.obs(220000, (result.exit_code, result.output, result.output.splitlines()))
+    _tm.obs(220001, ())
 
 def test_wrapping_long_options_strings(runner):
 
@@ -51,7 +52,8 @@ def test_wrapping_long_options_strings(runner):
         """A command."""
     result = runner.invoke(cli, ['a-very-long', 'command', '--help'], terminal_width=54)
     assert not result.exception
-    _tm.obs(220001, (result.output.splitlines(),))
+    _tm.obs(220002, (result.exit_code, result.output, result.output.splitlines()))
+    _tm.obs(220003, ())
 
 def test_wrapping_long_command_name(runner):
 
@@ -74,7 +76,8 @@ def test_wrapping_long_command_name(runner):
         """A command."""
     result = runner.invoke(cli, ['a-very-very-very-long', 'command', '--help'], terminal_width=54)
     assert not result.exception
-    _tm.obs(220002, (result.output.splitlines(),))
+    _tm.obs(220004, (result.exit_code, result.output, result.output.splitlines()))
+    _tm.obs(220005, ())
 
 def test_formatting_empty_help_lines(runner):
 
@@ -85,7 +88,8 @@ def test_formatting_empty_help_lines(runner):
         """
     result = runner.invoke(cli, ['--help'])
     assert not result.exception
-    _tm.obs(220003, (result.output.splitlines(),))
+    _tm.obs(220006, (result.exit_code, result.output, result.output.splitlines()))
+    _tm.obs(220007, ())
 
 def test_formatting_usage_error(runner):
 
@@ -94,7 +98,8 @@ def test_formatting_usage_error(runner):
     def cmd(arg):
         click.echo(f'arg:{arg}')
     result = runner.invoke(cmd, [])
-    _tm.obs(220004, (result.exit_code, result.output.splitlines()))
+    _tm.obs(220008, (result.exit_code, result.output, result.output.splitlines()))
+    _tm.obs(220009, ())
 
 def test_formatting_usage_error_metavar_missing_arg(runner):
 
@@ -103,7 +108,8 @@ def test_formatting_usage_error_metavar_missing_arg(runner):
     def cmd(arg):
         pass
     result = runner.invoke(cmd, [])
-    _tm.obs(220005, (result.exit_code, result.output.splitlines()))
+    _tm.obs(220010, (result.exit_code, result.output, result.output.splitlines()))
+    _tm.obs(220011, ())
 
 def test_formatting_usage_error_metavar_bad_arg(runner):
 
@@ -112,7 +118,8 @@ def test_formatting_usage_error_metavar_bad_arg(runner):
     def cmd(arg):
         pass
     result = runner.invoke(cmd, ['3.14'])
-    _tm.obs(220006, (result.exit_code, result.output.splitlines()))
+    _tm.obs(220012, (result.exit_code, result.output, result.output.splitlines()))
+    _tm.obs(220013, ())
 
 def test_formatting_usage_error_nested(runner):
 
@@ -125,7 +132,8 @@ def test_formatting_usage_error_nested(runner):
     def foo(bar):
         click.echo(f'foo:{bar}')
     result = runner.invoke(cmd, ['foo'])
-    _tm.obs(220007, (result.exit_code, result.output.splitlines()))
+    _tm.obs(220014, (result.exit_code, result.output, result.output.splitlines()))
+    _tm.obs(220015, ())
 
 def test_formatting_usage_error_no_help(runner):
 
@@ -134,7 +142,8 @@ def test_formatting_usage_error_no_help(runner):
     def cmd(arg):
         click.echo(f'arg:{arg}')
     result = runner.invoke(cmd, [])
-    _tm.obs(220008, (result.exit_code, result.output.splitlines()))
+    _tm.obs(220016, (result.exit_code, result.output, result.output.splitlines()))
+    _tm.obs(220017, ())
 
 def test_formatting_usage_custom_help(runner):
 
@@ -143,7 +152,8 @@ def test_formatting_usage_custom_help(runner):
     def cmd(arg):
         click.echo(f'arg:{arg}')
     result = runner.invoke(cmd, [])
-    _tm.obs(220009, (result.exit_code, result.output.splitlines()))
+    _tm.obs(220018, (result.exit_code, result.output, result.output.splitlines()))
+    _tm.obs(220019, ())
 
 @pytest.mark.parametrize(('help_names', 'extra_options', 'expected_hint'), [(['-h', '--help'], [], "Try 'cli foo --help' for help."), (['-h', '--help'], [click.option('--host', '-h')], "Try 'cli foo --help' for help."), (['-h', '--help'], [click.option('--help-file', '--help')], "Try 'cli foo -h' for help."), (['-h', '--help'], [click.option('--host', '-h'), click.option('--help-file', '--help')], None), (['--man'], [], "Try 'cli foo --man' for help."), (['-h', '--help', '--info'], [click.option('--info-file', '--info')], "Try 'cli foo --help' for help.")])
 def test_formatting_usage_error_help_hint(runner, help_names, extra_options, expected_hint):
@@ -159,14 +169,14 @@ def test_formatting_usage_error_help_hint(runner, help_names, extra_options, exp
     for option in extra_options:
         option(foo)
     result = runner.invoke(cli, ['foo'])
-    _tm.obs(220010, (result.exit_code,))
+    _tm.obs(220020, (result.exit_code, result.output, result.output.splitlines()))
     lines = result.output.splitlines()
-    _tm.obs(220011, (lines[0], lines[-1]))
+    _tm.obs(220021, (lines[0], lines[-1]))
     if expected_hint is not None:
-        _tm.obs(220012, (lines,))
+        _tm.obs(220022, (lines,))
     else:
-        _tm.obs(220013, (lines,))
-    _tm.obs(220014, ())
+        _tm.obs(220023, (lines,))
+    _tm.obs(220024, ())
 
 def test_formatting_custom_type_metavar(runner):
 
@@ -182,7 +192,8 @@ def test_formatting_custom_type_metavar(runner):
         pass
     result = runner.invoke(cmd, '--help')
     assert not result.exception
-    _tm.obs(220015, (result.output.splitlines(),))
+    _tm.obs(220025, (result.exit_code, result.output, result.output.splitlines()))
+    _tm.obs(220026, ())
 
 def test_truncating_docstring(runner):
 
@@ -200,7 +211,8 @@ def test_truncating_docstring(runner):
         """
     result = runner.invoke(cli, ['--help'], terminal_width=60)
     assert not result.exception
-    _tm.obs(220016, (result.output.splitlines(),))
+    _tm.obs(220027, (result.exit_code, result.output, result.output.splitlines()))
+    _tm.obs(220028, ())
 
 def test_truncating_docstring_no_help(runner):
 
@@ -214,7 +226,8 @@ def test_truncating_docstring_no_help(runner):
         """
     result = runner.invoke(cli, ['--help'], terminal_width=60)
     assert not result.exception
-    _tm.obs(220017, (result.output.splitlines(),))
+    _tm.obs(220029, (result.exit_code, result.output, result.output.splitlines()))
+    _tm.obs(220030, ())
 
 def test_removing_multiline_marker(runner):
 
@@ -232,7 +245,8 @@ def test_removing_multiline_marker(runner):
         """
         pass
     result = runner.invoke(cli, ['--help'])
-    _tm.obs(220018, (result.output,))
+    _tm.obs(220031, (result.exit_code, result.output, result.output.splitlines()))
+    _tm.obs(220032, ())
 
 def test_global_show_default(runner):
 
@@ -241,12 +255,14 @@ def test_global_show_default(runner):
     def cli():
         pass
     result = runner.invoke(cli, ['--help'])
-    _tm.obs(220019, (result.output.splitlines(),))
+    _tm.obs(220033, (result.exit_code, result.output, result.output.splitlines()))
+    _tm.obs(220034, ())
 
 def test_formatting_with_options_metavar_empty(runner):
     cli = click.Command('cli', options_metavar='', params=[click.Argument(['var'])])
     result = runner.invoke(cli, ['--help'])
-    _tm.obs(220020, (result.output,))
+    _tm.obs(220035, (result.exit_code, result.output, result.output.splitlines()))
+    _tm.obs(220036, ())
 
 def test_help_formatter_write_text():
     text = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit'
@@ -254,7 +270,8 @@ def test_help_formatter_write_text():
     formatter.current_indent = 2
     formatter.write_text(text)
     actual = formatter.getvalue()
-    _tm.obs(220021, (actual,))
+    _tm.obs(220037, (actual,))
+    _tm.obs(220038, ())
 
 @pytest.mark.parametrize(('body', 'width', 'initial_indent'), [pytest.param('[OPTIONS]', 30, '\x1b[38;2;38;139;210m\x1b[1mUsage:\x1b[0m ', id='styled-initial-indent-does-not-break-body'), pytest.param('\x1b[31malpha\x1b[0m \x1b[31mbeta\x1b[0m \x1b[31mgamma\x1b[0m \x1b[31mdelta\x1b[0m', 15, '', id='styled-body-wraps-on-visible-width'), pytest.param('\x1b[31mabcdefghij\x1b[0m', 5, '', id='styled-long-word-breaks-on-visible-width'), pytest.param('\x1b[38:2:255:0:0malpha\x1b[0m \x1b[38:2:0:255:0mbeta\x1b[0m \x1b[38:2:0:0:255mgamma\x1b[0m \x1b[38:2:9:9:9mdelta\x1b[0m', 15, '', id='colon-truecolor-body-wraps-on-visible-width'), pytest.param('\x1b[<0;1;1malpha beta gamma delta\x1b[<0;1;1m', 15, '', id='mouse-sequence-is-zero-width')])
 def test_wrap_text_visible_width(body, width, initial_indent):
@@ -262,7 +279,7 @@ def test_wrap_text_visible_width(body, width, initial_indent):
     plain = click.formatting.wrap_text(strip_ansi(body), width=width, initial_indent=strip_ansi(initial_indent))
     styled_visible = [strip_ansi(line) for line in styled.splitlines()]
     assert styled_visible == plain.splitlines()
-    _tm.obs(220022, ())
+    _tm.obs(220039, ())
 
 def test_write_usage_styled_prefix_keeps_options_on_one_line():
     styled_prefix = '\x1b[38;2;38;139;210m\x1b[1mUsage:\x1b[0m '
@@ -270,7 +287,8 @@ def test_write_usage_styled_prefix_keeps_options_on_one_line():
     formatter.write_usage('cli', '[OPTIONS]', prefix=styled_prefix)
     rendered = formatter.getvalue()
     visible = strip_ansi(rendered)
-    _tm.obs(220023, (visible,))
+    _tm.obs(220040, (visible,))
+    _tm.obs(220041, ())
 
 @pytest.mark.parametrize(('formatter_kwargs', 'current_indent', 'prog', 'args', 'prefix', 'expected'), [pytest.param({}, 0, 'Program', '', None, 'Usage: Program\n', id='empty-args-default-prefix'), pytest.param({}, 0, 'Program', '', 'Run: ', 'Run: Program\n', id='empty-args-custom-prefix'), pytest.param({}, 4, 'Program', '', None, 'Usage: Program\n', id='empty-args-indented'), pytest.param({'width': 20}, 0, 'VeryLongProgramName', '', None, 'Usage: VeryLongProgramName\n', id='empty-args-long-prog'), pytest.param({}, 0, 'Program', '[OPTIONS]', None, 'Usage: Program [OPTIONS]\n', id='with-args-default-prefix')])
 def test_help_formatter_write_usage(formatter_kwargs, current_indent, prog, args, prefix, expected):
@@ -280,17 +298,20 @@ def test_help_formatter_write_usage(formatter_kwargs, current_indent, prog, args
         f.write_usage(prog, args)
     else:
         f.write_usage(prog, args, prefix=prefix)
-    _tm.obs(220024, (f.getvalue(),))
+    _tm.obs(220042, (f.getvalue(),))
+    _tm.obs(220043, ())
 
 def test_help_formatter_write_usage_without_args_styled_prefix():
     styled_prefix = '\x1b[38;2;38;139;210m\x1b[1mUsage:\x1b[0m '
     f = click.HelpFormatter()
     f.write_usage('cli', prefix=styled_prefix)
     rendered = f.getvalue()
-    _tm.obs(220025, (strip_ansi(rendered), rendered))
+    _tm.obs(220044, (strip_ansi(rendered), rendered))
+    _tm.obs(220045, ())
 
 @pytest.mark.parametrize(('command_kwargs', 'expected_usage_line'), [pytest.param({'options_metavar': ''}, 'Usage: cli', id='empty-options-metavar-no-params'), pytest.param({'options_metavar': None}, 'Usage: cli', id='none-options-metavar-no-params')])
 def test_command_write_usage_no_args(runner, command_kwargs, expected_usage_line):
     cli = click.Command('cli', **command_kwargs)
     result = runner.invoke(cli, ['--help'])
-    _tm.obs(220026, (result.output.splitlines()[0],))
+    _tm.obs(220046, (result.output.splitlines()[0],))
+    _tm.obs(220047, ())

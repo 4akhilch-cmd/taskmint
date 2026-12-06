@@ -23,58 +23,69 @@ def test_c003():
     for exp, suffix in expected_suffixes:
         _tm.obs(5, (humanize.intword(10 ** exp, compact=True), suffix, humanize.intword(25 * 10 ** (exp - 1), compact=True)))
     _tm.obs(6, (humanize.intword(1500, compact=True), humanize.intword('1500', compact=True), humanize.intword(1500, '%.2f', compact=True), humanize.intword(12345678, '%.3f', compact=True)))
+    _tm.obs(7, ())
 
 def test_c004():
-    _tm.obs(7, (humanize.intword(0, compact=True), humanize.intword(1, compact=True), humanize.intword(42, compact=True), humanize.intword(999, compact=True), humanize.intword(999.9, compact=True), humanize.intword('500', compact=True), humanize.intword(-1, compact=True), humanize.intword(-500, compact=True), humanize.intword(-999, compact=True)))
+    _tm.obs(8, (humanize.intword(0, compact=True), humanize.intword(1, compact=True), humanize.intword(42, compact=True), humanize.intword(999, compact=True), humanize.intword(999.9, compact=True), humanize.intword('500', compact=True), humanize.intword(-1, compact=True), humanize.intword(-500, compact=True), humanize.intword(-999, compact=True)))
     res = humanize.intword(1000, compact=True)
-    _tm.obs(8, (res,))
+    _tm.obs(9, (res,))
+    _tm.obs(10, ())
 
 def test_c005(monkeypatch):
     monkeypatch.setattr(humanize.i18n, 'decimal_separator', lambda: ',')
     monkeypatch.setattr(humanize.number, 'decimal_separator', lambda: ',')
-    _tm.obs(9, (humanize.intword(1500000, compact=True), humanize.intword(-2300, compact=True), humanize.intword(1250, '%.2f', compact=True)))
+    _tm.obs(11, (humanize.intword(1500000, compact=True), humanize.intword(-2300, compact=True), humanize.intword(1250, '%.2f', compact=True)))
+    _tm.obs(12, ())
 
 def test_c006():
-    _tm.obs(10, (humanize.intword(-1000, compact=True), humanize.intword(-1500, compact=True), humanize.intword(-2300000, compact=True), humanize.intword(-10 ** 9, compact=True), humanize.intword(-10 ** 33, compact=True), humanize.intword('-4500', compact=True)))
+    _tm.obs(13, (humanize.intword(-1000, compact=True), humanize.intword(-1500, compact=True), humanize.intword(-2300000, compact=True), humanize.intword(-10 ** 9, compact=True), humanize.intword(-10 ** 33, compact=True), humanize.intword('-4500', compact=True)))
+    _tm.obs(14, ())
 
 def test_c007():
     for val in (0, 0.0, -0.0, '0'):
-        _tm.obs(11, (humanize.intword(val, compact=True), humanize.intword(val, compact=True, strip_zeros=True)))
-    _tm.obs(12, ())
+        _tm.obs(15, (humanize.intword(val, compact=True), humanize.intword(val, compact=True, strip_zeros=True)))
+    _tm.obs(16, ())
 
 def test_c008():
-    _tm.obs(13, (humanize.intword(999950, compact=True), humanize.intword(999950, compact=True, strip_zeros=True), humanize.intword(-999950, compact=True), humanize.intword(-999950, compact=True, strip_zeros=True), humanize.intword(999950000, compact=True), humanize.intword(999995, '%.2f', compact=True), humanize.intword(999995, '%.2f', compact=True, strip_zeros=True), humanize.intword(10 ** 24 - 1, compact=True), humanize.intword(10 ** 33 - 1, compact=True)))
+    _tm.obs(17, (humanize.intword(999950, compact=True), humanize.intword(999950, compact=True, strip_zeros=True), humanize.intword(-999950, compact=True), humanize.intword(-999950, compact=True, strip_zeros=True), humanize.intword(999950000, compact=True), humanize.intword(999995, '%.2f', compact=True), humanize.intword(999995, '%.2f', compact=True, strip_zeros=True), humanize.intword(10 ** 24 - 1, compact=True), humanize.intword(10 ** 33 - 1, compact=True)))
+    _tm.obs(18, ())
 
 def test_c009():
-    _tm.obs(14, (humanize.intword(999949, compact=True), humanize.intword(10 ** 36 - 1, compact=True), humanize.intword(10 ** 36 - 1, compact=True, strip_zeros=True)))
+    _tm.obs(19, (humanize.intword(999949, compact=True), humanize.intword(10 ** 36 - 1, compact=True), humanize.intword(10 ** 36 - 1, compact=True, strip_zeros=True)))
+    _tm.obs(20, ())
 
 def test_c010():
-    _tm.obs(15, (humanize.intword(2000000, strip_zeros=True), humanize.intword(1000000, strip_zeros=True), humanize.intword(1500000, '%.2f', strip_zeros=True), humanize.intword(1500, '%.2f', compact=True, strip_zeros=True), humanize.intword(2000, '%.3f', compact=True, strip_zeros=True), humanize.intword(1250, '%.3f', compact=True, strip_zeros=True), humanize.intword(-2000000, compact=True, strip_zeros=True)))
+    _tm.obs(21, (humanize.intword(2000000, strip_zeros=True), humanize.intword(1000000, strip_zeros=True), humanize.intword(1500000, '%.2f', strip_zeros=True), humanize.intword(1500, '%.2f', compact=True, strip_zeros=True), humanize.intword(2000, '%.3f', compact=True, strip_zeros=True), humanize.intword(1250, '%.3f', compact=True, strip_zeros=True), humanize.intword(-2000000, compact=True, strip_zeros=True)))
+    _tm.obs(22, ())
 
 def test_c011():
-    _tm.obs(16, (humanize.intword(10000, '%.0f', compact=True, strip_zeros=True), humanize.intword(10000, '%.1f', compact=True, strip_zeros=True), humanize.intword(100000, '%.2f', compact=True, strip_zeros=True), humanize.intword(10000000, '%.0f', strip_zeros=True), humanize.intword(100000000, '%.1f', strip_zeros=True), humanize.intword(10 ** 36, compact=True, strip_zeros=True)))
+    _tm.obs(23, (humanize.intword(10000, '%.0f', compact=True, strip_zeros=True), humanize.intword(10000, '%.1f', compact=True, strip_zeros=True), humanize.intword(100000, '%.2f', compact=True, strip_zeros=True), humanize.intword(10000000, '%.0f', strip_zeros=True), humanize.intword(100000000, '%.1f', strip_zeros=True), humanize.intword(10 ** 36, compact=True, strip_zeros=True)))
+    _tm.obs(24, ())
 
 def test_c012(monkeypatch):
     monkeypatch.setattr(humanize.i18n, 'decimal_separator', lambda: ',')
     monkeypatch.setattr(humanize.number, 'decimal_separator', lambda: ',')
-    _tm.obs(17, (humanize.intword(2000000, compact=True, strip_zeros=True), humanize.intword(1500000, '%.2f', compact=True, strip_zeros=True), humanize.intword(10000, '%.1f', compact=True, strip_zeros=True), humanize.intword(2000000, strip_zeros=True), humanize.intword(1500000, '%.2f', strip_zeros=True)))
+    _tm.obs(25, (humanize.intword(2000000, compact=True, strip_zeros=True), humanize.intword(1500000, '%.2f', compact=True, strip_zeros=True), humanize.intword(10000, '%.1f', compact=True, strip_zeros=True), humanize.intword(2000000, strip_zeros=True), humanize.intword(1500000, '%.2f', strip_zeros=True)))
+    _tm.obs(26, ())
 
 def test_c013():
-    _tm.obs(18, (humanize.intword(10 ** 36, compact=True), humanize.intword(10 ** 36, compact=True, strip_zeros=True), humanize.intword(-10 ** 36, compact=True), humanize.intword(5 * 10 ** 39, compact=True), humanize.intword(5 * 10 ** 39, compact=True, strip_zeros=True)))
+    _tm.obs(27, (humanize.intword(10 ** 36, compact=True), humanize.intword(10 ** 36, compact=True, strip_zeros=True), humanize.intword(-10 ** 36, compact=True), humanize.intword(5 * 10 ** 39, compact=True), humanize.intword(5 * 10 ** 39, compact=True, strip_zeros=True)))
+    _tm.obs(28, ())
 
 def test_c014():
     res = humanize.intword(10 ** 100, compact=True)
-    _tm.obs(19, (res, humanize.intword(10 ** 100, compact=False, strip_zeros=True)))
+    _tm.obs(29, (res, humanize.intword(10 ** 100, compact=False, strip_zeros=True)))
+    _tm.obs(30, ())
 
 def test_c015():
     for compact in (False, True):
         for strip_zeros in (False, True):
-            _tm.obs(20, (humanize.intword(float('nan'), compact=compact, strip_zeros=strip_zeros), humanize.intword(float('inf'), compact=compact, strip_zeros=strip_zeros), humanize.intword(float('-inf'), compact=compact, strip_zeros=strip_zeros), humanize.intword('nan', compact=compact, strip_zeros=strip_zeros), humanize.intword('inf', compact=compact, strip_zeros=strip_zeros), humanize.intword('-inf', compact=compact, strip_zeros=strip_zeros)))
-    _tm.obs(21, ())
+            _tm.obs(31, (humanize.intword(float('nan'), compact=compact, strip_zeros=strip_zeros), humanize.intword(float('inf'), compact=compact, strip_zeros=strip_zeros), humanize.intword(float('-inf'), compact=compact, strip_zeros=strip_zeros), humanize.intword('nan', compact=compact, strip_zeros=strip_zeros), humanize.intword('inf', compact=compact, strip_zeros=strip_zeros), humanize.intword('-inf', compact=compact, strip_zeros=strip_zeros)))
+    _tm.obs(32, ())
 
 def test_c016():
     for bad in (None, 'abc', 'invalid', '', [1, 2]):
         assert humanize.intword(bad, compact=True) == str(bad)
         assert humanize.intword(bad, strip_zeros=True) == str(bad)
         assert humanize.intword(bad, compact=True, strip_zeros=True) == str(bad)
-    _tm.obs(22, ())
+    _tm.obs(33, ())

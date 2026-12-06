@@ -47,6 +47,7 @@ def test_c005(monkeypatch):
         click.echo(','.join(sorted(os.environ)))
     res = runner.invoke(cli, env_reset=True)
     _tm.obs(9, (res.exit_code, res.output))
+    _tm.obs(10, ())
 
 def test_c006(monkeypatch):
     monkeypatch.setenv('TEST_R1_HOST', 'present')
@@ -56,9 +57,10 @@ def test_c006(monkeypatch):
         click.echo(f"TEST_R1_HOST={os.environ.get('TEST_R1_HOST', 'unset')}")
     runner = CliRunner()
     result_false = runner.invoke(cli, env_reset=False)
-    _tm.obs(10, (result_false.exit_code, result_false.output))
+    _tm.obs(11, (result_false.exit_code, result_false.output))
     result_true = runner.invoke(cli, env_reset=True)
-    _tm.obs(11, (result_true.exit_code, result_true.output))
+    _tm.obs(12, (result_true.exit_code, result_true.output))
+    _tm.obs(13, ())
 
 def test_c007(monkeypatch):
     monkeypatch.setenv('TEST_R2_INVOKE_VAR', 'inherited_val')
@@ -68,9 +70,10 @@ def test_c007(monkeypatch):
         click.echo(os.environ.get('TEST_R2_INVOKE_VAR', 'unset'))
     runner = CliRunner()
     res_default = runner.invoke(cli)
-    _tm.obs(12, (res_default.exit_code, res_default.output))
+    _tm.obs(14, (res_default.exit_code, res_default.output))
     res_explicit = runner.invoke(cli, env_reset=False)
-    _tm.obs(13, (res_explicit.exit_code, res_explicit.output))
+    _tm.obs(15, (res_explicit.exit_code, res_explicit.output))
+    _tm.obs(16, ())
 
 def test_c008(monkeypatch):
     monkeypatch.setenv('HOST_SECRET_R4', 'should_not_see')
@@ -82,7 +85,8 @@ def test_c008(monkeypatch):
         click.echo(f"INVOKE={os.environ.get('INVOKE_SETTING', 'unset')}")
         click.echo(f"HOST={os.environ.get('HOST_SECRET_R4', 'unset')}")
     result = runner.invoke(cli, env={'INVOKE_SETTING': 'invoke_ok'}, env_reset=True)
-    _tm.obs(14, (result.exit_code, result.output))
+    _tm.obs(17, (result.exit_code, result.output))
+    _tm.obs(18, ())
 
 def test_c009(monkeypatch):
     monkeypatch.setenv('HOST_VAR_INVOKE', 'host_val')
@@ -94,7 +98,8 @@ def test_c009(monkeypatch):
         click.echo(f"VAR_B={os.environ.get('VAR_B')}")
         click.echo(f"HOST={os.environ.get('HOST_VAR_INVOKE', 'unset')}")
     res = runner.invoke(cli, env={'VAR_A': 'custom_a'}, env_reset=True)
-    _tm.obs(15, (res.exit_code, res.output))
+    _tm.obs(19, (res.exit_code, res.output))
+    _tm.obs(20, ())
 
 def test_c010(monkeypatch):
     monkeypatch.setenv('SECRET_API_KEY', 'super_secret_123')
@@ -105,30 +110,33 @@ def test_c010(monkeypatch):
         click.echo(f"KEY={('found' if key else 'not_found')}")
     runner = CliRunner()
     result = runner.invoke(cli, env_reset=True)
-    _tm.obs(16, (result.exit_code, result.output))
+    _tm.obs(21, (result.exit_code, result.output))
+    _tm.obs(22, ())
 
 def test_c011(monkeypatch):
     monkeypatch.setenv('PRESERVED_HOST_VAR', 'original_state')
 
     @click.command()
     def cli():
-        _tm.obs(17, (os.environ,))
+        _tm.obs(23, (os.environ,))
         click.echo('inside_cli')
     runner = CliRunner()
     result = runner.invoke(cli, env={'TEMP_CLI_VAR': 'temp_val'}, env_reset=True)
-    _tm.obs(18, (os.environ, result.exit_code, result.output))
+    _tm.obs(24, (os.environ, result.exit_code, result.output))
+    _tm.obs(25, ())
 
 def test_c012(monkeypatch):
     monkeypatch.setenv('CRASH_TEST_VAR', 'must_be_restored')
 
     @click.command()
     def cli():
-        _tm.obs(19, (os.environ,))
+        _tm.obs(26, (os.environ,))
         raise RuntimeError('simulated failure')
     runner = CliRunner()
     result = runner.invoke(cli, env_reset=True)
     assert isinstance(result.exception, RuntimeError)
-    _tm.obs(20, (str(result.exception), os.environ))
+    _tm.obs(27, (str(result.exception), os.environ))
+    _tm.obs(28, ())
 
 def test_c013(monkeypatch):
     monkeypatch.setenv('HOST_EXISTING', 'original_value')
@@ -139,7 +147,8 @@ def test_c013(monkeypatch):
         os.environ['NEWLY_ADDED'] = 'added_inside_cli'
     runner = CliRunner()
     res = runner.invoke(cli, env_reset=True)
-    _tm.obs(21, (os.environ, res.exit_code, res.output))
+    _tm.obs(29, (os.environ, res.exit_code, res.output))
+    _tm.obs(30, ())
 
 def test_c014(monkeypatch):
     import sys
@@ -151,9 +160,9 @@ def test_c014(monkeypatch):
         os.environ['LEAK'] = 'x'
         sys.exit(3)
     res = CliRunner().invoke(cli, env={'CUSTOM_VAR': 'v'}, env_reset=True)
-    _tm.obs(22, (res.exit_code, res.output))
+    _tm.obs(31, (res.exit_code, res.output))
     assert dict(os.environ) == before
-    _tm.obs(23, ())
+    _tm.obs(32, ())
 
 def test_c015(monkeypatch):
     monkeypatch.setenv('HOST_VAR', 'secret')
@@ -162,7 +171,8 @@ def test_c015(monkeypatch):
     def cli():
         click.echo(','.join(sorted((k for k in os.environ if k in ('A', 'B', 'HOST_VAR')))))
     res = CliRunner(env={'A': '1', 'B': '2'}).invoke(cli, env={'B': None}, env_reset=True)
-    _tm.obs(24, (res.exit_code, res.output))
+    _tm.obs(33, (res.exit_code, res.output))
+    _tm.obs(34, ())
 
 def test_c016(monkeypatch):
     import subprocess
@@ -176,9 +186,10 @@ def test_c016(monkeypatch):
         proc = subprocess.run([sys.executable, '-c', probe], capture_output=True, text=True, check=True)
         click.echo(proc.stdout.strip())
     res = CliRunner().invoke(cli, env={'SUBPROC_SET': 'yes'}, env_reset=True)
-    _tm.obs(25, (res.exit_code, res.output))
+    _tm.obs(35, (res.exit_code, res.output))
     after = subprocess.run([sys.executable, '-c', probe], capture_output=True, text=True, check=True)
-    _tm.obs(26, (after.stdout.strip(),))
+    _tm.obs(36, (after.stdout.strip(),))
+    _tm.obs(37, ())
 
 def test_c017(monkeypatch):
     monkeypatch.setenv('HOST_UNCAUGHT_R6', 'original')
@@ -186,11 +197,11 @@ def test_c017(monkeypatch):
 
     @click.command()
     def cli():
-        _tm.obs(27, (os.environ,))
+        _tm.obs(38, (os.environ,))
         os.environ['LEAK_UNCAUGHT'] = 'dirty'
         raise RuntimeError('boom')
     runner = CliRunner()
-    with _tm.raises(28):
+    with _tm.raises(39):
         runner.invoke(cli, env={'TEMP_UNCAUGHT': 'tmp'}, catch_exceptions=False, env_reset=True)
     assert dict(os.environ) == before
-    _tm.obs(29, ())
+    _tm.obs(40, ())

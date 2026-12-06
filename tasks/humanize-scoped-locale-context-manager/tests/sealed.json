@@ -4,116 +4,128 @@
   "0": "__v[0] is None",
   "1": "__v[0] == [None]",
   "2": "__v[0] == 'fr_FR'",
-  "3": "(__v[0] is None) and (True)",
-  "4": "__v[0] == 'de_DE'",
-  "5": "__v[0] is None",
-  "6": "__v[0] == 'fr_FR'",
-  "7": "__v[0] is None",
-  "8": "(__v[0] is None) and (True)",
-  "9": "__v[0] == 'fr_FR'",
-  "10": "((__v[0] == ',') and (__v[1] == ' ')) and (__v[2] == '1 000')",
-  "11": "(__v[0] is None) and (True)",
-  "12": "__v[0] == 'fr_FR'",
+  "3": "__v[0] is None",
+  "4": "True",
+  "5": "__v[0] == 'de_DE'",
+  "6": "__v[0] is None",
+  "7": "__v[0] == 'fr_FR'",
+  "8": "__v[0] is None",
+  "9": "__v[0] is None",
+  "10": "True",
+  "11": "__v[0] == 'fr_FR'",
+  "12": "((__v[0] == ',') and (__v[1] == ' ')) and (__v[2] == '1 000')",
   "13": "__v[0] is None",
-  "14": "((__v[0] == '.') and (__v[1] == ',')) and (__v[2] == '1,000')",
+  "14": "True",
   "15": "__v[0] == 'fr_FR'",
   "16": "__v[0] is None",
-  "17": "(__v[0] == '.') and (__v[1] == ',')",
-  "18": "(__v[0] == 'fr_FR') and (True)",
-  "19": "__v[0] == 'de_DE'",
-  "20": "__v[0] == '.'",
-  "21": "__v[0] is None",
-  "22": "__v[0] == 'it_IT'",
-  "23": "__v[0] == '.'",
-  "24": "(__v[0] is None) and (True)",
+  "17": "((__v[0] == '.') and (__v[1] == ',')) and (__v[2] == '1,000')",
+  "18": "__v[0] == 'fr_FR'",
+  "19": "__v[0] is None",
+  "20": "(__v[0] == '.') and (__v[1] == ',')",
+  "21": "__v[0] == 'fr_FR'",
+  "22": "True",
+  "23": "__v[0] == 'de_DE'",
+  "24": "__v[0] == '.'",
   "25": "__v[0] is None",
-  "26": "__v[0] == 'fr_FR'",
-  "27": "(__v[0] is None) and (__v[1] == '.')",
-  "28": "__v[0] == 'de_DE'",
-  "29": "__v[0] == '.'",
-  "30": "__v[0] == 'fr_FR'",
-  "31": "(__v[0] == ' ') and (True)",
-  "32": "__v[0] is None",
-  "33": "__v[0] == 'fr_FR'",
-  "34": "__v[0] == 'it_IT'",
+  "26": "__v[0] == 'it_IT'",
+  "27": "__v[0] == '.'",
+  "28": "__v[0] is None",
+  "29": "True",
+  "30": "__v[0] is None",
+  "31": "__v[0] == 'fr_FR'",
+  "32": "(__v[0] is None) and (__v[1] == '.')",
+  "33": "__v[0] == 'de_DE'",
+  "34": "__v[0] == '.'",
   "35": "__v[0] == 'fr_FR'",
-  "36": "__v[0] == 'fr_FR'",
-  "37": "(__v[0] is None) and (True)",
+  "36": "__v[0] == ' '",
+  "37": "True",
   "38": "__v[0] is None",
-  "39": "(__v[0] == 'fr_FR') and (__v[1] == ' ')",
-  "40": "(__v[0] == 'de_DE') and (__v[1] == '.')",
-  "41": "(__v[0] is None) and (__v[1] == ',')",
-  "42": "(__v[0] == 'it_IT') and (__v[1] == '.')",
+  "39": "__v[0] == 'fr_FR'",
+  "40": "__v[0] == 'it_IT'",
+  "41": "__v[0] == 'fr_FR'",
+  "42": "__v[0] == 'fr_FR'",
   "43": "__v[0] is None",
-  "44": "(__v[0] == 'de_DE') and (__v[1] == '.')",
-  "45": "(__v[0] == 'fr_FR') and (__v[1] == ' ')",
-  "46": "(__v[0] is None) and (True)",
-  "47": "__raised(__v[0], ('RuntimeError',), '^inner failure$')",
-  "48": "__v[0] == 'de_DE'",
-  "49": "((__v[0] == 'fr_FR') and (__v[1] == ' ')) and (True)",
+  "44": "True",
+  "45": "__v[0] is None",
+  "46": "(__v[0] == 'fr_FR') and (__v[1] == ' ')",
+  "47": "(__v[0] == 'de_DE') and (__v[1] == '.')",
+  "48": "(__v[0] is None) and (__v[1] == ',')",
+  "49": "(__v[0] == 'it_IT') and (__v[1] == '.')",
   "50": "__v[0] is None",
-  "51": "__v[0] == 'fr_FR'",
-  "52": "__raised(__v[0], ('KeyError',), None)",
-  "53": "__v[0] == 'de_DE'",
-  "54": "(__v[0] == 'fr_FR') and (__v[1] == ' ')",
-  "55": "(__v[0] is None) and (True)",
-  "56": "((__v[0] is None) and (__v[1] == {'t1_before': None, 't2_before': None, 't1_during': ('fr_FR', ' ', True), 't2_during': ('de_DE', '.', True), 't1_after': None, 't2_after': None})) and (True)",
-  "57": "(((__v[0] == [None, 'de_DE', None]) and (__v[1] == 'fr_FR')) and (__v[2] == ' ')) and (True)",
-  "58": "__raised(__v[0], ('FileNotFoundError',), None)",
-  "59": "((__v[0] is False) and (__v[1] is None)) and (True)",
-  "60": "__raised(__v[0], ('FileNotFoundError',), None)",
-  "61": "(__v[0] is False) and (__v[1] == 'fr_FR')",
-  "62": "(__v[0] == ',') and (__v[1] == ' ')",
-  "63": "__raised(__v[0], ('FileNotFoundError',), None)",
-  "64": "(__v[0] is False) and (__v[1] == 'de_DE')",
-  "65": "(__v[0] == 'fr_FR') and (True)"
+  "51": "(__v[0] == 'de_DE') and (__v[1] == '.')",
+  "52": "(__v[0] == 'fr_FR') and (__v[1] == ' ')",
+  "53": "__v[0] is None",
+  "54": "True",
+  "55": "__raised(__v[0], ('RuntimeError',), '^inner failure$')",
+  "56": "__v[0] == 'de_DE'",
+  "57": "(__v[0] == 'fr_FR') and (__v[1] == ' ')",
+  "58": "True",
+  "59": "__v[0] is None",
+  "60": "__v[0] == 'fr_FR'",
+  "61": "__raised(__v[0], ('KeyError',), None)",
+  "62": "__v[0] == 'de_DE'",
+  "63": "(__v[0] == 'fr_FR') and (__v[1] == ' ')",
+  "64": "__v[0] is None",
+  "65": "True",
+  "66": "(__v[0] is None) and (__v[1] == {'t1_before': None, 't2_before': None, 't1_during': ('fr_FR', ' ', True), 't2_during': ('de_DE', '.', True), 't1_after': None, 't2_after': None})",
+  "67": "True",
+  "68": "((__v[0] == [None, 'de_DE', None]) and (__v[1] == 'fr_FR')) and (__v[2] == ' ')",
+  "69": "True",
+  "70": "__raised(__v[0], ('FileNotFoundError',), None)",
+  "71": "(__v[0] is False) and (__v[1] is None)",
+  "72": "True",
+  "73": "__raised(__v[0], ('FileNotFoundError',), None)",
+  "74": "(__v[0] is False) and (__v[1] == 'fr_FR')",
+  "75": "(__v[0] == ',') and (__v[1] == ' ')",
+  "76": "__raised(__v[0], ('FileNotFoundError',), None)",
+  "77": "(__v[0] is False) and (__v[1] == 'de_DE')",
+  "78": "__v[0] == 'fr_FR'",
+  "79": "True"
  },
  "sequences": {
   "tests/test_feature_scoped_locale_context_manager.py::test_r1_get_locale_after_activate_non_english_and_english": [
-   4,
    5,
    6,
    7,
-   8
+   8,
+   9,
+   10
   ],
   "tests/test_feature_scoped_locale_context_manager.py::test_r1_get_locale_exports_initial_and_deactivate": [
    0,
    1,
    2,
-   3
+   3,
+   4
   ],
   "tests/test_feature_scoped_locale_context_manager.py::test_r2_override_accepts_str_and_pathlike_path": [
-   19,
-   20,
-   21,
-   22,
    23,
-   24
-  ],
-  "tests/test_feature_scoped_locale_context_manager.py::test_r2_override_activates_locale_yields_translation_and_separators": [
-   9,
-   10,
-   11
-  ],
-  "tests/test_feature_scoped_locale_context_manager.py::test_r2_override_none_and_english_temporarily_deactivates": [
-   12,
-   13,
-   14,
-   15,
-   16,
-   17,
-   18
-  ],
-  "tests/test_feature_scoped_locale_context_manager.py::test_r3_override_restores_none_and_prior_custom_path_locale": [
+   24,
    25,
    26,
    27,
    28,
-   29,
-   30,
-   31
+   29
   ],
-  "tests/test_feature_scoped_locale_context_manager.py::test_r3_override_restores_pre_entry_locale_after_manual_inner_changes": [
+  "tests/test_feature_scoped_locale_context_manager.py::test_r2_override_activates_locale_yields_translation_and_separators": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "tests/test_feature_scoped_locale_context_manager.py::test_r2_override_none_and_english_temporarily_deactivates": [
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22
+  ],
+  "tests/test_feature_scoped_locale_context_manager.py::test_r3_override_restores_none_and_prior_custom_path_locale": [
+   30,
+   31,
    32,
    33,
    34,
@@ -121,47 +133,63 @@
    36,
    37
   ],
-  "tests/test_feature_scoped_locale_context_manager.py::test_r4_exception_inside_override_propagates_and_restores_locale": [
-   48,
-   47,
-   49
-  ],
-  "tests/test_feature_scoped_locale_context_manager.py::test_r4_nested_exception_caught_in_outer_block_preserves_outer_locale": [
-   50,
-   51,
-   53,
-   52,
-   54,
-   55
-  ],
-  "tests/test_feature_scoped_locale_context_manager.py::test_r4_nested_overrides_restore_in_lifo_order": [
+  "tests/test_feature_scoped_locale_context_manager.py::test_r3_override_restores_pre_entry_locale_after_manual_inner_changes": [
    38,
    39,
    40,
    41,
    42,
    43,
-   44,
-   45,
-   46
+   44
   ],
-  "tests/test_feature_scoped_locale_context_manager.py::test_r5_child_thread_override_does_not_affect_main_thread": [
-   57
+  "tests/test_feature_scoped_locale_context_manager.py::test_r4_exception_inside_override_propagates_and_restores_locale": [
+   56,
+   55,
+   57,
+   58
   ],
-  "tests/test_feature_scoped_locale_context_manager.py::test_r5_override_is_thread_local_across_concurrent_threads": [
-   56
-  ],
-  "tests/test_feature_scoped_locale_context_manager.py::test_r6_invalid_locale_preserves_previously_active_locale": [
+  "tests/test_feature_scoped_locale_context_manager.py::test_r4_nested_exception_caught_in_outer_block_preserves_outer_locale": [
+   59,
    60,
-   61,
    62,
+   61,
    63,
    64,
    65
   ],
+  "tests/test_feature_scoped_locale_context_manager.py::test_r4_nested_overrides_restore_in_lifo_order": [
+   45,
+   46,
+   47,
+   48,
+   49,
+   50,
+   51,
+   52,
+   53,
+   54
+  ],
+  "tests/test_feature_scoped_locale_context_manager.py::test_r5_child_thread_override_does_not_affect_main_thread": [
+   68,
+   69
+  ],
+  "tests/test_feature_scoped_locale_context_manager.py::test_r5_override_is_thread_local_across_concurrent_threads": [
+   66,
+   67
+  ],
+  "tests/test_feature_scoped_locale_context_manager.py::test_r6_invalid_locale_preserves_previously_active_locale": [
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79
+  ],
   "tests/test_feature_scoped_locale_context_manager.py::test_r6_invalid_locale_raises_file_not_found_without_entering_body": [
-   58,
-   59
+   70,
+   71,
+   72
   ]
  },
  "sizes": {
@@ -170,9 +198,11 @@
    null,
    null,
    null,
+   null,
    null
   ],
   "tests/test_feature_scoped_locale_context_manager.py::test_r1_get_locale_exports_initial_and_deactivate": [
+   null,
    null,
    null,
    null,
@@ -184,14 +214,17 @@
    null,
    null,
    null,
+   null,
    null
   ],
   "tests/test_feature_scoped_locale_context_manager.py::test_r2_override_activates_locale_yields_translation_and_separators": [
    null,
    null,
+   null,
    null
   ],
   "tests/test_feature_scoped_locale_context_manager.py::test_r2_override_none_and_english_temporarily_deactivates": [
+   null,
    null,
    null,
    null,
@@ -207,9 +240,11 @@
    null,
    null,
    null,
+   null,
    null
   ],
   "tests/test_feature_scoped_locale_context_manager.py::test_r3_override_restores_pre_entry_locale_after_manual_inner_changes": [
+   null,
    null,
    null,
    null,
@@ -220,9 +255,11 @@
   "tests/test_feature_scoped_locale_context_manager.py::test_r4_exception_inside_override_propagates_and_restores_locale": [
    null,
    null,
+   null,
    null
   ],
   "tests/test_feature_scoped_locale_context_manager.py::test_r4_nested_exception_caught_in_outer_block_preserves_outer_locale": [
+   null,
    null,
    null,
    null,
@@ -239,12 +276,15 @@
    null,
    null,
    null,
+   null,
    null
   ],
   "tests/test_feature_scoped_locale_context_manager.py::test_r5_child_thread_override_does_not_affect_main_thread": [
+   null,
    null
   ],
   "tests/test_feature_scoped_locale_context_manager.py::test_r5_override_is_thread_local_across_concurrent_threads": [
+   null,
    null
   ],
   "tests/test_feature_scoped_locale_context_manager.py::test_r6_invalid_locale_preserves_previously_active_locale": [
@@ -253,9 +293,11 @@
    null,
    null,
    null,
+   null,
    null
   ],
   "tests/test_feature_scoped_locale_context_manager.py::test_r6_invalid_locale_raises_file_not_found_without_entering_body": [
+   null,
    null,
    null
   ]
@@ -281,6 +323,6 @@
  "asserts_sealed": 82,
  "raises_total": 5,
  "raises_sealed": 5,
- "asserts_open_with_literals": 1,
+ "asserts_open_with_literals": 0,
  "tests_without_sealed_check": []
 }

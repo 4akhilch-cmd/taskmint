@@ -1,0 +1,341 @@
+{
+ "file": "tests/test_feature_human_percentage_formatter.py",
+ "sites": {
+  "0": "(((('percentage' in __v[0]) and (__v[1] == '12.3%')) and (__v[2] == '50.0%')) and (__v[3] == '100.0%')) and (__v[4] == '1234.5%')",
+  "1": "True",
+  "2": "((((__v[0] == '12.3%') and (__v[1] == '100.0%')) and (__v[2] == '12.35%')) and (__v[3] == '12%')) and (__v[4] == '13%')",
+  "3": "True",
+  "4": "(((((__v[0] == '12.4%') and (__v[1] == '12.5%')) and (__v[2] == '12.6%')) and (__v[3] == '-12.5%')) and (__v[4] == '0.1%')) and (__v[5] == '0.0%')",
+  "5": "True",
+  "6": "((__v[0] == '12,3%') and (__v[1] == '12,34%')) and (__v[2] == '12%')",
+  "7": "True",
+  "8": "(((((((__v[0] == '0.0%') and (__v[1] == '0.0%')) and (__v[2] == '0.0%')) and (__v[3] == '0.0%')) and (__v[4] == '0.0%')) and (__v[5] == '0%')) and (__v[6] == '0%')) and (__v[7] == '0.00%')",
+  "9": "True",
+  "10": "(((__v[0] == '0.0%') and (__v[1] == '0.0%')) and (__v[2] == '0.0%')) and (__v[3] == '0%')",
+  "11": "(__v[0] == '0,0%') and (__v[1] == '0%')",
+  "12": "True",
+  "13": "(((((__v[0] == '100%') and (__v[1] == '50%')) and (__v[2] == '12.5%')) and (__v[3] == '12%')) and (__v[4] == '-50%')) and (__v[5] == '12.3%')",
+  "14": "True",
+  "15": "((__v[0] == '100.0%') and (__v[1] == '100.000%')) and (__v[2] == '12.50%')",
+  "16": "True",
+  "17": "((((((__v[0] == '<0.1%') and (__v[1] == '<0.1%')) and (__v[2] == '0.1%')) and (__v[3] == '<0.01%')) and (__v[4] == '<1%')) and (__v[5] == '<1%')) and (__v[6] == '1%')",
+  "18": "True",
+  "19": "(((((__v[0] == '>99.9%') and (__v[1] == '>99.9%')) and (__v[2] == '99.9%')) and (__v[3] == '>99.99%')) and (__v[4] == '>99%')) and (__v[5] == '99%')",
+  "20": "True",
+  "21": "(((((__v[0] == '0.0%') and (__v[1] == '100.0%')) and (__v[2] == '100.0%')) and (__v[3] == '105.0%')) and (__v[4] == '0.0%')) and (__v[5] == '-5.0%')",
+  "22": "(__v[0] == '<0,1%') and (__v[1] == '>99,9%')",
+  "23": "True",
+  "24": "((((((__v[0] == '+5.0%') and (__v[1] == '+100%')) and (__v[2] == '-5.0%')) and (__v[3] == '0.0%')) and (__v[4] == '0.0%')) and (__v[5] == '0.0%')) and (__v[6] == '0.0%')",
+  "25": "True",
+  "26": "((((__v[0] == '<0.1%') and (__v[1] == '>99.9%')) and (__v[2] == '+100.0%')) and (__v[3] == '+50.0%')) and (__v[4] == '0.0%')",
+  "27": "True",
+  "28": "__raised(__v[0], ('TypeError',), None)",
+  "29": "True",
+  "30": "__raised(__v[0], ('ValueError',), '^value must be finite$')",
+  "31": "True",
+  "32": "__raised(__v[0], ('ValueError',), '^precision must be a non-negative integer$')",
+  "33": "True"
+ },
+ "sequences": {
+  "tests/test_feature_human_percentage_formatter.py::test_r1_decimal_round_half_up": [
+   4,
+   5
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r1_from_ratio_false_and_precision_zero": [
+   2,
+   3
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r1_locale_decimal_separator": [
+   6,
+   7
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r1_public_export_and_ratio_scaling": [
+   0,
+   1
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r2_rounding_to_zero_and_locale": [
+   10,
+   11,
+   12
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r2_zero_and_negative_zero": [
+   8,
+   9
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r3_strip_zeros_false_retains_digits": [
+   15,
+   16
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r3_strip_zeros_true": [
+   13,
+   14
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r4_clamp_lower_extreme": [
+   17,
+   18
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r4_clamp_non_clamped_boundaries_and_locale": [
+   21,
+   22,
+   23
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r4_clamp_upper_extreme": [
+   19,
+   20
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r5_signed_positive_negative_zero": [
+   24,
+   25
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r5_signed_with_clamped_extremes": [
+   26,
+   27
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_precision[-10]": [
+   32,
+   33
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_precision[-1]": [
+   32,
+   33
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_precision[1.5]": [
+   32,
+   33
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_precision[1]": [
+   32,
+   33
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_precision[False]": [
+   32,
+   33
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_precision[None]": [
+   32,
+   33
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_precision[True]": [
+   32,
+   33
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_value_type[0.5]": [
+   28,
+   29
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_value_type[False]": [
+   28,
+   29
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_value_type[None]": [
+   28,
+   29
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_value_type[True]": [
+   28,
+   29
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_value_type[bad_value4]": [
+   28,
+   29
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_non_finite_value[-inf]": [
+   30,
+   31
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_non_finite_value[inf]": [
+   30,
+   31
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_non_finite_value[nan]": [
+   30,
+   31
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_non_finite_value[non_finite3]": [
+   30,
+   31
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_non_finite_value[non_finite4]": [
+   30,
+   31
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_non_finite_value[non_finite5]": [
+   30,
+   31
+  ]
+ },
+ "sizes": {
+  "tests/test_feature_human_percentage_formatter.py::test_r1_decimal_round_half_up": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r1_from_ratio_false_and_precision_zero": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r1_locale_decimal_separator": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r1_public_export_and_ratio_scaling": [
+   [
+    [
+     299,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     7,
+     0
+    ],
+    [
+     8,
+     0
+    ],
+    [
+     9,
+     0
+    ]
+   ],
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r2_rounding_to_zero_and_locale": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r2_zero_and_negative_zero": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r3_strip_zeros_false_retains_digits": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r3_strip_zeros_true": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r4_clamp_lower_extreme": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r4_clamp_non_clamped_boundaries_and_locale": [
+   null,
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r4_clamp_upper_extreme": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r5_signed_positive_negative_zero": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r5_signed_with_clamped_extremes": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_precision[-10]": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_precision[-1]": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_precision[1.5]": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_precision[1]": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_precision[False]": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_precision[None]": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_precision[True]": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_value_type[0.5]": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_value_type[False]": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_value_type[None]": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_value_type[True]": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_invalid_value_type[bad_value4]": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_non_finite_value[-inf]": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_non_finite_value[inf]": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_non_finite_value[nan]": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_non_finite_value[non_finite3]": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_non_finite_value[non_finite4]": [
+   null,
+   null
+  ],
+  "tests/test_feature_human_percentage_formatter.py::test_r6_non_finite_value[non_finite5]": [
+   null,
+   null
+  ]
+ },
+ "params": {},
+ "names": {
+  "test_c001": "test_r1_public_export_and_ratio_scaling",
+  "test_c002": "test_r1_from_ratio_false_and_precision_zero",
+  "test_c003": "test_r1_decimal_round_half_up",
+  "test_c004": "test_r1_locale_decimal_separator",
+  "test_c005": "test_r2_zero_and_negative_zero",
+  "test_c006": "test_r2_rounding_to_zero_and_locale",
+  "test_c007": "test_r3_strip_zeros_true",
+  "test_c008": "test_r3_strip_zeros_false_retains_digits",
+  "test_c009": "test_r4_clamp_lower_extreme",
+  "test_c010": "test_r4_clamp_upper_extreme",
+  "test_c011": "test_r4_clamp_non_clamped_boundaries_and_locale",
+  "test_c012": "test_r5_signed_positive_negative_zero",
+  "test_c013": "test_r5_signed_with_clamped_extremes",
+  "test_c014": "test_r6_invalid_value_type",
+  "test_c015": "test_r6_non_finite_value",
+  "test_c016": "test_r6_invalid_precision"
+ },
+ "asserts_total": 76,
+ "asserts_sealed": 75,
+ "raises_total": 3,
+ "raises_sealed": 3,
+ "asserts_open_with_literals": 0,
+ "tests_without_sealed_check": []
+}

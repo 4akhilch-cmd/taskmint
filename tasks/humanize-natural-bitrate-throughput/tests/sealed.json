@@ -1,0 +1,811 @@
+{
+ "file": "tests/test_feature_natural_bitrate_throughput.py",
+ "sites": {
+  "0": "(((((('naturalrate' in __v[0]) and (__v[1] == '1.5 kB/s')) and (__v[2] == '1.5 kB/s')) and (__v[3] == '1.0 MB/s')) and (__v[4] == '1.0 GB/s')) and (__v[5] == '1.0 QB/s')) and (__v[6] == '1000.0 QB/s')",
+  "1": "True",
+  "2": "__v[0] == f\"1.0 {__p['suffix']}/s\"",
+  "3": "True",
+  "4": "__v[0] == f\"1.0 {__p['suffix']}/s\"",
+  "5": "True",
+  "6": "((((__v[0] == '1.5 KiB/s') and (__v[1] == '1.0 MiB/s')) and (__v[2] == '1.0 QiB/s')) and (__v[3] == '1.0 MB/s')) and (__v[4] == '1.0 MiB/s')",
+  "7": "True",
+  "8": "__v[0] == f\"1.0 {__p['suffix']}/s\"",
+  "9": "True",
+  "10": "__v[0] == f\"1.0 {__p['suffix']}/s\"",
+  "11": "True",
+  "12": "((__v[0] == '80 b/s') and (__v[1] == '992 b/s')) and (__v[2] == '1016 b/s')",
+  "13": "True",
+  "14": "((((((__v[0] == '100 B/s') and (__v[1] == '60 B/min')) and (__v[2] == '6.0 kB/min')) and (__v[3] == '3.600 kB/h')) and (__v[4] == '3.6 MB/h')) and (__v[5] == '4.8 kb/min')) and (__v[6] == '3.5 MiB/h')",
+  "15": "True",
+  "16": "__raised(__v[0], ('ValueError',), \"^per must be one of 's', 'min', 'h'$\")",
+  "17": "True",
+  "18": "((__v[0] == '0 B/s') and (__v[1] == '0 b/h')) and (__v[2] == '0 B/min')",
+  "19": "True",
+  "20": "(((__v[0] == '-1.5 kB/s') and (__v[1] == '-512 B/s')) and (__v[2] == '-1.0 kb/s')) and (__v[3] == '-6.0 kB/min')",
+  "21": "True",
+  "22": "(((__v[0] == '512 B/s') and (__v[1] == '1 B/s')) and (__v[2] == '999 B/s')) and (__v[3] == '1023 B/s')",
+  "23": "True",
+  "24": "((__v[0] == '1.50 kB/s') and (__v[1] == '1.000 KiB/s')) and (__v[2] == '1 kb/s')",
+  "25": "True",
+  "26": "__raised(__v[0], ('TypeError',), None)",
+  "27": "True",
+  "28": "__raised(__v[0], ('ValueError',), None)",
+  "29": "True",
+  "30": "__raised(__v[0], ('ValueError',), '^value must be finite$')",
+  "31": "True",
+  "32": "__raised(__v[0], ('ValueError',), '^value must be finite$')",
+  "33": "True"
+ },
+ "sequences": {
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[1-KiB]": [
+   4,
+   5
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[10-QiB]": [
+   4,
+   5
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[2-MiB]": [
+   4,
+   5
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[3-GiB]": [
+   4,
+   5
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[4-TiB]": [
+   4,
+   5
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[5-PiB]": [
+   4,
+   5
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[6-EiB]": [
+   4,
+   5
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[7-ZiB]": [
+   4,
+   5
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[8-YiB]": [
+   4,
+   5
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[9-RiB]": [
+   4,
+   5
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[1-kB]": [
+   2,
+   3
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[10-QB]": [
+   2,
+   3
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[2-MB]": [
+   2,
+   3
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[3-GB]": [
+   2,
+   3
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[4-TB]": [
+   2,
+   3
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[5-PB]": [
+   2,
+   3
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[6-EB]": [
+   2,
+   3
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[7-ZB]": [
+   2,
+   3
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[8-YB]": [
+   2,
+   3
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[9-RB]": [
+   2,
+   3
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_iec_binary_byte_rates_and_rounding_step_up": [
+   6,
+   7
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_public_export_and_si_byte_rates": [
+   0,
+   1
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[1-Kib]": [
+   10,
+   11
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[10-Qib]": [
+   10,
+   11
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[2-Mib]": [
+   10,
+   11
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[3-Gib]": [
+   10,
+   11
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[4-Tib]": [
+   10,
+   11
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[5-Pib]": [
+   10,
+   11
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[6-Eib]": [
+   10,
+   11
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[7-Zib]": [
+   10,
+   11
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[8-Yib]": [
+   10,
+   11
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[9-Rib]": [
+   10,
+   11
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[1-kb]": [
+   8,
+   9
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[10-Qb]": [
+   8,
+   9
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[2-Mb]": [
+   8,
+   9
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[3-Gb]": [
+   8,
+   9
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[4-Tb]": [
+   8,
+   9
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[5-Pb]": [
+   8,
+   9
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[6-Eb]": [
+   8,
+   9
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[7-Zb]": [
+   8,
+   9
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[8-Yb]": [
+   8,
+   9
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[9-Rb]": [
+   8,
+   9
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_sub_unit_bit_rates": [
+   12,
+   13
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r3_invalid_per_raises_value_error[60]": [
+   16,
+   17
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r3_invalid_per_raises_value_error[None]": [
+   16,
+   17
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r3_invalid_per_raises_value_error[]": [
+   16,
+   17
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r3_invalid_per_raises_value_error[d]": [
+   16,
+   17
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r3_invalid_per_raises_value_error[hour]": [
+   16,
+   17
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r3_invalid_per_raises_value_error[ms]": [
+   16,
+   17
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r3_invalid_per_raises_value_error[sec]": [
+   16,
+   17
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r3_time_interval_scaling": [
+   14,
+   15
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r4_negative_rates": [
+   20,
+   21
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r4_zero_rates_normalized[-0.0_0]": [
+   18,
+   19
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r4_zero_rates_normalized[-0.0_1]": [
+   18,
+   19
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r4_zero_rates_normalized[0.0]": [
+   18,
+   19
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r4_zero_rates_normalized[0_0]": [
+   18,
+   19
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r4_zero_rates_normalized[0_1]": [
+   18,
+   19
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r5_scaled_custom_format": [
+   24,
+   25
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r5_sub_unit_integer_formatting": [
+   22,
+   23
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_invalid_value_type_raises_type_error[False]": [
+   26,
+   27
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_invalid_value_type_raises_type_error[None]": [
+   26,
+   27
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_invalid_value_type_raises_type_error[True]": [
+   26,
+   27
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_invalid_value_type_raises_type_error[bad_value3]": [
+   26,
+   27
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_invalid_value_type_raises_type_error[bad_value4]": [
+   26,
+   27
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_non_finite_value_raises_value_error[-inf0]": [
+   30,
+   31
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_non_finite_value_raises_value_error[-inf1]": [
+   30,
+   31
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_non_finite_value_raises_value_error[inf0]": [
+   30,
+   31
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_non_finite_value_raises_value_error[inf1]": [
+   30,
+   31
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_non_finite_value_raises_value_error[nan0]": [
+   30,
+   31
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_non_finite_value_raises_value_error[nan1]": [
+   30,
+   31
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_non_numeric_str_raises_value_error[1.5 kB/s]": [
+   28,
+   29
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_non_numeric_str_raises_value_error[]": [
+   28,
+   29
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_non_numeric_str_raises_value_error[abc]": [
+   28,
+   29
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_overflow_on_scaling_raises_value_error": [
+   32,
+   33
+  ]
+ },
+ "sizes": {
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[1-KiB]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[10-QiB]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[2-MiB]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[3-GiB]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[4-TiB]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[5-PiB]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[6-EiB]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[7-ZiB]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[8-YiB]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[9-RiB]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[1-kB]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[10-QB]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[2-MB]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[3-GB]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[4-TB]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[5-PB]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[6-EB]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[7-ZB]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[8-YB]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[9-RB]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_iec_binary_byte_rates_and_rounding_step_up": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_public_export_and_si_byte_rates": [
+   [
+    [
+     300,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     10,
+     0
+    ],
+    [
+     13,
+     0
+    ]
+   ],
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[1-Kib]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[10-Qib]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[2-Mib]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[3-Gib]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[4-Tib]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[5-Pib]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[6-Eib]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[7-Zib]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[8-Yib]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[9-Rib]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[1-kb]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[10-Qb]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[2-Mb]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[3-Gb]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[4-Tb]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[5-Pb]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[6-Eb]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[7-Zb]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[8-Yb]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[9-Rb]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_sub_unit_bit_rates": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r3_invalid_per_raises_value_error[60]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r3_invalid_per_raises_value_error[None]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r3_invalid_per_raises_value_error[]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r3_invalid_per_raises_value_error[d]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r3_invalid_per_raises_value_error[hour]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r3_invalid_per_raises_value_error[ms]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r3_invalid_per_raises_value_error[sec]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r3_time_interval_scaling": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r4_negative_rates": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r4_zero_rates_normalized[-0.0_0]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r4_zero_rates_normalized[-0.0_1]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r4_zero_rates_normalized[0.0]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r4_zero_rates_normalized[0_0]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r4_zero_rates_normalized[0_1]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r5_scaled_custom_format": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r5_sub_unit_integer_formatting": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_invalid_value_type_raises_type_error[False]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_invalid_value_type_raises_type_error[None]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_invalid_value_type_raises_type_error[True]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_invalid_value_type_raises_type_error[bad_value3]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_invalid_value_type_raises_type_error[bad_value4]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_non_finite_value_raises_value_error[-inf0]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_non_finite_value_raises_value_error[-inf1]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_non_finite_value_raises_value_error[inf0]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_non_finite_value_raises_value_error[inf1]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_non_finite_value_raises_value_error[nan0]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_non_finite_value_raises_value_error[nan1]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_non_numeric_str_raises_value_error[1.5 kB/s]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_non_numeric_str_raises_value_error[]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_non_numeric_str_raises_value_error[abc]": [
+   null,
+   null
+  ],
+  "tests/test_feature_natural_bitrate_throughput.py::test_r6_overflow_on_scaling_raises_value_error": [
+   null,
+   null
+  ]
+ },
+ "params": {
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[1-KiB]": {
+   "suffix": "KiB"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[10-QiB]": {
+   "suffix": "QiB"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[2-MiB]": {
+   "suffix": "MiB"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[3-GiB]": {
+   "suffix": "GiB"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[4-TiB]": {
+   "suffix": "TiB"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[5-PiB]": {
+   "suffix": "PiB"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[6-EiB]": {
+   "suffix": "EiB"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[7-ZiB]": {
+   "suffix": "ZiB"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[8-YiB]": {
+   "suffix": "YiB"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_iec_binary_byte_suffixes[9-RiB]": {
+   "suffix": "RiB"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[1-kB]": {
+   "suffix": "kB"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[10-QB]": {
+   "suffix": "QB"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[2-MB]": {
+   "suffix": "MB"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[3-GB]": {
+   "suffix": "GB"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[4-TB]": {
+   "suffix": "TB"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[5-PB]": {
+   "suffix": "PB"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[6-EB]": {
+   "suffix": "EB"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[7-ZB]": {
+   "suffix": "ZB"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[8-YB]": {
+   "suffix": "YB"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r1_all_si_byte_suffixes[9-RB]": {
+   "suffix": "RB"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[1-Kib]": {
+   "suffix": "Kib"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[10-Qib]": {
+   "suffix": "Qib"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[2-Mib]": {
+   "suffix": "Mib"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[3-Gib]": {
+   "suffix": "Gib"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[4-Tib]": {
+   "suffix": "Tib"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[5-Pib]": {
+   "suffix": "Pib"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[6-Eib]": {
+   "suffix": "Eib"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[7-Zib]": {
+   "suffix": "Zib"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[8-Yib]": {
+   "suffix": "Yib"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_iec_binary_bit_suffixes[9-Rib]": {
+   "suffix": "Rib"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[1-kb]": {
+   "suffix": "kb"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[10-Qb]": {
+   "suffix": "Qb"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[2-Mb]": {
+   "suffix": "Mb"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[3-Gb]": {
+   "suffix": "Gb"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[4-Tb]": {
+   "suffix": "Tb"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[5-Pb]": {
+   "suffix": "Pb"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[6-Eb]": {
+   "suffix": "Eb"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[7-Zb]": {
+   "suffix": "Zb"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[8-Yb]": {
+   "suffix": "Yb"
+  },
+  "tests/test_feature_natural_bitrate_throughput.py::test_r2_all_si_bit_suffixes[9-Rb]": {
+   "suffix": "Rb"
+  }
+ },
+ "names": {
+  "test_c001": "test_r1_public_export_and_si_byte_rates",
+  "test_c002": "test_r1_all_si_byte_suffixes",
+  "test_c003": "test_r1_all_iec_binary_byte_suffixes",
+  "test_c004": "test_r1_iec_binary_byte_rates_and_rounding_step_up",
+  "test_c005": "test_r2_all_si_bit_suffixes",
+  "test_c006": "test_r2_all_iec_binary_bit_suffixes",
+  "test_c007": "test_r2_sub_unit_bit_rates",
+  "test_c008": "test_r3_time_interval_scaling",
+  "test_c009": "test_r3_invalid_per_raises_value_error",
+  "test_c010": "test_r4_zero_rates_normalized",
+  "test_c011": "test_r4_negative_rates",
+  "test_c012": "test_r5_sub_unit_integer_formatting",
+  "test_c013": "test_r5_scaled_custom_format",
+  "test_c014": "test_r6_invalid_value_type_raises_type_error",
+  "test_c015": "test_r6_non_numeric_str_raises_value_error",
+  "test_c016": "test_r6_non_finite_value_raises_value_error",
+  "test_c017": "test_r6_overflow_on_scaling_raises_value_error"
+ },
+ "asserts_total": 41,
+ "asserts_sealed": 40,
+ "raises_total": 5,
+ "raises_sealed": 5,
+ "asserts_open_with_literals": 0,
+ "tests_without_sealed_check": []
+}

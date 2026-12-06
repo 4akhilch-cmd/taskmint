@@ -2,17 +2,17 @@
  "funnel": {
   "candidates": 63,
   "novel": 54,
-  "attempted": 24,
-  "passed_gates": 6,
-  "accepted": 5,
-  "shipped": 5
+  "attempted": 31,
+  "passed_gates": 13,
+  "accepted": 22,
+  "shipped": 22
  },
  "runs": [
   {
    "seed": "ag8",
    "funnel": {
     "candidates": 8,
-    "attempted": 3,
+    "attempted": 8,
     "accepted": 0
    },
    "rejected": [
@@ -30,6 +30,56 @@
      "slug": "transactional-chain-rollback",
      "reason": "infrastructure: model API unavailable (quota/connection), not a quality rejection",
      "infra": true
+    },
+    {
+     "slug": "help-theme-sgr-wrapping",
+     "reason": "run process exited while this task was being built; no state saved (logs/hard-ag8q.log)",
+     "infra": false
+    },
+    {
+     "slug": "composite-shell-completion-runner",
+     "reason": "run process exited while this task was being built; no state saved (logs/hard-ag8q.log)",
+     "infra": false
+    },
+    {
+     "slug": "collect-errors-multi-usage",
+     "reason": "run process exited while this task was being built; no state saved (logs/hard-ag8q.log)",
+     "infra": false
+    },
+    {
+     "slug": "inherited-group-options",
+     "reason": "run process exited while this task was being built; no state saved (logs/hard-ag8r.log)",
+     "infra": false
+    },
+    {
+     "slug": "sensitive-param-redaction",
+     "reason": "run process exited while this task was being built; no state saved (logs/hard-ag8r.log)",
+     "infra": false
+    }
+   ]
+  },
+  {
+   "seed": "ag8q",
+   "funnel": {
+    "candidates": 8,
+    "novel": 8,
+    "attempted": 4,
+    "accepted": 4
+   },
+   "rejected": []
+  },
+  {
+   "seed": "ag8r",
+   "funnel": {
+    "candidates": 8,
+    "attempted": 4,
+    "accepted": 3
+   },
+   "rejected": [
+    {
+     "slug": "sensitive-param-redaction",
+     "reason": "crash: Command '['C:\\\\Users\\\\4akhi\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\\\python.exe', 'C:\\\\dev\\\\innodata\\",
+     "infra": false
     }
    ]
   },
@@ -255,6 +305,15 @@
      "infra": false
     }
    ]
+  },
+  {
+   "seed": "s4axes",
+   "funnel": {
+    "candidates": 0,
+    "attempted": 0,
+    "accepted": 0
+   },
+   "rejected": []
   }
  ],
  "novelty": [
@@ -717,6 +776,31 @@
    "infra": true
   },
   {
+   "slug": "help-theme-sgr-wrapping",
+   "reason": "run process exited while this task was being built; no state saved (logs/hard-ag8q.log)",
+   "infra": false
+  },
+  {
+   "slug": "composite-shell-completion-runner",
+   "reason": "run process exited while this task was being built; no state saved (logs/hard-ag8q.log)",
+   "infra": false
+  },
+  {
+   "slug": "collect-errors-multi-usage",
+   "reason": "run process exited while this task was being built; no state saved (logs/hard-ag8q.log)",
+   "infra": false
+  },
+  {
+   "slug": "inherited-group-options",
+   "reason": "run process exited while this task was being built; no state saved (logs/hard-ag8r.log)",
+   "infra": false
+  },
+  {
+   "slug": "sensitive-param-redaction",
+   "reason": "crash: Command '['C:\\\\Users\\\\4akhi\\\\AppData\\\\Local\\\\Microsoft\\\\WindowsApps\\\\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\\\\python.exe', 'C:\\\\dev\\\\innodata\\",
+   "infra": false
+  },
+  {
    "slug": "bad-parameter-contextual-did-you-mean",
    "reason": "too small for the requested difficulty: 1 files, 48 added lines (hard mode needs >= 60 lines, or >= 2 files and >= 40 lines)",
    "infra": false
@@ -813,17 +897,19 @@
   }
  ],
  "usage": {
-  "calls": 176,
-  "prompt_tokens": 2217359,
-  "output_tokens": 1049188,
-  "seconds": 16944.1,
+  "calls": 250,
+  "prompt_tokens": 3579005,
+  "output_tokens": 1298921,
+  "seconds": 46018.5,
   "by_model": {
-   "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": 31,
+   "fileq:neon3": 20,
+   "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": 33,
    "gemini2:gemini-3.5-flash": 43,
+   "fileq:neon": 51,
    "gemini:gemini-3.6-flash": 18,
    "gemini:gemini-3.5-flash": 24,
    "deepseek:deepseek-v4-pro": 31,
-   "groq:openai/gpt-oss-120b": 3,
+   "groq:openai/gpt-oss-120b": 4,
    "deepseek:deepseek-flash": 20,
    "openrouter:nvidia/nemotron-3.5-super-vl:free": 6
   }
