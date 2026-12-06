@@ -10,10 +10,20 @@ battery of cheating agents with root in their container.
 `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (BSD-3-Clause), all new-feature tasks that start from that clean commit:
 12 generated features, 2 two-feature tasks and 1 spec with its worked examples removed.
 
-**Not graded, kept as evidence that the factory generalises** ([`extras/`](extras/README.md)): 12 tasks on
+**Not graded, kept as evidence that the factory generalises** ([`extras/`](extras/README.md), 14 tasks): 12 on
 python-humanize/humanize 4.17.0 (a second repository, added as one `RepoConfig` entry in
-[`taskmint/repo.py`](taskmint/repo.py)) and 3 "finish a broken draft" tasks, which start from a modified checkout
-and are therefore outside Track 1's rules. They went through the same gates and the same Docker CI.
+[`taskmint/repo.py`](taskmint/repo.py)), and 3 "finish a broken draft" tasks (2 click, 1 humanize), which start from
+a modified checkout and are therefore outside Track 1's rules. They went through the same gates and the same Docker CI.
+
+## Judging criteria -> evidence
+
+| Judging Criterion (Weight) | Measured Result (15 Graded Click Tasks) | Proof Files |
+|---|---|---|
+| **Working Implementation (25)** | End-to-end Harbor 0.25 pipeline (`ideate` -> `spec` -> `reference` -> `tests` -> `mutation` -> `package` -> `seal` -> `validate`); CI validation matrix in Docker; content-addressed LLM replay cache (250+ cached calls); 97 factory unit tests. | [`taskmint/`](taskmint/), [`factory_tests/`](factory_tests/), [`.github/workflows/validate.yml`](.github/workflows/validate.yml), [`evidence/funnel.json`](evidence/funnel.json) |
+| **Accuracy & Validation (25)** | `15/15` Harbor `nop = 0.0` and `oracle = 1.0`; `15/15` single-commit clean images; `90/90` cheat-battery runs held (`6/6` probes per task); `99/99` sealed-vs-plain grading pairs match; `4/4` solver-failed hidden tests triaged as `solver_bug` (`0` overspecified, `0` ambiguous); mutation scores `0.79–1.00`. | [`evidence/validation_matrix.json`](evidence/validation_matrix.json), [`evidence/harbor-logs/`](evidence/harbor-logs/), [`evidence/sealed_equivalence.json`](evidence/sealed_equivalence.json), [`evidence/test_fairness.json`](evidence/test_fairness.json), [`evidence/mutation/`](evidence/mutation/) |
+| **Meaningful Variation (20)** | 15 clean-base Click tasks across 6 feature areas (`param-types`, `termui-testing`, `errors-exit`, `help-output`, `command-dispatch`, `context-state`), 3 task structures (12 greenfield, 2 compound, 1 minimal-spec), and 1 behaviour-change task; cross-task matrix diagonal `1.0`, max off-diagonal `0.0`; max greenfield instruction TF-IDF cosine `0.398`, max symbol Jaccard `0.207`. | [`DATASET_CARD.md`](DATASET_CARD.md), [`evidence/diversity.json`](evidence/diversity.json), [`evidence/cross_task_matrix.json`](evidence/cross_task_matrix.json), [`evidence/variants.json`](evidence/variants.json) |
+| **Originality & Engineering (15)** | Separate-container Harbor verifier with unprivileged `grader` user; AST-sealed expectations for both F2P (1,139/1,284 asserts, 96/101 `pytest.raises`, 543/543 tests) and P2P (2,434/2,434 Click tests); per-rule and per-part partial-credit floors; 12 red-team rounds (`33/35` round 10–12 attacks reduced to `0.00`, 2 open documented). | [`taskmint/seal.py`](taskmint/seal.py), [`taskmint/grader.py`](taskmint/grader.py), [`evidence/redteam_r10.json`](evidence/redteam_r10.json), [`evidence/redteam_r12.json`](evidence/redteam_r12.json), [`review/`](review/) |
+| **Practical Impact & Clarity (15)** | Machine-checked README tables (`taskmint.claims --check`); static HTML evidence dashboard (no install); full model/tool declaration and limitations in `TECHNICAL.md`; `47/54` independent solve attempts at `1.0` across 6 models; 14 extra portability/draft tasks in `extras/`. | [`dashboard/index.html`](dashboard/index.html), [`TECHNICAL.md`](TECHNICAL.md), [`DATASET_CARD.md`](DATASET_CARD.md), [`evidence/calibration/`](evidence/calibration/), [`evidence/blind_solves.json`](evidence/blind_solves.json) |
 
 ## 60-second inspection path
 

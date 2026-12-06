@@ -118,3 +118,13 @@ Committed ff63b97 (round 12 + to_info_dict spec fixes). Running now:
 - AG2 (pid 7292): mock judge of a git-archive snapshot (C:/dev/innodata/judge) -> judge-out/JUDGE_REPORT.md.
   Act on its top items.
 - Then: deck (NODE_PATH, make_data, build, PowerPoint COM export to render2), dashboard.png retake, VIDEO_SCRIPT.md.
+
+## Update 6 Dec ~14:55
+- 0a4d246: graded set = 15 click tasks in tasks/; 12 humanize + 3 wip-fix moved to extras/ (README + extras/README.md).
+  claims/merge filter to tasks/. Factory tests 97 pass. CI workflow lists tasks/* only.
+- Solves: new-4 (not blind, recorded) 1.0/1.0; new-6 (AG3 Neon) union 1.0, inherited 1.0, composite 0.9; carbon-1
+  (main AG, Gemini 4 Carbon) collect-errors 1.0, help-theme 1.0. Main AG quota out till ~19:30 (new-5 tasks 3-4 and
+  new-7 queued there). AG3 on new-8 (collect-errors, help-theme, echo-minimal-spec, combo-choice). AG2 writing
+  judge-out/DATASET_CARD.md, TECHNICAL_FIXES.md, README_TOP.md for the 15-task framing: apply them.
+- remutate running sequentially (logs/remutate-all2.log); humanize/wip entries will fail harmlessly (moved).
+- Still to do: apply AG2 docs, deck (make_data reads tasks/ -> 15), dashboard.png, VIDEO_SCRIPT (15 tasks), DATASET_CARD.

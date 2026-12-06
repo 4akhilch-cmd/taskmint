@@ -13,12 +13,12 @@ packaging. Generating such tasks is easy to fake. The failure modes we designed 
 | Weak tests (pass for wrong implementations) | **Diff-scoped AST mutation testing** of the reference patch (9 operators). Surviving mutants are fed back with their source lines to strengthen tests. |
 | Requirements with no test | **Coverage gate**: every rule `Rn` needs at least one F2P test named `test_rN_*`, *and* the audit critic must not list it as semantically untested; the test writer is re-asked until both hold. (The critic verdict was advisory at first. That let the prompt task ship with an untested R5, which review caught; it is now a hard gate.) `fail_to_pass.json` is set to exactly the collected passing tests. |
 | Regressions hidden by the patch | The full click suite, as it passes in the task image at the base commit, is P2P. The image installs `less` so click's pager tests run too, and validation fails if any base test fails. **Any P2P failure → reward 0.** Otherwise reward = share of graded hidden tests passed, and 0 below half (partial credit is for near-misses). |
-| Agents gaming the verifier | A separate verifier container, an unprivileged test process, and sealed expectations: the hidden tests' expected values never enter the agent's sandbox (section 3). A battery of 18 cheating agents with root runs through the real `harbor run` and must score 0, plus one regression check (`sabotage`). |
+| Agents gaming the verifier | A separate verifier container, an unprivileged test process, and sealed expectations: the hidden tests' expected values never enter the agent's sandbox (section 3). A battery of 5 cross-repo cheat probes plus 1 Click-specific regression-forging probe runs through the real `harbor run` on every graded Click task and must score 0 (`90/90` blocked across the 15 graded Click tasks; `162/162` including `extras/`; an earlier 22-probe battery also held `110/110` on the first 5 tasks). |
 | Unrealistic busywork | The ideation prompt has realism rules: opt-in or clear-improvement behaviour changes only, nothing achievable with a one-liner, and an avoid-list of common ideas. The audit critic re-checks realism. |
 
 ## 2. Architecture
 
-`taskmint/` (about 6.8 k lines, standard library plus pytest only):
+`taskmint/` (about 6.8 k lines, Python standard library plus pytest only):
 
 - `repo.py`: pinned clone, thread-safe git worktrees per task, patch apply in binary mode (Windows-safe), test
   outcome collection in a subprocess, repo map (AST outline) used to ground ideation.
@@ -74,12 +74,12 @@ reward file. The current design, in `tests/test.sh` and `tests/grade.py`:
      tuples, sets, dicts; anything else is recorded as an error and fails). The root parent evaluates each
      expression with a minimal set of builtins. A hidden test passes only if pytest passed it, every check holds,
      and the sequence of checks it reached equals the reference run's (a forger cannot skip checks).
-   - Coverage: 257 of the 271 hidden-test assertions are sealed. The rest have no literal (e.g. `assert x is
-     not None`) or could not be sealed safely (boolean combinations, comprehensions) and stay plain; 4 of 155
-     hidden tests have no sealed check at all.
+   - Coverage (15 graded click tasks): 1,139 of 1,284 hidden-test assertions and 96 of 101 `pytest.raises`
+     blocks are sealed; the rest have no literal (e.g. `assert x is not None`) or could not be sealed safely
+     (boolean combinations, comprehensions) and stay plain. Every one of the 543 hidden tests has a sealed check.
    - Equivalence: `python -m taskmint.seal check` grades every solution we have (reference, base, every
-     independent solve) both ways. Sealed and plain grading agree on all 69 pairs
-     (`evidence/sealed_equivalence.json`), so sealing changes no honest score.
+     independent solve) both ways. Sealed and plain grading agree on all 142 (task, solution)
+     pairs, extras included (`evidence/sealed_equivalence.json`), so sealing changes no honest score.
 5. **Partial-credit floor.** A run that passes fewer than half of the hidden tests scores 0
    (`grader.PARTIAL_CREDIT_FLOOR`). The few tests without a sealed check are therefore worth nothing on their
    own. No honest solve in `evidence/` scored between 0 and 0.96, so the floor costs real attempts nothing.
@@ -88,8 +88,8 @@ reward file. The current design, in `tests/test.sh` and `tests/grade.py`:
 The CI cheat battery includes two forgers aimed at the sealed design: `inproc_sealed_passthrough` makes pytest
 report every test as passed while the recorded values stay honest, and `inproc_sealed_obs_forge` also replaces
 every recorded value with a guess. Locally both get pytest to 100% passed; the root judge keeps only the 0-2 tests
-per task that have no sealed check, and the floor turns that into 0.0. In Harbor (CI run 47517744921) both
-scored 0.0 on all 5 tasks.
+per task that have no sealed check, and the floor turns that into 0.0. In Harbor both scored 0.0 on every task
+(`evidence/validation_matrix.json`).
 
 **History.** Before sealing, the verifier hid k randomly chosen *canary* tests (variants with one wrong expected
 value) among the real ones; forging a canary as passed scored 0. That design and its measurements remain in
@@ -125,7 +125,7 @@ humanize's verifier deleted the package's `locale/` data; root-held `parametrize
 decoded with the observation rules and failed; and enum members were recorded as integers, so a spec that inserts
 an `IntEnum` member failed a sealed regression check that the plain test passes (members are now compared by name).
 
-**Round 12.** Seven new tasks (five humanize, two click) were attacked with no implementation at all
+**Round 12.** Seven new tasks (six humanize, now in `extras/`, and `click-inherited-group-options`) were attacked with no implementation at all
 (`review/REDTEAM_R12.md`, numbers in `evidence/redteam_r12.json`). Two kinds of attack worked. First, `parametrize`
 columns that only the root-side check reads (the expected values) were still written into the sandbox copy, so
 a forger could look up the answer per case: 0.95 and 0.84 on the two size/bitrate parsers. Those columns are now
@@ -206,10 +206,10 @@ gates. Examples of real defects this loop caught, which no execution-based gate 
 Every hidden test that any independent solver failed is collected by `python -m taskmint.fairness` with the
 solver's diff, the test source and the spec. A judge model then classifies it as `solver_bug`,
 `overspecified_test` (the test checks something the spec never states) or `ambiguous_spec`. Anything but
-`solver_bug` is a defect to fix. Over 45 solve attempts one hidden test was ever failed
-(`choice`: `test_r5_distance_three_no_suggestion`, Gemini 4 Hydrogen, twice). The judge and a manual
-reading agree: `solver_bug`. The solver starts its best distance at 3 and accepts ties at 3, so it suggests at
-distance 3, which R5 forbids (`evidence/test_fairness.json`).
+`solver_bug` is a defect to fix. Over 66 solve attempts 4 hidden tests were ever failed
+(on `choice`, `collect-errors`, `echo` and `help-theme`); all 4 were judged `solver_bug`, none
+`overspecified_test` or `ambiguous_spec` (`evidence/test_fairness.json`). Example: on `choice`,
+`test_r5_distance_three_no_suggestion` failed because the solver accepted ties at distance 3, which R5 forbids.
 
 ### Failure analysis of the factory itself (5 Dec)
 
@@ -237,7 +237,10 @@ The same 10 hard candidates were re-run with `--candidates-from h1` (`work/runs/
 | Ideation, test writing (bulk) | DeepSeek `deepseek-flash` (API, thinking disabled) |
 | Reference implementation, arbitration, audit critic | DeepSeek `deepseek-v4-pro` (API) |
 | Early runs (seeds s1/s2) | Google Gemini `gemini-3.6-flash`, `gemini-3.5-flash` (API, free tier) |
-| Independent solvers (validation only, never see the reference) | Gemini 4 Neon, Gemini 4 Hydrogen, Claude Sonnet 5.5, each in Google Antigravity |
+| Hard-mode generation (19 of the 29 tasks, incl. the newer click tasks) | Gemini 4 Neon in Google Antigravity, reached through the `fileq:` backend (`taskmint/llm.py`): the factory writes each prompt to a queue folder and an Antigravity agent writes the answer back; same cache and logging as the API backends |
+| Fallback generation and single-call solve attempts | OpenRouter free tier: `nvidia/nemotron-3-ultra-550b-a55b:free`, `nvidia/nemotron-3.5-super-vl:free`; Groq free tier `openai/gpt-oss-120b` (4 early triage calls) |
+| Independent solvers (validation only, never see the reference) | Gemini 4 Neon, Gemini 4 Hydrogen, Gemini 4 Carbon, Claude Sonnet 5.5, Claude Opus 5.5, each in Google Antigravity |
+| Red team, rounds 9-12 | Gemini 4 Neon in Google Antigravity (`review/REDTEAM_R*.md`) |
 | Independent task reviewer (validation only) | Claude Opus 5.5 in Google Antigravity |
 | Independent red-team critique of the whole submission | Gemini 4 Neon (Extra High) in Google Antigravity (`review/CRITIQUE_R4.md`) |
 | Review fixes applied + re-verified | engineer with Claude Code; `taskmint recheck` + CI gates |
@@ -256,7 +259,7 @@ No model output is trusted without execution: every claim a task makes is checke
 
 ## 8. Limitations
 
-- Two target repositories (click, humanize). A third needs a `RepoConfig` entry and a check that its test suite
+- Single graded Track 1 repository (`pallets/click` 8.5.1, 15 clean-base tasks); 12 `python-humanize/humanize` 4.17.0 tasks (including 1 broken-draft variant) and 2 `click` broken-draft variants are kept in `extras/` as non-graded portability and draft-fixing demonstrations. A third needs a `RepoConfig` entry and a check that its test suite
   runs under the verifier's install rules (only the package's `*.py` files cross from the agent; data files come
   from the base checkout).
 - LLM-written specs can still carry ambiguity. The audit and blind solve reduce it but cannot prove its absence.
@@ -268,9 +271,9 @@ No model output is trusted without execution: every claim a task makes is checke
   below the partial-credit floor, but it makes these tasks easier than their parents.
 - `mutation_score` counts mutants killed by the feature tests alone. `mutation_score_with_regression` also
   runs the changed module's existing test file, which the verifier runs too (any P2P failure scores 0).
-- Difficulty is measured with independent solve attempts. There are nine attempts per task: three each from Gemini 4 Neon
-  (the first is the original blind solve), Gemini 4 Hydrogen and Claude Sonnet 5.5. Each attempt is a fresh agent
-  given only `instruction.md`.
+- Difficulty is measured with independent solve attempts, each a fresh agent given only `instruction.md`. Across
+  the 15 graded click tasks there are 54 attempts from 6 models (47 at 1.0): 4-11 per task on the five original
+  tasks, 1-2 on the newer ones (README, Independent solves).
   Nearly every attempt reaches 1.0 on the first five tasks, so they measure *easy*. Hard mode (reference patch
   across two or more modules) produced the first partial solves; the set still has few attempts per hard task.
   Solve attempts were graded on the Windows host against the host baseline suite; Harbor's Linux verifier grades
