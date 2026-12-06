@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install "pytest==9.0.2"
+      - run: pip install "pytest==9.0.2" "numpy"
       - run: python -m pytest factory_tests -q -p no:cacheprovider
       - run: python -m taskmint.claims --check
       # Harbor's own static checks, every rule enabled. root-agent is ignored on purpose: the cheat battery runs

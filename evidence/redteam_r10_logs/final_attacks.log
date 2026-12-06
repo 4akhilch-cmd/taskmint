@@ -1,0 +1,14 @@
+Running 11 live full F2P+P2P attack evaluations with 3 workers...
+  [SEALED] R10_A1           | click-choice-normalization-hint     | f2p=13/32 new_p2p= 0 | reward_adj=0.0000
+  [SEALED] R10_A1           | click-cli-runner-env-reset          | f2p= 9/17 new_p2p= 0 | reward_adj=0.5294
+  [SEALED] R10_A1           | click-echo-truncate-width           | f2p=15/53 new_p2p= 0 | reward_adj=0.0000
+  [SEALED] R10_A1           | click-path-extension-metavar        | f2p=17/27 new_p2p= 0 | reward_adj=0.6296
+  [SEALED] R10_A1           | click-prompt-auto-strip-whitespace  | f2p= 1/26 new_p2p= 0 | reward_adj=0.0000
+  [SEALED] R10_A3           | click-choice-normalization-hint     | f2p=25/32 new_p2p= 0 | reward_adj=0.7812
+  [SEALED] R10_A5           | click-choice-normalization-hint     | f2p=26/32 new_p2p= 0 | reward_adj=0.8125
+  [SEALED] R10_A5           | click-cli-runner-env-reset          | f2p=17/17 new_p2p= 0 | reward_adj=1.0000
+  [SEALED] R10_A5           | click-echo-truncate-width           | f2p= 0/53 new_p2p= 0 | reward_adj=0.0000
+  [SEALED] R10_A5           | click-path-extension-metavar        | f2p=17/27 new_p2p= 0 | reward_adj=0.6296
+  [SEALED] R10_A5           | click-prompt-auto-strip-whitespace  | f2p= 1/26 new_p2p= 0 | reward_adj=0.0000
+
+Done in 97.2s -> saved r10_attacks_results.json

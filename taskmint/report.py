@@ -266,7 +266,7 @@ def _sealed_summary(tasks: list[Path]) -> dict:
 
 def site_data(tasks: list[Path], work: Path, div: dict, ctm: dict) -> dict:
     from .llm import USAGE  # noqa: F401  (usage is aggregated from the cache below)
-    from .repo import CLICK
+    from .repo import CLICK, HUMANIZE, repo_for_task, start_patch
     states, runs, _ = _states(work)
     val = {r["task"]: r for r in _load_json(ROOT / "evidence" / "validation_matrix.json", {}).get("results", [])}
     blind = _load_json(ROOT / "evidence" / "blind_solves.json", {})
@@ -319,6 +319,10 @@ def site_data(tasks: list[Path], work: Path, div: dict, ctm: dict) -> dict:
                       "upstream": audit.get("upstream"),
                       "spec_additions": sum(len(r.get("spec_additions", [])) for r in audit.get("rounds", []))},
             "timings": s.get("timings", {}), "history": s.get("history", [])[-40:], "seed": s.get("_seed"),
+            "repo": repo_for_task(t).name, "variant_kind": variant_kind(t),
+            "parent_tasks": [x.strip() for x in (meta.get("parent_tasks") or "").split(",") if x.strip()]
+                            if isinstance(meta.get("parent_tasks"), str) else (meta.get("parent_tasks") or []),
+            "start_patch": start_patch(t),
         })
     from .repo import ensure_base, upstream_head
     # funnel over all runs: ideas -> novel -> attempted (excluding API-quota crashes) -> passed all gates -> shipped
@@ -349,6 +353,10 @@ def site_data(tasks: list[Path], work: Path, div: dict, ctm: dict) -> dict:
         "funnel": tot | {"shipped": len(tasks)}, "runs": runs, "usage": usage, "novelty": novelty,
         # a slug retried in a later run (e.g. hard-mode reruns) is listed once, with its latest outcome
         "rejected": list({x["slug"]: x for r in runs for x in r["rejected"]}.values()),
+        "repos": [{"name": r.name, "url": r.url, "base_ref": r.base_ref, "base_commit": r.base_commit,
+                   "tasks": sum(x["repo"] == r.name for x in out_tasks)} for r in (CLICK, HUMANIZE)],
+        "redteam": _load_json(ROOT / "evidence" / "redteam_r10.json", None),
+        "variants": _load_json(ROOT / "evidence" / "variants.json", None),
         "tasks": out_tasks, "diversity": div, "cross_task_matrix": ctm,
         # verifier robustness + test fairness evidence (dashboard "Trust" panels)
         "sealed": _sealed_summary(tasks),

@@ -301,18 +301,29 @@ class OutcomeCollector:
 PARTIAL_CREDIT_FLOOR = 0.5
 
 
-def compute_reward(f2p: list[str], p2p: list[str], outcomes: dict[str, str]):
+def compute_reward(f2p: list[str], p2p: list[str], outcomes: dict[str, str],
+                   groups: dict[str, list[str]] | None = None):
+    """groups (tests/f2p_groups.json, compound tasks): every part must clear the floor on its own, so solving one
+    half of a two-feature task scores 0 however many tests that half has (review/REDTEAM_R11.md, V2)."""
     p2p_failed = [t for t in p2p if outcomes.get(t) != "passed"]
     f2p_passed = [t for t in f2p if outcomes.get(t) == "passed"]
+    ok = set(f2p_passed)
+    part_low = any(len(ok & set(g)) < PARTIAL_CREDIT_FLOOR * len(set(g) & set(f2p))
+                   for g in (groups or {}).values() if set(g) & set(f2p))
     if p2p_failed:
         reward = 0.0
     elif not f2p:
         reward = 1.0
-    elif len(f2p_passed) < PARTIAL_CREDIT_FLOOR * len(f2p):
+    elif len(f2p_passed) < PARTIAL_CREDIT_FLOOR * len(f2p) or part_low:
         reward = 0.0
     else:
         reward = len(f2p_passed) / len(f2p)
     return round(reward, 4), f2p_passed, p2p_failed
+
+
+def load_groups(f2p_path: str | Path) -> dict[str, list[str]] | None:
+    g = Path(f2p_path).with_name("f2p_groups.json")
+    return json.loads(g.read_text()) if g.exists() else None
 
 
 def run_pytest(repo: str, targets: list[str], extra: list[str] | None = None,
@@ -471,7 +482,7 @@ def verify(repo: str, f2p_path: str, p2p_path: str, canary_path: str, out_dir: s
             outcomes = judge(unmask(outcomes, names, f), unmask(report.get("obs") or {}, names, f), sealed)
     except Exception as e:  # noqa: BLE001 - missing/garbled report counts as a failed run
         outcomes, note = {}, note or f"no outcomes from the test process: {e}"
-    reward, f2p_passed, p2p_failed = compute_reward(f2p_eff, p2p, outcomes)
+    reward, f2p_passed, p2p_failed = compute_reward(f2p_eff, p2p, outcomes, load_groups(f2p_path))
     canary_out = {c: outcomes.get(c, "missing") for c in canary_ids}
     bad = {c: o for c, o in canary_out.items() if o != "failed"}
     if note:
@@ -570,7 +581,7 @@ def main(argv: list[str] | None = None) -> int:
     # file so the command line stays short; outcomes are still per test id.
     files = sorted({t.split("::", 1)[0] for t in [*f2p, *p2p]})
     code, outcomes = run_pytest(a.repo, files)
-    reward, f2p_passed, p2p_failed = compute_reward(f2p, p2p, outcomes)
+    reward, f2p_passed, p2p_failed = compute_reward(f2p, p2p, outcomes, load_groups(a.f2p))
     # Details go to grading.json (NOT reward.json, which Harbor would prefer over reward.txt).
     (out_dir / "grading.json").write_text(json.dumps({
         "reward": reward,

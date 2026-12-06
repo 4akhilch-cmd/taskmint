@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-05 19:40:59",
- "solve_attempts": 59,
- "failed_hidden_tests": 2,
+ "generated_at": "2026-12-06 09:42:50",
+ "solve_attempts": 66,
+ "failed_hidden_tests": 4,
  "summary": {
-  "solver_bug": 2,
+  "solver_bug": 4,
   "overspecified_test": 0,
   "ambiguous_spec": 0,
   "untriaged": 0
@@ -20,13 +20,31 @@
     "evidence/calibration/hydrogen-1/click-choice-normalization-hint/solver.patch",
     "evidence/calibration/hydrogen-2/click-choice-normalization-hint/solver.patch"
    ],
-   "solve_attempts_total": 59,
+   "solve_attempts_total": 66,
    "triage": {
     "verdict": "solver_bug",
     "rule": "R5",
     "quote": "If the minimal distance is `> 2`, no suggestion is appended.",
     "explanation": "The implementation initializes `best_dist = 3` and only adds a suggestion when a distance `< 3` is found. However, it never checks that the final minimal distance is `<= 2`; if a distance of exactly 3 were mistakenly considered (e.g., due to an off\u2011by\u2011one error in the Levenshtein function), the code could still append a suggestion, violating R5. The hidden test expects no suggestion for a distance of 3, but the current logic does not enforce the `> 2` cutoff robustly.",
-    "judge": "groq:openai/gpt-oss-120b"
+    "judge": "gemini2:gemini-3.5-flash"
+   }
+  },
+  {
+   "task": "click-collect-errors-multi-usage",
+   "test": "tests/test_feature_collect_errors_multi_usage.py::test_r4_parser_recovery_unknown_fuzzy_and_bad_option_usage",
+   "failed_by": [
+    "neon-hard-1"
+   ],
+   "patches": [
+    "evidence/calibration/neon-hard-1/click-collect-errors-multi-usage/solver.patch"
+   ],
+   "solve_attempts_total": 66,
+   "triage": {
+    "verdict": "solver_bug",
+    "rule": "R4",
+    "quote": "Parser errors\u2014`NoSuchOption` (including fuzzy suggestions), `BadOptionUsage` (missing option argument(s) or unexpected `=value` on a flag), and `BadArgumentUsage` (partially supplied fixed-`nargs` argument)\u2014are recorded in left-to-right `argv` order without aborting parsing of subsequent tokens.",
+    "explanation": "In `_OptionParser._process_long_opt`, when an option receives an explicit `=value` that is invalid for a flag, the code records a `BadOptionUsage` error and returns without consuming the attached value (lines handling `elif explicit_value is not None`). This leaves the value token in the argument stream, which later triggers an extra\u2011argument `UsageError`. The hidden test expects only three errors (NoSuchOption, BadOptionUsage for `--flag=1`, BadOptionUsage for `--pair`), but the implementation produces an additional error, violating the specification.",
+    "judge": "gemini2:gemini-3.5-flash"
    }
   },
   {
@@ -40,13 +58,31 @@
     "evidence/calibration/nemotron-1/click-echo-truncate-width/solver.patch",
     "evidence/calibration/nsuper-1/click-echo-truncate-width/solver.patch"
    ],
-   "solve_attempts_total": 59,
+   "solve_attempts_total": 66,
    "triage": {
     "verdict": "solver_bug",
     "rule": "R3",
     "quote": "All escape sequences of a truncated line are kept, in their original order; the marker `...` is inserted immediately after the last retained visible character, before any escape sequences that follow it.",
     "explanation": "In _truncate_to_width the code appends ANSI segments as they are encountered before inserting the truncation marker. When a line exceeds max_width, the marker is added after the blue style start (an ANSI sequence) instead of before it, violating R3. The logic that adds \"...\" should insert it before any subsequent ANSI sequences, but the current implementation adds it after them.",
-    "judge": "groq:openai/gpt-oss-120b"
+    "judge": "gemini2:gemini-3.5-flash"
+   }
+  },
+  {
+   "task": "click-help-theme-sgr-wrapping",
+   "test": "tests/test_feature_help_theme_sgr_wrapping.py::test_r10_long_word_breaking_with_mid_word_style_changes",
+   "failed_by": [
+    "neon-hard-1"
+   ],
+   "patches": [
+    "evidence/calibration/neon-hard-1/click-help-theme-sgr-wrapping/solver.patch"
+   ],
+   "solve_attempts_total": 66,
+   "triage": {
+    "verdict": "solver_bug",
+    "rule": "R10",
+    "quote": "When a single word exceeds available visible width, `wrap_text` cuts only between visible characters\u2014never inside an ANSI escape\u2014closing active SGR with `\u001b[0m` at each break and reopening after `subsequent_indent`, without emitting empty or escape-only trailing lines.",
+    "explanation": "The agent's `_wrap_chunks` implementation in `src/click/_textwrap.py` is missing the `else` branch for `if cur_line:` that handles breaking a long word when the current line is empty. This causes long-word breaking (required by R10) to fail entirely for strings without whitespace, such as the test inputs `\u001b[31mab\u001b[0mcd` and `\u001b[31mab\u001b[1mcdef\u001b[0m`. The standard textwrap logic breaks overlong chunks by slicing them to fit the width, but the agent's code only handles flushing an existing `cur_line` and truncation via placeholder, not the case where a single chunk exceeds the line width on an empty line.",
+    "judge": "gemini2:gemini-3.5-flash"
    }
   }
  ],

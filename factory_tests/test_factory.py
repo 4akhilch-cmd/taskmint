@@ -208,7 +208,9 @@ def test_seal_moves_every_literal_out_of_the_sandbox():
     src = ('import click\n\n\ndef test_x():\n    out = click.style("hi", fg="red")\n'
            '    assert out == "\x1b[31mhi\x1b[0m"\n    assert len(out) == 11\n')
     sandbox, sites, n_open = seal_source(src)
-    assert n_open == 0 and len(sites) == 1  # back-to-back asserts on `out`: one site, one shared value
+    # back-to-back asserts on `out`: one site, one shared value; the end-of-test marker stays a separate site
+    assert n_open == 0 and len(sites) == 2 and sites[1] == "True"
+    assert sandbox.rstrip().endswith("_tm.obs(1, ())")
     assert "\x1b[31mhi" not in sandbox and "11" not in sandbox  # expectations live only in sealed.json
     assert "_tm.obs(0, (out, len(out)))" in sandbox
 
@@ -436,3 +438,32 @@ def test_seal_pads_runner_result_shapes():
     shapes = {ln.split(",", 1)[1] for ln in out.splitlines() if "_tm.obs(" in ln}
     assert len(shapes) == 1, shapes
     assert any("'bad' in __v[" in e for e in sites.values())
+
+
+def test_end_marker_is_never_merged_or_skipped():
+    """review/REDTEAM_R11.md P5b + A5-pad: the end-of-test marker was merged into a final check, so (a) a test
+    ending on a check looked different from one ending on an open assert, and (b) when that check failed at build
+    time its line (the def line) was skipped and the whole test lost its marker: an empty, unjudged sequence."""
+    from taskmint.seal import seal_source
+    src = ("def test_a():\n    x = f()\n    assert x == 1\n\n\n"
+           "def test_b():\n    for i in g():\n        assert i\n")
+    lines: dict = {}
+    sandbox, sites, _ = seal_source(src, lines=lines)
+    assert sandbox.count(", ())") == 2  # both tests end on their own empty marker
+    marks = [k for k, v in sites.items() if v == "True"]
+    assert len(marks) == 2 and all(lines[k] == [] for k in marks)
+    def_lines = {1, 6}
+    sandbox2, sites2, _ = seal_source(src, skip={3}, lines={})  # the check in test_a failed at build time
+    assert sandbox2.count(", ())") == 2 and not def_lines & {3}
+
+
+def test_compound_parts_must_each_clear_the_floor():
+    """review/REDTEAM_R11.md V2: one feature of a two-feature task (the larger half) used to score 0.76."""
+    from taskmint.grader import compute_reward
+    g = {"a": [f"t.py::test_a{i}" for i in range(17)], "b": [f"t.py::test_b{i}" for i in range(53)]}
+    f2p = g["a"] + g["b"]
+    assert compute_reward(f2p, [], {t: "passed" for t in g["b"]})[0] == 0.7571  # no groups: old behaviour
+    assert compute_reward(f2p, [], {t: "passed" for t in g["b"]}, g)[0] == 0.0
+    assert compute_reward(f2p, [], {t: "passed" for t in f2p}, g)[0] == 1.0
+    almost = {t: "passed" for t in g["b"] + g["a"][:9]}
+    assert compute_reward(f2p, [], almost, g)[0] == round(62 / 70, 4)

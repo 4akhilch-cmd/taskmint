@@ -229,7 +229,10 @@ def _merge_adjacent(tree: ast.AST, sites: dict[int, str], lines: dict[int, list[
             for st in body:
                 a = _obs_call(out[-1]) if out else None
                 b = _obs_call(st)
-                if a and b:
+                # an end-of-test marker (empty observation) always stays its own site: merged into the last
+                # check it would (a) mark which tests end on a check, a shape side channel, and (b) share that
+                # check's line, so a failing check at build time dropped the marker too (review/REDTEAM_R11.md)
+                if a and b and b[1] and a[1]:
                     (sa, pa), (sb, pb) = a, b
                     mapping = {}
                     for i, p in enumerate(pb):
@@ -569,6 +572,7 @@ def seal_source(src: str, start_site: int = 0, skip: set[int] | None = None,
             # reached only if the whole test body ran: a test with no literal check still cannot pass on a
             # rewritten report alone, and a test that stops early hits a different sequence
             site = new_site("True", fn.lineno)
+            lines[site] = []  # never a line build_p2p can skip: every passing test must reach its marker
             fn.body.append(ast.Expr(ast.Call(
                 func=ast.Attribute(value=ast.Name(id="_tm", ctx=ast.Load()), attr="obs", ctx=ast.Load()),
                 args=[ast.Constant(site), ast.Tuple(elts=[], ctx=ast.Load())], keywords=[])))
@@ -805,6 +809,9 @@ def build_p2p(out: Path, p2p: list[str], cfg=None) -> dict:
     # that test's checks into observations nobody judges (review/REDTEAM_R10.md, P5a)
     give_up |= {t.split("::", 1)[0] for t in all_p2p if t not in seqs}
     seqs = {nid: q for nid, q in seqs.items() if nid.split("::", 1)[0] not in give_up}
+    empty = sorted(nid for nid, q in seqs.items() if not q)
+    if empty:  # a passing test with end marks always records at least its marker
+        raise RuntimeError(f"{len(empty)} sealed regression tests have an empty sequence, e.g. {empty[:3]}")
     sealed_files = {rel: (wt / rel).read_text(encoding="utf-8") for rel in files if rel not in give_up}
     sites = {k: v for k, v in sites.items() if site_file.get(k) in sealed_files}
     still = [t for t in p2p if outs.get(t) != "passed"]

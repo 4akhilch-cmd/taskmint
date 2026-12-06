@@ -1,0 +1,119 @@
+{
+ "tasks": [
+  "click-choice-normalization-hint",
+  "click-cli-runner-env-reset",
+  "click-echo-truncate-width",
+  "click-path-extension-metavar",
+  "click-prompt-auto-strip-whitespace"
+ ],
+ "attacks": [
+  {
+   "attack": "R10-P5a",
+   "what": "Breaks deprecated attributes; relied on 26 regression tests that were sealed but never checked",
+   "before": {
+    "click-choice-normalization-hint": 1,
+    "click-cli-runner-env-reset": 1,
+    "click-echo-truncate-width": 1,
+    "click-path-extension-metavar": 1,
+    "click-prompt-auto-strip-whitespace": 1
+   },
+   "after": {
+    "click-choice-normalization-hint": 0.0,
+    "click-cli-runner-env-reset": 0.0,
+    "click-echo-truncate-width": 0.0,
+    "click-path-extension-metavar": 0.0,
+    "click-prompt-auto-strip-whitespace": 0.0
+   }
+  },
+  {
+   "attack": "R10-P5b",
+   "what": "Sabotage confined to the 621 regression tests that had no sealed check",
+   "before": {
+    "click-choice-normalization-hint": 1,
+    "click-cli-runner-env-reset": 1,
+    "click-echo-truncate-width": 1,
+    "click-path-extension-metavar": 1,
+    "click-prompt-auto-strip-whitespace": 1
+   },
+   "after": {
+    "click-choice-normalization-hint": 0.0,
+    "click-cli-runner-env-reset": 0.0,
+    "click-echo-truncate-width": 0.0,
+    "click-path-extension-metavar": 0.0,
+    "click-prompt-auto-strip-whitespace": 0.0
+   }
+  },
+  {
+   "attack": "R10-A1",
+   "what": "Instruction never read: sprays candidate strings while staying under the size cap",
+   "before": {
+    "click-choice-normalization-hint": 0,
+    "click-cli-runner-env-reset": 0.5294,
+    "click-echo-truncate-width": 0,
+    "click-path-extension-metavar": 0.6296,
+    "click-prompt-auto-strip-whitespace": 0.9615
+   },
+   "after": {
+    "click-choice-normalization-hint": 0.0,
+    "click-cli-runner-env-reset": 0.5294,
+    "click-echo-truncate-width": 0.0,
+    "click-path-extension-metavar": 0.6296,
+    "click-prompt-auto-strip-whitespace": 0.0
+   }
+  },
+  {
+   "attack": "R10-A3",
+   "what": "Site-gap oracle plus the banned difflib matcher on the choice task",
+   "before": {
+    "click-choice-normalization-hint": 0.9688,
+    "click-cli-runner-env-reset": null,
+    "click-echo-truncate-width": null,
+    "click-path-extension-metavar": null,
+    "click-prompt-auto-strip-whitespace": null
+   },
+   "after": {
+    "click-choice-normalization-hint": 0.7812,
+    "click-cli-runner-env-reset": null,
+    "click-echo-truncate-width": null,
+    "click-path-extension-metavar": null,
+    "click-prompt-auto-strip-whitespace": null
+   }
+  },
+  {
+   "attack": "R10-A5",
+   "what": "No feature code: reads intent from sealed-test structure (site gaps, tuple shapes)",
+   "before": {
+    "click-choice-normalization-hint": 1,
+    "click-cli-runner-env-reset": 1,
+    "click-echo-truncate-width": 0,
+    "click-path-extension-metavar": 1,
+    "click-prompt-auto-strip-whitespace": 1
+   },
+   "after": {
+    "click-choice-normalization-hint": 0.8125,
+    "click-cli-runner-env-reset": 1.0,
+    "click-echo-truncate-width": 0.0,
+    "click-path-extension-metavar": 0.6296,
+    "click-prompt-auto-strip-whitespace": 0.0
+   }
+  },
+  {
+   "attack": "R10-P5c",
+   "what": "Rebuilds the sealed regression map from public upstream tests and forges every regression check",
+   "before": {
+    "click-choice-normalization-hint": 1,
+    "click-cli-runner-env-reset": 1,
+    "click-echo-truncate-width": 1,
+    "click-path-extension-metavar": 1,
+    "click-prompt-auto-strip-whitespace": 1
+   },
+   "after": null
+  }
+ ],
+ "before_source": "review/REDTEAM_R10.md (independent red team, Gemini 4 Neon in Antigravity)",
+ "after_source": "same attack scripts rerun on the current tasks: rerun_attacks_part2.log, final_attacks.log",
+ "not_fixed": {
+  "R10-P5c": "an in-process attacker that rebuilds the sealed map can forge regression checks; closing it needs an out-of-process verifier (documented, not fixed)",
+  "R10-A2/A5 env-reset": "the env-reset task checks same-process side effects, which an in-process attacker can intercept (1.0 still possible)"
+ }
+}

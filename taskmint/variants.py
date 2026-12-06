@@ -186,7 +186,13 @@ def minimal_mutant(orig: str, mutated: str) -> str | None:
     return None
 
 
-def buggy_draft(parent: Path, out: Path, lo: float = 0.1, hi: float = 0.8, max_mutants: int = 60) -> Path:
+# A WIP must start below the partial-credit floor (grader.PARTIAL_CREDIT_FLOOR = 0.5): otherwise undoing the broken
+# line, or any edit that only repairs regressions, already scores (review/REDTEAM_R11.md, V1). Mutants that only
+# delete a statement or return None are skipped: the bug should be a wrong decision, not a missing line.
+WIP_SKIP_OPS = {"return_none", "drop_stmt"}
+
+
+def buggy_draft(parent: Path, out: Path, lo: float = 0.55, hi: float = 0.95, max_mutants: int = 60) -> Path:
     from .mutate import added_lines_from_patch, enumerate_mutants
     cfg = repo_for_task(parent)
     gold = reference_patch(parent)
@@ -198,6 +204,10 @@ def buggy_draft(parent: Path, out: Path, lo: float = 0.1, hi: float = 0.8, max_m
     git(["add", "-A"], wt)
     git(["-c", "user.email=v@x", "-c", "user.name=v", "commit", "-qm", "reference"], wt)
     _w(wt / rel, feat.read_text(encoding="utf-8"))
+    p2p_list = json.loads((parent / "tests" / "pass_to_pass.json").read_text(encoding="utf-8"))
+    p2p_files = sorted({t.split("::", 1)[0] for t in p2p_list})
+    ref_out = outcomes(wt, cfg, p2p_files)
+    p2p_ref = [t for t in p2p_list if ref_out.get(t) == "passed"]  # on this platform, with the reference
     chosen = None
     tried = 0
     for f_rel, lines in sorted(added_lines_from_patch(gold).items()):
@@ -216,9 +226,16 @@ def buggy_draft(parent: Path, out: Path, lo: float = 0.1, hi: float = 0.8, max_m
             o = outcomes(wt, cfg, [rel])
             _w(p, orig)
             failing = len(f2p) - _count(o, f2p)
-            if lo <= failing / len(f2p) <= hi:
-                chosen = (m, failing, small)
-                break
+            if m.operator in WIP_SKIP_OPS or not lo <= failing / len(f2p) <= hi:
+                continue
+            _w(p, small)
+            p2p_now = outcomes(wt, cfg, p2p_files)
+            _w(p, orig)
+            broken = sorted(t for t in p2p_ref if p2p_now.get(t) != "passed")
+            if broken:  # the draft must not break the library elsewhere: then a revert would look like progress
+                continue
+            chosen = (m, failing, small)
+            break
         if chosen:
             break
     if not chosen:
@@ -289,6 +306,19 @@ def merge_tests(a: str, b: str) -> str:
     return f"{head}{strip(a)}\n\n\n# ---- Part 2 ----\n\n{strip(b)}\n"
 
 
+def f2p_groups(f2p: list[str], ta: Path, tb: Path) -> dict[str, list[str]]:
+    """Which merged tests belong to which parent (by test function name): the grader makes each part clear the
+    partial-credit floor on its own (review/REDTEAM_R11.md, V2)."""
+    fn = lambda i: i.split("::", 1)[1]
+    out = {}
+    for t in (ta, tb):
+        names = {fn(i) for i in _f2p(t)}
+        out[t.name] = [i for i in f2p if fn(i) in names]
+    if sum(map(len, out.values())) != len(f2p):
+        raise RuntimeError("merged tests do not split cleanly between the two parents")
+    return out
+
+
 def compound(ta: Path, tb: Path, out: Path) -> Path:
     cfg = repo_for_task(ta)
     if repo_for_task(tb).name != cfg.name:
@@ -329,6 +359,7 @@ def compound(ta: Path, tb: Path, out: Path) -> Path:
     shutil.rmtree(d / "tests" / "feature")
     _w(d / "tests" / "feature" / fname, merged)
     _w(d / "tests" / "fail_to_pass.json", json.dumps(f2p, indent=1) + "\n")
+    _w(d / "tests" / "f2p_groups.json", json.dumps(f2p_groups(f2p, ta, tb), indent=1) + "\n")
     _w(d / "solution" / "solution.patch", both)
     ia, ib = ((t / "instruction.md").read_text(encoding="utf-8") for t in (ta, tb))
     ta_title, ra = ia.split("\n", 1)
