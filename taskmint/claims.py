@@ -99,7 +99,7 @@ def _earlier_row(res: dict, tasks: list[str]) -> str:
 def build() -> dict[str, str]:
     vm = _j(EV / "validation_matrix.json", {"results": []})
     res = {r["task"]: r for r in vm["results"]}
-    tasks = sorted(res)
+    tasks = sorted(t for t in res if (ROOT / "tasks" / t).is_dir())  # graded set only (extras/ is not graded)
     mut = {t: _j(EV / "mutation" / f"{t}.json", {}) for t in tasks}
     ctm = _j(EV / "cross_task_matrix.json", {})
     funnel = _j(EV / "funnel.json", {})
@@ -169,7 +169,8 @@ def build() -> dict[str, str]:
     fn = (funnel or {}).get("funnel") or {}
     if fn:
         rows.append(("Selection funnel", f"{fn.get('candidates')} ideas -> {fn.get('novel')} novel -> {fn.get('attempted')} attempted"
-                     f" -> {fn.get('passed_gates')} passed every gate unattended -> {fn.get('shipped')} shipped after repair and review"))
+                     f" -> {fn.get('passed_gates')} passed every gate unattended -> {fn.get('shipped')} shipped after repair and review"
+                     f" (whole factory, both repositories; the graded set here is the click tasks that start from the clean commit)"))
     glance = "| | |\n|---|---|\n" + "\n".join(f"| {a} | {b} |" for a, b in rows)
 
     trows = ["| Task | Axis | F2P | Mutation | nop / oracle | Cheats blocked | Solve attempts at 1.0 | Difficulty (measured) |",
@@ -216,7 +217,7 @@ def build() -> dict[str, str]:
 
 def _scorecard_row() -> str:
     sc = _j(EV / "diversity.json", {}).get("scorecard")
-    var = _j(EV / "variants.json", {})
+    var = {k: v for k, v in _j(EV / "variants.json", {}).items() if (ROOT / "tasks" / k).is_dir()}  # graded set
     if not sc:
         return "-"
     g, a = sc["greenfield"], sc["all"]
@@ -227,7 +228,7 @@ def _scorecard_row() -> str:
     return (f"Vendi score (effective number of distinct tasks) over reference-patch code properties "
             f"**{g['vendi_code_properties']}** for {g['tasks']} generated tasks -> **{a['vendi_code_properties']}** "
             f"with {len(var)} derived variants ({', '.join(f'{n} {k}' for k, n in sorted(kinds.items()))}); "
-            f"task taxonomy {g['vendi_taxonomy']} -> {a['vendi_taxonomy']}; {len(a['repos'])} repositories, "
+            f"task taxonomy {g['vendi_taxonomy']} -> {a['vendi_taxonomy']}; {len(a['repos'])} {'repository' if len(a['repos']) == 1 else 'repositories'}, "
             f"{a['axes']} feature areas, {a['distinct_code_properties']} distinct code properties; "
             f"every variant re-verified: sealed = plain grading on {clean}/{len(var)}")
 

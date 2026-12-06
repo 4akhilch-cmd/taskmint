@@ -1,0 +1,1148 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..dfe3b0d 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -38,6 +38,7 @@ from .exceptions import NoSuchCommand as NoSuchCommand
+ from .exceptions import NoSuchOption as NoSuchOption
+ from .exceptions import UsageError as UsageError
+ from .formatting import HelpFormatter as HelpFormatter
++from .formatting import HelpTheme as HelpTheme
+ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
+ from .termui import clear as clear
+diff --git a/src/click/_textwrap.py b/src/click/_textwrap.py
+index 82840f2..617acf8 100644
+--- a/src/click/_textwrap.py
++++ b/src/click/_textwrap.py
+@@ -1,12 +1,226 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import re
+ import textwrap
+ from contextlib import contextmanager
+ 
+ from ._compat import _ansi_re
++from ._compat import strip_ansi
+ from ._compat import term_len
+ 
++_sgr_re = re.compile(r"\033\[([0-9;:]*)m")
++
++_ATTR_CODES = frozenset({1, 2, 3, 4, 5, 6, 7, 8, 9, 53})
++_RESET_ONLY_CODES = frozenset({0, 22, 23, 24, 25, 27, 28, 29, 39, 49, 55})
++
++
++def _is_reset_only_sgr(seq: str) -> bool:
++    m = _sgr_re.fullmatch(seq)
++    if m is None:
++        return False
++    params = m.group(1)
++    if params == "":
++        return True
++    if ":" in params:
++        return False
++    return all(
++        (0 if p == "" else int(p)) in _RESET_ONLY_CODES for p in params.split(";")
++    )
++
++
++class _SGRState:
++    __slots__ = ("attrs", "fg", "bg")
++
++    def __init__(self) -> None:
++        self.attrs: set[int] = set()
++        self.fg: str | None = None
++        self.bg: str | None = None
++
++    def reset(self) -> None:
++        self.attrs.clear()
++        self.fg = None
++        self.bg = None
++
++    def is_active(self) -> bool:
++        return bool(self.attrs or self.fg is not None or self.bg is not None)
++
++    def to_sequence(self) -> str:
++        if not self.is_active():
++            return ""
++        parts: list[str] = [str(a) for a in sorted(self.attrs)]
++        if self.fg is not None:
++            parts.append(self.fg)
++        if self.bg is not None:
++            parts.append(self.bg)
++        return f"\x1b[{';'.join(parts)}m"
++
++    def feed_sequence(self, seq: str) -> bool:
++        """Feed one CSI sequence. Returns True if it was an SGR sequence,
++        False if it was a non-SGR CSI sequence.
++        """
++        m = _sgr_re.fullmatch(seq)
++        if m is None:
++            return False
++
++        params = m.group(1)
++        if params == "":
++            self.reset()
++            return True
++
++        parts = params.split(";")
++        i = 0
++        n = len(parts)
++        while i < n:
++            tok = parts[i]
++            if ":" in tok:
++                head = tok.split(":", 1)[0]
++                if head == "38":
++                    self.fg = tok
++                elif head == "48":
++                    self.bg = tok
++                i += 1
++                continue
++
++            code = 0 if tok == "" else int(tok)
++
++            if code == 38:
++                if i + 1 < n and ":" not in parts[i + 1]:
++                    mode = 0 if parts[i + 1] == "" else int(parts[i + 1])
++                    if mode == 5 and i + 2 < n and ":" not in parts[i + 2]:
++                        c = 0 if parts[i + 2] == "" else int(parts[i + 2])
++                        self.fg = f"38;5;{c}"
++                        i += 3
++                        continue
++                    if (
++                        mode == 2
++                        and i + 4 < n
++                        and ":" not in parts[i + 2]
++                        and ":" not in parts[i + 3]
++                        and ":" not in parts[i + 4]
++                    ):
++                        r = 0 if parts[i + 2] == "" else int(parts[i + 2])
++                        g = 0 if parts[i + 3] == "" else int(parts[i + 3])
++                        b = 0 if parts[i + 4] == "" else int(parts[i + 4])
++                        self.fg = f"38;2;{r};{g};{b}"
++                        i += 5
++                        continue
++                i += 1
++                continue
++
++            if code == 48:
++                if i + 1 < n and ":" not in parts[i + 1]:
++                    mode = 0 if parts[i + 1] == "" else int(parts[i + 1])
++                    if mode == 5 and i + 2 < n and ":" not in parts[i + 2]:
++                        c = 0 if parts[i + 2] == "" else int(parts[i + 2])
++                        self.bg = f"48;5;{c}"
++                        i += 3
++                        continue
++                    if (
++                        mode == 2
++                        and i + 4 < n
++                        and ":" not in parts[i + 2]
++                        and ":" not in parts[i + 3]
++                        and ":" not in parts[i + 4]
++                    ):
++                        r = 0 if parts[i + 2] == "" else int(parts[i + 2])
++                        g = 0 if parts[i + 3] == "" else int(parts[i + 3])
++                        b = 0 if parts[i + 4] == "" else int(parts[i + 4])
++                        self.bg = f"48;2;{r};{g};{b}"
++                        i += 5
++                        continue
++                i += 1
++                continue
++
++            if code == 0:
++                self.reset()
++            elif code in _ATTR_CODES:
++                self.attrs.add(code)
++            elif code == 22:
++                self.attrs.discard(1)
++                self.attrs.discard(2)
++            elif code == 23:
++                self.attrs.discard(3)
++            elif code == 24:
++                self.attrs.discard(4)
++            elif code == 25:
++                self.attrs.discard(5)
++                self.attrs.discard(6)
++            elif code == 27:
++                self.attrs.discard(7)
++            elif code == 28:
++                self.attrs.discard(8)
++            elif code == 29:
++                self.attrs.discard(9)
++            elif code == 55:
++                self.attrs.discard(53)
++            elif (30 <= code <= 37) or (90 <= code <= 97):
++                self.fg = str(code)
++            elif code == 39:
++                self.fg = None
++            elif (40 <= code <= 47) or (100 <= code <= 107):
++                self.bg = str(code)
++            elif code == 49:
++                self.bg = None
++
++            i += 1
++
++        return True
++
++    def feed_text(self, text: str, non_sgr_out: list[str] | None = None) -> None:
++        for m in _ansi_re.finditer(text):
++            seq = m.group(0)
++            if not self.feed_sequence(seq) and non_sgr_out is not None:
++                non_sgr_out.append(seq)
++
++
++class _StyledChar:
++    __slots__ = ("prefix", "ch", "suffix")
++
++    def __init__(self, prefix: str, ch: str, suffix: str = "") -> None:
++        self.prefix = prefix
++        self.ch = ch
++        self.suffix = suffix
++
++    def render(self) -> str:
++        return f"{self.prefix}{self.ch}{self.suffix}"
++
++
++def _extract_styled_chars(text: str) -> tuple[list[_StyledChar], list[str]]:
++    chars: list[_StyledChar] = []
++    pending: list[str] = []
++    i = 0
++    end = len(text)
++
++    while i < end:
++        m = _ansi_re.match(text, i)
++        if m is not None:
++            pending.append(m.group(0))
++            i = m.end()
++            continue
++
++        if chars and pending:
++            k = 0
++            while k < len(pending) and _is_reset_only_sgr(pending[k]):
++                k += 1
++            if k:
++                chars[-1].suffix += "".join(pending[:k])
++                del pending[:k]
++
++        chars.append(_StyledChar("".join(pending), text[i]))
++        pending.clear()
++        i += 1
++
++    if chars and pending:
++        chars[-1].suffix += "".join(pending)
++        pending.clear()
++
++    return chars, pending
++
++
++def _is_ws_chunk(chunk: list[_StyledChar]) -> bool:
++    return all(sc.ch.strip() == "" for sc in chunk)
++
+ 
+ def _truncate_visible(text: str, n: int) -> str:
+     """Return the longest prefix of ``text`` containing at most ``n`` visible
+@@ -37,12 +251,7 @@ def _truncate_visible(text: str, n: int) -> str:
+ 
+ class TextWrapper(textwrap.TextWrapper):
+     """``textwrap.TextWrapper`` variant that measures widths by visible
+-    character count.
+-
+-    ANSI escape sequences embedded in chunks, indents, or the placeholder are
+-    excluded from the width budget. Without this, styled help text (a styled
+-    ``Usage:`` prefix, a colorized option name, ...) would be wrapped earlier
+-    than its visible length warrants and tokens would split mid-word.
++    character count and preserves active SGR state across line breaks.
+     """
+ 
+     def _handle_long_word(
+@@ -63,21 +272,189 @@ class TextWrapper(textwrap.TextWrapper):
+         elif not cur_line:
+             cur_line.append(reversed_chunks.pop())
+ 
+-    def _wrap_chunks(self, chunks: list[str]) -> list[str]:
+-        """Wrap chunks counting widths in visible characters.
++    def wrap(self, text: str) -> list[str]:
++        if "\x1b[" not in text:
++            return super().wrap(text)
++        return self._wrap_sgr(text, _SGRState(), has_following_break=False)
++
++    def fill(self, text: str) -> str:
++        if "\x1b[" not in text:
++            return super().fill(text)
++        return "\n".join(self._wrap_sgr(text, _SGRState(), has_following_break=False))
++
++    def _fill_with_sgr(
++        self, text: str, sgr_state: _SGRState, has_following_break: bool = False
++    ) -> str:
++        if "\x1b[" not in text and not sgr_state.is_active():
++            return super().fill(text)
++        return "\n".join(
++            self._wrap_sgr(text, sgr_state, has_following_break=has_following_break)
++        )
++
++    def _wrap_sgr(
++        self,
++        text: str,
++        sgr_state: _SGRState,
++        has_following_break: bool = False,
++    ) -> list[str]:
++        if self.width <= 0:
++            raise ValueError(f"invalid width {self.width!r} (must be > 0)")
++        if self.max_lines is not None:
++            if self.max_lines > 1:
++                indent = self.subsequent_indent
++            else:
++                indent = self.initial_indent
++            if term_len(indent) + term_len(self.placeholder.lstrip()) > self.width:
++                raise ValueError("placeholder too large for max width")
+ 
+-        Mirrors the algorithm of :meth:`textwrap.TextWrapper._wrap_chunks`
+-        with every width measurement routed through
+-        :func:`click._compat.term_len` instead of :func:`len`, so ANSI escape
+-        bytes in chunks, indents, or the placeholder do not inflate the count.
++        if self.expand_tabs:
++            text = text.expandtabs(self.tabsize)
++
++        chars, orphan_escapes = _extract_styled_chars(text)
++        if not chars:
++            for seq in orphan_escapes:
++                sgr_state.feed_sequence(seq)
++            return []
++
++        if self.replace_whitespace:
++            for sc in chars:
++                sc.ch = sc.ch.translate(self.unicode_whitespace_trans)
++
++        plain = "".join(sc.ch for sc in chars)
++        plain_chunks = super()._split(plain)
++        if self.fix_sentence_endings:
++            # Map sentence-ending double spaces if enabled.
++            styled_chunks_tmp: list[list[_StyledChar]] = []
++            pos = 0
++            for pc in plain_chunks:
++                L = len(pc)
++                styled_chunks_tmp.append(chars[pos : pos + L])
++                pos += L
++            chunks = styled_chunks_tmp
++        else:
++            chunks = []
++            pos = 0
++            for pc in plain_chunks:
++                L = len(pc)
++                chunks.append(chars[pos : pos + L])
++                pos += L
+ 
+-        .. seealso::
+-            :class:`textwrap.TextWrapper` in the Python standard library documentation:
+-            https://docs.python.org/3/library/textwrap.html#textwrap.TextWrapper
++        chunks.reverse()
+ 
+-            Reference implementation in CPython:
+-            https://github.com/python/cpython/blob/main/Lib/textwrap.py
+-        """
++        lines: list[str] = []
++        pending_non_sgr: list[str] = []
++
++        def _feed_chunk_dropped(chunk: list[_StyledChar]) -> None:
++            for sc in chunk:
++                if sc.prefix:
++                    sgr_state.feed_text(sc.prefix, pending_non_sgr)
++                if sc.suffix:
++                    sgr_state.feed_text(sc.suffix, pending_non_sgr)
++
++        def _has_more_visible_chunks() -> bool:
++            if not chunks:
++                return False
++            if not self.drop_whitespace:
++                return True
++            return any(not _is_ws_chunk(c) for c in chunks)
++
++        while chunks:
++            cur_line: list[list[_StyledChar]] = []
++            cur_len = 0
++
++            indent = self.subsequent_indent if lines else self.initial_indent
++            width = self.width - term_len(indent)
++
++            if self.drop_whitespace and _is_ws_chunk(chunks[-1]) and lines:
++                _feed_chunk_dropped(chunks.pop())
++                if not chunks:
++                    break
++
++            while chunks:
++                n = len(chunks[-1])
++                if cur_len + n <= width:
++                    cur_line.append(chunks.pop())
++                    cur_len += n
++                else:
++                    break
++
++            if chunks and len(chunks[-1]) > width:
++                space_left = max(width - cur_len, 1)
++                if self.break_long_words:
++                    last = chunks[-1]
++                    cur_line.append(last[:space_left])
++                    chunks[-1] = last[space_left:]
++                    cur_len += space_left
++                elif not cur_line:
++                    popped = chunks.pop()
++                    cur_line.append(popped)
++                    cur_len += len(popped)
++
++            dropped_trailing: list[_StyledChar] | None = None
++            if self.drop_whitespace and cur_line and _is_ws_chunk(cur_line[-1]):
++                dropped_trailing = cur_line.pop()
++                cur_len -= len(dropped_trailing)
++
++            if not cur_line:
++                if dropped_trailing is not None:
++                    _feed_chunk_dropped(dropped_trailing)
++                continue
++
++            # Check if remaining chunks are exclusively droppable trailing whitespace.
++            trailing_rest: list[list[_StyledChar]] = []
++            if chunks and self.drop_whitespace and not _has_more_visible_chunks():
++                while chunks:
++                    trailing_rest.append(chunks.pop())
++
++            more_lines_in_par = bool(chunks)
++            has_break_after = more_lines_in_par or has_following_break
++
++            line_start_sgr = sgr_state.to_sequence()
++
++            for chunk in cur_line:
++                for sc in chunk:
++                    if sc.prefix:
++                        sgr_state.feed_text(sc.prefix)
++                    if sc.suffix:
++                        sgr_state.feed_text(sc.suffix)
++
++            body_parts: list[str] = []
++            if pending_non_sgr:
++                body_parts.extend(pending_non_sgr)
++                pending_non_sgr.clear()
++            for chunk in cur_line:
++                for sc in chunk:
++                    body_parts.append(sc.render())
++
++            if not more_lines_in_par:
++                # End of this paragraph: preserve any escapes attached to dropped
++                # trailing whitespace (e.g. closing \x1b[0m after a trailing space).
++                extra_ws_chunks: list[list[_StyledChar]] = []
++                if dropped_trailing is not None:
++                    extra_ws_chunks.append(dropped_trailing)
++                extra_ws_chunks.extend(trailing_rest)
++
++                for ws_chunk in extra_ws_chunks:
++                    for sc in ws_chunk:
++                        esc = f"{sc.prefix}{sc.suffix}"
++                        if esc:
++                            sgr_state.feed_text(esc)
++                            body_parts.append(esc)
++
++                close_sgr = (
++                    "\x1b[0m" if (has_following_break and sgr_state.is_active()) else ""
++                )
++            else:
++                close_sgr = "\x1b[0m" if sgr_state.is_active() else ""
++                if dropped_trailing is not None:
++                    _feed_chunk_dropped(dropped_trailing)
++
++            lines.append(f"{indent}{line_start_sgr}{''.join(body_parts)}{close_sgr}")
++
++        return lines
++
++    def _wrap_chunks(self, chunks: list[str]) -> list[str]:
++        """Wrap chunks counting widths in visible characters."""
+         lines: list[str] = []
+         if self.width <= 0:
+             raise ValueError(f"invalid width {self.width!r} (must be > 0)")
+@@ -174,15 +551,38 @@ class TextWrapper(textwrap.TextWrapper):
+             self.initial_indent = old_initial_indent
+             self.subsequent_indent = old_subsequent_indent
+ 
+-    def indent_only(self, text: str) -> str:
++    def indent_only(
++        self,
++        text: str,
++        sgr_state: _SGRState | None = None,
++        has_following_break: bool = False,
++    ) -> str:
++        if "\x1b[" not in text and (sgr_state is None or not sgr_state.is_active()):
++            rv = []
++            for idx, line in enumerate(text.splitlines()):
++                if not line:
++                    rv.append("")
++                    continue
++                indent = self.initial_indent if idx == 0 else self.subsequent_indent
++                rv.append(f"{indent}{line}")
++            return "\n".join(rv)
++
++        if sgr_state is None:
++            sgr_state = _SGRState()
++
++        raw_lines = text.splitlines()
+         rv = []
+-
+-        for idx, line in enumerate(text.splitlines()):
+-            indent = self.initial_indent
+-
+-            if idx > 0:
+-                indent = self.subsequent_indent
+-
+-            rv.append(f"{indent}{line}")
++        for idx, line in enumerate(raw_lines):
++            if not strip_ansi(line).strip():
++                sgr_state.feed_text(line)
++                rv.append("")
++                continue
++
++            indent = self.initial_indent if idx == 0 else self.subsequent_indent
++            reopen = sgr_state.to_sequence()
++            sgr_state.feed_text(line)
++            has_break_after = (idx < len(raw_lines) - 1) or has_following_break
++            close = "\x1b[0m" if (has_break_after and sgr_state.is_active()) else ""
++            rv.append(f"{indent}{reopen}{line}{close}")
+ 
+         return "\n".join(rv)
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..79a38d7 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -21,6 +21,7 @@ from itertools import repeat
+ from types import TracebackType
+ 
+ from . import types
++from ._compat import term_len
+ from ._utils import FLAG_NEEDS_VALUE
+ from ._utils import UNSET
+ from .exceptions import Abort
+@@ -31,7 +32,9 @@ from .exceptions import MissingParameter
+ from .exceptions import NoArgsIsHelpError
+ from .exceptions import NoSuchCommand
+ from .exceptions import UsageError
++from .formatting import _apply_theme_style
+ from .formatting import HelpFormatter
++from .formatting import HelpTheme
+ from .formatting import join_options
+ from .globals import pop_context
+ from .globals import push_context
+@@ -135,12 +138,14 @@ def augment_usage_errors(
+     except BadParameter as e:
+         if e.ctx is None:
+             e.ctx = ctx
++            e._snapshot_from_ctx(ctx)
+         if param is not None and e.param is None:
+             e.param = param
+         raise
+     except UsageError as e:
+         if e.ctx is None:
+             e.ctx = ctx
++            e._snapshot_from_ctx(ctx)
+         raise
+ 
+ 
+@@ -336,6 +341,7 @@ class Context:
+     auto_envvar_prefix: str | None
+     color: bool | None
+     show_default: bool | None
++    help_theme: HelpTheme | None
+     _close_callbacks: list[t.Callable[[], t.Any]]
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+@@ -360,6 +366,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        help_theme: HelpTheme | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +514,18 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if help_theme is not None and not isinstance(help_theme, HelpTheme):
++            raise TypeError(
++                "'help_theme' must be a HelpTheme instance or None,"
++                f" got {type(help_theme).__name__}."
++            )
++
++        if help_theme is None and parent is not None:
++            help_theme = parent.help_theme
++
++        #: Theme configuration for help and usage formatting.
++        self.help_theme = help_theme
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -646,7 +665,10 @@ class Context:
+             Added the :attr:`formatter_class` attribute.
+         """
+         return self.formatter_class(
+-            width=self.terminal_width, max_width=self.max_content_width
++            width=self.terminal_width,
++            max_width=self.max_content_width,
++            theme=self.help_theme,
++            color=self.color,
+         )
+ 
+     def with_resource(self, context_manager: AbstractContextManager[V]) -> V:
+@@ -1285,6 +1307,8 @@ class Command:
+ 
+         if self.deprecated:
+             label = _format_deprecated_label(self.deprecated)
++            if ctx.help_theme is not None and ctx.color is not False:
++                label = _apply_theme_style(label, ctx.help_theme.deprecated)
+             text = f"{text} {label}" if text else label
+ 
+         if text:
+@@ -1992,11 +2016,22 @@ class Group(Command):
+ 
+         # allow for 3 times the default spacing
+         if len(commands):
+-            limit = formatter.width - 6 - max(len(cmd[0]) for cmd in commands)
++            limit = formatter.width - 6 - max(term_len(cmd[0]) for cmd in commands)
++            theme = ctx.help_theme
++            theme_active = theme is not None and ctx.color is not False
+ 
+             rows = []
+             for subcommand, cmd in commands:
+                 help = cmd.get_short_help_str(limit)
++                if theme_active and theme is not None:
++                    subcommand = _apply_theme_style(subcommand, theme.command)
++                    if cmd.deprecated:
++                        plain_label = _format_deprecated_label(cmd.deprecated)
++                        if help.endswith(plain_label):
++                            styled_label = _apply_theme_style(
++                                plain_label, theme.deprecated
++                            )
++                            help = f"{help[: -len(plain_label)]}{styled_label}"
+                 rows.append((subcommand, help))
+ 
+             if rows:
+@@ -3395,11 +3430,45 @@ class Option(Parameter):
+ 
+         return ("; " if any_prefix_is_slash else " / ").join(rv)
+ 
++    def _get_styled_help_spec(self, ctx: Context, theme: HelpTheme) -> str:
++        any_prefix_is_slash = False
++
++        def _write_opts(opts: cabc.Sequence[str]) -> str:
++            nonlocal any_prefix_is_slash
++
++            rv, any_slashes = join_options(opts)
++
++            if any_slashes:
++                any_prefix_is_slash = True
++
++            rv = _apply_theme_style(rv, theme.option)
++
++            if not self.is_flag and not self.count:
++                metavar = _apply_theme_style(self.make_metavar(ctx=ctx), theme.metavar)
++                rv += f" {metavar}"
++
++            return rv
++
++        rv = [_write_opts(self.opts)]
++
++        if self.secondary_opts:
++            rv.append(_write_opts(self.secondary_opts))
++
++        return ("; " if any_prefix_is_slash else " / ").join(rv)
++
+     def get_help_record(self, ctx: Context) -> tuple[str, str] | None:
+         if self.hidden:
+             return None
+ 
+         help = self.help or ""
++        theme = ctx.help_theme
++        theme_active = theme is not None and ctx.color is not False
++
++        if theme_active and theme is not None and self.deprecated:
++            plain_label = _format_deprecated_label(self.deprecated)
++            if help.endswith(plain_label):
++                styled_label = _apply_theme_style(plain_label, theme.deprecated)
++                help = f"{help[: -len(plain_label)]}{styled_label}"
+ 
+         extra = self.get_help_extra(ctx)
+         extra_items = []
+@@ -3416,9 +3485,17 @@ class Option(Parameter):
+ 
+         if extra_items:
+             extra_str = "; ".join(extra_items)
+-            help = f"{help}  [{extra_str}]" if help else f"[{extra_str}]"
+-
+-        return self.get_help_spec(ctx), help
++            bracketed = f"[{extra_str}]"
++            if theme_active and theme is not None:
++                bracketed = _apply_theme_style(bracketed, theme.extra)
++            help = f"{help}  {bracketed}" if help else bracketed
++
++        spec = (
++            self._get_styled_help_spec(ctx, theme)
++            if (theme_active and theme is not None)
++            else self.get_help_spec(ctx)
++        )
++        return spec, help
+ 
+     def get_help_extra(self, ctx: Context) -> types.OptionHelpExtra:
+         extra: types.OptionHelpExtra = {}
+@@ -3790,7 +3867,17 @@ class Argument(Parameter):
+             Always returns a tuple. It used to return ``None`` when ``help`` was
+             not set.
+         """
+-        return self.make_metavar(ctx), self.help or ""
++        metavar = self.make_metavar(ctx)
++        help = self.help or ""
++        theme = ctx.help_theme
++        if theme is not None and ctx.color is not False:
++            metavar = _apply_theme_style(metavar, theme.metavar)
++            if self.deprecated:
++                plain_label = _format_deprecated_label(self.deprecated)
++                if help.endswith(plain_label):
++                    styled_label = _apply_theme_style(plain_label, theme.deprecated)
++                    help = f"{help[: -len(plain_label)]}{styled_label}"
++        return metavar, help
+ 
+     def get_error_hint(self, ctx: Context | None) -> str:
+         if ctx is not None:
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..8bd5ddf 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -6,6 +6,7 @@ from gettext import gettext as _
+ from gettext import ngettext
+ 
+ from ._compat import get_text_stderr
++from .globals import get_current_context
+ from .globals import resolve_color_default
+ from .utils import echo
+ from .utils import format_filename
+@@ -14,6 +15,7 @@ if t.TYPE_CHECKING:
+     from .core import Command
+     from .core import Context
+     from .core import Parameter
++    from .formatting import HelpTheme
+ 
+ 
+ def _join_param_hints(param_hint: cabc.Sequence[str] | str | None) -> str | None:
+@@ -38,14 +40,19 @@ class ClickException(Exception):
+     #: The exit code for this exception.
+     exit_code: t.ClassVar[int] = 1
+ 
+-    show_color: t.Final[bool | None]
++    show_color: bool | None
+     message: t.Final[str]
++    _help_theme: HelpTheme | None
++    _has_ctx_snapshot: bool
+ 
+     def __init__(self, message: str) -> None:
+         super().__init__(message)
+         # The context will be removed by the time we print the message, so cache
+-        # the color settings here to be used later on (in `show`)
++        # the color and theme settings here to be used later on (in `show`)
++        active_ctx = get_current_context(silent=True)
+         self.show_color = resolve_color_default()
++        self._help_theme = active_ctx.help_theme if active_ctx is not None else None
++        self._has_ctx_snapshot = active_ctx is not None
+         self.message = message
+ 
+     def format_message(self) -> str:
+@@ -58,10 +65,24 @@ class ClickException(Exception):
+         if file is None:
+             file = get_text_stderr()
+ 
++        theme = self._help_theme
++        color = self.show_color
++        if theme is not None and color is not False:
++            from .formatting import _apply_theme_style
++
++            error_label = _("Error:")
++            styled_label = _apply_theme_style(error_label, theme.error)
++            if styled_label != error_label:
++                line = f"{styled_label} {self.format_message()}"
++            else:
++                line = _("Error: {message}").format(message=self.format_message())
++        else:
++            line = _("Error: {message}").format(message=self.format_message())
++
+         echo(
+-            _("Error: {message}").format(message=self.format_message()),
++            line,
+             file=file,
+-            color=self.show_color,
++            color=color,
+         )
+ 
+ 
+@@ -83,11 +104,35 @@ class UsageError(ClickException):
+         super().__init__(message)
+         self.ctx = ctx
+         self.cmd = self.ctx.command if self.ctx else None
++        if ctx is not None:
++            self.show_color = ctx.color
++            self._help_theme = ctx.help_theme
++            self._has_ctx_snapshot = True
++
++    def _snapshot_from_ctx(self, ctx: Context) -> None:
++        self.show_color = ctx.color
++        self._help_theme = ctx.help_theme
++        self._has_ctx_snapshot = True
+ 
+     def show(self, file: t.IO[t.Any] | None = None) -> None:
+         if file is None:
+             file = get_text_stderr()
+-        color = None
++
++        if self._has_ctx_snapshot:
++            theme = self._help_theme
++            color = (
++                self.show_color
++                if (theme is not None or self.ctx is not None)
++                else None
++            )
++        elif self.ctx is not None:
++            theme = self.ctx.help_theme
++            color = self.ctx.color
++        else:
++            theme = None
++            color = None
++
++        active = theme is not None and color is not False
+         hint = ""
+         if (
+             self.ctx is not None
+@@ -96,16 +141,55 @@ class UsageError(ClickException):
+             help_names = self.ctx.command.get_help_option_names(self.ctx)
+             # Pick the longest name (like ``--help`` over ``-h``) for
+             # readability in error messages.
+-            hint = _("Try '{command} {option}' for help.").format(
+-                command=self.ctx.command_path,
+-                option=max(help_names, key=len),
+-            )
+-            hint = f"{hint}\n"
++            option = max(help_names, key=len)
++            if active and theme is not None:
++                from .formatting import _apply_theme_style
++
++                raw_cmd_opt = f"{self.ctx.command_path} {option}"
++                styled_cmd_opt = _apply_theme_style(raw_cmd_opt, theme.command)
++                if styled_cmd_opt != raw_cmd_opt:
++                    hint = f"Try '{styled_cmd_opt}' for help.\n"
++                else:
++                    hint = _("Try '{command} {option}' for help.").format(
++                        command=self.ctx.command_path,
++                        option=option,
++                    )
++                    hint = f"{hint}\n"
++            else:
++                hint = _("Try '{command} {option}' for help.").format(
++                    command=self.ctx.command_path,
++                    option=option,
++                )
++                hint = f"{hint}\n"
++
+         if self.ctx is not None:
+-            color = self.ctx.color
+-            echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)
++            if self.ctx.help_theme is theme and self.ctx.color is color:
++                usage = self.ctx.get_usage()
++            else:
++                prev_theme, prev_color = self.ctx.help_theme, self.ctx.color
++                self.ctx.help_theme = theme
++                self.ctx.color = color
++                try:
++                    usage = self.ctx.get_usage()
++                finally:
++                    self.ctx.help_theme = prev_theme
++                    self.ctx.color = prev_color
++            echo(f"{usage}\n{hint}", file=file, color=color)
++
++        if active and theme is not None:
++            from .formatting import _apply_theme_style
++
++            error_label = _("Error:")
++            styled_label = _apply_theme_style(error_label, theme.error)
++            if styled_label != error_label:
++                err_line = f"{styled_label} {self.format_message()}"
++            else:
++                err_line = _("Error: {message}").format(message=self.format_message())
++        else:
++            err_line = _("Error: {message}").format(message=self.format_message())
++
+         echo(
+-            _("Error: {message}").format(message=self.format_message()),
++            err_line,
+             file=file,
+             color=color,
+         )
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..3881a12 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -1,15 +1,119 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import typing as t
+ from contextlib import contextmanager
+ from gettext import gettext as _
+ 
++from ._compat import _ansi_re
++from ._compat import strip_ansi
+ from ._compat import term_len
+ from .parser import _split_opt
+ 
+ # Can force a width.  This is used by the test system
+ FORCED_WIDTH: int | None = None
+ 
++_VALID_STYLE_KWARGS: t.Final[frozenset[str]] = frozenset(
++    {
++        "fg",
++        "bg",
++        "bold",
++        "dim",
++        "underline",
++        "overline",
++        "italic",
++        "blink",
++        "reverse",
++        "strikethrough",
++    }
++)
++
++
++def _validate_theme_slot(
++    slot_name: str, value: cabc.Mapping[str, t.Any] | None
++) -> cabc.Mapping[str, t.Any] | None:
++    if value is None:
++        return None
++    if not isinstance(value, cabc.Mapping):
++        raise TypeError(
++            f"HelpTheme.{slot_name} must be a mapping of click.style() kwargs or None,"
++            f" got {type(value).__name__}."
++        )
++    for key in value:
++        if not isinstance(key, str) or key not in _VALID_STYLE_KWARGS:
++            raise TypeError(
++                f"Invalid style keyword argument {key!r} in HelpTheme.{slot_name}."
++            )
++
++    from .termui import style
++
++    copied = dict(value)
++    if copied:
++        style("", **copied)
++    return copied
++
++
++def _apply_theme_style(text: str, slot: cabc.Mapping[str, t.Any] | None) -> str:
++    if not text or not slot or all(v is None for v in slot.values()):
++        return text
++    from .termui import style
++
++    return style(text, **slot)
++
++
++class HelpTheme:
++    """Theme configuration mapping help and error UI elements to
++    :func:`click.style` keyword arguments.
++    """
++
++    heading: cabc.Mapping[str, t.Any] | None
++    usage: cabc.Mapping[str, t.Any] | None
++    option: cabc.Mapping[str, t.Any] | None
++    metavar: cabc.Mapping[str, t.Any] | None
++    command: cabc.Mapping[str, t.Any] | None
++    deprecated: cabc.Mapping[str, t.Any] | None
++    extra: cabc.Mapping[str, t.Any] | None
++    error: cabc.Mapping[str, t.Any] | None
++
++    def __init__(
++        self,
++        heading: cabc.Mapping[str, t.Any] | None = None,
++        usage: cabc.Mapping[str, t.Any] | None = None,
++        option: cabc.Mapping[str, t.Any] | None = None,
++        metavar: cabc.Mapping[str, t.Any] | None = None,
++        command: cabc.Mapping[str, t.Any] | None = None,
++        deprecated: cabc.Mapping[str, t.Any] | None = None,
++        extra: cabc.Mapping[str, t.Any] | None = None,
++        error: cabc.Mapping[str, t.Any] | None = None,
++    ) -> None:
++        self.heading = _validate_theme_slot("heading", heading)
++        self.usage = _validate_theme_slot("usage", usage)
++        self.option = _validate_theme_slot("option", option)
++        self.metavar = _validate_theme_slot("metavar", metavar)
++        self.command = _validate_theme_slot("command", command)
++        self.deprecated = _validate_theme_slot("deprecated", deprecated)
++        self.extra = _validate_theme_slot("extra", extra)
++        self.error = _validate_theme_slot("error", error)
++
++
++def _lstrip_visible(line: str) -> str:
++    if "\x1b[" not in line:
++        return line.lstrip()
++    escapes: list[str] = []
++    i = 0
++    end = len(line)
++    while i < end:
++        m = _ansi_re.match(line, i)
++        if m is not None:
++            escapes.append(m.group(0))
++            i = m.end()
++            continue
++        if line[i].isspace():
++            i += 1
++            continue
++        break
++    return f"{''.join(escapes)}{line[i:]}"
++
+ 
+ def measure_table(rows: cabc.Iterable[tuple[str, str]]) -> tuple[int, ...]:
+     widths: dict[int, int] = {}
+@@ -59,6 +163,7 @@ def wrap_text(
+         count toward the width budget, so styled input wraps based on what
+         the user sees instead of raw byte length.
+     """
++    from ._textwrap import _SGRState
+     from ._textwrap import TextWrapper
+ 
+     text = text.expandtabs()
+@@ -71,17 +176,17 @@ def wrap_text(
+     if not preserve_paragraphs:
+         return wrapper.fill(text)
+ 
+-    p: list[tuple[int, bool, str]] = []
++    p: list[tuple[int, bool, str, str]] = []
+     buf: list[str] = []
+     indent = None
+ 
+     def _flush_par() -> None:
+         if not buf:
+             return
+-        if buf[0].strip() == "\b":
+-            p.append((indent or 0, True, "\n".join(buf[1:])))
++        if strip_ansi(buf[0]).strip() == "\b":
++            p.append((indent or 0, True, "\n".join(buf[1:]), buf[0]))
+         else:
+-            p.append((indent or 0, False, " ".join(buf)))
++            p.append((indent or 0, False, " ".join(buf), ""))
+         del buf[:]
+ 
+     for line in text.splitlines():
+@@ -91,18 +196,34 @@ def wrap_text(
+         else:
+             if indent is None:
+                 orig_len = term_len(line)
+-                line = line.lstrip()
++                line = _lstrip_visible(line)
+                 indent = orig_len - term_len(line)
+             buf.append(line)
+     _flush_par()
+ 
++    sgr_state = _SGRState()
+     rv = []
+-    for indent, raw, text in p:
+-        with wrapper.extra_indent(" " * indent):
++    for idx, (par_indent, raw, par_text, marker_line) in enumerate(p):
++        if marker_line:
++            sgr_state.feed_text(marker_line)
++        has_following_break = idx < len(p) - 1
++        with wrapper.extra_indent(" " * par_indent):
+             if raw:
+-                rv.append(wrapper.indent_only(text))
++                rv.append(
++                    wrapper.indent_only(
++                        par_text,
++                        sgr_state=sgr_state,
++                        has_following_break=has_following_break,
++                    )
++                )
+             else:
+-                rv.append(wrapper.fill(text))
++                rv.append(
++                    wrapper._fill_with_sgr(
++                        par_text,
++                        sgr_state,
++                        has_following_break=has_following_break,
++                    )
++                )
+ 
+     return "\n\n".join(rv)
+ 
+@@ -123,13 +244,21 @@ class HelpFormatter:
+     width: int
+     current_indent: int
+     buffer: list[str]
++    theme: HelpTheme | None
++    color: bool | None
+ 
+     def __init__(
+         self,
+         indent_increment: int = 2,
+         width: int | None = None,
+         max_width: int | None = None,
++        theme: HelpTheme | None = None,
++        color: bool | None = None,
+     ) -> None:
++        if theme is not None and not isinstance(theme, HelpTheme):
++            raise TypeError(
++                f"'theme' must be a HelpTheme instance or None, got {type(theme).__name__}."
++            )
+         self.indent_increment = indent_increment
+         if max_width is None:
+             max_width = 80
+@@ -142,6 +271,13 @@ class HelpFormatter:
+         self.width = width
+         self.current_indent = 0
+         self.buffer = []
++        self.theme = theme
++        self.color = color
++
++    def _style(self, text: str, slot_name: str) -> str:
++        if self.theme is None or self.color is False:
++            return text
++        return _apply_theme_style(text, getattr(self.theme, slot_name))
+ 
+     def write(self, string: str) -> None:
+         """Writes a unicode string into the internal buffer."""
+@@ -166,7 +302,17 @@ class HelpFormatter:
+         if prefix is None:
+             prefix = "{usage} ".format(usage=_("Usage:"))
+ 
+-        usage_prefix = f"{prefix:>{self.current_indent}}{prog} "
++        prefix_len = term_len(prefix)
++        indent_pad = " " * max(0, self.current_indent - prefix_len)
++
++        if self.theme is not None and self.color is not False and self.theme.usage:
++            core_prefix = prefix.rstrip(" ")
++            trailing_spaces = prefix[len(core_prefix) :]
++            styled_prefix = f"{self._style(core_prefix, 'usage')}{trailing_spaces}"
++        else:
++            styled_prefix = prefix
++
++        usage_prefix = f"{indent_pad}{styled_prefix}{prog} "
+         text_width = self.width - self.current_indent
+ 
+         if not args:
+@@ -192,7 +338,7 @@ class HelpFormatter:
+             # The prefix is too long, put the arguments on the next line.
+             self.write(usage_prefix)
+             self.write("\n")
+-            indent = " " * (max(self.current_indent, term_len(prefix)) + 4)
++            indent = " " * (max(self.current_indent, prefix_len) + 4)
+             self.write(
+                 wrap_text(
+                     args, text_width, initial_indent=indent, subsequent_indent=indent
+@@ -203,7 +349,8 @@ class HelpFormatter:
+ 
+     def write_heading(self, heading: str) -> None:
+         """Writes a heading into the buffer."""
+-        self.write(f"{'':>{self.current_indent}}{heading}:\n")
++        styled_heading = self._style(f"{heading}:", "heading")
++        self.write(f"{'':>{self.current_indent}}{styled_heading}\n")
+ 
+     def write_paragraph(self) -> None:
+         """Writes a paragraph into the buffer."""

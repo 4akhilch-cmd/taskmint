@@ -1,0 +1,851 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..88b5f19 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -34,6 +34,7 @@ from .exceptions import BadParameter as BadParameter
+ from .exceptions import ClickException as ClickException
+ from .exceptions import FileError as FileError
+ from .exceptions import MissingParameter as MissingParameter
++from .exceptions import MultiUsageError as MultiUsageError
+ from .exceptions import NoSuchCommand as NoSuchCommand
+ from .exceptions import NoSuchOption as NoSuchOption
+ from .exceptions import UsageError as UsageError
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..e327840 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -28,6 +28,7 @@ from .exceptions import BadParameter
+ from .exceptions import ClickException
+ from .exceptions import Exit
+ from .exceptions import MissingParameter
++from .exceptions import MultiUsageError
+ from .exceptions import NoArgsIsHelpError
+ from .exceptions import NoSuchCommand
+ from .exceptions import UsageError
+@@ -132,6 +133,19 @@ def augment_usage_errors(
+     """Context manager that attaches extra information to exceptions."""
+     try:
+         yield
++    except MultiUsageError as e:
++        if e.ctx is None:
++            e.ctx = ctx
++        for err in e.errors:
++            if err.ctx is None:
++                err.ctx = ctx
++            if (
++                isinstance(err, BadParameter)
++                and param is not None
++                and err.param is None
++            ):
++                err.param = param
++        raise
+     except BadParameter as e:
+         if e.ctx is None:
+             e.ctx = ctx
+@@ -144,6 +158,43 @@ def augment_usage_errors(
+         raise
+ 
+ 
++def _restore_param_slot(
++    ctx: Context,
++    name: str,
++    existing_has_param: bool,
++    existing_value: t.Any,
++    existing_source: ParameterSource | None,
++    existing_has_explicit: bool,
++    existing_default_explicit: bool,
++    existing_cli_pos: int | None,
++    existing_explicit_winner: bool,
++) -> None:
++    if existing_has_param:
++        ctx.params[name] = existing_value
++    else:
++        ctx.params.pop(name, None)
++
++    if existing_source is not None:
++        ctx.set_parameter_source(name, existing_source)
++    else:
++        ctx._parameter_source.pop(name, None)
++
++    if existing_has_explicit:
++        ctx._param_default_explicit[name] = existing_default_explicit
++    else:
++        ctx._param_default_explicit.pop(name, None)
++
++    if existing_cli_pos is not None:
++        ctx._param_cli_pos[name] = existing_cli_pos
++    else:
++        ctx._param_cli_pos.pop(name, None)
++
++    if existing_explicit_winner:
++        ctx._slot_has_explicit_winner.add(name)
++    else:
++        ctx._slot_has_explicit_winner.discard(name)
++
++
+ def iter_params_for_processing(
+     invocation_order: cabc.Sequence[Parameter],
+     declaration_order: cabc.Sequence[Parameter],
+@@ -336,10 +387,15 @@ class Context:
+     auto_envvar_prefix: str | None
+     color: bool | None
+     show_default: bool | None
++    collect_errors: bool
+     _close_callbacks: list[t.Callable[[], t.Any]]
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+     _param_default_explicit: dict[str, bool]
++    _param_cli_pos: dict[str, int]
++    _current_param_cli_pos: int | None
++    _slot_has_explicit_winner: set[str]
++    _has_collected_errors: bool
+     _exit_stack: ExitStack
+ 
+     def __init__(
+@@ -360,6 +416,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        collect_errors: bool | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +564,12 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if collect_errors is None:
++            collect_errors = parent.collect_errors if parent is not None else False
++
++        #: Collect all usage errors across parsing and parameter validation.
++        self.collect_errors = bool(collect_errors)
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -515,6 +578,10 @@ class Context:
+         # tie-break feature-switch groups where multiple options share a parameter name
+         # and both fall back to their default value.
+         self._param_default_explicit = {}
++        self._param_cli_pos = {}
++        self._current_param_cli_pos = None
++        self._slot_has_explicit_winner = set()
++        self._has_collected_errors = False
+         self._exit_stack = ExitStack()
+ 
+     @property
+@@ -541,7 +608,7 @@ class Context:
+ 
+         .. versionadded:: 8.0
+         """
+-        return {
++        info_dict: dict[str, t.Any] = {
+             "command": self.command.to_info_dict(self),
+             "info_name": self.info_name,
+             "allow_extra_args": self.allow_extra_args,
+@@ -549,6 +616,9 @@ class Context:
+             "ignore_unknown_options": self.ignore_unknown_options,
+             "auto_envvar_prefix": self.auto_envvar_prefix,
+         }
++        if self.collect_errors:
++            info_dict["collect_errors"] = True
++        return info_dict
+ 
+     def __enter__(self) -> Self:
+         self._depth += 1
+@@ -1368,33 +1438,135 @@ class Command:
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+ 
++        if not ctx.collect_errors:
++            parser = self.make_parser(ctx)
++            opts, args, param_order = parser.parse_args(args=args)
++
++            for param in iter_params_for_processing(param_order, self.get_params(ctx)):
++                _, args = param.handle_parse_result(ctx, opts, args)
++
++            # We now have all parameters' values into `ctx.params`, but the data may contain
++            # the `UNSET` sentinel.
++            # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
++            #
++            # Waiting until after the initial parse to convert allows us to treat `UNSET`
++            # more like a missing value when multiple params use the same name.
++            for name, value in ctx.params.items():
++                if value is UNSET:
++                    ctx.params[name] = None
++
++            if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
++                ctx.fail(
++                    ngettext(
++                        "Got unexpected extra argument ({args})",
++                        "Got unexpected extra arguments ({args})",
++                        len(args),
++                    ).format(args=" ".join(map(str, args)))
++                )
++
++            ctx.args = args
++            ctx._opt_prefixes.update(parser._opt_prefixes)
++            return args
++
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
++        state = parser._last_state
++        assert state is not None
++
++        collected_errors: list[UsageError] = (
++            [] if ctx.resilient_parsing else list(state.errors)
++        )
++        ctx._has_collected_errors = bool(collected_errors)
++
++        try:
++            for param in iter_params_for_processing(param_order, self.get_params(ctx)):
++                if param in state.error_params:
++                    if param in state.param_opts and not ctx.resilient_parsing:
++                        try:
++                            with augment_usage_errors(ctx, param=param):
++                                param.type_cast_value(ctx, state.param_opts[param])
++                        except MultiUsageError as exc:
++                            collected_errors.extend(exc.errors)
++                        except UsageError as exc:
++                            collected_errors.append(exc)
++                    continue
+ 
+-        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+-            _, args = param.handle_parse_result(ctx, opts, args)
++                param_opts = (
++                    {param.name: state.param_opts[param]}
++                    if param in state.param_opts
++                    else {}
++                )
++                ctx._current_param_cli_pos = state.param_last_pos.get(param)
++
++                existing_has_param = param.name in ctx.params
++                existing_value = ctx.params.get(param.name, UNSET)
++                existing_source = ctx.get_parameter_source(param.name)
++                existing_has_explicit = param.name in ctx._param_default_explicit
++                existing_default_explicit = ctx._param_default_explicit.get(
++                    param.name, False
++                )
++                existing_cli_pos = ctx._param_cli_pos.get(param.name)
++                existing_explicit_winner = param.name in ctx._slot_has_explicit_winner
++
++                try:
++                    _, args = param.handle_parse_result(ctx, param_opts, args)
++                except MultiUsageError as exc:
++                    if not ctx.resilient_parsing:
++                        collected_errors.extend(exc.errors)
++                        ctx._has_collected_errors = True
++                    _restore_param_slot(
++                        ctx,
++                        param.name,
++                        existing_has_param,
++                        existing_value,
++                        existing_source,
++                        existing_has_explicit,
++                        existing_default_explicit,
++                        existing_cli_pos,
++                        existing_explicit_winner,
++                    )
++                except UsageError as exc:
++                    if not ctx.resilient_parsing:
++                        collected_errors.append(exc)
++                        ctx._has_collected_errors = True
++                    _restore_param_slot(
++                        ctx,
++                        param.name,
++                        existing_has_param,
++                        existing_value,
++                        existing_source,
++                        existing_has_explicit,
++                        existing_default_explicit,
++                        existing_cli_pos,
++                        existing_explicit_winner,
++                    )
++        finally:
++            ctx._current_param_cli_pos = None
+ 
+-        # We now have all parameters' values into `ctx.params`, but the data may contain
+-        # the `UNSET` sentinel.
+-        # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+-        #
+-        # Waiting until after the initial parse to convert allows us to treat `UNSET`
+-        # more like a missing value when multiple params use the same name.
+         for name, value in ctx.params.items():
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+-            ctx.fail(
+-                ngettext(
+-                    "Got unexpected extra argument ({args})",
+-                    "Got unexpected extra arguments ({args})",
+-                    len(args),
+-                ).format(args=" ".join(map(str, args)))
++            collected_errors.append(
++                UsageError(
++                    ngettext(
++                        "Got unexpected extra argument ({args})",
++                        "Got unexpected extra arguments ({args})",
++                        len(args),
++                    ).format(args=" ".join(map(str, args))),
++                    ctx=ctx,
++                )
+             )
+ 
+         ctx.args = args
+         ctx._opt_prefixes.update(parser._opt_prefixes)
++
++        if collected_errors and not ctx.resilient_parsing:
++            if len(collected_errors) == 1:
++                raise collected_errors[0]
++            raise MultiUsageError(collected_errors, ctx=ctx)
++
+         return args
+ 
+     def invoke(self, ctx: Context) -> t.Any:
+@@ -2585,6 +2757,22 @@ class Parameter(ABC):
+                 ) from None
+ 
+         # Define the conversion function based on nargs and type.
++        collect = ctx.collect_errors and not ctx.resilient_parsing
++
++        def _record_exc(exc: UsageError, errors: list[UsageError]) -> None:
++            if isinstance(exc, MultiUsageError):
++                for err in exc.errors:
++                    if err.ctx is None:
++                        err.ctx = ctx
++                    if isinstance(err, BadParameter) and err.param is None:
++                        err.param = self
++                    errors.append(err)
++            else:
++                if exc.ctx is None:
++                    exc.ctx = ctx
++                if isinstance(exc, BadParameter) and exc.param is None:
++                    exc.param = self
++                errors.append(exc)
+ 
+         if self.nargs == 1 or self.type.is_composite:
+ 
+@@ -2594,7 +2782,24 @@ class Parameter(ABC):
+         elif self.nargs == -1:
+ 
+             def convert(value: t.Any) -> t.Any:  # tuple[t.Any, ...]
+-                return tuple(self.type(x, self, ctx) for x in check_iter(value))
++                if not collect:
++                    return tuple(self.type(x, self, ctx) for x in check_iter(value))
++
++                items = check_iter(value)
++                errors: list[UsageError] = []
++                converted: list[t.Any] = []
++                for x in items:
++                    try:
++                        converted.append(self.type(x, self, ctx))
++                    except UsageError as exc:
++                        _record_exc(exc, errors)
++
++                if errors:
++                    if len(errors) == 1:
++                        raise errors[0]
++                    raise MultiUsageError(errors, ctx=ctx)
++
++                return tuple(converted)
+ 
+         else:  # nargs > 1
+ 
+@@ -2612,10 +2817,43 @@ class Parameter(ABC):
+                         param=self,
+                     )
+ 
+-                return tuple(self.type(x, self, ctx) for x in value)
++                if not collect:
++                    return tuple(self.type(x, self, ctx) for x in value)
++
++                errors: list[UsageError] = []
++                converted: list[t.Any] = []
++                for x in value:
++                    try:
++                        converted.append(self.type(x, self, ctx))
++                    except UsageError as exc:
++                        _record_exc(exc, errors)
++
++                if errors:
++                    if len(errors) == 1:
++                        raise errors[0]
++                    raise MultiUsageError(errors, ctx=ctx)
++
++                return tuple(converted)
+ 
+         if self.multiple:
+-            return tuple(convert(x) for x in check_iter(value))
++            if not collect:
++                return tuple(convert(x) for x in check_iter(value))
++
++            items = check_iter(value)
++            errors: list[UsageError] = []
++            converted: list[t.Any] = []
++            for x in items:
++                try:
++                    converted.append(convert(x))
++                except UsageError as exc:
++                    _record_exc(exc, errors)
++
++            if errors:
++                if len(errors) == 1:
++                    raise errors[0]
++                raise MultiUsageError(errors, ctx=ctx)
++
++            return tuple(converted)
+ 
+         return convert(value)
+ 
+@@ -2662,7 +2900,11 @@ class Parameter(ABC):
+             value = self.type_cast_value(ctx, value)
+ 
+         if self.required and self.value_is_missing(value):
+-            raise MissingParameter(ctx=ctx, param=self)
++            if not (
++                ctx.collect_errors
++                and self.name in ctx._slot_has_explicit_winner
++            ):
++                raise MissingParameter(ctx=ctx, param=self)
+ 
+         if self.callback is not None:
+             # Legacy case: UNSET is not exposed directly to the callback, but converted
+@@ -2684,18 +2926,20 @@ class Parameter(ABC):
+                 with ctx:
+                     # Update the context parameters to replace UNSET with None.
+                     ctx.params.update(unset_keys)
+-                    # Feed these fake context parameters to the callback.
+-                    value = self.callback(ctx, self, value)
+-                    # Restore the UNSET values in the context parameters.
+-                    ctx.params.update(
+-                        {
+-                            k: UNSET
+-                            for k in unset_keys
+-                            # Only restore keys that are present and still None, in case
+-                            # the callback modified other parameters.
+-                            if k in ctx.params and ctx.params[k] is None
+-                        }
+-                    )
++                    try:
++                        # Feed these fake context parameters to the callback.
++                        value = self.callback(ctx, self, value)
++                    finally:
++                        # Restore the UNSET values in the context parameters.
++                        ctx.params.update(
++                            {
++                                k: UNSET
++                                for k in unset_keys
++                                # Only restore keys that are present and still None, in case
++                                # the callback modified other parameters.
++                                if k in ctx.params and ctx.params[k] is None
++                            }
++                        )
+ 
+         return value
+ 
+@@ -2781,6 +3025,8 @@ class Parameter(ABC):
+         existing_value = ctx.params.get(self.name, UNSET)
+         existing_source = ctx.get_parameter_source(self.name)
+         existing_default_explicit = ctx._param_default_explicit.get(self.name, False)
++        existing_cli_pos = ctx._param_cli_pos.get(self.name)
++        cli_pos = ctx._current_param_cli_pos
+ 
+         with augment_usage_errors(ctx, param=self):
+             value, source = self.consume_value(ctx, opts)
+@@ -2828,16 +3074,31 @@ class Parameter(ABC):
+             and existing_default_explicit
+             and not self._default_explicit
+         )
++        cli_would_downgrade_later_cli = (
++            same_source
++            and source == ParameterSource.COMMANDLINE
++            and existing_cli_pos is not None
++            and cli_pos is not None
++            and cli_pos < existing_cli_pos
++        )
+         is_winner = (
+             slot_empty
+             or more_explicit
+-            or (same_source and not auto_would_downgrade_explicit)
++            or (
++                same_source
++                and not auto_would_downgrade_explicit
++                and not cli_would_downgrade_later_cli
++            )
+         )
+ 
+         if is_winner:
+             if self.expose_value:
+                 ctx.params[self.name] = value
+                 ctx._param_default_explicit[self.name] = self._default_explicit
++                if cli_pos is not None:
++                    ctx._param_cli_pos[self.name] = cli_pos
++                if value is not UNSET and source < ParameterSource.DEFAULT_MAP:
++                    ctx._slot_has_explicit_winner.add(self.name)
+         elif existing_source is not None:
+             # Lost arbitration; restore the winning option's source.
+             ctx.set_parameter_source(self.name, existing_source)
+@@ -3637,6 +3898,13 @@ class Option(Parameter):
+         :meta private:
+         """
+         value, source = super().consume_value(ctx, opts)
++        suppress_prompt = ctx.collect_errors and (
++            ctx._has_collected_errors
++            or (
++                self.name in ctx._slot_has_explicit_winner
++                and self.name not in opts
++            )
++        )
+ 
+         # The parser emits a sentinel when a flag is allowed to be used without a value.
+         # Resolve it to a prompt or to the activation value depending on the option's
+@@ -3644,8 +3912,16 @@ class Option(Parameter):
+         if value is FLAG_NEEDS_VALUE:
+             # If the option allows for a prompt, start an interaction with the user.
+             if self.prompt is not None and not ctx.resilient_parsing:
+-                value = self.prompt_for_value(ctx)
+-                source = ParameterSource.PROMPT
++                if suppress_prompt:
++                    if self.flag_value is UNSET and not self.is_flag:
++                        value = UNSET
++                        source = ParameterSource.DEFAULT
++                    else:
++                        value = self.flag_activation_value
++                        source = ParameterSource.COMMANDLINE
++                else:
++                    value = self.prompt_for_value(ctx)
++                    source = ParameterSource.PROMPT
+             # Else the flag takes its activation value (resolves UNSET).
+             else:
+                 value = self.flag_activation_value
+@@ -3674,6 +3950,7 @@ class Option(Parameter):
+             and self.prompt is not None
+             and (self.required or self.prompt_required)
+             and not ctx.resilient_parsing
++            and not suppress_prompt
+         ):
+             value = self.prompt_for_value(ctx)
+             source = ParameterSource.PROMPT
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..102d488 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -111,6 +111,51 @@ class UsageError(ClickException):
+         )
+ 
+ 
++class MultiUsageError(UsageError):
++    """An exception that aggregates multiple usage errors collected during
++    parsing and parameter validation.
++    """
++
++    errors: tuple[UsageError, ...]
++
++    def __init__(
++        self,
++        errors: cabc.Sequence[UsageError],
++        ctx: Context | None = None,
++    ) -> None:
++        if isinstance(errors, (str, bytes)):
++            raise TypeError(
++                "MultiUsageError 'errors' must be a sequence of UsageError instances."
++            )
++
++        errors_tuple = tuple(errors)
++        if not errors_tuple:
++            raise ValueError("MultiUsageError requires at least one error.")
++
++        for err in errors_tuple:
++            if not isinstance(err, UsageError):
++                raise TypeError(
++                    "MultiUsageError items must be UsageError instances,"
++                    f" got {type(err).__name__}."
++                )
++
++        self.errors = errors_tuple
++        resolved_ctx = ctx if ctx is not None else errors_tuple[0].ctx
++        super().__init__(self.format_message(), resolved_ctx)
++
++    def format_message(self) -> str:
++        bullets = "\n".join(f"  - {err.format_message()}" for err in self.errors)
++        return _("Multiple usage errors ({count}):\n{bullets}").format(
++            count=len(self.errors), bullets=bullets
++        )
++
++    def __str__(self) -> str:
++        return self.format_message()
++
++    def show(self, file: t.IO[t.Any] | None = None) -> None:
++        super().show(file=file)
++
++
+ class BadParameter(UsageError):
+     """An exception that formats out a standardized error message for a
+     bad parameter.  This is useful when thrown from a callback or type as
+diff --git a/src/click/parser.py b/src/click/parser.py
+index 4fcbf7c..391a422 100644
+--- a/src/click/parser.py
++++ b/src/click/parser.py
+@@ -169,16 +169,22 @@ class _Option:
+     def process(self, value: t.Any, state: _ParsingState) -> None:
+         if self.action == "store":
+             state.opts[self.dest] = value  # type: ignore
++            state.param_opts[self.obj] = value
+         elif self.action == "store_const":
+             state.opts[self.dest] = self.const  # type: ignore
++            state.param_opts[self.obj] = self.const
+         elif self.action == "append":
+             state.opts.setdefault(self.dest, []).append(value)  # type: ignore
++            state.param_opts.setdefault(self.obj, []).append(value)
+         elif self.action == "append_const":
+             state.opts.setdefault(self.dest, []).append(self.const)  # type: ignore
++            state.param_opts.setdefault(self.obj, []).append(self.const)
+         elif self.action == "count":
+             state.opts[self.dest] = state.opts.get(self.dest, 0) + 1  # type: ignore
++            state.param_opts[self.obj] = state.param_opts.get(self.obj, 0) + 1
+         else:
+             raise ValueError(f"unknown action '{self.action}'")
++        state.param_last_pos[self.obj] = len(state.order)
+         state.order.append(self.obj)
+ 
+ 
+@@ -192,6 +198,7 @@ class _Argument:
+         self,
+         value: str | cabc.Sequence[str | T_UNSET] | T_UNSET,
+         state: _ParsingState,
++        collect_errors: bool = False,
+     ) -> None:
+         if self.nargs > 1:
+             assert isinstance(value, cabc.Sequence)
+@@ -199,17 +206,27 @@ class _Argument:
+             if holes == len(value):
+                 value = UNSET
+             elif holes != 0:
+-                raise BadArgumentUsage(
++                exc = BadArgumentUsage(
+                     _("Argument {name!r} takes {nargs} values.").format(
+                         name=self.dest, nargs=self.nargs
+                     )
+                 )
++                if collect_errors:
++                    state.errors.append(exc)
++                    state.error_params.add(self.obj)
++                    state.opts[self.dest] = UNSET  # type: ignore
++                    state.order.append(self.obj)
++                    return
++                raise exc
+ 
+         # We failed to collect any argument value so we consider the argument as unset.
+         if value == ():
+             value = UNSET
+ 
+         state.opts[self.dest] = value  # type: ignore
++        if value is not UNSET:
++            state.param_opts[self.obj] = value
++            state.param_last_pos[self.obj] = len(state.order)
+         state.order.append(self.obj)
+ 
+ 
+@@ -219,6 +236,10 @@ class _ParsingState:
+         self.largs: list[str] = []
+         self.rargs = rargs
+         self.order: list[CoreParameter] = []
++        self.param_opts: dict[CoreParameter, t.Any] = {}
++        self.param_last_pos: dict[CoreParameter, int] = {}
++        self.errors: list[UsageError] = []
++        self.error_params: set[CoreParameter] = set()
+ 
+ 
+ class _OptionParser:
+@@ -257,6 +278,8 @@ class _OptionParser:
+             self.allow_interspersed_args = ctx.allow_interspersed_args
+             self.ignore_unknown_options = ctx.ignore_unknown_options
+ 
++        self._collect_errors: bool = bool(ctx is not None and ctx.collect_errors)
++        self._last_state: _ParsingState | None = None
+         self._short_opt: dict[str, _Option] = {}
+         self._long_opt: dict[str, _Option] = {}
+         self._opt_prefixes = {"-", "--"}
+@@ -305,6 +328,7 @@ class _OptionParser:
+         will be memorized multiple times as well.
+         """
+         state = _ParsingState(args)
++        self._last_state = state
+         try:
+             self._process_args_for_options(state)
+             self._process_args_for_args(state)
+@@ -319,7 +343,11 @@ class _OptionParser:
+         )
+ 
+         for idx, arg in enumerate(self._args):
+-            arg.process(pargs[idx], state)
++            arg.process(
++                pargs[idx],
++                state,
++                collect_errors=self._collect_errors,
++            )
+ 
+         state.largs = args
+         state.rargs = []
+@@ -360,6 +388,13 @@ class _OptionParser:
+         # *empty* -- still a subset of [arg0, ..., arg(i-1)], but
+         # not a very interesting subset!
+ 
++    def _consume_partial_option_args(self, state: _ParsingState) -> None:
++        while state.rargs:
++            tok = state.rargs[0]
++            if tok == "--" or (tok[:1] in self._opt_prefixes and len(tok) > 1):
++                break
++            state.rargs.pop(0)
++
+     def _match_long_opt(
+         self, opt: str, explicit_value: str | None, state: _ParsingState
+     ) -> None:
+@@ -375,12 +410,32 @@ class _OptionParser:
+             if explicit_value is not None:
+                 state.rargs.insert(0, explicit_value)
+ 
+-            value = self._get_value_from_state(opt, option, state)
++            try:
++                value = self._get_value_from_state(opt, option, state)
++            except BadOptionUsage as exc:
++                if self._collect_errors:
++                    if (
++                        explicit_value is not None
++                        and state.rargs
++                        and state.rargs[0] is explicit_value
++                    ):
++                        state.rargs.pop(0)
++                    self._consume_partial_option_args(state)
++                    state.errors.append(exc)
++                    state.error_params.add(option.obj)
++                    return
++                raise
+ 
+         elif explicit_value is not None:
+-            raise BadOptionUsage(
+-                opt, _("Option {name!r} does not take a value.").format(name=opt)
++            exc = BadOptionUsage(
++                opt,
++                _("Option {name!r} does not take a value.").format(name=opt),
+             )
++            if self._collect_errors:
++                state.errors.append(exc)
++                state.error_params.add(option.obj)
++                return
++            raise exc
+ 
+         else:
+             value = UNSET
+@@ -402,15 +457,34 @@ class _OptionParser:
+                 if self.ignore_unknown_options:
+                     unknown_options.append(ch)
+                     continue
++                if self._collect_errors:
++                    state.errors.append(NoSuchOption(opt, ctx=self.ctx))
++                    continue
+                 raise NoSuchOption(opt, ctx=self.ctx)
+             if option.takes_value:
+                 # Any characters left in arg?  Pretend they're the
+                 # next arg, and stop consuming characters of arg.
++                rest_in_cluster: str | None = None
+                 if i < len(arg):
+-                    state.rargs.insert(0, arg[i:])
++                    rest_in_cluster = arg[i:]
++                    state.rargs.insert(0, rest_in_cluster)
+                     stop = True
+ 
+-                value = self._get_value_from_state(opt, option, state)
++                try:
++                    value = self._get_value_from_state(opt, option, state)
++                except BadOptionUsage as exc:
++                    if self._collect_errors:
++                        if (
++                            rest_in_cluster is not None
++                            and state.rargs
++                            and state.rargs[0] is rest_in_cluster
++                        ):
++                            state.rargs.pop(0)
++                        self._consume_partial_option_args(state)
++                        state.errors.append(exc)
++                        state.error_params.add(option.obj)
++                        break
++                    raise
+ 
+             else:
+                 value = UNSET
+@@ -483,7 +557,7 @@ class _OptionParser:
+         # like "-foo" to be matched as long options.
+         try:
+             self._match_long_opt(norm_long_opt, explicit_value, state)
+-        except NoSuchOption:
++        except NoSuchOption as exc:
+             # At this point the long option matching failed, and we need
+             # to try with short options.  However there is a special rule
+             # which says, that if we have a two character options prefix
+@@ -495,6 +569,9 @@ class _OptionParser:
+                 return
+ 
+             if not self.ignore_unknown_options:
++                if self._collect_errors:
++                    state.errors.append(exc)
++                    return
+                 raise
+ 
+             state.largs.append(arg)
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..c220168 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -15,6 +15,8 @@ from gettext import ngettext
+ from ._compat import _get_argv_encoding
+ from ._compat import open_stream
+ from .exceptions import BadParameter
++from .exceptions import MultiUsageError
++from .exceptions import UsageError
+ from .utils import _LazyFile
+ from .utils import _safecall
+ from .utils import format_filename
+@@ -1303,6 +1305,41 @@ class Tuple(CompositeParamType[tuple[t.Any, ...]]):
+                 ctx=ctx,
+             )
+ 
++        if ctx is not None and ctx.collect_errors and not ctx.resilient_parsing:
++            errors: list[UsageError] = []
++            converted: list[t.Any] = []
++            for ty, x in zip(self.types, value, strict=False):
++                try:
++                    converted.append(ty(x, param, ctx))
++                except MultiUsageError as exc:
++                    for err in exc.errors:
++                        if err.ctx is None:
++                            err.ctx = ctx
++                        if (
++                            isinstance(err, BadParameter)
++                            and param is not None
++                            and err.param is None
++                        ):
++                            err.param = param
++                        errors.append(err)
++                except UsageError as exc:
++                    if exc.ctx is None:
++                        exc.ctx = ctx
++                    if (
++                        isinstance(exc, BadParameter)
++                        and param is not None
++                        and exc.param is None
++                    ):
++                        exc.param = param
++                    errors.append(exc)
++
++            if errors:
++                if len(errors) == 1:
++                    raise errors[0]
++                raise MultiUsageError(errors, ctx=ctx)
++
++            return tuple(converted)
++
+         return tuple(
+             ty(x, param, ctx) for ty, x in zip(self.types, value, strict=False)
+         )

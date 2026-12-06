@@ -674,7 +674,9 @@ def merge_results(ev: Path = ROOT / "evidence") -> dict:
     results = []
     for f in sorted((ev / "validation").glob("*.json")):
         for r in json.loads(f.read_text(encoding="utf-8"))["results"]:
-            if (ROOT / "tasks" / r["task"]).is_dir() and r.get("calibration") and r.get("nop"):
+            if not (ROOT / "tasks" / r["task"]).is_dir():
+                continue  # graded set only: extras/ (other repository, WIP-start tasks) keeps its evidence aside
+            if r.get("calibration") and r.get("nop"):
                 r["pass_as_recorded"] = r["pass"]
                 r["pass"] = task_passes(r)
             results.append(r)

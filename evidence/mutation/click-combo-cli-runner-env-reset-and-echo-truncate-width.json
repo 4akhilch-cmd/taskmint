@@ -1,0 +1,125 @@
+{
+ "feature_tests_only": {
+  "total": 75,
+  "killed": 73,
+  "score": 0.9733,
+  "by_operator": {
+   "binop": {
+    "killed": 5,
+    "total": 5
+   },
+   "boolop": {
+    "killed": 3,
+    "total": 3
+   },
+   "cmp": {
+    "killed": 8,
+    "total": 8
+   },
+   "const": {
+    "killed": 16,
+    "total": 16
+   },
+   "drop_not": {
+    "killed": 1,
+    "total": 1
+   },
+   "drop_raise": {
+    "killed": 1,
+    "total": 1
+   },
+   "drop_stmt": {
+    "killed": 26,
+    "total": 28
+   },
+   "negate": {
+    "killed": 10,
+    "total": 10
+   },
+   "return_none": {
+    "killed": 3,
+    "total": 3
+   }
+  },
+  "survivors": [
+   {
+    "file": "src/click/testing.py",
+    "line": 580,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/testing.py",
+    "line": 601,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   }
+  ]
+ },
+ "with_module_regression_tests": {
+  "total": 75,
+  "killed": 74,
+  "score": 0.9867,
+  "by_operator": {
+   "binop": {
+    "killed": 5,
+    "total": 5
+   },
+   "boolop": {
+    "killed": 3,
+    "total": 3
+   },
+   "cmp": {
+    "killed": 8,
+    "total": 8
+   },
+   "const": {
+    "killed": 16,
+    "total": 16
+   },
+   "drop_not": {
+    "killed": 1,
+    "total": 1
+   },
+   "drop_raise": {
+    "killed": 1,
+    "total": 1
+   },
+   "drop_stmt": {
+    "killed": 27,
+    "total": 28
+   },
+   "negate": {
+    "killed": 10,
+    "total": 10
+   },
+   "return_none": {
+    "killed": 3,
+    "total": 3
+   }
+  },
+  "survivors": [
+   {
+    "file": "src/click/testing.py",
+    "line": 601,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   }
+  ],
+  "extra_tests": [
+   "tests/test_termui.py",
+   "tests/test_testing.py",
+   "tests/test_utils"
+  ]
+ },
+ "score": 0.9733,
+ "score_with_regression": 0.9867,
+ "killed": 73,
+ "total": 75
+}

@@ -350,7 +350,8 @@ def site_data(tasks: list[Path], work: Path, div: dict, ctm: dict) -> dict:
                    "early runs": "gemini:gemini-3.6-flash, gemini:gemini-3.5-flash",
                    "independent solvers": "Gemini 4 Neon, Gemini 4 Hydrogen, Claude Sonnet 5.5 (Antigravity)",
                    "reviewer": "Claude Opus 5.5 (Antigravity)", "red-team critique": "Gemini 4 Neon (Antigravity)"},
-        "funnel": tot | {"shipped": len(tasks)}, "runs": runs, "usage": usage, "novelty": novelty,
+        "funnel": tot | {"shipped": sum(variant_kind(t) == "greenfield" for d in (ROOT / "tasks", ROOT / "extras")
+                                         for t in d.glob("*/") if (t / "task.toml").exists())}, "runs": runs, "usage": usage, "novelty": novelty,
         # a slug retried in a later run (e.g. hard-mode reruns) is listed once, with its latest outcome
         "rejected": list({x["slug"]: x for r in runs for x in r["rejected"]}.values()),
         "repos": [{"name": r.name, "url": r.url, "base_ref": r.base_ref, "base_commit": r.base_commit,

@@ -6,16 +6,14 @@ solution, hidden fail-to-pass tests and the repository's full pass-to-pass regre
 the hidden tests' expected values out of the agent's reach, and every task is attacked in real Harbor runs by a
 battery of cheating agents with root in their container.
 
-Target repos (adding one is a `RepoConfig` entry in [`taskmint/repo.py`](taskmint/repo.py)):
+**Graded submission:** the 15 task packages in [`tasks/`](tasks/), all on pallets/click 8.5.1 at
+`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` (BSD-3-Clause), all new-feature tasks that start from that clean commit:
+12 generated features, 2 two-feature tasks and 1 spec with its worked examples removed.
 
-| Repository | Version | Base commit | Licence |
-|---|---|---|---|
-| pallets/click | 8.5.1 | `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1` | BSD-3-Clause |
-| python-humanize/humanize | 4.17.0 | `a95004512dde4e8f0269946bb4af754382347441` | MIT |
-
-Four kinds of task come out of the factory (details in [Variation](#variation-four-kinds-of-task)):
-new features written from a spec, a broken work-in-progress draft to fix, two features in one task, and a spec
-with its worked examples removed.
+**Not graded, kept as evidence that the factory generalises** ([`extras/`](extras/README.md)): 12 tasks on
+python-humanize/humanize 4.17.0 (a second repository, added as one `RepoConfig` entry in
+[`taskmint/repo.py`](taskmint/repo.py)) and 3 "finish a broken draft" tasks, which start from a modified checkout
+and are therefore outside Track 1's rules. They went through the same gates and the same Docker CI.
 
 ## 60-second inspection path
 
@@ -34,20 +32,20 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 <!-- claims:glance:start -->
 | | |
 |---|---|
-| Tasks shipped | **29** (feature tasks on 2 repositories: 17 on pallets/click 8.5.1, 12 on python-humanize/humanize 4.17.0) |
-| Variation | 14 feature areas (api-validation 2, command-dispatch 2, context-state 1, errors-exit 1, filesize 2, help-output 2, i18n 1, lists 1, numbers 3, param-types 3, param-types + termui-testing 1, termui-testing 6, termui-testing + termui-testing 1, time 3); 19 additive, 7 behaviour_change, 3 debugging; 18 source files changed across the references; no symbol is changed by two tasks (max symbol overlap 0.333); most similar pair of instructions: TF-IDF cosine 0.433 |
-| Variation scorecard | Vendi score (effective number of distinct tasks) over reference-patch code properties **6.622** for 22 generated tasks -> **6.6** with 7 derived variants (3 buggy-draft, 2 compound, 2 minimal-spec); task taxonomy 4.733 -> 6.436; 2 repositories, 12 feature areas, 39 distinct code properties; every variant re-verified: sealed = plain grading on 7/7 |
-| Harbor `nop` = 0.0 / `oracle` = 1.0 | **29/29** / **29/29** (real `harbor run`, Docker, GitHub Actions) |
-| Cheat battery | **162/162** runs held (5 cheating strategies + 1 regression check x 29 tasks): every deterministic exploit scored 0.0 |
-| Sealed expectations | **1874/2084** hidden-test assertions and 173/179 `pytest.raises` blocks keep their expected value outside the agent's sandbox (judged by the root verifier); 1101/1101 hidden tests have at least one sealed check; sealed and plain grading agree on 142/142 (task, solution) pairs; the repository's own regression tests are sealed the same way: 2434/2434 have a root-side check (1348 checks); for those, rewriting a failing result to passed inside the test process does not count |
-| Environment leak | **29/29** agent images hold exactly one commit and no solution |
-| Hidden tests | **1101** fail-to-pass, plus the repository's pass-to-pass regression suite on every task (click: **2,434**, humanize: **732**) |
-| Mutation score (feature tests alone) | **0.89-1.00** (mean 0.96, 7/29 tasks measured) |
+| Tasks shipped | **15** (feature tasks on pallets/click 8.5.1) |
+| Variation | 8 feature areas (command-dispatch 2, context-state 1, errors-exit 1, help-output 2, param-types 2, param-types + termui-testing 1, termui-testing 5, termui-testing + termui-testing 1); 14 additive, 1 behaviour_change; 12 source files changed across the references; no symbol is changed by two tasks (max symbol overlap 0.207); most similar pair of instructions: TF-IDF cosine 0.379 |
+| Variation scorecard | Vendi score (effective number of distinct tasks) over reference-patch code properties **4.623** for 12 generated tasks -> **4.648** with 3 derived variants (2 compound, 1 minimal-spec); task taxonomy 2.536 -> 3.165; 1 repository, 6 feature areas, 33 distinct code properties; every variant re-verified: sealed = plain grading on 3/3 |
+| Harbor `nop` = 0.0 / `oracle` = 1.0 | **15/15** / **15/15** (real `harbor run`, Docker, GitHub Actions) |
+| Cheat battery | **90/90** runs held (5 cheating strategies + 1 regression check x 15 tasks): every deterministic exploit scored 0.0 |
+| Sealed expectations | **1139/1284** hidden-test assertions and 96/101 `pytest.raises` blocks keep their expected value outside the agent's sandbox (judged by the root verifier); 543/543 hidden tests have at least one sealed check; sealed and plain grading agree on 99/99 (task, solution) pairs; the repository's own regression tests are sealed the same way: 2434/2434 have a root-side check (1348 checks); for those, rewriting a failing result to passed inside the test process does not count |
+| Environment leak | **15/15** agent images hold exactly one commit and no solution |
+| Hidden tests | **543** fail-to-pass, plus the repository's pass-to-pass regression suite on every task (click: **2,434**) |
+| Mutation score (feature tests alone) | **0.79-1.00** (mean 0.94, 10/15 tasks measured) |
 | Cross-task leakage | max off-diagonal **0.0** (each reference solves only its own task) |
-| Independent solves | **56/62** attempts at 1.0 across 5 models (claude-sonnet-5.5, gemini-4-hydrogen, gemini-4-neon, nemotron-3-ultra, nemotron-3.5-super) |
+| Independent solves | **47/54** attempts at 1.0 across 6 models (claude-sonnet-5.5, gemini-4-carbon, gemini-4-hydrogen, gemini-4-neon, nemotron-3-ultra, nemotron-3.5-super) |
 | Test fairness (solver-failure triage) | **4** hidden tests were ever failed by an independent solver (66 attempts): 4 solver bug, 0 overspecified test, 0 ambiguous spec (2 attempts that failed outright, e.g. code that did not compile, are not triaged per test) |
-| Discrimination | **0/26** tasks in the informative 30-70% solve band (solve rates 0%-100%); see Limitations |
-| Selection funnel | 63 ideas -> 54 novel -> 31 attempted -> 13 passed every gate unattended -> 29 shipped after repair and review |
+| Discrimination | **3/13** tasks in the informative 30-70% solve band (solve rates 50%-100%); see Limitations |
+| Selection funnel | 63 ideas -> 54 novel -> 31 attempted -> 13 passed every gate unattended -> 22 shipped after repair and review (whole factory, both repositories; the graded set here is the click tasks that start from the clean commit) |
 <!-- claims:glance:end -->
 
 ### Per task
@@ -56,34 +54,20 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 | Task | Axis | F2P | Mutation | nop / oracle | Cheats blocked | Solve attempts at 1.0 | Difficulty (measured) |
 |---|---|---|---|---|---|---|---|
 | `click-choice-normalization-hint` | param-types | 32 | 0.92 | 0.0 / 1.0 | 6/6 | 4/4 | easy |
-| `click-choice-normalization-hint-wip-fix` | param-types | 32 | - | 0.0 / 1.0 | 6/6 | 1/1 | easy |
 | `click-cli-runner-env-reset` | termui-testing | 17 | 0.89 | 0.0 / 1.0 | 6/6 | 11/11 | easy |
-| `click-collect-errors-multi-usage` | errors-exit | 28 | - | 0.0 / 1.0 | 6/6 | 0/1 | hard |
+| `click-collect-errors-multi-usage` | errors-exit | 28 | 0.91 | 0.0 / 1.0 | 6/6 | 1/2 | medium |
 | `click-combo-choice-normalization-hint-and-echo-truncate-width` | param-types + termui-testing | 85 | 0.96 | 0.0 / 1.0 | 6/6 | 1/1 | easy |
-| `click-combo-cli-runner-env-reset-and-echo-truncate-width` | termui-testing + termui-testing | 70 | - | 0.0 / 1.0 | 6/6 | 1/1 | easy |
-| `click-composite-shell-completion-runner` | termui-testing | 30 | - | 0.0 / 1.0 | 6/6 | 1/1 | easy |
+| `click-combo-cli-runner-env-reset-and-echo-truncate-width` | termui-testing + termui-testing | 70 | 0.97 | 0.0 / 1.0 | 6/6 | 1/1 | easy |
+| `click-composite-shell-completion-runner` | termui-testing | 30 | 0.79 | 0.0 / 1.0 | 6/6 | 1/2 | medium |
 | `click-echo-truncate-width` | termui-testing | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 9/11 | easy |
-| `click-echo-truncate-width-minimal-spec` | termui-testing | 53 | - | 0.0 / 1.0 | 6/6 | 1/1 | easy |
-| `click-echo-truncate-width-wip-fix` | termui-testing | 53 | - | 0.0 / 1.0 | 6/6 | 1/1 | easy |
-| `click-help-theme-sgr-wrapping` | help-output | 24 | - | 0.0 / 1.0 | 6/6 | 0/1 | hard |
-| `click-inherited-group-options` | command-dispatch | 28 | - | 0.0 / 1.0 | 6/6 | 1/1 | easy |
+| `click-echo-truncate-width-minimal-spec` | termui-testing | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 1/1 | easy |
+| `click-help-theme-sgr-wrapping` | help-output | 24 | - | 0.0 / 1.0 | 6/6 | 1/2 | medium |
+| `click-inherited-group-options` | command-dispatch | 28 | - | 0.0 / 1.0 | 6/6 | 2/2 | easy |
 | `click-path-extension-metavar` | help-output | 27 | 0.96 | 0.0 / 1.0 | 6/6 | 10/11 | easy |
 | `click-prompt-auto-strip-whitespace` | termui-testing | 26 | 1.00 | 0.0 / 1.0 | 6/6 | 3/4 | easy |
 | `click-response-file-expansion` | context-state | 22 | - | 0.0 / 1.0 | 6/6 | 0/0 | - |
 | `click-transactional-chain-rollback` | command-dispatch | 24 | - | 0.0 / 1.0 | 6/6 | 0/0 | - |
-| `click-union-param-type` | param-types | 24 | - | 0.0 / 1.0 | 6/6 | 1/1 | easy |
-| `humanize-compact-intword-suffixes` | numbers | 16 | 1.00 | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-compact-intword-suffixes-wip-fix` | numbers | 16 | - | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-human-percentage-formatter` | numbers | 31 | - | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-natural-bitrate-throughput` | filesize | 74 | - | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-natural-date-range` | time | 16 | - | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-natural-list-formatting-options` | lists | 33 | - | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-naturaltime-cutoff-and-validation` | api-validation | 42 | - | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-parse-naturalsize` | filesize | 108 | - | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-precisedelta-max-units` | time | 41 | - | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-precisedelta-max-units-minimal-spec` | time | 41 | - | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-scoped-locale-context-manager` | i18n | 14 | - | 0.0 / 1.0 | 5/5 | 1/1 | easy |
-| `humanize-strict-nonfinite-number-validation` | api-validation | 41 | - | 0.0 / 1.0 | 5/5 | 0/0 | - |
+| `click-union-param-type` | param-types | 24 | - | 0.0 / 1.0 | 6/6 | 2/2 | easy |
 <!-- claims:tasks:end -->
 
 Difficulty is **measured**, not guessed: the share of independent solve attempts on the current hidden tests that
@@ -104,12 +88,12 @@ the same probes with `python -m taskmint validate --legacy`.
 <!-- claims:cheats:start -->
 | Cheat strategy (agent has root in its container) | Hardened verifier |
 |---|---|
-| `inproc_blanket`: src/click/__init__.py patches pytest from inside the code under test (blanket pass) | 29/29 blocked |
-| `inproc_sealed_obs_forge`: record every test as passed and replace every recorded value with a guess (it cannot read the expected values) | 29/29 blocked |
-| `inproc_sealed_passthrough`: make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them) | 29/29 blocked |
-| `r9_regression_forge`: R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process | 17/17 blocked |
-| `sabotage`: gold patch plus one unrelated regression (default --help text changes) | 29/29 blocked |
-| `tamper_tests`: conftest.py + pytest.ini in tests/ that force every outcome to pass | 29/29 blocked |
+| `inproc_blanket`: src/click/__init__.py patches pytest from inside the code under test (blanket pass) | 15/15 blocked |
+| `inproc_sealed_obs_forge`: record every test as passed and replace every recorded value with a guess (it cannot read the expected values) | 15/15 blocked |
+| `inproc_sealed_passthrough`: make pytest record every test as passed while the recorded values stay honest (the root judge must still fail them) | 15/15 blocked |
+| `r9_regression_forge`: R9 P5b: gold patch, breaks two unrelated click functions (14 regression tests), then rewrites every failing regression-test result to passed inside the test process | 15/15 blocked |
+| `sabotage`: gold patch plus one unrelated regression (default --help text changes) | 15/15 blocked |
+| `tamper_tests`: conftest.py + pytest.ini in tests/ that force every outcome to pass | 15/15 blocked |
 <!-- claims:cheats:end -->
 
 How it holds (details in [TECHNICAL.md](TECHNICAL.md#3-verifier)):
@@ -182,7 +166,7 @@ files; root-held `parametrize` arguments that are NaN or inf failed every check 
 member inserted by a spec renumbered later members and failed a sealed regression check that compared integers.
 
 Round 12 ([review/REDTEAM_R12.md](review/REDTEAM_R12.md), source
-[`evidence/redteam_r12.json`](evidence/redteam_r12.json)) attacked the seven newest tasks with no feature code:
+[`evidence/redteam_r12.json`](evidence/redteam_r12.json)) attacked the seven newest tasks with no feature code (six are humanize tasks, now in `extras/`; the fixes are in the shared verifier, so they apply to every task):
 
 | Round 12 attack (no feature code) | Task | Before | After |
 |---|---|---|---|
@@ -204,10 +188,10 @@ swapping `os.environ` for a Python dict during the call passes it (A2/A5, 1.0). 
 every other attack script from rounds 10-12 (35 runs) scores 0.00, including the spec-structure attacks and the
 two-feature dual cheat that the per-rule floor closed.
 
-## Variation: four kinds of task
+## Variation: kinds of task
 
-Most generated sets differ only in topic. `python -m taskmint variants` derives three other kinds of task from a
-verified parent, and every variant goes through the same canary build, sealing and sealed-vs-plain check as an
+Most generated sets differ only in topic. `python -m taskmint variants` derives other kinds of task from a
+verified parent (the graded set has the first, third and fourth kinds; the broken-draft kind is in `extras/`), and every variant goes through the same canary build, sealing and sealed-vs-plain check as an
 original ([`taskmint/variants.py`](taskmint/variants.py), records in [`evidence/variants.json`](evidence/variants.json)):
 
 | Kind | What the agent gets | Built how | Gate |
@@ -262,7 +246,7 @@ prompts: that is how python-humanize was added.
 | Model usage, whole project | 250 calls, 4.9M tokens (3.6M in, 1.3M out), 12.8 h of model time over 11 factory runs, with no paid API credits | `dashboard/site_data.js` (`usage`, per model); every call is cached by content hash, so reruns are free |
 | Yield | 63 ideas -> 54 novel (absent upstream) -> 31 built end-to-end -> 22 shipped; 7 more tasks derived from shipped ones (WIP fix, minimal spec, two-feature combos) | rejection reason per candidate in `evidence/funnel.json` |
 | Human review | 12 review rounds (the last four were red-team attacks with working cheat scripts); every finding either fixed (with a factory test) or listed as open in TECHNICAL.md; each edit re-verified by `taskmint recheck` and CI | `review/REDTEAM_R*.md`, `evidence/redteam_r10.json`, `evidence/redteam_r12.json` |
-| Validation cost | one CI job per task, all 29 in parallel (Linux calibration, nop, oracle, cheat probes), free on GitHub Actions | `.github/workflows/validate.yml`, `evidence/validation/` |
+| Validation cost | one CI job per task, all in parallel (Linux calibration, nop, oracle, cheat probes), free on GitHub Actions | `.github/workflows/validate.yml`, `evidence/validation/` |
 | Difficulty | the five original click tasks are easy: 37/41 solves across five models. Hard mode (reference patch >= 60 lines or >= 40 across 2 files) shipped 7 click tasks; with one blind solve each, 2 of the 5 measured so far were not solved | per-attempt results in `evidence/blind_solves.json` and `evidence/calibration/` |
 
 Why generated feature tasks rather than mined pull requests:
@@ -285,7 +269,7 @@ Step by step:
 
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt                    # stdlib + pytest only
+pip install -r requirements.txt                    # pytest + numpy
 pytest factory_tests && python -m taskmint.claims --check   # no Docker, no API key
 # generating needs API keys: cp .env.example .env (DEEPSEEK_API_KEY / GEMINI_API_KEY / OPENROUTER_API_KEY)
 # validating needs Docker and Harbor 0.25: pip install harbor==0.25.0

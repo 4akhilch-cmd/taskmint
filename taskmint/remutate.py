@@ -74,5 +74,11 @@ if __name__ == "__main__":
     jobs = 1
     if args[:1] == ["-j"]:
         jobs, args = int(args[1]), args[2:]
+    def one(a: str) -> None:
+        try:
+            remutate(Path(a), ROOT / "work")
+        except Exception as e:  # one task's failure must not stop the others
+            print(f"!! {Path(a).name}: {type(e).__name__}: {str(e)[:300]}", flush=True)
+
     with ThreadPoolExecutor(jobs) as ex:
-        list(ex.map(lambda a: remutate(Path(a), ROOT / "work"), args))
+        list(ex.map(one, args))

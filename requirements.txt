@@ -1,2 +1,3 @@
 pytest==9.0.2
+numpy==2.3.4  # Vendi diversity score (eigenvalues) in the report
 # Harbor validation (optional, needs Docker): pip install harbor==0.25.0

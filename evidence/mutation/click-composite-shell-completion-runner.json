@@ -1,0 +1,782 @@
+{
+ "feature_tests_only": {
+  "total": 200,
+  "killed": 157,
+  "score": 0.785,
+  "by_operator": {
+   "binop": {
+    "killed": 4,
+    "total": 4
+   },
+   "boolop": {
+    "killed": 3,
+    "total": 8
+   },
+   "cmp": {
+    "killed": 38,
+    "total": 44
+   },
+   "const": {
+    "killed": 33,
+    "total": 46
+   },
+   "drop_not": {
+    "killed": 4,
+    "total": 4
+   },
+   "drop_stmt": {
+    "killed": 40,
+    "total": 47
+   },
+   "negate": {
+    "killed": 30,
+    "total": 32
+   },
+   "return_none": {
+    "killed": 5,
+    "total": 15
+   }
+  },
+  "survivors": [
+   {
+    "file": "src/click/parser.py",
+    "line": 323,
+    "operator": "boolop",
+    "description": "And -> Or",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 328,
+    "operator": "boolop",
+    "description": "And -> Or",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 331,
+    "operator": "negate",
+    "description": "negate condition",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 331,
+    "operator": "cmp",
+    "description": "Lt -> GtE",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 331,
+    "operator": "cmp",
+    "description": "Lt -> GtE",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 331,
+    "operator": "const",
+    "description": "0 -> 1",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 332,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 333,
+    "operator": "cmp",
+    "description": "IsNot -> Is",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 335,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 337,
+    "operator": "boolop",
+    "description": "And -> Or",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 339,
+    "operator": "negate",
+    "description": "negate condition",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 339,
+    "operator": "cmp",
+    "description": "Eq -> NotEq",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 339,
+    "operator": "const",
+    "description": "1 -> 2",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 340,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 341,
+    "operator": "const",
+    "description": "1 -> 2",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 391,
+    "operator": "boolop",
+    "description": "And -> Or",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 429,
+    "operator": "boolop",
+    "description": "And -> Or",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 636,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 646,
+    "operator": "const",
+    "description": "1 -> 2",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 650,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 650,
+    "operator": "const",
+    "description": "0 -> 1",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 658,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 669,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 669,
+    "operator": "cmp",
+    "description": "IsNot -> Is",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 685,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 688,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 690,
+    "operator": "const",
+    "description": "'--' -> 'XX'",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 691,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 707,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 712,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 714,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 723,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 723,
+    "operator": "cmp",
+    "description": "IsNot -> Is",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 803,
+    "operator": "const",
+    "description": "'--' -> 'XX'",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 804,
+    "operator": "const",
+    "description": "'=' -> 'XX'",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 805,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 815,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 815,
+    "operator": "const",
+    "description": "0 -> 1",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 838,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 838,
+    "operator": "const",
+    "description": "0 -> 1",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/testing.py",
+    "line": 243,
+    "operator": "const",
+    "description": "'\\r\\n' -> 'XX'",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/testing.py",
+    "line": 243,
+    "operator": "const",
+    "description": "'\\n' -> 'XX'",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/testing.py",
+    "line": 244,
+    "operator": "const",
+    "description": "'\\n' -> 'XX'",
+    "killed": false,
+    "detail": "SURVIVED"
+   }
+  ]
+ },
+ "with_module_regression_tests": {
+  "total": 200,
+  "killed": 157,
+  "score": 0.785,
+  "by_operator": {
+   "binop": {
+    "killed": 4,
+    "total": 4
+   },
+   "boolop": {
+    "killed": 3,
+    "total": 8
+   },
+   "cmp": {
+    "killed": 38,
+    "total": 44
+   },
+   "const": {
+    "killed": 33,
+    "total": 46
+   },
+   "drop_not": {
+    "killed": 4,
+    "total": 4
+   },
+   "drop_stmt": {
+    "killed": 40,
+    "total": 47
+   },
+   "negate": {
+    "killed": 30,
+    "total": 32
+   },
+   "return_none": {
+    "killed": 5,
+    "total": 15
+   }
+  },
+  "survivors": [
+   {
+    "file": "src/click/parser.py",
+    "line": 323,
+    "operator": "boolop",
+    "description": "And -> Or",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 328,
+    "operator": "boolop",
+    "description": "And -> Or",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 331,
+    "operator": "negate",
+    "description": "negate condition",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 331,
+    "operator": "cmp",
+    "description": "Lt -> GtE",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 331,
+    "operator": "cmp",
+    "description": "Lt -> GtE",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 331,
+    "operator": "const",
+    "description": "0 -> 1",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 332,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 333,
+    "operator": "cmp",
+    "description": "IsNot -> Is",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 335,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 337,
+    "operator": "boolop",
+    "description": "And -> Or",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 339,
+    "operator": "negate",
+    "description": "negate condition",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 339,
+    "operator": "cmp",
+    "description": "Eq -> NotEq",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 339,
+    "operator": "const",
+    "description": "1 -> 2",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 340,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 341,
+    "operator": "const",
+    "description": "1 -> 2",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 391,
+    "operator": "boolop",
+    "description": "And -> Or",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/parser.py",
+    "line": 429,
+    "operator": "boolop",
+    "description": "And -> Or",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 636,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 646,
+    "operator": "const",
+    "description": "1 -> 2",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 650,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 650,
+    "operator": "const",
+    "description": "0 -> 1",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 658,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 669,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 669,
+    "operator": "cmp",
+    "description": "IsNot -> Is",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 685,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 688,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 690,
+    "operator": "const",
+    "description": "'--' -> 'XX'",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 691,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 707,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 712,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 714,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 723,
+    "operator": "return_none",
+    "description": "return value -> None",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 723,
+    "operator": "cmp",
+    "description": "IsNot -> Is",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 803,
+    "operator": "const",
+    "description": "'--' -> 'XX'",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 804,
+    "operator": "const",
+    "description": "'=' -> 'XX'",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 805,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 815,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 815,
+    "operator": "const",
+    "description": "0 -> 1",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 838,
+    "operator": "drop_stmt",
+    "description": "statement -> pass",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/shell_completion.py",
+    "line": 838,
+    "operator": "const",
+    "description": "0 -> 1",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/testing.py",
+    "line": 243,
+    "operator": "const",
+    "description": "'\\r\\n' -> 'XX'",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/testing.py",
+    "line": 243,
+    "operator": "const",
+    "description": "'\\n' -> 'XX'",
+    "killed": false,
+    "detail": "SURVIVED"
+   },
+   {
+    "file": "src/click/testing.py",
+    "line": 244,
+    "operator": "const",
+    "description": "'\\n' -> 'XX'",
+    "killed": false,
+    "detail": "SURVIVED"
+   }
+  ],
+  "extra_tests": [
+   "tests/test_parser.py",
+   "tests/test_shell_completion.py",
+   "tests/test_testing.py",
+   "tests/test_types"
+  ]
+ },
+ "score": 0.785,
+ "score_with_regression": 0.785,
+ "killed": 157,
+ "total": 200
+}
