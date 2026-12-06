@@ -299,7 +299,7 @@ No model output is trusted without execution: every claim a task makes is checke
 - `mutation_score` counts mutants killed by the feature tests alone. `mutation_score_with_regression` also
   runs the changed module's existing test file, which the verifier runs too (any P2P failure scores 0).
 - Difficulty is measured with independent solve attempts, each a fresh agent given only `instruction.md`. Across
-  the 15 graded click tasks there are 74 attempts from 7 models (59 at 1.0): 4-11 per task on the five original
+  the 15 graded click tasks there are 79 attempts from 8 models (63 at 1.0): 4-11 per task on the five original
   tasks, 1-3 on the newer ones (README, Independent solves).
   Nearly every attempt reaches 1.0 on the first five tasks, so they measure *easy*. Hard mode (reference patch
   across two or more modules) produced the first partial solves; the set still has few attempts per hard task.

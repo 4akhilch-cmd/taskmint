@@ -21,11 +21,11 @@ Additional portability and draft-fixing demonstrations (12 `python-humanize/huma
 | `click-choice-normalization-hint` | greenfield | additive | param-types | Suggest close `Choice` matches on invalid choice | 32 | 0.92 | 0.0 / 1.0 | 6/6 | 4/4 |
 | `click-cli-runner-env-reset` | greenfield | additive | termui-testing | Support isolated environment execution in `CliRunner` | 17 | 0.89 | 0.0 / 1.0 | 6/6 | 11/11 |
 | `click-collect-errors-multi-usage` | greenfield | additive | errors-exit | Multi-error validation collection mode with `MultiUsageError` | 28 | 0.91 | 0.0 / 1.0 | 6/6 | 2/3 |
-| `click-combo-choice-normalization-hint-and-echo-truncate-width` | compound | additive | param-types + termui-testing | Combine `Choice` suggestion hints and `echo` `max_width` truncation | 85 | 0.96 | 0.0 / 1.0 | 6/6 | 3/4 |
-| `click-combo-cli-runner-env-reset-and-echo-truncate-width` | compound | additive | termui-testing + termui-testing | Combine `CliRunner` `env_reset` and `echo` `max_width` truncation | 70 | 0.97 | 0.0 / 1.0 | 6/6 | 2/3 |
+| `click-combo-choice-normalization-hint-and-echo-truncate-width` | compound | additive | param-types + termui-testing | Combine `Choice` suggestion hints and `echo` `max_width` truncation | 85 | 0.96 | 0.0 / 1.0 | 6/6 | 4/6 |
+| `click-combo-cli-runner-env-reset-and-echo-truncate-width` | compound | additive | termui-testing + termui-testing | Combine `CliRunner` `env_reset` and `echo` `max_width` truncation | 70 | 0.97 | 0.0 / 1.0 | 6/6 | 4/5 |
 | `click-composite-shell-completion-runner` | greenfield | additive | termui-testing | Positional-aware composite shell completion and `CliRunner.complete()` harness | 30 | 0.79 | 0.0 / 1.0 | 6/6 | 0/1 |
 | `click-echo-truncate-width` | greenfield | additive | termui-testing | Add a `max_width` truncation option to `echo` and `secho` | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 9/11 |
-| `click-echo-truncate-width-minimal-spec` | minimal-spec | additive | termui-testing | `echo` `max_width` truncation without worked examples | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 3/4 |
+| `click-echo-truncate-width-minimal-spec` | minimal-spec | additive | termui-testing | `echo` `max_width` truncation without worked examples | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 4/5 |
 | `click-help-theme-sgr-wrapping` | greenfield | additive | help-output | Context-aware `HelpTheme` styling and SGR-preserving ANSI line wrapping | 24 | 0.83 | 0.0 / 1.0 | 6/6 | 1/2 |
 | `click-inherited-group-options` | greenfield | additive | command-dispatch | Inherited group options across subcommand hierarchies | 28 | 0.80 | 0.0 / 1.0 | 6/6 | 2/4 |
 | `click-path-extension-metavar` | greenfield | additive | help-output | Enforce allowed file extensions in `click.Path` and reflect them in metavar | 27 | 0.96 | 0.0 / 1.0 | 6/6 | 10/11 |
@@ -46,9 +46,9 @@ Additional portability and draft-fixing demonstrations (12 `python-humanize/huma
 
 ## Independent Solve Results
 
-Across the 15 graded tasks, 59/74 independent solve attempts (on the current instructions) reached `1.0`, across 7 models:
-- **Tasks with `n >= 4` attempts (10):** 52/62 attempts scored `1.0`.
-- **Newer tasks with `n = 1` to `3` (5):** 7/12 attempts scored `1.0`.
+Across the 15 graded tasks, 63/79 independent solve attempts (on the current instructions) reached `1.0`, across 8 models:
+- **Tasks with `n >= 4` attempts (11):** 58/70 attempts scored `1.0`.
+- **Newer tasks with `n = 1` to `3` (4):** 5/9 attempts scored `1.0`.
 - **Every task has at least one attempt on its current instruction.**
 - **Solver-failure triage:** Across 95 total attempts (including historical runs), 10 hidden tests were ever failed: 3 `solver_bug`, 1 `overspecified_test`, 6 `ambiguous_spec`. The 7 spec gaps (`collect-errors` R4 and R6, `help-theme` R2 and R10, `composite-shell-completion-runner` R3, R4 and R10) were fixed in `instruction.md` with the hidden tests unchanged, and the attempts made against the old wording were dropped from the counts above.
 
@@ -64,7 +64,7 @@ Each task was checked for real users asking Click for the same feature (`evidenc
 
 - **Spec-vs-test audit:** an independent agent compared every hidden test with its instruction (`evidence/spec_audit.md`). The one finding that solvers had actually hit (`help-theme` R2, failed by two models) was fixed in the instruction; the other ranked findings (e.g. `collect-errors` reusing a `Context` across `parse_args` calls, `response-file` error `filename` vs `chain` paths) have not caused a solver failure so far and are kept as documented risks rather than changed hours before submission.
 - **Single graded repository:** All 15 graded tasks target `pallets/click` 8.5.1 (Python/pytest).
-- **Calibration sample size:** Only 10 of the 15 tasks have `n >= 4` independent solve attempts; 5 have `n = 1` to `3` and 0 have `n = 0`, so difficulty labels on the newer tasks are preliminary.
+- **Calibration sample size:** Only 11 of the 15 tasks have `n >= 4` independent solve attempts; 4 have `n = 1` to `3` and 0 have `n = 0`, so difficulty labels on the newer tasks are preliminary.
 - **Difficulty tiers:** IDE agents (blind, many turns) solved 53/54 attempts; single-shot API models (`taskmint.selfsolve`, at most 4 rounds) solved 6/20; 10 of 15 tasks separate the two tiers (`evidence/difficulty_ladder.json`). No task is yet failed by most frontier agents.
 - **Prompt-seeded task:** The ideation prompt's format example names a `click.Path(extensions=...)` parameter, so `click-path-extension-metavar` should be treated as prompt-seeded.
 - **Same-process side-effect limit:** `click-cli-runner-env-reset` tests in-process `os.environ` state, which an in-process attacker can still spoof (`A2`/`A5`, `1.00`).
@@ -86,6 +86,6 @@ Sources for every number above:
 - 33/35 red-team runs at 0.00, 2 open (A2/A5 env-reset at 1.00): evidence/redteam_r12.json
 - Cross-task diagonal=1.0, max_off_diagonal=0.0: evidence/cross_task_matrix.json
 - task pairs, max cosines (0.386, 0.601, 0.555) & Jaccards (1.0, 0.207): evidence/diversity.json
-- 59/74 independent solves at 1.0 on current instructions: evidence/calibration/*.json, evidence/blind_solves.json (claims.solve_attempts)
+- 63/79 independent solves at 1.0 on current instructions: evidence/calibration/*.json, evidence/blind_solves.json (claims.solve_attempts)
 - 95 total attempts, 10 failed hidden tests, 3 solver_bug, 1 overspecified_test, 6 ambiguous_spec, spec_fixes: evidence/test_fairness.json
 -->
