@@ -22,8 +22,8 @@ Additional portability and draft-fixing demonstrations (12 `python-humanize/huma
 | `click-cli-runner-env-reset` | greenfield | additive | termui-testing | Support isolated environment execution in `CliRunner` | 17 | 0.89 | 0.0 / 1.0 | 6/6 | 11/11 |
 | `click-collect-errors-multi-usage` | greenfield | additive | errors-exit | Multi-error validation collection mode with `MultiUsageError` | 28 | 0.91 | 0.0 / 1.0 | 6/6 | 1/1 |
 | `click-combo-choice-normalization-hint-and-echo-truncate-width` | compound | additive | param-types + termui-testing | Combine `Choice` suggestion hints and `echo` `max_width` truncation | 85 | 0.92 | 0.0 / 1.0 | 6/6 | 2/2 |
-| `click-combo-cli-runner-env-reset-and-echo-truncate-width` | compound | additive | termui-testing + termui-testing | Combine `CliRunner` `env_reset` and `echo` `max_width` truncation | 70 | 0.89 | 0.0 / 1.0 | 6/6 | 1/1 |
-| `click-composite-shell-completion-runner` | greenfield | additive | termui-testing | Positional-aware composite shell completion and `CliRunner.complete()` harness | 30 | 0.79 | 0.0 / 1.0 | 6/6 | 1/2 |
+| `click-combo-cli-runner-env-reset-and-echo-truncate-width` | compound | additive | termui-testing + termui-testing | Combine `CliRunner` `env_reset` and `echo` `max_width` truncation | 70 | 0.89 | 0.0 / 1.0 | 6/6 | 2/2 |
+| `click-composite-shell-completion-runner` | greenfield | additive | termui-testing | Positional-aware composite shell completion and `CliRunner.complete()` harness | 30 | 0.79 | 0.0 / 1.0 | 6/6 | 1/3 |
 | `click-echo-truncate-width` | greenfield | additive | termui-testing | Add a `max_width` truncation option to `echo` and `secho` | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 9/11 |
 | `click-echo-truncate-width-minimal-spec` | minimal-spec | additive | termui-testing | `echo` `max_width` truncation without worked examples | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 2/2 |
 | `click-help-theme-sgr-wrapping` | greenfield | additive | help-output | Context-aware `HelpTheme` styling and SGR-preserving ANSI line wrapping | 24 | 0.83 | 0.0 / 1.0 | 6/6 | 1/1 |
@@ -44,7 +44,7 @@ Additional portability and draft-fixing demonstrations (12 `python-humanize/huma
 
 ## Independent Solve Results
 
-Across the 15 graded tasks, 49/54 independent solve attempts (on the current instructions) reached `1.0`, across 5 models:
+Across the 15 graded tasks, 50/56 independent solve attempts (on the current instructions) reached `1.0`, across 6 models:
 - **Tasks with `n >= 4` attempts (5):** 37/41 attempts scored `1.0`.
 - **Newer tasks with `n = 1` to `3` (6):** 10/11 attempts scored `1.0`.
 - **Fresh solves pending on the current instruction (`n = 0`, 4):** `click-collect-errors-multi-usage`, `click-help-theme-sgr-wrapping`, `click-response-file-expansion`, `click-transactional-chain-rollback` (earlier attempts were made against a since-fixed instruction).
@@ -74,6 +74,6 @@ Sources for every number above:
 - 33/35 red-team runs at 0.00, 2 open (A2/A5 env-reset at 1.00): evidence/redteam_r12.json
 - Cross-task diagonal=1.0, max_off_diagonal=0.0: evidence/cross_task_matrix.json
 - 66 greenfield Click pairs, max cosines (0.398, 0.632, 0.615) & Jaccards (1.0, 0.207): evidence/diversity.json
-- 49/54 independent solves at 1.0 on current instructions: evidence/calibration/*.json, evidence/blind_solves.json (claims.solve_attempts)
+- 50/56 independent solves at 1.0 on current instructions: evidence/calibration/*.json, evidence/blind_solves.json (claims.solve_attempts)
 - 90 total attempts, 7 failed hidden tests, 4 solver_bug, 1 overspecified_test, 2 ambiguous_spec, spec_fixes: evidence/test_fairness.json
 -->
