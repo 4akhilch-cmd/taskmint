@@ -259,7 +259,7 @@ prompts: that is how python-humanize was added.
 
 | | Measured | Notes |
 |---|---|---|
-| Model usage, whole project | 255 calls, 4.9M tokens (3.6M in, 1.3M out), 12.8 h of model time over 11 factory runs, with no paid API credits | `dashboard/site_data.js` (`usage`, per model); every call is cached by content hash, so reruns are free |
+| Model usage, whole project | 251 calls, 4.9M tokens (3.6M in, 1.3M out), 12.8 h of model time over 11 factory runs, with no paid API credits | `dashboard/site_data.js` (`usage`, per model); every call is cached by content hash, so reruns are free |
 | Yield | 63 ideas -> 54 novel (absent upstream) -> 31 built end-to-end -> 22 shipped; 7 more tasks derived from shipped ones (WIP fix, minimal spec, two-feature combos) | rejection reason per candidate in `evidence/funnel.json` |
 | Human review | 12 review rounds (the last four were red-team attacks with working cheat scripts); every finding either fixed (with a factory test) or listed as open in TECHNICAL.md; each edit re-verified by `taskmint recheck` and CI | `review/REDTEAM_R*.md`, `evidence/redteam_r10.json`, `evidence/redteam_r12.json` |
 | Validation cost | one CI job per task, all in parallel (Linux calibration, nop, oracle, cheat probes), free on GitHub Actions | `.github/workflows/validate.yml`, `evidence/validation_matrix.json`, `evidence/harbor-logs/` |
