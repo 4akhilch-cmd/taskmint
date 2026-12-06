@@ -2,6 +2,7 @@
 
 [![factory checks](https://github.com/4akhilch-cmd/taskmint/actions/workflows/checks.yml/badge.svg)](https://github.com/4akhilch-cmd/taskmint/actions/workflows/checks.yml)
 [![Harbor validation](https://github.com/4akhilch-cmd/taskmint/actions/workflows/validate.yml/badge.svg)](https://github.com/4akhilch-cmd/taskmint/actions/workflows/validate.yml)
+[![offline demo](https://github.com/4akhilch-cmd/taskmint/actions/workflows/demo.yml/badge.svg)](https://github.com/4akhilch-cmd/taskmint/actions/workflows/demo.yml)
 [![dashboard](https://img.shields.io/badge/evidence-dashboard-1f5a3d)](https://4akhilch-cmd.github.io/taskmint/dashboard/)
 
 `taskmint` turns a pinned open-source repository into **verified coding tasks** in the
@@ -42,7 +43,7 @@ a modified checkout and are therefore outside Track 1's rules. They went through
    `docker build -t taskmint . && docker run --rm taskmint make check`. (The Harbor matrix itself, ~25 min per
    task, runs in GitHub Actions: `.github/workflows/validate.yml`.)
 
-4. **Watch the factory build a task, offline, with no API key (~15 min):** `docker run --rm taskmint make demo`
+4. **Watch the factory build a task, offline, with no API key (~3 min on Linux):** `docker run --rm taskmint make demo`
    replays the recorded model calls for `union-param-type` from `.cache/llm` and runs every gate for real; the rebuilt
    reference patch and hidden tests are byte-identical to the shipped package (also run in CI: `offline-demo`).
 
