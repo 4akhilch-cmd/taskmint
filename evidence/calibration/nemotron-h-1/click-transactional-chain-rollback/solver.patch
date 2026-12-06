@@ -1,0 +1,62 @@
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..c007805 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -363,6 +363,57 @@ class Abort(RuntimeError):
+     """An internal signalling exception that signals Click to abort."""
+ 
+ 
++class ChainError(ClickException):
++    """Raised when a chained command pipeline has failures under
++    ``chain_error_policy='continue'``.
++
++    :param failures: Sequence of ``(position, name, exception)`` for each failed stage.
++    :param results: Sequence of ``(position, name, return_value)`` for each successful stage.
++
++    .. versionadded:: 8.5.1
++    """
++
++    exit_code: int
++    failures: t.Final[cabc.Sequence[tuple[int, str, BaseException]]]
++    results: t.Final[cabc.Sequence[tuple[int, str, t.Any]]]
++
++    def __init__(
++        self,
++        failures: cabc.Sequence[tuple[int, str, BaseException]],
++        results: cabc.Sequence[tuple[int, str, t.Any]],
++    ) -> None:
++        self.failures = failures
++        self.results = results
++        # Exit code is that of the first failure.
++        first_exc = failures[0][2]
++        if isinstance(first_exc, ClickException):
++            self.exit_code = first_exc.exit_code
++        elif isinstance(first_exc, Abort):
++            self.exit_code = 1
++        elif isinstance(first_exc, Exit):
++            self.exit_code = first_exc.exit_code
++        else:
++            self.exit_code = 1
++        super().__init__(self.format_message())
++
++    def format_message(self) -> str:
++        lines = [f"Chain failed in {len(self.failures)} command(s):"]
++        for pos, name, exc in self.failures:
++            if isinstance(exc, ClickException):
++                detail = exc.format_message()
++            elif isinstance(exc, Abort):
++                detail = "Aborted!"
++            elif isinstance(exc, Exit):
++                detail = f"Exited with code {exc.exit_code}."
++            else:
++                detail = str(exc)
++            lines.append(f"  - {name} (stage {pos}): {detail}")
++        return "\n".join(lines)
++
++    def __str__(self) -> str:
++        return self.format_message()
++
++
+ class Exit(RuntimeError):
+     """An exception that indicates that the application should exit with some
+     status code.

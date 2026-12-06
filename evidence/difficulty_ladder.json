@@ -58,12 +58,14 @@
     ]
    },
    "single-shot": {
-    "attempts": 0,
+    "attempts": 1,
     "solved": 0,
-    "mean_reward": null,
-    "models": []
+    "mean_reward": 0.0,
+    "models": [
+     "nemotron-3-ultra"
+    ]
    },
-   "separates": false
+   "separates": true
   },
   "click-combo-choice-normalization-hint-and-echo-truncate-width": {
    "agent": {
@@ -76,12 +78,14 @@
     ]
    },
    "single-shot": {
-    "attempts": 0,
+    "attempts": 1,
     "solved": 0,
-    "mean_reward": null,
-    "models": []
+    "mean_reward": 0.753,
+    "models": [
+     "nemotron-3-ultra"
+    ]
    },
-   "separates": false
+   "separates": true
   },
   "click-combo-cli-runner-env-reset-and-echo-truncate-width": {
    "agent": {
@@ -94,12 +98,14 @@
     ]
    },
    "single-shot": {
-    "attempts": 0,
+    "attempts": 1,
     "solved": 0,
-    "mean_reward": null,
-    "models": []
+    "mean_reward": 0.0,
+    "models": [
+     "nemotron-3-ultra"
+    ]
    },
-   "separates": false
+   "separates": true
   },
   "click-composite-shell-completion-runner": {
    "agent": {
@@ -109,10 +115,12 @@
     "models": []
    },
    "single-shot": {
-    "attempts": 0,
+    "attempts": 1,
     "solved": 0,
-    "mean_reward": null,
-    "models": []
+    "mean_reward": 0.0,
+    "models": [
+     "nemotron-3-ultra"
+    ]
    },
    "separates": false
   },
@@ -149,12 +157,14 @@
     ]
    },
    "single-shot": {
-    "attempts": 0,
+    "attempts": 1,
     "solved": 0,
-    "mean_reward": null,
-    "models": []
+    "mean_reward": 0.981,
+    "models": [
+     "nemotron-3-ultra"
+    ]
    },
-   "separates": false
+   "separates": true
   },
   "click-help-theme-sgr-wrapping": {
    "agent": {
@@ -166,12 +176,14 @@
     ]
    },
    "single-shot": {
-    "attempts": 0,
+    "attempts": 1,
     "solved": 0,
-    "mean_reward": null,
-    "models": []
+    "mean_reward": 0.0,
+    "models": [
+     "nemotron-3-ultra"
+    ]
    },
-   "separates": false
+   "separates": true
   },
   "click-inherited-group-options": {
    "agent": {
@@ -184,12 +196,14 @@
     ]
    },
    "single-shot": {
-    "attempts": 0,
+    "attempts": 1,
     "solved": 0,
-    "mean_reward": null,
-    "models": []
+    "mean_reward": 0.0,
+    "models": [
+     "nemotron-3-ultra"
+    ]
    },
-   "separates": false
+   "separates": true
   },
   "click-path-extension-metavar": {
    "agent": {
@@ -245,12 +259,14 @@
     ]
    },
    "single-shot": {
-    "attempts": 0,
+    "attempts": 1,
     "solved": 0,
-    "mean_reward": null,
-    "models": []
+    "mean_reward": 0.0,
+    "models": [
+     "nemotron-3-ultra"
+    ]
    },
-   "separates": false
+   "separates": true
   },
   "click-transactional-chain-rollback": {
    "agent": {
@@ -263,12 +279,14 @@
     ]
    },
    "single-shot": {
-    "attempts": 0,
+    "attempts": 1,
     "solved": 0,
-    "mean_reward": null,
-    "models": []
+    "mean_reward": 0.0,
+    "models": [
+     "nemotron-3-ultra"
+    ]
    },
-   "separates": false
+   "separates": true
   },
   "click-union-param-type": {
    "agent": {
@@ -281,20 +299,22 @@
     ]
    },
    "single-shot": {
-    "attempts": 0,
+    "attempts": 1,
     "solved": 0,
-    "mean_reward": null,
-    "models": []
+    "mean_reward": 0.0,
+    "models": [
+     "nemotron-3-ultra"
+    ]
    },
-   "separates": false
+   "separates": true
   }
  },
  "summary": {
   "tasks": 15,
-  "with_single_shot_attempts": 5,
-  "separating": 1,
+  "with_single_shot_attempts": 15,
+  "separating": 10,
   "single_shot_solved": 6,
-  "single_shot_attempts": 10,
+  "single_shot_attempts": 20,
   "agent_solved": 53,
   "agent_attempts": 54
  }

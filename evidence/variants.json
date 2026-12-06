@@ -207,5 +207,58 @@
    4,
    4
   ]
+ },
+ "click-union-param-type-wip-fix-3bugs": {
+  "mode": "multi-bug-draft",
+  "parents": [
+   "click-union-param-type"
+  ],
+  "bugs": [
+   {
+    "file": "src/click/types.py",
+    "line": 243,
+    "operator": "negate",
+    "description": "negate condition",
+    "new_failing": 8,
+    "failing_with_only_this_fixed": 3
+   },
+   {
+    "file": "src/click/core.py",
+    "line": 3523,
+    "operator": "negate",
+    "description": "negate condition",
+    "new_failing": 1,
+    "failing_with_only_this_fixed": 10
+   },
+   {
+    "file": "src/click/termui.py",
+    "line": 131,
+    "operator": "negate",
+    "description": "negate condition",
+    "new_failing": 2,
+    "failing_with_only_this_fixed": 9
+   }
+  ],
+  "mutants_tried": 9,
+  "feature_tests": 24,
+  "failing_at_start": 11,
+  "start_pass_rate": 0.542,
+  "sealed_asserts": "72/97",
+  "tests_without_sealed_check": 0,
+  "seal_check_mismatches": 0,
+  "seal_check": {
+   "reference": [
+    24,
+    24
+   ],
+   "base": [
+    13,
+    13
+   ]
+  },
+  "start_state_check": [
+   13,
+   13
+  ]
  }
 }

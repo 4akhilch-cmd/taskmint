@@ -1,0 +1,42 @@
+{
+ "solver": "taskmint.selfsolve (gemini:gemini-3.5-flash)",
+ "implement_loop_green": true,
+ "patch_lines": 260,
+ "instruction_matches_current": true,
+ "seconds": 181.7,
+ "reward": 1.0,
+ "f2p_passed": 70,
+ "f2p_total": 70,
+ "regressions": 0,
+ "failed_feature_tests": [],
+ "per_requirement": {
+  "R1": {
+   "passed": 8,
+   "total": 8
+  },
+  "R2": {
+   "passed": 13,
+   "total": 13
+  },
+  "R3": {
+   "passed": 12,
+   "total": 12
+  },
+  "R4": {
+   "passed": 11,
+   "total": 11
+  },
+  "R5": {
+   "passed": 8,
+   "total": 8
+  },
+  "R6": {
+   "passed": 9,
+   "total": 9
+  },
+  "R7": {
+   "passed": 9,
+   "total": 9
+  }
+ }
+}

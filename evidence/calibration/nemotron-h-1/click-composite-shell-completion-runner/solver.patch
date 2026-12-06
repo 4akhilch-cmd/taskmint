@@ -1,0 +1,466 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..1d8b7ea 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -360,6 +360,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        completion_index: int = 0,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -516,6 +517,12 @@ class Context:
+         # and both fall back to their default value.
+         self._param_default_explicit = {}
+         self._exit_stack = ExitStack()
++        #: Zero-based positional slot index currently being completed.
++        #: Used by :meth:`click.types.Tuple.shell_complete` and parameter-level
++        #: ``shell_complete`` callbacks for composite parameters.
++        #:
++        #: .. versionadded:: 8.5.1
++        self.completion_index = completion_index
+ 
+     @property
+     def protected_args(self) -> list[str]:
+@@ -1364,38 +1371,7 @@ class Command:
+             self.parse_args(ctx, args)
+         return ctx
+ 
+-    def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
+-        if not args and self.no_args_is_help and not ctx.resilient_parsing:
+-            raise NoArgsIsHelpError(ctx)
+-
+-        parser = self.make_parser(ctx)
+-        opts, args, param_order = parser.parse_args(args=args)
+-
+-        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+-            _, args = param.handle_parse_result(ctx, opts, args)
+-
+-        # We now have all parameters' values into `ctx.params`, but the data may contain
+-        # the `UNSET` sentinel.
+-        # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+-        #
+-        # Waiting until after the initial parse to convert allows us to treat `UNSET`
+-        # more like a missing value when multiple params use the same name.
+-        for name, value in ctx.params.items():
+-            if value is UNSET:
+-                ctx.params[name] = None
+-
+-        if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+-            ctx.fail(
+-                ngettext(
+-                    "Got unexpected extra argument ({args})",
+-                    "Got unexpected extra arguments ({args})",
+-                    len(args),
+-                ).format(args=" ".join(map(str, args)))
+-            )
+ 
+-        ctx.args = args
+-        ctx._opt_prefixes.update(parser._opt_prefixes)
+-        return args
+ 
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+@@ -1442,11 +1418,19 @@ class Command:
+                 ):
+                     continue
+ 
+-                results.extend(
+-                    CompletionItem(name, help=param.help)
+-                    for name in [*param.opts, *param.secondary_opts]
+-                    if name.startswith(incomplete)
+-                )
++                # Apply token_normalize_func for option name completion (R4)
++                if ctx.token_normalize_func is not None:
++                    norm_incomplete = ctx.token_normalize_func(incomplete)
++                    for name in [*param.opts, *param.secondary_opts]:
++                        norm_name = ctx.token_normalize_func(name)
++                        if norm_name.startswith(norm_incomplete):
++                            results.append(CompletionItem(name, help=param.help))
++                else:
++                    results.extend(
++                        CompletionItem(name, help=param.help)
++                        for name in [*param.opts, *param.secondary_opts]
++                        if name.startswith(incomplete)
++                    )
+ 
+         while ctx.parent is not None:
+             ctx = ctx.parent
+@@ -1727,6 +1711,25 @@ class Group(Command):
+     chain: bool
+     _result_callback: t.Callable[..., t.Any] | None
+ 
++    def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
++        """Return a list of completions for the incomplete value. Looks
++        at the names of options, subcommands, and chained
++        multi-commands.
++
++        :param ctx: Invocation context for this command.
++        :param incomplete: Value being completed. May be empty.
++
++        .. versionadded:: 8.0
++        """
++        from click.shell_completion import CompletionItem
++
++        results = [
++            CompletionItem(name, help=command.get_short_help_str())
++            for name, command in _complete_visible_commands(ctx, incomplete)
++        ]
++        results.extend(super().shell_complete(ctx, incomplete))
++        return results
++
+     def __init__(
+         self,
+         name: str | None = None,
+diff --git a/src/click/parser.py b/src/click/parser.py
+index 4fcbf7c..aaef57d 100644
+--- a/src/click/parser.py
++++ b/src/click/parser.py
+@@ -331,6 +331,7 @@ class _OptionParser:
+             # Double dashes always handled explicitly regardless of what
+             # prefixes are valid.
+             if arg == "--":
++                state.largs.append(arg)
+                 return
+             elif arg[:1] in self._opt_prefixes and arglen > 1:
+                 self._process_opts(arg, state)
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..b291500 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -688,65 +688,7 @@ def _is_incomplete_option(ctx: Context, args: list[str], param: Parameter) -> bo
+     return last_option is not None and last_option in param.opts
+ 
+ 
+-def _resolve_context(
+-    cli: Command,
+-    ctx_args: cabc.MutableMapping[str, t.Any],
+-    prog_name: str,
+-    args: list[str],
+-) -> Context:
+-    """Produce the context hierarchy starting with the command and
+-    traversing the complete arguments. This only follows the commands,
+-    it doesn't trigger input prompts or callbacks.
+ 
+-    :param cli: Command being called.
+-    :param prog_name: Name of the executable in the shell.
+-    :param args: List of complete args before the incomplete value.
+-    """
+-    ctx_args["resilient_parsing"] = True
+-    with cli.make_context(prog_name, args.copy(), **ctx_args) as ctx:
+-        args = ctx._protected_args + ctx.args
+-
+-        while args:
+-            command = ctx.command
+-
+-            if isinstance(command, Group):
+-                if not command.chain:
+-                    name, cmd, args = command.resolve_command(ctx, args)
+-
+-                    if cmd is None:
+-                        return ctx
+-
+-                    with cmd.make_context(
+-                        name, args, parent=ctx, resilient_parsing=True
+-                    ) as sub_ctx:
+-                        ctx = sub_ctx
+-                        args = ctx._protected_args + ctx.args
+-                else:
+-                    sub_ctx = ctx
+-
+-                    while args:
+-                        name, cmd, args = command.resolve_command(ctx, args)
+-
+-                        if cmd is None:
+-                            return ctx
+-
+-                        with cmd.make_context(
+-                            name,
+-                            args,
+-                            parent=ctx,
+-                            allow_extra_args=True,
+-                            allow_interspersed_args=False,
+-                            resilient_parsing=True,
+-                        ) as sub_sub_ctx:
+-                            sub_ctx = sub_sub_ctx
+-                            args = sub_ctx.args
+-
+-                    ctx = sub_ctx
+-                    args = [*sub_ctx._protected_args, *sub_ctx.args]
+-            else:
+-                break
+-
+-    return ctx
+ 
+ 
+ def _resolve_incomplete(
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..0f82c4d 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -16,6 +16,7 @@ from . import formatting
+ from . import termui
+ from . import utils
+ from ._compat import _find_binary_reader
++from .shell_completion import CompletionItem
+ 
+ if t.TYPE_CHECKING:
+     from _typeshed import ReadableBuffer
+@@ -228,27 +229,7 @@ def make_input_stream(
+     return io.BytesIO(input)
+ 
+ 
+-class Result:
+-    """Holds the captured result of an invoked CLI script.
+-
+-    :param runner: The runner that created the result
+-    :param stdout_bytes: The standard output as bytes.
+-    :param stderr_bytes: The standard error as bytes.
+-    :param output_bytes: A mix of ``stdout_bytes`` and ``stderr_bytes``, as the
+-        user would see  it in its terminal.
+-    :param return_value: The value returned from the invoked command.
+-    :param exit_code: The exit code as integer.
+-    :param exception: The exception that happened if one did.
+-    :param exc_info: Exception information (exception type, exception instance,
+-        traceback type).
+-
+-    .. versionchanged:: 8.2
+-        ``stderr_bytes`` no longer optional, ``output_bytes`` introduced and
+-        ``mix_stderr`` has been removed.
+-
+-    .. versionadded:: 8.0
+-        Added ``return_value``.
+-    """
++"
+ 
+     runner: CliRunner
+     stdout_bytes: bytes
+@@ -592,6 +573,198 @@ class CliRunner:
+             formatting.FORCED_WIDTH = old_forced_width
+             pdb.Pdb.__init__ = old_pdb_init  # type: ignore[method-assign]
+ 
++    def complete(
++        self,
++        cli: Command,
++        args: str | cabc.Sequence[str] | None = None,
++        incomplete: str = "",
++        *,
++        shell: str | None = None,
++        env: cabc.Mapping[str, str | None] | None = None,
++        prog_name: str | None = None,
++        **extra: t.Any,
++    ) -> CompletionResult:
++        """Execute shell completion in an isolated environment.
++
++        Direct mode (``shell=None``) returns completions from the command's
++        ``shell_complete`` methods directly. Wire mode (``shell="bash" |
++        "zsh" | "fish" | "powershell"``) invokes the CLI end-to-end through
++        the shell's completion protocol, capturing and parsing the wire output.
++
++        :param cli: The command to complete.
++        :param args: Complete arguments before the incomplete value. Can be a
++            string (split with ``shlex.split``), a sequence of strings, or
++            ``None`` (empty).
++        :param incomplete: The incomplete value being completed. Defaults to
++            empty string.
++        :param shell: Shell protocol to use. ``None`` for direct mode, or one
++            of ``"bash"``, ``"zsh"``, ``"fish"``, ``"powershell"`` for
++            wire mode.
++        :param env: Environment variable overrides merged over ``self.env``.
++            ``None`` values unset keys.
++        :param prog_name: Program name for the completion environment variable.
++            Defaults to the command's default runner name.
++        :param extra: Extra keyword arguments forwarded to the context
++            constructor (e.g. ``obj``, ``default_map``,
++            ``token_normalize_func``).
++        :return: A :class:`CompletionResult` with items, formatted output,
++            exit code, and shell name.
++        :raises ValueError: If ``shell`` is not ``None`` or a supported shell.
++
++        .. versionadded:: 8.5.1
++        """
++        from click.shell_completion import (
++            BashComplete,
++            FishComplete,
++            PowerShellComplete,
++            ZshComplete,
++            get_completion_class,
++            split_arg_string,
++        )
++
++        # Normalize args
++        if args is None:
++            args_list: list[str] = []
++        elif isinstance(args, str):
++            args_list = shlex.split(args)
++        else:
++            args_list = list(args)
++
++        if prog_name is None:
++            prog_name = self.get_default_prog_name(cli)
++
++        # Prepare environment
++        merged_env = self.make_env(env)
++
++        if shell is None:
++            # Direct mode
++            with self.isolation(env=merged_env, color=False) as outstreams:
++                ctx_args = dict(extra)
++                ctx_args["resilient_parsing"] = True
++                ctx = cli.make_context(prog_name, args_list, **ctx_args)
++                with ctx:
++                    # Find the object to complete
++                    from click.shell_completion import _resolve_context, _resolve_incomplete
++
++                    ctx = _resolve_context(cli, ctx_args, prog_name, args_list)
++                    obj, incomplete = _resolve_incomplete(ctx, args_list, incomplete)
++                    items = obj.shell_complete(ctx, incomplete)
++            return CompletionResult(items=items, formatted=None, exit_code=0, shell=None)
++
++        # Wire mode
++        shell_cls = get_completion_class(shell)
++        if shell_cls is None:
++            raise ValueError(
++                f"Unsupported shell {shell!r}. Expected one of: 'bash', 'fish', 'powershell', 'zsh'."
++            )
++
++        # Build COMP_WORDS and COMP_CWORD
++        # We need to properly quote args for the shell
++        comp_words = [prog_name] + args_list
++        if incomplete != "" or (args_list and not incomplete):
++            # If there's an incomplete value, or if args_list is non-empty but
++            # incomplete is empty (meaning we're completing after the last arg),
++            # we need to add the incomplete as the next word
++            comp_words.append(incomplete)
++            cword = len(comp_words) - 1
++        else:
++            cword = len(comp_words) - 1
++
++        # Shell-specific environment setup
++        complete_var = f"_{prog_name.replace('-', '_').replace('.', '_').upper()}_COMPLETE"
++        wire_env = dict(merged_env)
++        wire_env[complete_var] = f"{shell}_complete"
++        wire_env["COMP_WORDS"] = " ".join(shlex.quote(w) for w in comp_words)
++
++        if shell == "fish":
++            # Fish receives the quoted incomplete string in COMP_CWORD
++            wire_env["COMP_CWORD"] = shlex.quote(incomplete) if incomplete else ""
++        else:
++            # Bash, Zsh, PowerShell receive integer index
++            wire_env["COMP_CWORD"] = str(cword)
++
++        # Run the CLI in isolation with the wire environment
++        with self.isolation(env=wire_env, color=False) as outstreams:
++            try:
++                cli.main(args=args_list, prog_name=prog_name, **extra)
++                exit_code = 0
++            except SystemExit as e:
++                exit_code = e.code if isinstance(e.code, int) else 1
++            except Exception:
++                # Exceptions propagate in wire mode too (R10)
++                raise
++            finally:
++                outstreams[0].flush()
++                outstreams[1].flush()
++
++        formatted = outstreams[2].getvalue().decode(self.charset, "replace")
++
++        # Parse wire output
++        items = self._parse_wire_output(shell, formatted)
++        return CompletionResult(items=items, formatted=formatted, exit_code=exit_code, shell=shell)
++
++    def _parse_wire_output(self, shell: str, formatted: str) -> list[CompletionItem]:
++        """Parse shell wire protocol output into CompletionItem list."""
++        items: list[CompletionItem] = []
++        lines = formatted.splitlines()
++
++        if shell == "bash":
++            # One 'type,value' line per item
++            for line in lines:
++                if not line:
++                    continue
++                type_, _, value = line.partition(",")
++                items.append(CompletionItem(value, type=type_))
++
++        elif shell == "zsh":
++            # 3-line records: type, value, help
++            # help == '_' means no help
++            i = 0
++            while i + 2 < len(lines):
++                type_ = lines[i]
++                value = lines[i + 1]
++                help_ = lines[i + 2]
++                i += 3
++                if not type_:
++                    continue
++                if help_ == "_":
++                    help_ = None
++                else:
++                    # Unescape \: back to : in value
++                    value = value.replace(r"\:", ":")
++                items.append(CompletionItem(value, type=type_, help=help_))
++
++        elif shell == "fish":
++            # One 'type,value' or 'type,value\thelp' line per item
++            for line in lines:
++                if not line:
++                    continue
++                if "\t" in line:
++                    type_value, help_ = line.split("\t", 1)
++                    help_ = help_.replace("\\n", "\n")
++                else:
++                    type_value = line
++                    help_ = None
++                type_, _, value = type_value.partition(",")
++                items.append(CompletionItem(value, type=type_, help=help_))
++
++        elif shell == "powershell":
++            # 3-line records: type, value, help
++            # help == '_' means no help
++            i = 0
++            while i + 2 < len(lines):
++                type_ = lines[i]
++                value = lines[i + 1]
++                help_ = lines[i + 2]
++                i += 3
++                if not type_:
++                    continue
++                if help_ == "_":
++                    help_ = None
++                items.append(CompletionItem(value, type=type_, help=help_))
++
++        return items
++
+     def invoke(
+         self,
+         cli: Command,
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..87bdbba 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1272,6 +1272,24 @@ class Tuple(CompositeParamType[tuple[t.Any, ...]]):
+     def __init__(self, types: cabc.Sequence[type[t.Any] | ParamType[t.Any]]) -> None:
+         self.types: cabc.Sequence[ParamType[t.Any]] = [convert_type(ty) for ty in types]
+ 
++    def shell_complete(
++        self, ctx: Context, param: Parameter, incomplete: str
++    ) -> list[CompletionItem]:
++        """Delegate completion to the member ParamType at ``ctx.completion_index``.
++
++        :param ctx: Invocation context for this command.
++        :param param: The parameter that is requesting completion.
++        :param incomplete: Value being completed. May be empty.
++        :return: List of completion items from the slot's type, or empty list
++            if ``ctx.completion_index`` is out of range.
++
++        .. versionadded:: 8.5.1
++        """
++        slot = ctx.completion_index
++        if 0 <= slot < len(self.types):
++            return self.types[slot].shell_complete(ctx, param, incomplete)
++        return []
++
+     def to_info_dict(self) -> TupleInfoDict:
+         return {
+             "types": [ty.to_info_dict() for ty in self.types],

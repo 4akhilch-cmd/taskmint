@@ -1,0 +1,48 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..01bb594 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -36,6 +36,7 @@ from .exceptions import FileError as FileError
+ from .exceptions import MissingParameter as MissingParameter
+ from .exceptions import NoSuchCommand as NoSuchCommand
+ from .exceptions import NoSuchOption as NoSuchOption
++from .exceptions import ResponseFileError as ResponseFileError
+ from .exceptions import UsageError as UsageError
+ from .formatting import HelpFormatter as HelpFormatter
+ from .formatting import wrap_text as wrap_text
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..021ef60 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -359,6 +359,31 @@ class FileError(ClickException):
+         )
+ 
+ 
++class ResponseFileError(UsageError):
++    """Raised when a response file (@file) cannot be processed.
++
++    :param message: The error message.
++    :param filename: The path of the response file that caused the error.
++    :param chain: The tuple of canonical paths from the outermost to the
++                  innermost response file, including the failing target.
++    :param ctx: The context in which the error occurred.
++    """
++
++    filename: str
++    chain: tuple[str, ...]
++
++    def __init__(
++        self,
++        message: str,
++        filename: str = "",
++        chain: cabc.Sequence[str] = (),
++        ctx: Context | None = None,
++    ) -> None:
++        super().__init__(message, ctx)
++        self.filename = filename
++        self.chain = tuple(chain)
++
++
+ class Abort(RuntimeError):
+     """An internal signalling exception that signals Click to abort."""
+ 

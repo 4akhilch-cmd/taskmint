@@ -1,0 +1,405 @@
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..6264f47 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -1,8 +1,10 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import re
+ from contextlib import contextmanager
+ from gettext import gettext as _
++from typing import Any
+ 
+ from ._compat import term_len
+ from .parser import _split_opt
+@@ -10,6 +12,389 @@ from .parser import _split_opt
+ # Can force a width.  This is used by the test system
+ FORCED_WIDTH: int | None = None
+ 
++# SGR (Select Graphic Rendition) regex for ANSI escape sequences
++_ANSI_SGR_RE = re.compile(r'\x1b\[[0-9;]*m')
++# Full ANSI escape sequence regex (includes non-SGR CSI)
++_ANSI_ESCAPE_RE = re.compile(r'\x1b\[[0-9;?]*[a-zA-Z]')
++
++# SGR parameter codes
++_SGR_RESET = 0
++_SGR_BOLD = 1
++_SGR_DIM = 2
++_SGR_ITALIC = 3
++_SGR_UNDERLINE = 4
++_SGR_BLINK_SLOW = 5
++_SGR_BLINK_FAST = 6
++_SGR_REVERSE = 7
++_SGR_CONCEAL = 8
++_SGR_STRIKETHROUGH = 9
++_SGR_OVERLINE = 53
++
++_SGR_FG_RESET = 39
++_SGR_BG_RESET = 49
++_SGR_BOLD_DIM_RESET = 22
++_SGR_ITALIC_RESET = 23
++_SGR_UNDERLINE_RESET = 24
++_SGR_BLINK_RESET = 25
++_SGR_REVERSE_RESET = 27
++_SGR_CONCEAL_RESET = 28
++_SGR_STRIKETHROUGH_RESET = 29
++_SGR_OVERLINE_RESET = 55
++
++# Attribute codes that can be active
++_SGR_ATTRIBUTES = {
++    _SGR_BOLD, _SGR_DIM, _SGR_ITALIC, _SGR_UNDERLINE,
++    _SGR_BLINK_SLOW, _SGR_BLINK_FAST, _SGR_REVERSE,
++    _SGR_CONCEAL, _SGR_STRIKETHROUGH, _SGR_OVERLINE
++}
++
++class _SGRState:
++    """Tracks cumulative SGR state for ANSI escape sequence handling."""
++    __slots__ = ('attrs', 'fg', 'bg')
++    
++    def __init__(self) -> None:
++        self.attrs: set[int] = set()
++        self.fg: tuple | None = None  # (type, value) where type in ('standard', '256', 'rgb')
++        self.bg: tuple | None = None
++    
++    def copy(self) -> '_SGRState':
++        new = _SGRState()
++        new.attrs = self.attrs.copy()
++        new.fg = self.fg
++        new.bg = self.bg
++        return new
++    
++    def is_empty(self) -> bool:
++        return not self.attrs and self.fg is None and self.bg is None
++    
++    def apply_sgr_params(self, params: list[int]) -> None:
++        """Apply SGR parameters to the state."""
++        i = 0
++        while i < len(params):
++            param = params[i]
++            
++            if param == _SGR_RESET:
++                self.attrs.clear()
++                self.fg = None
++                self.bg = None
++            elif param in _SGR_ATTRIBUTES:
++                self.attrs.add(param)
++            elif param == _SGR_FG_RESET:
++                self.fg = None
++            elif param == _SGR_BG_RESET:
++                self.bg = None
++            elif param == _SGR_BOLD_DIM_RESET:
++                self.attrs.discard(_SGR_BOLD)
++                self.attrs.discard(_SGR_DIM)
++            elif param == _SGR_ITALIC_RESET:
++                self.attrs.discard(_SGR_ITALIC)
++            elif param == _SGR_UNDERLINE_RESET:
++                self.attrs.discard(_SGR_UNDERLINE)
++            elif param == _SGR_BLINK_RESET:
++                self.attrs.discard(_SGR_BLINK_SLOW)
++                self.attrs.discard(_SGR_BLINK_FAST)
++            elif param == _SGR_REVERSE_RESET:
++                self.attrs.discard(_SGR_REVERSE)
++            elif param == _SGR_CONCEAL_RESET:
++                self.attrs.discard(_SGR_CONCEAL)
++            elif param == _SGR_STRIKETHROUGH_RESET:
++                self.attrs.discard(_SGR_STRIKETHROUGH)
++            elif param == _SGR_OVERLINE_RESET:
++                self.attrs.discard(_SGR_OVERLINE)
++            elif 30 <= param <= 37:
++                self.fg = ('standard', param - 30)
++            elif 90 <= param <= 97:
++                self.fg = ('bright', param - 90)
++            elif 40 <= param <= 47:
++                self.bg = ('standard', param - 40)
++            elif 100 <= param <= 107:
++                self.bg = ('bright', param - 100)
++            elif param == 38:
++                # Extended foreground color
++                if i + 1 < len(params):
++                    i += 1
++                    if params[i] == 5 and i + 1 < len(params):
++                        # 256-color
++                        i += 1
++                        self.fg = ('256', params[i])
++                    elif params[i] == 2 and i + 3 < len(params):
++                        # 24-bit RGB
++                        i += 1
++                        self.fg = ('rgb', (params[i], params[i+1], params[i+2]))
++                        i += 2
++            elif param == 48:
++                # Extended background color
++                if i + 1 < len(params):
++                    i += 1
++                    if params[i] == 5 and i + 1 < len(params):
++                        # 256-color
++                        i += 1
++                        self.bg = ('256', params[i])
++                    elif params[i] == 2 and i + 3 < len(params):
++                        # 24-bit RGB
++                        i += 1
++                        self.bg = ('rgb', (params[i], params[i+1], params[i+2]))
++                        i += 2
++            i += 1
++    
++    def to_ansi(self) -> str:
++        """Convert current state to ANSI escape sequence."""
++        if self.is_empty():
++            return ''
++        codes = []
++        # Attributes in ascending order
++        for attr in sorted(self.attrs):
++            codes.append(str(attr))
++        # Foreground
++        if self.fg is not None:
++            ftype, fval = self.fg
++            if ftype == 'standard':
++                codes.append(str(30 + fval))
++            elif ftype == 'bright':
++                codes.append(str(90 + fval))
++            elif ftype == '256':
++                codes.extend(['38', '5', str(fval)])
++            elif ftype == 'rgb':
++                r, g, b = fval
++                codes.extend(['38', '2', str(r), str(g), str(b)])
++        # Background
++        if self.bg is not None:
++            btype, bval = self.bg
++            if btype == 'standard':
++                codes.append(str(40 + bval))
++            elif btype == 'bright':
++                codes.append(str(100 + bval))
++            elif btype == '256':
++                codes.extend(['48', '5', str(bval)])
++            elif btype == 'rgb':
++                r, g, b = bval
++                codes.extend(['48', '2', str(r), str(g), str(b)])
++        return f'\x1b[{';'.join(codes)}m'
++
++
++def _parse_ansi_sequences(text: str) -> list[tuple[str, str | None]]:
++    """Parse text into segments of (content, sgr_sequence_or_None).
++    
++    Returns a list where each element is either:
++    - (plain_text, None) for regular text
++    - (ansi_escape, ansi_escape) for ANSI escape sequences
++    """
++    result = []
++    last_end = 0
++    for match in _ANSI_ESCAPE_RE.finditer(text):
++        start, end = match.span()
++        if start > last_end:
++            result.append((text[last_end:start], None))
++        result.append((match.group(), match.group()))
++        last_end = end
++    if last_end < len(text):
++        result.append((text[last_end:], None))
++    return result
++
++
++def _wrap_text_sgr_preserving(
++    text: str,
++    width: int,
++    initial_indent: str,
++    subsequent_indent: str,
++    preserve_paragraphs: bool,
++) -> str:
++    """Wrap text while preserving SGR state across line breaks."""
++    if not text:
++        return ''
++    
++    # Split into paragraphs if preserve_paragraphs
++    if preserve_paragraphs:
++        paragraphs = []
++        current_para = []
++        in_raw_block = False
++        
++        for line in text.splitlines():
++            if not line:
++                if current_para:
++                    paragraphs.append((in_raw_block, '\n'.join(current_para)))
++                    current_para = []
++                    in_raw_block = False
++                paragraphs.append((False, ''))  # empty paragraph separator
++            elif not current_para and line.strip() == '\b':
++                in_raw_block = True
++            else:
++                current_para.append(line)
++        
++        if current_para:
++            paragraphs.append((in_raw_block, '\n'.join(current_para)))
++        
++        wrapped_paragraphs = []
++        sgr_state = _SGRState()
++        
++        for is_raw, para_text in paragraphs:
++            if not para_text:
++                # Empty paragraph - close any open SGR
++                if not sgr_state.is_empty():
++                    wrapped_paragraphs.append(sgr_state.to_ansi() + '\x1b[0m')
++                    sgr_state = _SGRState()
++                else:
++                    wrapped_paragraphs.append('')
++                continue
++            
++            if is_raw:
++                # Raw block - don't wrap, but track SGR state
++                segments = _parse_ansi_sequences(para_text)
++                for content, ansi in segments:
++                    if ansi:
++                        # Parse SGR parameters
++                        match = _ANSI_SGR_RE.fullmatch(ansi)
++                        if match:
++                            params_str = match.group()[2:-1]
++                            if params_str:
++                                params = [int(p) for p in params_str.split(';') if p]
++                                sgr_state.apply_sgr_params(params)
++                    wrapped_paragraphs.append(content)
++                continue
++            
++            # Normal paragraph - wrap with SGR preservation
++            wrapped = _wrap_single_paragraph(
++                para_text, width, initial_indent, subsequent_indent, sgr_state
++            )
++            wrapped_paragraphs.append(wrapped)
++        
++        return '\n\n'.join(wrapped_paragraphs)
++    else:
++        # Single paragraph, no paragraph preservation
++        sgr_state = _SGRState()
++        return _wrap_single_paragraph(text, width, initial_indent, subsequent_indent, sgr_state)
++
++
++def _wrap_single_paragraph(
++    text: str,
++    width: int,
++    initial_indent: str,
++    subsequent_indent: str,
++    sgr_state: _SGRState,
++) -> str:
++    """Wrap a single paragraph preserving SGR state."""
++    if not text:
++        return ''
++    
++    # Parse the text into segments with ANSI sequences
++    segments = _parse_ansi_sequences(text)
++    
++    result_lines = []
++    current_line_parts = []  # list of (text, is_ansi)
++    current_visible_len = 0
++    is_first_line = True
++    
++    indent = initial_indent
++    indent_visible = term_len(indent)
++    available_width = width - indent_visible
++    
++    for content, ansi in segments:
++        if ansi:
++            # ANSI escape sequence - track SGR state but no visible width
++            match = _ANSI_SGR_RE.fullmatch(ansi)
++            if match:
++                params_str = match.group()[2:-1]
++                if params_str:
++                    params = [int(p) for p in params_str.split(';') if p]
++                    sgr_state.apply_sgr_params(params)
++            current_line_parts.append((content, True))
++        else:
++            # Regular text - process word by word for wrapping
++            words = content.split(' ')
++            for i, word in enumerate(words):
++                if i > 0:
++                    # Add space before word (except first)
++                    space = ' '
++                    space_visible = 1
++                    if current_visible_len + space_visible > available_width:
++                        # Wrap before space
++                        _flush_line()
++                    else:
++                        current_line_parts.append((space, False))
++                        current_visible_len += space_visible
++                
++                if not word:
++                    continue
++                
++                word_visible = term_len(word)
++                
++                # Check if word fits on current line
++                if current_visible_len + word_visible <= available_width:
++                    current_line_parts.append((word, False))
++                    current_visible_len += word_visible
++                else:
++                    # Word doesn't fit - need to wrap
++                    if current_visible_len == 0:
++                        # Word is longer than available width - break it
++                        _break_long_word(word)
++                    else:
++                        # Wrap before this word
++                        _flush_line()
++                        # Try again on new line
++                        if word_visible <= available_width:
++                            current_line_parts.append((word, False))
++                            current_visible_len += word_visible
++                        else:
++                            _break_long_word(word)
++    
++    # Flush remaining
++    _flush_line()
++    
++    return '\n'.join(result_lines)
++    
++    def _flush_line() -> None:
++        nonlocal current_line_parts, current_visible_len, is_first_line, indent, indent_visible, available_width
++        if not current_line_parts:
++            # Empty line
++            result_lines.append('')
++        else:
++            line_content = ''.join(part[0] for part in current_line_parts)
++            if not sgr_state.is_empty():
++                line_content += '\x1b[0m'
++            result_lines.append(line_content)
++        
++        current_line_parts = []
++        current_visible_len = 0
++        is_first_line = False
++        indent = subsequent_indent
++        indent_visible = term_len(indent)
++        available_width = width - indent_visible
++        
++        # Add indent and reopen SGR on next line if needed
++        if not sgr_state.is_empty():
++            current_line_parts.append((indent, False))
++            current_line_parts.append((sgr_state.to_ansi(), True))
++        else:
++            current_line_parts.append((indent, False))
++    
++    def _break_long_word(word: str) -> None:
++        nonlocal current_line_parts, current_visible_len
++        # Break word into chunks that fit
++        remaining = word
++        while remaining:
++            # Find how much fits
++            fit_len = 0
++            fit_end = 0
++            for i, ch in enumerate(remaining):
++                if fit_len + 1 > available_width:
++                    break
++                fit_len += 1
++                fit_end = i + 1
++            
++            if fit_end == 0:
++                # Even one char doesn't fit (shouldn't happen with width >= 1)
++                fit_end = 1
++            
++            chunk = remaining[:fit_end]
++            remaining = remaining[fit_end:]
++            
++            current_line_parts.append((chunk, False))
++            current_visible_len += fit_len
++            
++            if remaining:
++                # More to come, flush this line
++                _flush_line()
++
+ 
+ def measure_table(rows: cabc.Iterable[tuple[str, str]]) -> tuple[int, ...]:
+     widths: dict[int, int] = {}

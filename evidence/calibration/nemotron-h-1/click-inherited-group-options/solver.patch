@@ -1,0 +1,324 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..3443b09 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -956,6 +956,29 @@ class Context:
+         """
+         return self._parameter_source.get(name)
+ 
++    def get_inherited_param(self, name: str, default: t.Any = None) -> t.Any:
++        """Walk up the context hierarchy to find a parameter value.
++
++        Searches this context, then its parent, and so on up to the root
++        context. Returns the first ``ctx.params[name]`` where ``name in
++        ctx.params``, even when that value is ``None``, ``False``, ``0``,
++        or ``""``. If no context in the chain has ``name`` in ``params``,
++        returns ``default``.
++
++        :param name: The parameter name to search for.
++        :param default: Value to return if the parameter is not found.
++        :return: The parameter value from the nearest ancestor context
++                 that has it, or ``default``.
++
++        .. versionadded:: 8.5.1
++        """
++        ctx: Context | None = self
++        while ctx is not None:
++            if name in ctx.params:
++                return ctx.params[name]
++            ctx = ctx.parent
++        return default
++
+ 
+ class Command:
+     """Commands are the basic building block of command line interfaces in
+@@ -1973,8 +1996,21 @@ class Group(Command):
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+         super().format_options(ctx, formatter)
++        self._format_inherited_options(ctx, formatter)
+         self.format_commands(ctx, formatter)
+ 
++    def _format_inherited_options(self, ctx: Context, formatter: HelpFormatter) -> None:
++        """Format inherited options from ancestor groups into a separate section."""
++        inherited_opts = self._collect_inherited_options(ctx)
++        if not inherited_opts:
++            return
++
++        with formatter.section(_("Inherited Options")):
++            for opt in inherited_opts:
++                rv = opt.get_help_record(ctx)
++                if rv is not None:
++                    formatter.write_dl([rv])
++
+     def format_commands(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Extra format methods for multi methods that adds all the commands
+         after the options.
+@@ -2007,6 +2043,9 @@ class Group(Command):
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+ 
++        # Parse inherited options from ancestor contexts before parsing local args
++        self._parse_inherited_options(ctx, args)
++
+         rest = super().parse_args(ctx, args)
+ 
+         if self.chain:
+@@ -2085,6 +2124,122 @@ class Group(Command):
+                     rv.append(sub_ctx.command.invoke(sub_ctx))
+             return _process_result(rv)
+ 
++    def _collect_inherited_options(self, ctx: Context) -> list[Option]:
++        """Collect non-shadowed inherited options from ancestor groups."""
++        inherited: list[Option] = []
++        seen_names: set[str] = set()
++        seen_opts: set[str] = set()
++        
++        # Walk up the context hierarchy to find inherited options
++        parent_ctx = ctx.parent
++        while parent_ctx is not None:
++            if isinstance(parent_ctx.command, Group):
++                for param in parent_ctx.command.get_params(parent_ctx):
++                    if isinstance(param, Option) and param.inherit:
++                        # Check if this option is shadowed by a local option
++                        shadowed = False
++                        for local_param in ctx.command.get_params(ctx):
++                            if isinstance(local_param, Option):
++                                if local_param.name == param.name:
++                                    shadowed = True
++                                    break
++                                # Check for overlapping option strings
++                                local_opts = set(local_param.opts + local_param.secondary_opts)
++                                inherited_opts = set(param.opts + param.secondary_opts)
++                                if local_opts & inherited_opts:
++                                    shadowed = True
++                                    break
++                        if not shadowed and param.name not in seen_names:
++                            # Also check for option string conflicts with already collected
++                            inherited_opts = set(param.opts + param.secondary_opts)
++                            if not (inherited_opts & seen_opts):
++                                inherited.append(param)
++                                seen_names.add(param.name)
++                                seen_opts.update(inherited_opts)
++            parent_ctx = parent_ctx.parent
++        
++        # Reverse to get nearest ancestor first
++        inherited.reverse()
++        return inherited
++
++    def _parse_inherited_options(self, ctx: Context, args: list[str]) -> None:
++        """Parse inherited options from ancestor groups and bind to ancestor contexts."""
++        inherited_opts = self._collect_inherited_options(ctx)
++        if not inherited_opts:
++            return
++
++        # Create a temporary parser for inherited options
++        from .parser import _OptionParser
++        parser = _OptionParser(ctx)
++        for opt in inherited_opts:
++            opt.add_to_parser(parser, ctx)
++
++        # Parse only the inherited options from args
++        # We need to handle -- boundary and stop parsing inherited options after it
++        inherited_args = []
++        for arg in args:
++            if arg == "--":
++                break
++            inherited_args.append(arg)
++
++        if not inherited_args:
++            return
++
++        try:
++            opts, _, _ = parser.parse_args(args=inherited_args)
++        except UsageError:
++            if not ctx.resilient_parsing:
++                raise
++            return
++
++        # Process inherited options and bind to ancestor contexts
++        for opt in inherited_opts:
++            if opt.name in opts:
++                value = opts[opt.name]
++                # Find the ancestor context that defines this option
++                ancestor_ctx = ctx.parent
++                while ancestor_ctx is not None:
++                    if isinstance(ancestor_ctx.command, Group):
++                        for param in ancestor_ctx.command.get_params(ancestor_ctx):
++                            if isinstance(param, Option) and param.inherit and param.name == opt.name:
++                                # Merge value according to R5 rules
++                                self._merge_inherited_value(ancestor_ctx, param, value)
++                                break
++                    ancestor_ctx = ancestor_ctx.parent
++
++    def _merge_inherited_value(self, ctx: Context, param: Option, value: t.Any) -> None:
++        """Merge an inherited option value according to R5 rules."""
++        existing_value = ctx.params.get(param.name, UNSET)
++        existing_source = ctx.get_parameter_source(param.name)
++        
++        if param.count:
++            # Sum counts
++            if existing_value is UNSET:
++                merged = value
++            else:
++                merged = existing_value + value
++            ctx.params[param.name] = merged
++            ctx.set_parameter_source(param.name, ParameterSource.COMMANDLINE)
++        elif param.multiple:
++            # Concatenate values
++            if existing_value is UNSET:
++                merged = value
++            else:
++                if isinstance(existing_value, (list, tuple)):
++                    merged = existing_value + value
++                else:
++                    merged = (existing_value,) + value
++            ctx.params[param.name] = merged
++            ctx.set_parameter_source(param.name, ParameterSource.COMMANDLINE)
++        else:
++            # Scalar: rightmost wins, but don't downgrade COMMANDLINE source
++            if existing_source is ParameterSource.COMMANDLINE:
++                # Keep existing value, don't overwrite
++                pass
++            else:
++                ctx.params[param.name] = value
++                ctx.set_parameter_source(param.name, ParameterSource.COMMANDLINE)
++
+     def resolve_command(
+         self, ctx: Context, args: list[str]
+     ) -> tuple[str | None, Command | None, list[str]]:
+@@ -2128,6 +2283,18 @@ class Group(Command):
+             for name, command in _complete_visible_commands(ctx, incomplete)
+         ]
+         results.extend(super().shell_complete(ctx, incomplete))
++        # Add inherited options completions
++        inherited_opts = self._collect_inherited_options(ctx)
++        for opt in inherited_opts:
++            if opt.hidden:
++                continue
++            if not opt.multiple and not opt.count:
++                source = ctx.get_parameter_source(opt.name)
++                if source is ParameterSource.COMMANDLINE:
++                    continue
++            for name in [*opt.opts, *opt.secondary_opts]:
++                if name.startswith(incomplete):
++                    results.append(CompletionItem(name, help=opt.help))
+         return results
+ 
+ 
+@@ -2932,8 +3099,16 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param inherit: if this is set to `True` then this option will be
++                    inherited by all descendant commands of the group
++                    where it is defined. Inherited options can be used
++                    before or after subcommand names. Cannot be combined
++                    with ``is_eager=True``.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.5.1
++        Added the ``inherit`` parameter.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2967,6 +3142,7 @@ class Option(Parameter):
+     prompt_required: bool
+     hide_input: bool
+     hidden: bool
++    inherit: bool
+ 
+     _flag_needs_value: bool
+     is_flag: bool
+@@ -2999,6 +3175,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        inherit: bool = False,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,9 +3230,10 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.inherit = inherit
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+-        self._validate(prompt, deprecated)
++        self._validate(prompt, deprecated, inherit, attrs.get("is_eager", False))
+ 
+     @property
+     def is_bool_flag(self) -> bool:
+@@ -3175,7 +3353,7 @@ class Option(Parameter):
+             return self.flag_activation_value
+         return value
+ 
+-    def _validate(self, prompt: bool | str, deprecated: bool | str) -> None:
++    def _validate(self, prompt: bool | str, deprecated: bool | str, inherit: bool, is_eager: bool) -> None:
+         """Raise :class:`TypeError` / :class:`ValueError` on illegal kwarg combinations.
+ 
+         Called once, after every other attribute has been assigned, so each check can
+@@ -3196,9 +3374,14 @@ class Option(Parameter):
+                 raise TypeError("'count' is not valid with 'multiple'.")
+             if self.is_flag:
+                 raise TypeError("'count' is not valid with 'is_flag'.")
++        if inherit and is_eager:
++            raise TypeError("Inherited options cannot be eager.")
+ 
+     def to_info_dict(self) -> dict[str, t.Any]:
+         """
++        .. versionchanged:: 8.5.1
++            Includes ``inherit`` when ``True``.
++
+         .. versionchanged:: 8.5.0
+             ``default`` and ``flag_value`` reflect the auto-derived values (``False``
+             for unset boolean-flag defaults, ``True`` for unset boolean-flag activation
+@@ -3217,6 +3400,8 @@ class Option(Parameter):
+             count=self.count,
+             hidden=self.hidden,
+         )
++        if self.inherit:
++            info_dict["inherit"] = True
+         return info_dict
+ 
+     def get_default(
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..5a849d4 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -775,6 +775,19 @@ def _resolve_incomplete(
+     # given and the incomplete arg looks like an option, the current
+     # command will provide option name completions.
+     if "--" not in args and _start_of_option(ctx, incomplete):
++        # Check for inherited options first
++        if isinstance(ctx.command, Group):
++            inherited_opts = ctx.command._collect_inherited_options(ctx)
++            for opt in inherited_opts:
++                if opt.hidden:
++                    continue
++                if not opt.multiple and not opt.count:
++                    source = ctx.get_parameter_source(opt.name)
++                    if source is ParameterSource.COMMANDLINE:
++                        continue
++                for name in [*opt.opts, *opt.secondary_opts]:
++                    if name.startswith(incomplete):
++                        return opt, incomplete
+         return ctx.command, incomplete
+ 
+     params = ctx.command.get_params(ctx)
+@@ -785,6 +798,13 @@ def _resolve_incomplete(
+         if _is_incomplete_option(ctx, args, param):
+             return param, incomplete
+ 
++    # Check inherited options for value completion
++    if isinstance(ctx.command, Group):
++        inherited_opts = ctx.command._collect_inherited_options(ctx)
++        for param in inherited_opts:
++            if _is_incomplete_option(ctx, args, param):
++                return param, incomplete
++
+     # It's not an option name or value. The first argument without a
+     # parsed value will provide value completions.
+     for param in params:

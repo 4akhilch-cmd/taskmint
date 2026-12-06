@@ -1,0 +1,263 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..4006f38 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -783,6 +783,7 @@ def secho(
+     nl: bool = True,
+     err: bool = False,
+     color: bool | None = None,
++    max_width: int | None = None,
+     **styles: t.Any,
+ ) -> None:
+     """This function combines :func:`echo` and :func:`style` into one
+@@ -808,7 +809,7 @@ def secho(
+     if message is not None and not isinstance(message, (bytes, bytearray)):
+         message = style(message, **styles)
+ 
+-    return echo(message, file=file, nl=nl, err=err, color=color)
++    return echo(message, file=file, nl=nl, err=err, color=color, max_width=max_width)
+ 
+ 
+ @t.overload
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..fb0a411 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -400,6 +400,7 @@ class CliRunner:
+         input: str | bytes | t.IO[t.Any] | None = None,
+         env: cabc.Mapping[str, str | None] | None = None,
+         color: bool = False,
++        env_reset: bool = False,
+     ) -> cabc.Generator[tuple[io.BytesIO, io.BytesIO, io.BytesIO]]:
+         """A context manager that sets up the isolation for invoking of a
+         command line tool.  This sets up `<stdin>` with the given input data
+@@ -413,6 +414,9 @@ class CliRunner:
+         :param env: the environment overrides as dictionary.
+         :param color: whether the output should contain color codes. The
+                       application can still override this explicitly.
++        :param env_reset: if ``True``, the environment is completely replaced
++            by ``self.env`` and ``env`` (with ``env`` taking precedence),
++            and host variables are not inherited. Default is ``False``.
+ 
+         .. versionadded:: 8.2
+             An additional output stream is returned, which is a mix of
+@@ -427,7 +431,7 @@ class CliRunner:
+ 
+         .. versionchanged:: 4.0
+             Added the ``color`` parameter.
+-        """
++        ""
+         bytes_input = make_input_stream(input, self.charset)
+         echo_input = None
+ 
+@@ -560,8 +564,17 @@ class CliRunner:
+ 
+         pdb.Pdb.__init__ = _patched_pdb_init  # type: ignore[assignment]
+ 
+-        old_env = {}
+-        try:
++        if env_reset:
++            # Save entire environment
++            old_env = dict(os.environ)
++            # Replace with merged env
++            os.environ.clear()
++            for key, value in env.items():
++                if value is not None:
++                    os.environ[key] = value
++        else:
++            # Save only keys that will be modified
++            old_env = {}
+             for key, value in env.items():
+                 old_env[key] = os.environ.get(key)
+                 if value is None:
+@@ -571,16 +584,23 @@ class CliRunner:
+                         pass
+                 else:
+                     os.environ[key] = value
++        try:
+             yield (stream_mixer.stdout, stream_mixer.stderr, stream_mixer.output)
+         finally:
+-            for key, value in old_env.items():
+-                if value is None:
+-                    try:
+-                        del os.environ[key]
+-                    except Exception:
+-                        pass
+-                else:
+-                    os.environ[key] = value
++            if env_reset:
++                # Restore entire environment
++                os.environ.clear()
++                os.environ.update(old_env)
++            else:
++                # Restore only modified keys
++                for key, value in old_env.items():
++                    if value is None:
++                        try:
++                            del os.environ[key]
++                        except Exception:
++                            pass
++                    else:
++                        os.environ[key] = value
+             sys.stdout = old_stdout
+             sys.stderr = old_stderr
+             sys.stdin = old_stdin
+@@ -600,6 +620,7 @@ class CliRunner:
+         env: cabc.Mapping[str, str | None] | None = None,
+         catch_exceptions: bool | None = None,
+         color: bool = False,
++        env_reset: bool = False,
+         **extra: t.Any,
+     ) -> Result:
+         """Invokes a command in an isolated environment.  The arguments are
+@@ -622,6 +643,9 @@ class CliRunner:
+         :param extra: the keyword arguments to pass to :meth:`main`.
+         :param color: whether the output should contain color codes. The
+                       application can still override this explicitly.
++        :param env_reset: if ``True``, the environment is completely replaced
++            by ``self.env`` and ``env`` (with ``env`` taking precedence),
++            and host variables are not inherited. Default is ``False``.
+ 
+         .. versionadded:: 8.2
+             The result object has the ``output_bytes`` attribute with
+@@ -662,7 +686,7 @@ class CliRunner:
+             except OSError:
+                 cap_out = cap_err = None
+ 
+-        with self.isolation(input=input, env=env, color=color) as outstreams:
++        with self.isolation(input=input, env=env, color=color, env_reset=env_reset) as outstreams:
+             # Point the captured streams' fileno() at the saved (original)
+             # fd so that C-level consumers like faulthandler keep working
+             # while fd 1/2 are redirected to the capture tmpfile.
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..049394b 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -21,6 +21,10 @@ from ._compat import text_streams
+ from ._compat import WIN
+ from .globals import resolve_color_default
+ 
++# Regex to match CSI (Control Sequence Introducer) ANSI escape sequences:
++# ESC [ <params> <final-byte> where final-byte is a letter (A-Z, a-z)
++_ANSI_CSI_RE = re.compile(r"\033\[[0-9;]*[A-Za-z]")
++
+ if t.TYPE_CHECKING:
+     import typing_extensions as te
+ 
+@@ -237,12 +241,82 @@ class _KeepOpenFile:
+         return iter(self._file)
+ 
+ 
++def _truncate_line(line: str, max_width: int) -> str:
++    """Truncate a single line to max_width visible characters, preserving ANSI CSI sequences."""
++    if max_width < 3:
++        raise ValueError("max_width must be at least 3.")
++
++    # Split line into (is_ansi, segment) pairs
++    segments: list[tuple[bool, str]] = []
++    last_end = 0
++    for match in _ANSI_CSI_RE.finditer(line):
++        if match.start() > last_end:
++            segments.append((False, line[last_end:match.start()]))
++        segments.append((True, match.group()))
++        last_end = match.end()
++    if last_end < len(line):
++        segments.append((False, line[last_end:]))
++
++    # Calculate total visible length
++    total_visible = sum(len(seg) for is_ansi, seg in segments if not is_ansi)
++    if total_visible <= max_width:
++        return line
++
++    # Truncate
++    result: list[str] = []
++    visible_count = 0
++    ellipsis_added = False
++
++    for is_ansi, segment in segments:
++        if is_ansi:
++            result.append(segment)
++        else:
++            remaining = max_width - 3 - visible_count
++            if remaining <= 0:
++                if not ellipsis_added:
++                    result.append("...")
++                    ellipsis_added = True
++                continue
++            if len(segment) <= remaining:
++                result.append(segment)
++                visible_count += len(segment)
++            else:
++                result.append(segment[:remaining])
++                result.append("...")
++                ellipsis_added = True
++                visible_count = max_width
++    return "".join(result)
++
++
++def _truncate_text(text: str, max_width: int) -> str:
++    """Truncate each line in text to max_width visible characters.
++    Lines are split on \n. A trailing \r on a line is treated as part of
++    the line ending and does not count toward the width."""
++    if max_width < 3:
++        raise ValueError("max_width must be at least 3.")
++
++    lines = text.split("\n")
++    truncated_lines: list[str] = []
++    for line in lines:
++        has_cr = line.endswith("\r")
++        if has_cr:
++            line_content = line[:-1]
++            cr = "\r"
++        else:
++            line_content = line
++            cr = ""
++        truncated_content = _truncate_line(line_content, max_width)
++        truncated_lines.append(truncated_content + cr)
++    return "\n".join(truncated_lines)
++
++
+ def echo(
+     message: object = None,
+     file: t.IO[t.Any] | None = None,
+     nl: bool = True,
+     err: bool = False,
+     color: bool | None = None,
++    max_width: int | None = None,
+ ) -> None:
+     """Print a message and newline to stdout or a file. This should be
+     used instead of :func:`print` because it provides better support
+@@ -266,6 +340,10 @@ def echo(
+     :param color: Force showing or hiding colors and other styles. By
+         default Click will remove color if the output does not look like
+         an interactive terminal.
++    :param max_width: Maximum visible width of each line. If set, lines
++        longer than this are truncated to ``max_width - 3`` characters
++        plus an ellipsis (``...``). ANSI escape sequences are not counted
++        toward the width. Must be at least 3. Default is ``None`` (no truncation).
+ 
+     .. versionchanged:: 8.5.0
+         Colorama is no longer used for color on Windows.
+@@ -283,7 +361,7 @@ def echo(
+ 
+     .. versionchanged:: 2.0
+         Support colors on Windows if colorama is installed.
+-    """
++    ""
+     if file is None:
+         if err:
+             file = _default_text_stderr()
+@@ -303,6 +381,13 @@ def echo(
+         case _:
+             out = str(message)
+ 
++    # Handle max_width truncation for strings
++    if max_width is not None:
++        if max_width < 3:
++            raise ValueError("max_width must be at least 3.")
++        if isinstance(out, str):
++            out = _truncate_text(out, max_width)
++
+     if nl:
+         if isinstance(out, str):
+             out += "\n"
