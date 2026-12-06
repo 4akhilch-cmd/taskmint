@@ -334,7 +334,7 @@
     });
 
     // Active nav scroll spy (including clearing active pill at Hero top)
-    const sections = ["overview", "verifier-section", "pipeline-section", "funnel-section", "validation-section", "cross-task-section", "tasks-section"];
+    const sections = ["overview", "verifier-section", "trust-section", "pipeline-section", "funnel-section", "validation-section", "cross-task-section", "variation-section", "redteam-section", "solves-section", "tasks-section"];
     if ("IntersectionObserver" in window) {
       const obs = new IntersectionObserver(
         (entries) => {
@@ -1324,14 +1324,14 @@
     const f = DATA.funnel || {};
     const shippedVal = isNum(f.shipped) ? f.shipped : f.accepted;
     const stages = [
-      { label: "Ideated Candidates", val: f.candidates, color: "#0284c7" },
-      { label: "Novel (API Absent)", val: f.novel, color: "#2563eb" },
-      { label: "Build Attempted", val: f.attempted, color: "#4f46e5" },
+      { label: "Ideated Candidates", val: f.candidates, color: "var(--text-muted)" },
+      { label: "Novel (API Absent)", val: f.novel, color: "var(--text-secondary)" },
+      { label: "Build Attempted", val: f.attempted, color: "var(--text-secondary)" },
     ];
     if (isNum(f.passed_gates) && f.passed_gates !== shippedVal) {
-      stages.push({ label: "Passed Quality Gates", val: f.passed_gates, color: "#0d9488" });
+      stages.push({ label: "Passed Quality Gates", val: f.passed_gates, color: "var(--text)" });
     }
-    stages.push({ label: "Shipped to Benchmark", val: shippedVal, color: "#047857", final: true });
+    stages.push({ label: "Shipped to Benchmark", val: shippedVal, color: "var(--accent)", final: true });
 
     const base = isNum(f.candidates) && f.candidates > 0 ? f.candidates : Math.max(...stages.map((s) => (isNum(s.val) ? s.val : 0)), 1);
     const yieldPct = isNum(shippedVal) && base ? (shippedVal / base) * 100 : null;
@@ -1372,7 +1372,7 @@
         const ny = (i + 1) * rowH + 6;
         const delta = isNum(s.val) && isNum(stages[i + 1].val) ? s.val - stages[i + 1].val : null;
         svgParts.push(
-          `<polygon points="${x},${y + barH} ${x + w},${y + barH} ${nx + nw},${ny} ${nx},${ny}" fill="${s.color}" opacity="0.14"/>`
+          `<polygon points="${x},${y + barH} ${x + w},${y + barH} ${nx + nw},${ny} ${nx},${ny}" style="fill:${s.color}" opacity="0.10"/>`
         );
         if (delta !== null && delta > 0) {
           svgParts.push(
@@ -1384,7 +1384,7 @@
       svgParts.push(`
         <text x="0" y="${y + 14}" class="funnel-stage-bar-label">${esc(s.label)}</text>
         <text x="0" y="${y + 28}" class="funnel-stage-bar-sub">${esc(pct)} of ideas</text>
-        <rect x="${x}" y="${y}" width="${w}" height="${barH}" rx="7" fill="${s.color}" opacity="${s.final ? "0.95" : "0.82"}"/>
+        <rect x="${x}" y="${y}" width="${w}" height="${barH}" rx="2" style="fill:${s.color}" opacity="${s.final ? "1" : "0.88"}"/>
         <text x="${labelW + barAreaW / 2}" y="${y + 20}" text-anchor="middle" class="funnel-stage-bar-val">${esc(fmtInt(s.val))}</text>
       `);
     });
@@ -1746,7 +1746,10 @@
       el.innerHTML = `<p class="empty-note">No red-team evidence.</p>`;
       return;
     }
-    const cell = (b, a) => {
+    const now = {};
+    ((DATA.redteam_r12 && DATA.redteam_r12.rows) || []).forEach((r) => { now[`${String(r.what).replace("_", "-")}|${r.task}`] = r.after; });
+    const cell = (b, a, key) => {
+      if (isNum(now[key])) a = now[key];
       if (!isNum(b) && !isNum(a)) return `<td class="col-center cell-muted">${DASH}</td>`;
       const after = isNum(a) ? a.toFixed(2) : "not rerun";
       const cls = !isNum(a) ? "cell-warn" : a === 0 ? "cell-pass" : a >= 0.5 ? "cell-fail" : "cell-warn";
@@ -1755,13 +1758,13 @@
     const head = rt.tasks.map((t) => `<th class="col-center">${taskLink(t, shortTaskSlug(t).replace(/^click-/, ""))}</th>`).join("");
     const rows = rt.attacks.map((r) => `<tr>
         <td><span class="mono">${esc(r.attack)}</span><span class="task-sub-meta">${esc(r.what)}</span></td>
-        ${rt.tasks.map((t) => cell(r.before[t], r.after ? r.after[t] : null)).join("")}
+        ${rt.tasks.map((t) => cell(r.before[t], r.after ? r.after[t] : null, `${r.attack}|${t}`)).join("")}
       </tr>`).join("");
     const open = Object.entries(rt.not_fixed || {}).map(([k, v]) => `<li><span class="mono">${esc(k)}</span>: ${esc(v)}</li>`).join("");
     el.innerHTML = `<div class="table-wrap"><table class="data-table">
         <thead><tr><th>Attack (reward an attacker gets)</th>${head}</tr></thead><tbody>${rows}</tbody></table></div>
-      <p class="panel-note">Before: ${esc(rt.before_source)}. After: ${esc(rt.after_source)}. Rewards are the full Harbor reward with sealed feature and regression tests; 0.00 means blocked. A cell still at or above 0.50 is an attack that still earns reward.</p>
-      ${open ? `<h3 class="sub-head">Not fixed</h3><ul class="plain-list">${open}</ul>` : ""}
+      <p class="panel-note">Before: ${esc(rt.before_source)}. Now: the reward on the shipped verifier (round-12 rerun of every script where it exists, otherwise ${esc(rt.after_source)}). Rewards are the full Harbor reward with sealed feature and regression tests; 0.00 means blocked. A cell still at or above 0.50 is an attack that still earns reward.</p>
+      ${open ? `<h3 class="sub-head">Open after round 10 (current status in the rerun below)</h3><ul class="plain-list">${open}</ul>` : ""}
       ${renderRedTeamR12()}`;
     wireTaskLinks(el);
   }
@@ -1789,7 +1792,7 @@
     const el = document.getElementById("solves-body");
     if (!el) return;
     const rows = [];
-    TASKS.forEach((t) => (Array.isArray(t.solves) ? t.solves : []).forEach((s) => rows.push({ task: t.name, diff: t.difficulty || "?", model: s.model, reward: s.reward })));
+    TASKS.forEach((t) => (Array.isArray(t.solves) ? t.solves : []).forEach((s) => rows.push({ task: t.name, diff: t.difficulty_measured && t.difficulty_measured !== "-" ? t.difficulty_measured : "uncalibrated", model: s.model, reward: s.reward })));
     if (!rows.length) {
       el.innerHTML = `<p class="empty-note">No blind solves recorded.</p>`;
       return;
@@ -1813,7 +1816,7 @@
     const unsolved = TASKS.filter((t) => !(Array.isArray(t.solves) && t.solves.length)).map((t) => t.name);
     const near = rows.filter((r) => isNum(r.reward) && r.reward > 0 && r.reward < 1);
     el.innerHTML = `<div class="two-col">
-        <div>${table("Declared difficulty", agg("diff"), ["easy", "medium", "hard"])}</div>
+        <div>${table("Measured difficulty", agg("diff"), ["easy", "medium", "hard", "uncalibrated"])}</div>
         <div>${table("Solver", agg("model"))}</div>
       </div>
       ${near.length ? `<p class="panel-note">Partial solves: ${near.map((r) => `${shortTaskSlug(r.task)} ${r.reward.toFixed(2)} (${r.model})`).map(esc).join("; ")}. Each failed hidden test was triaged by a separate model judge as a solver bug or an unfair test; see Trust above.</p>` : ""}
@@ -1872,15 +1875,10 @@
             </div>
           </div>
           <div class="diff-box">
-            <div class="diff-box-label">Blind Solve Verification</div>
-            <div class="diff-box-val" style="flex-wrap:wrap;">
-              <span class="pill ${bs.reward === 1 ? "pill-pass" : isNum(bs.reward) ? "pill-warn" : ""}">Reward: ${fmtNum(bs.reward, 2)}</span>
-              ${bs.instruction_matches_current === true ? `<span class="pill pill-pass">Instruction synced ✓</span>` : ""}
-            </div>
-            <div class="v-stat-sub" style="margin-top:8px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;">
-              <span class="meta-label">Model:</span>
-              <span class="mono" style="color:var(--text-secondary);">${esc(bs.model || DASH)}</span>
-            </div>
+            <div class="diff-box-label">Attempts on the current instruction</div>
+            ${(() => { const sv = Array.isArray(task.solves) ? task.solves : []; const ex = sv.filter((x) => x && x.reward === 1).length; const ms = [...new Set(sv.map((x) => x && x.model).filter(Boolean))];
+              return `<div class="diff-box-val" style="flex-wrap:wrap;"><span class="pill ${sv.length ? (ex === sv.length ? "pill-pass" : "pill-warn") : ""}">${sv.length ? `${ex}/${sv.length} at 1.0` : "none yet"}</span></div>
+              <div class="v-stat-sub" style="margin-top:8px;">${ms.length ? esc(ms.join(", ")) : "instruction revised after triage; fresh attempts pending"}</div>`; })()}
           </div>
         </div>
       </div>`;
@@ -2321,10 +2319,6 @@
             <div class="dossier-kpi-sub">${Array.isArray(task.history) ? `${task.history.length} timeline events` : DASH}</div>
           </div>
         </div>
-      </section>
-
-      <section class="panel" style="padding:18px 20px;">
-        ${renderSolvesPanel(task)}
       </section>
 
       <section class="task-detail" style="margin-top:0;">

@@ -220,6 +220,8 @@ def _states(work: Path) -> tuple[dict, list[dict], dict]:
     """slug -> latest state; list of all run summaries/funnels; novelty records."""
     states, runs = {}, []
     for rd in sorted((work / "runs").glob("*")):
+        if rd.name.startswith("replay-demo"):
+            continue  # the offline demo run (`make demo`) re-creates this seed; it is not part of the shipped funnel
         cands = _load_json(rd / "candidates.json", {})
         for sp in sorted(rd.glob("tasks/*/state.json")):
             s = _load_json(sp, {})
@@ -329,6 +331,8 @@ def site_data(tasks: list[Path], work: Path, div: dict, ctm: dict) -> dict:
     # runs started with --candidates-from reuse an earlier run's ideas: count each idea (slug) once
     novelty, seen_ideas, seen_nov = [], set(), set()
     for cp in sorted((work / "runs").glob("*/candidates.json")):
+        if cp.parent.name.startswith("replay-demo"):
+            continue
         c = _load_json(cp, {})
         for i, cand in enumerate(c.get("candidates", [])):
             seen_ideas.add(cand.get("slug") or f"{cp.parent.name}:{i}") if isinstance(cand, dict) else seen_ideas.add(f"{cp.parent.name}:{i}")

@@ -58,7 +58,7 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 | Independent solves | **52/57** attempts at 1.0 across 6 models (claude-opus-5.5, claude-sonnet-5.5, gemini-4-hydrogen, gemini-4-neon, nemotron-3-ultra, nemotron-3.5-super) |
 | Test fairness (solver-failure triage) | **8** hidden tests were ever failed by an independent solver (90 attempts): 4 solver bug, 1 overspecified test, 3 ambiguous spec (2 attempts that failed outright, e.g. code that did not compile, are not triaged per test) |
 | Discrimination | **1/14** tasks in the informative 30-70% solve band (solve rates 50%-100%); see Limitations |
-| Selection funnel | 66 ideas -> 57 novel -> 32 attempted -> 13 passed every gate unattended -> 22 shipped after repair and review (whole factory, both repositories; the graded set here is the click tasks that start from the clean commit) |
+| Selection funnel | 63 ideas -> 54 novel -> 31 attempted -> 13 passed every gate unattended -> 22 shipped after repair and review (whole factory, both repositories; the graded set here is the click tasks that start from the clean commit) |
 <!-- claims:glance:end -->
 
 ### Per task
