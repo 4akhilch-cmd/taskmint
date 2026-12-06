@@ -267,6 +267,7 @@ After the fix, 7 of the 15 graded tasks change `src/click/core.py`.
 | Independent red-team critique of the whole submission | Gemini 4 Neon (Extra High) in Google Antigravity (`review/CRITIQUE_R4.md`) |
 | Review fixes applied + re-verified | engineer with Claude Code; `taskmint recheck` + CI gates |
 | Engineering assistant for building taskmint | Claude Code |
+| Walkthrough video narration | Microsoft Edge neural text-to-speech (`edge-tts`, en-US-ChristopherNeural); visuals are the deck, dashboard screenshots and real terminal output |
 | Execution / packaging | Python 3.12, pytest 9.0.2, git, Docker, Harbor 0.25.0 |
 
 No model output is trusted without execution: every claim a task makes is checked by running tests.
