@@ -1,0 +1,18 @@
+name: offline-demo
+
+# Rebuilds tasks/click-union-param-type from the committed replay cache, with no API key and no secrets:
+# every model call is served from .cache/llm (TASKMINT_REPLAY=1 stops on any miss); the gates, the
+# regression suite, mutation testing and packaging run for real.
+on:
+  workflow_dispatch:
+  push:
+    paths: [".cache/llm/**", "taskmint/stages.py", "taskmint/pipeline.py", "taskmint/llm.py", "taskmint/demo.py", "demo/**", "prompts/**"]
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t taskmint .
+      - run: docker run --rm taskmint make demo

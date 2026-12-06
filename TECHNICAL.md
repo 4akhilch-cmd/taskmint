@@ -270,7 +270,11 @@ No model output is trusted without execution: every claim a task makes is checke
 - Base commit pinned. The Dockerfile verifies `git rev-parse HEAD` equals it.
 - Seeded runs. All model calls are cached by a hash of model, prompts, temperature and seed. `TASKMINT_REPLAY=1`
   serves calls from the cache and stops with `ReplayMiss` on any call it does not hold. Prompts were edited between
-  runs, so the cache holds the calls as they were made, not a single replayable run of the final prompts.
+  the early runs, so their calls do not all replay; the runs made with the final prompts do. `make demo`
+  (`taskmint/demo.py`, CI workflow `offline-demo`) replays run `ag8q` for `union-param-type` with no API key:
+  spec, reference implementation, hidden tests, arbitration and mutation-driven strengthening all come from the
+  cache, while the base checkout, regression suite, gates, mutation testing (128/144 killed, as shipped) and
+  packaging run for real. The rebuilt reference patch and hidden-test list are byte-identical to `tasks/`.
 - `pytest==9.0.2`, matching click's `uv.lock`. Image `python:3.12-slim`.
 
 ## 8. Limitations

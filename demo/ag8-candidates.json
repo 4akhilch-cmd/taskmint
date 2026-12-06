@@ -1,0 +1,732 @@
+{
+ "candidates": [
+  {
+   "slug": "response-file-expansion",
+   "title": "Response-file (@file) argument expansion with relative nesting, cycle detection, and shell completion",
+   "axis": "context-state",
+   "kind": "additive",
+   "user_need": "Large CLI invocations need opt-in @file argument expansion with nested relative includes, cycle detection, -- boundaries, source attribution, and shell completion.",
+   "summary": "Adds response_file_prefix and max_response_file_depth on Context, ParameterSource.RESPONSE_FILE, and ResponseFileError. Expands @file tokens recursively before --, resolves relative nested files against parent file directory, handles @@ escaping and Group boundaries, and integrates with resilient_parsing and shell completion.",
+   "public_api": [
+    "click.Context(..., response_file_prefix: str | None = None, max_response_file_depth: int = 8)",
+    "click.ParameterSource.RESPONSE_FILE",
+    "click.ResponseFileError(UsageError)"
+   ],
+   "api_changes": [
+    {
+     "module": "click.core",
+     "target": "Context.__init__",
+     "new_param": "response_file_prefix"
+    },
+    {
+     "module": "click.core",
+     "target": "Context.__init__",
+     "new_param": "max_response_file_depth"
+    },
+    {
+     "module": "click.core",
+     "new_symbol": "ParameterSource.RESPONSE_FILE"
+    },
+    {
+     "module": "click.exceptions",
+     "new_symbol": "ResponseFileError"
+    }
+   ],
+   "primary_files": [
+    "src/click/parser.py",
+    "src/click/core.py",
+    "src/click/exceptions.py",
+    "src/click/shell_completion.py"
+   ],
+   "module_interactions": [
+    {
+     "file": "src/click/parser.py",
+     "responsibility": "Streaming @file expansion with origin tags, relative path stack, cycle/depth detection, -- propagation, @@ unescaping, non-interspersed Group stop",
+     "depends_on": "core.py Context settings and exceptions.py ResponseFileError"
+    },
+    {
+     "file": "src/click/core.py",
+     "responsibility": "ParameterSource.RESPONSE_FILE, Context inheritance and to_info_dict(), left-to-right vs multiple source precedence",
+     "depends_on": "parser.py token origin metadata"
+    },
+    {
+     "file": "src/click/exceptions.py",
+     "responsibility": "ResponseFileError(UsageError) with filename, chain, and formatted error messages",
+     "depends_on": "parser.py cycle/depth/IO failures"
+    },
+    {
+     "file": "src/click/shell_completion.py",
+     "responsibility": "Completing @partial paths as file items before -- and resilient expansion skipping broken partial @files",
+     "depends_on": "core.py Context.response_file_prefix and resilient_parsing"
+    }
+   ],
+   "existing_invariants_touched": [
+    "-- end-of-options sentinel",
+    "Group non-interspersed subcommand boundary",
+    "ParameterSource precedence",
+    "resilient_parsing during shell completion"
+   ],
+   "rules": [
+    "R1: response_file_prefix=None preserves existing behavior; empty/whitespace prefix raises ValueError; max_response_file_depth < 1 raises ValueError.",
+    "R2: Child contexts inherit response_file_prefix and max_response_file_depth unless overridden; Context.to_info_dict() includes both keys.",
+    "R3: Before --, tokens starting with prefix P expand @path, @@literal unescapes to @literal, bare P stays literal; after -- nothing expands or unescapes.",
+    "R4: Lines split with POSIX quoting ignoring blank and # comment lines; unclosed quote raises ResponseFileError.",
+    "R5: Relative nested includes resolve against parent file directory, not CWD.",
+    "R6: Canonical path cycle detection raises ResponseFileError with chain; depth limit raises ResponseFileError; missing/unreadable files raise ResponseFileError.",
+    "R7: A -- token inside a response file terminates option parsing and expansion for remaining parent and CLI tokens.",
+    "R8: In a Group with allow_interspersed_args=False, expansion stops at subcommand token and forwards remaining tokens to the subcommand.",
+    "R9: ParameterSource.RESPONSE_FILE is recorded for response-file values; left-to-right positional order wins for scalars, COMMANDLINE wins for multiple/count mixes.",
+    "R10: Under resilient_parsing=True, broken response files are skipped while valid preceding files still expand.",
+    "R11: Shell completion returns file CompletionItem for incomplete starting with P before -- (excluding escaped P+P)."
+   ],
+   "traps": [
+    "Eager pre-expansion breaks -- and subcommand override",
+    "Resolving nested paths against CWD",
+    "Inverting left-to-right source precedence"
+   ],
+   "mechanism": "streaming parser expansion + Context source tracking + resilient completion",
+   "estimated_added_lines": 205,
+   "estimated_minutes_for_senior_dev": 135
+  },
+  {
+   "slug": "inherited-group-options",
+   "title": "Inherited group options across subcommand hierarchies",
+   "axis": "command-dispatch",
+   "kind": "additive",
+   "user_need": "CLIs need global options declared on a Group to be accepted before or after any descendant subcommand with clean shadowing, accumulation, help, and completion.",
+   "summary": "Adds Option(..., inherit=True) and Context.get_inherited_param(name, default=None). Propagates inherited options to descendants, binds values onto the defining ancestor before its callback runs, handles short-option clustering (-vx), count/multiple accumulation, shadowing, Inherited Options help section, and shell completion.",
+   "public_api": [
+    "click.Option(..., inherit: bool = False)",
+    "click.Context.get_inherited_param(name: str, default: t.Any = None) -> t.Any"
+   ],
+   "api_changes": [
+    {
+     "module": "click.core",
+     "target": "Option.__init__",
+     "new_param": "inherit"
+    },
+    {
+     "module": "click.core",
+     "new_symbol": "Context.get_inherited_param"
+    }
+   ],
+   "primary_files": [
+    "src/click/core.py",
+    "src/click/parser.py",
+    "src/click/shell_completion.py"
+   ],
+   "module_interactions": [
+    {
+     "file": "src/click/core.py",
+     "responsibility": "Option.inherit validation/to_info_dict, shadowing rules, pre-callback ancestor binding across normal and chain=True groups, cross-level count/multiple merge, Inherited Options help section",
+     "depends_on": "parser.py partitioned local/inherited parse output"
+    },
+    {
+     "file": "src/click/parser.py",
+     "responsibility": "Recognizing inherited options alongside local options including mixed short-option clusters (-vx) and -- boundary",
+     "depends_on": "core.py ancestor inherited option metadata"
+    },
+    {
+     "file": "src/click/shell_completion.py",
+     "responsibility": "Completing inherited option names and values on descendant commands while suppressing already-used non-multiple ancestor options",
+     "depends_on": "core.py ancestor context parameter sources and shadowing"
+    }
+   ],
+   "existing_invariants_touched": [
+    "Group.invoke callback-before-subcommand ordering",
+    "short-option clustering",
+    "token_normalize_func",
+    "chain=True groups",
+    "ParameterSource non-downgrade"
+   ],
+   "rules": [
+    "R1: Option(inherit=True) rejects is_eager=True with TypeError and exposes inherit in Option.to_info_dict().",
+    "R2: Descendant commands and nested groups accept ancestor inherit=True options before -- unless shadowed.",
+    "R3: Descendant option shadows ancestor inherited option on overlapping param name or normalized flag string across the entire subtree.",
+    "R4: Post-subcommand inherited options bind onto the defining ancestor Context params and ParameterSource before the ancestor callback runs without passing kwargs to child callback.",
+    "R5: Cross-level occurrences sum count=True, concatenate multiple=True in order, apply rightmost-wins for scalars/flags, and never downgrade ancestor COMMANDLINE values to DEFAULT.",
+    "R6: Short-option clusters may mix inherited and local flags (e.g. -vx); inherited flags after -- remain positional arguments.",
+    "R7: Chained groups (chain=True) accumulate inherited options across all chained subcommands unless locally shadowed.",
+    "R8: Validation errors and callbacks run against the defining ancestor Context; subcommand --help exits 0.",
+    "R9: Descendant --help renders non-shadowed visible inherited options in an 'Inherited Options' section ordered nearest ancestor to root.",
+    "R10: Shell completion completes inherited option names and option values while suppressing already-used non-multiple ancestor options.",
+    "R11: Context.get_inherited_param walks current context to root returning first present key even when None or False, else default."
+   ],
+   "traps": [
+    "Group callback runs before subcommand parse",
+    "Breaking mixed -vx clusters",
+    "Downgrading parent COMMANDLINE source to DEFAULT",
+    "Missing inherited option value completion"
+   ],
+   "mechanism": "cross-hierarchy option inheritance + parser partitioning + completion",
+   "estimated_added_lines": 215,
+   "estimated_minutes_for_senior_dev": 150
+  },
+  {
+   "slug": "collect-errors-multi-usage",
+   "title": "Multi-error validation collection mode with MultiUsageError",
+   "axis": "errors-exit",
+   "kind": "additive",
+   "user_need": "Complex CLIs need an opt-in mode that collects all option, argument, type, and callback validation errors in one pass instead of aborting on the first failure.",
+   "summary": "Adds Context(collect_errors=True) and MultiUsageError(UsageError). Continues scanning past parser, parameter, Tuple, multiple, and extra-argument failures while preserving eager --help short-circuit, callback safety, prompt suppression, resilient_parsing, and single-error passthrough.",
+   "public_api": [
+    "click.Context(..., collect_errors: bool = False)",
+    "click.MultiUsageError(UsageError)"
+   ],
+   "api_changes": [
+    {
+     "module": "click.core",
+     "target": "Context.__init__",
+     "new_param": "collect_errors"
+    },
+    {
+     "module": "click.exceptions",
+     "new_symbol": "MultiUsageError"
+    }
+   ],
+   "primary_files": [
+    "src/click/parser.py",
+    "src/click/core.py",
+    "src/click/exceptions.py",
+    "src/click/types.py"
+   ],
+   "module_interactions": [
+    {
+     "file": "src/click/parser.py",
+     "responsibility": "Non-aborting parser recovery across unknown long/short options, mixed short clusters, and missing option arguments",
+     "depends_on": "core.py Context.collect_errors and resilient_parsing"
+    },
+    {
+     "file": "src/click/core.py",
+     "responsibility": "Eager-first short-circuit, parameter/multiple error collection, callback/feature-switch protection, prompt suppression, 0/1/>=2 raising",
+     "depends_on": "parser.py collected errors and exceptions.py MultiUsageError"
+    },
+    {
+     "file": "src/click/exceptions.py",
+     "responsibility": "MultiUsageError(UsageError) with errors tuple, exact bullet formatting, and single-usage show()",
+     "depends_on": "core.py aggregated UsageErrors"
+    },
+    {
+     "file": "src/click/types.py",
+     "responsibility": "Per-slot BadParameter collection inside Tuple.convert when ctx.collect_errors is True",
+     "depends_on": "core.py Context.collect_errors"
+    }
+   ],
+   "existing_invariants_touched": [
+    "eager option priority (--help)",
+    "iter_params_for_processing",
+    "feature-switch slot arbitration",
+    "resilient_parsing",
+    "standalone_mode"
+   ],
+   "rules": [
+    "R1: collect_errors defaults to False, inherits from parent context, and appears in Context.to_info_dict().",
+    "R2: 0 errors runs normally; exactly 1 error raises that original UsageError subclass unchanged; >=2 errors raises MultiUsageError.",
+    "R3: Eager options (--help, --version) still short-circuit and exit cleanly even when invalid options are present.",
+    "R4: Parser records NoSuchOption, BadOptionUsage, and BadArgumentUsage in argv order and recovers across mixed short clusters like -xvy.",
+    "R5: Failed conversions skip parameter callbacks, preserve feature-switch slots, and continue validating remaining parameters.",
+    "R6: multiple=True collects per-occurrence errors and click.Tuple collects per-slot errors in order.",
+    "R7: Unexpected extra arguments are appended to errors; once any error exists, prompt=True options skip interactive prompting.",
+    "R8: resilient_parsing=True suppresses all errors; standalone_mode=False propagates MultiUsageError; standalone_mode=True exits 2.",
+    "R9: MultiUsageError formats 'Multiple usage errors (N):' with indented bullets and prints Usage and help hint once; empty list raises ValueError.",
+    "R10: Errors are deterministically ordered: parser errors (argv order), parameter errors (processing order), then extra-arguments error."
+   ],
+   "traps": [
+    "Breaking --help on invalid args",
+    "Wrapping single error in MultiUsageError",
+    "Prompt deadlock on CliRunner",
+    "Short-option cluster abort"
+   ],
+   "mechanism": "non-aborting parser recovery + multi-error aggregation",
+   "estimated_added_lines": 195,
+   "estimated_minutes_for_senior_dev": 130
+  },
+  {
+   "slug": "union-param-type",
+   "title": "Disjunctive UnionType parameter types and Python T1 | T2 support",
+   "axis": "param-types",
+   "kind": "additive",
+   "user_need": "CLI parameters frequently accept values of multiple distinct types (e.g. IntRange | Choice), which Click currently forces developers to hand-roll.",
+   "summary": "Adds click.UnionType, ParamType.__or__/__ror__, and PEP 604/typing.Union conversion in convert_type. Supports flattening, uniform-arity composite unions, ordered conversion with Context resource rollback on failed branches, metavar/range synthesis, prompt choice display, and merged shell completion.",
+   "public_api": [
+    "click.UnionType(types, name: str | None = None)",
+    "click.ParamType.__or__(other) -> UnionType",
+    "click.ParamType.__ror__(other) -> UnionType"
+   ],
+   "api_changes": [
+    {
+     "module": "click.types",
+     "new_symbol": "UnionType"
+    },
+    {
+     "module": "click.types",
+     "new_symbol": "ParamType.__or__"
+    },
+    {
+     "module": "click.types",
+     "new_symbol": "ParamType.__ror__"
+    }
+   ],
+   "primary_files": [
+    "src/click/types.py",
+    "src/click/core.py",
+    "src/click/termui.py"
+   ],
+   "module_interactions": [
+    {
+     "file": "src/click/types.py",
+     "responsibility": "UnionType flattening, None/arity validation, __or__/__ror__, convert_type for PEP 604/typing.Union, ordered conversion, metavar/envvar/completion merging",
+     "depends_on": "core.py Context checkpoint rollback and nargs inference"
+    },
+    {
+     "file": "src/click/core.py",
+     "responsibility": "Context close-callback/exit-stack transactional rollback on failed UnionType branch, scalar arity=1 vs composite arity>1 nargs inference, help range extraction",
+     "depends_on": "types.py UnionType"
+    },
+    {
+     "file": "src/click/termui.py",
+     "responsibility": "Extracting Choice members inside UnionType for prompt choice suffix rendering with show_choices",
+     "depends_on": "types.py UnionType"
+    }
+   ],
+   "existing_invariants_touched": [
+    "CompositeParamType nargs inference vs Argument nargs=-1",
+    "Context call_on_close/ExitStack resource cleanup",
+    "Option.get_help_extra range",
+    "Bash plain-before-file completion ordering"
+   ],
+   "rules": [
+    "R1: UnionType converts members, flattens nested unions, and raises TypeError for <2 types, None/NoneType, or mixed arity.",
+    "R2: click.INT | Choice, int | Choice, Choice | int, int | float, and typing.Union all resolve via convert_type to flattened UnionType.",
+    "R3: UnionType.arity equals common member arity; arity k>1 infers nargs=k while arity 1 still allows Argument nargs=-1.",
+    "R4: Conversion tries members in order; if all fail, raises BadParameter combining member failure messages separated by '; '.",
+    "R5: Resources registered on ctx via call_on_close/with_resource during a failed branch are unwound and closed before trying the next branch.",
+    "R6: Metavar joins deduplicated member metavars with '|' respecting show_choices; Option help extra surfaces member _NumberRangeBase ranges.",
+    "R7: split_envvar_value picks the first non-None member envvar_list_splitter in declaration order, else default whitespace splitting.",
+    "R8: prompt() displays flattened choices for Choice members inside UnionType when show_choices=True.",
+    "R9: shell_complete merges member items deduplicated by (type, value) with all 'plain' items ordered before 'dir'/'file' items.",
+    "R10: UnionType.to_info_dict() returns param_type='UnionType', name, and recursive types list."
+   ],
+   "traps": [
+    "Breaking Argument nargs=-1 when inheriting CompositeParamType",
+    "Missing ParamType.__ror__ for int | Choice",
+    "Leaking File handle from failed Tuple branch"
+   ],
+   "mechanism": "algebraic union ParamType + Context rollback + prompt/completion integration",
+   "estimated_added_lines": 200,
+   "estimated_minutes_for_senior_dev": 135
+  },
+  {
+   "slug": "sensitive-param-redaction",
+   "title": "End-to-end sensitive parameter redaction across errors, prompts, help, and subcommands",
+   "axis": "errors-exit",
+   "kind": "additive",
+   "user_need": "Security-sensitive CLIs need a declarative sensitive=True parameter setting so secrets never leak in validation errors, help defaults, prompts, introspection dicts, or post-context exceptions.",
+   "summary": "Adds Parameter(..., sensitive=True) and Context.redact(text). Enforces hide_input consistency, masks help/prompt/to_info_dict defaults as '***', registers raw/converted/failed/envvar/multiple secret values on the root context, and scrubs longest-first ANSI-safely across ParamType.fail and post-context-pop ClickException.show().",
+   "public_api": [
+    "click.Parameter(..., sensitive: bool = False)",
+    "click.Context.redact(text: str) -> str"
+   ],
+   "api_changes": [
+    {
+     "module": "click.core",
+     "target": "Parameter.__init__",
+     "new_param": "sensitive"
+    },
+    {
+     "module": "click.core",
+     "new_symbol": "Context.redact"
+    }
+   ],
+   "primary_files": [
+    "src/click/core.py",
+    "src/click/types.py",
+    "src/click/exceptions.py",
+    "src/click/termui.py"
+   ],
+   "module_interactions": [
+    {
+     "file": "src/click/core.py",
+     "responsibility": "Parameter.sensitive, Option explicit hide_input=False conflict, root-context secret registry, Context.redact longest-first ANSI-safe scrubber, help/info_dict default masking",
+     "depends_on": "exceptions.py post-pop snapshot and types.py pre-fail masking"
+    },
+    {
+     "file": "src/click/types.py",
+     "responsibility": "Masking raw invalid input as '***' in ParamType.fail, Choice, Path, and File when param.sensitive is True",
+     "depends_on": "core.py Parameter.sensitive"
+    },
+    {
+     "file": "src/click/exceptions.py",
+     "responsibility": "Snapshotting root context secrets at ClickException.__init__ before Command.main pops context and redacting format_message/show",
+     "depends_on": "core.py root context registry"
+    },
+    {
+     "file": "src/click/termui.py",
+     "responsibility": "Masking prompt default as [***] for sensitive options while preserving custom show_default labels",
+     "depends_on": "core.py Option prompt delegation"
+    }
+   ],
+   "existing_invariants_touched": [
+    "Command.main post-context-pop ClickException.show()",
+    "Parameter pre-conversion failure path",
+    "ANSI escape preservation",
+    "Option hide_input default vs explicit False"
+   ],
+   "rules": [
+    "R1: sensitive=False default on Parameter/Option/Argument; Option with sensitive=True auto-enables hide_input=True and raises TypeError if hide_input=False is explicitly passed.",
+    "R2: Help extra default and to_info_dict() default mask sensitive non-None defaults as '***' while preserving custom string show_default labels.",
+    "R3: Prompt displays [***] for sensitive defaults when show_default=True while Enter still submits the real default.",
+    "R4: Root context registers all raw, converted, envvar (raw and split), multiple/nargs, and failed conversion values for sensitive params.",
+    "R5: Context.redact scrubs secrets of length >= 2 longest-first without corrupting ANSI escape sequences.",
+    "R6: ParamType.fail, Choice, Path, and File replace sensitive invalid inputs (including 1-char values) with '***'.",
+    "R7: ClickException snapshots active root-context secrets at construction time so post-context-pop show() still redacts secrets.",
+    "R8: Secrets registered on parent Group or child Command share the root context redaction registry across the whole hierarchy.",
+    "R9: Choice preserves visible valid choices while masking invalid input; FileError redacts sensitive filenames.",
+    "R10: When sensitive=False, all existing messages, help, and prompts remain unchanged."
+   ],
+   "traps": [
+    "Calling get_current_context() inside ClickException.show() after context pop",
+    "Registering secrets only after successful type conversion",
+    "Substring prefix leak without longest-first sort"
+   ],
+   "mechanism": "root-context secret registry + pre-error masking + post-pop exception snapshot",
+   "estimated_added_lines": 190,
+   "estimated_minutes_for_senior_dev": 130
+  },
+  {
+   "slug": "transactional-chain-rollback",
+   "title": "Transactional chained pipelines, Context.call_on_rollback, and atomic file abort",
+   "axis": "command-dispatch",
+   "kind": "additive",
+   "user_need": "Chained CLI pipelines need failure rollback hooks, atomic output files that abort on downstream failure, leak-free cleanup of unexecuted stage contexts, and opt-in continue-on-error failure collection.",
+   "summary": "Adds Context.call_on_rollback, Group(chain_error_policy='abort'|'continue'), and ChainError. Fixes _AtomicFile.close(delete=True) to unlink on abnormal exit, defers chained atomic file commits until full chain success, unwinds all stage contexts LIFO on failure, and distinguishes Exit(0) from non-zero failures.",
+   "public_api": [
+    "click.Context.call_on_rollback(f: t.Callable[[], t.Any]) -> t.Callable[[], t.Any]",
+    "click.Group(..., chain_error_policy: t.Literal['abort', 'continue'] = 'abort')",
+    "click.ChainError(ClickException)"
+   ],
+   "api_changes": [
+    {
+     "module": "click.core",
+     "new_symbol": "Context.call_on_rollback"
+    },
+    {
+     "module": "click.core",
+     "target": "Group.__init__",
+     "new_param": "chain_error_policy"
+    },
+    {
+     "module": "click.exceptions",
+     "new_symbol": "ChainError"
+    }
+   ],
+   "primary_files": [
+    "src/click/core.py",
+    "src/click/exceptions.py",
+    "src/click/_compat.py",
+    "src/click/utils.py",
+    "src/click/types.py"
+   ],
+   "module_interactions": [
+    {
+     "file": "src/click/_compat.py",
+     "responsibility": "Fixing _AtomicFile.close(delete=True) to unlink temp file instead of committing os.replace",
+     "depends_on": "utils.py _LazyFile and types.py File rollback"
+    },
+    {
+     "file": "src/click/utils.py",
+     "responsibility": "Extending _LazyFile close_intelligently(delete=...) without opening unopened lazy files",
+     "depends_on": "_compat.py _AtomicFile"
+    },
+    {
+     "file": "src/click/types.py",
+     "responsibility": "Wiring File(atomic=True) to Context.call_on_rollback (delete) and call_on_close (commit)",
+     "depends_on": "core.py Context rollback lifecycle"
+    },
+    {
+     "file": "src/click/core.py",
+     "responsibility": "Context.call_on_rollback LIFO abnormal-exit semantics (excluding Exit(0)), coordinated Group(chain=True) transaction stack, abort vs continue policies",
+     "depends_on": "exceptions.py ChainError and types.py atomic files"
+    },
+    {
+     "file": "src/click/exceptions.py",
+     "responsibility": "ChainError(ClickException) aggregating stage failures, succeeded results, exit_code, and formatted summary",
+     "depends_on": "core.py Group continue-mode execution"
+    }
+   ],
+   "existing_invariants_touched": [
+    "Group(chain=True) pre-built sub_ctx cleanup",
+    "Context._depth and ExitStack",
+    "Exit(0) vs Exit(nonzero)",
+    "_AtomicFile and _LazyFile lifecycle"
+   ],
+   "rules": [
+    "R1: Invalid chain_error_policy raises ValueError; chain_error_policy='continue' with chain=False raises TypeError; Group.to_info_dict includes chain_error_policy.",
+    "R2: call_on_rollback callbacks run LIFO before call_on_close on abnormal exit (Exception/ClickException/Abort/Exit(nonzero)), never on clean exit or Exit(0).",
+    "R3: Single-command File(atomic=True) and open_file(..., atomic=True) delete temp file on abnormal exit without touching target.",
+    "R4: In chain_error_policy='abort', failure at stage k closes all stages N..1 without leaks, rolls back stages k..1 LIFO, and aborts earlier stages' deferred atomic output files.",
+    "R5: On full chain success, all atomic files commit in stage order and zero rollback callbacks fire.",
+    "R6: In chain_error_policy='continue', ClickException/Abort/Exit(nonzero) rolls back only the failed stage and continues remaining stages; unhandled non-Click exceptions abort the entire chain.",
+    "R7: In 'continue' mode, >=1 failure skips result_callback and raises ChainError with exit_code from the first failure; 0 failures runs result_callback normally.",
+    "R8: ChainError formats 'Chain failed in N command(s):' with per-stage bullets.",
+    "R9: Exit(0) stops the chain cleanly without triggering rollbacks, committing completed stages and closing remaining contexts.",
+    "R10: standalone_mode=True prints ChainError and exits with its exit_code; standalone_mode=False propagates ChainError."
+   ],
+   "traps": [
+    "_AtomicFile.close(delete=True) silently ignores delete in Click 8.5.1",
+    "Premature stage-1 commit before stage 2 runs",
+    "Treating Exit(0) as failure",
+    "Opening unopened _LazyFile during abort"
+   ],
+   "mechanism": "transactional Context rollback + chained Group lifecycle + atomic file abort",
+   "estimated_added_lines": 195,
+   "estimated_minutes_for_senior_dev": 150
+  },
+  {
+   "slug": "help-theme-sgr-wrapping",
+   "title": "Context-aware HelpTheme styling and SGR-preserving ANSI line wrapping",
+   "axis": "help-output",
+   "kind": "additive",
+   "user_need": "Styled CLI help and error output currently bleeds ANSI codes across wrapped lines and lacks a context-inherited theming API that respects column alignment and color gating.",
+   "summary": "Adds HelpTheme, HelpFormatter(theme=..., color=...), and Context(help_theme=...). Implements cumulative SGR attribute tracking and partial-reset carry-over in TextWrapper across soft wraps and long-word breaks, aligns themed definition lists strictly by term_len, and snapshots theme on ClickException before context pop.",
+   "public_api": [
+    "click.HelpTheme(heading=None, usage=None, option=None, metavar=None, command=None, deprecated=None, extra=None, error=None)",
+    "click.HelpFormatter(..., theme: HelpTheme | None = None, color: bool | None = None)",
+    "click.Context(..., help_theme: HelpTheme | None = None)"
+   ],
+   "api_changes": [
+    {
+     "module": "click.formatting",
+     "new_symbol": "HelpTheme"
+    },
+    {
+     "module": "click.formatting",
+     "target": "HelpFormatter.__init__",
+     "new_param": "theme"
+    },
+    {
+     "module": "click.formatting",
+     "target": "HelpFormatter.__init__",
+     "new_param": "color"
+    },
+    {
+     "module": "click.core",
+     "target": "Context.__init__",
+     "new_param": "help_theme"
+    }
+   ],
+   "primary_files": [
+    "src/click/_textwrap.py",
+    "src/click/formatting.py",
+    "src/click/core.py",
+    "src/click/exceptions.py"
+   ],
+   "module_interactions": [
+    {
+     "file": "src/click/_textwrap.py",
+     "responsibility": "Cumulative SGR state machine handling compound params, 256/24-bit colors, partial resets (22-29/39/49), wrap close/reopen after subsequent_indent, and long-word breaks",
+     "depends_on": "formatting.py wrap_text/write_dl/write_usage"
+    },
+    {
+     "file": "src/click/formatting.py",
+     "responsibility": "HelpTheme validation via click.style, themed write_heading/write_usage/write_dl preserving exact term_len alignment",
+     "depends_on": "_textwrap.py SGR-preserving TextWrapper"
+    },
+    {
+     "file": "src/click/core.py",
+     "responsibility": "Context.help_theme inheritance, color=False gating, styling options/metavars/extra/deprecated/commands while keeping Option.get_help_spec unstyled",
+     "depends_on": "formatting.py HelpFormatter"
+    },
+    {
+     "file": "src/click/exceptions.py",
+     "responsibility": "Snapshotting active help_theme at ClickException.__init__ and styling Error:, Usage:, and Try hint in show()",
+     "depends_on": "core.py Context.help_theme"
+    }
+   ],
+   "existing_invariants_touched": [
+    "term_len ANSI-visible column math",
+    "Option.get_help_spec plain contract",
+    "Command.main post-context-pop ClickException.show()",
+    "color=False / CliRunner color gating"
+   ],
+   "rules": [
+    "R1: theme/help_theme=None preserves existing output; invalid style kwargs in HelpTheme raise ValueError or TypeError at construction.",
+    "R2: wrap_text closes active SGR state with \\x1b[0m before line breaks and re-emits active SGR after subsequent_indent without styling indent spaces or empty lines.",
+    "R3: SGR tracker maintains cumulative attributes and handles partial resets (0/empty, 39, 49, 22-29) while preserving non-SGR CSI inline.",
+    "R4: HelpFormatter styles headings and usage prefix while preserving exact term_len column alignment and wrap columns in write_usage and write_dl.",
+    "R5: Child contexts inherit help_theme; color=False emits zero ANSI sequences from HelpTheme.",
+    "R6: When themed and colored, options, metavars, extra brackets, deprecated labels, and subcommand names use their HelpTheme styles.",
+    "R7: Option.get_help_spec(ctx) stays unstyled when called directly.",
+    "R8: ClickException and UsageError snapshot help_theme before context pop and style Error:, Usage:, and Try command hint in show().",
+    "R9: Compound SGR sequences (e.g. \\x1b[1;31;44m) decompose cleanly so partial reset \\x1b[39m retains bold and background across wraps.",
+    "R10: Long-word breaking splits inside styled spans without cutting escape codes and closes/reopens SGR across fragments."
+   ],
+   "traps": [
+    "Compound SGR and 38;2;R;G;B misparsing",
+    "Styling subsequent_indent whitespace",
+    "Post-context-pop ClickException.show()",
+    "Breaking get_help_spec P2P contract"
+   ],
+   "mechanism": "stateful SGR TextWrapper + HelpTheme formatter + Context/Exception propagation",
+   "estimated_added_lines": 210,
+   "estimated_minutes_for_senior_dev": 140
+  },
+  {
+   "slug": "composite-shell-completion-runner",
+   "title": "Positional-aware composite shell completion and CliRunner.complete() multi-shell harness",
+   "axis": "termui-testing",
+   "kind": "additive",
+   "user_need": "Click's Tuple/multi-value parameters provide zero shell completion, and developers lack a deterministic CliRunner.complete() API to test Bash, Zsh, Fish, and PowerShell completion protocols.",
+   "summary": "Adds Context.completion_index, Tuple.shell_complete slot delegation, CompletionResult, and CliRunner.complete() supporting direct and 4-shell wire-protocol round-trips. Fixes slot arithmetic for nargs>1, multiple=True, --opt=val, token_normalize_func, secondary_opts, --, and chain=True groups.",
+   "public_api": [
+    "click.Context.completion_index",
+    "click.types.Tuple.shell_complete(ctx, param, incomplete) -> list[CompletionItem]",
+    "click.testing.CompletionResult",
+    "click.testing.CliRunner.complete(cli, args=None, incomplete='', *, shell=None, env=None, prog_name=None, **extra) -> CompletionResult"
+   ],
+   "api_changes": [
+    {
+     "module": "click.core",
+     "new_symbol": "Context.completion_index"
+    },
+    {
+     "module": "click.types",
+     "new_symbol": "Tuple.shell_complete"
+    },
+    {
+     "module": "click.testing",
+     "new_symbol": "CompletionResult"
+    },
+    {
+     "module": "click.testing",
+     "new_symbol": "CliRunner.complete"
+    }
+   ],
+   "primary_files": [
+    "src/click/shell_completion.py",
+    "src/click/types.py",
+    "src/click/core.py",
+    "src/click/testing.py"
+   ],
+   "module_interactions": [
+    {
+     "file": "src/click/shell_completion.py",
+     "responsibility": "Positional slot math across nargs>1 options/arguments, multiple=True, --opt=val inline tokens, token_normalize_func, -- boundary, and chain=True transitions",
+     "depends_on": "core.py Context.completion_index and Argument consumed counts"
+    },
+    {
+     "file": "src/click/types.py",
+     "responsibility": "Tuple.shell_complete delegating to self.types[ctx.completion_index] with bounds guard",
+     "depends_on": "core.py Context.completion_index"
+    },
+    {
+     "file": "src/click/core.py",
+     "responsibility": "Context.completion_index property, secondary_opts/normalized option suppression in Command.shell_complete, resilient Argument consumed-count tracking",
+     "depends_on": "shell_completion.py resolver"
+    },
+    {
+     "file": "src/click/testing.py",
+     "responsibility": "CompletionResult and CliRunner.complete() direct and 4-shell wire-protocol execution + response parsing (Bash, Zsh colon-unescape, Fish string COMP_CWORD, PowerShell 3-line)",
+     "depends_on": "shell_completion.py ShellComplete classes"
+    }
+   ],
+   "existing_invariants_touched": [
+    "Fish string COMP_CWORD vs Bash/Zsh/PowerShell integer index",
+    "Zsh conditional colon escaping",
+    "resilient_parsing UNSET holes on nargs>1 Argument",
+    "chain=True allow_extra_args",
+    "token_normalize_func"
+   ],
+   "rules": [
+    "R1: Tuple.shell_complete delegates to self.types[slot] using ctx.completion_index (default 0), returning [] if out of range.",
+    "R2: Multi-value options (nargs=k>1) compute exact slot 0..k-1 across multiple=True repetitions and --opt=val inline syntax, advancing past the option once k values are present.",
+    "R3: Multi-value (nargs=k) and variadic (nargs=-1) arguments set completion_index to already-consumed token count and advance once k tokens are filled.",
+    "R4: Option completion matching applies token_normalize_func; non-multiple options already supplied via primary, secondary, or normalized spellings are suppressed.",
+    "R5: After --, option completion stops and advances to positional slots; in chain=True groups, filled fixed-nargs arguments transition to next chained subcommand completion.",
+    "R6: CliRunner.complete(..., shell=None) runs inside isolation and returns CompletionResult with items, values, formatted=None, exit_code=0.",
+    "R7: CliRunner.complete(..., shell=name) validates shell (ValueError on unsupported), sets shell-specific COMP_WORDS/COMP_CWORD (Fish string incomplete vs Bash/Zsh/PS integer index), and invokes cli.main end-to-end.",
+    "R8: Wire mode parses raw stdout back into CompletionItems matching Bash, Zsh (conditional \\: unescape), Fish (\\n help unescape), and PowerShell 3-line protocols.",
+    "R9: Space-containing arguments and incomplete values round-trip cleanly across all 4 shells via proper quoting.",
+    "R10: CliRunner.complete merges self.env and env and restores os.environ without leaking COMP_WORDS/COMP_CWORD/_PROG_COMPLETE.",
+    "R11: All existing shell_completion tests and public APIs remain unchanged."
+   ],
+   "traps": [
+    "Fish string COMP_CWORD vs integer index",
+    "--opt=val lookback offset on nargs=2",
+    "Zsh unconditional colon unescape",
+    "Partially filled nargs=2 Argument reset to UNSET under resilient_parsing"
+   ],
+   "mechanism": "positional slot completion + multi-shell CliRunner wire harness",
+   "estimated_added_lines": 225,
+   "estimated_minutes_for_senior_dev": 150
+  }
+ ],
+ "novelty": [
+  {
+   "slug": "response-file-expansion",
+   "novel": true,
+   "reason": "new in base and upstream: Context.__init__(max_response_file_depth), Context.__init__(response_file_prefix), ParameterSource.RESPONSE_FILE, ResponseFileError",
+   "axis": "context-state",
+   "kind": "additive"
+  },
+  {
+   "slug": "inherited-group-options",
+   "novel": true,
+   "reason": "new in base and upstream: Context.get_inherited_param, Option.__init__(inherit)",
+   "axis": "command-dispatch",
+   "kind": "additive"
+  },
+  {
+   "slug": "collect-errors-multi-usage",
+   "novel": true,
+   "reason": "new in base and upstream: Context.__init__(collect_errors), MultiUsageError",
+   "axis": "errors-exit",
+   "kind": "additive"
+  },
+  {
+   "slug": "union-param-type",
+   "novel": true,
+   "reason": "new in base and upstream: ParamType.__or__, ParamType.__ror__, UnionType",
+   "axis": "param-types",
+   "kind": "additive"
+  },
+  {
+   "slug": "sensitive-param-redaction",
+   "novel": true,
+   "reason": "new in base and upstream: Context.redact, Parameter.__init__(sensitive)",
+   "axis": "errors-exit",
+   "kind": "additive"
+  },
+  {
+   "slug": "transactional-chain-rollback",
+   "novel": true,
+   "reason": "new in base and upstream: ChainError, Context.call_on_rollback, Group.__init__(chain_error_policy)",
+   "axis": "command-dispatch",
+   "kind": "additive"
+  },
+  {
+   "slug": "help-theme-sgr-wrapping",
+   "novel": true,
+   "reason": "new in base and upstream: Context.__init__(help_theme), HelpFormatter.__init__(color), HelpFormatter.__init__(theme), HelpTheme",
+   "axis": "help-output",
+   "kind": "additive"
+  },
+  {
+   "slug": "composite-shell-completion-runner",
+   "novel": true,
+   "reason": "new in base and upstream: CliRunner.complete, CompletionResult, Context.completion_index, Tuple.shell_complete",
+   "axis": "termui-testing",
+   "kind": "additive"
+  }
+ ],
+ "order": [
+  "response-file-expansion",
+  "union-param-type",
+  "transactional-chain-rollback",
+  "help-theme-sgr-wrapping",
+  "composite-shell-completion-runner",
+  "collect-errors-multi-usage",
+  "inherited-group-options",
+  "sensitive-param-redaction"
+ ]
+}

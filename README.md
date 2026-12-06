@@ -42,6 +42,10 @@ a modified checkout and are therefore outside Track 1's rules. They went through
    `docker build -t taskmint . && docker run --rm taskmint make check`. (The Harbor matrix itself, ~25 min per
    task, runs in GitHub Actions: `.github/workflows/validate.yml`.)
 
+4. **Watch the factory build a task, offline, with no API key (~15 min):** `docker run --rm taskmint make demo`
+   replays the recorded model calls for `union-param-type` from `.cache/llm` and runs every gate for real; the rebuilt
+   reference patch and hidden tests are byte-identical to the shipped package (also run in CI: `offline-demo`).
+
 ## At a glance
 
 The three tables below are generated from `evidence/` by `python -m taskmint.claims`; CI fails if they drift.

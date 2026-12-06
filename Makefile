@@ -3,7 +3,7 @@ PY ?= python
 TASKS ?= tasks
 T ?= tasks/click-prompt-auto-strip-whitespace
 
-.PHONY: help setup test check recheck validate oracle report claims generate generate-hard docker-image docker-test
+.PHONY: help setup test check recheck validate oracle report claims generate generate-hard demo docker-image docker-test
 
 help:            ## list targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed 's/:.*##/\t/'
@@ -34,6 +34,9 @@ generate:        ## generate new tasks (needs API keys in .env)
 
 generate-hard:   ## larger tasks, gated on reference-patch size (then measured by solve rates)
 	$(PY) -m taskmint generate --n 4 --candidates 10 --seed hard-demo --difficulty hard --avoid-shipped --out work/hard-out
+
+demo:            ## rebuild a shipped task offline from the replay cache (no API key, ~15 min)
+	$(PY) -m taskmint.demo
 
 docker-image:    ## the factory in a container (no local Python needed)
 	docker build -t taskmint .
