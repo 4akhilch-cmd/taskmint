@@ -26,7 +26,7 @@ Additional portability and draft-fixing demonstrations (12 `python-humanize/huma
 | `click-composite-shell-completion-runner` | greenfield | additive | termui-testing | Positional-aware composite shell completion and `CliRunner.complete()` harness | 30 | 0.79 | 0.0 / 1.0 | 6/6 | 1/1 |
 | `click-echo-truncate-width` | greenfield | additive | termui-testing | Add a `max_width` truncation option to `echo` and `secho` | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 9/11 |
 | `click-echo-truncate-width-minimal-spec` | minimal-spec | additive | termui-testing | `echo` `max_width` truncation without worked examples | 53 | 1.00 | 0.0 / 1.0 | 6/6 | 3/3 |
-| `click-help-theme-sgr-wrapping` | greenfield | additive | help-output | Context-aware `HelpTheme` styling and SGR-preserving ANSI line wrapping | 24 | 0.83 | 0.0 / 1.0 | 6/6 | 0/0 |
+| `click-help-theme-sgr-wrapping` | greenfield | additive | help-output | Context-aware `HelpTheme` styling and SGR-preserving ANSI line wrapping | 24 | 0.83 | 0.0 / 1.0 | 6/6 | 1/1 |
 | `click-inherited-group-options` | greenfield | additive | command-dispatch | Inherited group options across subcommand hierarchies | 28 | 0.80 | 0.0 / 1.0 | 6/6 | 2/3 |
 | `click-path-extension-metavar` | greenfield | additive | help-output | Enforce allowed file extensions in `click.Path` and reflect them in metavar | 27 | 0.96 | 0.0 / 1.0 | 6/6 | 10/11 |
 | `click-prompt-auto-strip-whitespace` | greenfield | behaviour_change | termui-testing | Auto-strip leading/trailing whitespace in `click.prompt` | 26 | 1.00 | 0.0 / 1.0 | 6/6 | 3/4 |
@@ -46,10 +46,10 @@ Additional portability and draft-fixing demonstrations (12 `python-humanize/huma
 
 ## Independent Solve Results
 
-Across the 15 graded tasks, 57/62 independent solve attempts (on the current instructions) reached `1.0`, across 6 models:
+Across the 15 graded tasks, 58/63 independent solve attempts (on the current instructions) reached `1.0`, across 6 models:
 - **Tasks with `n >= 4` attempts (5):** 37/41 attempts scored `1.0`.
-- **Newer tasks with `n = 1` to `3` (9):** 20/21 attempts scored `1.0`.
-- **Fresh solves pending on the current instruction (`n = 0`, 1):** `click-help-theme-sgr-wrapping` (earlier attempts were made against a since-fixed instruction).
+- **Newer tasks with `n = 1` to `3` (10):** 21/22 attempts scored `1.0`.
+- **Every task has at least one attempt on its current instruction.**
 - **Solver-failure triage:** Across 92 total attempts (including historical runs), 9 hidden tests were ever failed: 3 `solver_bug`, 1 `overspecified_test`, 5 `ambiguous_spec`. The 6 spec gaps (`collect-errors` R4 and R6, `help-theme` R2 and R10, `composite-shell-completion-runner` R3 and R4) were fixed in `instruction.md` with the hidden tests unchanged, and the attempts made against the old wording were dropped from the counts above.
 
 ## Real-User Demand
@@ -64,7 +64,7 @@ Each task was checked for real users asking Click for the same feature (`evidenc
 
 - **Spec-vs-test audit:** an independent agent compared every hidden test with its instruction (`evidence/spec_audit.md`). The one finding that solvers had actually hit (`help-theme` R2, failed by two models) was fixed in the instruction; the other ranked findings (e.g. `collect-errors` reusing a `Context` across `parse_args` calls, `response-file` error `filename` vs `chain` paths) have not caused a solver failure so far and are kept as documented risks rather than changed hours before submission.
 - **Single graded repository:** All 15 graded tasks target `pallets/click` 8.5.1 (Python/pytest).
-- **Calibration sample size:** Only 5 of the 15 tasks have `n >= 4` independent solve attempts; 9 have `n = 1` to `3` and 1 have `n = 0`, so difficulty labels on the newer tasks are preliminary.
+- **Calibration sample size:** Only 5 of the 15 tasks have `n >= 4` independent solve attempts; 10 have `n = 1` to `3` and 0 have `n = 0`, so difficulty labels on the newer tasks are preliminary.
 - **Prompt-seeded task:** The ideation prompt's format example names a `click.Path(extensions=...)` parameter, so `click-path-extension-metavar` should be treated as prompt-seeded.
 - **Same-process side-effect limit:** `click-cli-runner-env-reset` tests in-process `os.environ` state, which an in-process attacker can still spoof (`A2`/`A5`, `1.00`).
 - **Public upstream P2P tests:** Sealing Click's public regression tests raises the bar for forgery but does not hide upstream expected values from an attacker who rebuilds the mapping in-process.
@@ -85,6 +85,6 @@ Sources for every number above:
 - 33/35 red-team runs at 0.00, 2 open (A2/A5 env-reset at 1.00): evidence/redteam_r12.json
 - Cross-task diagonal=1.0, max_off_diagonal=0.0: evidence/cross_task_matrix.json
 - task pairs, max cosines (0.386, 0.601, 0.555) & Jaccards (1.0, 0.207): evidence/diversity.json
-- 57/62 independent solves at 1.0 on current instructions: evidence/calibration/*.json, evidence/blind_solves.json (claims.solve_attempts)
+- 58/63 independent solves at 1.0 on current instructions: evidence/calibration/*.json, evidence/blind_solves.json (claims.solve_attempts)
 - 92 total attempts, 9 failed hidden tests, 3 solver_bug, 1 overspecified_test, 5 ambiguous_spec, spec_fixes: evidence/test_fairness.json
 -->

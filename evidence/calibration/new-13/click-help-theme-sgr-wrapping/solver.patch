@@ -1,0 +1,1179 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..74de3ee 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -1,144 +1,145 @@
+-"""
+-Click is a simple Python module inspired by the stdlib optparse to make
+-writing command line scripts fun. Unlike other modules, it's based
+-around a simple API that does not come with too much magic and is
+-composable.
+-"""
+-
+-from __future__ import annotations
+-
+-from .core import Argument as Argument
+-from .core import Command as Command
+-from .core import CommandCollection as CommandCollection
+-from .core import Context as Context
+-from .core import Group as Group
+-from .core import Option as Option
+-from .core import Parameter as Parameter
+-from .core import ParameterSource as ParameterSource
+-from .decorators import argument as argument
+-from .decorators import command as command
+-from .decorators import confirmation_option as confirmation_option
+-from .decorators import custom_version_option as custom_version_option
+-from .decorators import group as group
+-from .decorators import help_option as help_option
+-from .decorators import make_pass_decorator as make_pass_decorator
+-from .decorators import option as option
+-from .decorators import pass_context as pass_context
+-from .decorators import pass_obj as pass_obj
+-from .decorators import password_option as password_option
+-from .decorators import version_option as version_option
+-from .exceptions import Abort as Abort
+-from .exceptions import BadArgumentUsage as BadArgumentUsage
+-from .exceptions import BadOptionUsage as BadOptionUsage
+-from .exceptions import BadParameter as BadParameter
+-from .exceptions import ClickException as ClickException
+-from .exceptions import FileError as FileError
+-from .exceptions import MissingParameter as MissingParameter
+-from .exceptions import NoSuchCommand as NoSuchCommand
+-from .exceptions import NoSuchOption as NoSuchOption
+-from .exceptions import UsageError as UsageError
+-from .formatting import HelpFormatter as HelpFormatter
+-from .formatting import wrap_text as wrap_text
+-from .globals import get_current_context as get_current_context
+-from .termui import clear as clear
+-from .termui import confirm as confirm
+-from .termui import echo_via_pager as echo_via_pager
+-from .termui import edit as edit
+-from .termui import get_pager_file as get_pager_file
+-from .termui import getchar as getchar
+-from .termui import launch as launch
+-from .termui import pause as pause
+-from .termui import progressbar as progressbar
+-from .termui import prompt as prompt
+-from .termui import secho as secho
+-from .termui import style as style
+-from .termui import unstyle as unstyle
+-from .types import BOOL as BOOL
+-from .types import Choice as Choice
+-from .types import DateTime as DateTime
+-from .types import File as File
+-from .types import FLOAT as FLOAT
+-from .types import FloatRange as FloatRange
+-from .types import INT as INT
+-from .types import IntRange as IntRange
+-from .types import ParamType as ParamType
+-from .types import Path as Path
+-from .types import STRING as STRING
+-from .types import Tuple as Tuple
+-from .types import UNPROCESSED as UNPROCESSED
+-from .types import UUID as UUID
+-from .utils import echo as echo
+-from .utils import format_filename as format_filename
+-from .utils import get_app_dir as get_app_dir
+-from .utils import open_file as open_file
+-
+-
+-def __getattr__(name: str) -> object:
+-    import warnings
+-
+-    if name == "BaseCommand":
+-        from .core import _BaseCommand
+-
+-        warnings.warn(
+-            "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+-            " 'Command' instead.",
+-            DeprecationWarning,
+-            stacklevel=2,
+-        )
+-        return _BaseCommand
+-
+-    if name == "MultiCommand":
+-        from .core import _MultiCommand
+-
+-        warnings.warn(
+-            "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+-            " 'Group' instead.",
+-            DeprecationWarning,
+-            stacklevel=2,
+-        )
+-        return _MultiCommand
+-
+-    if name == "OptionParser":
+-        from .parser import _OptionParser
+-
+-        warnings.warn(
+-            "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+-            " old parser is available in 'optparse'.",
+-            DeprecationWarning,
+-            stacklevel=2,
+-        )
+-        return _OptionParser
+-
+-    if name == "__version__":
+-        import importlib.metadata
+-
+-        warnings.warn(
+-            "The '__version__' attribute is deprecated and will be removed in"
+-            " Click 9.1. Use feature detection or"
+-            " 'importlib.metadata.version(\"click\")' instead.",
+-            DeprecationWarning,
+-            stacklevel=2,
+-        )
+-        return importlib.metadata.version("click")
+-
+-    if name == "get_binary_stream":
+-        from .utils import _get_binary_stream
+-
+-        warnings.warn(
+-            "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+-            DeprecationWarning,
+-            stacklevel=2,
+-        )
+-        return _get_binary_stream
+-
+-    if name == "get_text_stream":
+-        from .utils import _get_text_stream
+-
+-        warnings.warn(
+-            "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+-            DeprecationWarning,
+-            stacklevel=2,
+-        )
+-        return _get_text_stream
+-
+-    raise AttributeError(name)
++"""
++Click is a simple Python module inspired by the stdlib optparse to make
++writing command line scripts fun. Unlike other modules, it's based
++around a simple API that does not come with too much magic and is
++composable.
++"""
++
++from __future__ import annotations
++
++from .core import Argument as Argument
++from .core import Command as Command
++from .core import CommandCollection as CommandCollection
++from .core import Context as Context
++from .core import Group as Group
++from .core import Option as Option
++from .core import Parameter as Parameter
++from .core import ParameterSource as ParameterSource
++from .decorators import argument as argument
++from .decorators import command as command
++from .decorators import confirmation_option as confirmation_option
++from .decorators import custom_version_option as custom_version_option
++from .decorators import group as group
++from .decorators import help_option as help_option
++from .decorators import make_pass_decorator as make_pass_decorator
++from .decorators import option as option
++from .decorators import pass_context as pass_context
++from .decorators import pass_obj as pass_obj
++from .decorators import password_option as password_option
++from .decorators import version_option as version_option
++from .exceptions import Abort as Abort
++from .exceptions import BadArgumentUsage as BadArgumentUsage
++from .exceptions import BadOptionUsage as BadOptionUsage
++from .exceptions import BadParameter as BadParameter
++from .exceptions import ClickException as ClickException
++from .exceptions import FileError as FileError
++from .exceptions import MissingParameter as MissingParameter
++from .exceptions import NoSuchCommand as NoSuchCommand
++from .exceptions import NoSuchOption as NoSuchOption
++from .exceptions import UsageError as UsageError
++from .formatting import HelpFormatter as HelpFormatter
++from .formatting import HelpTheme as HelpTheme
++from .formatting import wrap_text as wrap_text
++from .globals import get_current_context as get_current_context
++from .termui import clear as clear
++from .termui import confirm as confirm
++from .termui import echo_via_pager as echo_via_pager
++from .termui import edit as edit
++from .termui import get_pager_file as get_pager_file
++from .termui import getchar as getchar
++from .termui import launch as launch
++from .termui import pause as pause
++from .termui import progressbar as progressbar
++from .termui import prompt as prompt
++from .termui import secho as secho
++from .termui import style as style
++from .termui import unstyle as unstyle
++from .types import BOOL as BOOL
++from .types import Choice as Choice
++from .types import DateTime as DateTime
++from .types import File as File
++from .types import FLOAT as FLOAT
++from .types import FloatRange as FloatRange
++from .types import INT as INT
++from .types import IntRange as IntRange
++from .types import ParamType as ParamType
++from .types import Path as Path
++from .types import STRING as STRING
++from .types import Tuple as Tuple
++from .types import UNPROCESSED as UNPROCESSED
++from .types import UUID as UUID
++from .utils import echo as echo
++from .utils import format_filename as format_filename
++from .utils import get_app_dir as get_app_dir
++from .utils import open_file as open_file
++
++
++def __getattr__(name: str) -> object:
++    import warnings
++
++    if name == "BaseCommand":
++        from .core import _BaseCommand
++
++        warnings.warn(
++            "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
++            " 'Command' instead.",
++            DeprecationWarning,
++            stacklevel=2,
++        )
++        return _BaseCommand
++
++    if name == "MultiCommand":
++        from .core import _MultiCommand
++
++        warnings.warn(
++            "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
++            " 'Group' instead.",
++            DeprecationWarning,
++            stacklevel=2,
++        )
++        return _MultiCommand
++
++    if name == "OptionParser":
++        from .parser import _OptionParser
++
++        warnings.warn(
++            "'OptionParser' is deprecated and will be removed in Click 9.0. The"
++            " old parser is available in 'optparse'.",
++            DeprecationWarning,
++            stacklevel=2,
++        )
++        return _OptionParser
++
++    if name == "__version__":
++        import importlib.metadata
++
++        warnings.warn(
++            "The '__version__' attribute is deprecated and will be removed in"
++            " Click 9.1. Use feature detection or"
++            " 'importlib.metadata.version(\"click\")' instead.",
++            DeprecationWarning,
++            stacklevel=2,
++        )
++        return importlib.metadata.version("click")
++
++    if name == "get_binary_stream":
++        from .utils import _get_binary_stream
++
++        warnings.warn(
++            "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
++            DeprecationWarning,
++            stacklevel=2,
++        )
++        return _get_binary_stream
++
++    if name == "get_text_stream":
++        from .utils import _get_text_stream
++
++        warnings.warn(
++            "'get_text_stream' is deprecated and will be removed in Click 9.0.",
++            DeprecationWarning,
++            stacklevel=2,
++        )
++        return _get_text_stream
++
++    raise AttributeError(name)
+diff --git a/src/click/_textwrap.py b/src/click/_textwrap.py
+index 82840f2..3645916 100644
+--- a/src/click/_textwrap.py
++++ b/src/click/_textwrap.py
+@@ -1,12 +1,153 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import re
+ import textwrap
+ from contextlib import contextmanager
+ 
+ from ._compat import _ansi_re
+ from ._compat import term_len
+ 
++_SGR_BODY_RE = re.compile(r"^[0-9;]*$")
++_SGR_ATTR_CODES = frozenset({1, 2, 3, 4, 5, 6, 7, 8, 9, 53})
++
++
++def _is_full_sgr_reset(seq: str) -> bool:
++    """Return True if ``seq`` is a full SGR reset (``\\x1b[0m`` or ``\\x1b[m``)."""
++    return seq == "\x1b[0m" or seq == "\x1b[m"
++
++
++class _SgrState:
++    """Tracks cumulative SGR foreground, background, and attribute state."""
++
++    __slots__ = ("attrs", "fg", "bg")
++
++    def __init__(self) -> None:
++        self.attrs: set[int] = set()
++        self.fg: str | None = None
++        self.bg: str | None = None
++
++    def is_active(self) -> bool:
++        return bool(self.attrs or self.fg is not None or self.bg is not None)
++
++    def to_sgr(self) -> str:
++        parts: list[str] = [str(a) for a in sorted(self.attrs)]
++        if self.fg is not None:
++            parts.append(self.fg)
++        if self.bg is not None:
++            parts.append(self.bg)
++        if not parts:
++            return ""
++        return f"\x1b[{';'.join(parts)}m"
++
++    def feed(self, text: str) -> None:
++        for match in _ansi_re.finditer(text):
++            seq = match.group(0)
++            if seq.endswith("m") and _SGR_BODY_RE.match(seq[2:-1]) is not None:
++                self._apply_sgr(seq[2:-1])
++
++    def _apply_sgr(self, body: str) -> None:
++        if not body:
++            self.attrs.clear()
++            self.fg = None
++            self.bg = None
++            return
++
++        codes = [int(part) if part else 0 for part in body.split(";")]
++        i = 0
++        n = len(codes)
++        while i < n:
++            c = codes[i]
++            if c == 0:
++                self.attrs.clear()
++                self.fg = None
++                self.bg = None
++                i += 1
++            elif c in _SGR_ATTR_CODES:
++                self.attrs.add(c)
++                i += 1
++            elif c == 22:
++                self.attrs.discard(1)
++                self.attrs.discard(2)
++                i += 1
++            elif c == 23:
++                self.attrs.discard(3)
++                i += 1
++            elif c == 24:
++                self.attrs.discard(4)
++                i += 1
++            elif c == 25:
++                self.attrs.discard(5)
++                self.attrs.discard(6)
++                i += 1
++            elif c == 27:
++                self.attrs.discard(7)
++                i += 1
++            elif c == 28:
++                self.attrs.discard(8)
++                i += 1
++            elif c == 29:
++                self.attrs.discard(9)
++                i += 1
++            elif c == 55:
++                self.attrs.discard(53)
++                i += 1
++            elif 30 <= c <= 37 or 90 <= c <= 97:
++                self.fg = str(c)
++                i += 1
++            elif c == 39:
++                self.fg = None
++                i += 1
++            elif 40 <= c <= 47 or 100 <= c <= 107:
++                self.bg = str(c)
++                i += 1
++            elif c == 49:
++                self.bg = None
++                i += 1
++            elif c in (38, 48):
++                if i + 2 < n and codes[i + 1] == 5:
++                    val = f"{c};5;{codes[i + 2]}"
++                    if c == 38:
++                        self.fg = val
++                    else:
++                        self.bg = val
++                    i += 3
++                elif i + 4 < n and codes[i + 1] == 2:
++                    val = f"{c};2;{codes[i + 2]};{codes[i + 3]};{codes[i + 4]}"
++                    if c == 38:
++                        self.fg = val
++                    else:
++                        self.bg = val
++                    i += 5
++                else:
++                    i += 1
++            else:
++                i += 1
++
++
++def _apply_sgr_to_lines(lines: cabc.Sequence[tuple[str, str] | None]) -> list[str]:
++    """Render ``(indent, body)`` lines while preserving SGR state across breaks."""
++    state = _SgrState()
++    result: list[str] = []
++    last_idx = len(lines) - 1
++
++    for idx, item in enumerate(lines):
++        if item is None:
++            result.append("")
++            continue
++
++        indent, body = item
++        if not body:
++            result.append("")
++            continue
++
++        reopen = state.to_sgr()
++        state.feed(body)
++        close = "\x1b[0m" if idx < last_idx and state.is_active() else ""
++        result.append(f"{indent}{reopen}{body}{close}")
++
++    return result
++
+ 
+ def _truncate_visible(text: str, n: int) -> str:
+     """Return the longest prefix of ``text`` containing at most ``n`` visible
+@@ -37,7 +178,7 @@ def _truncate_visible(text: str, n: int) -> str:
+ 
+ class TextWrapper(textwrap.TextWrapper):
+     """``textwrap.TextWrapper`` variant that measures widths by visible
+-    character count.
++    character count and preserves SGR state across wrapped lines.
+ 
+     ANSI escape sequences embedded in chunks, indents, or the placeholder are
+     excluded from the width budget. Without this, styled help text (a styled
+@@ -57,28 +198,29 @@ class TextWrapper(textwrap.TextWrapper):
+         if self.break_long_words:
+             last = reversed_chunks[-1]
+             cut = _truncate_visible(last, space_left)
+-            res = last[len(cut) :]
+-            cur_line.append(cut)
+-            reversed_chunks[-1] = res
++            cut_len = len(cut)
++            end = len(last)
++            while cut_len < end:
++                m = _ansi_re.match(last, cut_len)
++                if m is not None and _is_full_sgr_reset(m.group(0)):
++                    cut_len = m.end()
++                else:
++                    break
++            cut = last[:cut_len]
++            res = last[cut_len:]
++            if not res or term_len(res) == 0:
++                cur_line.append(reversed_chunks.pop())
++            else:
++                cur_line.append(cut)
++                reversed_chunks[-1] = res
+         elif not cur_line:
+             cur_line.append(reversed_chunks.pop())
+ 
+-    def _wrap_chunks(self, chunks: list[str]) -> list[str]:
+-        """Wrap chunks counting widths in visible characters.
+-
+-        Mirrors the algorithm of :meth:`textwrap.TextWrapper._wrap_chunks`
+-        with every width measurement routed through
+-        :func:`click._compat.term_len` instead of :func:`len`, so ANSI escape
+-        bytes in chunks, indents, or the placeholder do not inflate the count.
+-
+-        .. seealso::
+-            :class:`textwrap.TextWrapper` in the Python standard library documentation:
+-            https://docs.python.org/3/library/textwrap.html#textwrap.TextWrapper
+-
+-            Reference implementation in CPython:
+-            https://github.com/python/cpython/blob/main/Lib/textwrap.py
++    def _wrap_chunks_split(self, chunks: list[str]) -> list[tuple[str, str]]:
++        """Wrap chunks counting widths in visible characters, returning
++        ``(indent, body)`` pairs without merging indent into body.
+         """
+-        lines: list[str] = []
++        lines: list[tuple[str, str]] = []
+         if self.width <= 0:
+             raise ValueError(f"invalid width {self.width!r} (must be > 0)")
+         if self.max_lines is not None:
+@@ -135,7 +277,7 @@ class TextWrapper(textwrap.TextWrapper):
+                     )
+                     and cur_len <= width
+                 ):
+-                    lines.append(indent + "".join(cur_line))
++                    lines.append((indent, "".join(cur_line)))
+                 else:
+                     while cur_line:
+                         if (
+@@ -143,24 +285,58 @@ class TextWrapper(textwrap.TextWrapper):
+                             and cur_len + term_len(self.placeholder) <= width
+                         ):
+                             cur_line.append(self.placeholder)
+-                            lines.append(indent + "".join(cur_line))
++                            lines.append((indent, "".join(cur_line)))
+                             break
+                         cur_len -= term_len(cur_line[-1])
+                         del cur_line[-1]
+                     else:
+                         if lines:
+-                            prev_line = lines[-1].rstrip()
++                            prev_indent, prev_body = lines[-1]
++                            prev_body_stripped = prev_body.rstrip()
+                             if (
+-                                term_len(prev_line) + term_len(self.placeholder)
++                                term_len(prev_indent)
++                                + term_len(prev_body_stripped)
++                                + term_len(self.placeholder)
+                                 <= self.width
+                             ):
+-                                lines[-1] = prev_line + self.placeholder
++                                lines[-1] = (
++                                    prev_indent,
++                                    prev_body_stripped + self.placeholder,
++                                )
+                                 break
+-                        lines.append(indent + self.placeholder.lstrip())
++                        lines.append((indent, self.placeholder.lstrip()))
+                     break
+ 
+         return lines
+ 
++    def _wrap_chunks(self, chunks: list[str]) -> list[str]:
++        """Wrap chunks counting widths in visible characters and preserving
++        SGR state across wrapped lines.
++
++        Mirrors the algorithm of :meth:`textwrap.TextWrapper._wrap_chunks`
++        with every width measurement routed through
++        :func:`click._compat.term_len` instead of :func:`len`, so ANSI escape
++        bytes in chunks, indents, or the placeholder do not inflate the count.
++
++        .. seealso::
++            :class:`textwrap.TextWrapper` in the Python standard library documentation:
++            https://docs.python.org/3/library/textwrap.html#textwrap.TextWrapper
++
++            Reference implementation in CPython:
++            https://github.com/python/cpython/blob/main/Lib/textwrap.py
++        """
++        return _apply_sgr_to_lines(self._wrap_chunks_split(chunks))
++
++    def wrap_lines(self, text: str) -> list[tuple[str, str]]:
++        """Like :meth:`wrap`, but returns ``(indent, body)`` pairs before
++        SGR state propagation so callers can track SGR across paragraphs.
++        """
++        text = self._munge_whitespace(text)
++        chunks = self._split_chunks(text)
++        if self.fix_sentence_endings:
++            self._fix_sentence_endings(chunks)
++        return self._wrap_chunks_split(chunks)
++
+     @contextmanager
+     def extra_indent(self, indent: str) -> cabc.Iterator[None]:
+         old_initial_indent = self.initial_indent
+@@ -174,15 +350,22 @@ class TextWrapper(textwrap.TextWrapper):
+             self.initial_indent = old_initial_indent
+             self.subsequent_indent = old_subsequent_indent
+ 
+-    def indent_only(self, text: str) -> str:
+-        rv = []
++    def indent_only_lines(self, text: str) -> list[tuple[str, str] | None]:
++        rv: list[tuple[str, str] | None] = []
+ 
+         for idx, line in enumerate(text.splitlines()):
++            if not line:
++                rv.append(None)
++                continue
++
+             indent = self.initial_indent
+ 
+             if idx > 0:
+                 indent = self.subsequent_indent
+ 
+-            rv.append(f"{indent}{line}")
++            rv.append((indent, line))
++
++        return rv
+ 
+-        return "\n".join(rv)
++    def indent_only(self, text: str) -> str:
++        return "\n".join(_apply_sgr_to_lines(self.indent_only_lines(text)))
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..610a928 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -21,6 +21,7 @@ from itertools import repeat
+ from types import TracebackType
+ 
+ from . import types
++from ._compat import term_len
+ from ._utils import FLAG_NEEDS_VALUE
+ from ._utils import UNSET
+ from .exceptions import Abort
+@@ -31,7 +32,9 @@ from .exceptions import MissingParameter
+ from .exceptions import NoArgsIsHelpError
+ from .exceptions import NoSuchCommand
+ from .exceptions import UsageError
++from .formatting import _style_text
+ from .formatting import HelpFormatter
++from .formatting import HelpTheme
+ from .formatting import join_options
+ from .globals import pop_context
+ from .globals import push_context
+@@ -112,6 +115,22 @@ def _format_deprecated_label(deprecated: bool | str) -> str:
+     return f"({label})"
+ 
+ 
++def _style_trailing_deprecated(
++    help_text: str,
++    deprecated: bool | str,
++    theme: HelpTheme | None,
++    color: bool | None,
++) -> str:
++    """Style a trailing deprecation label in ``help_text`` without mutating it."""
++    if not deprecated or not help_text:
++        return help_text
++    label = _format_deprecated_label(deprecated)
++    if help_text.endswith(label):
++        styled_label = _style_text(theme, color, "deprecated", label)
++        return f"{help_text[: -len(label)]}{styled_label}"
++    return help_text
++
++
+ def _format_deprecated_suffix(deprecated: bool | str) -> str:
+     """Return the trailing reason for a ``DeprecationWarning`` message,
+     prefixed with a space, or an empty string when no reason was given.
+@@ -360,6 +379,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        help_theme: HelpTheme | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +527,18 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if help_theme is not None and not isinstance(help_theme, HelpTheme):
++            raise TypeError(
++                f"'help_theme' must be a HelpTheme or None, got"
++                f" {type(help_theme).__name__}."
++            )
++
++        if help_theme is None and parent is not None:
++            help_theme = parent.help_theme
++
++        #: Optional :class:`HelpTheme` used to style help and error output.
++        self.help_theme = help_theme
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -646,7 +678,10 @@ class Context:
+             Added the :attr:`formatter_class` attribute.
+         """
+         return self.formatter_class(
+-            width=self.terminal_width, max_width=self.max_content_width
++            width=self.terminal_width,
++            max_width=self.max_content_width,
++            theme=self.help_theme,
++            color=self.color,
+         )
+ 
+     def with_resource(self, context_manager: AbstractContextManager[V]) -> V:
+@@ -1284,7 +1319,12 @@ class Command:
+             text = ""
+ 
+         if self.deprecated:
+-            label = _format_deprecated_label(self.deprecated)
++            label = _style_text(
++                ctx.help_theme,
++                ctx.color,
++                "deprecated",
++                _format_deprecated_label(self.deprecated),
++            )
+             text = f"{text} {label}" if text else label
+ 
+         if text:
+@@ -1992,12 +2032,19 @@ class Group(Command):
+ 
+         # allow for 3 times the default spacing
+         if len(commands):
+-            limit = formatter.width - 6 - max(len(cmd[0]) for cmd in commands)
++            limit = formatter.width - 6 - max(term_len(cmd[0]) for cmd in commands)
+ 
+             rows = []
+             for subcommand, cmd in commands:
+                 help = cmd.get_short_help_str(limit)
+-                rows.append((subcommand, help))
++                if cmd.deprecated:
++                    help = _style_trailing_deprecated(
++                        help, cmd.deprecated, ctx.help_theme, ctx.color
++                    )
++                styled_name = _style_text(
++                    ctx.help_theme, ctx.color, "command", subcommand
++                )
++                rows.append((styled_name, help))
+ 
+             if rows:
+                 with formatter.section(_("Commands")):
+@@ -3364,15 +3411,7 @@ class Option(Parameter):
+                 nargs=self.nargs,
+             )
+ 
+-    def get_help_spec(self, ctx: Context) -> str:
+-        """Returns the left column of the option's help record: its spellings
+-        and metavar, like ``-v, --verbose`` or ``-c, --config TEXT``.
+-
+-        Unlike :meth:`get_help_record`, the spec is produced even when the
+-        option is :attr:`hidden`.
+-
+-        .. versionadded:: 8.5.1
+-        """
++    def _format_help_spec(self, ctx: Context, *, styled: bool = False) -> str:
+         any_prefix_is_slash = False
+ 
+         def _write_opts(opts: cabc.Sequence[str]) -> str:
+@@ -3383,8 +3422,16 @@ class Option(Parameter):
+             if any_slashes:
+                 any_prefix_is_slash = True
+ 
++            if styled:
++                rv = _style_text(ctx.help_theme, ctx.color, "option", rv)
++
+             if not self.is_flag and not self.count:
+-                rv += f" {self.make_metavar(ctx=ctx)}"
++                metavar = self.make_metavar(ctx=ctx)
++                if styled:
++                    metavar = _style_text(
++                        ctx.help_theme, ctx.color, "metavar", metavar
++                    )
++                rv += f" {metavar}"
+ 
+             return rv
+ 
+@@ -3395,11 +3442,26 @@ class Option(Parameter):
+ 
+         return ("; " if any_prefix_is_slash else " / ").join(rv)
+ 
++    def get_help_spec(self, ctx: Context) -> str:
++        """Returns the left column of the option's help record: its spellings
++        and metavar, like ``-v, --verbose`` or ``-c, --config TEXT``.
++
++        Unlike :meth:`get_help_record`, the spec is produced even when the
++        option is :attr:`hidden`.
++
++        .. versionadded:: 8.5.1
++        """
++        return self._format_help_spec(ctx, styled=False)
++
+     def get_help_record(self, ctx: Context) -> tuple[str, str] | None:
+         if self.hidden:
+             return None
+ 
+         help = self.help or ""
++        if self.deprecated:
++            help = _style_trailing_deprecated(
++                help, self.deprecated, ctx.help_theme, ctx.color
++            )
+ 
+         extra = self.get_help_extra(ctx)
+         extra_items = []
+@@ -3416,9 +3478,12 @@ class Option(Parameter):
+ 
+         if extra_items:
+             extra_str = "; ".join(extra_items)
+-            help = f"{help}  [{extra_str}]" if help else f"[{extra_str}]"
++            extra_bracket = _style_text(
++                ctx.help_theme, ctx.color, "extra", f"[{extra_str}]"
++            )
++            help = f"{help}  {extra_bracket}" if help else extra_bracket
+ 
+-        return self.get_help_spec(ctx), help
++        return self._format_help_spec(ctx, styled=True), help
+ 
+     def get_help_extra(self, ctx: Context) -> types.OptionHelpExtra:
+         extra: types.OptionHelpExtra = {}
+@@ -3790,7 +3855,15 @@ class Argument(Parameter):
+             Always returns a tuple. It used to return ``None`` when ``help`` was
+             not set.
+         """
+-        return self.make_metavar(ctx), self.help or ""
++        metavar = _style_text(
++            ctx.help_theme, ctx.color, "metavar", self.make_metavar(ctx)
++        )
++        help = self.help or ""
++        if self.deprecated:
++            help = _style_trailing_deprecated(
++                help, self.deprecated, ctx.help_theme, ctx.color
++            )
++        return metavar, help
+ 
+     def get_error_hint(self, ctx: Context | None) -> str:
+         if ctx is not None:
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..addeb8d 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -6,6 +6,7 @@ from gettext import gettext as _
+ from gettext import ngettext
+ 
+ from ._compat import get_text_stderr
++from .globals import get_current_context
+ from .globals import resolve_color_default
+ from .utils import echo
+ from .utils import format_filename
+@@ -14,6 +15,7 @@ if t.TYPE_CHECKING:
+     from .core import Command
+     from .core import Context
+     from .core import Parameter
++    from .formatting import HelpTheme
+ 
+ 
+ def _join_param_hints(param_hint: cabc.Sequence[str] | str | None) -> str | None:
+@@ -38,19 +40,35 @@ class ClickException(Exception):
+     #: The exit code for this exception.
+     exit_code: t.ClassVar[int] = 1
+ 
+-    show_color: t.Final[bool | None]
++    show_color: bool | None
++    help_theme: HelpTheme | None
+     message: t.Final[str]
+ 
+     def __init__(self, message: str) -> None:
+         super().__init__(message)
+         # The context will be removed by the time we print the message, so cache
+-        # the color settings here to be used later on (in `show`)
++        # the color and theme settings here to be used later on (in `show`).
++        ctx = get_current_context(silent=True)
+         self.show_color = resolve_color_default()
++        self.help_theme = ctx.help_theme if ctx is not None else None
+         self.message = message
+ 
+     def format_message(self) -> str:
+         return self.message
+ 
++    def _format_error_line(
++        self, theme: HelpTheme | None, color: bool | None
++    ) -> str:
++        msg = self.format_message()
++        if theme is not None and color is not False:
++            from .formatting import _style_text
++
++            label = _("Error:")
++            styled_label = _style_text(theme, color, "error", label)
++            if styled_label != label:
++                return f"{styled_label} {msg}"
++        return _("Error: {message}").format(message=msg)
++
+     def __str__(self) -> str:
+         return self.message
+ 
+@@ -59,7 +77,7 @@ class ClickException(Exception):
+             file = get_text_stderr()
+ 
+         echo(
+-            _("Error: {message}").format(message=self.format_message()),
++            self._format_error_line(self.help_theme, self.show_color),
+             file=file,
+             color=self.show_color,
+         )
+@@ -83,11 +101,15 @@ class UsageError(ClickException):
+         super().__init__(message)
+         self.ctx = ctx
+         self.cmd = self.ctx.command if self.ctx else None
++        if ctx is not None:
++            self.help_theme = ctx.help_theme
++            self.show_color = ctx.color
+ 
+     def show(self, file: t.IO[t.Any] | None = None) -> None:
+         if file is None:
+             file = get_text_stderr()
+-        color = None
++        theme = self.ctx.help_theme if self.ctx is not None else self.help_theme
++        color = self.ctx.color if self.ctx is not None else self.show_color
+         hint = ""
+         if (
+             self.ctx is not None
+@@ -96,16 +118,23 @@ class UsageError(ClickException):
+             help_names = self.ctx.command.get_help_option_names(self.ctx)
+             # Pick the longest name (like ``--help`` over ``-h``) for
+             # readability in error messages.
+-            hint = _("Try '{command} {option}' for help.").format(
+-                command=self.ctx.command_path,
+-                option=max(help_names, key=len),
+-            )
++            from .formatting import _style_text
++
++            option = max(help_names, key=len)
++            cmd_opt = f"{self.ctx.command_path} {option}"
++            styled_cmd_opt = _style_text(theme, color, "command", cmd_opt)
++            if styled_cmd_opt != cmd_opt:
++                hint = _("Try '{command}' for help.").format(command=styled_cmd_opt)
++            else:
++                hint = _("Try '{command} {option}' for help.").format(
++                    command=self.ctx.command_path,
++                    option=option,
++                )
+             hint = f"{hint}\n"
+         if self.ctx is not None:
+-            color = self.ctx.color
+             echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)
+         echo(
+-            _("Error: {message}").format(message=self.format_message()),
++            self._format_error_line(theme, color),
+             file=file,
+             color=color,
+         )
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..d1aba1c 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -1,15 +1,137 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import typing as t
+ from contextlib import contextmanager
+ from gettext import gettext as _
+ 
+ from ._compat import term_len
+ from .parser import _split_opt
++from .termui import style
+ 
+ # Can force a width.  This is used by the test system
+ FORCED_WIDTH: int | None = None
+ 
++_HELP_THEME_STYLE_KEYS = frozenset(
++    {
++        "fg",
++        "bg",
++        "bold",
++        "dim",
++        "underline",
++        "overline",
++        "italic",
++        "blink",
++        "reverse",
++        "strikethrough",
++    }
++)
++
++
++def _validate_style_kwargs(
++    slot_name: str, value: t.Any
++) -> dict[str, t.Any]:
++    if not isinstance(value, cabc.Mapping):
++        raise TypeError(
++            f"HelpTheme.{slot_name} must be a mapping or None, got"
++            f" {type(value).__name__}."
++        )
++
++    validated: dict[str, t.Any] = {}
++    for key, val in value.items():
++        if not isinstance(key, str) or key not in _HELP_THEME_STYLE_KEYS:
++            raise TypeError(
++                f"Unknown style argument {key!r} for HelpTheme.{slot_name}."
++            )
++        validated[key] = val
++
++    if validated:
++        style("", **validated)
++
++    return validated
++
++
++class HelpTheme:
++    """Styling configuration for Click help and error output.
++
++    Each slot is either ``None`` or a mapping of keyword arguments accepted
++    by :func:`click.style` (``fg``, ``bg``, ``bold``, ``dim``, ``underline``,
++    ``overline``, ``italic``, ``blink``, ``reverse``, ``strikethrough``).
++    An empty mapping ``{}`` is a valid unstyled no-op.
++    """
++
++    __slots__ = (
++        "heading",
++        "usage",
++        "option",
++        "metavar",
++        "command",
++        "deprecated",
++        "extra",
++        "error",
++    )
++
++    heading: cabc.Mapping[str, t.Any] | None
++    usage: cabc.Mapping[str, t.Any] | None
++    option: cabc.Mapping[str, t.Any] | None
++    metavar: cabc.Mapping[str, t.Any] | None
++    command: cabc.Mapping[str, t.Any] | None
++    deprecated: cabc.Mapping[str, t.Any] | None
++    extra: cabc.Mapping[str, t.Any] | None
++    error: cabc.Mapping[str, t.Any] | None
++
++    def __init__(
++        self,
++        heading: cabc.Mapping[str, t.Any] | None = None,
++        usage: cabc.Mapping[str, t.Any] | None = None,
++        option: cabc.Mapping[str, t.Any] | None = None,
++        metavar: cabc.Mapping[str, t.Any] | None = None,
++        command: cabc.Mapping[str, t.Any] | None = None,
++        deprecated: cabc.Mapping[str, t.Any] | None = None,
++        extra: cabc.Mapping[str, t.Any] | None = None,
++        error: cabc.Mapping[str, t.Any] | None = None,
++    ) -> None:
++        values = {
++            "heading": heading,
++            "usage": usage,
++            "option": option,
++            "metavar": metavar,
++            "command": command,
++            "deprecated": deprecated,
++            "extra": extra,
++            "error": error,
++        }
++        for slot_name, val in values.items():
++            if val is not None:
++                val = _validate_style_kwargs(slot_name, val)
++            setattr(self, slot_name, val)
++
++    def __repr__(self) -> str:
++        args = ", ".join(f"{name}={getattr(self, name)!r}" for name in self.__slots__)
++        return f"{type(self).__name__}({args})"
++
++    def __eq__(self, other: object) -> bool:
++        if not isinstance(other, HelpTheme):
++            return NotImplemented
++        return all(
++            getattr(self, name) == getattr(other, name) for name in self.__slots__
++        )
++
++
++def _style_text(
++    theme: HelpTheme | None,
++    color: bool | None,
++    slot: str,
++    text: str,
++) -> str:
++    """Apply ``theme.<slot>`` to ``text`` when styling is active."""
++    if theme is None or color is False or not text:
++        return text
++    kwargs = getattr(theme, slot)
++    if not kwargs or all(v is None for v in kwargs.values()):
++        return text
++    return style(text, **kwargs)
++
+ 
+ def measure_table(rows: cabc.Iterable[tuple[str, str]]) -> tuple[int, ...]:
+     widths: dict[int, int] = {}
+@@ -59,6 +181,7 @@ def wrap_text(
+         count toward the width budget, so styled input wraps based on what
+         the user sees instead of raw byte length.
+     """
++    from ._textwrap import _apply_sgr_to_lines
+     from ._textwrap import TextWrapper
+ 
+     text = text.expandtabs()
+@@ -96,15 +219,21 @@ def wrap_text(
+             buf.append(line)
+     _flush_par()
+ 
+-    rv = []
+-    for indent, raw, text in p:
++    all_lines: list[tuple[str, str] | None] = []
++    for p_idx, (indent, raw, par_text) in enumerate(p):
++        if p_idx > 0:
++            all_lines.append(None)
+         with wrapper.extra_indent(" " * indent):
+             if raw:
+-                rv.append(wrapper.indent_only(text))
++                par_lines = wrapper.indent_only_lines(par_text)
+             else:
+-                rv.append(wrapper.fill(text))
++                par_lines = list(wrapper.wrap_lines(par_text))
++            if not par_lines:
++                all_lines.append(None)
++            else:
++                all_lines.extend(par_lines)
+ 
+-    return "\n\n".join(rv)
++    return "\n".join(_apply_sgr_to_lines(all_lines))
+ 
+ 
+ class HelpFormatter:
+@@ -117,19 +246,30 @@ class HelpFormatter:
+     :param indent_increment: the additional increment for each level.
+     :param width: the width for the text.  This defaults to the terminal
+                   width clamped to a maximum of 78.
++    :param max_width: the maximum width for the text.
++    :param theme: an optional :class:`HelpTheme` used to style help output.
++    :param color: whether ANSI styling from ``theme`` is enabled.
+     """
+ 
+     indent_increment: int
+     width: int
+     current_indent: int
+     buffer: list[str]
++    theme: HelpTheme | None
++    color: bool | None
+ 
+     def __init__(
+         self,
+         indent_increment: int = 2,
+         width: int | None = None,
+         max_width: int | None = None,
++        theme: HelpTheme | None = None,
++        color: bool | None = None,
+     ) -> None:
++        if theme is not None and not isinstance(theme, HelpTheme):
++            raise TypeError(
++                f"'theme' must be a HelpTheme or None, got {type(theme).__name__}."
++            )
+         self.indent_increment = indent_increment
+         if max_width is None:
+             max_width = 80
+@@ -142,6 +282,8 @@ class HelpFormatter:
+         self.width = width
+         self.current_indent = 0
+         self.buffer = []
++        self.theme = theme
++        self.color = color
+ 
+     def write(self, string: str) -> None:
+         """Writes a unicode string into the internal buffer."""
+@@ -166,7 +308,13 @@ class HelpFormatter:
+         if prefix is None:
+             prefix = "{usage} ".format(usage=_("Usage:"))
+ 
+-        usage_prefix = f"{prefix:>{self.current_indent}}{prog} "
++        prefix_pad = " " * max(self.current_indent - term_len(prefix), 0)
++        prefix_core = prefix.rstrip(" ")
++        prefix_trail = prefix[len(prefix_core) :]
++        styled_prefix = (
++            f"{_style_text(self.theme, self.color, 'usage', prefix_core)}{prefix_trail}"
++        )
++        usage_prefix = f"{prefix_pad}{styled_prefix}{prog} "
+         text_width = self.width - self.current_indent
+ 
+         if not args:
+@@ -203,7 +351,8 @@ class HelpFormatter:
+ 
+     def write_heading(self, heading: str) -> None:
+         """Writes a heading into the buffer."""
+-        self.write(f"{'':>{self.current_indent}}{heading}:\n")
++        styled = _style_text(self.theme, self.color, "heading", f"{heading}:")
++        self.write(f"{'':>{self.current_indent}}{styled}\n")
+ 
+     def write_paragraph(self) -> None:
+         """Writes a paragraph into the buffer."""
