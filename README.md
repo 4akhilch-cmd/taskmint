@@ -27,8 +27,8 @@ battery of cheating agents with root in their container.
 [`extras/`](extras/README.md), 16 tasks): 12 on python-humanize/humanize 4.17.0 (11 clean-base + 1 broken-draft variant; added as one `RepoConfig` entry in
 [`taskmint/repo.py`](taskmint/repo.py)), 2 click broken-draft variants (the broken-draft tasks start from
 a modified checkout and are therefore outside Track 1's rules), and 2 click hard-tier tasks (12 + 2 + 2 = 16). They went through the same gates and the same Docker CI.
-The **hard tier** is made with the factory's difficulty knobs (a compound of two hard-mode tasks with 52 hidden tests, and a
-draft with 3 planted defects) is in `extras/` too, validated in Docker with its blind-solve results ([`extras/README.md`](extras/README.md#hard-tier-factory-difficulty-knobs-measured)).
+The **hard tier**, made with the factory's difficulty knobs (a compound of two multi-module tasks with 52 hidden tests, and a
+draft with 3 planted defects), is in `extras/` too, validated in Docker with its blind-solve results ([`extras/README.md`](extras/README.md#hard-tier-factory-difficulty-knobs-measured)).
 
 **Terms used below.** *F2P* (fail-to-pass): the hidden tests for the new feature; they fail on the untouched repository
 and pass with a correct solution. *P2P* (pass-to-pass): the repository's own existing tests, which must keep passing.
@@ -84,7 +84,7 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 | Independent solves | **71/87** attempts at 1.0 across 8 models (claude-opus-5.5, claude-sonnet-5.5, gemini-3.5-flash, gemini-4-carbon, gemini-4-hydrogen, gemini-4-neon, nemotron-3-ultra, nemotron-3.5-super) |
 | Requirement coverage | **142/142** spec rules have at least one graded `test_rN_*` hidden test (min 1 per rule) |
 | Real-user demand | **13/15** tasks match feature requests real users filed on pallets/click (6 the same feature, 7 an adjacent one; 1 weak, 1 none found; every link checked against the GitHub API) |
-| Test fairness (solver-failure triage) | **10** hidden tests were ever failed by an independent solver (95 total attempts, including historical pre-spec-fix and extras runs; 87 on current graded Click instructions): 3 solver bug, 1 test that checked a detail the spec did not state, 6 ambiguous spec; every spec gap was fixed by clarifying the instruction, tests unchanged (2 attempts that failed outright, e.g. code that did not compile, are not triaged per test) |
+| Test fairness (solver-failure triage) | **10** hidden tests were ever failed by an independent solver in an otherwise-passing run (95 total attempts, including historical pre-spec-fix and extras runs; 87 on current graded Click instructions): 3 solver bug, 1 test that checked a detail the spec did not state, 6 ambiguous spec; every spec gap was fixed by clarifying the instruction, tests unchanged (2 attempts that failed outright, e.g. code that did not compile, are not triaged per test) |
 | Discrimination | **10/15** tasks separate IDE agents from single-shot models ([difficulty ladder](#difficulty-ladder-ide-agents-vs-single-shot-models)); 4/15 in the 30-70% all-solver band (per-task solve rates range 60% to 100%); see [Known Limitations](DATASET_CARD.md#known-limitations) |
 | Selection funnel | 63 ideas -> 54 novel -> 31 attempted -> 13 passed every gate unattended -> 22 shipped after repair and review (whole factory, both repositories; the graded set here is the click tasks that start from the clean commit) |
 <!-- claims:glance:end -->
@@ -110,13 +110,13 @@ The three tables below are generated from `evidence/` by `python -m taskmint.cla
 | `click-transactional-chain-rollback` | command-dispatch | 24 | 0.82 | 0.0 / 1.0 | 6/6 | 4/5 | easy |
 | `click-union-param-type` | param-types | 24 | 0.89 | 0.0 / 1.0 | 6/6 | 4/5 | easy |
 
-*Mutation testing is capped at 200 mutants per task; 5 multi-module (hard-mode) tasks hit this cap (`evidence/mutation/*.json`).
+*Mutation testing is capped at 200 mutants per task; 5 multi-module (hard-mode) tasks hit this cap (`evidence/mutation/*.json`). `Difficulty (measured)` pools IDE agents and single-shot models; the [difficulty ladder](#difficulty-ladder-ide-agents-vs-single-shot-models) splits them by tier.
 <!-- claims:tasks:end -->
 
 Difficulty is **measured**, not guessed: the share of independent solve attempts on the current hidden tests that
 scored 1.0 (easy ≥ 2/3, medium ≥ 1/3, hard below; thresholds fixed before the attempts ran). Agent attempts
 (Gemini 4 Neon, Gemini 4 Hydrogen, Claude Sonnet 5.5, Claude Opus 5.5) see only `instruction.md` and the base repository; the
-Nemotron attempts (`taskmint.selfsolve`) are single model calls that are also told which files to edit. Measured this
+single-shot attempts (`taskmint.selfsolve`: Nemotron, Gemini 3.5 Flash) are API runs with no agent loop: they are given the files to edit and get at most 4 repair rounds against the visible regression tests, with no repository search and no shell. Measured this
 way, frontier IDE agents given the full instruction solve almost every task (the specifications are complete enough
 to implement from), while single-shot models do not: the [difficulty ladder](#difficulty-ladder-ide-agents-vs-single-shot-models)
 shows which tasks separate the two tiers. The hard-mode tasks (reference patch spread over two or more modules) are where

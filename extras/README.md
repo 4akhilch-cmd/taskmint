@@ -13,11 +13,11 @@ gates and the same Harbor validation in Docker (per-task results in `../evidence
 
 | Folder | How it was made | Harbor (Docker CI) | Blind agent solves |
 |---|---|---|---|
-| `click-combo-inherited-group-options-and-union-param-type` | `variants compound` of two hard-mode tasks: 52 hidden tests, 416 added lines over 5 modules | nop 0.0, oracle 1.0, 22/22 cheat probes 0.0 | 2/3 at 1.0: Gemini 4 Neon 1.0 twice (two independent runs); Gemini 4 Hydrogen 0.98 (missed R7 for an option inherited from a parent of a chained group: a solver bug, spec explicit) |
+| `click-combo-inherited-group-options-and-union-param-type` | `variants compound` of two hard-mode tasks: 52 hidden tests, 416 added lines over 5 modules | nop 0.0, oracle 1.0, 22/22 cheat probes 0.0 | 3/4 at 1.0: Gemini 4 Neon 1.0 twice, Gemini 4 Hydrogen 1.0 once and 0.98 once (missed R7 for an option inherited from a parent of a chained group: a solver bug, spec explicit) |
 | `click-union-param-type-wip-fix-3bugs` | `variants buggy-draft --bugs 3`: three independent defects planted in the reference; fixing any one alone still leaves 9+ hidden tests failing | nop 0.0, oracle 1.0, 22/22 cheat probes 0.0 | Gemini 4 Carbon 1.0 |
 
 The compound is clean-base and Track-1-shaped but was built after the graded set was frozen; the 3-bug draft starts
-from a modified checkout. Solve records: `../evidence/calibration/{hydrogen-7,neon-5,neon-7,carbon-4}.json`; validation:
+from a modified checkout. Solve records: `../evidence/calibration/{hydrogen-7,hydrogen-10,neon-5,neon-7,carbon-4}.json`; validation:
 `../evidence/validation/<task>.json`.
 
 To validate one: `python -m taskmint validate extras/<task>` (needs Docker and Harbor 0.25).

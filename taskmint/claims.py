@@ -175,7 +175,7 @@ def build() -> dict[str, str]:
         s = fair["summary"]
         rows.append(("Test fairness (solver-failure triage)",
                      f"**{fair['failed_hidden_tests']}** hidden test{'' if fair['failed_hidden_tests'] == 1 else 's'} "
-                     f"{'was' if fair['failed_hidden_tests'] == 1 else 'were'} ever failed by an independent solver "
+                     f"{'was' if fair['failed_hidden_tests'] == 1 else 'were'} ever failed by an independent solver in an otherwise-passing run "
                      f"({fair['solve_attempts']} total attempts, including historical pre-spec-fix and extras runs; "                     f"{len(all_att)} on current graded Click instructions): {s.get('solver_bug', 0)} solver bug, "
                      f"{s.get('overspecified_test', 0)} test that checked a detail the spec did not state, {s.get('ambiguous_spec', 0)} ambiguous spec; "
                      f"every spec gap was fixed by clarifying the instruction, tests unchanged"
@@ -217,7 +217,8 @@ def build() -> dict[str, str]:
                      f"{sum(_held(v) for v in pr.values())}/{len(pr)} | {s}/{len(a)} | {difficulty(s, len(a))} |")
     if n_capped:
         trows.append("")
-        trows.append(f"*Mutation testing is capped at 200 mutants per task; {n_capped} multi-module (hard-mode) tasks hit this cap (`evidence/mutation/*.json`).")
+        trows.append(f"*Mutation testing is capped at 200 mutants per task; {n_capped} multi-module (hard-mode) tasks hit this cap (`evidence/mutation/*.json`). "
+                     "`Difficulty (measured)` pools IDE agents and single-shot models; the [difficulty ladder](#difficulty-ladder-ide-agents-vs-single-shot-models) splits them by tier.")
     per_task = "\n".join(trows)
 
     has_legacy = bool(legacy)

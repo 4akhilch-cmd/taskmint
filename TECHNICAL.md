@@ -9,7 +9,7 @@ packaging. Generating such tasks is easy to fake. The failure modes we designed 
 | Failure mode | Defence in taskmint |
 |---|---|
 | Feature already exists (in this release or upstream) | AST **novelty gate** on declared API changes vs base *and* upstream `main`. Behavioural **upstream gate** runs the hidden tests on upstream `main` and rejects if ≥ 50 % pass. |
-| Tests that only accept the reference's design | The first draft of the tests is written from the spec alone. Later stages do see the patch: **arbitration** (blame test / impl / spec) and mutation-driven strengthening. An **audit** pass removes hidden assumptions, and **independent solvers** (Gemini 4 Neon, Gemini 4 Hydrogen and Claude Sonnet 5.5 as agents with only `instruction.md` and the base source; Nemotron models as single calls that are also told which files to edit) must reach 1.0 without ever seeing the reference. Their diffs are kept in `evidence/blind/` and `evidence/calibration/`. |
+| Tests that only accept the reference's design | The first draft of the tests is written from the spec alone. Later stages do see the patch: **arbitration** (blame test / impl / spec) and mutation-driven strengthening. An **audit** pass removes hidden assumptions, and **independent solvers** (Gemini 4 Neon, Gemini 4 Hydrogen and Claude Sonnet 5.5 as agents with only `instruction.md` and the base source; Nemotron models as API runs with no agent loop (at most 4 repair rounds against the visible tests) that are also told which files to edit) must reach 1.0 without ever seeing the reference. Their diffs are kept in `evidence/blind/` and `evidence/calibration/`. |
 | Weak tests (pass for wrong implementations) | **Diff-scoped AST mutation testing** of the reference patch (9 operators). Surviving mutants are fed back with their source lines to strengthen tests. |
 | Requirements with no test | **Coverage gate**: every rule `Rn` needs at least one F2P test named `test_rN_*`, *and* the audit critic must not list it as semantically untested; the test writer is re-asked until both hold. (The critic verdict was advisory at first. That let the prompt task ship with an untested R5, which review caught; it is now a hard gate.) `fail_to_pass.json` is set to exactly the collected passing tests. |
 | Regressions hidden by the patch | The full click suite, as it passes in the task image at the base commit, is P2P. The image installs `less` so click's pager tests run too, and validation fails if any base test fails. **Any P2P failure → reward 0.** Otherwise reward = share of graded hidden tests passed, and 0 below half (partial credit is for near-misses). |
@@ -31,8 +31,8 @@ packaging. Generating such tasks is easy to fake. The failure modes we designed 
 - `package.py`: Harbor 0.25 package (`task.toml` schema 1.4, `[metadata] base_commit`, Dockerfile fetching the
   exact base commit with `--depth 1`, so no future history leaks into the image).
 - `grader.py`: the verifier, shipped inside each task as `tests/grade.py`. Runs pytest as an unprivileged user,
-  judges sealed expectations as root, computes the reward: 0 if any P2P test fails or fewer than half of the
-  hidden tests pass, otherwise the share of hidden tests passed.
+  judges sealed expectations as root, computes the reward: 0 if any P2P test fails, if fewer than half of any numbered rule's (`R1..Rn`) hidden
+  tests pass, or (compound tasks) if either part passes fewer than half; otherwise the share of hidden tests passed.
 - `seal.py`: rewrites each hidden-test assertion that has a literal expectation into a recording call, stores
   the expectations in `tests/sealed.json`, and checks that sealed grading equals plain pytest on every known
   solution (`python -m taskmint.seal build|check`).
@@ -83,8 +83,8 @@ reward file. The current design, in `tests/test.sh` and `tests/grade.py`:
    - Equivalence: `python -m taskmint.seal check` grades every solution we have (reference, base, every
      independent solve) both ways. Sealed and plain grading agree on all 142 (task, solution)
      pairs, extras included (`evidence/sealed_equivalence.json`), so sealing changes no honest score.
-5. **Partial-credit floor.** A run that passes fewer than half of the hidden tests scores 0
-   (`grader.PARTIAL_CREDIT_FLOOR`). The few tests without a sealed check are therefore worth nothing on their
+5. **Partial-credit floor.** A run that passes fewer than half of the hidden tests of any numbered rule (or of either
+   part of a compound task) scores 0 (`grader.PARTIAL_CREDIT_FLOOR`). The few tests without a sealed check are therefore worth nothing on their
    own. No honest solve in `evidence/` scored between 0 and 0.96, so the floor costs real attempts nothing.
 6. **Root-side scoring.** The root parent computes the reward. Code under test never runs as root.
 

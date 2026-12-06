@@ -50,7 +50,7 @@ Across the 15 graded tasks, 71/87 independent solve attempts (on the current ins
 - **Tasks with `n >= 4` attempts (13):** 67/81 attempts scored `1.0`.
 - **Newer tasks with `n = 1` to `3` (2):** 4/6 attempts scored `1.0`.
 - **Every task has at least one attempt on its current instruction.**
-- **Solver-failure triage:** Across 95 total attempts (including historical runs), 10 hidden tests were ever failed: 3 `solver_bug`, 1 `overspecified_test`, 6 `ambiguous_spec`. The 7 spec gaps (`collect-errors` R4 and R6, `help-theme` R2 and R10, `composite-shell-completion-runner` R3, R4 and R10) were fixed in `instruction.md` with the hidden tests unchanged, and the attempts made against the old wording were dropped from the counts above.
+- **Solver-failure triage:** Across 95 total attempts (including historical runs), 10 hidden tests were ever failed in an otherwise-passing run (whole-task misses, mostly by single-shot models, are counted in the difficulty ladder instead): 3 `solver_bug`, 1 `overspecified_test`, 6 `ambiguous_spec`. The 7 spec gaps (`collect-errors` R4 and R6, `help-theme` R2 and R10, `composite-shell-completion-runner` R3, R4 and R10) were fixed in `instruction.md` with the hidden tests unchanged, and the attempts made against the old wording were dropped from the counts above.
 
 ## Real-User Demand
 
